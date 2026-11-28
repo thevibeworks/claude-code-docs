@@ -610,6 +610,7 @@ With fetching off, you can't:
 * Use [MCP tasks](https://code.claude.com/docs/en/mcp.md#requirements-for-mcp-tasks) outside an interactive terminal session, or from a subagent
 * Use [skills from MCP servers](https://code.claude.com/docs/en/mcp.md#use-skills-from-mcp-servers)
 * Have Claude read [another organization's public artifact](https://code.claude.com/docs/en/artifacts.md#read-an-artifact-shared-with-you)
+* Publish a design system as an artifact with [`/design-sync`](https://code.claude.com/docs/en/artifacts#design-sync-requirements)
 * Get the [PowerShell tool](https://code.claude.com/docs/en/tools-reference.md#powershell-tool) by default for claude.ai and Console accounts on Windows with Git Bash installed; Claude Code routes shell commands through Git Bash unless you set `CLAUDE_CODE_USE_POWERSHELL_TOOL=1`. On Windows without Git Bash, the tool stays on
 * Get [Claude-drafted feedback](https://code.claude.com/docs/en/tools-reference.md#sendfeedback-tool-behavior), which Claude Code turns on through a fetched flag
 
