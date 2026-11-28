@@ -46,8 +46,9 @@ The `opus`, `sonnet`, and `haiku` aliases resolve to the newest version on the A
 | Anthropic API | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
 | [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md) | Opus 5.5 | Sonnet 4.6 | Haiku 4.5 |
 | [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md) | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
-| Amazon Bedrock, Google Cloud's Agent Platform | Opus 5.5 | Sonnet 4.5 | Haiku 4.5 |
-| Microsoft Foundry | Opus 4.6 | Sonnet 4.5 | Haiku 4.5 |
+| Amazon Bedrock | Opus 5.5 | Sonnet 4.5 | Haiku 4.5 |
+| [Mantle](https://code.claude.com/docs/en/amazon-bedrock.md#use-the-mantle-endpoint) alone | Opus 5.5 | Sonnet 5 | Haiku 4.5 |
+| Google Cloud's Agent Platform, Microsoft Foundry | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
 
 Unless you set `ANTHROPIC_DEFAULT_FABLE_MODEL`, the `fable` alias resolves to Fable 5 in [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) sessions and to Fable 5.2 everywhere else.
 
@@ -263,6 +264,8 @@ Administrators can use `availableModels` in [managed or policy settings](https:/
 * A model family such as `sonnet`
 * A version prefix such as `claude-sonnet-4-5`. It also matches later model IDs that extend it with another segment. For example, `claude-fable-5` permits Fable 5, Fable 5.1, and Fable 5.2, while `claude-fable-5-1` permits Fable 5.1 only
 * A full model ID such as `claude-sonnet-4-5-20250929`
+
+A prefix-matched list that names `claude-sonnet-5` lets an unpinned `sonnet` run Sonnet 5.5, because that entry also matches the later version. This applies from v2.1.332 on Google Cloud's Agent Platform and Microsoft Foundry.
 
 To block a model the list permits, or to make each model ID entry permit only the version it names, see [Block specific models or versions](#block-specific-models-or-versions).
 
@@ -498,7 +501,7 @@ The behavior of `default` depends on your account type:
 
 * **Pro, Max, Ultra, Team, Enterprise, and Anthropic API**: defaults to Opus 5.5
 * **Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud's Agent Platform**: defaults to Opus 5.5
-* **Microsoft Foundry**: defaults to Sonnet 4.5
+* **Microsoft Foundry**: defaults to Sonnet 5.5
 
 Before v2.1.280, `default` resolved to Sonnet 5 on Pro and Team Standard, and to Opus 5 on Max, Ultra, Team Premium, Enterprise, the Anthropic API, Claude Platform on AWS, Amazon Bedrock, and Google Cloud's Agent Platform from v2.1.219. Before v2.1.219, `default` resolved to Opus 4.8 on the Anthropic API, Max, Ultra, Team Premium, and Enterprise pay-as-you-go from v2.1.154, and on Claude Platform on AWS, Amazon Bedrock, and Google Cloud's Agent Platform from v2.1.207. Before v2.1.207, `default` resolved to Opus 4.7 on Claude Platform on AWS and to Sonnet 4.5 on Amazon Bedrock and Google Cloud's Agent Platform.
 
@@ -1029,6 +1032,14 @@ On Amazon Bedrock and Google Cloud's Agent Platform, a user who starts the sessi
 > [!WARNING]
 >
 > Set the model environment variables to specific version IDs as part of your initial setup. Pinning lets you control when your users move to a new model.
+>
+> On [Google Cloud's Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-4-5) and [Microsoft Foundry](https://platform.claude.com/docs/en/about-claude/model-deprecations), move off Sonnet 4.5 before it retires there on November 30, 2026:
+>
+> * **On Claude Code before v2.1.332**: the `sonnet` alias resolves to Sonnet 4.5, and so does the default model on Microsoft Foundry. Set `ANTHROPIC_DEFAULT_SONNET_MODEL` to a newer model such as `claude-sonnet-5`, or on Microsoft Foundry to your deployment's name. Set `ANTHROPIC_DEFAULT_OPUS_MODEL` too, or the default model on Agent Platform can become the Sonnet model you set.
+>   * If an enforced `availableModels` list has `sonnet` and no Opus, put the newer model's ID there in its place.
+> * **On any version**: replace Sonnet 4.5 wherever your configuration names it, such as `ANTHROPIC_MODEL`, `--model`, or `availableModels`.
+>
+> After that date, requests to Sonnet 4.5 on those platforms stop working, including background tasks.
 
 Use the following environment variables with version-specific model IDs for your provider:
 
@@ -1165,6 +1176,7 @@ This table lists the Claude Code version at which each model alias changed the m
 
 | Version | Change |
 | :- | :- |
+| v2.1.332 | `sonnet` resolves to Sonnet 5.5 on Google Cloud's Agent Platform and Microsoft Foundry, and to Sonnet 5 on Mantle alone. `opus` and `default` on Foundry resolve to Opus 5.5 and Sonnet 5.5 |
 | v2.1.321 | `fable` resolves to Fable 5.2, except in Claude apps gateway sessions |
 | v2.1.321 | `best` resolves to the same model as `opus`. Earlier versions use the model `fable` resolves to, where Fable is available |
 | v2.1.293 | `haiku` resolves to Haiku 5.5 on the Anthropic API |
