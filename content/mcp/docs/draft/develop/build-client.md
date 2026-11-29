@@ -1004,7 +1004,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 >   "mcpServers": {
 >     "brave-search": {
 >       "command": "npx",
->       "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+>       "args": ["-y", "@modelcontextprotocol/server-brave-search@0.6.2"],
 >       "env": {
 >         "BRAVE_API_KEY": "<PUT YOUR BRAVE API KEY>"
 >       }

@@ -30,7 +30,7 @@ The Filesystem Server and many other MCP servers require Node.js to run. Verify 
 node --version
 ```
 
-If Node.js is not installed, download it from [nodejs.org](https://nodejs.org/). We recommend the LTS (Long Term Support) version for stability.
+If Node.js is not installed, download it from [nodejs.org](https://nodejs.org/). We recommend the LTS (Long Term Support) version for stability. The Filesystem Server requires Node.js 24 or later.
 
 ## Understanding MCP Servers
 
@@ -82,7 +82,7 @@ Replace the contents of the configuration file with the following JSON structure
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "/Users/username/Desktop",
         "/Users/username/Downloads"
       ]
@@ -98,7 +98,7 @@ Replace the contents of the configuration file with the following JSON structure
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
         "C:\\Users\\username\\Desktop",
         "C:\\Users\\username\\Downloads"
       ]
@@ -116,8 +116,14 @@ Replace `username` with your actual computer username. The paths listed in the `
 > * `"filesystem"`: A friendly name for the server that appears in Claude Desktop
 > * `"command": "npx"`: Uses Node.js's npx tool to run the server
 > * `"-y"`: Automatically confirms the installation of the server package
-> * `"@modelcontextprotocol/server-filesystem"`: The package name of the Filesystem Server
+> * `"@modelcontextprotocol/server-filesystem@2.4.1"`: The package name and exact version of the Filesystem Server
 > * The remaining arguments: Directories the server is allowed to access
+
+> [!NOTE]
+>
+> **Pin the Version**
+>
+> Always specify an exact version, as shown above. Check the package's [npm page](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem) for the current version, and update the pin when a security fix is released. The pin doesn't cover the package's dependencies. See [Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security.md#check-provenance-before-you-install).
 
 > [!WARNING]
 >
@@ -170,11 +176,11 @@ If you encounter issues setting up or using the Filesystem Server, these solutio
 > 5. In your command line, try manually running the server (replacing `username` as you did in `claude_desktop_config.json`) to see if you get any errors:
 >
 > ```bash macOS/Linux theme={null}
-> npx -y @modelcontextprotocol/server-filesystem /Users/username/Desktop /Users/username/Downloads
+> npx -y @modelcontextprotocol/server-filesystem@2.4.1 /Users/username/Desktop /Users/username/Downloads
 > ```
 >
 > ```powershell Windows theme={null}
-> npx -y @modelcontextprotocol/server-filesystem C:\Users\username\Desktop C:\Users\username\Downloads
+> npx -y @modelcontextprotocol/server-filesystem@2.4.1 C:\Users\username\Desktop C:\Users\username\Downloads
 > ```
 
 > [accordion] Getting logs from Claude Desktop
@@ -228,7 +234,7 @@ If you encounter issues setting up or using the Filesystem Server, these solutio
 >       "command": "npx",
 >       "args": [
 >         "-y",
->         "@modelcontextprotocol/server-filesystem",
+>         "@modelcontextprotocol/server-filesystem@2.4.1",
 >         "C:\\Users\\username\\Desktop",
 >         "C:\\Users\\username\\Downloads"
 >       ],
