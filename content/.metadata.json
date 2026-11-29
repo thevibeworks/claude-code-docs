@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-11-29T08:18:56.239624Z",
+    "fetch_date": "2026-11-29T18:57:31.149054Z",
     "section": "all"
   },
   "items": [
@@ -6953,8 +6953,8 @@
       "url": "https://code.claude.com/docs/en/desktop",
       "status": "success",
       "path": "en/docs/claude-code/desktop.md",
-      "sha256": "b80237d0edd34df26764c6785a53be772388e2b4a9087b0d6ab37218d1ce62d9",
-      "size": 238545
+      "sha256": "f6d4e8c74628f6c465af402431a7a56a6a09daaf0ed0c1a5ab055208d2ef1fb0",
+      "size": 242246
     },
     {
       "url": "https://code.claude.com/docs/en/desktop-linux",
@@ -7338,8 +7338,8 @@
       "url": "https://code.claude.com/docs/en/errors",
       "status": "success",
       "path": "en/docs/claude-code/errors.md",
-      "sha256": "dda0a1a5b94580cbc3a23725b51459998ba6cde815b968033ccf218f284cf881",
-      "size": 652432
+      "sha256": "e7c6d7ce8474cb97dacfed91ec701b58503ffc6c0bc9c4196526fed3bf60551d",
+      "size": 653955
     },
     {
       "url": "https://code.claude.com/docs/en/plugins/overview",
