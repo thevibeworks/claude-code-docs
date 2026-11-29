@@ -81,7 +81,7 @@ exploratory finance-specific extensions.
 | - | - | - | - | - |
 | Xin Fu | Bloomberg | [@imfing](https://github.com/imfing) | *TBD* | Participant |
 | Kengo Arao | Bloomberg | [@KengoA](https://github.com/KengoA) | *TBD* | Participant |
-| King Yew Choo | True Primary | [@kychooo](https://github.com/kychooo) | kychooo | Participant |
+| King Yew Choo | True Primary | [@kingyewchoo](https://github.com/kingyewchoo) | kingyewchoo | Participant |
 
 Open to anyone. Join the `#financial-services-ig` channel on the [MCP Contributors Discord](https://modelcontextprotocol.io/community/communication.md#discord). Calls are
 open and no approval is required to attend or contribute. The group especially welcomes contributors from regulated institutions who can

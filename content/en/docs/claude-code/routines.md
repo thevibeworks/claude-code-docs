@@ -487,7 +487,7 @@ Scheduled tasks were previously called routines, and these places keep the earli
 
 * **App**: in some accounts the sidebar entry and page title read **Routines**, the button reads **New routine**, and other labels say routine. To create a task there, see [Full-page form](#full-page-form).
 * **Web address**: `claude.ai/code/routines`
-* **CLI**: the `/routines` alias for `/schedule`, the command's description, and Claude's replies while it sets up a task
+* **CLI**: the `/routines` alias for `/schedule`
 * **API**: the `/fire` endpoint path, its beta header, its response `type`, the `<routine-fire-payload>` tag, and the [Trigger a routine through the API](https://platform.claude.com/docs/en/api/claude-code/routines-fire) reference page
 * **Organization settings**: the **Scheduled tasks (Was Routines)** or **Routines** toggle
 
