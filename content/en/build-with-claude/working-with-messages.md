@@ -1,7 +1,7 @@
 ---
 title: Using the Messages API
 url: https://platform.claude.com/docs/en/build-with-claude/working-with-messages
-description: Practical patterns and examples for using the Messages API effectively
+description: "Request patterns for the Messages API: a basic request, multi-turn conversations, mid-conversation system messages, prefill and its alternatives, and images."
 featureMetadata:
   status: stable
   zdr:
@@ -37,6 +37,8 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
+This page covers a [basic request](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response), [multi-turn conversations](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns), [mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#system-role-in-messages), [prefilling a response](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#putting-words-in-claudes-mouth), [alternatives to a prefill](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#alternatives-to-a-prefill), and [images in requests](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#vision).
+
 Anthropic offers two ways to build with Claude, each suited to different use cases:
 
 |  | Messages API | Claude Managed Agents |
@@ -44,7 +46,7 @@ Anthropic offers two ways to build with Claude, each suited to different use cas
 | **What it is** | Direct model prompting access | Pre-built, configurable agent harness that runs in managed infrastructure |
 | **Best for** | Custom agent loops and fine-grained control | Long-running tasks and asynchronous work |
 
-This guide covers common patterns for working with the Messages API, including basic requests, multi-turn conversations, prefill techniques, and vision capabilities. For complete API specifications, see the [Messages API reference](https://platform.claude.com/docs/en/api/messages/create). For the managed agent harness instead, see the [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview).
+For complete API specifications, see the [Messages API reference](https://platform.claude.com/docs/en/api/messages/create). For the managed agent harness instead, see the [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview).
 
 ## Basic request and response
 
@@ -121,7 +123,7 @@ This guide covers common patterns for working with the Messages API, including b
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(response)
+  fmt.Println(response.RawJSON())
   ```
 
   ```java Java
@@ -187,9 +189,9 @@ Refusal responses (`stop_reason: "refusal"`) also include a `stop_details` objec
 
 ## Multiple conversational turns
 
-The Messages API is stateless, which means that you always send the full conversational history to the API. You can use this pattern to build up a conversation over time. Earlier conversational turns don’t necessarily need to actually originate from Claude. You can use synthetic `assistant` messages.
+By default, the Messages API is stateless, so you send the full conversation history with each request. To continue a conversation, add the response’s `content` to `messages` as an `assistant` message. Keep it unchanged. It can hold `thinking` and `tool_use` blocks, and during tool use, those blocks must go back as they came. Then, add the next `user` message.
 
-With [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), in beta, the API can keep the conversation, so that each later request sends only the new messages. A thread expires 5 minutes after its last request and is deleted no more than 1 hour after its last use.
+Earlier `assistant` messages don’t have to come from Claude. You can write them yourself, as the following example does. In a request, `content` can be a string or an array of blocks. A response has an array of blocks. The last message is a special case. See [Prefilling Claude’s response](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#putting-words-in-claudes-mouth).
 
 <CodeGroup>
   ```bash cURL
@@ -205,7 +207,6 @@ With [message threads](https://platform.claude.com/docs/en/build-with-claude/mes
         {"role": "user", "content": "Hello, Claude"},
         {"role": "assistant", "content": "Hello!"},
         {"role": "user", "content": "Can you describe LLMs to me?"}
-
       ]
     }'
   ```
@@ -281,7 +282,7 @@ With [message threads](https://platform.claude.com/docs/en/build-with-claude/mes
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(response)
+  fmt.Println(response.RawJSON())
   ```
 
   ```java Java
@@ -351,6 +352,8 @@ With [message threads](https://platform.claude.com/docs/en/build-with-claude/mes
   }
 }
 ```
+
+With [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), in beta, the API can keep the conversation, so that each later request sends only the new messages. A thread expires 5 minutes after its last request and is deleted no more than 1 hour after its last use.
 
 ### System role in messages
 
@@ -454,7 +457,7 @@ The following example runs on Claude Opus 4.5 and sets the format of a multiple-
   ```go Go
   client := anthropic.NewClient()
 
-  response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
   	Model:     anthropic.ModelClaudeOpus4_5_20251101,
   	MaxTokens: 1,
   	Messages: []anthropic.MessageParam{
@@ -465,7 +468,7 @@ The following example runs on Claude Opus 4.5 and sets the format of a multiple-
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(response)
+  fmt.Println(message.RawJSON())
   ```
 
   ```java Java
@@ -478,8 +481,8 @@ The following example runs on Claude Opus 4.5 and sets the format of a multiple-
       .addAssistantMessage("The answer is (")
       .build();
 
-  Message response = client.messages().create(params);
-  System.out.println(response);
+  Message message = client.messages().create(params);
+  IO.println(message);
   ```
 
   ```php PHP
@@ -554,24 +557,254 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which constrain the response to follow the schema.
+* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which constrain the response to follow the schema. With an `enum` in the schema, they also constrain a value to fixed options, apart from its capitalization (see the [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) section of that page).
 * **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](https://platform.claude.com/docs/en/api/messages/create#create.system).
 * **No preamble:** Ask in the system prompt for a direct answer.
+* **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) section of the Prompting best practices page.
 
 Unlike a prefill, a system prompt instruction doesn’t guarantee how the response starts, so check the response’s text in your code.
 
-For what to use in place of other common prefills, see the [Migrating away from prefilled responses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) section of the Prompting best practices page.
+The following example sets an output format in the system prompt for the multiple-choice question from the prefill example. It has no `assistant` message, and its system prompt asks for only the answer’s letter.
 
-To move the multiple-choice example to a model that doesn’t accept a prefill, follow these steps:
+Thinking is on for the example’s model even though the request has no `thinking` field. Because thinking tokens count toward `max_tokens`, the example sets `max_tokens` to `1024`, not `1`.
 
-1. Change the model and remove the `assistant` message.
-2. Ask in the system prompt for only the answer’s letter.
-3. Set `max_tokens` high enough for the whole response. On [models with thinking on by default](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), thinking tokens also count toward `max_tokens`.
-4. Read the letter from the response’s `text` block. This block can follow a `thinking` block. Don’t join the letter to the prefill.
+<CodeGroup>
+  ```bash cURL
+  #!/bin/sh
+  curl https://api.anthropic.com/v1/messages \
+    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-opus-5-5",
+      "max_tokens": 1024,
+      "system": "Answer with only the letter of the correct option.",
+      "messages": [
+        {"role": "user", "content": "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}
+      ]
+    }'
+  ```
+
+  ```bash CLI
+  ant messages create \
+    --model claude-opus-5-5 \
+    --max-tokens 1024 \
+    --system "Answer with only the letter of the correct option." \
+    --message '{role: user, content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}'
+  ```
+
+  ```python Python
+  message = anthropic.Anthropic().messages.create(
+      model="claude-opus-5-5",
+      max_tokens=1024,
+      system="Answer with only the letter of the correct option.",
+      messages=[
+          {
+              "role": "user",
+              "content": "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae",
+          }
+      ],
+  )
+  answer = next(
+      (block.text.strip() for block in message.content if block.type == "text"), None
+  )
+  if answer not in ("A", "B", "C"):
+      raise ValueError(f"Unexpected answer: {answer}")
+  print(answer)
+  ```
+
+  ```typescript TypeScript
+  const anthropic = new Anthropic();
+
+  const message = await anthropic.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 1024,
+    system: "Answer with only the letter of the correct option.",
+    messages: [
+      {
+        role: "user",
+        content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"
+      }
+    ]
+  });
+  const answer = message.content.find((block) => block.type === "text")?.text.trim();
+  if (answer === undefined || !["A", "B", "C"].includes(answer)) {
+    throw new Error(`Unexpected answer: ${answer}`);
+  }
+  console.log(answer);
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var parameters = new MessageCreateParams
+  {
+      Model = Model.ClaudeOpus5_5,
+      MaxTokens = 1024,
+      System = "Answer with only the letter of the correct option.",
+      Messages = [
+          new UserMessageParam { Content = "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae" }
+      ]
+  };
+
+  var message = await client.Messages.Create(parameters);
+  string? answer = null;
+  foreach (var block in message.Content)
+  {
+      if (block.TryPickText(out var textBlock))
+      {
+          answer = textBlock.Text.Trim();
+          break;
+      }
+  }
+  if (answer is not ("A" or "B" or "C"))
+  {
+      throw new InvalidOperationException($"Unexpected answer: {answer}");
+  }
+  Console.WriteLine(answer);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_5,
+  	MaxTokens: 1024,
+  	System: []anthropic.TextBlockParam{
+  		{Text: "Answer with only the letter of the correct option."},
+  	},
+  	Messages: []anthropic.MessageParam{
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")),
+  	},
+  })
+  if err != nil {
+  	log.Fatal(err)
+  }
+  var answer string
+  for _, block := range message.Content {
+  	if textBlock, ok := block.AsAny().(anthropic.TextBlock); ok {
+  		answer = strings.TrimSpace(textBlock.Text)
+  		break
+  	}
+  }
+  if !slices.Contains([]string{"A", "B", "C"}, answer) {
+  	log.Fatalf("unexpected answer: %q", answer)
+  }
+  fmt.Println(answer)
+  ```
+
+  ```java Java
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_5)
+      .maxTokens(1024L)
+      .system("Answer with only the letter of the correct option.")
+      .addUserMessage("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")
+      .build();
+
+  Message message = client.messages().create(params);
+  String answer = message.content().stream()
+      .flatMap(block -> block.text().stream())
+      .map(textBlock -> textBlock.text().strip())
+      .findFirst()
+      .orElse("");
+  if (!List.of("A", "B", "C").contains(answer)) {
+      throw new IllegalStateException("Unexpected answer: " + answer);
+  }
+  IO.println(answer);
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $message = $client->messages->create(
+      maxTokens: 1024,
+      messages: [
+          ['role' => 'user', 'content' => 'What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae'],
+      ],
+      model: Model::CLAUDE_OPUS_5_5,
+      system: 'Answer with only the letter of the correct option.',
+  );
+  $answer = null;
+  foreach ($message->content as $block) {
+      if ($block instanceof \Anthropic\Messages\TextBlock) {
+          $answer = trim($block->text);
+          break;
+      }
+  }
+  if (!in_array($answer, ['A', 'B', 'C'], true)) {
+      throw new \UnexpectedValueException("Unexpected answer: {$answer}");
+  }
+  echo $answer, PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  message = client.messages.create(
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    max_tokens: 1024,
+    system: "Answer with only the letter of the correct option.",
+    messages: [
+      {
+        role: "user",
+        content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"
+      }
+    ]
+  )
+  text_block = message.content.find { |block| block.is_a?(Anthropic::Models::TextBlock) }
+  answer = text_block&.text&.strip
+  raise "Unexpected answer: #{answer.inspect}" unless %w[A B C].include?(answer)
+  puts answer
+  ```
+</CodeGroup>
+
+The API returns the following response. With the SDK, the example prints only the answer, `C`.
+
+```json Output
+{
+  "id": "msg_01HCDu5LRGeP2o7s2xGmxyx8",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "EosnCkYICxIMMb3LzNrMu..."
+    },
+    {
+      "type": "text",
+      "text": "C"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 60,
+    "output_tokens": 32
+  }
+}
+```
+
+In this response, a `thinking` block comes before the `text` block, which can occur [when thinking is on](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking). Its `thinking` field is empty unless the request asks for a summary (see the [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display) section of the Thinking page).
+
+Thinking tokens are billed as output tokens, so `output_tokens` is `32` for a one-letter answer. To use fewer, set a lower [effort level](https://platform.claude.com/docs/en/build-with-claude/effort).
+
+To read the answer, find the `text` block by its `type`, not by its position. Then, trim the text’s whitespace and check that it’s `A`, `B`, or `C`. With the SDK, the example does both.
+
+What to do when the check fails depends on the response’s `stop_reason`:
+
+* **`max_tokens`:** The response might have no `text` block. Raise `max_tokens` and send the request again.
+* **`refusal`:** Claude declined to respond. To retry on another model, see [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback).
+* **Any other value:** Send the request again or report the failure.
 
 ## Vision
 
 Claude can read both text and images in requests. You can supply images using the `base64`, `url`, or `file` source types. The `file` source type references an image uploaded through the [Files API](https://platform.claude.com/docs/en/build-with-claude/files). Supported media types are `image/jpeg`, `image/png`, `image/gif`, and `image/webp`. See the [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) guide for more details.
+
+The following example makes two separate requests with the same image, the first as `base64` and the second as a `url`. In your own code, send only one.
 
 <CodeGroup>
   ```bash cURL
@@ -876,7 +1109,7 @@ Claude can read both text and images in requests. You can supply images using th
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(message)
+  fmt.Println(message.RawJSON())
 
   // Option 2: URL-referenced image
   messageFromURL, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
@@ -894,7 +1127,7 @@ Claude can read both text and images in requests. You can supply images using th
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(messageFromURL)
+  fmt.Println(messageFromURL.RawJSON())
   ```
 
   ```java Java

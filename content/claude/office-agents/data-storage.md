@@ -73,7 +73,7 @@ holds and what it is scoped to.
 | `claude-memory` | Only with a Claude account sign-in, and only when memory is on: notes that Claude saves so it can use them in later conversations, such as the user's role, their feedback on Claude's work, and details of their projects. A note can include content from a document Claude read. Each note holds its file name, its text, the user's ID, and the time it was last changed | One user |
 | `claude-office-inflight` | Crash-detection records. There is one record for each add-in pane that is running a tool call. It holds a random ID for the pane, the conversation's ID, the tool's name, the Office app and its version, the start time, and, in Excel, Word, and PowerPoint, the document's file path or URL if it had one when the add-in opened. When the add-in opens and finds a record from a call that began more than 10 minutes earlier, which usually means Office or the add-in closed during the call, it sends a usage event for that record and deletes it. The event carries the pane's and the conversation's IDs, the Office app and its version, the time from the call's start until the record was found, and the tool's name, with a connector's tool reported only as a connector tool. It does not carry the document's path. [Data retention](#data-retention) gives when each record is deleted | The device profile, not the individual user |
 | `claude-office-snipped-results` | Parts of the current conversation that were moved out of Claude's working context, which can include document content. A saved conversation keeps its own copy in `claude-chat-history`. [Data retention](#data-retention) gives when this store is emptied | The device profile, not the individual user |
-| Local storage | Settings, onboarding and terms flags, the active sign-in profile, and file identifiers for two markers: a file where the user started a new chat, kept until a message is sent or a saved conversation is opened there, and a file whose last conversation the pane is reopening, kept until it shows. Where sensitivity label checks are on for your organization, also the IDs of the Microsoft Entra tenants linked to it, the IDs of the labels it blocks, and when the add-in last checked them | The browser profile |
+| Local storage | Settings, onboarding and terms flags, the active sign-in profile, a per-installation identifier and a one-way hash of the user's Entra ID object ID, either of which [chat history can be keyed to](#what-chat-history-is-keyed-to), and file identifiers for two markers: a file where the user started a new chat, kept until a message is sent or a saved conversation is opened there, and a file whose last conversation the pane is reopening, kept until it shows. Where sensitivity label checks are on for your organization, also the IDs of the Microsoft Entra tenants linked to it, the IDs of the labels it blocks, and when the add-in last checked them | The browser profile |
 
 Conversations, memory notes, and the Outlook writing style guide are scoped to
 the individual user. Uploaded skills, connector registrations, crash-detection
@@ -266,16 +266,24 @@ usage events include it, as described in
 [What leaves the device](#what-leaves-the-device).
 
 Office builds without support for nested app authentication cannot supply the
-Entra ID sign-in the add-in reads. On those builds Claude for M365 falls back to
-a per-installation identifier. Conversations still persist on that device; they
-are tied to the installation rather than to the directory account.
+Entra ID sign-in the add-in reads, and other builds sometimes fail to supply
+it. When Office fails, the add-in uses the hash it saved in local storage the
+last time Office supplied the sign-in. If Office has not supplied it since that
+local storage was created, Claude for M365 falls back to a per-installation
+identifier, also kept in local storage. It is the same random device identifier
+that model requests, feature-flag requests, and usage events carry.
+
+Conversations saved under that identifier stay on that device but belong to
+the installation, not to the directory account. Once Office supplies the
+sign-in, the add-in stops listing them. They remain on disk, and the add-in
+does not move them to the Entra ID sign-in.
 
 The table below gives the result for each case.
 
 | Situation | Result |
 | - | - |
 | A user signs out of Claude and signs back in | In Excel, PowerPoint, and Word, the same conversations. Signing out does not change the identity. Outlook conversations in the same storage are deleted. See [Outlook data deleted when a sign-in ends](#outlook-data-deleted-when-a-sign-in-ends) |
-| A different person signs in to Office on that device | They see their own conversations, not the previous user's. On Office builds that fall back to a per-installation identifier, both people resolve to the same identity and share one list |
+| A different person signs in to Office on that device | They see their own conversations, not the previous user's. Where Office doesn't supply the Entra ID sign-in, both people can resolve to the same identity and share one list |
 | The same person opens the add-in on a second device | No conversations. Storage is per device and does not sync |
 | A user's organization changes, such as joining or leaving a team plan | Earlier conversations stop appearing. They remain on disk under the previous organization |
 | A deployment moves between a Claude account sign-in and a third-party platform, in either direction, other than the move in the next row | Earlier conversations stop appearing. They remain on disk under the previous identity, and the add-in has no path to reach them |
@@ -303,7 +311,7 @@ the table.
 | Store | Retention |
 | - | - |
 | `claude-chat-history` | The 50 most recent conversations per user, per organization, per Office app. Older conversations are deleted automatically |
-| Any store | When the browser profile runs out of storage quota, the oldest conversations are deleted to make room |
+| Any store | When the browser profile runs out of storage quota, the oldest conversations are deleted to make room. In Office on macOS and in Safari, none are deleted this way: a conversation that no longer fits stops being saved, so messages after its last save are not kept |
 | `claude-memory` | A note is kept until it is deleted or the browser profile is wiped. Claude can delete a note, for example when the user asks it to forget something. When Claude saves a note, the chat shows a notice with an Undo button, which removes the note or restores its earlier text. There is no setting to view or delete notes, and deleting saved conversations does not delete notes |
 | `claude-office-inflight` | Each record is deleted when its tool call ends, or when the user stops Claude, starts a new chat, or opens a saved conversation. It is also deleted while Claude waits for the user to answer a question or approve an action, and written again afterwards. If Office or the add-in closes or reloads during the call, the record is deleted the next time a Claude for M365 add-in that uses the same store opens, once more than 10 minutes have passed since the call began |
 | `claude-office-snipped-results` | Emptied when the user starts a new chat or deletes all chats. Replaced with a saved conversation's parts when a saved conversation is opened. Content left when the add-in closes stays until Claude next moves content out of its working context or asks for moved content back, a saved conversation is opened, or a new chat starts |
@@ -458,36 +466,76 @@ You can block the Sentry host listed in the
 After the September and October 2026 Microsoft 365 updates for Windows,
 Version 2608 and 2609, Office can open the Claude add-in on a new, empty
 storage folder. The add-in then shows its first-run screens and no longer
-lists earlier chat history or uploaded skills. Nothing is deleted: the earlier
-data stays on the device in the folder Office used before, but the add-in
-can't reach it and support can't restore it into the add-in. Anthropic is
-working with Microsoft on this behavior. In the meantime, these are the best
-options:
+lists earlier chat history or uploaded skills. The Instructions field in
+Settings is empty too, and in Outlook so is the Writing style field. Nothing is
+deleted: the earlier data stays on the device in the folder Office used before,
+but the add-in can't reach it and support can't restore it into the add-in.
+Anthropic is working with Microsoft on this behavior. In the meantime, these
+are the best options:
 
 * Don't clear the Office add-in cache. Clearing it deletes the earlier data.
 * Save uploaded skills you rely on to your Claude account: in the **Skills**
   menu, hover over a skill you uploaded and click the cloud icon, **Save to
-  claude.ai**. Keep any conversation you need with **⋮ > Download Transcript**.
+  claude.ai**. The icon appears only when the add-in connects to claude.ai
+  with a Claude account. In third-party platform deployments, including those
+  managed from the Enterprise Admin Console, and in Claude for Government,
+  there is no cloud icon, so keep the original file of each skill you upload.
+* Keep any conversation you need with **⋮ > Download Transcript**.
+* Keep a copy of your Instructions in a document, so that you can enter them
+  again after an update empties them. Each Office app keeps its own: in each
+  app you use, open **⋮ > Settings** and copy the text under **Instructions**.
+  In Outlook, also copy the text under **Writing style**.
 * Ask your IT team to restore the earlier store with the steps below.
 
 ### Restore the earlier store on Windows
 
 These steps are for IT administrators, run on the affected PC in a PowerShell
-session signed in as the user. They copy rather than move and delete nothing,
-so each one can be undone. The add-in reads one store at a time, so while the
-earlier store is in place, chats created since the update don't appear.
+session signed in as the user. They copy rather than move, and they leave the
+earlier store's own folders unchanged. They rename the current store's folders
+rather than replace them, so the swap can be undone. Undoing the swap deletes
+the copies and anything the user created in them, as the last step describes.
+The add-in reads one store at a time, so while the earlier store is in
+place, chats created since the update don't appear.
+
+The steps restore only the add-in's IndexedDB databases: chat history, uploaded
+skills, and the other databases listed in
+[What Claude for M365 stores](#what-claude-for-m365-stores). They do not
+restore settings, which the add-in keeps in local storage. Settings include the
+text in the Instructions field and, in Outlook, the Writing style field. The
+steps leave the current local storage as it is, so settings entered since the
+update stay, and the user enters earlier ones again, from a copy if they kept
+one.
+
+In a third-party platform deployment without a Claude account sign-in, earlier
+conversations can stay unlisted after the swap, for one of two reasons:
+
+* They were saved under a per-installation identifier, which
+  [What chat history is keyed to](#what-chat-history-is-keyed-to) describes. The
+  update gave the add-in a new local storage with a new identifier, so these
+  conversations stay on disk but the add-in doesn't list them.
+* They were saved under the Entra ID sign-in, and Office has not supplied the
+  sign-in since the new local storage was created. The add-in lists them once
+  Office supplies it. An Office build without nested app authentication never
+  does, as [What chat history is keyed to](#what-chat-history-is-keyed-to)
+  describes.
+
+Leave the current Local Storage folder in place, and don't copy the earlier one
+over it. Local storage is one database for the whole browser profile, so the
+earlier folder also holds the earlier sign-in, if there was one, and the data
+of every other address that uses the profile.
 
 **1. Back up and list the stores**
 
 Close every Office app, including Outlook, and run the export script from
 [Export a user's data before a device is rebuilt](#export-a-user%E2%80%99s-data-before-a-device-is-rebuilt)
-with an output folder outside the Office folder. Then list every Claude
-store under `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef\webview2` with its
-size and most recent write:
+with an output folder outside the Office folder. Then list every folder
+under `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef\webview2` whose name
+starts with `https_pivot.claude.ai_0`, with its size and most recent
+write:
 
 ```powershell theme={null}
 Get-ChildItem -Recurse -Depth 8 -Directory -Force "$env:LOCALAPPDATA\Microsoft\Office\16.0\Wef\webview2" |
-  Where-Object Name -eq 'https_pivot.claude.ai_0.indexeddb.leveldb' |
+  Where-Object Name -like 'https_pivot.claude.ai_0*' |
   ForEach-Object {
     $files = Get-ChildItem -Recurse -File -Force $_.FullName
     $newest = ($files | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
@@ -495,8 +543,20 @@ Get-ChildItem -Recurse -Depth 8 -Directory -Force "$env:LOCALAPPDATA\Microsoft\O
   }
 ```
 
-The earlier store is the one last written just before the history stopped
-appearing.
+A store in the older format is a pair of folders whose names end in
+`.indexeddb.leveldb` and `.indexeddb.blob`. The WebView2 runtime may
+instead keep a store in the newer format: one folder named exactly
+`https_pivot.claude.ai_0` inside an `IndexedDB` folder. The export script
+copies only stores in the older format. Before you open any Office app,
+copy each folder of that exact name, with everything in it, into a new
+folder of its own inside the output folder.
+
+The listing also shows `.blob` folders, and names that end in `.bak` if
+these steps were run before. Compare the `.indexeddb.leveldb` folders and
+any folders named exactly `https_pivot.claude.ai_0`: the earlier store is
+the one last written just before the history stopped appearing. If it is
+a folder named exactly `https_pivot.claude.ai_0`, these steps can't
+restore it, so stop here.
 
 **2. Find the folder Office uses now**
 
@@ -510,20 +570,54 @@ Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" |
 ```
 
 The `--user-data-dir` value in the output is the folder in use. Its store
-is the `Default\IndexedDB\https_pivot.claude.ai_0.indexeddb.leveldb`
-folder inside it, with attachments in the matching
-`https_pivot.claude.ai_0.indexeddb.blob` folder.
+is in the `Default\IndexedDB` folder inside it. A store in the older format
+is the `https_pivot.claude.ai_0.indexeddb.leveldb` folder, with attachments
+in the matching `https_pivot.claude.ai_0.indexeddb.blob` folder. A store in
+the newer format is the folder named exactly `https_pivot.claude.ai_0`.
 
 **3. Swap in the earlier store**
 
-Close every Office app again. In that `Default\IndexedDB` folder, rename
-the current `.leveldb` and `.blob` folders by adding `.bak` to each name,
-then copy the earlier store's `.leveldb` and `.blob` folders in under their
-original names. Open the Office app and the Claude pane: the earlier chats
-and skills appear. Have the user save skills to claude.ai and download the
-transcripts they need right away, because Office can change the folder
-again after a later update. To undo, close every Office app, delete the
-copied folders, and remove `.bak` from the renamed ones.
+Close every Office app again. In that `Default\IndexedDB` folder, check
+that no name ends in `.bak`. If one does, folders from an earlier swap are
+still there: stop, and don't rename or copy anything.
+
+Then add `.bak` to the name of each of these folders that is there:
+
+* `https_pivot.claude.ai_0.indexeddb.leveldb`
+* `https_pivot.claude.ai_0.indexeddb.blob`
+* `https_pivot.claude.ai_0`
+
+The last one holds a store in the newer format. If you copy the earlier
+store's folders in beside it, the WebView2 runtime can delete that store
+the next time the Claude pane opens. Check that each rename worked before
+you copy anything in. If one fails, remove `.bak` from the folders you
+renamed in this step, and stop.
+
+Then copy the earlier store's `.leveldb` and `.blob` folders in under
+their original names.
+
+Open the Office app and the Claude pane: the earlier skills
+appear, and so do the earlier chats, except those saved under a
+per-installation identifier. Have the user download the transcripts they
+need right away and, where the **Skills** menu offers **Save to
+claude.ai**, save each uploaded skill there, because Office can change the
+folder again after a later update.
+
+While the swap is in place, the copied folders hold the earlier chats and
+skills and everything the user creates from then on, and the renamed
+folders hold the chats and skills created between the update and the swap.
+
+Undoing the swap permanently deletes the chats the user started or
+continued while the earlier store was in place, so have them download those
+transcripts first. It also takes the earlier skills out of the add-in
+again, except those saved to claude.ai. Where the menu doesn't offer
+**Save to claude.ai**, the user can upload each skill's original file again
+with **Upload skill**, unless your organization turns off skill uploads,
+such as with `skills.authoring` in
+[`disabled_features`](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)
+or on the Enterprise Admin Console's Office Agents page.
+To undo, close every Office app and delete the copied folders. Check that
+they are gone, then remove `.bak` from the renamed ones.
 
 ## Export a user's data before a device is rebuilt
 

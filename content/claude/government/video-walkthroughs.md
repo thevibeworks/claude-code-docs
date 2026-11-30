@@ -98,33 +98,31 @@ Video: Verify your domain and connect single sign-on (2 min 24 s). Narrated with
 
 Adding a sign-in routing rule that places new people in the right organization, adding an organization, and giving it seats. To send people to an organization by group, use a [provisioning rule](https://claude.com/docs/government/tenant-admin/identity-and-access.md#provisioning-rules-scim) rather than the identity provider group rule shown in the video. Read more: [Routing rules](https://claude.com/docs/government/tenant-admin/identity-and-access.md#routing-rules).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/d46BidiFWN3QbVN7/images/government/videos/admin-03-organizations-seats-and-routing-rules-v4.mp4?fit=max&auto=format&n=d46BidiFWN3QbVN7&q=85&s=c9ee48412b91721abcb7c1f70f538794" aria-label="Video walkthrough: Organizations, seats, and routing rules" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/ALIiYrHK3K6PXot5/images/government/videos/admin-03-organizations-seats-and-routing-rules-v5.mp4?fit=max&auto=format&n=ALIiYrHK3K6PXot5&q=85&s=485d6c0e7ba5aa161b8448cc5a7fe75a" aria-label="Video walkthrough: Organizations, seats, and routing rules" />
 
-Video: Organizations, seats, and routing rules (2 min 14 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Organizations, seats, and routing rules (1 min 37 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Routing rules decide which organization each person lands in. Organizations hold users, seats, and settings, and their seats come from a billing account.
+> Routing rules decide which organization people land in. Organizations hold users, seats, and settings.
 >
 > Marcus, a tenant administrator, signs in and opens the tenant view from the footer.
 >
-> A new colleague, Rosa, tries to sign in. No routing rule covers Rosa yet, so the page says Almost there. The attempt is recorded for tenant administrators.
+> A new colleague, Rosa, tries to sign in. No routing rule covers Rosa yet, so the page says Almost there.
 >
-> On Identity and access, Rejected sign-ins lists the attempt. Select Test in preview to check whether any rule covers Rosa.
+> On Identity and access, the attempt is listed under Rejected sign-ins. Select Test in preview. The preview shows that no rule matches Rosa yet.
 >
-> The preview says refused at sign-in, because no rule matches Rosa yet.
+> Under Sign-in routing, add the first rule. Choose who it covers and which organization they go to, then select Add rule. Rules run top to bottom, and the first match wins.
 >
-> Under Sign-in routing, add the first rule. Set If to Anyone with email domain, and choose example.gov. Set Then place in to Operations Bureau, and select Add rule. Rules run top to bottom, and the first match wins.
+> Run the preview again. The new rule for Operations Bureau now matches.
 >
-> Run the preview again. Rosa would now be placed in Operations Bureau.
+> Rosa signs in again and lands in Operations Bureau.
 >
-> Rosa selects Try again and signs in once more. Rosa lands in Operations Bureau and gets a seat, because one was free.
+> On Organizations, expand Add organization. Fill in the form, here for Research Office, and choose its billing account. Then select Add.
 >
-> On Organizations, expand Add organization. Enter a name and the Primary Owner's email, choose the billing account, then select Add. The owner does not automatically become a tenant administrator.
+> On Seats, Marcus gives Research Office seats from the billing account's pool, then selects Save.
 >
-> On Seats, the billing account shows its pool and the organizations it funds. Give Research Office seats and select Save. Its first seats also seat its Primary Owner, and the setup banner clears.
->
-> Each person belongs to exactly one organization.
+> Research Office also needs a routing rule. To route people by group, use directory sync, which has its own video.
 
 ### Directory sync (SCIM) and group mappings
 
@@ -186,33 +184,29 @@ Video: Organization owners: users, seat tiers, and Readiness (1 min 48 s). Narra
 
 Editing settings on the **Config** page for an organization or for one directory group, turning on web search, reviewing the session idle timeout, and locking a value for every organization from the tenant. Read more: [How Config works](https://claude.com/docs/government/config/overview.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/HBmvSEDkHlDYEkJ_/images/government/videos/admin-06-config-essentials-v5.mp4?fit=max&auto=format&n=HBmvSEDkHlDYEkJ_&q=85&s=cf0bb864c7d3bd2ce18623170c2e25ec" aria-label="Video walkthrough: Config essentials" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/YQUHuj-56F30sIiP/images/government/videos/admin-06-config-essentials-v6.mp4?fit=max&auto=format&n=YQUHuj-56F30sIiP&q=85&s=ae7694288fd024d5c5842a1dd827f420" aria-label="Video walkthrough: Config essentials" />
 
-Video: Config essentials (2 min 23 s). Narrated with an AI-generated voice, with on-screen captions.
-
-> [!NOTE]
->
-> This video gives 24 hours as the default [**Session idle timeout**](https://claude.com/docs/government/config/settings.md#session-idle-timeout). The default is now 12 hours.
+Video: Config essentials (1 min 44 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Config sets product behavior for the people you manage. The tenant and each organization share the same page, and each level starts from the one above it.
+> Config sets product behavior for the people you manage. The tenant and each organization have the same page, and each level starts from the one above it.
 >
-> In the admin view, open Config under Settings. Settings are grouped on the left, and the scope bar at the top shows which level you are editing.
+> In the admin view, open Config under Settings. The scope bar at the top shows which level you are editing.
 >
-> Product availability has a switch for each product and feature. Chat, Cowork, and Code in Claude Desktop are on by default. Here the organization turns Code in Claude Desktop off and saves.
+> Product availability decides which products and features members get. Here the organization turns Code in Claude Desktop off and saves.
 >
-> To treat one directory group differently, choose it in the scope bar. The same editor appears for that group, and Code in Claude Desktop is turned back on for its members, unless a higher-priority group has settings for them.
+> To treat one directory group differently, choose it in the scope bar. Here the organization turns Code in Claude Desktop back on for that group and saves. Then choose the organization again in the scope bar.
 >
-> Under Integrations, Web search is off by default. Turning it on asks you to acknowledge how search works. Require approval for each search stays on, so members approve every search.
+> Under Integrations, Web search is off by default. Turn it on and save, then acknowledge how search works. Require approval for each search stays on, so members approve every search.
 >
-> Under Sessions and access, Session idle timeout signs out inactive members after 24 hours by default. Lower levels can only shorten it.
+> Under Sessions and access, Session idle timeout signs out inactive members. Lower levels can only shorten it.
 >
-> In the tenant view, open the same page and set the Claude Desktop banner for everyone. Choose Must use this value, open Preview impact, then save. Every organization now uses this value.
+> A tenant administrator can lock a value for everyone. In the tenant view, open Config. Under Appearance, turn on the Claude Desktop banner and enter its text. Choose Must use this value, then save.
 >
-> Back in the organization's Config, the banner shows Locked by your tenant and cannot be changed there.
+> Back in the organization's Config, the banner is locked and cannot be changed there.
 >
-> You do not need to push anything. Claude Desktop checks for changes at launch and about every 10 minutes while it runs, or every 30 minutes on older versions.
+> You do not need to push anything. Claude Desktop checks for changes at launch and while it runs, and asks members to restart when a change needs it.
 
 ### Connectors and plugins
 
@@ -292,28 +286,24 @@ Video: Deploy to your fleet (1 min 32 s). Narrated with an AI-generated voice, w
 
 ### Verify a managed device and spot common failures
 
-What a correctly managed device shows, and the usual causes of an empty model picker, a claude.ai sign-in screen, a repeated settings prompt, and an expired session. Read more: [Confirm it worked](https://claude.com/docs/government/deploy-desktop/configure.md#confirm-it-worked) and [Troubleshooting](https://claude.com/docs/government/deploy-desktop/configure.md#troubleshooting).
+What a correctly managed device shows, and the usual causes of an empty model picker, a missing organization sign-in, a repeated settings prompt, a blocked Microsoft sign-in, and an expired session. Read more: [Confirm it worked](https://claude.com/docs/government/deploy-desktop/configure.md#confirm-it-worked) and [Troubleshooting](https://claude.com/docs/government/deploy-desktop/configure.md#troubleshooting).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/f0r7JXkdrdWXuNu4/images/government/videos/admin-10-verify-a-managed-device-and-spot-common-failures-v2.mp4?fit=max&auto=format&n=f0r7JXkdrdWXuNu4&q=85&s=03c3b66f877fa1a3e80ce7a23b1176e8" aria-label="Video walkthrough: Verify a managed device and spot common failures" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/ALIiYrHK3K6PXot5/images/government/videos/admin-10-verify-a-managed-device-and-spot-common-failures-v3.mp4?fit=max&auto=format&n=ALIiYrHK3K6PXot5&q=85&s=0171bb3842c6b6760f7553fb757b4420" aria-label="Video walkthrough: Verify a managed device and spot common failures" />
 
-Video: Verify a managed device and spot common failures (1 min 40 s). Narrated with an AI-generated voice, with on-screen captions.
-
-> [!NOTE]
->
-> This video gives 24 hours as the default [**Session idle timeout**](https://claude.com/docs/government/config/settings.md#session-idle-timeout). The default is now 12 hours.
+Video: Verify a managed device and spot common failures (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> On a managed device, the sign-in screen offers only Sign in with your organization, and the configuration window is read-only. Under Help, Troubleshooting, Generate Diagnostic Report saves a report that shows what the app read.
+> On a managed device, check that the sign-in screen offers Sign in with your organization and hides the claude.ai option. A diagnostic report, from the Help menu, shows the configuration that the app loaded.
 >
-> Sign in as a test user with a seat tier. Chat should work, the picker should list that user's models, and your Config page banner should appear in the app.
+> Sign in as a test user with a seat tier. Send a message. Claude should reply, the model picker should list that user's models, and any banner you set on the Config page should appear.
 >
-> If the picker is empty, nothing is wrong with the device. Most often the user has no seat tier, and an organization owner assigns one on the Users page.
+> If the picker is empty, nothing is wrong with the device's configuration. Have an organization owner check the user's seat tier and its models. Then restart Claude Desktop.
 >
-> Only the claude.ai sign-in means the configuration did not reach the app. Check delivery and the diagnostic report, then quit and reopen.
+> If Sign in with your organization is missing, the configuration did not reach the app. Confirm delivery in your management console, check the diagnostic report, fix what you find, then fully quit and reopen the app.
 >
-> A prompt to apply settings at every launch means the address was set per user. Have the user check the address and select Allow, and deliver it machine-wide to stop the prompt.
+> If the app asks to apply settings at every launch, have the user check the Gateway base URL and select Allow only if it is on your Claude for Government host. To stop the prompt across your fleet, deliver the bootstrap address machine-wide.
 >
-> A Microsoft page saying you cannot access this right now comes from a Conditional Access policy, which your identity team resolves. Nothing in the app changes it.
+> If sign-in stops at a Microsoft page titled You cannot access this right now, a Conditional Access policy blocked it. Your identity team resolves that. Nothing in the app or the portal changes it.
 >
-> On current app versions, Your session has expired with Sign in again is expected after the idle timeout your tenant sets, 24 hours by default. Signing in again reconnects the app. Older versions may call it a configuration sync issue, so update them.
+> If the app says Your session has expired, that is expected after the idle timeout your tenant sets. Signing in again reconnects the app.

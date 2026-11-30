@@ -60,6 +60,8 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
   </Tab>
 </Tabs>
 
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+
 Check the installation:
 
 ```bash

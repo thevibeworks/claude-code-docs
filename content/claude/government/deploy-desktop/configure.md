@@ -202,9 +202,9 @@ On Linux, apt installs Claude Desktop updates, and the app does not download or 
 
 ## Confirm it worked
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/f0r7JXkdrdWXuNu4/images/government/videos/admin-10-verify-a-managed-device-and-spot-common-failures-v2.mp4?fit=max&auto=format&n=f0r7JXkdrdWXuNu4&q=85&s=03c3b66f877fa1a3e80ce7a23b1176e8" aria-label="Video walkthrough: Verify a managed device and spot common failures" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/ALIiYrHK3K6PXot5/images/government/videos/admin-10-verify-a-managed-device-and-spot-common-failures-v3.mp4?fit=max&auto=format&n=ALIiYrHK3K6PXot5&q=85&s=0171bb3842c6b6760f7553fb757b4420" aria-label="Video walkthrough: Verify a managed device and spot common failures" />
 
-Video: Verify a managed device and spot common failures (1 min 40 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Verify a managed device and spot common failures (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 
 [Transcript](https://claude.com/docs/government/video-walkthroughs.md#verify-a-managed-device-and-spot-common-failures)
 

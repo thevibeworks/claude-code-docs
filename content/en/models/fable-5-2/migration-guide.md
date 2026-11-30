@@ -361,14 +361,17 @@ model = "claude-fable-5-2"  # After
 
 ## Migrating to Claude Fable 5.2 from Claude Opus 4.8 or earlier
 
-First work through [Migrating to Claude Fable 5.2 from Claude Opus 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2), with `claude-opus-4-8` as the model ID you replace. That section applies to code on Claude Opus 4.8 as written, because Claude Opus 4.8, like Claude Opus 5:
+Read this section to the end. Then, work through [Migrating to Claude Fable 5.2 from Claude Opus 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2) with `claude-opus-4-8` as the model ID you replace. Where the two sections differ, follow this one.
 
-* Accepts `thinking: {type: "disabled"}`, forced tool choice, the `computer_20251124` tool, and fast mode, which is [deprecated on Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/fast-mode).
-* Returns the text between tool calls as `text` blocks.
-* Is available under legacy zero data retention (Legacy ZDR) arrangements.
-* Costs $5 USD per million input tokens and $25 USD per million output tokens, with prompt cache reads at $0.50 USD.
+The Claude Opus 5 section applies to code on Claude Opus 4.8 because the two models share these traits:
 
-This section adds the differences that the Claude Opus 5 section doesn’t cover.
+* **Request parameters:** Both accept `thinking: {type: "disabled"}`, forced tool choice, and the `computer_20251124` tool.
+* **Fast mode:** Both support fast mode, which is [deprecated on Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability).
+* **Text between tool calls:** Both return the text between tool calls as `text` blocks.
+* **Data retention:** Both are available under legacy zero data retention (Legacy ZDR) arrangements.
+* **Pricing:** Both cost $5 USD per million input tokens and $25 USD per million output tokens. Prompt cache reads cost $0.50 USD per million tokens.
+
+The rest of this section covers what else changes when you move from Claude Opus 4.8. It also gives the extra steps for earlier models.
 
 ### What changes
 
@@ -384,7 +387,7 @@ If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opu
 
 ### Migration checklist
 
-* Work through the [Claude Opus 5 checklist](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migration-checklist-fable-5-2-from-opus-5), with `claude-opus-4-8` as the model ID you replace.
+* Work through the [Claude Opus 5 checklist](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migration-checklist-fable-5-2-from-opus-5) with `claude-opus-4-8` as the model ID you replace.
 * Review workloads that ran without a `thinking` field. On Claude Fable 5.2 they run with thinking, so revisit `max_tokens`, lower `effort` where you want less thinking, and select content blocks by `type`.
 * Check that any code that parses the `thinking` field treats it as display text only. Set `thinking.display` to `"summarized"` to receive readable summaries.
 * Review prompts near the caching minimum: prompts of 512 tokens or more can create cache entries.

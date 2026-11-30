@@ -2339,6 +2339,67 @@ The `iterations` array shows usage for each sampling iteration. When compaction 
 
 When using server tools (such as web search), the compaction trigger is checked at the start of each sampling iteration. Compaction might occur multiple times within a single request depending on your trigger threshold and the amount of output generated.
 
+### Message threads
+
+A [message thread](https://platform.claude.com/docs/en/build-with-claude/message-threads) accepts the `compact_20260112` edit in one form: `pause_after_compaction` set to `true` and no `instructions`. You can set `trigger`. This form is available on the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry. Any other form returns a 400 error.
+
+A thread is append-only, so you can’t replace its earlier turns with a summary. The API doesn’t store the response that contains the `compaction` block, so you can’t append that response and continue the thread. Instead, start a new thread from the summary. For create requests, continue requests, and replay, see [How message threads work](https://platform.claude.com/docs/en/build-with-claude/message-threads#how-message-threads-work).
+
+Follow these steps:
+
+1. Send the edit and the beta headers `message-threads-2026-08-12` and `compact-2026-01-12` on every request of the thread, starting with the create request. They are fixed fields, so keep them the same, `trigger` included (see [What to send on each request](https://platform.claude.com/docs/en/build-with-claude/message-threads#what-to-send)). Below the trigger, the thread works as usual.
+2. Look for a `compaction` block in each response. When the input tokens reach the trigger, the API writes the summary and stops. The response contains a `compaction` block, and `stop_reason` is `"compaction"`. It might contain other blocks too, for example those of server tools. The API doesn’t store this response or the request’s messages, so a continue request from this response’s `id` returns a 404 error.
+3. Check the block’s `content`. If it is `null`, there is no summary. Stop here and see [When a thread gets no summary](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
+4. Send a create request with `system`, `tools`, the edit (still with `pause_after_compaction` set to `true`), and the same beta headers. Make its first message an `assistant` message that contains only the `compaction` block. Leave out the other blocks of that response and every message from before the block. The summary covers the whole conversation, including the new messages of the request that reached the trigger, such as your `tool_result` blocks. You don’t need to send those messages again.
+5. Continue the new thread from its first response `id`. Your copy of the conversation now starts at the `assistant` message that contains the block: replay from there after a 404 error.
+
+The following example shows the body of the create request in step 4:
+
+```json
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 1024,
+  "cache_control": { "type": "ephemeral" },
+  "system": "You are a support agent for Acme. Keep replies short.",
+  "thread": { "type": "create" },
+  "context_management": {
+    "edits": [{ "type": "compact_20260112", "pause_after_compaction": true }]
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "compaction",
+          "content": "Summary of the conversation: the user asked about a late order. The agent confirmed that it shipped on Monday. The user then asked how long standard shipping usually takes."
+        }
+      ]
+    }
+  ]
+}
+```
+
+You can also keep recent turns word for word: add them as messages after that `assistant` message, and end with a `user` message. On the models named in [What to send on each request](https://platform.claude.com/docs/en/build-with-claude/message-threads#what-to-send), leave the `thinking` and `redacted_thinking` blocks out of the turns that you add.
+
+These limits apply:
+
+* Put the block in an `assistant` message, with no messages before it, and don’t end the request with an `assistant` message that contains anything besides the block. Otherwise, the API might serve the request but not store it, and the next continue request returns a 404 error.
+* Don’t send the `task-budgets-2026-03-13` beta header for [task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) on a thread that uses this edit. With that header, the block might contain a value in `encrypted_content`, and the API serves but doesn’t store a create request with such a block. If you need task budgets, send the conversation without `thread`.
+* Send the edit on every request that contains a `compaction` block. Without it, the request returns a 400 error.
+* Use a model that supports threshold compaction. Claude Opus 4.5, Claude Sonnet 4.5, and Claude Haiku 4.5 don’t, and a request with the edit returns a 400 error on them. See [API support for threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#availability-feature-support).
+
+#### When a thread gets no summary
+
+The API stops at the trigger even if it writes no summary. The block’s `content` is then `null`, and `stop_reason` is `"compaction"`, or `"refusal"` if safeguards blocked the summary. So look for the block, and don’t test `stop_reason` alone. The API stored nothing from the request that reached the trigger, so [After a refusal](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-a-refusal) doesn’t apply.
+
+Don’t start a thread from a block whose `content` is `null`. The API ignores such a block and returns no error, so the new thread holds none of the conversation. With the `compact-2026-09-04` beta header, the request returns a 400 error instead.
+
+Do one of the following:
+
+* Send the same request again. For a continue request, keep the same `previous_message_id`. The API makes another summary call, which might fail again, for example when the request has `tools` (see [Current limitations](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#current-limitations)). If `stop_reason` is `"refusal"`, the same request might be refused again, so prefer the other two options.
+* Write your own summary (see [Compact a conversation](https://platform.claude.com/docs/en/build-with-claude/message-threads#compaction)).
+* Send the full conversation without `thread`. That request accepts `instructions`.
+
 ### Token counting
 
 The token counting endpoint (`/v1/messages/count_tokens`) applies existing `compaction` blocks in your prompt but does not trigger new compactions. Use it to check your effective token count after previous compactions:
@@ -3477,6 +3538,8 @@ Here’s an example that uses `pause_after_compaction` to preserve the prior exc
   ```text wrap
   Summarize the transcript inside <summary></summary> tags. Include relevant information in the summary for continuing the task in the next context window. Do not call any tools while writing this summary; respond with text only.
   ```
+
+  A [message thread](https://platform.claude.com/docs/en/build-with-claude/message-threads) doesn’t accept `instructions`. For threads, see [When a thread gets no summary](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
 
 ## Next steps
 

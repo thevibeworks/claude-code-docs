@@ -76,9 +76,9 @@ A profile is a named configuration file that the SDK and the `ant` CLI both read
 
 The SDK locates the configuration directory in this order:
 
-1. `$ANTHROPIC_CONFIG_DIR`
-2. `~/.config/anthropic` on Linux and macOS
-3. `%APPDATA%\Anthropic` on Windows
+1. `$ANTHROPIC_CONFIG_DIR`.
+2. `~/.config/anthropic` on Linux and macOS.
+3. `%APPDATA%\Anthropic` on Windows.
 
 ### Active profile
 
@@ -95,7 +95,7 @@ Claude Code and the Claude Agent SDK honor this same resolution order, so a fede
 | Path | Contents | Sensitivity |
 | ----- | ----- | ----- |
 | `<config_dir>/configs/<profile>.json` | `version`, the `authentication` block, `organization_id`, `workspace_id`, and `base_url`. | Non-secret. Safe to commit or build into an image. |
-| `<config_dir>/credentials/<profile>.json` | `version`, the cached `access_token`, `expires_at`, and (for interactive login) `refresh_token`. | Secret. The SDK writes this file with mode `0600`. |
+| `<config_dir>/credentials/<profile>.json` | `version`, the cached `access_token`, `expires_at`, and (for interactive sign-in) `refresh_token`. | Secret. The SDK writes this file with mode `0600`. |
 
 Both the config file and the credentials file carry a top-level string `version` field in `major.minor` format, such as `"1.0"`. The SDK writes this field automatically. If you omit it when authoring a config by hand, the SDK treats the file as the current version.
 

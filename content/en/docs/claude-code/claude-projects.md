@@ -400,9 +400,11 @@ Settings save as you change them; a text field you're editing, such as the goal 
 
 **Pause** is in **Project settings > Advanced**. **Archive** and **Delete** are at the bottom of **General**:
 
-* **Pause**: stops everything at once. Every running thread and the conversation are interrupted, no new threads start, scheduled tasks don't run, and the project doesn't accept messages until you resume it. Click **Resume** in the same place or on the banner above the project's message box; a paused thread continues when you send it a message after that.
-* **Archive**: hides the project from the sidebar and archives its threads, which stops any thread that was running or watching a pull request. Scheduled tasks in the project don't run while it's archived. To bring the project back, open it from the Projects page and click **Unarchive**. Its threads stay archived until you unarchive them individually from the session list.
+* **Pause**: interrupts the project conversation and every running cloud thread, and blocks new threads, scheduled task runs, and messages until you resume it. Click **Resume** in the same place or on the banner that replaces the project's message box; a paused thread continues when you send it a message after that.
+* **Archive**: hides the project from the sidebar and archives its cloud threads, which stops any that were running or watching a pull request. Scheduled tasks in the project don't run while it's archived. To bring the project back, open it from the Projects page and click **Unarchive**, then tell Claude in the project conversation which work to pick up.
 * **Delete**: permanently removes the project along with its threads, its memory, and its files, and turns off the project's scheduled tasks. This can't be undone. Branches and pull requests the threads pushed to GitHub aren't affected.
+
+After you pause or archive the project, a [thread on your computer](#run-a-thread-on-your-own-computer) keeps running. To stop that thread, click the laptop icon in its header and select **Disconnect**.
 
 ## Usage and cost
 
@@ -418,7 +420,7 @@ A project uses your limits faster than a single session does, and on a Pro plan 
 * **The conversation**: Claude uses tokens of its own reading what threads report and deciding what to do next.
 * **Threads watching a pull request**: an idle thread wakes up and uses your plan again when CI fails or a review comment arrives on its pull request. To stop that, ask in the thread for it to stop watching the pull request.
 
-A project with no running threads, no watched pull requests, and no new messages doesn't use your plan while it sits idle, and neither does an archived project.
+An idle project uses your plan only when something wakes it, such as a scheduled task, a watched pull request, or a thread [waiting on a limit](#usage-limit-reached).
 
 ### See and reduce a project's usage
 

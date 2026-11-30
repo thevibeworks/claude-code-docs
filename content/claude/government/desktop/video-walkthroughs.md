@@ -106,24 +106,24 @@ Video: Connectors, plugins, and skills from your agency (2 min). Narrated with a
 
 The **Account**, **Usage**, and **Sessions** pages, signing in again after an idle timeout, the diagnostic report, and who to ask for what. Read more: [Your account](https://claude.com/docs/government/account/overview.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/gRdviWIlfWMOOdqO/images/government/videos/user-05-your-account-usage-limits-and-getting-help-v3.mp4?fit=max&auto=format&n=gRdviWIlfWMOOdqO&q=85&s=51cbb68408f3ca928c1c4266f54b313f" aria-label="Video walkthrough: Your account, usage limits, and getting help" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/YDtHc5-l5SyaZ87y/images/government/videos/user-05-your-account-usage-limits-and-getting-help-v4.mp4?fit=max&auto=format&n=YDtHc5-l5SyaZ87y&q=85&s=958cd63c3c91a3e7b3ad3fb2d41e8ddf" aria-label="Video walkthrough: Your account, usage limits, and getting help" />
 
-Video: Your account, usage limits, and getting help (1 min 54 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Your account, usage limits, and getting help (1 min 16 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Your account pages are in the web portal. In a browser, open your agency's Claude for Government address followed by /gateway, and sign in. Account shows your email, organization, role, and seat tier, all read-only.
+> Your account pages are in the web portal. In a browser, open your agency's Claude for Government address followed by /gateway, and sign in. Account shows who you are and what access you have.
 >
-> Usage shows your allowance: a 5-hour window and a 7-day window, each with the share you have used and when it resets. If either reaches 100 percent, Claude pauses until that window resets.
+> Usage shows how much of your allowance you have used, and when it resets. If a limit fills, your access pauses until it resets.
 >
-> Sessions lists every place you are signed in, whether in a browser or in Claude Desktop, and when each sign-in began. To sign out a computer you no longer have, select Sign out on its row.
+> Sessions lists every place you are signed in. To sign one out, select Sign out on its row.
 >
-> In the app, your session ends after a period of inactivity that your agency sets, 24 hours unless they change it. Claude then tells you that you have been signed out and asks you to sign in again.
+> In the app, your session ends after a period of inactivity that your agency sets. Claude Desktop then asks you to sign in again.
 >
-> Select Sign in again. Your browser opens to confirm it is you, and then you are back in the same conversation. Your chats stay on your computer.
+> Select the Sign in again button. Your browser opens. Finish signing in there, and the app reconnects. Your chats stay on your computer.
 >
-> If something isn't working, your help desk may ask for a diagnostic report. From Help, choose Troubleshooting, then Generate Diagnostic Report.
+> If something isn't working, your help desk may ask for a diagnostic report. In Claude Desktop, you make one from the Help menu, under Troubleshooting.
 >
-> In the dialog that opens, select Export to file. Then review the files in the saved .zip file before you attach it to your ticket, so you know what you are sharing.
+> Export it to a file, then review it before you attach it to your ticket, so you know what you are sharing.
 >
-> Who to ask: your organization's owner for a seat, a larger allowance, or a wrong organization or role. Your IT help desk for anything about the app on your computer. Your administrators can take it from there.
+> Ask your organization's owner about your access or allowance, and your IT help desk about the app.

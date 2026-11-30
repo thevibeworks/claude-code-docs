@@ -1,7 +1,7 @@
 ---
 title: Documentation
 url: https://platform.claude.com/docs/en/home
-description: Claude API Documentation
+description: Claude API documentation
 ---
 
 <HomePage>
@@ -249,8 +249,8 @@ with Claude"
             Quickstart
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Get API key in Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
+            Connect to the API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/models/overview">
@@ -331,8 +331,8 @@ with Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operate">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/workspaces">
-            Workspaces and admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/administering-claude">
+            Administering Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
@@ -355,8 +355,8 @@ with Claude"
             Quickstart
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Get API key in Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
+            Connect to the API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="message" href="https://platform.claude.com/docs/en/managed-agents/onboarding">
@@ -389,8 +389,8 @@ with Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operate">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/workspaces">
-            Workspaces and admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/administering-claude">
+            Administering Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">

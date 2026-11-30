@@ -1,8 +1,10 @@
 ---
 title: Get started with Claude
 url: https://platform.claude.com/docs/en/get-started
-description: Make your first API call to Claude and build a simple web search assistant.
+description: Make your first call to the Claude API from your terminal or your own code.
 ---
+
+By the end of this quickstart, you’ll have sent Claude a question and gotten its answer. You create a Claude Console account and sign in with the `ant` CLI or create an API key. Then, you make one request with cURL, the `ant` CLI, or a short program in Python, TypeScript, C#, Go, Java, PHP, or Ruby.
 
 ## Before you begin
 
@@ -13,6 +15,8 @@ description: Make your first API call to Claude and build a simple web search as
 
   <Step title="Choose how to authenticate">
     Signing in with the CLI is recommended for local development.
+
+    For code that runs in CI or on a server with an identity provider, set up [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) instead. For other ways to authenticate, see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication).
 
     Follow the steps for one of the following options.
   </Step>
@@ -60,14 +64,18 @@ description: Make your first API call to Claude and build a simple web search as
         ```
       </Tab>
     </Tabs>
+
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
   </Step>
 
   <Step title="Sign in" stepNumber={4}>
-    ```bash
+    ```bash CLI
     ant auth login
     ```
 
-    Once login is completed, the SDKs and CLI will pick up your credentials automatically.
+    Your browser opens. The first time you sign in, select an organization if you belong to more than one, and then a workspace.
+
+    After you sign in, the SDK and the CLI use your credentials automatically unless `ANTHROPIC_API_KEY` is set (see [Which credential is used](https://platform.claude.com/docs/en/manage-claude/authentication#which-credential-is-used)).
   </Step>
 </Steps>
 
@@ -75,15 +83,17 @@ description: Make your first API call to Claude and build a simple web search as
 
 <Steps continued>
   <Step title="Create an API key" stepNumber={3}>
-    Create an [API key](https://platform.claude.com/settings/keys) in the Claude Console.
+    Create an API key by following the steps in [Get your Claude API key](https://platform.claude.com/docs/en/get-api-key#create-an-api-key).
   </Step>
 
   <Step title="Set the environment variable" stepNumber={4}>
-    The SDKs and CLI read your key from `ANTHROPIC_API_KEY`:
+    Set the key as an environment variable for your current shell session:
 
     ```bash
-    export ANTHROPIC_API_KEY="your-api-key-here"
+    export ANTHROPIC_API_KEY="sk-ant-..."
     ```
+
+    The SDK and the CLI read `ANTHROPIC_API_KEY` automatically. To set it for every new shell or on Windows, see [API key](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#api-key) on the CLI authentication options page.
   </Step>
 </Steps>
 
@@ -207,6 +217,8 @@ description: Make your first API call to Claude and build a simple web search as
             ```
           </Tab>
         </Tabs>
+
+        On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
         Run `ant messages create` from your terminal:
 
@@ -681,7 +693,7 @@ description: Make your first API call to Claude and build a simple web search as
         )
 
         message.content.each do |block|
-          puts block.text if block.type == :text
+          puts block.text if block.is_a?(Anthropic::Models::TextBlock)
         end
         ```
       </Step>
@@ -707,7 +719,7 @@ description: Make your first API call to Claude and build a simple web search as
 
 You made your first API call. Next, learn the Messages API patterns you’ll use in every Claude integration.
 
-<Card title="Working with the Messages API" icon="messages" href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">
+<Card title="Using the Messages API" icon="messages" href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">
   Learn multi-turn conversations, system prompts, stop reasons, and other core patterns.
 </Card>
 
@@ -727,6 +739,6 @@ Once you’re comfortable with the basics, explore further:
   </Card>
 
   <Card title="Authentication" icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
-    Compare API keys and Workload Identity Federation, and set key expiration.
+    Compare CLI sign-in, Workload Identity Federation, App Attest, and API keys.
   </Card>
 </CardGroup>

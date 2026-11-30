@@ -35,18 +35,22 @@ curl --fail-with-body -sS \
     {
       "uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
       "name": "Acme Engineering",
-      "created_at": "2025-06-01T10:00:00Z"
+      "created_at": "2025-06-01T10:00:00Z",
+      "organization_type": "claude_enterprise"
     },
     {
       "uuid": "5a1b2c3d-4e5f-6789-abcd-ef0123456789",
-      "name": "Acme Legal",
-      "created_at": "2025-07-15T14:30:00Z"
+      "name": "Acme API",
+      "created_at": "2025-07-15T14:30:00Z",
+      "organization_type": "claude_platform"
     }
   ],
   "has_more": false,
   "next_page": null
 }
 ```
+
+The `organization_type` field gives the kind of organization: `claude_enterprise` for a claude.ai organization on the Enterprise plan, `claude_team` for a claude.ai organization on the Team plan, or `claude_platform` for a Claude Console organization. It is `null` for an organization of any other kind, such as a claude.ai organization on another plan. Anthropic can add values, so treat a value you don’t recognize as you would `null`.
 
 The `uuid` field is the canonical identifier for downstream lookups. The following table maps it to the other organization identifiers across the Compliance API:
 
@@ -233,7 +237,7 @@ This endpoint requires `read:compliance_org_data`; a key without that scope retu
 * An unknown organization
 * An organization ID that is not a valid UUID
 * An organization outside your parent’s tree
-* A parent organization that does not yet have access to this endpoint
+* A parent organization that does not have access to this endpoint
 
 A 404 therefore does not reveal whether an organization exists. The settings endpoint is enabled per parent organization separately from the rest of the Compliance API; if every request returns 404, contact your Anthropic representative.
 
