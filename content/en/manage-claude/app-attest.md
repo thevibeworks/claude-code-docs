@@ -16,7 +16,7 @@ App Attest authentication is available only when your app sends its requests to 
 
 The first time your app uses Claude on a device, the app requests a challenge from Anthropic, attests the device with Apple’s `DCAppAttestService`, and exchanges the verified attestation for an access token. The Claude for Foundation Models package runs this flow automatically and requests new tokens as they expire; there is no attestation code for you to write.
 
-Tokens are scoped to your workspace, expire after 1 hour, and authorize only [Messages API](https://platform.claude.com/docs/en/api/messages/create) calls. They carry no end-user identity: App Attest identifies your app, not the person using it, so handle any per-user logic in your app.
+Tokens are scoped to your workspace, expire after 1 hour, and can only [send messages](https://platform.claude.com/docs/en/api/messages/create) and [count tokens](https://platform.claude.com/docs/en/api/messages/count_tokens). They carry no end-user identity: App Attest identifies your app, not the person using it, so handle any per-user logic in your app.
 
 ## Set up App Attest
 
@@ -51,6 +51,6 @@ To restore access, create a new app integration and update your app to use its c
   </Card>
 
   <Card title="Authentication" icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
-    Compare API keys, Workload Identity Federation, and App Attest
+    Compare CLI sign-in, Workload Identity Federation, App Attest, and API keys
   </Card>
 </CardGroup>

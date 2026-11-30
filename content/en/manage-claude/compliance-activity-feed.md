@@ -60,7 +60,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.c
 
 Filter by organization, actor, activity type, or a `created_at` time window using the dotted sub-parameters `created_at.gte`, `.gt`, `.lte`, and `.lt`. See the [API reference](https://platform.claude.com/docs/en/api/compliance/activities/list) for each parameter’s type and accepted values.
 
-Repeatable parameters use array-bracket query syntax: pass `activity_types[]=...`, `actor_ids[]=...`, or `organization_ids[]=...` once for each value.
+Repeatable parameters use array-bracket query syntax: pass `activity_types[]=...`, `actor_ids[]=...`, or `organization_ids[]=...` once for each value. A request that filters by `organization_ids[]` does not return [activities that belong to an account](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account).
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -149,7 +149,7 @@ Every entry in `data` is an Activity with this top-level shape:
 | ----- | ----- | ----- |
 | `id` | string | Unique identifier for the activity. |
 | `created_at` | RFC 3339 string | When the activity occurred. |
-| `organization_id` | string or null | Organization where the activity occurred, or `null` for events not tied to an organization. |
+| `organization_id` | string or null | Organization where the activity occurred, or `null` for events not tied to an organization, such as [activities that belong to an account](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account). |
 | `organization_uuid` | string or null | Same scoping as `organization_id`, expressed as a UUID. |
 | `actor` | Actor union | Who or what performed the activity. See the following actor table. |
 | `type` | string | The activity type, for example `claude_chat_created`. |
@@ -182,6 +182,32 @@ Activities about a file, project document, or artifact do not include its name o
 <Note>
   **Build forward-compatible handlers.** Pass through unrecognized `type` and `actor.type` values, and ignore fields your handler does not expect, so your integration keeps working when new activity types ship.
 </Note>
+
+## Activities that belong to an account
+
+Some activities belong to a member’s account rather than to one organization, so their `organization_id` is `null`. The Activity Feed records them only for members whose email address is on a domain that your [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api#how-the-compliance-api-works) has verified. These activities are:
+
+* Sign-ins by email link or social login: `magic_link_login_succeeded`, `social_login_succeeded`
+* Sign-outs: `user_logged_out`
+* Account deletion: `account_deleted`
+* Trusted devices: `trusted_device_enrolled`, `trusted_device_credential_rotated`, `trusted_device_revoked`
+* Step-up verification: `step_up_authentication_succeeded`, `step_up_authentication_failed`, `step_up_credential_enrolled`
+* Consents: `user_consent_recorded`, `user_consent_revoked`
+* Changes to personal settings: `claude_user_settings_updated`
+
+Some `user_consent_recorded` and `claude_user_settings_updated` activities have an `organization_id`. Those belong to that organization, and this section does not apply to them. SSO sign-in activities (`sso_login_*`) are not on this list.
+
+Until about 17:00 UTC on November 13, 2026, the feed could also record these activities for members on other domains. Those activities stay in the feed.
+
+Only a [key for the parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) returns these activities. An organization with no parent organization does not receive them.
+
+To record these activities for members on other domains, verify those domains.
+
+<Warning>
+  If your parent organization requires SSO, a newly verified domain requires it too, for the same products. Everyone with an email address on that domain, member or not, must then sign in with SSO. In that case, anyone who is not set up in your identity provider cannot sign in.
+</Warning>
+
+To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
 
 ## Next steps
 

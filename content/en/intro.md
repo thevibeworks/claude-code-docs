@@ -41,8 +41,8 @@ Follow these steps to build a working Claude integration.
     [Go to the quickstart](https://platform.claude.com/docs/en/get-started)
   </Step>
 
-  <Step title="Secure your credentials">
-    Set an expiration when you create your API key. Keep the key out of source control, client-side code, and prompts. Check whether your workload can use Workload Identity Federation instead of a static key.
+  <Step title="Choose how to authenticate">
+    Pick a credential by where your code runs. On your own machine, sign in with the CLI. In CI or on a server with an identity provider, use Workload Identity Federation. Use a Developer API key where neither works, such as with a tool that needs a key.
 
     [Read the authentication guide](https://platform.claude.com/docs/en/manage-claude/authentication)
   </Step>

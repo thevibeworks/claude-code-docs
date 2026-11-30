@@ -124,9 +124,9 @@ Once your identity provider has pushed groups over SCIM, they appear here with t
 
 ## Routing rules
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/d46BidiFWN3QbVN7/images/government/videos/admin-03-organizations-seats-and-routing-rules-v4.mp4?fit=max&auto=format&n=d46BidiFWN3QbVN7&q=85&s=c9ee48412b91721abcb7c1f70f538794" aria-label="Video walkthrough: Organizations, seats, and routing rules" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/ALIiYrHK3K6PXot5/images/government/videos/admin-03-organizations-seats-and-routing-rules-v5.mp4?fit=max&auto=format&n=ALIiYrHK3K6PXot5&q=85&s=485d6c0e7ba5aa161b8448cc5a7fe75a" aria-label="Video walkthrough: Organizations, seats, and routing rules" />
 
-Video: Organizations, seats, and routing rules (2 min 14 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Organizations, seats, and routing rules (1 min 37 s). Narrated with an AI-generated voice, with on-screen captions.
 
 [Transcript](https://claude.com/docs/government/video-walkthroughs.md#organizations-seats-and-routing-rules)
 

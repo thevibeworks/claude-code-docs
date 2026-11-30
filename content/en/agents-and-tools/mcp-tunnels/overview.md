@@ -167,7 +167,16 @@ For the full procedure, see [Use the tunnel in an agent](https://platform.claude
 
 ### Messages API
 
-Pass the upstream MCP server’s URL in the `mcp_servers` array, the same way as any other remote MCP server. The request body and `anthropic-beta` header follow the standard [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) format; only the `url` is tunnel-specific. The following example uses the MCP connector’s `mcp-client` beta header, which is separate from the `mcp-tunnels` beta used by the [Tunnels API](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/reference). Make the request in the workspace the tunnel was created in by using an API key for that workspace or, if your key isn’t scoped to a workspace, by setting the [`anthropic-workspace-id` header](https://platform.claude.com/docs/en/manage-claude/authentication#select-a-workspace) to that workspace.
+Pass the upstream MCP server’s URL in the `mcp_servers` array, the same way as any other remote MCP server. The request body and `anthropic-beta` header follow the standard [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) format; only the `url` is tunnel-specific. The following example uses the MCP connector’s `mcp-client-2025-11-20` beta. The [Tunnels API](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/reference#tunnels-api) uses a separate beta, `mcp-tunnels-2026-06-22`.
+
+Make the request in the workspace where you created the tunnel. The request accepts any of these credentials:
+
+* A CLI sign-in token for that workspace (see [Sign in with the CLI](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli) on the Authentication page)
+* A Workload Identity Federation token for that workspace with the `workspace:inference` or `workspace:developer` scope
+* A Developer API key scoped to that workspace
+* A Developer API key scoped to the organization with the [`anthropic-workspace-id` header](https://platform.claude.com/docs/en/manage-claude/api-keys#select-a-workspace) set to that workspace
+
+The `workspace:manage_tunnels` scope doesn’t grant access to the Messages API.
 
 The URL’s host is `<subdomain>.<your-tunnel-domain>`. The path depends on your upstream MCP server, not the tunnel: FastMCP’s `streamable-http` transport serves at `/mcp`, and other servers might use `/` or a custom path (check the server’s documentation). The proxy forwards the path untouched.
 

@@ -23,7 +23,7 @@ featureMetadata:
       availability: stable
       note: On Microsoft Foundry, fast mode has its own model IDs, which end in `-fast`. Send requests to a deployment of the fast mode model, and leave out `speed`.
   details:
-    - Fast mode is in research preview on Claude Opus 5 and deprecated on Claude Opus 4.8, and needs the `fast-mode-2026-02-01` beta header on both models.
+    - Fast mode's status depends on the model. Some models also need the `fast-mode-2026-02-01` beta header in Messages API requests. See [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability).
 ---
 
 **API support**: Usage differs by product.
@@ -31,7 +31,7 @@ featureMetadata:
 * **Messages API**: Set `speed: "fast"` on the request.
 * **Managed Agents**: Set `speed` on the agent’s model object, for example `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
-Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in. Fast mode is available on Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. Fast mode is in research preview on Claude Opus 5 and deprecated on Claude Opus 4.8.
+Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in. Fast mode is available on Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. Fast mode is in research preview on Claude Opus 5 and [deprecated on Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability).
 
 ## How fast mode works
 
@@ -232,9 +232,11 @@ The response includes headers that indicate your fast mode rate limit status:
 
 To see your fast mode rate limits, go to the [Rate limits](https://platform.claude.com/usage/limits) page in the Claude Console.
 
+Fast mode also has its own [ramp limits](https://platform.claude.com/docs/en/api/rate-limits#ramp-limits). After a sharp increase in fast mode usage, requests can return a `429` error even while you’re under your fast mode rate limit.
+
 ## Checking which speed was used
 
-The response `usage` object includes a `speed` field that indicates which speed was used, either `"fast"` or `"standard"`. Requesting `speed: "fast"` on a [model that doesn’t support fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) returns an error, and so does exceeding fast mode’s rate limits or capacity (a `429` or `529`). When a request with `speed: "fast"` succeeds, `usage.speed` is `"fast"`. Claude Opus 4.6 is an exception: instead of returning an error, a request with `speed: "fast"` and the `fast-mode-2026-02-01` beta header succeeds, but runs at standard speed. In this situation, `usage.speed` shows `"standard"`. On Claude Models on Google Cloud (Anthropic managed), a Claude Opus 4.6 request with `speed: "fast"` returns a `400` error even with the header.
+The response `usage` object includes a `speed` field that shows whether the request ran at `"fast"` or `"standard"` speed:
 
 <CodeGroup>
   ```bash cURL
@@ -373,13 +375,20 @@ The response `usage` object includes a `speed` field that indicates which speed 
 }
 ```
 
+A request with `speed: "fast"` can have these outcomes:
+
+* **Supported model:** When the request runs at fast speed, `usage.speed` is `"fast"`.
+* **Unsupported model:** A request to a [model that doesn’t support fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) returns an error.
+* **Limits or capacity exceeded:** A request that exceeds fast mode’s rate limits, ramp limits, or capacity returns a `429` or `529` error.
+* **Claude Opus 4.6 with the beta header:** Claude Opus 4.6 doesn’t support fast mode. Instead of returning an error, a request with the `fast-mode-2026-02-01` beta header succeeds but runs at standard speed, and `usage.speed` shows `"standard"`. On Claude Models on Google Cloud (Anthropic managed), the request returns a `400` error even with the header.
+
 To track fast mode usage and costs across your organization, see the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api).
 
 ## Retries and fallbacks
 
 ### Automatic retries
 
-The SDK automatically retries fast mode `429` errors up to two times by default (configurable with `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`)), waiting for the delay in the `retry-after` header before each retry. Because fast mode uses continuous token replenishment, the `retry-after` delay is typically short and requests succeed once capacity is available.
+The SDK automatically retries fast mode `429` errors up to two times by default (configurable with `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`)). Before each retry, it waits for the delay in the `retry-after` header. Because fast mode rate limits use continuous token replenishment, their `retry-after` delay is typically short, and requests succeed once capacity is available.
 
 ### Falling back to standard speed
 
@@ -708,7 +717,7 @@ Fast mode is available or in research preview or deprecated on select models and
 
 ### API support
 
-Fast mode is available only on the following models. If you were using fast mode on an earlier model, [migrate to a model that supports fast mode](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide).
+Fast mode is available only on the following models. If your model doesn’t support fast mode, you can migrate to one that does, such as Claude Opus 5.5. See the [Claude Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide).
 
 To access fast mode on Claude Opus 5, contact your account manager or [join the waitlist](https://claude.com/fast-mode).
 
@@ -748,9 +757,9 @@ To access fast mode on Claude Opus 5, contact your account manager or [join the 
 
 Beta headers allow you to access experimental features and new model capabilities before they become part of the standard API.
 
-| Header | Models |
-| ----- | ----- |
-| `fast-mode-2026-02-01` | [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
+| Header | APIs | Models |
+| ----- | ----- | ----- |
+| `fast-mode-2026-02-01` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
 
 ### Data handling
 

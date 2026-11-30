@@ -1,35 +1,53 @@
 ---
-title: Create an Admin API key
+title: Admin API keys and tokens
 url: https://platform.claude.com/docs/en/manage-claude/admin-api-keys
-description: Create an Admin API key for your Claude Console or Claude Enterprise organization.
+description: "Get the credential a program uses to manage your Claude Console or Claude Enterprise organization: an Admin API key or a token with the org:admin scope."
 ---
 
-An Admin API key authenticates calls to the APIs that manage and report on your organization, such as the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) and the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api). One key can work with several of these APIs.
+**Is this the key you need?** Admin API keys and tokens manage an organization. To call Claude instead, for example to send a message, see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication).
 
-## Which key do you need?
+A program that holds an Admin API key or token can manage your organization. Depending on the credential, it can manage members, invites, and workspaces through the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api), read activity records through the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api), or report usage and cost through the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api). This page helps you choose the credential and get it.
 
-The key you need depends on which Claude product your organization uses: Claude Console (Claude Platform) or Claude Enterprise.
+Which credential you use depends on where you manage your organization: in the Claude Console (`platform.claude.com`) or in Claude Enterprise (`claude.ai`).
 
-| Organization | Claude Console | Claude Enterprise |
+| Organization | Use | What it reaches |
 | ----- | ----- | ----- |
-| **Sign-in address** | `platform.claude.com` | `claude.ai` |
-| **Where to create it** | [Admin keys](https://platform.claude.com/settings/admin-keys) page in the Claude Console | [claude.ai > Organization settings > API](https://claude.ai/admin-settings/api-access) |
-| **Key prefix** | `sk-ant-admin01-...` | `sk-ant-api01-...` |
-| **Who can create it** | Organization members with the **admin** role | **Primary owner:** any scope<br />**Organization owner:** Compliance API scopes only, for their own organization |
-| **Scopes** | None to select: every key has full access to the endpoints that accept it | [Choose scopes](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key) when you create the key. The key works only with the APIs your scopes cover |
-| **Works with** | [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api)<br />[Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api)<br />[Compliance API Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed)<br />[Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access), for keys created while it’s available<br />[Usage and Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api) (legacy)<br />[Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api)<br />[Claude Code Analytics API](https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api) | Admin API [user management](https://platform.claude.com/docs/en/manage-claude/user-management)<br />[Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api)<br />[Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api)<br />[Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api)<br />[Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api)<br />[Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api)<br />[Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api) |
+| A Claude Console organization | A Console Admin API key or a token with the `org:admin` scope | The whole organization |
+| A Claude Enterprise organization | An Enterprise Admin API key | What its scopes allow |
 
 On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, use that platform’s credentials instead of an Admin API key. For the Admin API endpoints you can call on those platforms, see [Cloud platforms](https://platform.claude.com/docs/en/manage-claude/admin-api#cloud-platforms) on the Admin API page. For the Activity Feed on those platforms, see [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api).
 
-Most keys reach only the organization you created them in. Some keys, such as those with Compliance API, group, or audit scopes, can reach further if your company links its organizations under a [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need). If your company uses both Claude Console and Claude Enterprise, create one key in each.
+There are two kinds of API key, each named for its main job:
+
+| Key | What it works with |
+| ----- | ----- |
+| **Developer API key** | The APIs that call Claude, such as Messages, Files, and Managed Agents |
+| **Admin API key** | The APIs that manage and report on an organization, such as the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) and the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) |
+
+An Admin API key can’t call Claude. The Claude Console calls a Developer API key an “API key” and lists these keys on its **API keys** page.
+
+## Claude Console organizations
+
+An individual Console account can’t create an Admin API key. To use the Admin API, set up an organization, as the Admin API page’s [Availability](https://platform.claude.com/docs/en/manage-claude/admin-api#availability) section describes. In an organization, use one of two credentials to manage the whole organization:
+
+* **A Console Admin API key** fits either an automated job with no [identity provider](https://platform.claude.com/docs/en/manage-claude/authentication#workload-identity-federation) or a tool that takes only a key. The key is a stored secret that belongs to the organization, not to a person. See [Create a key for a Claude Console organization](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization).
+* **A token with the `org:admin` scope** fits either a person at a terminal or an automated job whose platform has an identity provider. The token is short-lived and acts as a person or a service account. With only this scope, it can’t call Claude. See [Get an access token with the `org:admin` scope](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#get-a-token-with-the-org-admin-scope).
+
+The two differ in a few places:
+
+* Only a Console Admin API key, not a token, reads the Compliance API’s Activity Feed. See [Query the Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed).
+* Only a token with the `org:admin` scope manages service accounts and federation.
 
 ## Create a key for a Claude Console organization
 
-An individual Claude Console account cannot create this key, so [set up an organization](https://platform.claude.com/docs/en/manage-claude/admin-api#availability) first. To use the key with the Activity Feed, [enable the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) before you create it.
+Before you start:
+
+* You need the admin role in a Claude Console organization. See the Admin API page’s [Organization roles and permissions](https://platform.claude.com/docs/en/manage-claude/admin-api#organization-roles-and-permissions) section.
+* If the key needs to read the Activity Feed, enable the Compliance API before you create the key, as [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) describes. A key created before then can’t read the feed, so replace it with a new one.
 
 <Steps>
   <Step title="Open Admin keys settings">
-    Sign in to the Claude Console as an [organization admin](https://platform.claude.com/docs/en/manage-claude/admin-api#organization-roles-and-permissions). Go to the [Admin keys](https://platform.claude.com/settings/admin-keys) page (`platform.claude.com/settings/admin-keys`).
+    Sign in to the Claude Console and go to the [Admin keys](https://platform.claude.com/settings/admin-keys) page (`platform.claude.com/settings/admin-keys`).
   </Step>
 
   <Step title="Create the key">
@@ -37,85 +55,198 @@ An individual Claude Console account cannot create this key, so [set up an organ
       A key that you create while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization can also read that organization’s flagged messages and respond to its Safety Cases. You can’t leave this access out, so limit who can create and hold a key.
     </Warning>
 
-    Click **Create admin key**, give it a name, select a [key expiration](https://platform.claude.com/docs/en/manage-claude/authentication#key-expiration), and click **Add**.
+    Click **Create admin key**, name the key, select a [key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration), and click **Add**.
   </Step>
 
   <Step title="Copy and store the secret">
-    Copy the displayed secret (starting with `sk-ant-admin01-`) and store it in your secrets manager. The full secret is shown only once.
+    Copy the displayed secret, which starts with `sk-ant-admin01-`, and store it in your secrets manager. The full secret is shown only once.
   </Step>
 </Steps>
 
+### What a Console Admin API key works with
+
+A Console Admin API key manages the Claude Console organization it was created in. The key has no scopes to choose, so a program that holds it can call these APIs:
+
+| API | Use it to |
+| ----- | ----- |
+| [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) | Manage members, invites, workspaces, and [Developer API keys](https://platform.claude.com/docs/en/manage-claude/api-keys) |
+| [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) | Report token usage and cost |
+| [Usage and Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api) (legacy) | Report usage and cost |
+| [Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api) | Read your organization’s rate limits and set workspace limits |
+| [Claude Code Analytics API](https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api) | Report on Claude Code productivity |
+| [Compliance API Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) | Read organization-wide activity events |
+
+A key that you create while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization also reaches that API.
+
+## Get an access token with the `org:admin` scope
+
+How you get the token depends on who makes the calls:
+
+* **A person at a terminal:** Sign in with the `ant` CLI and the `org:admin` scope, as the following commands show.
+* **An automated job whose platform has an identity provider:** Use [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation). An admin creates a federation rule that grants the `org:admin` scope. See the Manage WIF with the Admin API page’s [Bootstrap a workload to manage WIF](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#bootstrap-a-workload-to-manage-wif) section.
+
+A person needs the admin role to sign in with the `org:admin` scope. For the role a service account needs, see [Permission boundaries](https://platform.claude.com/docs/en/manage-claude/wif-reference#permission-boundaries) on the WIF reference page.
+
+You need the latest version of the `ant` CLI. To check yours, compare the output of `ant --version` with the newest release on the CLI’s [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases). To install the latest version, use one of these methods:
+
+<Tabs noDeepLinks>
+  <Tab title="Homebrew (macOS)">
+    ```bash
+    brew install anthropics/tap/ant
+    ```
+  </Tab>
+
+  <Tab title="curl (Linux/WSL)">
+    For Linux environments, download the release binary directly.
+
+    ```bash
+    VERSION=2.14.0
+    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+    case $(uname -m) in
+      x86_64) ARCH=amd64 ;;
+      aarch64) ARCH=arm64 ;;
+    esac
+    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
+      | sudo tar -xz -C /usr/local/bin ant
+    ```
+
+    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
+  </Tab>
+
+  <Tab title="go install">
+    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+
+    ```bash
+    go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
+    ```
+
+    `go install` places the binary in `$(go env GOPATH)/bin`. Add that directory to your `PATH` if it isn’t already there:
+
+    ```bash
+    export PATH="$PATH:$(go env GOPATH)/bin"
+    ```
+  </Tab>
+</Tabs>
+
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+
+Unlike a usual sign-in, which works in one workspace, an admin sign-in can make changes across your organization.
+
+The following commands change environment variables, so run them in a shell that you keep for administration. They list your profiles, unset `ANTHROPIC_API_KEY`, sign in under a separate profile with the `org:admin` scope, and export the token. The `--admin` flag in the `ant auth login` command adds the `org:admin` scope to the scopes that a sign-in already requests.
+
+The sign-in also makes the `admin` profile the CLI’s active profile. Your other shells use it too. Until you switch back, clients in those shells that use the active profile, such as the `ant` CLI, can run as an admin.
+
+```bash CLI
+# List your profiles. An asterisk marks the active one.
+# Note it, so that you can switch back later:
+ant profile list
+
+# Unset the API key variable.
+# While that variable is set, the SDK and the CLI use the key and not the token:
+unset ANTHROPIC_API_KEY
+
+ant auth login --profile admin --admin
+export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials \
+  --profile admin --access-token)
+```
+
+In this shell, the SDK and the `ant` CLI send the exported token on every call, whichever profile is active.
+
+For organization webhooks, sign in another way, as the [Sign in for organization webhooks](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#sign-in-for-organization-webhooks) section describes.
+
+### Renew the access token and clean up
+
+The token in `ANTHROPIC_AUTH_TOKEN` is short-lived, and nothing renews it there. When requests start to return 401, follow these steps:
+
+1. Rerun the `export` command, which gets a new token if the old one has expired.
+2. If requests still return 401, sign in again with the same `ant auth login` command that you used, and rerun the `export` command.
+
+When you finish your admin work, undo what the sign-in commands changed. What to run for the active profile depends on whether you have a profile other than the one you signed in under:
+
+* **You have another profile:** Switch back to the profile that was active before you signed in. If it was `default`, run `ant profile activate default`.
+* **You have no other profile:** `ant auth logout --all` revokes the tokens on the server and removes every profile and credential. Run it so that the profile you signed in under doesn’t stay the active one.
+
+If you switched back, the profile you signed in under keeps its credential on disk. If you won’t need that credential for your next admin session, run `ant auth logout --profile` with the profile’s name, such as `admin`. That revokes its tokens on the server and deletes the credential.
+
+The `unset` and `export` commands changed environment variables only in the shell where you ran them. To undo them, do one of these:
+
+* Close that shell.
+* To keep using the shell, unset `ANTHROPIC_AUTH_TOKEN`, and set `ANTHROPIC_API_KEY` again if you use it.
+
+### Sign in for organization webhooks
+
+The [organization webhooks](https://platform.claude.com/docs/en/manage-claude/organization-webhooks) endpoints accept an `org:admin` token. The token must be scoped to the default workspace or to no workspace. See that page’s [Before you start](https://platform.claude.com/docs/en/manage-claude/organization-webhooks#before-you-begin) section. To get a token that isn’t scoped to a workspace, run the sign-in commands earlier on this page with two changes:
+
+* In the `ant auth login` command, pass `--scope "org:admin"` in place of `--admin`.
+* Use another profile name, such as `webhooks`, in both the `ant auth login` and `ant auth print-credentials` commands.
+
+With only the `org:admin` scope, that profile can’t call Claude or run your usual commands.
+
+## Claude Enterprise organizations
+
+In a Claude Enterprise organization, the Admin API and the Compliance API take an Enterprise Admin API key. So does every other API listed on the [Enterprise Admin API key scopes](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes) page.
+
 ## Create a key for a Claude Enterprise organization
 
+A key that holds only Compliance API scopes is also called a Compliance Access Key. A key that holds only `read:analytics` is also called an Analytics API key.
+
+Before you start:
+
+* You need the primary owner or organization owner role in a Claude Enterprise organization. See the User management page’s [Organization roles](https://platform.claude.com/docs/en/manage-claude/user-management#organization-roles) section.
+* A primary owner can select any scope. An organization owner can select only Compliance API scopes and only on a key for their own organization. See [Who can select which scopes](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes#who-can-select-which-scopes) on the Enterprise Admin API key scopes page.
+* If the key needs Compliance API scopes, first enable the Compliance API, as [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) describes.
+* If the key needs `read:analytics`, first get access to the Claude Enterprise Analytics API. See [Get access to the Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api).
+
+### Key access
+
+When you select a Compliance API scope in claude.ai, the key form can show **Key access** options:
+
+* **Only this organization:** The key is for your organization. This option is selected by default.
+* **All organizations:** The key’s Compliance API scopes reach all linked organizations. Only the primary owner can select this option. The key can then hold only Compliance API, group, and audit scopes.
+
+### Create the key in claude.ai
+
 <Steps>
+  <Step title="Choose the scopes">
+    List every scope your program needs. For what a scope allows, see [Enterprise Admin API key scopes](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes). You can’t add a scope to the key later.
+  </Step>
+
   <Step title="Open API settings">
-    Sign in to claude.ai as the [primary owner or an organization owner](https://platform.claude.com/docs/en/manage-claude/user-management#organization-roles). Go to [claude.ai > Organization settings > API](https://claude.ai/admin-settings/api-access) and find the **Keys** section.
+    Sign in to claude.ai and open your organization’s [API settings](https://claude.ai/admin-settings/api-access), at **Organization settings** > **API**. Find the **Keys** section.
+  </Step>
+
+  <Step title="Name the key and select its scopes">
+    Click **Create key** and name the key. If the key needs Compliance API scopes, select them first.
+
+    If **Key access** appears, choose which organizations the key reaches. See [Key access](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#key-access).
+
+    Then, select any other scopes.
   </Step>
 
   <Step title="Create the key">
-    Click **Create key**, name the key, and select the scopes you need from the [scopes table](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key). The primary owner can combine scopes from different APIs (for example, `read:analytics` and `read:spend_limits`) on a single key.
-
-    If the **Key access** options appear when you select a Compliance API scope, **Only this organization** is selected by default. To reach every organization under your parent organization, choose **All organizations**. Such a key can hold only Compliance API, group, and audit scopes.
-
     Click **Create**. If the key has the `delete:compliance_user_data` scope, also click **Confirm and create key**.
   </Step>
 
   <Step title="Copy and store the secret">
-    Copy the displayed secret (starting with `sk-ant-api01-`) and store it in your secrets manager. The full secret is shown only once.
+    Copy the displayed secret, which starts with `sk-ant-api01-`, and store it in your secrets manager. The full secret is shown only once.
   </Step>
 </Steps>
 
-## Choose scopes for a Claude Enterprise key
+## Use the key or access token
 
-When you create a Claude Enterprise key, select every scope that the APIs you plan to call require. Scopes are fixed at creation; to add a scope later, create a new key. A key that holds only Compliance API scopes is also called a Compliance Access Key. A key that holds only `read:analytics` is also called an Analytics API key.
+Send a key or a token in the `Authorization` header as `Bearer <credential>`. A key also works in the `x-api-key` header. Each API’s page has complete request examples.
 
-| To call... | Select these scopes |
-| ----- | ----- |
-| Admin API [user management](https://platform.claude.com/docs/en/manage-claude/user-management): list and look up members and invites; read custom roles and their permissions | `read:members` |
-| Admin API [user management](https://platform.claude.com/docs/en/manage-claude/user-management): change member roles, remove members, [sign members out everywhere](https://platform.claude.com/docs/en/manage-claude/user-management#sign-a-member-out-everywhere) (beta), and create and withdraw invites (to assign the `managed` role on a role change or an invite, also select `write:rbac_groups`) | `write:members` |
-| Admin API [user management](https://platform.claude.com/docs/en/manage-claude/user-management): read groups and their members | `read:rbac_groups` |
-| Admin API [user management](https://platform.claude.com/docs/en/manage-claude/user-management): create, rename, and delete groups; add and remove group members; with `write:members`, assign the `managed` role (on an invite or a role change) or assign groups on an invite | `write:rbac_groups` |
-| [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api): read plugins, versions, installation settings, shares, and marketplaces; download plugin files, including the files of members’ personal plugins; validate a marketplace before you connect it | `read:plugins` |
-| [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api): upload plugins and versions; choose which version members are served; delete plugins, including members’ personal plugins; set and remove installation settings; set a marketplace’s default installation setting; validate a marketplace before you connect it (to read plugins, also select `read:plugins`) | `write:plugins` |
-| [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api): read Claude Tag’s settings on Slack channels and Slack workspaces; list Access bundles and where they are attached (no other scope grants read access to the Claude Tag API) | `read:claude_tag` |
-| [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api): set up and remove channels; change settings; attach and detach Access bundles (to read as well, also select `read:claude_tag`) | `write:claude_tag` |
-| [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api): read members’ effective spend limits and increase requests | `read:spend_limits` |
-| [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api): set or clear per-user spend limits; approve or deny increase requests | `write:spend_limits` |
-| [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api): engagement, adoption, cost, and usage reports; [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api): token usage and cost reports | `read:analytics` |
-| [Compliance API Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed): organization-wide activity events | `read:compliance_activities` |
-| [Compliance API chat, file, and project endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data) and [Compliance API session endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-sessions): read chats, files, projects, session transcripts, and [organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users); together with `read:compliance_org_data`, also who made a [Security posture attestation](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#who-attested-and-comments), where the endpoint returns it: a user ID | `read:compliance_user_data` |
-| [Compliance API chat, file, and project endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data): delete chats, files, and projects | `delete:compliance_user_data` |
-| [Compliance API organization endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-org-data): read organization metadata and effective settings, and an organization’s [Security posture](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference); [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api): every `GET` endpoint, including file downloads | `read:compliance_org_data` |
-| Admin API [user management](https://platform.claude.com/docs/en/manage-claude/user-management) read endpoints, every Compliance API read endpoint, and every [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) `GET` endpoint, including file downloads, with a single read-only scope (for security-audit integrations; does not include the Spend Limits or Analytics APIs) | `read:org_audit` |
+If a key lacks a scope that an endpoint needs, the call fails with `403 Forbidden`. The error message names the scopes the endpoint accepts.
 
-Compliance API scopes need the [Compliance API enabled](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) before you can create a key with them. The `read:analytics` scope needs [access to the Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api).
+## Replace an Admin API key
 
-The `read:plugins` and `write:plugins` scopes need an organization that can use the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api), and they act only on the organization you created the key in. Keys with `read:org_audit` or `read:compliance_org_data` can read the Plugins API only in organizations that can use it. See [Plugins API scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes). To read another organization’s plugins, see [Reading another organization under the same parent](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent).
+An Enterprise Admin API key doesn’t expire. To replace a key of either kind, follow these steps:
 
-## Use the key
+1. **Create a new key.** Follow this page’s steps for your kind of organization.
 
-Pass the key in the `x-api-key` header on every request. See each API’s documentation for complete request examples.
+2. **Switch your program to the new key.** Check that its calls succeed.
 
-A call to an endpoint outside the key’s scopes returns `403 Forbidden`. The error message names the scopes the endpoint accepts.
+3. **Delete the old key.** Where you delete it depends on its kind:
 
-Neither a Claude Console key nor a Claude Enterprise key works with the Admin API’s service-account, federation-issuer, or federation-rule endpoints. Those endpoints accept only an OAuth bearer token with the `org:admin` scope. See [OAuth bearer token](https://platform.claude.com/docs/en/manage-claude/admin-api#oauth-bearer-token).
-
-## Next steps
-
-<CardGroup cols={2}>
-  <Card title="Admin API" href="https://platform.claude.com/docs/en/manage-claude/admin-api">
-    Manage organization members, workspaces, and API keys.
-  </Card>
-
-  <Card title="Spend Limits API" href="https://platform.claude.com/docs/en/manage-claude/spend-limits-api">
-    Set per-member spend limits and review increase requests for your Claude Enterprise organization.
-  </Card>
-
-  <Card title="Analytics APIs" href="https://platform.claude.com/docs/en/manage-claude/analytics-api">
-    Report on Claude Code productivity or Claude Enterprise engagement and adoption.
-  </Card>
-
-  <Card title="Compliance API" href="https://platform.claude.com/docs/en/manage-claude/compliance-api">
-    Audit activity and retrieve or delete user content across your organization.
-  </Card>
-</CardGroup>
+   * **Console Admin API key:** Delete it on the [Admin keys](https://platform.claude.com/settings/admin-keys) page in the Claude Console.
+   * **Enterprise Admin API key:** Delete it in your organization’s [API settings](https://claude.ai/admin-settings/api-access) in claude.ai, at **Organization settings** > **API**.

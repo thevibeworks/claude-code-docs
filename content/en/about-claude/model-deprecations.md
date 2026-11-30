@@ -4,7 +4,7 @@ url: https://platform.claude.com/docs/en/about-claude/model-deprecations
 description: See which Claude models are active, deprecated, or retired, and find retirement dates and recommended replacements for models and API parameters.
 ---
 
-As safer and more capable models launch, Anthropic regularly retires older ones. Applications relying on Anthropic models may need occasional updates to keep working. Impacted customers will always be notified by email and in the documentation.
+As safer and more capable models launch, Anthropic regularly retires older ones. Applications relying on Claude models might need occasional updates to keep working.
 
 This page lists all API deprecations, along with recommended replacements.
 
@@ -33,7 +33,7 @@ For specific instructions on migrating to the latest Claude models, see [Migrati
 
 ## Notifications
 
-Anthropic notifies customers with active deployments for models with upcoming retirements, providing at least 60 days’ notice before model retirement for publicly released models.
+Before a model retires, Anthropic announces the retirement on this page. Anthropic also emails customers with active deployments of that model on the Claude API. If you use a cloud platform, even one that Anthropic operates, check [which retirement dates apply to you](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) instead of relying on an email. For publicly released models, Anthropic gives at least 60 days’ notice before retirement.
 
 ## Auditing model usage
 

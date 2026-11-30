@@ -347,6 +347,15 @@ instead; a statement without a resource behaves exactly like
 `/claude-for-msft-365-install:access-policies` commands document both
 keys in full.
 
+In `access_policies` statements, identify sensitivity labels with
+`mip_label_guid`, not `mip_label_name`. Office for the web, Office for
+Mac, and SharePoint can save only the label's ID in a file, so a `deny`
+statement that compares a label's name to a value does not block such a
+file.
+
+A label ID matches that one label and not its sublabels, so list the ID of
+each sublabel you want to cover.
+
 ### Skill limits for a bootstrap endpoint
 
 A bootstrap endpoint can return a `skills` array of admin-provisioned

@@ -490,7 +490,7 @@ Features supported on Claude Models on Google Cloud (Google managed) include the
 
 Claude Models on Google Cloud (Google managed) doesn’t support the following:
 
-* **Input sources:** URL sources for images and documents, and the Files API
+* **Input sources:** The Files API and URL sources for images and documents
 * **Server-side tools:** Code execution, web fetch, and advisor
 * **Agent infrastructure:** Agent Skills, MCP connector, and programmatic tool calling
 * **API endpoints:** Message Batches API, Models API, Admin API, Compliance API, and Usage and Cost API

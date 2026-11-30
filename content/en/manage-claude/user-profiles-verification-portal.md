@@ -1,20 +1,18 @@
 ---
 title: Send an end customer a link to the Verification Portal
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal
-description: Create an enrollment link for a user profile, see what your end customer does in the Verification Portal, and check which programs apply to the profile afterward.
+description: Send an end customer a Verification Portal link so a program they're approved for, such as the Cyber Verification Program, can apply through your platform.
 ---
 
-Anthropic runs programs that an organization can apply to in the Verification Portal. For an end customer’s approvals to apply when they use Claude through your platform, the end customer links their user profile to their own Anthropic organization in the portal. You start the process: create an enrollment link for the profile and give it to the end customer.
+Anthropic runs programs that give approved organizations more access. For example, the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) lets vetted security teams work with reduced cyber safeguards. An end customer can use a program through your platform if their own organization is approved. You create an enrollment link for their user profile and give it to them. They then link the user profile to their own Anthropic organization in the Verification Portal, where organizations apply to programs. On some cloud platforms, you also have to [link your cloud accounts](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project).
 
-A user profile tells Anthropic which of your end customers each API request is for. You create one for each end customer and send its `uprof_` ID on every request you make for them. The profile must exist before you can create a link for it. To create one, see [User profiles for end-customer attribution](https://platform.claude.com/docs/en/manage-claude/user-profiles).
+A [user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles) tells Anthropic which of your end customers each API request is for. You send its ID on every request you make for that end customer. The user profile must exist before you can create a link for it. To create one, see [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
 
-You can skip this page if you need only attribution, or if creating enrollment links isn’t enabled for your organization.
+You can skip creating an enrollment link if none of your end customers needs an Anthropic program through your platform. You can also skip it if creating enrollment links isn’t enabled for your organization.
 
 ## Create the link
 
-To create an enrollment link for a profile, call [`POST /v1/user_profiles/{id}/action_urls`](https://platform.claude.com/docs/en/api/user_profiles/action_urls/create) with the profile’s ID in the path. In the request body, set `action.type` to `enroll_end_user`.
-
-The call returns a `404` if creating enrollment links isn’t enabled for your organization. That’s the same status as for a profile ID it can’t find, so check the ID first.
+To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{id}/action_urls`](https://platform.claude.com/docs/en/api/user_profiles/action_urls/create) with the user profile’s ID in the path. In the request body, set `action.type` to `enroll_end_user`.
 
 <CodeGroup>
   ```bash cURL
@@ -135,35 +133,37 @@ The response contains the link and the time it stops working:
 }
 ```
 
-The link works until the time in `expires_at`, about an hour after you create it. Create it when the end customer asks for it, for example when they click a button in your product, not ahead of time in an email they might read later. They can open the link more than once until it expires. If it has expired, create a new one: each call returns a fresh link. Creating a new link doesn’t cancel earlier ones.
+The link works until the time in `expires_at`, about an hour after you create it. Create it when the end customer asks for it, such as when they click a button in your product. Don’t create it ahead of time and send it in an email they might read later. They can open the link more than once until it expires. If it has expired, create a new one: each call returns a fresh link. Creating a new link doesn’t cancel earlier ones.
 
-Anyone who has the link can use it until it expires, so give it only to the end customer it’s for. Send it to an admin or owner of the end customer’s Anthropic organization, because only an admin or owner can link a profile. Don’t parse the URL or build one yourself. Its format can change.
+Anyone who has the link can use it until it expires, so give it only to the end customer it’s for. Send it to an admin or owner of the end customer’s Anthropic organization, because only an admin or owner can link a user profile. Don’t parse the URL or build one yourself. Its format can change.
+
+The call returns a `404` if creating enrollment links isn’t enabled for your organization. That’s the same status as for a user profile ID it can’t find, so check the ID first.
 
 If you’re using Claude Platform on AWS, create the link with `POST /v1/user_profiles/{id}/enrollment_url` instead, and send the `anthropic-beta: user-profiles-2026-08-18` header. That request takes no body, and the response has the same `url` and `expires_at` fields. In the SDK and the CLI, that call is in the beta namespace: `client.beta.user_profiles.create_enrollment_url()` (typescript: `client.beta.userProfiles.createEnrollmentURL()`; csharp: `client.Beta.UserProfiles.CreateEnrollmentUrl()`; go: `client.Beta.UserProfiles.NewEnrollmentURL()`; java: `client.beta().userProfiles().createEnrollmentUrl()`; php: `$client->beta->userProfiles->createEnrollmentURL()`; cli: `ant beta:user-profiles create-enrollment-url`).
 
-If your inference runs on a Microsoft Foundry deployment hosted on Anthropic, create the link from the organization on the Claude API that created the profile. `POST /v1/user_profiles/{id}/action_urls` is not available on Microsoft Foundry.
+If you use a Microsoft Foundry deployment hosted on Anthropic, create the link from the Claude API organization that created the user profile. `POST /v1/user_profiles/{id}/action_urls` is not available on Microsoft Foundry.
 
 ## What the end customer sees
 
-The link opens Anthropic’s Verification Portal at `portal.anthropic.com`. After the end customer logs in, the portal shows them the name of your Anthropic organization and the profile’s ID.
+The link opens Anthropic’s Verification Portal at `portal.anthropic.com`. After the end customer logs in, the portal shows them the name of your Anthropic organization and the user profile’s ID.
 
 <Steps>
   <Step title="Log in">
-    The end customer logs in with an Anthropic account: one they already use for the Claude Console or claude.ai, or a new one that they create at this step. The portal keeps its own login session, separate from the Claude Console and claude.ai. If they belong to more than one organization, they pick the one to link.
+    The end customer logs in with an Anthropic account. If they don’t already have one for the Claude Console or claude.ai, they create one at this step. The portal keeps its own login session, separate from the Claude Console and claude.ai. If they belong to more than one organization, they pick the one to link.
 
     <Frame caption="Before logging in, the end customer sees why they were sent to the portal.">
       ![Verification Portal card titled Link your account to apply for trusted access, with a Continue to log in button.](https://platform.claude.com/docs/images/user-profiles/portal-log-in.png)
     </Frame>
   </Step>
 
-  <Step title="Link the profile">
-    The portal shows a card titled **Link your partner profile**. It names your platform, the profile’s ID, the end customer’s organization, and when the invitation expires. The end customer selects **Link profile** to accept or **Skip for now** to continue to the portal without linking.
+  <Step title="Link the user profile">
+    The portal shows a card titled **Link your partner profile**. It names your platform, the user profile’s ID, the end customer’s organization, and when the invitation expires. The end customer selects **Link profile** to accept or **Skip for now** to continue to the portal without linking.
 
-    <Frame caption="The end customer confirms which organization the profile links to.">
+    <Frame caption="The end customer confirms which organization the user profile links to.">
       ![Verification Portal card titled Link your partner profile, with the partner, profile ID, organization, and expiry shown.](https://platform.claude.com/docs/images/user-profiles/portal-link-profile.png)
     </Frame>
 
-    Only an admin or owner of the organization can link a profile. Anyone else sees **Admin access needed** and can’t link the profile. They can switch to an organization where they are an admin or owner. Otherwise, tell the end customer that an admin or owner of their Anthropic organization has to open the link.
+    Only an admin or owner of the organization can link a user profile. Anyone else sees **Admin access needed** and can’t link it. They can switch to an organization where they are an admin or owner. Otherwise, tell the end customer that an admin or owner of their Anthropic organization has to open the link.
   </Step>
 
   <Step title="See the confirmation">
@@ -175,27 +175,38 @@ The link opens Anthropic’s Verification Portal at `portal.anthropic.com`. Afte
   </Step>
 </Steps>
 
-If the link has expired by the time an admin or owner opens it and logs in, the portal shows **This invitation has expired** and tells them to ask you for a new one.
+If the link expires before an admin or owner opens it and logs in, the portal shows **This invitation has expired**. It also tells them to ask you for a new one.
 
-A profile links to one organization. If it’s already linked to a different one, the portal says **This partner profile is already linked to a different organization** and doesn’t link it. An admin or owner of the organization it’s linked to can unlink it under **Linked accounts** in the portal. After that, create a new link and send it to the end customer.
+A user profile links to one organization. If it’s already linked to a different one, the portal says **This partner profile is already linked to a different organization** and doesn’t link it. An admin or owner of the organization it’s linked to can unlink it under **Linked accounts** in the portal. After that, create a new link and send it to the end customer.
 
-## After the end customer links the profile
+## After the end customer links the user profile
 
-The portal doesn’t send the end customer back to your product, and Anthropic doesn’t notify you. Tell the end customer in your own interface to return when they have finished.
+The portal doesn’t send the end customer back to your product, and Anthropic doesn’t tell you that the user profile was linked. Tell the end customer in your own interface to return when they have finished.
 
-Linking doesn’t approve anything by itself. It connects the profile to the end customer’s organization, so that programs the organization is approved for apply to requests that carry the profile’s ID, except Cyber Verification Program access levels, which the end customer turns on for each linked profile in the portal. The profile has no field that says it is linked.
+Linking doesn’t approve anything by itself. It connects the user profile to the end customer’s organization. Programs the organization is approved for then apply to requests that carry the user profile’s ID. The exception is Cyber Verification Program access levels. The end customer turns them on for each linked user profile on the program’s page in the portal. A level applies only where Anthropic allows it for your platform. The user profile has no field that says it is linked.
 
-To see which programs apply to a profile, [retrieve the profile](https://platform.claude.com/docs/en/api/user_profiles/retrieve) and read `programs`. It has a key for each program, such as `cyber`, and every profile has every key. Each key is one of the following:
+To see which programs apply to a user profile, [retrieve the user profile](https://platform.claude.com/docs/en/api/user_profiles/retrieve) and read `programs`. It has a key for each program, such as `cyber`, and every user profile has every key. Each key’s value is one of the following:
 
 * `null`: Anthropic has no status to report for that program. Every key is `null` if Anthropic hasn’t enabled programs for your organization.
-* An object: Its `status` is `active` when the program applies to the profile, otherwise `pending` or `rejected`.
+* An object: Its `status` is `active` when the program applies to the user profile, otherwise `pending` or `rejected`.
 
-The end customer can see the linked profile under **Linked accounts** in the portal.
+The end customer can see the linked user profile under **Linked accounts** in the portal.
 
-If your inference runs on Claude Models on Google Cloud (Google managed) or Amazon Bedrock, you have to link your own accounts too. Programs apply to requests from an AWS account or Google Cloud project only after you link it to the Anthropic organization that creates your profiles. On Amazon Bedrock, only some models accept a profile ID. See [Attribute requests on Claude Models on Google Cloud (Google managed) and Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/user-profiles#attribute-requests-on-amazon-bedrock-and-google-cloud).
+## Link an AWS account or Google Cloud project
+
+If you send user profile IDs to Claude Models on Google Cloud (Google managed) or Amazon Bedrock, you have to link your cloud accounts too. On these two platforms, [programs that apply to a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile) take effect only on requests from a linked AWS account or Google Cloud project. What you link depends on the platform:
+
+* **Claude Models on Google Cloud (Google managed):** Link each Google Cloud project that sends requests with user profile IDs to this platform. You don’t need to link a project you use only for your own usage.
+* **Amazon Bedrock:** Link each AWS account that sends requests with user profile IDs to this platform. You don’t need to link an account you use only for your own usage.
+
+Linking an account or project has these steps:
+
+1. An admin or owner of the organization that creates your user profiles goes to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. There, they start linking the account or project.
+2. Someone who can manage IAM in the AWS account or Google Cloud project follows the instructions that the portal provides.
+3. An admin or owner of the organization that creates your user profiles completes the verification in the portal. The link is complete when the portal shows the account or project as **Linked**.
 
 ## Next steps
 
-For each field that a retrieved profile contains, see the [Retrieve a profile](https://platform.claude.com/docs/en/api/user_profiles/retrieve) reference.
+For each field that a retrieved user profile contains, see the [Retrieve a user profile](https://platform.claude.com/docs/en/api/user_profiles/retrieve) reference.
 
-To create profiles, send their IDs on your requests, and keep them current, see [User profiles for end-customer attribution](https://platform.claude.com/docs/en/manage-claude/user-profiles).
+To create user profiles and send their IDs on your requests, see [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests). To keep them current, see [Manage user profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles). On a cloud platform, see [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms).
