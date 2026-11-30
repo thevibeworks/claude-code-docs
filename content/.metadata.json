@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-11-29T18:57:31.149054Z",
+    "fetch_date": "2026-11-30T09:28:07.651524Z",
     "section": "all"
   },
   "items": [
@@ -6953,8 +6953,8 @@
       "url": "https://code.claude.com/docs/en/desktop",
       "status": "success",
       "path": "en/docs/claude-code/desktop.md",
-      "sha256": "f6d4e8c74628f6c465af402431a7a56a6a09daaf0ed0c1a5ab055208d2ef1fb0",
-      "size": 242246
+      "sha256": "9ce0ce1f6ce678af884121489dc216656d3239bb4f9cbbc780183b6627899aae",
+      "size": 245392
     },
     {
       "url": "https://code.claude.com/docs/en/desktop-linux",
@@ -6974,8 +6974,8 @@
       "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
       "status": "success",
       "path": "en/docs/claude-code/desktop-scheduled-tasks.md",
-      "sha256": "3226336bee0d7cbeaadccb4e3dc15f246035b2e3c8c37ba0bd674c0a4d842b85",
-      "size": 16539
+      "sha256": "e1f442a2fdc43492cfd527608ce543fe67f2503270e3fde7124cea72f6279f62",
+      "size": 16844
     },
     {
       "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
@@ -7828,8 +7828,8 @@
       "url": "https://code.claude.com/docs/en/settings-reference",
       "status": "success",
       "path": "en/docs/claude-code/settings-reference.md",
-      "sha256": "577acd39fb1acabfb5628f1077eefba95960c2d532607dade5bbd03e13c1e728",
-      "size": 463481
+      "sha256": "ef5992b8d7599048b8a46737180a3095a21dcf5da87ec208ece72b536fc596ca",
+      "size": 464144
     },
     {
       "url": "https://code.claude.com/docs/en/settings-example",
@@ -15521,8 +15521,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/data-storage",
       "status": "success",
       "path": "claude/third-party/claude-desktop/data-storage.md",
-      "sha256": "11dc5794d336f35d2cee87ad68da299b2826ac8f1d9a1cbaa9b3ba28747c6c1a",
-      "size": 60911
+      "sha256": "38239f991c3c1fe8f4a949a0584740fc971c6f588a0f2656afce87369f4dd902",
+      "size": 61421
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/design-and-slides",
@@ -15584,8 +15584,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/installation",
       "status": "success",
       "path": "claude/third-party/claude-desktop/installation.md",
-      "sha256": "805227ebfc10513bacc783ca3a33ace5117262810e4214e7c0fa4cebe8f3aa06",
-      "size": 52806
+      "sha256": "aa005a7440014d8a4651278b43daaa769bbdc667e72cb71a22101dcd6d2423a4",
+      "size": 53302
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/legal",
@@ -15619,8 +15619,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/mdm",
       "status": "success",
       "path": "claude/third-party/claude-desktop/mdm.md",
-      "sha256": "2017b6d5594112728dd5015658b80847337d56f0b12f388c3d7c67d04e118050",
-      "size": 25004
+      "sha256": "a0a28b5b06846b5136aee577b8f25889c38387d2325aa64a4ff55c6a9e891bfb",
+      "size": 25167
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/models",
@@ -15661,8 +15661,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions",
       "status": "success",
       "path": "claude/third-party/claude-desktop/ssh-remote-sessions.md",
-      "sha256": "d3e2b9dadfffad33a388dbaa15860aee49be09a140aec26ad59b72588c202124",
-      "size": 216771
+      "sha256": "8070c01245ae0e5eb9d071986c333df3b0ba6e5e2baea491eaf6a3815d949b88",
+      "size": 236309
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/status-line",

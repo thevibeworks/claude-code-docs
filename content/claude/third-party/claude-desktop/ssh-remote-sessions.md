@@ -727,7 +727,7 @@ The host needs the following.
 * The server doesn't need to allow TCP, Unix socket, agent, or X11 forwarding. A `ProxyJump` host must allow TCP forwarding to the SSH port of the session's host.
 * A POSIX shell, or PowerShell on Windows.
 * `git` on the path, for git features.
-* A home directory that the SSH user can write to and run programs from, with about 1 GB of disk space for the three Claude Code versions the app keeps and a fourth while an update installs. A home directory mounted `noexec` doesn't work.
+* A home directory that the SSH user can write to and run programs from, with about 1 GB of disk space for the three Claude Code versions the app keeps and a fourth while an update installs. A home directory mounted `noexec` doesn't work. Where [`sshHostProgramsPreinstalled`](#preinstall-the-remote-server-and-claude-code-on-ssh-hosts) is on, the home directory must still be writable, but Claude Desktop puts neither the remote server nor Claude Code there.
 
 The device needs the OpenSSH client (`ssh` and `ssh-keygen`). Claude Desktop runs the first `ssh` on the user's `PATH`. On macOS and Linux, while `sshClientPath` is unset, Claude Desktop can also run `/usr/bin/ssh`. On Windows, the first `ssh` is the first `ssh.exe`, and a `.bat`, `.cmd`, or `.ps1` wrapper named `ssh` isn't run. For the `ssh` that carries the connection on a Windows device, see [Prepare Windows devices for the OpenSSH client](#prepare-windows-devices-for-the-openssh-client).
 
@@ -989,6 +989,131 @@ With a per-user client, plan for the SSH files, prompts, and sign-ins that [Use 
 * **Moved or mounted profiles**: Claude Desktop looks in `AppData\Local` under the user's profile folder, even where the `LOCALAPPDATA` variable points elsewhere. It refuses a profile folder that is a UNC path, such as `\\server\profiles\user`. Where Windows mounts the profile from a profile container, test one device before you deliver the value to the others.
 * **A changed or removed value**: a running Claude Desktop can keep using the client after you change or remove the value. Have users quit and reopen Claude Desktop.
 
+## Preinstall the remote server and Claude Code on SSH hosts
+
+By default, Claude Desktop puts the [remote server](#how-a-remote-session-works) and Claude Code in each SSH user's home directory on the host and runs them from there. With `sshHostProgramsPreinstalled` (beta) set to `true`, Claude Desktop runs both programs from `/usr/libexec/claude-desktop-ssh`, a folder on the host that root owns and you fill, and uploads neither program. The key requires Claude Desktop 6.6395.0 or later. On a Mac, use 6.6395.1 or later.
+
+Turn the key on where hosts don't run programs from home directories, for example under a `noexec` mount or an application allowlist, or where your policy has root install the programs that run on a host.
+
+Plan for these effects before you turn the key on:
+
+* **Hosts that Claude Desktop refuses**: Claude Desktop refuses hosts that aren't Linux, and Linux hosts that lack the versions of the remote server and Claude Code that Claude Desktop needs. It doesn't upload the programs instead. A remote server that already runs on such a host keeps running, with the work under it, and a device with the key on can't connect to it. You can end it on the host.
+* **Exact versions**: each Claude Desktop release needs one version of the remote server and one version of Claude Code. A device that updates before you install those versions can't connect to your hosts, or reach work that already runs on them, so [hold updates until the hosts are ready](#install-new-versions-before-devices-update). Claude Desktop starts Claude Code with its background updates turned off.
+* **Running work**: the first time a device with the key on connects to a host that has both versions, Claude Desktop ends the remote server that it started from the home directory, and the work that runs under that remote server. A turn in progress is cut off, and users can resume the conversation afterward. A running Claude Desktop can apply the key without a restart. Deliver the change when no work runs on the hosts, overnight runs included, and tell users first. Turning the key off interrupts that work too.
+* **What stays in the home directory**: the home directory must still be writable. The remote server keeps its [socket, token, and log](#host-requirements) there, and Claude Desktop still puts synced plugins, their programs included, and uploaded files there. A `noexec` mount or an allowlist can stop the plugins' programs from running. The key doesn't restrict other code that runs under the SSH user's account, so it isn't a security boundary against that account.
+* **Earlier copies in home directories**: Claude Desktop doesn't remove the copies of both programs that it put in `~/.claude/remote/srv/` and `~/.claude/remote/ccd-cli/` before the key came on. If your policy wants them gone, have each SSH user remove their own copies. Don't delete them as root. Wait until every device whose users connect to the host has the key on and none of their work still runs from the copies.
+
+### Install the remote server and Claude Code on a host
+
+1. **Find the two versions.** Under each release, the [Claude Desktop release notes](https://claude.com/docs/cowork/changelog.md) give the `Bundled Claude Code version` and the `SSH helper version`, which is the remote server's version.
+
+2. **Download both programs.** Run these commands in a terminal, in an empty folder, on a Linux machine that has `curl`, `gpg`, `zstd`, and `jq` and can reach `downloads.claude.ai`. The hosts don't need to reach that address. Replace the two placeholders with the versions for the Claude Desktop release that your devices will run. To choose the builds, run `uname -m` and `ldd --version` on a host.
+
+   ```bash theme={null}
+   HELPER="<SSH helper version>"
+   HELPER_BUILD=linux-amd64   # linux-arm64 where uname -m prints aarch64; glibc and musl hosts take the same build
+   CODE="<Claude Code version>"
+   CODE_BUILD=linux-x64       # linux-arm64 on aarch64; linux-x64-musl or linux-arm64-musl where ldd --version names musl
+   curl -fsSL -o helper-manifest.json "https://downloads.claude.ai/claude-ssh-releases/$HELPER/manifest.json"
+   curl -fsSL -o claude-ssh.zst "https://downloads.claude.ai/claude-ssh-releases/$HELPER/$HELPER_BUILD/claude-ssh.zst"
+   zstd -d claude-ssh.zst -o server
+   curl -fsSLO "https://downloads.claude.ai/claude-code-releases/$CODE/manifest.json"
+   curl -fsSLO "https://downloads.claude.ai/claude-code-releases/$CODE/manifest.json.sig"
+   curl -fsSL -o claude "https://downloads.claude.ai/claude-code-releases/$CODE/$CODE_BUILD/claude"
+   ```
+
+3. **Check the downloads.** Check Anthropic's signature on Claude Code's `manifest.json` as [Verify the manifest signature](https://code.claude.com/docs/en/setup#verify-the-manifest-signature) describes. Then compare all three files with the manifests, in the same folder:
+
+   ```bash theme={null}
+   jq -r --arg b "$HELPER_BUILD" '.platforms[$b] | "\(.checksum)  claude-ssh.zst\n\(.binarySha256)  server"' helper-manifest.json | sha256sum -c
+   jq -r --arg b "$CODE_BUILD" '.platforms[$b] | "\(.checksum)  claude"' manifest.json | sha256sum -c
+   sha256sum server claude
+   ```
+
+   The commands print `claude-ssh.zst: OK`, `server: OK`, and `claude: OK`, then the checksums of `server` and `claude`. Keep those two checksums for the check on each host. The remote server's manifest isn't signed, so its checksums show only that your copies match what `downloads.claude.ai` served.
+
+4. **Install the files.** Copy `server` and `claude` to a folder on the host that only root can write. In that folder, with `HELPER` and `CODE` set to the same two versions, run these commands as root in a terminal on the host. A command stops with an error if you haven't set its variable:
+
+   ```bash theme={null}
+   P=/usr/libexec/claude-desktop-ssh
+   install -d -m 0755 -o root -g root "$P" "$P/srv" "$P/srv/${HELPER:?}" "$P/ccd-cli"
+   install -m 0755 -o root -g root server "$P/srv/${HELPER:?}/server"
+   install -m 0755 -o root -g root claude "$P/ccd-cli/${CODE:?}"
+   ```
+
+   Where an application allowlist runs on the host, add both installed files to it.
+
+5. **Check the result.** Sign in to the host as one of your SSH users, start `sh`, set `HELPER` and `CODE` again, and run these commands:
+
+   ```bash theme={null}
+   P=/usr/libexec/claude-desktop-ssh
+   stat -c '%U:%G %a %n' / /usr /usr/libexec "$P" "$P/srv" "$P/srv/${HELPER:?}" "$P/srv/${HELPER:?}/server" "$P/ccd-cli" "$P/ccd-cli/${CODE:?}"
+   sha256sum "$P/srv/${HELPER:?}/server" "$P/ccd-cli/${CODE:?}"
+   ```
+
+   Every `stat` line starts with `root:root` and shows mode `755` or `555`. A stricter mode on `/`, `/usr`, or `/usr/libexec` is fine as long as SSH users can enter the folder. The two checksums equal the ones that you kept. If a line differs, run neither file. [Correct the file or folder](#correct-a-wrong-file-or-folder) first, and then start this step again.
+
+   Once every line is as described, run both programs in the same terminal:
+
+   ```bash theme={null}
+   "${P:?}/srv/${HELPER:?}/server" --version
+   "${P:?}/ccd-cli/${CODE:?}" --version
+   ```
+
+   The two commands print the same versions as the folder and file names, in the form `claude-ssh <version> (built <time>)` and `<version> (Claude Code)`.
+
+The folder must meet the following conditions. Otherwise, users can get the card [Ask your admin to check Claude's installation](#ask-your-admin-to-check-claude%E2%80%99s-installation). Claude Desktop doesn't find every fault, so check the folder yourself.
+
+* **Owner and mode**: root owns both files and every parent folder, and no group or other account can write to any of them. SSH users can enter the folders, and can read and run both files.
+* **Kind of file**: both are regular files with no setuid bit, setgid bit, or file capabilities. Neither the folder nor anything inside it is a symbolic link.
+* **Name**: the remote server sits in a folder named for its version, and the Claude Code file is named for its version. Versions for several releases can sit side by side.
+* **File system**: the folder is on the machine's own disk or in the container's image, not on a network share. Where SSH logins start in a container, install the files in that container's image, and test one such host with a pilot device first.
+
+Keep both files exactly as you downloaded them, and turn off any packaging step that strips or rewrites programs.
+
+Keep `/bin/sh` on every host, keep `stat` and `readlink` in `/usr/bin` or `/bin`, and let SSH users run all three. If `stat` in `/usr/bin` or `/bin` rejects the `-c` option, replace it, for example with the one in GNU coreutils.
+
+#### Correct a wrong file or folder
+
+To correct a wrong owner or mode, or a file whose checksum differs, work as root in a terminal on the host:
+
+* **A file**: delete the file and install it again as **Install the files** describes. After `chown` or `chmod` alone, another account that opened the file for writing while the owner or mode was wrong can still change the file's contents.
+* **`/usr/libexec/claude-desktop-ssh` or a folder inside it**: note the versions that the folder holds, delete the folder, and install each of those versions again.
+* **A folder above `/usr/libexec/claude-desktop-ssh`**: if root doesn't own the folder, or another account can write to it, treat the host as compromised.
+
+After you replace a file or folder, repeat **Check the result**. Then list what still runs from the folder, with the command under [Install new versions before devices update](#install-new-versions-before-devices-update). A line that ends in `(deleted)` names a program that started from a file that you replaced. As root in a terminal on the host, end each program whose line ends in `(deleted)`, for example with `kill`, which also ends the work that runs under that program. Leave the other programs running.
+
+### Turn on sshHostProgramsPreinstalled
+
+Start with one pilot device whose user connects to hosts that you have prepared for that device's version of Claude Desktop. Set `sshHostProgramsPreinstalled` to `true` in the device's [managed location](https://claude.com/docs/third-party/claude-desktop/mdm.md#4-deploy-the-configuration). Claude Desktop takes this key from device management and ignores it in the local configuration, a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md)'s response, and the Enterprise Admin Console.
+
+* **Versions on the device**: deliver the key to devices on Claude Desktop 6.6395.0 or later (on a Mac, 6.6395.1 or later), and [hold their updates](#install-new-versions-before-devices-update) first. A version that doesn't recognize the key [can turn off other settings](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize).
+* **Where to put the key**: put it in the machine-level profile or policy, together with your other Claude Desktop keys. On Windows, a value in machine policy (`HKLM`) makes Claude Desktop [ignore user policy](https://claude.com/docs/third-party/claude-desktop/mdm.md#4-deploy-the-configuration) (`HKCU`) entirely, so move keys that you keep in user policy to machine policy first. On a Mac, put every key in one machine profile, as the same section describes. A profile or policy that sets only this key leaves the device's local configuration in force, and still [changes other behaviors on the device](https://claude.com/docs/third-party/claude-desktop/mdm.md#what-a-profile-or-policy-changes-on-a-device).
+* **Hosts with a corporate launcher**: where the host's Claude Code managed settings name a [launcher](https://claude.com/docs/third-party/claude-desktop/code.md#start-code-sessions-through-a-corporate-launcher) in `processWrapper`, Claude Desktop gives that launcher the path of Claude Code in the folder, so the host needs both programs. Set `claudeCodeProcessWrapperEnabled` to `true` in the same profile or policy as this key, and also where a bootstrap server or the Enterprise Admin Console serves your configuration. Otherwise, new sessions can [start without the launcher](https://claude.com/docs/third-party/claude-desktop/code.md#devices-that-skip-the-corporate-launcher).
+* **Linux devices with an exported file**: the in-app configuration window has no field for this key. Where `/etc/claude-desktop/managed-settings.json` is that window's [JSON export](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#the-linux-configuration-file), which has a `$schemaVersion` key, add each key yourself at its nested place, inside the object of that name if the file already has one: `codeSurface.sshHostProgramsPreinstalled`, `autoUpdate.disabled` for `disableAutoUpdates`, and, for hosts with a launcher, `workspace.claudeCodeProcessWrapperEnabled`. A key at the top level of an export makes Claude Desktop ignore every setting in the export's nested form, the connection included.
+* **The value on Windows**: write a `REG_DWORD` of `1`. Claude Desktop [doesn't see some other value types](https://claude.com/docs/third-party/claude-desktop/mdm.md#4-deploy-the-configuration), and then leaves the key off without a warning.
+* **A policy that Claude Desktop can't read**: where Claude Desktop can't read the device's policy, it can upload both programs to home directories as it does without the key. Look for `two programs preinstalled on SSH hosts` in `ssh.log` on each device, not only on the pilot device.
+
+To apply the key at once, have the pilot user quit and reopen Claude Desktop. After the user connects to a host, search `ssh.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) on the device for `two programs preinstalled on SSH hosts`. Claude Desktop writes that line when it connects with the key on.
+
+To go back, set the key to `false` and have users quit and reopen Claude Desktop. Claude Desktop then puts both programs in home directories again, so it can't use hosts that don't run programs from there. If you held updates only for this key, release them.
+
+### Install new versions before devices update
+
+A release's notes come out together with the release, so you can't install its programs ahead of time. Hold updates on your devices instead:
+
+1. **Hold updates.** Set [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) to `true` and distribute new releases of Claude Desktop yourself, as [Updates](https://claude.com/docs/third-party/claude-desktop/installation.md#updates) describes. Claude Desktop then fetches no updates, security fixes included, until you distribute them.
+   * **Other app-behavior keys**: `disableAutoUpdates` is an [app-behavior key](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence), so put every other app-behavior key that your devices use, such as a proxy key or `claudeCodeProcessWrapperEnabled`, in the same profile or policy.
+   * **A bootstrap server or the Enterprise Admin Console**: where one also serves your configuration, set `disableAutoUpdates` there too.
+   * **An update that is already downloaded**: an update that a device downloaded before the hold can still install when Claude Desktop next restarts. Have each user restart Claude Desktop once after the hold arrives, and prepare the hosts for the version that it then runs.
+   * **Updates from outside Claude Desktop**: on Linux devices, apt installs new versions whatever the value of `disableAutoUpdates`, so also [keep those devices on the versions you distribute](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates). The Microsoft Store package updates through the Store, so hold its updates there.
+2. **Read the new release's notes** for its two versions. A release can keep one or both versions of the release before it.
+3. **Install the new versions on every host**, beside the old ones, and check them as [Install the remote server and Claude Code on a host](#install-the-remote-server-and-claude-code-on-a-host) describes.
+4. **Test with pilot devices.** Update one pilot device of each operating system that your users run, and have each pilot user start a session on one host of each kind that you maintain, for example each Linux distribution or container image. If a pilot user gets an error card, follow the card's entry under [Troubleshoot](#troubleshoot) before you go on.
+5. **Update the other devices.**
+
+Keep the old versions on a host until every device has updated and nothing runs from the old files. To list what still runs from the folder, run `ls -l /proc/[0-9]*/exe 2>/dev/null | grep /usr/libexec/claude-desktop-ssh/` as root in a terminal on the host. Each line that it prints names a file that is still running.
+
 ## Troubleshoot
 
 ### Your organization doesn't allow this SSH connection
@@ -1024,6 +1149,24 @@ The card's title is `Claude Code on <host> couldn't sign in to AWS`. The host ha
 A launcher started this session, or the session that it was made from, and now the host names no launcher or `claudeCodeProcessWrapperEnabled` is off. Claude Desktop shows this card only if a new session can use [the host's own AWS profile](#amazon-bedrock-with-a-named-profile). The user can select **New session**, and the new session signs in with the host's own AWS profile, if the host has one. To continue the old session, name the launcher on the host again and turn `claudeCodeProcessWrapperEnabled` on.
 
 This card requires Claude Desktop 7.37095.0 or later.
+
+### Ask your admin to set up Claude
+
+The card's title is `Ask your admin to set up Claude on <host>`, and the card says `This host doesn’t have the version of Claude this app needs.` The device has [`sshHostProgramsPreinstalled`](#preinstall-the-remote-server-and-claude-code-on-ssh-hosts) on, and Claude Desktop, signed in as the SSH user, finds no file at one of the two paths that its version needs. Ask the user for `ssh.log` from the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) on the device, which names each missing file. [Install those versions on the host](#install-the-remote-server-and-claude-code-on-a-host), and check that the SSH user can enter every parent folder.
+
+### Ask your admin to check Claude's installation
+
+The card's title is `Ask your admin to check Claude’s installation on <host>`, and the card says `Claude is installed on this host but didn’t pass its startup check.` The device has [`sshHostProgramsPreinstalled`](#preinstall-the-remote-server-and-claude-code-on-ssh-hosts) on and the files are on the host. Causes include the following:
+
+* **The conditions for the folder**: a file or a parent folder doesn't meet the conditions that [Install the remote server and Claude Code on a host](#install-the-remote-server-and-claude-code-on-a-host) describes.
+* **A program that the host doesn't run**: the SSH user can't run the file, the build is for another processor or C library, or an application allowlist on the host doesn't trust the new file yet.
+* **A Claude Code file named for another version**: Claude Code reports a version that differs from its file's name.
+
+As the SSH user, run the commands under **Check the result** in [Install the remote server and Claude Code on a host](#install-the-remote-server-and-claude-code-on-a-host). `ssh.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) on the device gives the path and the reason.
+
+### Connect to a Linux host that your organization has set up
+
+The card's title is `Connect to a Linux host that your organization has set up`, and the card says `Your organization allows SSH sessions only on Linux hosts it has set up for Claude.` The device has [`sshHostProgramsPreinstalled`](#preinstall-the-remote-server-and-claude-code-on-ssh-hosts) on, and the host isn't Linux, or the SSH user's login shell on a Linux host is PowerShell. Have the user connect to a Linux host that you prepared, or give the account another login shell.
 
 ### SSH host key verification failed
 
