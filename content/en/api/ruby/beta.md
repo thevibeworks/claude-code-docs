@@ -9,7 +9,7 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
 
 ### Anthropic Beta
 
-- `type AnthropicBeta = String | :"computer-use-2024-10-22" | :"computer-use-2025-01-24" | :"output-128k-2025-02-19" | 56 more`
+- `type AnthropicBeta = String | :"computer-use-2024-10-22" | :"computer-use-2025-01-24" | :"output-128k-2025-02-19" | 57 more`
 
   Beta names you can send in the `anthropic-beta` header.
 
@@ -113,6 +113,8 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -190,6 +192,12 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
   - `message: String`
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+### Beta CMEK Not Approved Error Details
+
+- `class BetaCMEKNotApprovedErrorDetails`
+
+  - `error_code: :cmek_not_approved`
 
 ### Beta Currency
 
@@ -389,6 +397,18 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
 
   - `request_id: String | nil`
 
+### Beta External Key Not Found Error Details
+
+- `class BetaExternalKeyNotFoundErrorDetails`
+
+  - `error_code: :external_key_not_found`
+
+### Beta External Key Provider Mismatch Error Details
+
+- `class BetaExternalKeyProviderMismatchErrorDetails`
+
+  - `error_code: :external_key_provider_mismatch`
+
 ### Beta Gateway Timeout Error Object
 
 - `class BetaGatewayTimeoutErrorObject`
@@ -400,6 +420,18 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
   - `message: String`
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+### Beta GCP Project Controlled By Another Organization Error Details
+
+- `class BetaGCPProjectControlledByAnotherOrganizationErrorDetails`
+
+  - `error_code: :gcp_project_controlled_by_another_organization`
+
+### Beta GCP Project Not Verified Error Details
+
+- `class BetaGCPProjectNotVerifiedErrorDetails`
+
+  - `error_code: :gcp_project_not_verified`
 
 ### Beta Invalid Request Error Object
 
@@ -483,11 +515,29 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
 
+### Beta Region Not Supported Error Details
+
+- `class BetaRegionNotSupportedErrorDetails`
+
+  - `error_code: :region_not_supported`
+
 ### Beta Request Body Timeout Error Details
 
 - `class BetaRequestBodyTimeoutErrorDetails`
 
   - `error_code: :request_body_timeout`
+
+### Beta Storage In Use Error Details
+
+- `class BetaStorageInUseErrorDetails`
+
+  - `error_code: :storage_in_use`
+
+### Beta Storage Not Approved Error Details
+
+- `class BetaStorageNotApprovedErrorDetails`
+
+  - `error_code: :storage_not_approved`
 
 ### Beta Unsupported Charset Error Details
 
@@ -496,6 +546,62 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
   - `error_code: :unsupported_charset`
 
 ## Errors
+
+### BetaCMEKNotApprovedError
+
+HTTP status 400, error code `cmek_not_approved`
+
+- `class BetaCMEKNotApprovedError < Anthropic::Errors::BadRequestError`
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `error_code: :cmek_not_approved`
+
+  - `details: BetaCMEKNotApprovedErrorDetails`
+
+    - `error_code: :cmek_not_approved`
+
+### BetaExternalKeyNotFoundError
+
+HTTP status 400, error code `external_key_not_found`
+
+- `class BetaExternalKeyNotFoundError < Anthropic::Errors::BadRequestError`
+
+  The organization has no active External Key with this ID. The message names the field.
+
+  - `error_code: :external_key_not_found`
+
+  - `details: BetaExternalKeyNotFoundErrorDetails`
+
+    - `error_code: :external_key_not_found`
+
+### BetaExternalKeyProviderMismatchError
+
+HTTP status 400, error code `external_key_provider_mismatch`
+
+- `class BetaExternalKeyProviderMismatchError < Anthropic::Errors::BadRequestError`
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+  - `error_code: :external_key_provider_mismatch`
+
+  - `details: BetaExternalKeyProviderMismatchErrorDetails`
+
+    - `error_code: :external_key_provider_mismatch`
+
+### BetaGCPProjectNotVerifiedError
+
+HTTP status 400, error code `gcp_project_not_verified`
+
+- `class BetaGCPProjectNotVerifiedError < Anthropic::Errors::BadRequestError`
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+  - `error_code: :gcp_project_not_verified`
+
+  - `details: BetaGCPProjectNotVerifiedErrorDetails`
+
+    - `error_code: :gcp_project_not_verified`
 
 ### BetaOrganizationNotEnrolledInBetaError
 
@@ -511,6 +617,20 @@ HTTP status 400, error code `organization_not_enrolled_in_beta`
 
     - `error_code: :organization_not_enrolled_in_beta`
 
+### BetaRegionNotSupportedError
+
+HTTP status 400, error code `region_not_supported`
+
+- `class BetaRegionNotSupportedError < Anthropic::Errors::BadRequestError`
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+  - `error_code: :region_not_supported`
+
+  - `details: BetaRegionNotSupportedErrorDetails`
+
+    - `error_code: :region_not_supported`
+
 ### BetaRequestBodyTimeoutError
 
 HTTP status 400, error code `request_body_timeout`
@@ -525,6 +645,20 @@ HTTP status 400, error code `request_body_timeout`
 
     - `error_code: :request_body_timeout`
 
+### BetaStorageNotApprovedError
+
+HTTP status 400, error code `storage_not_approved`
+
+- `class BetaStorageNotApprovedError < Anthropic::Errors::BadRequestError`
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `error_code: :storage_not_approved`
+
+  - `details: BetaStorageNotApprovedErrorDetails`
+
+    - `error_code: :storage_not_approved`
+
 ### BetaUnsupportedCharsetError
 
 HTTP status 400, error code `unsupported_charset`
@@ -538,6 +672,34 @@ HTTP status 400, error code `unsupported_charset`
   - `details: BetaUnsupportedCharsetErrorDetails`
 
     - `error_code: :unsupported_charset`
+
+### BetaGCPProjectControlledByAnotherOrganizationError
+
+HTTP status 409, error code `gcp_project_controlled_by_another_organization`
+
+- `class BetaGCPProjectControlledByAnotherOrganizationError < Anthropic::Errors::ConflictError`
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+  - `error_code: :gcp_project_controlled_by_another_organization`
+
+  - `details: BetaGCPProjectControlledByAnotherOrganizationErrorDetails`
+
+    - `error_code: :gcp_project_controlled_by_another_organization`
+
+### BetaStorageInUseError
+
+HTTP status 409, error code `storage_in_use`
+
+- `class BetaStorageInUseError < Anthropic::Errors::ConflictError`
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+  - `error_code: :storage_in_use`
+
+  - `details: BetaStorageInUseErrorDetails`
+
+    - `error_code: :storage_in_use`
 
 ## Beta › Models
 
@@ -682,6 +844,8 @@ The Models API response can be used to determine which models are available for 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -1193,6 +1357,8 @@ The Models API response can be used to determine information about a specific mo
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -5873,6 +6039,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -14252,6 +14420,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -18707,6 +18877,8 @@ Streams a message like `stream_raw` and returns a MessageStream, which accumulat
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -23260,6 +23432,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -23594,6 +23768,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -23917,6 +24093,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -24237,6 +24415,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -24550,6 +24730,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -24764,6 +24946,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -29771,6 +29955,8 @@ Create Agent
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -30832,6 +31018,8 @@ List Agents
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -31878,6 +32066,8 @@ Get Agent
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -33879,6 +34069,8 @@ Update Agent
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -34914,6 +35106,8 @@ Archive Agent
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -35962,6 +36156,8 @@ List Agent Versions
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -37116,6 +37312,8 @@ Create a new environment with the specified configuration.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -37487,6 +37685,8 @@ List environments with pagination support.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -37846,6 +38046,8 @@ Retrieve a specific environment by ID.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -38316,6 +38518,8 @@ Update an existing environment's configuration.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -38683,6 +38887,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -38891,6 +39097,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -39253,6 +39461,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -39558,6 +39768,8 @@ Long poll for work items in the queue.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -39838,6 +40050,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -40124,6 +40338,8 @@ Record a heartbeat for a work item to maintain the lease.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -40353,6 +40569,8 @@ Stop a work item, initiating graceful or forced shutdown.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -40657,6 +40875,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -40942,6 +41162,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -41241,6 +41463,8 @@ Get statistics about the work queue for an environment.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -42605,6 +42829,8 @@ Create Session
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -44148,6 +44374,8 @@ List Sessions
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -45610,6 +45838,8 @@ Get Session
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -47652,6 +47882,8 @@ Update Session
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -49109,6 +49341,8 @@ Delete Session
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -49301,6 +49535,8 @@ Archive Session
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -50887,6 +51123,8 @@ List Events
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -51889,7 +52127,7 @@ List Events
 
       - `class BetaManagedAgentsToolUseLimitReachedErrorObject`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `type: :tool_use_limit_reached_error`
 
@@ -54445,6 +54683,8 @@ Send Events
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -55095,6 +55335,8 @@ Stream Events
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -56098,7 +56340,7 @@ Stream Events
 
       - `class BetaManagedAgentsToolUseLimitReachedErrorObject`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `type: :tool_use_limit_reached_error`
 
@@ -58344,6 +58586,8 @@ Add Session Resource
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -58568,6 +58812,8 @@ List Session Resources
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -58883,6 +59129,8 @@ Get Session Resource
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -59195,6 +59443,8 @@ Update Session Resource
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -59502,6 +59752,8 @@ Delete Session Resource
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -59723,6 +59975,8 @@ List Session Threads
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -60827,6 +61081,8 @@ Get Session Thread
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -61927,6 +62183,8 @@ Archive Session Thread
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -63037,6 +63295,8 @@ List Session Thread Events
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -64039,7 +64299,7 @@ List Session Thread Events
 
       - `class BetaManagedAgentsToolUseLimitReachedErrorObject`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `type: :tool_use_limit_reached_error`
 
@@ -66246,6 +66506,8 @@ Stream Session Thread Events
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -67248,7 +67510,7 @@ Stream Session Thread Events
 
       - `class BetaManagedAgentsToolUseLimitReachedErrorObject`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `type: :tool_use_limit_reached_error`
 
@@ -69885,6 +70147,8 @@ Create Deployment
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -70681,6 +70945,8 @@ List Deployments
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -71438,6 +71704,8 @@ Get Deployment
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -72596,6 +72864,8 @@ Update Deployment
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -73348,6 +73618,8 @@ Archive Deployment
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -74102,6 +74374,8 @@ Run Deployment Now
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -74526,6 +74800,8 @@ Pause Deployment
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -75279,6 +75555,8 @@ Unpause Deployment
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -76085,6 +76363,8 @@ List Deployment Runs
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -76514,6 +76794,8 @@ Get Deployment Run
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -76948,6 +77230,8 @@ Create a Vault
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -77188,6 +77472,8 @@ List Vaults
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -77422,6 +77708,8 @@ Retrieve a Vault
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -77663,6 +77951,8 @@ Update a Vault
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -77893,6 +78183,8 @@ Delete a Vault
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -78089,6 +78381,8 @@ Archive a Vault
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -78498,6 +78792,8 @@ Create a Credential
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -78872,6 +79168,8 @@ List Credentials
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -79233,6 +79531,8 @@ Retrieve a Credential
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -79734,6 +80034,8 @@ Update a Credential
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -80094,6 +80396,8 @@ Delete a Credential
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -80297,6 +80601,8 @@ Archive a Credential
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -80658,6 +80964,8 @@ Validate an MCP OAuth Credential
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -80972,6 +81280,8 @@ Create a Memory Store
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -81237,6 +81547,8 @@ List Memory Stores
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -81482,6 +81794,8 @@ Retrieve a Memory Store
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -81748,6 +82062,8 @@ Update a Memory Store
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -81993,6 +82309,8 @@ Delete a Memory Store
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -82191,6 +82509,8 @@ Archive a Memory Store
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -82464,6 +82784,8 @@ Create a Memory
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -82762,6 +83084,8 @@ List Memories
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -83057,6 +83381,8 @@ Retrieve a Memory
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -83359,6 +83685,8 @@ Update a Memory
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -83625,6 +83953,8 @@ Delete a Memory
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -83900,6 +84230,8 @@ List Memory Versions
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -84264,6 +84596,8 @@ Retrieve a Memory Version
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -84610,6 +84944,8 @@ Redact a Memory Version
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -84964,6 +85300,8 @@ Upload File
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -85261,6 +85599,8 @@ List Files
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -85543,6 +85883,8 @@ Download File
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -85750,6 +86092,8 @@ Get File Metadata
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -86028,6 +86372,8 @@ Delete File
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -86256,6 +86602,8 @@ Create Skill
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -86560,6 +86908,8 @@ List Skills
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -86839,6 +87189,8 @@ Get Skill
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -87113,6 +87465,8 @@ Delete Skill
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -87335,6 +87689,8 @@ Create Skill Version
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -87603,6 +87959,8 @@ List Skill Versions
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -87857,6 +88215,8 @@ Download a skill version's content as a zip archive.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -88044,6 +88404,8 @@ Get Skill Version
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -88293,6 +88655,8 @@ Delete Skill Version
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -89978,6 +90342,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -90344,6 +90710,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -90682,6 +91050,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -91113,6 +91483,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -91447,6 +91819,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -91645,6 +92019,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -91862,6 +92238,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -91952,6 +92330,1242 @@ puts(beta_user_profile_action_url)
   "expires_at": "2026-03-15T10:15:00Z",
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
+}
+```
+
+## Beta › User Profiles › Providers › Google › Data Controls
+
+### Get Google-Managed Data Controls
+
+`beta.user_profiles.providers.google.data_controls.retrieve(user_profile_id, **kwargs) -> BetaGoogleManagedDataControls`
+
+**GET** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+#### Parameters
+
+- `user_profile_id: String` (path parameter)
+
+  The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`).
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+- `workspace_id: optional String` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `type: :google_managed_data_controls`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `bucket_label_value: String`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `cmek: BetaGoogleManagedCMEKControl`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+    - `class BetaGoogleManagedCMEKDisabled`
+
+      The control is off and has no keys.
+
+      - `type: :disabled`
+
+      - `retired_keys: Array[BetaGoogleManagedRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedCMEKEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `type: :enabled`
+
+      - `external_key_ids: Hash[Symbol, String]`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `retired_keys: Array[BetaGoogleManagedRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+      - `status: Hash[Symbol, BetaGoogleManagedCMEKRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedCMEKRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedCMEKRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `type: :pending`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedCMEKRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `last_checked_at: Time | nil`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedCMEKRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `type: :failed`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedCMEKRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `storage: BetaGoogleManagedStorageControl`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+    - `class BetaGoogleManagedStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `type: :disabled`
+
+      - `retired_buckets: Array[BetaGoogleManagedRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `type: :enabled`
+
+      - `buckets: Hash[Symbol, BetaGoogleManagedStorageBucket]`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `kms_key_name: String | nil`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `location: String | nil`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `project_id: String | nil`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `retired_buckets: Array[BetaGoogleManagedRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+      - `status: Hash[Symbol, BetaGoogleManagedStorageRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `bucket_name: String`
+
+              The bucket's Cloud Storage name.
+
+            - `project_number: String`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `type: :pending`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedStorageFailedCheck]`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `check: :label_mismatch | :location_mismatch | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `:label_mismatch`
+
+              - `:location_mismatch`
+
+              - `:encryption`
+
+              - `:versioning`
+
+              - `:bucket_settings`
+
+              - `:lifecycle_rules`
+
+              - `:deletion_policy`
+
+              - `:grant_mismatch`
+
+              - `:kms_key_refused`
+
+              - `:probe_failed`
+
+              - `:project_not_verified`
+
+            - `message: String`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `role: :ingest | :read | :maintenance | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `:ingest`
+
+              - `:read`
+
+              - `:maintenance`
+
+              - `:media_erasure`
+
+              - `:verify`
+
+        - `class BetaGoogleManagedStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedStorageFailedCheck]`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `check: :label_mismatch | :location_mismatch | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `role: :ingest | :read | :maintenance | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `type: :failed`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedStorageFailedCheck]`
+
+            The checks that the last reported verification attempt failed.
+
+            - `check: :label_mismatch | :location_mismatch | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `role: :ingest | :read | :maintenance | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `updated_at: Time`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+  - `user_profile_id: String`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_google_managed_data_controls = anthropic.beta.user_profiles.providers.google.data_controls.retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_google_managed_data_controls)
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+### Update Google-Managed Data Controls
+
+`beta.user_profiles.providers.google.data_controls.update(user_profile_id, **kwargs) -> BetaGoogleManagedDataControls`
+
+**POST** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+#### Parameters
+
+- `user_profile_id: String` (path parameter)
+
+  The ID of the user profile whose Google-managed data controls to update (`uprof_...`).
+
+- `cmek: optional BetaGoogleManagedCMEKControlParams`
+
+  The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+  - `class BetaGoogleManagedCMEKDisabledParams`
+
+    Turns the control off and removes every region's key.
+
+    - `type: :disabled`
+
+  - `class BetaGoogleManagedCMEKEnabledParams`
+
+    Turns the control on, or changes its keys while it is on.
+
+    - `type: :enabled`
+
+    - `external_key_ids: optional Hash[Symbol, String | nil] | nil`
+
+      The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key.
+
+- `storage: optional BetaGoogleManagedStorageControlParams`
+
+  The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+  - `class BetaGoogleManagedStorageDisabledParams`
+
+    Turns the control off and removes every region's bucket.
+
+    - `type: :disabled`
+
+  - `class BetaGoogleManagedStorageEnabledParams`
+
+    Turns the control on, or changes its buckets while it is on.
+
+    - `type: :enabled`
+
+    - `buckets: optional Hash[Symbol, BetaGoogleManagedBucketReference | nil]`
+
+      The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket.
+
+      - `bucket_name: String`
+
+        The bucket's Cloud Storage name.
+
+      - `project_number: String`
+
+        The number of the Google Cloud project that holds the bucket, in decimal.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+- `workspace_id: optional String` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `type: :google_managed_data_controls`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `bucket_label_value: String`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `cmek: BetaGoogleManagedCMEKControl`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+    - `class BetaGoogleManagedCMEKDisabled`
+
+      The control is off and has no keys.
+
+      - `type: :disabled`
+
+      - `retired_keys: Array[BetaGoogleManagedRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedCMEKEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `type: :enabled`
+
+      - `external_key_ids: Hash[Symbol, String]`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `retired_keys: Array[BetaGoogleManagedRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+      - `status: Hash[Symbol, BetaGoogleManagedCMEKRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedCMEKRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedCMEKRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `type: :pending`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedCMEKRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `last_checked_at: Time | nil`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedCMEKRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `type: :failed`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedCMEKRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `storage: BetaGoogleManagedStorageControl`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+    - `class BetaGoogleManagedStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `type: :disabled`
+
+      - `retired_buckets: Array[BetaGoogleManagedRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `type: :enabled`
+
+      - `buckets: Hash[Symbol, BetaGoogleManagedStorageBucket]`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `kms_key_name: String | nil`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `location: String | nil`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `project_id: String | nil`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `retired_buckets: Array[BetaGoogleManagedRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+      - `status: Hash[Symbol, BetaGoogleManagedStorageRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `bucket_name: String`
+
+              The bucket's Cloud Storage name.
+
+            - `project_number: String`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `type: :pending`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedStorageFailedCheck]`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `check: :label_mismatch | :location_mismatch | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `:label_mismatch`
+
+              - `:location_mismatch`
+
+              - `:encryption`
+
+              - `:versioning`
+
+              - `:bucket_settings`
+
+              - `:lifecycle_rules`
+
+              - `:deletion_policy`
+
+              - `:grant_mismatch`
+
+              - `:kms_key_refused`
+
+              - `:probe_failed`
+
+              - `:project_not_verified`
+
+            - `message: String`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `role: :ingest | :read | :maintenance | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `:ingest`
+
+              - `:read`
+
+              - `:maintenance`
+
+              - `:media_erasure`
+
+              - `:verify`
+
+        - `class BetaGoogleManagedStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedStorageFailedCheck]`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `check: :label_mismatch | :location_mismatch | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `role: :ingest | :read | :maintenance | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `type: :failed`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedStorageFailedCheck]`
+
+            The checks that the last reported verification attempt failed.
+
+            - `check: :label_mismatch | :location_mismatch | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `role: :ingest | :read | :maintenance | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_bucket: BetaGoogleManagedBucketReference | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `updated_at: Time`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+  - `user_profile_id: String`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_google_managed_data_controls = anthropic.beta.user_profiles.providers.google.data_controls.update("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_google_managed_data_controls)
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```
 
@@ -92172,6 +93786,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -92677,6 +94293,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -93128,6 +94746,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -93574,6 +95194,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -94019,6 +95641,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -94468,6 +96092,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -94690,6 +96316,8 @@ Fetches a tunnel by ID.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -94924,6 +96552,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -95152,6 +96782,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -95375,6 +97007,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -95584,6 +97218,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -95796,6 +97432,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -96030,6 +97668,8 @@ Fetches a tunnel certificate by ID.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -96275,6 +97915,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -96514,6 +98156,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -96623,6 +98267,5647 @@ puts(beta_tunnel_certificate)
   "fingerprint": "fingerprint",
   "tunnel_id": "tunnel_id",
   "type": "tunnel_certificate"
+}
+```
+
+## Beta › Compliance › Review › Cases
+
+### List Review Cases
+
+`beta.compliance.review.cases.list(**kwargs) -> PageCursor<BetaComplianceReviewCase>`
+
+**GET** `/v1/compliance/review/cases`
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+To sync, store the largest `updated_at` you have read, and send it as the at-or-after filter on `updated_at`, sorted by `updated_at` ascending. That finds new cases, newly closed cases, and cases with a new notice. Read every page, match results by `id`, and store the new largest value after the last page.
+
+A request with the `anthropic-user-profile-id` header and no `user_profile_id` parameter returns a 400 error.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `created_at_gt: optional Time` (query parameter)
+
+  Return only cases whose `created_at` is after this time.
+
+  format: date-time
+
+- `created_at_gte: optional Time` (query parameter)
+
+  Return only cases whose `created_at` is at or after this time.
+
+  format: date-time
+
+- `created_at_lt: optional Time` (query parameter)
+
+  Return only cases whose `created_at` is before this time.
+
+  format: date-time
+
+- `created_at_lte: optional Time` (query parameter)
+
+  Return only cases whose `created_at` is at or before this time.
+
+  format: date-time
+
+- `limit: optional Integer` (query parameter)
+
+  Number of cases to return per page, between 1 and 100. Defaults to 20.
+
+  format: int32
+
+- `order: optional BetaComplianceReviewOrder` (query parameter)
+
+  Sort direction, by `order_by` and then by `id`. Defaults to `desc`.
+
+  - `:asc`
+
+    Oldest first.
+
+  - `:desc`
+
+    Newest first.
+
+- `order_by: optional BetaComplianceReviewCaseOrderBy` (query parameter)
+
+  The field to sort by. Defaults to `created_at`.
+
+  - `:created_at`
+
+    Sort by when Anthropic sent the case.
+
+  - `:updated_at`
+
+    Sort by when the case last changed.
+
+- `page: optional String` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+- `status: optional BetaComplianceReviewCaseStatusFilter` (query parameter)
+
+  Return only cases with this status. Leave it out to get both open and closed cases.
+
+  - `:open`
+
+    Cases that Anthropic is waiting for a response to.
+
+  - `:closed`
+
+    Cases that Anthropic has stopped waiting on.
+
+- `updated_at_gt: optional Time` (query parameter)
+
+  Return only cases whose `updated_at` is after this time.
+
+  format: date-time
+
+- `updated_at_gte: optional Time` (query parameter)
+
+  Return cases whose `updated_at` is at or after this time. Cases slightly older than this time are also returned, so that a sync misses no change.
+
+  format: date-time
+
+- `updated_at_lt: optional Time` (query parameter)
+
+  Return only cases whose `updated_at` is before this time.
+
+  format: date-time
+
+- `updated_at_lte: optional Time` (query parameter)
+
+  Return only cases whose `updated_at` is at or before this time.
+
+  format: date-time
+
+- `user_profile_id: optional String` (query parameter)
+
+  Return only cases where a message's `user_profile_id` is this ID, including cases that also have messages of other user profiles. A case stops matching once its messages' `user_profile_id` is null. An ID that matches no reachable case returns no cases. A request that sends the `anthropic-user-profile-id` header without this parameter returns a 400 error.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+  - `type: :compliance_review_case`
+
+    The object type, always `compliance_review_case`.
+
+  - `id: String`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `created_at: Time`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+    format: date-time
+
+  - `enforcement_action: BetaComplianceReviewEnforcementAction | nil`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+    - `type: String`
+
+      The kind of action. New values can appear, so accept a value that you don't know.
+
+  - `organization_id: String`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `policy_categories: Array[BetaComplianceReviewPolicyCategory]`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+    - `:cyber`
+
+    - `:bio`
+
+    - `:chem`
+
+    - `:radnuc`
+
+    - `:cgw`
+
+    - `:mgw`
+
+    - `:io`
+
+    - `:fraud`
+
+    - `:violent_extremism`
+
+    - `:surveillance`
+
+    - `:human_exploitation`
+
+    - `:self_harm`
+
+    - `:adult_content`
+
+    - `:reasoning_extraction`
+
+    - `:frontier_llm`
+
+    - `:compromised_key`
+
+    - `:benign`
+
+    - `:other`
+
+    - `:undetermined`
+
+  - `status: BetaComplianceReviewCaseStatus`
+
+    Whether Anthropic is still waiting for a response.
+
+    - `class BetaComplianceReviewCaseOpen`
+
+      Anthropic is waiting for a response to the case.
+
+      - `type: :open`
+
+    - `class BetaComplianceReviewCaseClosed`
+
+      Anthropic has stopped waiting for a response. A closed case stays closed.
+
+      - `type: :closed`
+
+      - `reason: BetaComplianceReviewCaseCloseReason`
+
+        Why the case closed. It doesn't change afterwards.
+
+        - `type: :responded | :window_ended | :ended_by_anthropic`
+
+          `responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+          - `:responded`
+
+          - `:window_ended`
+
+          - `:ended_by_anthropic`
+
+  - `transcripts: Array[BetaComplianceReviewTranscript]`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+    - `item_id: String`
+
+      The ID of the flagged message.
+
+    - `user_profile_id: String | nil`
+
+      The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+  - `updated_at: Time`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+    format: date-time
+
+  - `workspace_id: String | nil`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+page = anthropic.beta.compliance.review.cases.list
+
+puts(page)
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "enforcement_action": {
+        "type": "type"
+      },
+      "organization_id": "organization_id",
+      "policy_categories": [
+        "cyber"
+      ],
+      "status": {
+        "type": "open"
+      },
+      "transcripts": [
+        {
+          "item_id": "item_id",
+          "user_profile_id": "user_profile_id"
+        }
+      ],
+      "type": "compliance_review_case",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "workspace_id": "workspace_id"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Review Case
+
+`beta.compliance.review.cases.retrieve(case_id, **kwargs) -> BetaComplianceReviewCase`
+
+**GET** `/v1/compliance/review/cases/{case_id}`
+
+Read one review case.
+
+A case that the API key can't reach, or that Anthropic hasn't sent, returns the same 404 as a case that doesn't exist.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `case_id: String` (path parameter)
+
+  The ID of the case (`rvc_...`).
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+  - `type: :compliance_review_case`
+
+    The object type, always `compliance_review_case`.
+
+  - `id: String`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `created_at: Time`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+    format: date-time
+
+  - `enforcement_action: BetaComplianceReviewEnforcementAction | nil`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+    - `type: String`
+
+      The kind of action. New values can appear, so accept a value that you don't know.
+
+  - `organization_id: String`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `policy_categories: Array[BetaComplianceReviewPolicyCategory]`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+    - `:cyber`
+
+    - `:bio`
+
+    - `:chem`
+
+    - `:radnuc`
+
+    - `:cgw`
+
+    - `:mgw`
+
+    - `:io`
+
+    - `:fraud`
+
+    - `:violent_extremism`
+
+    - `:surveillance`
+
+    - `:human_exploitation`
+
+    - `:self_harm`
+
+    - `:adult_content`
+
+    - `:reasoning_extraction`
+
+    - `:frontier_llm`
+
+    - `:compromised_key`
+
+    - `:benign`
+
+    - `:other`
+
+    - `:undetermined`
+
+  - `status: BetaComplianceReviewCaseStatus`
+
+    Whether Anthropic is still waiting for a response.
+
+    - `class BetaComplianceReviewCaseOpen`
+
+      Anthropic is waiting for a response to the case.
+
+      - `type: :open`
+
+    - `class BetaComplianceReviewCaseClosed`
+
+      Anthropic has stopped waiting for a response. A closed case stays closed.
+
+      - `type: :closed`
+
+      - `reason: BetaComplianceReviewCaseCloseReason`
+
+        Why the case closed. It doesn't change afterwards.
+
+        - `type: :responded | :window_ended | :ended_by_anthropic`
+
+          `responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+          - `:responded`
+
+          - `:window_ended`
+
+          - `:ended_by_anthropic`
+
+  - `transcripts: Array[BetaComplianceReviewTranscript]`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+    - `item_id: String`
+
+      The ID of the flagged message.
+
+    - `user_profile_id: String | nil`
+
+      The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+  - `updated_at: Time`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+    format: date-time
+
+  - `workspace_id: String | nil`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_compliance_review_case = anthropic.beta.compliance.review.cases.retrieve("case_id")
+
+puts(beta_compliance_review_case)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+### Respond to Review Case
+
+`beta.compliance.review.cases.respond(case_id, **kwargs) -> BetaComplianceReviewCase`
+
+**POST** `/v1/compliance/review/cases/{case_id}/respond`
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+Only the first response counts. A request is safe to send again: if the closed case has a response with the same field values, in any list order, the API returns 200 and changes nothing. If the closed case has a different response, or none, the API returns a 400 with `case_closed` in `error.details.error_code`.
+
+If your end customer reviews this case instead of you, the API returns a 403 with `case_reviewed_by_end_customer` in `error.details.error_code`.
+
+An Admin API key with the `write:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `case_id: String` (path parameter)
+
+  The ID of the case (`rvc_...`).
+
+- `determination: BetaComplianceReviewDetermination`
+
+  Your conclusion on the case as a whole. Anthropic doesn't check it against `verdicts`.
+
+  - `:violation`
+
+    The messages violated a policy.
+
+  - `:no_violation`
+
+    The messages violated no policy.
+
+- `policy_categories: optional Array[BetaComplianceReviewViolatedPolicyCategory]`
+
+  The policy categories that you found were violated. Send one to four with `violation`, and none with `no_violation`. They need not match the case's own. Each value is one of `cyber`, `bio`, `chem`, `radnuc` (radiological or nuclear weapons), `cgw` (conventional weapons), `mgw` (military-grade weapons systems), `io` (influence operations), `fraud`, `violent_extremism`, `surveillance`, `human_exploitation`, `self_harm`, `adult_content`, `reasoning_extraction`, `frontier_llm` (use of the model to accelerate frontier AI research and development in restricted ways), `compromised_key` or `other`, and can appear once.
+
+  - `:cyber`
+
+  - `:bio`
+
+  - `:chem`
+
+  - `:radnuc`
+
+  - `:cgw`
+
+  - `:mgw`
+
+  - `:io`
+
+  - `:fraud`
+
+  - `:violent_extremism`
+
+  - `:surveillance`
+
+  - `:human_exploitation`
+
+  - `:self_harm`
+
+  - `:adult_content`
+
+  - `:reasoning_extraction`
+
+  - `:frontier_llm`
+
+  - `:compromised_key`
+
+  - `:other`
+
+- `verdicts: optional Array[BetaComplianceReviewVerdictParam]`
+
+  Your conclusions on individual messages of the case. They need not cover every message, and each `item_id` can appear once.
+
+  - `determination: BetaComplianceReviewDetermination`
+
+    Your conclusion on this message.
+
+  - `item_id: String`
+
+    The `item_id` of one of the case's `transcripts`.
+
+  - `policy_category: optional BetaComplianceReviewViolatedPolicyCategory | nil`
+
+    The policy category that this message violated, from the values that the request's `policy_categories` accepts. Optional with `violation`. Leave it out with `no_violation`.
+
+    - `:cyber`
+
+    - `:bio`
+
+    - `:chem`
+
+    - `:radnuc`
+
+    - `:cgw`
+
+    - `:mgw`
+
+    - `:io`
+
+    - `:fraud`
+
+    - `:violent_extremism`
+
+    - `:surveillance`
+
+    - `:human_exploitation`
+
+    - `:self_harm`
+
+    - `:adult_content`
+
+    - `:reasoning_extraction`
+
+    - `:frontier_llm`
+
+    - `:compromised_key`
+
+    - `:other`
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+  - `type: :compliance_review_case`
+
+    The object type, always `compliance_review_case`.
+
+  - `id: String`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `created_at: Time`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+    format: date-time
+
+  - `enforcement_action: BetaComplianceReviewEnforcementAction | nil`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+    - `type: String`
+
+      The kind of action. New values can appear, so accept a value that you don't know.
+
+  - `organization_id: String`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `policy_categories: Array[BetaComplianceReviewPolicyCategory]`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+    - `:cyber`
+
+    - `:bio`
+
+    - `:chem`
+
+    - `:radnuc`
+
+    - `:cgw`
+
+    - `:mgw`
+
+    - `:io`
+
+    - `:fraud`
+
+    - `:violent_extremism`
+
+    - `:surveillance`
+
+    - `:human_exploitation`
+
+    - `:self_harm`
+
+    - `:adult_content`
+
+    - `:reasoning_extraction`
+
+    - `:frontier_llm`
+
+    - `:compromised_key`
+
+    - `:benign`
+
+    - `:other`
+
+    - `:undetermined`
+
+  - `status: BetaComplianceReviewCaseStatus`
+
+    Whether Anthropic is still waiting for a response.
+
+    - `class BetaComplianceReviewCaseOpen`
+
+      Anthropic is waiting for a response to the case.
+
+      - `type: :open`
+
+    - `class BetaComplianceReviewCaseClosed`
+
+      Anthropic has stopped waiting for a response. A closed case stays closed.
+
+      - `type: :closed`
+
+      - `reason: BetaComplianceReviewCaseCloseReason`
+
+        Why the case closed. It doesn't change afterwards.
+
+        - `type: :responded | :window_ended | :ended_by_anthropic`
+
+          `responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+          - `:responded`
+
+          - `:window_ended`
+
+          - `:ended_by_anthropic`
+
+  - `transcripts: Array[BetaComplianceReviewTranscript]`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+    - `item_id: String`
+
+      The ID of the flagged message.
+
+    - `user_profile_id: String | nil`
+
+      The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+  - `updated_at: Time`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+    format: date-time
+
+  - `workspace_id: String | nil`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_compliance_review_case = anthropic.beta.compliance.review.cases.respond("case_id", determination: :no_violation)
+
+puts(beta_compliance_review_case)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+## Beta › Compliance › Review › Notices
+
+### List Review Notices
+
+`beta.compliance.review.notices.list(**kwargs) -> PageCursor<BetaComplianceReviewNotice>`
+
+**GET** `/v1/compliance/review/notices`
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+To poll, store the largest `created_at` you have read, and send it as the at-or-after filter on `created_at`. Read every page, match results by `id`, and store the new largest value after the last page.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `case_id: optional String` (query parameter)
+
+  Return only notices whose `case_ids` include this case (`rvc_...`). A case that the API key can't read returns an empty list.
+
+- `created_at_gt: optional Time` (query parameter)
+
+  Return only notices whose `created_at` is after this time.
+
+  format: date-time
+
+- `created_at_gte: optional Time` (query parameter)
+
+  Return notices whose `created_at` is at or after this time. Notices slightly older than this time are also returned, so that a poll misses no notice.
+
+  format: date-time
+
+- `created_at_lt: optional Time` (query parameter)
+
+  Return only notices whose `created_at` is before this time.
+
+  format: date-time
+
+- `created_at_lte: optional Time` (query parameter)
+
+  Return only notices whose `created_at` is at or before this time.
+
+  format: date-time
+
+- `limit: optional Integer` (query parameter)
+
+  Number of notices to return per page, between 1 and 100. Defaults to 20.
+
+  format: int32
+
+- `order: optional BetaComplianceReviewOrder` (query parameter)
+
+  Sort direction, by `created_at` and then by `id`. Defaults to `desc`.
+
+  - `:asc`
+
+    Oldest first.
+
+  - `:desc`
+
+    Newest first.
+
+- `page: optional String` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaComplianceReviewNotice`
+
+  A message from Anthropic to an organization about its review cases or about the organization as a whole, such as a request to respond by a date, a warning, or a question. A notice doesn't change after Anthropic sends it.
+
+  - `type: :compliance_review_notice`
+
+    The object type, always `compliance_review_notice`.
+
+  - `id: String`
+
+    The unique ID of the notice (`rvn_...`).
+
+  - `case_ids: Array[String]`
+
+    The IDs of the cases that the notice is about (`rvc_...`). Empty when the notice is about the whole organization.
+
+  - `created_at: Time`
+
+    When Anthropic sent the notice.
+
+    format: date-time
+
+  - `kind: BetaComplianceReviewNoticeKind`
+
+    What kind of notice this is.
+
+    - `type: :response_requested | :warning | :question`
+
+      `response_requested` asks you to respond to the cases in `case_ids`. For `warning` and `question`, `message` explains how to answer if an answer is needed. New values can appear, so accept a value that you don't know.
+
+      - `:response_requested`
+
+      - `:warning`
+
+      - `:question`
+
+  - `message: String`
+
+    The text of the notice.
+
+  - `organization_id: String`
+
+    The UUID of the organization that the notice is for.
+
+  - `respond_by: Time | nil`
+
+    The time by which Anthropic asks for an answer. Null when there is no deadline. Missing it changes nothing on a case, and the time to respond to a case can end before it.
+
+    format: date-time
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+page = anthropic.beta.compliance.review.notices.list
+
+puts(page)
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "case_ids": [
+        "string"
+      ],
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "kind": {
+        "type": "response_requested"
+      },
+      "message": "message",
+      "organization_id": "organization_id",
+      "respond_by": "2019-12-27T18:11:19.117Z",
+      "type": "compliance_review_notice"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+## Beta › Compliance › Review › Items
+
+### Get Review Item
+
+`beta.compliance.review.items.retrieve(item_id, **kwargs) -> BetaComplianceReviewItem`
+
+**GET** `/v1/compliance/review/items/{item_id}`
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace.
+
+If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`.
+
+The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`.
+
+#### Parameters
+
+- `item_id: String` (path parameter)
+
+  The ID of the item. For a message, its ID as the client received it or as a review case lists it, such as `msg_...`.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+- `user_profile_id: optional String` (header parameter)
+
+  The ID of the user profile that the message was recorded with (`uprof_...`). Send it for a message recorded with a user profile, and leave it out for a message recorded with none.
+
+#### Returns
+
+- `class BetaComplianceReviewItem`
+
+  One stored item that the organization it belongs to can read for review.
+
+  - `type: :compliance_review_item`
+
+    The object type, always `compliance_review_item`.
+
+  - `id: String`
+
+    The ID of the item. For a message, its own ID, such as `msg_...`.
+
+  - `actor: BetaComplianceReviewActor | nil`
+
+    For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
+
+    - `class BetaComplianceReviewUserActor`
+
+      A signed-in user.
+
+      - `type: :user_actor`
+
+      - `email_address: String | nil`
+
+        The user's email address. Set only for a current member of an organization that the API key can read.
+
+      - `user_id: String`
+
+        The ID of the user (`user_...`).
+
+    - `class BetaComplianceReviewAPIActor`
+
+      An API key.
+
+      - `type: :api_actor`
+
+      - `api_key_id: String`
+
+        The ID of the API key (`apikey_...`).
+
+    - `class BetaComplianceReviewServiceAccountActor`
+
+      A service account.
+
+      - `type: :service_account_actor`
+
+      - `service_account_id: String`
+
+        The ID of the service account (`svac_...`).
+
+  - `content_expires_at: Time`
+
+    Read the item, and save any copy you need, by this time. The item can stop being readable sooner.
+
+    format: date-time
+
+  - `created_at: Time`
+
+    For a message, when Anthropic received the call.
+
+    format: date-time
+
+  - `details: BetaComplianceReviewMessageDetails`
+
+    What is particular to this kind of item. New types can appear, so accept a type that you don't know.
+
+    - `type: :message`
+
+    - `content: BetaComplianceReviewCreateMessageContent | nil`
+
+      The stored request and response. Null when `content_unavailable_reason` is set. New types can appear, so accept a type that you don't know.
+
+      - `type: :create_message`
+
+      - `request: Hash[Symbol, untyped]`
+
+        The `POST /v1/messages` request body, without thinking blocks or unpublished fields. For a user's message from an Anthropic app, such as Claude Code, `system` is a placeholder.
+
+      - `response: BetaMessage | nil`
+
+        The model's `Message`, without thinking blocks or unpublished fields. Null when no response was stored, for example because the client disconnected.
+
+        - `type: :message`
+
+          Object type.
+
+          For Messages, this is always `"message"`.
+
+        - `id: String`
+
+          Unique object identifier.
+
+          The format and length of IDs may change over time.
+
+        - `container: BetaContainer | nil`
+
+          Information about the container used in this request.
+
+          This will be non-null if a container tool (e.g. code execution) was used.
+
+          - `id: String`
+
+            Identifier for the container used in this request
+
+          - `expires_at: Time`
+
+            The time at which the container will expire.
+
+            format: date-time
+
+          - `skills: Array[BetaContainerSkill] | nil`
+
+            Skills loaded in the container
+
+            - `type: :anthropic | :custom`
+
+              Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
+
+              - `:anthropic`
+
+              - `:custom`
+
+            - `skill_id: String`
+
+              Skill ID
+
+              minLength: 1, maxLength: 64
+
+            - `version: String`
+
+              The resolved version: a skill version ID for custom skills.
+
+              minLength: 1, maxLength: 64
+
+        - `content: Array[BetaContentBlock]`
+
+          Content generated by the model.
+
+          This is an array of content blocks, each of which has a `type` that determines its shape.
+
+          Example:
+
+          ```json
+          [{"type": "text", "text": "Hi, I'm Claude."}]
+          ```
+
+          If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output.
+
+          For example, if the input `messages` were:
+
+          ```json
+          [
+            {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"},
+            {"role": "assistant", "content": "The best answer is ("}
+          ]
+          ```
+
+          Then the response `content` might be:
+
+          ```json
+          [{"type": "text", "text": "B)"}]
+          ```
+
+          - `class BetaTextBlock`
+
+            - `type: :text`
+
+            - `citations: Array[BetaTextCitation] | nil`
+
+              Citations supporting the text block.
+
+              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+              - `class BetaCitationCharLocation`
+
+                - `type: :char_location`
+
+                - `cited_text: String`
+
+                - `document_index: Integer`
+
+                  minimum: 0
+
+                - `document_title: String | nil`
+
+                - `end_char_index: Integer`
+
+                - `file_id: String | nil`
+
+                - `start_char_index: Integer`
+
+                  minimum: 0
+
+              - `class BetaCitationPageLocation`
+
+                - `type: :page_location`
+
+                - `cited_text: String`
+
+                - `document_index: Integer`
+
+                  minimum: 0
+
+                - `document_title: String | nil`
+
+                - `end_page_number: Integer`
+
+                - `file_id: String | nil`
+
+                - `start_page_number: Integer`
+
+                  minimum: 1
+
+              - `class BetaCitationContentBlockLocation`
+
+                - `type: :content_block_location`
+
+                - `cited_text: String`
+
+                  The full text of the cited block range, concatenated.
+
+                  Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+                - `document_index: Integer`
+
+                  minimum: 0
+
+                - `document_title: String | nil`
+
+                - `end_block_index: Integer`
+
+                  Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+                  Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+                - `file_id: String | nil`
+
+                - `start_block_index: Integer`
+
+                  0-based index of the first cited block in the source's `content` array.
+
+                  minimum: 0
+
+              - `class BetaCitationsWebSearchResultLocation`
+
+                - `type: :web_search_result_location`
+
+                - `cited_text: String`
+
+                - `encrypted_index: String`
+
+                - `title: String | nil`
+
+                  maxLength: 512
+
+                - `url: String`
+
+              - `class BetaCitationSearchResultLocation`
+
+                - `type: :search_result_location`
+
+                - `cited_text: String`
+
+                  The full text of the cited block range, concatenated.
+
+                  Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+                - `end_block_index: Integer`
+
+                  Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+                  Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+                - `search_result_index: Integer`
+
+                  0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+                  Counted separately from `document_index`; server-side web search results are not included in this count.
+
+                  minimum: 0
+
+                - `source: String`
+
+                - `start_block_index: Integer`
+
+                  0-based index of the first cited block in the source's `content` array.
+
+                  minimum: 0
+
+                - `title: String | nil`
+
+            - `text: String`
+
+          - `class BetaThinkingBlock`
+
+            - `type: :thinking`
+
+            - `signature: String`
+
+              A value used to verify that this thinking block was generated by Claude when it is passed back to the API.
+
+              This is an opaque field and should not be interpreted or parsed. When passing thinking blocks back to the API (required when using tools with extended thinking), pass them back exactly as received, with this field intact.
+
+              See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking?sdk_languages=ruby) for details.
+
+            - `thinking: String`
+
+              The text of Claude's thinking process for this block.
+
+          - `class BetaRedactedThinkingBlock`
+
+            - `type: :redacted_thinking`
+
+            - `data: String`
+
+              The contents of this redacted thinking block, returned when portions of the model's thinking were safety-redacted. This field is opaque and encrypted, with no readable content.
+
+              Pass `redacted_thinking` blocks back to the API unchanged when continuing a multi-turn conversation.
+
+              See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking?sdk_languages=ruby#redacted-thinking-blocks) for details.
+
+          - `class BetaToolUseBlock`
+
+            - `type: :tool_use`
+
+            - `id: String`
+
+              pattern: ^[a-zA-Z0-9_-]+$
+
+            - `input: Hash[Symbol, untyped]`
+
+            - `name: String`
+
+              minLength: 1
+
+            - `caller_: optional BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120`
+
+              - `class BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+                - `type: :direct`
+
+              - `class BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+                - `type: :code_execution_20250825`
+
+                - `tool_id: String`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+              - `class BetaServerToolCaller20260120`
+
+                - `type: :code_execution_20260120`
+
+                - `tool_id: String`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+            - `toolset_name: optional String | nil`
+
+              For a toolset member tool_use, the toolset family.
+
+              minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
+
+          - `class BetaServerToolUseBlock`
+
+            - `type: :server_tool_use`
+
+            - `id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+            - `input: Hash[Symbol, untyped]`
+
+            - `name: :advisor | :web_search | :web_fetch | 5 more`
+
+              - `:advisor`
+
+              - `:web_search`
+
+              - `:web_fetch`
+
+              - `:code_execution`
+
+              - `:bash_code_execution`
+
+              - `:text_editor_code_execution`
+
+              - `:tool_search_tool_regex`
+
+              - `:tool_search_tool_bm25`
+
+            - `caller_: optional BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120`
+
+              - `class BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+              - `class BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+              - `class BetaServerToolCaller20260120`
+
+          - `class BetaWebSearchToolResultBlock`
+
+            - `type: :web_search_tool_result`
+
+            - `content: BetaWebSearchToolResultBlockContent`
+
+              - `class BetaWebSearchToolResultErrorObject`
+
+                - `type: :web_search_tool_result_error`
+
+                - `error_code: BetaWebSearchToolResultErrorCode`
+
+                  - `:invalid_tool_input`
+
+                  - `:unavailable`
+
+                  - `:max_uses_exceeded`
+
+                  - `:too_many_requests`
+
+                  - `:query_too_long`
+
+                  - `:request_too_large`
+
+              - `UnionMember1 = Array[BetaWebSearchResultBlock]`
+
+                - `type: :web_search_result`
+
+                - `encrypted_content: String`
+
+                - `page_age: String | nil`
+
+                - `title: String`
+
+                - `url: String`
+
+            - `tool_use_id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+            - `caller_: optional BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120`
+
+              - `class BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+              - `class BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+              - `class BetaServerToolCaller20260120`
+
+          - `class BetaWebFetchToolResultBlock`
+
+            - `type: :web_fetch_tool_result`
+
+            - `content: BetaWebFetchToolResultErrorBlock | BetaWebFetchBlock`
+
+              - `class BetaWebFetchToolResultErrorBlock`
+
+                - `type: :web_fetch_tool_result_error`
+
+                - `error_code: BetaWebFetchToolResultErrorCode`
+
+                  - `:invalid_tool_input`
+
+                  - `:url_too_long`
+
+                  - `:url_not_allowed`
+
+                  - `:url_not_in_prior_context`
+
+                  - `:url_not_accessible`
+
+                  - `:unsupported_content_type`
+
+                  - `:too_many_requests`
+
+                  - `:max_uses_exceeded`
+
+                  - `:unavailable`
+
+                  - `:content_too_large`
+
+              - `class BetaWebFetchBlock`
+
+                - `type: :web_fetch_result`
+
+                - `content: BetaDocumentBlock`
+
+                  - `type: :document`
+
+                  - `citations: BetaCitationConfig | nil`
+
+                    Citation configuration for the document
+
+                    - `enabled: bool`
+
+                  - `source: BetaBase64PDFSource | BetaPlainTextSource`
+
+                    - `class BetaBase64PDFSource`
+
+                      - `type: :base64`
+
+                      - `data: String`
+
+                        format: byte
+
+                      - `media_type: :"application/pdf"`
+
+                    - `class BetaPlainTextSource`
+
+                      - `type: :text`
+
+                      - `data: String`
+
+                      - `media_type: :"text/plain"`
+
+                  - `title: String | nil`
+
+                    The title of the document
+
+                - `retrieved_at: String | nil`
+
+                  ISO 8601 timestamp when the content was retrieved
+
+                - `url: String`
+
+                  Fetched content URL
+
+            - `tool_use_id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+            - `caller_: optional BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120`
+
+              - `class BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+              - `class BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+              - `class BetaServerToolCaller20260120`
+
+          - `class BetaAdvisorToolResultBlock`
+
+            - `type: :advisor_tool_result`
+
+            - `content: BetaAdvisorToolResultErrorObject | BetaAdvisorResultBlock | BetaAdvisorRedactedResultBlock`
+
+              - `class BetaAdvisorToolResultErrorObject`
+
+                - `type: :advisor_tool_result_error`
+
+                - `error_code: :max_uses_exceeded | :prompt_too_long | :too_many_requests | 4 more`
+
+                  - `:max_uses_exceeded`
+
+                  - `:prompt_too_long`
+
+                  - `:too_many_requests`
+
+                  - `:overloaded`
+
+                  - `:unavailable`
+
+                  - `:execution_time_exceeded`
+
+                  - `:model_not_found`
+
+              - `class BetaAdvisorResultBlock`
+
+                - `type: :advisor_result`
+
+                - `stop_reason: String | nil`
+
+                  The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`). `max_tokens` indicates the advisor's output was truncated at the tool's `max_tokens` value or the advisor model's policy cap.
+
+                - `text: String`
+
+              - `class BetaAdvisorRedactedResultBlock`
+
+                - `type: :advisor_redacted_result`
+
+                - `encrypted_content: String`
+
+                  Opaque blob containing the advisor's output. Round-trip verbatim; do not inspect or modify.
+
+                - `stop_reason: String | nil`
+
+                  The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
+
+            - `tool_use_id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+          - `class BetaCodeExecutionToolResultBlock`
+
+            - `type: :code_execution_tool_result`
+
+            - `content: BetaCodeExecutionToolResultBlockContent`
+
+              - `class BetaCodeExecutionToolResultErrorObject`
+
+                - `type: :code_execution_tool_result_error`
+
+                - `error_code: BetaCodeExecutionToolResultErrorCode`
+
+                  - `:invalid_tool_input`
+
+                  - `:unavailable`
+
+                  - `:too_many_requests`
+
+                  - `:execution_time_exceeded`
+
+              - `class BetaCodeExecutionResultBlock`
+
+                - `type: :code_execution_result`
+
+                - `content: Array[BetaCodeExecutionOutputBlock]`
+
+                  - `type: :code_execution_output`
+
+                  - `file_id: String`
+
+                - `return_code: Integer`
+
+                - `stderr: String`
+
+                - `stdout: String`
+
+              - `class BetaEncryptedCodeExecutionResultBlock`
+
+                The output and exit code of Python code that Claude ran with the code execution tool, with standard output in encrypted form.
+
+                The API returns this block in place of `code_execution_result` when the code called the web search tool.
+
+                See the [programmatic tool calling guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling?sdk_languages=ruby) to learn more about programmatic tool calling.
+
+                - `type: :encrypted_code_execution_result`
+
+                - `content: Array[BetaCodeExecutionOutputBlock]`
+
+                  - `type: :code_execution_output`
+
+                  - `file_id: String`
+
+                - `encrypted_stdout: String`
+
+                - `return_code: Integer`
+
+                - `stderr: String`
+
+            - `tool_use_id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+          - `class BetaBashCodeExecutionToolResultBlock`
+
+            - `type: :bash_code_execution_tool_result`
+
+            - `content: BetaBashCodeExecutionToolResultErrorObject | BetaBashCodeExecutionResultBlock`
+
+              - `class BetaBashCodeExecutionToolResultErrorObject`
+
+                - `type: :bash_code_execution_tool_result_error`
+
+                - `error_code: :invalid_tool_input | :unavailable | :too_many_requests | 2 more`
+
+                  - `:invalid_tool_input`
+
+                  - `:unavailable`
+
+                  - `:too_many_requests`
+
+                  - `:execution_time_exceeded`
+
+                  - `:output_file_too_large`
+
+              - `class BetaBashCodeExecutionResultBlock`
+
+                - `type: :bash_code_execution_result`
+
+                - `content: Array[BetaBashCodeExecutionOutputBlock]`
+
+                  - `type: :bash_code_execution_output`
+
+                  - `file_id: String`
+
+                - `return_code: Integer`
+
+                - `stderr: String`
+
+                - `stdout: String`
+
+            - `tool_use_id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+          - `class BetaTextEditorCodeExecutionToolResultBlock`
+
+            - `type: :text_editor_code_execution_tool_result`
+
+            - `content: BetaTextEditorCodeExecutionToolResultErrorObject | BetaTextEditorCodeExecutionViewResultBlock | BetaTextEditorCodeExecutionCreateResultBlock | BetaTextEditorCodeExecutionStrReplaceResultBlock`
+
+              - `class BetaTextEditorCodeExecutionToolResultErrorObject`
+
+                - `type: :text_editor_code_execution_tool_result_error`
+
+                - `error_code: :invalid_tool_input | :unavailable | :too_many_requests | 2 more`
+
+                  - `:invalid_tool_input`
+
+                  - `:unavailable`
+
+                  - `:too_many_requests`
+
+                  - `:execution_time_exceeded`
+
+                  - `:file_not_found`
+
+                - `error_message: String | nil`
+
+              - `class BetaTextEditorCodeExecutionViewResultBlock`
+
+                - `type: :text_editor_code_execution_view_result`
+
+                - `content: String`
+
+                - `file_type: :text | :image | :pdf`
+
+                  - `:text`
+
+                  - `:image`
+
+                  - `:pdf`
+
+                - `num_lines: Integer | nil`
+
+                - `start_line: Integer | nil`
+
+                - `total_lines: Integer | nil`
+
+              - `class BetaTextEditorCodeExecutionCreateResultBlock`
+
+                - `type: :text_editor_code_execution_create_result`
+
+                - `is_file_update: bool`
+
+              - `class BetaTextEditorCodeExecutionStrReplaceResultBlock`
+
+                - `type: :text_editor_code_execution_str_replace_result`
+
+                - `lines: Array[String] | nil`
+
+                - `new_lines: Integer | nil`
+
+                - `new_start: Integer | nil`
+
+                - `old_lines: Integer | nil`
+
+                - `old_start: Integer | nil`
+
+            - `tool_use_id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+          - `class BetaToolSearchToolResultBlock`
+
+            - `type: :tool_search_tool_result`
+
+            - `content: BetaToolSearchToolResultErrorObject | BetaToolSearchToolSearchResultBlock`
+
+              - `class BetaToolSearchToolResultErrorObject`
+
+                - `type: :tool_search_tool_result_error`
+
+                - `error_code: :invalid_tool_input | :unavailable | :too_many_requests | :execution_time_exceeded`
+
+                  - `:invalid_tool_input`
+
+                  - `:unavailable`
+
+                  - `:too_many_requests`
+
+                  - `:execution_time_exceeded`
+
+                - `error_message: String | nil`
+
+              - `class BetaToolSearchToolSearchResultBlock`
+
+                - `type: :tool_search_tool_search_result`
+
+                - `tool_references: Array[BetaToolReferenceBlock]`
+
+                  - `type: :tool_reference`
+
+                  - `tool_name: String`
+
+                    minLength: 1, maxLength: 256, pattern: ^[a-zA-Z0-9_-]{1,256}$
+
+            - `tool_use_id: String`
+
+              pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+          - `class BetaMCPToolUseBlock`
+
+            - `type: :mcp_tool_use`
+
+            - `id: String`
+
+              pattern: ^[a-zA-Z0-9_-]+$
+
+            - `input: Hash[Symbol, untyped]`
+
+            - `name: String`
+
+              The name of the MCP tool
+
+            - `server_name: String`
+
+              The name of the MCP server
+
+          - `class BetaMCPToolResultBlock`
+
+            - `type: :mcp_tool_result`
+
+            - `content: String | Array[BetaTextBlock]`
+
+              - `String = String`
+
+              - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+
+                - `type: :text`
+
+                - `citations: Array[BetaTextCitation] | nil`
+
+                  Citations supporting the text block.
+
+                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+                - `text: String`
+
+            - `is_error: bool`
+
+            - `tool_use_id: String`
+
+              pattern: ^[a-zA-Z0-9_-]+$
+
+          - `class BetaContainerUploadBlock`
+
+            Response model for a file uploaded to the container.
+
+            - `type: :container_upload`
+
+            - `file_id: String`
+
+          - `class BetaCompactionBlock`
+
+            A compaction block returned when autocompact is triggered.
+
+            When content is None, it indicates the compaction failed to produce a valid
+            summary (e.g., malformed output from the model). Clients may round-trip
+            compaction blocks with null content; the server treats them as no-ops.
+
+            - `type: :compaction`
+
+            - `content: String | nil`
+
+              Summary of compacted content, or null if compaction failed
+
+            - `encrypted_content: String | nil`
+
+              Opaque metadata from prior compaction, to be round-tripped verbatim
+
+            - `signature: optional String | nil`
+
+              Signature over the summary, to be sent back with the block verbatim
+
+            - `tool_changes: optional Array[BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock] | nil`
+
+              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+
+              - `class BetaResponseToolAdditionBlock`
+
+                An entry of a `compaction` block's `tool_changes`: a tool the
+                compacted range made available, as a reference to a `tools` entry or
+                MCP toolset, or as the tool definition in effect at the end of the
+                range, by value. Send it back unchanged.
+
+                - `type: :tool_addition`
+
+                - `tool: BetaResponseToolChangeToolReference | BetaResponseToolChangeMCPToolReference | BetaResponseToolChangeMCPToolsetReference | BetaToolChangeToolDefinition`
+
+                  The tool made available: a reference to a `tools` entry or MCP toolset, or a `tool_definition` carrying the definition by value.
+
+                  - `class BetaResponseToolChangeToolReference`
+
+                    Reference to a single tool, by the name the model uses to call it, as
+                    a `compaction` block's `tool_changes` entry reports it: a tool
+                    declared in `tools` or defined by an earlier `tool_addition` block.
+                    Send it back unchanged with the block.
+
+                    - `type: :tool_reference`
+
+                    - `name: String`
+
+                  - `class BetaResponseToolChangeMCPToolReference`
+
+                    Reference to a single MCP tool, by its server and its name on that
+                    server, as a `compaction` block's `tool_changes` entry reports it.
+                    Send it back unchanged with the block.
+
+                    - `type: :mcp_tool_reference`
+
+                    - `name: String`
+
+                    - `server_name: String`
+
+                  - `class BetaResponseToolChangeMCPToolsetReference`
+
+                    Reference to every tool in the named MCP server's toolset, as a
+                    `compaction` block's `tool_changes` entry reports it. Send it back
+                    unchanged with the block.
+
+                    - `type: :mcp_toolset_reference`
+
+                    - `server_name: String`
+
+                  - `class BetaToolChangeToolDefinition`
+
+                    A tool defined by value, as a `compaction` block's `tool_changes` entry
+                    reports it: `definition` is the tool's definition as it was sent, in the
+                    form of a `tools` entry, without `cache_control`. Send it back unchanged
+                    with the block.
+
+                    - `type: :tool_definition`
+
+                    - `definition: BetaResponseToolUnion`
+
+                      - `class BetaResponseTool`
+
+                        A custom tool definition, as sent.
+
+                        - `type: optional :custom | nil`
+
+                        - `input_schema: BetaResponseToolInputSchema`
+
+                          [JSON schema](https://json-schema.org/draft/2020-12) for this tool's input.
+
+                          This defines the shape of the `input` that your tool accepts and that the model will produce.
+
+                          - `type: :object`
+
+                          - `properties: optional Hash[Symbol, untyped] | nil`
+
+                          - `required: optional Array[String] | nil`
+
+                        - `name: String`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                          minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `description: optional String`
+
+                          Description of what this tool does.
+
+                          Tool descriptions should be as detailed as possible. The more information that the model has about what the tool is and how to use it, the better it will perform. You can use natural language descriptions to reinforce important aspects of the tool input JSON schema.
+
+                        - `eager_input_streaming: optional bool | nil`
+
+                          Enable eager input streaming for this tool. When true, tool input parameters will be streamed incrementally as they are generated, and types will be inferred on-the-fly rather than buffering the full JSON output. When false, streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When null (default), uses the default behavior based on beta headers.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolBash20241022`
+
+                        - `type: :bash_20241022`
+
+                        - `name: :bash`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                          - `type: :ephemeral`
+
+                          - `ttl: optional :"5m" | :"1h"`
+
+                            The time-to-live for the cache control breakpoint.
+
+                            This may be one the following values:
+
+                            - `5m`: 5 minutes
+                            - `1h`: 1 hour
+
+                            Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=ruby) for details.
+
+                            - `:"5m"`
+
+                            - `:"1h"`
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolBash20250124`
+
+                        - `type: :bash_20250124`
+
+                        - `name: :bash`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaCodeExecutionTool20250522`
+
+                        - `type: :code_execution_20250522`
+
+                        - `name: :code_execution`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaCodeExecutionTool20250825`
+
+                        - `type: :code_execution_20250825`
+
+                        - `name: :code_execution`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaCodeExecutionTool20260120`
+
+                        A `tools` entry for the code execution tool, version `code_execution_20260120`. It adds REPL state persistence to version `code_execution_20250825`.
+
+                        REPL state persistence applies with programmatic tool calling. With it, the Python interpreter state, such as variable bindings, persists across requests that reuse the container.
+
+                        See the [code execution tool guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool?sdk_languages=ruby#tool-versions) to learn what each tool version adds.
+
+                        - `type: :code_execution_20260120`
+
+                        - `name: :code_execution`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaCodeExecutionTool20260521`
+
+                        Code execution tool with REPL state persistence.
+
+                        - `type: :code_execution_20260521`
+
+                        - `name: :code_execution`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaBrowserToolset20260801`
+
+                        The browser toolset: a single `tools[]` entry (carrying no
+                        `name`) that declares the browser tool family. The model is served
+                        the family's tool with any members disabled via `configs` removed
+                        from its schema.
+
+                        - `type: :browser_toolset_20260801`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `configs: optional BetaBrowserToolsetConfigs | nil`
+
+                          Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent.
+
+                          - `type: optional BetaBrowserTypeConfig | nil`
+
+                            `type`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `close_tab: optional BetaBrowserCloseTabConfig | nil`
+
+                            `close_tab`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `double_click: optional BetaBrowserDoubleClickConfig | nil`
+
+                            `double_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `file_upload: optional BetaBrowserFileUploadConfig | nil`
+
+                            `file_upload`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `find: optional BetaBrowserFindConfig | nil`
+
+                            `find`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `form_input: optional BetaBrowserFormInputConfig | nil`
+
+                            `form_input`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `get_page_text: optional BetaBrowserGetPageTextConfig | nil`
+
+                            `get_page_text`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `hold_key: optional BetaBrowserHoldKeyConfig | nil`
+
+                            `hold_key`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `hover: optional BetaBrowserHoverConfig | nil`
+
+                            `hover`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `javascript_exec: optional BetaBrowserJavascriptExecConfig | nil`
+
+                            `javascript_exec`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `key: optional BetaBrowserKeyConfig | nil`
+
+                            `key`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_click: optional BetaBrowserLeftClickConfig | nil`
+
+                            `left_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_click_drag: optional BetaBrowserLeftClickDragConfig | nil`
+
+                            `left_click_drag`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_mouse_down: optional BetaBrowserLeftMouseDownConfig | nil`
+
+                            `left_mouse_down`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_mouse_up: optional BetaBrowserLeftMouseUpConfig | nil`
+
+                            `left_mouse_up`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `list_tabs: optional BetaBrowserListTabsConfig | nil`
+
+                            `list_tabs`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `middle_click: optional BetaBrowserMiddleClickConfig | nil`
+
+                            `middle_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `mouse_move: optional BetaBrowserMouseMoveConfig | nil`
+
+                            `mouse_move`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `navigate: optional BetaBrowserNavigateConfig | nil`
+
+                            `navigate`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `new_tab: optional BetaBrowserNewTabConfig | nil`
+
+                            `new_tab`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `read_console: optional BetaBrowserReadConsoleConfig | nil`
+
+                            `read_console`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `read_network: optional BetaBrowserReadNetworkConfig | nil`
+
+                            `read_network`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `read_page: optional BetaBrowserReadPageConfig | nil`
+
+                            `read_page`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `right_click: optional BetaBrowserRightClickConfig | nil`
+
+                            `right_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `screenshot: optional BetaBrowserScreenshotConfig | nil`
+
+                            `screenshot`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `scroll: optional BetaBrowserScrollConfig | nil`
+
+                            `scroll`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `scroll_to: optional BetaBrowserScrollToConfig | nil`
+
+                            `scroll_to`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `switch_tab: optional BetaBrowserSwitchTabConfig | nil`
+
+                            `switch_tab`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `triple_click: optional BetaBrowserTripleClickConfig | nil`
+
+                            `triple_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `wait: optional BetaBrowserWaitConfig | nil`
+
+                            `wait`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `zoom: optional BetaBrowserZoomConfig | nil`
+
+                            `zoom`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                      - `class BetaToolComputerUse20241022`
+
+                        - `type: :computer_20241022`
+
+                        - `display_height_px: Integer`
+
+                          The height of the display in pixels.
+
+                          minimum: 1
+
+                        - `display_width_px: Integer`
+
+                          The width of the display in pixels.
+
+                          minimum: 1
+
+                        - `name: :computer`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `display_number: optional Integer | nil`
+
+                          The X11 display number (e.g. 0, 1) for the display.
+
+                          minimum: 0
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaMemoryTool20250818`
+
+                        - `type: :memory_20250818`
+
+                        - `name: :memory`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolComputerUse20250124`
+
+                        - `type: :computer_20250124`
+
+                        - `display_height_px: Integer`
+
+                          The height of the display in pixels.
+
+                          minimum: 1
+
+                        - `display_width_px: Integer`
+
+                          The width of the display in pixels.
+
+                          minimum: 1
+
+                        - `name: :computer`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `display_number: optional Integer | nil`
+
+                          The X11 display number (e.g. 0, 1) for the display.
+
+                          minimum: 0
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolTextEditor20241022`
+
+                        - `type: :text_editor_20241022`
+
+                        - `name: :str_replace_editor`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolComputerUse20251124`
+
+                        - `type: :computer_20251124`
+
+                        - `display_height_px: Integer`
+
+                          The height of the display in pixels.
+
+                          minimum: 1
+
+                        - `display_width_px: Integer`
+
+                          The width of the display in pixels.
+
+                          minimum: 1
+
+                        - `name: :computer`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `display_number: optional Integer | nil`
+
+                          The X11 display number (e.g. 0, 1) for the display.
+
+                          minimum: 0
+
+                        - `enable_zoom: optional bool`
+
+                          Whether to enable an action to take a zoomed-in screenshot of the screen.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaComputerToolset20260801`
+
+                        The computer toolset: a single `tools[]` entry (carrying no
+                        `name`) that declares the computer tool family. The model is
+                        served the family's tool with any members disabled via `configs`
+                        removed from its schema. Every member is enabled by default, zoom
+                        included. The single-tool options `display_number` and
+                        `enable_zoom` are not fields of a toolset entry — it carries only
+                        `type`, `configs`, and `cache_control`; zoom is controlled
+                        via `configs.zoom.enabled`.
+
+                        - `type: :computer_toolset_20260801`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `configs: optional BetaComputerToolsetConfigs | nil`
+
+                          Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent.
+
+                          - `type: optional BetaComputerTypeConfig | nil`
+
+                            `type`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `cursor_position: optional BetaComputerCursorPositionConfig | nil`
+
+                            `cursor_position`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `double_click: optional BetaComputerDoubleClickConfig | nil`
+
+                            `double_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `hold_key: optional BetaComputerHoldKeyConfig | nil`
+
+                            `hold_key`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `key: optional BetaComputerKeyConfig | nil`
+
+                            `key`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_click: optional BetaComputerLeftClickConfig | nil`
+
+                            `left_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_click_drag: optional BetaComputerLeftClickDragConfig | nil`
+
+                            `left_click_drag`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_mouse_down: optional BetaComputerLeftMouseDownConfig | nil`
+
+                            `left_mouse_down`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `left_mouse_up: optional BetaComputerLeftMouseUpConfig | nil`
+
+                            `left_mouse_up`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `middle_click: optional BetaComputerMiddleClickConfig | nil`
+
+                            `middle_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `mouse_move: optional BetaComputerMouseMoveConfig | nil`
+
+                            `mouse_move`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `right_click: optional BetaComputerRightClickConfig | nil`
+
+                            `right_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `screenshot: optional BetaComputerScreenshotConfig | nil`
+
+                            `screenshot`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `scroll: optional BetaComputerScrollConfig | nil`
+
+                            `scroll`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `triple_click: optional BetaComputerTripleClickConfig | nil`
+
+                            `triple_click`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `wait: optional BetaComputerWaitConfig | nil`
+
+                            `wait`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `zoom: optional BetaComputerZoomConfig | nil`
+
+                            `zoom`'s config overrides.
+
+                            - `defer_loading: optional bool | nil`
+
+                              Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                            - `enabled: optional bool | nil`
+
+                              Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                      - `class BetaToolTextEditor20250124`
+
+                        - `type: :text_editor_20250124`
+
+                        - `name: :str_replace_editor`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolTextEditor20250429`
+
+                        - `type: :text_editor_20250429`
+
+                        - `name: :str_replace_based_edit_tool`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolTextEditor20250728`
+
+                        - `type: :text_editor_20250728`
+
+                        - `name: :str_replace_based_edit_tool`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `input_examples: optional Array[Hash[Symbol, untyped]]`
+
+                        - `max_characters: optional Integer | nil`
+
+                          Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.
+
+                          minimum: 1
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaWebSearchTool20250305`
+
+                        - `type: :web_search_20250305`
+
+                        - `name: :web_search`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `allowed_domains: optional Array[String] | nil`
+
+                          If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+
+                        - `blocked_domains: optional Array[String] | nil`
+
+                          If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                        - `user_location: optional BetaUserLocation | nil`
+
+                          Parameters for the user's location. Used to provide more relevant search results.
+
+                          - `type: :approximate`
+
+                          - `city: optional String | nil`
+
+                            The city of the user.
+
+                            minLength: 1, maxLength: 255
+
+                          - `country: optional String | nil`
+
+                            The two letter [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the user.
+
+                            minLength: 2, maxLength: 2
+
+                          - `region: optional String | nil`
+
+                            The region of the user.
+
+                            minLength: 1, maxLength: 255
+
+                          - `timezone: optional String | nil`
+
+                            The [IANA timezone](https://nodatime.org/TimeZones) of the user.
+
+                            minLength: 1, maxLength: 255
+
+                      - `class BetaWebFetchTool20250910`
+
+                        - `type: :web_fetch_20250910`
+
+                        - `name: :web_fetch`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `allowed_domains: optional Array[String] | nil`
+
+                          List of domains to allow fetching from
+
+                        - `blocked_domains: optional Array[String] | nil`
+
+                          List of domains to block fetching from
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `citations: optional BetaCitationsConfigParam | nil`
+
+                          Citations configuration for fetched documents. Citations are disabled by default.
+
+                          - `enabled: optional bool`
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_content_tokens: optional Integer | nil`
+
+                          Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                          minimum: 1
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                        - `url_sources: optional BetaWebFetchURLSources | nil`
+
+                          Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                          - `client_tool_results: optional BetaWebFetchURLSourceAll | BetaWebFetchURLSourceNone | BetaWebFetchURLSourceOnly | BetaWebFetchURLSourceExcept`
+
+                            Which client tools' results contribute fetchable URLs: "all", "none", or an only or except list of client tool names from tools[].
+
+                            - `class BetaWebFetchURLSourceAll`
+
+                              The `url_sources` variant under which a source contributes in
+                              full: every result of the tool filter's source, or all user input.
+
+                              - `type: :all`
+
+                            - `class BetaWebFetchURLSourceNone`
+
+                              The `url_sources` variant under which a source contributes nothing:
+                              no result of the tool filter's source, or no user input.
+
+                              - `type: :none`
+
+                            - `class BetaWebFetchURLSourceOnly`
+
+                              The tool filter variant under which only the named tools' results
+                              contribute.
+
+                              - `type: :only`
+
+                              - `tools: Array[BetaWebFetchURLSourceToolReference]`
+
+                                - `type: :tool_reference`
+
+                                - `name: String`
+
+                            - `class BetaWebFetchURLSourceExcept`
+
+                              The tool filter variant under which every result but the named
+                              tools' contributes.
+
+                              - `type: :except`
+
+                              - `tools: Array[BetaWebFetchURLSourceToolReference]`
+
+                                - `type: :tool_reference`
+
+                                - `name: String`
+
+                          - `server_tool_results: optional BetaWebFetchURLSourceAll | BetaWebFetchURLSourceNone | BetaWebFetchURLSourceOnly | BetaWebFetchURLSourceExcept`
+
+                            Which server tools' results contribute fetchable URLs: "all", "none", or an only or except list of server tool names from tools[]; only web_search and web_fetch results ever contribute.
+
+                            - `class BetaWebFetchURLSourceAll`
+
+                              The `url_sources` variant under which a source contributes in
+                              full: every result of the tool filter's source, or all user input.
+
+                            - `class BetaWebFetchURLSourceNone`
+
+                              The `url_sources` variant under which a source contributes nothing:
+                              no result of the tool filter's source, or no user input.
+
+                            - `class BetaWebFetchURLSourceOnly`
+
+                              The tool filter variant under which only the named tools' results
+                              contribute.
+
+                            - `class BetaWebFetchURLSourceExcept`
+
+                              The tool filter variant under which every result but the named
+                              tools' contributes.
+
+                          - `user_input: optional BetaWebFetchURLSourceAll | BetaWebFetchURLSourceNone`
+
+                            Whether URLs in user messages are fetchable: "all" or "none".
+
+                            - `class BetaWebFetchURLSourceAll`
+
+                              The `url_sources` variant under which a source contributes in
+                              full: every result of the tool filter's source, or all user input.
+
+                            - `class BetaWebFetchURLSourceNone`
+
+                              The `url_sources` variant under which a source contributes nothing:
+                              no result of the tool filter's source, or no user input.
+
+                      - `class BetaWebSearchTool20260209`
+
+                        - `type: :web_search_20260209`
+
+                        - `name: :web_search`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `allowed_domains: optional Array[String] | nil`
+
+                          If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+
+                        - `blocked_domains: optional Array[String] | nil`
+
+                          If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                        - `user_location: optional BetaUserLocation | nil`
+
+                          Parameters for the user's location. Used to provide more relevant search results.
+
+                      - `class BetaWebFetchTool20260209`
+
+                        - `type: :web_fetch_20260209`
+
+                        - `name: :web_fetch`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `allowed_domains: optional Array[String] | nil`
+
+                          List of domains to allow fetching from
+
+                        - `blocked_domains: optional Array[String] | nil`
+
+                          List of domains to block fetching from
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `citations: optional BetaCitationsConfigParam | nil`
+
+                          Citations configuration for fetched documents. Citations are disabled by default.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_content_tokens: optional Integer | nil`
+
+                          Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                          minimum: 1
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                        - `url_sources: optional BetaWebFetchURLSources | nil`
+
+                          Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                      - `class BetaWebFetchTool20260309`
+
+                        Web fetch tool with use_cache parameter for bypassing cached content.
+
+                        - `type: :web_fetch_20260309`
+
+                        - `name: :web_fetch`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `allowed_domains: optional Array[String] | nil`
+
+                          List of domains to allow fetching from
+
+                        - `blocked_domains: optional Array[String] | nil`
+
+                          List of domains to block fetching from
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `citations: optional BetaCitationsConfigParam | nil`
+
+                          Citations configuration for fetched documents. Citations are disabled by default.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_content_tokens: optional Integer | nil`
+
+                          Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                          minimum: 1
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                        - `url_sources: optional BetaWebFetchURLSources | nil`
+
+                          Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                        - `use_cache: optional bool`
+
+                          Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
+
+                      - `class BetaWebSearchTool20260318`
+
+                        - `type: :web_search_20260318`
+
+                        - `name: :web_search`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `allowed_domains: optional Array[String] | nil`
+
+                          If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+
+                        - `blocked_domains: optional Array[String] | nil`
+
+                          If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `response_inclusion: optional :full | :excluded`
+
+                          How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn.
+
+                          - `:full`
+
+                          - `:excluded`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                        - `user_location: optional BetaUserLocation | nil`
+
+                          Parameters for the user's location. Used to provide more relevant search results.
+
+                      - `class BetaWebFetchTool20260318`
+
+                        - `type: :web_fetch_20260318`
+
+                        - `name: :web_fetch`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `allowed_domains: optional Array[String] | nil`
+
+                          List of domains to allow fetching from
+
+                        - `blocked_domains: optional Array[String] | nil`
+
+                          List of domains to block fetching from
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `citations: optional BetaCitationsConfigParam | nil`
+
+                          Citations configuration for fetched documents. Citations are disabled by default.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_content_tokens: optional Integer | nil`
+
+                          Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                          minimum: 1
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `response_inclusion: optional :full | :excluded`
+
+                          How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn.
+
+                          - `:full`
+
+                          - `:excluded`
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                        - `url_sources: optional BetaWebFetchURLSources | nil`
+
+                          Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                        - `use_cache: optional bool`
+
+                          Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
+
+                      - `class BetaAdvisorTool20260301`
+
+                        - `type: :advisor_20260301`
+
+                        - `model: Model`
+
+                          The model that will complete your prompt.
+
+                          See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                          - `:"claude-fable-5-2"`
+
+                            Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+                          - `:"claude-mythos-5-2"`
+
+                            Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+                          - `:"claude-haiku-5-5"`
+
+                            Fastest model for high-volume, real-time tasks
+
+                          - `:"claude-sonnet-5-5"`
+
+                            Efficient model for coding and agents
+
+                          - `:"claude-fable-5-1"`
+
+                            Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+                          - `:"claude-opus-5-5"`
+
+                            Powerful intelligence for coding, knowledge work, and long-running agents
+
+                          - `:"claude-mythos-5-1"`
+
+                            Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+                          - `:"claude-sonnet-5"`
+
+                            Efficient model for coding and agents
+
+                          - `:"claude-fable-5"`
+
+                            Next generation of intelligence for the hardest knowledge work and coding problems
+
+                          - `:"claude-mythos-5"`
+
+                            Most capable model for cybersecurity and biology research
+
+                          - `:"claude-opus-5"`
+
+                            Powerful intelligence for long-running agents and coding
+
+                          - `:"claude-opus-4-8"`
+
+                            Powerful intelligence for long-running agents and coding
+
+                          - `:"claude-opus-4-7"`
+
+                            Powerful intelligence for long-running agents and coding
+
+                          - `:"claude-opus-4-6"`
+
+                            Powerful intelligence for long-running agents and coding
+
+                          - `:"claude-sonnet-4-6"`
+
+                            Best combination of speed and intelligence
+
+                          - `:"claude-haiku-4-5"`
+
+                          - `:"claude-haiku-4-5-20251001"`
+
+                          - `:"claude-mythos-preview"`
+
+                            **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                            New class of intelligence, strongest in coding and cybersecurity
+
+                          - `:"claude-opus-4-5"`
+
+                            **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                            Powerful intelligence for long-running agents and coding
+
+                          - `:"claude-opus-4-5-20251101"`
+
+                            **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                            Powerful intelligence for long-running agents and coding
+
+                          - `:"claude-sonnet-4-5"`
+
+                            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                            High-performance model for agents and coding
+
+                          - `:"claude-sonnet-4-5-20250929"`
+
+                            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                            High-performance model for agents and coding
+
+                          - `String = String`
+
+                        - `name: :advisor`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `caching: optional BetaCacheControlEphemeral | nil`
+
+                          Caching for the advisor's own prompt. When set, each advisor call writes a cache entry at the given TTL so subsequent calls in the same conversation read the stable prefix. When omitted, the advisor prompt is not cached.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `max_tokens: optional Integer | nil`
+
+                          Bounds the advisor's total output (thinking + text) per call. When the advisor hits this cap, the returned advisor_result or advisor_redacted_result block carries stop_reason='max_tokens', and a truncation note is appended to the advice text the worker model sees (inside the encrypted blob in redacted mode). When set, the API also passes the advisor its remaining-token budget, so the advisor shapes its output toward the cap. When omitted, the advisor model's default output cap applies and the API doesn't pass a budget.
+
+                          minimum: 1024
+
+                        - `max_uses: optional Integer | nil`
+
+                          Maximum number of times the tool can be used in the API request.
+
+                          minimum: 1
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolSearchToolBm25_20251119`
+
+                        - `type: :tool_search_tool_bm25_20251119 | :tool_search_tool_bm25`
+
+                          - `:tool_search_tool_bm25_20251119`
+
+                          - `:tool_search_tool_bm25`
+
+                        - `name: :tool_search_tool_bm25`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaToolSearchToolRegex20251119`
+
+                        - `type: :tool_search_tool_regex_20251119 | :tool_search_tool_regex`
+
+                          - `:tool_search_tool_regex_20251119`
+
+                          - `:tool_search_tool_regex`
+
+                        - `name: :tool_search_tool_regex`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `allowed_callers: optional Array[:direct | :code_execution_20250825 | :code_execution_20260120 | :code_execution_20260521]`
+
+                          - `:direct`
+
+                          - `:code_execution_20250825`
+
+                          - `:code_execution_20260120`
+
+                          - `:code_execution_20260521`
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `defer_loading: optional bool`
+
+                          If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                        - `strict: optional bool`
+
+                          When true, guarantees schema validation on tool names and inputs
+
+                      - `class BetaMCPToolset`
+
+                        Configuration for a group of tools from an MCP server.
+
+                        Allows configuring enabled status and defer_loading for all tools
+                        from an MCP server, with optional per-tool overrides.
+
+                        - `type: :mcp_toolset`
+
+                        - `mcp_server_name: String`
+
+                          Name of the MCP server to configure tools for
+
+                          minLength: 1, maxLength: 255
+
+                        - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `configs: optional Hash[Symbol, BetaMCPToolConfig] | nil`
+
+                          Configuration overrides for specific tools, keyed by tool name
+
+                          - `defer_loading: optional bool`
+
+                          - `enabled: optional bool`
+
+                        - `default_config: optional BetaMCPToolDefaultConfig`
+
+                          Default configuration applied to all tools from this server
+
+                          - `defer_loading: optional bool`
+
+                          - `enabled: optional bool`
+
+                        - `tools: optional Array[BetaMCPToolParam] | nil`
+
+                          The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response.
+
+                          - `input_schema: Hash[Symbol, untyped]`
+
+                            The tool's input schema as the MCP server lists it, verbatim.
+
+                          - `name: String`
+
+                            The tool's name as the MCP server lists it (not prefixed with the server name).
+
+                            minLength: 1
+
+                          - `description: optional String | nil`
+
+                            The tool's description as the MCP server lists it.
+
+              - `class BetaResponseToolRemovalBlock`
+
+                An entry of a `compaction` block's `tool_changes`: a tool of the
+                request's `tools` (or an MCP tool or toolset) that the compacted range
+                withdrew. Send it back unchanged.
+
+                - `type: :tool_removal`
+
+                - `tool: BetaResponseToolChangeToolReference | BetaResponseToolChangeMCPToolReference | BetaResponseToolChangeMCPToolsetReference`
+
+                  A reference to the withdrawn `tools` entry, MCP tool or MCP toolset.
+
+                  - `class BetaResponseToolChangeToolReference`
+
+                    Reference to a single tool, by the name the model uses to call it, as
+                    a `compaction` block's `tool_changes` entry reports it: a tool
+                    declared in `tools` or defined by an earlier `tool_addition` block.
+                    Send it back unchanged with the block.
+
+                  - `class BetaResponseToolChangeMCPToolReference`
+
+                    Reference to a single MCP tool, by its server and its name on that
+                    server, as a `compaction` block's `tool_changes` entry reports it.
+                    Send it back unchanged with the block.
+
+                  - `class BetaResponseToolChangeMCPToolsetReference`
+
+                    Reference to every tool in the named MCP server's toolset, as a
+                    `compaction` block's `tool_changes` entry reports it. Send it back
+                    unchanged with the block.
+
+          - `class BetaFallbackBlock`
+
+            Marks the point in `content` where one model's output gives way to the next.
+
+            One block appears per hop where a preceding model actually ran this turn and
+            declined. A turn where no preceding model ran and declined has no such
+            boundary and carries no block — the signal for whether a fallback model
+            served the response is the presence of a `fallback_message` entry in
+            `usage.iterations`, not this block.
+
+            The block is treated like a server-tool content block for streaming: it
+            arrives via the standard `content_block_start` / `content_block_stop`
+            pair and carries no deltas.
+
+            - `type: :fallback`
+
+            - `from: BetaFallbackInfo`
+
+              The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
+
+              - `model: Model`
+
+                The model that will complete your prompt.
+
+                See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+            - `to: BetaFallbackInfo`
+
+              The fallback model producing the content that follows this block. Its `model` is always the canonical id.
+
+            - `trigger: BetaFallbackRefusalTrigger`
+
+              What caused the `from` model to hand over at this hop.
+
+              - `type: :refusal`
+
+              - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+
+                The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
+
+                - `:cyber`
+
+                  The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+
+                - `:bio`
+
+                  The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+
+                - `:frontier_llm`
+
+                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+
+                - `:reasoning_extraction`
+
+                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=ruby).
+
+                - `:general_harms`
+
+                  The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `class BetaMCPToolListingBlock`
+
+            The tool listing the server fetched from an MCP server while producing
+            this response. Send the assistant message back unchanged, this block
+            included, so later requests use this listing instead of asking the MCP
+            server again.
+
+            - `type: :mcp_tool_listing`
+
+            - `mcp_server_name: String`
+
+            - `tools: Array[BetaMCPTool]`
+
+              - `input_schema: Hash[Symbol, untyped]`
+
+              - `name: String`
+
+              - `description: optional String`
+
+        - `context_management: BetaContextManagementResponse | nil`
+
+          Context management response.
+
+          Information about context management strategies applied during the request.
+
+          - `applied_edits: Array[BetaClearToolUses20250919EditResponse | BetaClearThinking20251015EditResponse]`
+
+            List of context management edits that were applied.
+
+            - `class BetaClearToolUses20250919EditResponse`
+
+              - `type: :clear_tool_uses_20250919`
+
+                The type of context management edit applied.
+
+              - `cleared_input_tokens: Integer`
+
+                Number of input tokens cleared by this edit.
+
+                minimum: 0
+
+              - `cleared_tool_uses: Integer`
+
+                Number of tool uses that were cleared.
+
+                minimum: 0
+
+            - `class BetaClearThinking20251015EditResponse`
+
+              - `type: :clear_thinking_20251015`
+
+                The type of context management edit applied.
+
+              - `cleared_input_tokens: Integer`
+
+                Number of input tokens cleared by this edit.
+
+                minimum: 0
+
+              - `cleared_thinking_turns: Integer`
+
+                Number of thinking turns that were cleared.
+
+                minimum: 0
+
+        - `diagnostics: BetaDiagnostics | nil`
+
+          Request-level diagnostics. `null` when the request did not supply `diagnostics`, or when it did and no prompt-cache divergence was detected.
+
+          - `cache_miss_reason: BetaCacheMissReason | nil`
+
+            Explains why the prompt cache could not fully reuse the prefix from the request identified by `diagnostics.previous_message_id`. `null` means diagnosis is still pending — the response was serialized before the background comparison completed.
+
+            - `class BetaCacheMissModelChanged`
+
+              A `cache_miss_reason` for a request whose `model` or `speed` differs from the previous request's.
+
+              See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=ruby#cache-miss-reason-types) to learn what to change for each reason.
+
+              - `type: :model_changed`
+
+              - `cache_missed_input_tokens: Integer`
+
+                Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+            - `class BetaCacheMissSystemChanged`
+
+              A `cache_miss_reason` for a request whose `system` differs from the previous request's.
+
+              See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=ruby#cache-miss-reason-types) to learn what to change for each reason.
+
+              - `type: :system_changed`
+
+              - `cache_missed_input_tokens: Integer`
+
+                Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+            - `class BetaCacheMissToolsChanged`
+
+              A `cache_miss_reason` for a request whose `tools` differ from the previous request's, for example because tools were added, removed, or reordered.
+
+              See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=ruby#cache-miss-reason-types) to learn what to change for each reason.
+
+              - `type: :tools_changed`
+
+              - `cache_missed_input_tokens: Integer`
+
+                Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+            - `class BetaCacheMissMessagesChanged`
+
+              A `cache_miss_reason` for a request whose `messages` differ from the previous request's in an earlier entry, instead of only having entries appended. The `model`, `system`, and `tools` match.
+
+              See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=ruby#cache-miss-reason-types) to learn what to change for each reason.
+
+              - `type: :messages_changed`
+
+              - `cache_missed_input_tokens: Integer`
+
+                Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+            - `class BetaCacheMissPreviousMessageNotFound`
+
+              A `cache_miss_reason` for when the API doesn't have a stored record of the request that `diagnostics.previous_message_id` references.
+
+              This doesn't mean that this request changed.
+
+              See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=ruby#cache-miss-reason-types) to learn what to change for each reason.
+
+              - `type: :previous_message_not_found`
+
+            - `class BetaCacheMissUnavailable`
+
+              A `cache_miss_reason` for when the API can't give a diagnosis. The request itself was processed normally.
+
+              This includes a request whose `model`, `system`, and `tools` match the previous request's but whose other prompt-affecting parameters, such as `thinking` or `tool_choice`, differ.
+
+              See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=ruby#cache-miss-reason-types) to learn what to change for each reason.
+
+              - `type: :unavailable`
+
+        - `model: Model`
+
+          The model that will complete your prompt.
+
+          See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `role: :assistant`
+
+          Conversational role of the generated message.
+
+          This will always be `"assistant"`.
+
+        - `stop_details: BetaRefusalStopDetails | nil`
+
+          Structured information about why model output stopped.
+
+          This is `null` when the `stop_reason` has no additional detail to report.
+
+          - `type: :refusal`
+
+          - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+
+            The policy category that triggered the refusal.
+
+            `null` when the refusal doesn't map to a named category.
+
+            - `:cyber`
+
+              The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+
+            - `:bio`
+
+              The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+
+            - `:frontier_llm`
+
+              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+
+            - `:reasoning_extraction`
+
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=ruby).
+
+            - `:general_harms`
+
+              The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `explanation: String | nil`
+
+            Human-readable explanation of the refusal.
+
+            This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+
+          - `fallback_credit_token: String | nil`
+
+            Opaque code that refunds the cache-miss cost when retrying this refused
+            request on the fallback model. Pass it as `fallback_credit_token` on the
+            retry request. Expires 5 minutes after the refusal.
+
+            The retry is sent either with the same request body (`system`, `messages`,
+            `tools`, and other render-shaping fields), or with the same body plus one
+            appended `assistant` message whose content is the partial text (with any
+            trailing whitespace stripped from the final text block) and paired
+            server-tool blocks from this refusal — which also authorizes that
+            appended turn as an assistant-prefill continuation on models that otherwise
+            disallow prefill. A token minted mid-server-tool-loop whose partial content
+            was continuable may only be redeemed the second way — if a same-body retry
+            is rejected with a 400 saying the token must be redeemed by continuing the
+            partial response, retry the second way instead. Either way: same workspace,
+            same platform; a mismatch is a 400. Resending a token for an already-warm
+            prefix is permitted but yields no additional credit.
+
+            `null` when the refused model isn't eligible for a fallback credit.
+
+          - `fallback_has_prefill_claim: bool | nil`
+
+            Whether the accompanying `fallback_credit_token` may be redeemed with the
+            appended-assistant retry form. Only set when `fallback_credit_token` is
+            present.
+
+            `true`: retry by resending the same request body plus one appended
+            `assistant` message whose content is this response's `content` with any
+            trailing whitespace stripped from the final text block and unpaired
+            `tool_use` blocks omitted (the same appended-turn shape described on
+            `fallback_credit_token`), with the token attached. `false`: retry by
+            resending the original request body unchanged, with the token attached —
+            the appended-assistant form is not available for this refusal (no
+            continuable partial content, or the request uses `output_format` or a
+            `tool_choice` that forces tool use). One exception: when the request used
+            `output_format` or a forced `tool_choice` and the refusal arrived after
+            server tools (including MCP connector tools) had already executed, the
+            token may not be redeemable by either retry form; if the exact-body retry
+            is then rejected with a 400 saying the token must be redeemed by
+            continuing the partial response, discard the token and retry without it.
+
+            Advisory: if an appended-assistant retry is rejected with a 400 despite
+            `true`, fall back to resending the original request body with the token.
+
+          - `recommended_model: String | nil`
+
+            The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+        - `stop_reason: BetaStopReason | nil`
+
+          The reason that we stopped.
+
+          This may be one the following values:
+
+          * `"end_turn"`: the model reached a natural stopping point
+          * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
+          * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
+          * `"tool_use"`: the model invoked one or more tools
+          * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
+          * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
+          * `"model_context_window_exceeded"`: we exceeded the model's context window
+
+          In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+
+          - `:end_turn`
+
+          - `:max_tokens`
+
+          - `:stop_sequence`
+
+          - `:tool_use`
+
+          - `:pause_turn`
+
+          - `:compaction`
+
+          - `:refusal`
+
+          - `:model_context_window_exceeded`
+
+        - `stop_sequence: String | nil`
+
+          Which custom stop sequence was generated, if any.
+
+          This value will be a non-null string if one of your custom stop sequences was generated.
+
+        - `usage: BetaUsage`
+
+          Billing and rate-limit usage.
+
+          Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.
+
+          Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response.
+
+          For example, `output_tokens` will be non-zero, even for an empty string response from Claude.
+
+          Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
+
+          - `cache_creation: BetaCacheCreation | nil`
+
+            Breakdown of cached tokens by TTL
+
+            - `ephemeral_1h_input_tokens: Integer`
+
+              The number of input tokens used to create the 1 hour cache entry.
+
+              minimum: 0
+
+            - `ephemeral_5m_input_tokens: Integer`
+
+              The number of input tokens used to create the 5 minute cache entry.
+
+              minimum: 0
+
+          - `cache_creation_input_tokens: Integer | nil`
+
+            The number of input tokens used to create the cache entry.
+
+            minimum: 0
+
+          - `cache_read_input_tokens: Integer | nil`
+
+            The number of input tokens read from the cache.
+
+            minimum: 0
+
+          - `fallback_credit: BetaFallbackCreditUsage | nil`
+
+            Outcome of the `fallback_credit_token` presented on this request.
+
+            Present on every response to a non-batch request that carried a
+            `fallback_credit_token`, in either redemption mode; absent otherwise (batch
+            items accept and ignore the token and carry no outcome object).
+
+            - `status: BetaFallbackCreditRedeemed | BetaFallbackCreditNotApplied`
+
+              Whether the fallback-credit reprice was applied to this response's billing.
+
+              A union discriminated on `type`. `redeemed`: the retry is billed as if
+              the conversation had been on the retry model all along — including when the
+              resulting shift is zero because there was nothing to move. `not_applied`:
+              no reprice was applied; the arm's `reason` says why.
+
+              - `class BetaFallbackCreditRedeemed`
+
+                The reprice was applied: the retry is billed as if the conversation
+                had been on the retry model all along.
+
+                - `type: :redeemed`
+
+              - `class BetaFallbackCreditNotApplied`
+
+                No reprice was applied; `reason` says why.
+
+                - `type: :not_applied`
+
+                - `reason: :body_mismatch | :continuation_excluded | :continuation_only | 9 more`
+
+                  Why the reprice was not applied.
+
+                  A closed enum; additions to the redemption-check vocabulary arrive as
+                  deliberate schema updates.
+
+                  - `:body_mismatch`
+
+                  - `:continuation_excluded`
+
+                  - `:continuation_only`
+
+                  - `:expired`
+
+                  - `:invalid_target_model`
+
+                  - `:not_enabled`
+
+                  - `:reprice_unavailable`
+
+                  - `:temporarily_unavailable`
+
+                  - `:variant_fields_present`
+
+                  - `:wrong_organization`
+
+                  - `:wrong_platform`
+
+                  - `:wrong_workspace`
+
+                - `remove_to_redeem: optional Array[String] | nil`
+
+                  Request fields to remove before retrying, so the retry can redeem this
+                  token.
+
+                  Present exactly when `reason` is `variant_fields_present` — never null,
+                  never an empty array; absent otherwise. Fields are named only from your own request, and only after
+                  the sealed variant hash matched. A served best-effort retry has already
+                  been billed at normal price; nothing redeems retroactively, but a corrected
+                  re-send inside the token's five-minute window can still redeem.
+
+          - `inference_geo: String | nil`
+
+            The geographic region where inference was performed for this request.
+
+          - `input_tokens: Integer`
+
+            The number of input tokens which were used.
+
+            minimum: 0
+
+          - `iterations: BetaIterationsUsage | nil`
+
+            Per-iteration token usage breakdown.
+
+            Each entry represents one sampling iteration, with its own input/output token counts and cache statistics, discriminated by `type`. For `message` entries (model sampling iterations, such as the turns of a server-side tool use loop), this allows you to:
+
+            - Calculate the context window size from the last `message` entry
+            - Understand token accumulation across server-side tool use loops
+
+            A `compaction` entry reports the token usage of the compaction operation itself — the server-side request that summarizes the context being closed — NOT the size of the context that was compacted away, and its token counts can be much smaller than that closed context (for example, a compaction that closes a ~200k-token context can report only a few thousand tokens). Do not derive the context window size from a `compaction` entry, even when it is the last entry. A `compaction` entry's tokens are not included in the top-level `usage` fields. When an input-token trigger is in effect (the default — 150,000 tokens unless configured otherwise), each `compaction` entry closes a context that had reached at least that threshold, though the context can exceed it by the final iteration's output and tool results.
+
+            - `class BetaMessageIterationUsage`
+
+              Token usage for a sampling iteration.
+
+              - `type: :message`
+
+                Usage for a sampling iteration
+
+              - `cache_creation: BetaCacheCreation | nil`
+
+                Breakdown of cached tokens by TTL
+
+              - `cache_creation_input_tokens: Integer`
+
+                The number of input tokens used to create the cache entry.
+
+                minimum: 0
+
+              - `cache_read_input_tokens: Integer`
+
+                The number of input tokens read from the cache.
+
+                minimum: 0
+
+              - `input_tokens: Integer`
+
+                The number of input tokens which were used.
+
+                minimum: 0
+
+              - `model: Model | nil`
+
+                The model that will complete your prompt.
+
+                See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+              - `output_tokens: Integer`
+
+                The number of output tokens which were used.
+
+                minimum: 0
+
+            - `class BetaCompactionIterationUsage`
+
+              Token usage for a compaction iteration.
+
+              - `type: :compaction`
+
+                Usage for a compaction iteration
+
+              - `cache_creation: BetaCacheCreation | nil`
+
+                Breakdown of cached tokens by TTL
+
+              - `cache_creation_input_tokens: Integer`
+
+                The number of input tokens used to create the cache entry.
+
+                minimum: 0
+
+              - `cache_read_input_tokens: Integer`
+
+                The number of input tokens read from the cache.
+
+                minimum: 0
+
+              - `input_tokens: Integer`
+
+                The number of input tokens which were used.
+
+                minimum: 0
+
+              - `output_tokens: Integer`
+
+                The number of output tokens which were used.
+
+                minimum: 0
+
+            - `class BetaAdvisorMessageIterationUsage`
+
+              Token usage for an advisor sub-inference iteration.
+
+              - `type: :advisor_message`
+
+                Usage for an advisor sub-inference iteration
+
+              - `cache_creation: BetaCacheCreation | nil`
+
+                Breakdown of cached tokens by TTL
+
+              - `cache_creation_input_tokens: Integer`
+
+                The number of input tokens used to create the cache entry.
+
+                minimum: 0
+
+              - `cache_read_input_tokens: Integer`
+
+                The number of input tokens read from the cache.
+
+                minimum: 0
+
+              - `input_tokens: Integer`
+
+                The number of input tokens which were used.
+
+                minimum: 0
+
+              - `model: Model`
+
+                The model that will complete your prompt.
+
+                See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+              - `output_tokens: Integer`
+
+                The number of output tokens which were used.
+
+                minimum: 0
+
+            - `class BetaFallbackMessageIterationUsage`
+
+              Token usage for the fallback-model attempt of a server-side fallback request.
+
+              The terminal entry of a fallback-served turn: when a fallback hop's
+              output is the returned message, the entry for the iteration that
+              completed it carries this type in place of `message`. A declined hop
+              and the serving hop's earlier tool-loop iterations produce `message`
+              entries. Whether a fallback model served the response is signalled by
+              the presence of this entry in `usage.iterations`.
+
+              - `type: :fallback_message`
+
+                Usage for the fallback-model attempt that served the response
+
+              - `cache_creation: BetaCacheCreation | nil`
+
+                Breakdown of cached tokens by TTL
+
+              - `cache_creation_input_tokens: Integer`
+
+                The number of input tokens used to create the cache entry.
+
+                minimum: 0
+
+              - `cache_read_input_tokens: Integer`
+
+                The number of input tokens read from the cache.
+
+                minimum: 0
+
+              - `input_tokens: Integer`
+
+                The number of input tokens which were used.
+
+                minimum: 0
+
+              - `model: Model`
+
+                The model that will complete your prompt.
+
+                See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+              - `output_tokens: Integer`
+
+                The number of output tokens which were used.
+
+                minimum: 0
+
+          - `output_tokens: Integer`
+
+            The number of output tokens which were used.
+
+            minimum: 0
+
+          - `output_tokens_details: BetaOutputTokensDetails | nil`
+
+            Breakdown of output tokens by category.
+
+            `output_tokens` remains the inclusive, authoritative total used for billing.
+            This object provides a read-only decomposition for observability — for example,
+            how many of the billed output tokens were spent on internal reasoning that may
+            have been summarized before being returned to you.
+
+            - `thinking_tokens: Integer`
+
+              Number of output tokens the model generated as internal reasoning, including
+              the thinking-block delimiter tokens.
+
+              Reflects the raw reasoning the model produced, not the (possibly shorter)
+              summarized thinking text returned in the response body. It may differ from the model's exact
+              generation count by a small number of tokens. Always ≤ `output_tokens`;
+              `output_tokens - thinking_tokens` approximates the non-reasoning output.
+
+              minimum: 0
+
+          - `server_tool_use: BetaServerToolUsage | nil`
+
+            The number of server tool requests.
+
+            - `web_fetch_requests: Integer`
+
+              The number of web fetch tool requests.
+
+              minimum: 0
+
+            - `web_search_requests: Integer`
+
+              The number of web search tool requests.
+
+              minimum: 0
+
+          - `service_tier: :standard | :priority | :batch | nil`
+
+            If the request used the priority, standard, or batch tier.
+
+            - `:standard`
+
+            - `:priority`
+
+            - `:batch`
+
+          - `speed: :standard | :fast | nil`
+
+            The inference speed mode used for this request.
+
+            - `:standard`
+
+            - `:fast`
+
+        - `input_transformations: optional Array[BetaInputTransformation] | nil`
+
+          Changes the API made to the request's input before showing it to the model,
+          and blocks that failed a binding check but were left unchanged: one entry per
+          block, in request order. Two entry types today. `thinking_dropped` — a
+          `thinking`, `redacted_thinking` or `connector_text` block from the request's
+          `messages` that was removed from the prompt instead of being shown to the
+          model because it failed a binding check. `thinking_mismatch_allowed` — a
+          `thinking` or `redacted_thinking` block that failed the conversation check
+          (the conversation before it differs from the one it was created in, or it
+          carries no record of one on a model that requires it) and was shown to the
+          model all the same, because that check is not enforced for this request.
+          More entry types may be added over time; ignore types you do not recognize.
+
+          Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on
+          every such response from a model that supports extended thinking, as `[]`
+          when there is no entry to report; without the beta, blocks are removed or
+          left in place all the same but nothing is reported. Removed blocks contribute
+          nothing to `usage.input_tokens`; blocks left in place count as sent. When
+          streaming, the array is final in `message_start`; the final `message_delta`
+          event carries it only when a server-side model fallback happened mid-stream,
+          in which case it holds the serving model's entries and replaces the one in
+          `message_start`.
+
+          - `class BetaThinkingDroppedInputTransformation`
+
+            - `type: :thinking_dropped`
+
+              Always `thinking_dropped` for this entry type.
+
+            - `path: String`
+
+              Where the removed block was in your request, as `messages.{i}.content.{j}`:
+              `i` indexes the `messages` array you sent and `j` that message's `content`
+              array — the same form error messages use.
+
+            - `reason: :model_binding_mismatch | :prefix_binding_mismatch | :organization_binding_mismatch | :end_user_binding_mismatch`
+
+              Which binding check removed the block: `model_binding_mismatch` — it was
+              created by a model whose reasoning the requested model may not read;
+              `prefix_binding_mismatch` — the conversation before it differs from the
+              conversation it was created in (the rest of that turn's consecutive thinking
+              blocks are removed with it, each with this reason);
+              `organization_binding_mismatch` — it was created under a different
+              organization (an Anthropic organization, AWS account or Google Cloud project)
+              and this organization is not one of its additional organizations;
+              `end_user_binding_mismatch` — it was created for a different end user, or
+              was removed by the consumer-organization binding. A block that would fail
+              several checks reports one reason, in this order of precedence:
+              `organization_binding_mismatch`, `end_user_binding_mismatch`,
+              `model_binding_mismatch`, `prefix_binding_mismatch`.
+
+              - `:model_binding_mismatch`
+
+              - `:prefix_binding_mismatch`
+
+              - `:organization_binding_mismatch`
+
+              - `:end_user_binding_mismatch`
+
+          - `class BetaThinkingMismatchAllowedInputTransformation`
+
+            - `type: :thinking_mismatch_allowed`
+
+              Always `thinking_mismatch_allowed` for this entry type.
+
+            - `path: String`
+
+              Where the block is in your request, as `messages.{i}.content.{j}`:
+              `i` indexes the `messages` array you sent and `j` that message's `content`
+              array — the same form error messages use.
+
+            - `reason: :model_binding_mismatch | :prefix_binding_mismatch | :organization_binding_mismatch | :end_user_binding_mismatch`
+
+              Which binding check the block failed; the block was shown to the model all
+              the same. Always `prefix_binding_mismatch` today — the conversation before
+              the block differs from the conversation it was created in, or the block
+              carries no record of one on a model that requires it. Were the check
+              enforced for this request, the block would have been removed or the request
+              rejected (`thinking.block_binding.prefix_mismatch_behavior`). A removal also
+              takes the rest of that turn's consecutive thinking blocks, whereas here each
+              block is checked on its own, so `thinking_mismatch_allowed` entries are a
+              lower bound on what enforcement would remove.
+
+              - `:model_binding_mismatch`
+
+              - `:prefix_binding_mismatch`
+
+              - `:organization_binding_mismatch`
+
+              - `:end_user_binding_mismatch`
+
+    - `content_unavailable_reason: BetaComplianceReviewContentUnavailableReason | nil`
+
+      Why `content` is null. Null when `content` is set. New types can appear, so accept a type that you don't know.
+
+      - `class BetaComplianceReviewContentNotCaptured`
+
+        No copy of the message was stored.
+
+        - `type: :not_captured`
+
+      - `class BetaComplianceReviewStoredCopyUnavailable`
+
+        A copy of the message was stored and can't be returned.
+
+        - `type: :stored_copy_unavailable`
+
+    - `model: String | nil`
+
+      The model that the call named. Null when none was recorded.
+
+  - `organization_id: String`
+
+    The UUID of the organization that the item belongs to. For a message, the organization that sent it.
+
+  - `read_reason: BetaComplianceReviewSafeguardsReason`
+
+    Why the item is readable. New types can appear, so accept a type that you don't know.
+
+    - `type: :safeguards_review`
+
+  - `user_profile_id: String | nil`
+
+    The ID of the user profile that the item was attributed to (`uprof_...`). Null when none was recorded.
+
+  - `workspace_id: String | nil`
+
+    The ID of the workspace (`wrkspc_...`). Null when the item isn't attributed to a workspace.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_compliance_review_item = anthropic.beta.compliance.review.items.retrieve("item_id")
+
+puts(beta_compliance_review_item)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "actor": {
+    "email_address": "email_address",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "content_expires_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "details": {
+    "content": {
+      "request": {
+        "foo": "bar"
+      },
+      "response": {
+        "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
+        "container": {
+          "id": "container_011CpZohnwH4vuy7gazohgSP",
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "skills": [
+            {
+              "skill_id": "pdf",
+              "type": "anthropic",
+              "version": "latest"
+            }
+          ]
+        },
+        "content": [
+          {
+            "citations": null,
+            "text": "Hi! My name is Claude.",
+            "type": "text"
+          }
+        ],
+        "context_management": {
+          "applied_edits": [
+            {
+              "cleared_input_tokens": 0,
+              "cleared_tool_uses": 0,
+              "type": "clear_tool_uses_20250919"
+            }
+          ]
+        },
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 2051,
+          "cache_read_input_tokens": 2051,
+          "fallback_credit": {
+            "status": {
+              "type": "redeemed"
+            }
+          },
+          "inference_geo": "global",
+          "input_tokens": 2095,
+          "iterations": [
+            {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "model": "claude-fable-5-2",
+              "output_tokens": 0,
+              "type": "message"
+            }
+          ],
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_fetch_requests": 2,
+            "web_search_requests": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "input_transformations": [
+          {
+            "path": "path",
+            "reason": "model_binding_mismatch",
+            "type": "thinking_dropped"
+          }
+        ]
+      },
+      "type": "create_message"
+    },
+    "content_unavailable_reason": {
+      "type": "not_captured"
+    },
+    "model": "model",
+    "type": "message"
+  },
+  "organization_id": "organization_id",
+  "read_reason": {
+    "type": "safeguards_review"
+  },
+  "type": "compliance_review_item",
+  "user_profile_id": "user_profile_id",
+  "workspace_id": "workspace_id"
 }
 ```
 
@@ -96852,7 +104137,7 @@ puts(page)
 {
   "data": [
     {
-      "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+      "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
       "created_at": "2024-10-30T23:58:27.427722Z",
       "created_by": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -96867,7 +104152,7 @@ puts(page)
       },
       "scope": {
         "type": "workspace",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "status": "active",
       "type": "api_key"
@@ -97017,7 +104302,7 @@ puts(beta_api_key)
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -97032,7 +104317,7 @@ puts(beta_api_key)
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -97189,6 +104474,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The workspace has reached its limit of active API keys.
 
+- `APIKeyRequesterUnconfirmedError` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -97209,7 +104498,7 @@ puts(beta_api_key)
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -97224,7 +104513,7 @@ puts(beta_api_key)
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -98338,6 +105627,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -98700,6 +105991,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -99043,6 +106336,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -99466,6 +106761,8 @@ session.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -99817,6 +107114,8 @@ issuer cannot be changed), or recreate them against another issuer.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -100257,6 +107556,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -100633,6 +107934,8 @@ unless `include_archived=true`.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -100982,6 +108285,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -101420,6 +108725,8 @@ Console session.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -101780,6 +109087,8 @@ other scopes require a Console session.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -102149,6 +109458,8 @@ other scopes require a Console session.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -102236,7 +109547,7 @@ anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
 beta_federation_rule_workspace = anthropic.beta.organization.federation.rules.workspaces.add(
   "federation_rule_id",
-  workspace_id: "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  workspace_id: "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 )
 
 puts(beta_federation_rule_workspace)
@@ -102388,6 +109699,8 @@ rules with `applies_to_all_workspaces` or a legacy single
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -102615,6 +109928,8 @@ Console session.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -103365,6 +110680,8 @@ accounts.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -103638,6 +110955,8 @@ archived service accounts.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -103893,6 +111212,8 @@ Retrieve a service account by its ID (`svac_...`).
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -104164,6 +111485,8 @@ interactive credential (a user OAuth token or a Console session).
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -104428,6 +111751,8 @@ those rules first or change their target to another service account.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -104534,6 +111859,10 @@ those rules first or change their target to another service account.
 #### Errors
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `APIKeyRequesterUnconfirmedError` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
@@ -104711,6 +112040,8 @@ rejected.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -104969,6 +112300,8 @@ page to recover.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -105206,6 +112539,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -105458,6 +112793,8 @@ as `pending_configuration` and verified when activated.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -105835,6 +113172,8 @@ List the organization's External Storage, newest first.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -106165,6 +113504,8 @@ Get one External Storage in the organization.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -106505,6 +113846,8 @@ Rename External Storage or clear its name, in any status.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -106848,6 +114191,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -107058,6 +114403,8 @@ check.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -107302,6 +114649,1292 @@ puts(beta_external_storage)
   "type": "external_storage",
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+}
+```
+
+## Beta › Organization › Providers › Google › Projects › Data Controls
+
+### Get Google-Managed Project Data Controls
+
+`beta.organization.providers.google.projects.data_controls.retrieve(project_number, **kwargs) -> BetaGoogleManagedProjectDataControls`
+
+**GET** `/v1/organizations/providers/google/projects/{project_number}/data_controls`
+
+Get a Google Cloud project's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+Your organization must have proved that it owns the project.
+
+#### Parameters
+
+- `project_number: String` (path parameter)
+
+  The Google Cloud project's number, such as `123456789012`, not its project ID.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaGoogleManagedProjectDataControls`
+
+  A Google Cloud project's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Your organization has one of these objects for each Google Cloud project that it has proved it owns. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `type: :google_managed_project_data_controls`
+
+    Object type. Always `google_managed_project_data_controls`.
+
+  - `cmek: BetaGoogleManagedProjectCMEKControl`
+
+    The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project.
+
+    - `class BetaGoogleManagedProjectCMEKDisabled`
+
+      The control is off and has no keys.
+
+      - `type: :disabled`
+
+      - `retired_keys: Array[BetaGoogleManagedProjectRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedProjectCMEKEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `type: :enabled`
+
+      - `external_key_ids: Hash[Symbol, String]`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `retired_keys: Array[BetaGoogleManagedProjectRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+      - `status: Hash[Symbol, BetaGoogleManagedProjectCMEKRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectCMEKRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedProjectCMEKRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `type: :pending`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedProjectCMEKRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `last_checked_at: Time | nil`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectCMEKRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `type: :failed`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedProjectCMEKRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this project, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `project_number: String`
+
+    The number of the Google Cloud project that these controls belong to, in decimal.
+
+  - `storage: BetaGoogleManagedProjectStorageControl`
+
+    The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project.
+
+    - `class BetaGoogleManagedProjectStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `type: :disabled`
+
+      - `retired_buckets: Array[BetaGoogleManagedProjectRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedProjectStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `type: :enabled`
+
+      - `buckets: Hash[Symbol, BetaGoogleManagedProjectStorageBucket]`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `kms_key_name: String | nil`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `location: String | nil`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `project_id: String | nil`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `retired_buckets: Array[BetaGoogleManagedProjectRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+      - `status: Hash[Symbol, BetaGoogleManagedProjectStorageRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `bucket_name: String`
+
+              The bucket's Cloud Storage name.
+
+            - `project_number: String`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedProjectStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `type: :pending`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedProjectStorageFailedCheck]`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `check: :bucket_settings | :deletion_policy | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `:bucket_settings`
+
+              - `:deletion_policy`
+
+              - `:encryption`
+
+              - `:grant_mismatch`
+
+              - `:kms_key_refused`
+
+              - `:label_mismatch`
+
+              - `:lifecycle_rules`
+
+              - `:location_mismatch`
+
+              - `:probe_failed`
+
+              - `:project_not_verified`
+
+              - `:versioning`
+
+            - `message: String`
+
+              What failed and, where you can fix it, what to change.
+
+            - `role: :ingest | :maintenance | :media_erasure | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `:ingest`
+
+              - `:maintenance`
+
+              - `:media_erasure`
+
+              - `:read`
+
+              - `:verify`
+
+        - `class BetaGoogleManagedProjectStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedProjectStorageFailedCheck]`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `check: :bucket_settings | :deletion_policy | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where you can fix it, what to change.
+
+            - `role: :ingest | :maintenance | :media_erasure | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `type: :failed`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedProjectStorageFailedCheck]`
+
+            The checks that the last reported verification attempt failed.
+
+            - `check: :bucket_settings | :deletion_policy | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where you can fix it, what to change.
+
+            - `role: :ingest | :maintenance | :media_erasure | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedProjectStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `updated_at: Time`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_google_managed_project_data_controls = anthropic.beta.organization.providers.google.projects.data_controls.retrieve("123456789012")
+
+puts(beta_google_managed_project_data_controls)
+```
+
+##### Response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+### Update Google-Managed Project Data Controls
+
+`beta.organization.providers.google.projects.data_controls.update(project_number, **kwargs) -> BetaGoogleManagedProjectDataControls`
+
+**POST** `/v1/organizations/providers/google/projects/{project_number}/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+Your organization must have proved that it owns the project. Only one organization at a time can have controls turned on for a project.
+
+**Requires a credential that identifies a user or a service account**: an OAuth access token with the `org:admin` scope, or an organization-scoped API key that belongs to a user or service account whose organization role can update these controls. The `admin`, `owner` and `primary_owner` roles can. An Admin API key gets a `403` error.
+
+#### Parameters
+
+- `project_number: String` (path parameter)
+
+  The Google Cloud project's number, such as `123456789012`, not its project ID.
+
+- `cmek: optional BetaGoogleManagedProjectCMEKControlParams`
+
+  The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+  - `class BetaGoogleManagedProjectCMEKDisabledParams`
+
+    Turns the control off and removes every region's key.
+
+    - `type: :disabled`
+
+  - `class BetaGoogleManagedProjectCMEKEnabledParams`
+
+    Turns the control on, or changes its keys while it is on.
+
+    - `type: :enabled`
+
+    - `external_key_ids: optional Hash[Symbol, String | nil]`
+
+      The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key.
+
+- `storage: optional BetaGoogleManagedProjectStorageControlParams`
+
+  The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+  - `class BetaGoogleManagedProjectStorageDisabledParams`
+
+    Turns the control off and removes every region's bucket.
+
+    - `type: :disabled`
+
+  - `class BetaGoogleManagedProjectStorageEnabledParams`
+
+    Turns the control on, or changes its buckets while it is on.
+
+    - `type: :enabled`
+
+    - `buckets: optional Hash[Symbol, BetaGoogleManagedProjectBucketReference | nil]`
+
+      The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket.
+
+      - `bucket_name: String`
+
+        The bucket's Cloud Storage name.
+
+      - `project_number: String`
+
+        The number of the Google Cloud project that holds the bucket, in decimal.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+  - `:"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `:"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `:"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `:"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaGoogleManagedProjectDataControls`
+
+  A Google Cloud project's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Your organization has one of these objects for each Google Cloud project that it has proved it owns. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `type: :google_managed_project_data_controls`
+
+    Object type. Always `google_managed_project_data_controls`.
+
+  - `cmek: BetaGoogleManagedProjectCMEKControl`
+
+    The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project.
+
+    - `class BetaGoogleManagedProjectCMEKDisabled`
+
+      The control is off and has no keys.
+
+      - `type: :disabled`
+
+      - `retired_keys: Array[BetaGoogleManagedProjectRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedProjectCMEKEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `type: :enabled`
+
+      - `external_key_ids: Hash[Symbol, String]`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `retired_keys: Array[BetaGoogleManagedProjectRetiredKey]`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `external_key_id: String`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `region: String`
+
+          The code of the region that retired the key.
+
+      - `status: Hash[Symbol, BetaGoogleManagedProjectCMEKRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectCMEKRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedProjectCMEKRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `type: :pending`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedProjectCMEKRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String | nil`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `last_checked_at: Time | nil`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectCMEKRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `type: :failed`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `error: String`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedProjectCMEKRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this project, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_external_key_id: String | nil`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `project_number: String`
+
+    The number of the Google Cloud project that these controls belong to, in decimal.
+
+  - `storage: BetaGoogleManagedProjectStorageControl`
+
+    The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project.
+
+    - `class BetaGoogleManagedProjectStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `type: :disabled`
+
+      - `retired_buckets: Array[BetaGoogleManagedProjectRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedProjectStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `type: :enabled`
+
+      - `buckets: Hash[Symbol, BetaGoogleManagedProjectStorageBucket]`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `kms_key_name: String | nil`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `location: String | nil`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `project_id: String | nil`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `retired_buckets: Array[BetaGoogleManagedProjectRetiredBucket]`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `bucket_name: String`
+
+          The bucket's Cloud Storage name.
+
+        - `expires_at: Time`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `project_number: String`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `region: String`
+
+          The code of the region that retired the bucket.
+
+      - `status: Hash[Symbol, BetaGoogleManagedProjectStorageRegionStatus]`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `type: :not_configured`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `bucket_name: String`
+
+              The bucket's Cloud Storage name.
+
+            - `project_number: String`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedProjectStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `type: :pending`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedProjectStorageFailedCheck]`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `check: :bucket_settings | :deletion_policy | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `:bucket_settings`
+
+              - `:deletion_policy`
+
+              - `:encryption`
+
+              - `:grant_mismatch`
+
+              - `:kms_key_refused`
+
+              - `:label_mismatch`
+
+              - `:lifecycle_rules`
+
+              - `:location_mismatch`
+
+              - `:probe_failed`
+
+              - `:project_not_verified`
+
+              - `:versioning`
+
+            - `message: String`
+
+              What failed and, where you can fix it, what to change.
+
+            - `role: :ingest | :maintenance | :media_erasure | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `:ingest`
+
+              - `:maintenance`
+
+              - `:media_erasure`
+
+              - `:read`
+
+              - `:verify`
+
+        - `class BetaGoogleManagedProjectStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `type: :active`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedProjectStorageFailedCheck]`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `check: :bucket_settings | :deletion_policy | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where you can fix it, what to change.
+
+            - `role: :ingest | :maintenance | :media_erasure | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `validated_at: Time`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `type: :failed`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `failed_checks: Array[BetaGoogleManagedProjectStorageFailedCheck]`
+
+            The checks that the last reported verification attempt failed.
+
+            - `check: :bucket_settings | :deletion_policy | :encryption | 8 more`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `message: String`
+
+              What failed and, where you can fix it, what to change.
+
+            - `role: :ingest | :maintenance | :media_erasure | 2 more | nil`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedProjectStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control.
+
+          - `type: :suspended`
+
+          - `effective_bucket: BetaGoogleManagedProjectEffectiveBucket | nil`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `updated_at: Time`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaCMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `BetaExternalKeyNotFoundError` (HTTP status 400, error code `external_key_not_found`)
+
+  The organization has no active External Key with this ID. The message names the field.
+
+- `BetaExternalKeyProviderMismatchError` (HTTP status 400, error code `external_key_provider_mismatch`)
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+- `BetaGCPProjectNotVerifiedError` (HTTP status 400, error code `gcp_project_not_verified`)
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+- `KeyProfileMismatchError` (HTTP status 400, error code `key_profile_mismatch`)
+
+  After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+- `BetaOrganizationNotEligibleError` (HTTP status 400, error code `organization_not_eligible`)
+
+  The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+- `BetaRegionNotSupportedError` (HTTP status 400, error code `region_not_supported`)
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+- `BetaStorageNotApprovedError` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `BetaGCPProjectControlledByAnotherOrganizationError` (HTTP status 409, error code `gcp_project_controlled_by_another_organization`)
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+- `BetaStorageInUseError` (HTTP status 409, error code `storage_in_use`)
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_google_managed_project_data_controls = anthropic.beta.organization.providers.google.projects.data_controls.update("123456789012")
+
+puts(beta_google_managed_project_data_controls)
+```
+
+##### Response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
 }
 ```
 
@@ -107665,6 +116298,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The user is the organization's only member. Add another member before removing this one.
 
+- `APIKeyRequesterUnconfirmedError` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -107815,6 +116452,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -108111,6 +116750,8 @@ List Workspaces
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -108308,7 +116949,7 @@ puts(page)
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",
@@ -108557,6 +117198,8 @@ Create Workspace
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -108837,7 +117480,7 @@ puts(beta_workspace)
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -108984,6 +117627,8 @@ Get Workspace
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -109180,7 +117825,7 @@ puts(beta_workspace)
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -109422,6 +118067,8 @@ Update Workspace
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -109670,6 +118317,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
+- `UserProfileClearedError` (HTTP status 400, error code `user_profile_cleared`)
+
+  Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 - `UserProfileNotFoundError` (HTTP status 400, error code `user_profile_not_found`)
 
   The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -109718,7 +118369,7 @@ puts(beta_workspace)
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -109863,6 +118514,8 @@ Archive Workspace
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -110071,7 +118724,7 @@ puts(beta_workspace)
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -110644,7 +119297,7 @@ puts(page)
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
     }
   ],
@@ -110750,7 +119403,7 @@ puts(beta_workspace_member)
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -110823,7 +119476,7 @@ puts(beta_workspace_member)
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -110926,7 +119579,7 @@ puts(beta_workspace_member)
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -110993,7 +119646,7 @@ puts(member)
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 
@@ -111133,6 +119786,8 @@ omitted from the results.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -111385,6 +120040,8 @@ accounts cannot be added and are rejected.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -111628,6 +120285,8 @@ account returns 404.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -111876,6 +120535,8 @@ rejected.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -112118,6 +120779,8 @@ membership. Archived workspaces return 400.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -112515,6 +121178,8 @@ organization reads the state inherited from the parent's configuration.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -112750,6 +121415,8 @@ compliance settings.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -115303,6 +123970,8 @@ returns a 400 error.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -115650,7 +124319,7 @@ puts(page)
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -115666,7 +124335,7 @@ puts(page)
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z",
       "usage": {
@@ -116111,6 +124780,8 @@ returns a 400 error.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -116462,7 +125133,7 @@ puts(page)
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -116480,7 +125151,7 @@ puts(page)
         "speed": "fast",
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z"
     }
@@ -118130,6 +126801,8 @@ Anthropic account team.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -118705,6 +127378,8 @@ come in a fixed order that is not creation order.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -121686,6 +130361,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -122130,6 +130807,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -122566,6 +131245,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -123067,6 +131748,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -123493,6 +132176,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -123729,6 +132414,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -124120,6 +132807,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -124473,6 +133162,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -124841,6 +133532,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -125067,6 +133760,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -125360,6 +134055,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -125651,6 +134348,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -125925,6 +134624,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -126213,6 +134914,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -126509,6 +135212,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -126813,6 +135518,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -127135,6 +135842,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -127438,6 +136147,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -127836,6 +136547,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -128226,6 +136939,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -128605,6 +137320,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -129117,6 +137834,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -129494,6 +138213,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -129684,6 +138405,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -129910,6 +138633,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -130130,6 +138855,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -130347,6 +139074,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -130584,6 +139313,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -130868,6 +139599,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -131131,6 +139864,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -131429,6 +140164,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -131686,6 +140423,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -131892,6 +140631,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -132089,6 +140830,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -132341,6 +141084,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -132606,6 +141351,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -132844,6 +141591,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -133111,6 +141860,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -133396,6 +142147,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -133608,6 +142361,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -133826,6 +142581,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -134142,6 +142899,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -134638,6 +143397,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -135105,6 +143866,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -135639,6 +144402,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -136113,6 +144878,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -136343,6 +145110,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -136814,6 +145583,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -137351,6 +146122,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -137836,6 +146609,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -138081,6 +146856,8 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -138324,6 +147101,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -138588,6 +147367,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -138867,6 +147648,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -139121,6 +147904,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `:"efs-2026-10-01"`
 
+  - `:"google-managed-data-controls-2026-09-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -139374,6 +148159,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 

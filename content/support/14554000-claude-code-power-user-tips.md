@@ -348,7 +348,7 @@ You can also enable **“Enable Remote Control for all sessions”** in `/config
 
 ### Claude Cowork Dispatch
 
-Dispatch is a secure remote control for the Claude Desktop app. It can use your MCPs, browser, and computer with your permission—useful for catching up on Slack and emails, managing files, and doing things on your laptop when you’re away from it.
+Dispatch is a remote control for the Claude Desktop app. It can use your MCPs, browser, and computer with your permission—useful for catching up on Slack and emails, managing files, and doing things on your laptop when you’re away from it. Dispatch is being retired and isn't available to new users. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
 
 ---
 

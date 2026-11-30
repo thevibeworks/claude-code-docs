@@ -75,7 +75,7 @@ Each row in `data` covers one period and one combination of the fields you group
       "ending_at": "2026-11-07T00:00:00Z",
       "group": {
         "product": null,
-        "model": "claude-sonnet-4-5",
+        "model": "claude-sonnet-5-5",
         "actor": null
       },
       "usage": {

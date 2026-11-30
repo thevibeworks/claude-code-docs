@@ -127,6 +127,8 @@ Create a Vault
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -368,6 +370,8 @@ List Vaults
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -605,6 +609,8 @@ Retrieve a Vault
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -850,6 +856,8 @@ Update a Vault
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -1084,6 +1092,8 @@ Delete a Vault
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -1284,6 +1294,8 @@ Archive a Vault
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -1749,6 +1761,8 @@ Create a Credential
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2125,6 +2139,8 @@ List Credentials
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2492,6 +2508,8 @@ Retrieve a Credential
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -2995,6 +3013,8 @@ Update a Credential
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -3357,6 +3377,8 @@ Delete a Credential
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -3562,6 +3584,8 @@ Archive a Credential
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -3924,6 +3948,8 @@ Validate an MCP OAuth Credential
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 

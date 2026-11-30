@@ -282,7 +282,7 @@ Work down the groups and stop after the one that names your current model: every
 * Set `effort` explicitly: the default is `medium`, where Claude Opus 5’s is `high`.
 * Replace `tool_choice` types `any` and `tool` with `auto` plus strict tool use or structured outputs.
 * If you use an earlier computer use tool version, declare `computer_toolset_20260801` instead, drop that version’s beta header, and update your agent loop for the toolset. On Amazon Bedrock, `computer_20251124` also works. See the [computer use breaking change](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#computer-use-toolset).
-* If a router or fallback can move a conversation off Claude Opus 5.5, expect the new model to run without Claude Opus 5.5’s thinking blocks. Claude Fable 5.1 and Claude Mythos 5.1 keep them on the Claude API. Claude Fable 5.2 and Claude Mythos 5.2 keep them on the Claude API and Claude Models on Google Cloud (Google managed). Claude Opus 5.5 itself reads thinking from Claude Opus 5 and from [earlier Claude Opus, Claude Sonnet, and Claude Haiku models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#earlier-models). On the Claude API and Claude Models on Google Cloud (Google managed), it also reads thinking from Claude Sonnet 5.5 and Claude Haiku 5.5. It doesn’t read thinking from Claude Fable or Claude Mythos models.
+* If a router or fallback changes models, check [which model switches keep thinking blocks](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5#thinking-blocks-are-tied-to-the-model-that-produced-them). On the other switches, the API drops them without an error.
 * Read content blocks by `type`, and pass `thinking` blocks back unmodified in tool-use loops.
 * If your interface renders text between tool calls, set `display: "updates"` (in beta) or `"summarized"` and render the non-empty `thinking` blocks.
 * If your code edits earlier turns, the `system` prompt, or `tools` mid-conversation, follow [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking).
@@ -323,7 +323,7 @@ Work down the groups and stop after the one that names your current model: every
 * Re-tune `max_tokens` to account for the updated tokenization, including compaction triggers.
 * Re-test any client-side token-count estimations.
 * If your application sends images, re-budget for [high-resolution image support](https://platform.claude.com/docs/en/build-with-claude/vision#high-resolution-image-support-on-claude-opus-4-7) (up to approximately 3x more image tokens per full-resolution image). Downsample before sending if you do not need the additional fidelity.
-* If you consume pointing or bounding-box coordinates from the model, remove any scale-factor conversion; coordinates are 1:1 with actual image pixels on Claude Opus 4.7 and later models.
+* If your code rescales point or bounding-box coordinates, [use Claude Opus 5.5’s long-edge and visual-token limits](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize).
 * Review the [behavior changes](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#behavior-changes) that started in Claude Opus 4.7.
 * If your product does legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) for access to lower restrictions on cyber content.
 
@@ -333,7 +333,7 @@ Work down the groups and stop after the one that names your current model: every
 * Verify tool call JSON parsing uses a standard JSON parser.
 * Move from `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) to `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): adaptive thinking and effort need no beta namespace.
 * Remove the `effort-2025-11-24` beta header (the effort parameter does not require it).
-* Remove the `fine-grained-tool-streaming-2025-05-14` beta header.
+* Replace the `fine-grained-tool-streaming-2025-05-14` beta header with `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming.
 * Remove the `interleaved-thinking-2025-05-14` beta header (adaptive thinking enables interleaved thinking automatically).
 * Migrate `output_format` to `output_config.format` (if applicable).
 
@@ -897,7 +897,7 @@ Every thinking block also records which model produced it. A router or fallback 
 
 Claude Opus 5.5 supports computer use through the `computer_toolset_20260801` toolset. On Amazon Bedrock, Claude Opus 5.5 also accepts the `computer_20251124` tool with the `computer-use-2025-11-24` beta header. Claude Opus 5.5 returns a 400 error for any computer use tool version it doesn’t accept, such as `computer_20251124` on the Claude API. It doesn’t accept `computer_20250124` on any platform. On the Claude API, the error message begins `'claude-opus-5-5' does not support tool types: computer_20251124.` and then lists the tool types the model accepts.
 
-Integrations that use the toolset need no change. To move a `computer_20251124` integration to the toolset, drop the beta header and send the `computer_toolset_20260801` entry with no `name` or display dimensions. In your agent loop, handle every member `tool_use` block in a turn and echo `toolset_name` on every result. Read the action from each block’s `name`, not from `input.action`. [Migrate from `computer_20251124`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124) lists the agent-loop changes.
+Integrations that use the toolset need no change. To move a `computer_20251124` integration to the toolset, drop the beta header and send the `computer_toolset_20260801` entry with no `name` or display dimensions. In your agent loop, handle every member `tool_use` block in a turn and echo its `toolset_name` on the matching result. Read the action from each block’s `name`, not from `input.action`. [Migrate from `computer_20251124`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124) lists every change.
 
 Before. Claude Opus 5 accepts this request, and Claude Opus 5.5 rejects it with a 400 error on the Claude API:
 
@@ -1158,7 +1158,9 @@ After:
 
 ### Text between tool calls is returned in thinking blocks
 
-On Claude Opus 5, text the model writes between tool calls comes back as `text` blocks. On Claude Opus 5.5, as on Claude Fable 5.1, that narration comes back as [progress-update `thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates), at most one before each tool call. At the default `thinking.display` of `"omitted"`, their `thinking` field is empty. No request fails, but an application that streams that text to its users as progress updates goes quiet between tool calls. To restore the updates, read them from `thinking` blocks and set a `display` value that returns their text: `"updates"` (beta, `thinking-display-updates-2026-08-18` header) returns the progress updates while reasoning stays hidden, and `"summarized"` returns both, mixed together. Then render each non-empty `thinking` block ahead of the `tool_use` block it precedes, and pass the blocks back unchanged with the rest of the assistant turn. See [User-facing progress updates](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates).
+On Claude Opus 5, text the model writes between tool calls comes back as `text` blocks. On Claude Opus 5.5, that narration comes back as [progress-update `thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates), at most one before each tool call. At the default `thinking.display` of `"omitted"`, their `thinking` field is empty. No request fails, but an application that streams that text to its users as progress updates stops showing it.
+
+To restore the updates, set a `display` value and read their summaries from `thinking` blocks. The value `"updates"` returns the summaries while reasoning stays hidden, and `"summarized"` returns both, mixed together. The `"updates"` value is in beta and needs the `thinking-display-updates-2026-08-18` beta header. Then, render each non-empty `thinking` block ahead of the `tool_use` block it precedes, and pass the blocks back unchanged with the rest of the assistant turn. See [User-facing progress updates](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates).
 
 ### Safety classifiers and fallback
 
@@ -1258,16 +1260,11 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
      ```
 
      ```bash CLI
-     ant messages create <<'YAML'
-     model: claude-opus-4-6
-     max_tokens: 16000
-     thinking:
-       type: enabled
-       budget_tokens: 10000
-     messages:
-       - role: user
-         content: "..."
-     YAML
+     ant messages create \
+       --model claude-opus-4-6 \
+       --max-tokens 16000 \
+       --thinking '{type: enabled, budget_tokens: 10000}' \
+       --message '{role: user, content: "..."}'
      ```
 
      ```python Python
@@ -1389,17 +1386,12 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
      ```
 
      ```bash CLI
-     ant messages create <<'YAML'
-     model: claude-opus-5-5
-     max_tokens: 16000
-     thinking:
-       type: adaptive
-     output_config:
-       effort: high
-     messages:
-       - role: user
-         content: "..."
-     YAML
+     ant messages create \
+       --model claude-opus-5-5 \
+       --max-tokens 16000 \
+       --thinking '{type: adaptive}' \
+       --output-config '{effort: high}' \
+       --message '{role: user, content: "..."}'
      ```
 
      ```python Python
@@ -1534,8 +1526,8 @@ Claude Opus 4.7 introduced behavioral differences from Claude Opus 4.6 that are 
 
    High-resolution support is automatic. Plan for two things:
 
-   * Full-resolution images can use up to approximately 3x more image tokens than on prior models (up to 4,784 tokens for each image, compared to the previous cap of roughly 1,600 tokens). Re-budget `max_tokens` and cost expectations for image-heavy workloads, or downsample before sending if you do not need the additional fidelity.
-   * Pointing and bounding-box coordinates returned by the model are 1:1 with actual image pixels on Claude Opus 4.7, so no scale-factor conversion is required.
+   * Full-resolution images can use up to approximately 3x more image tokens than on prior models (up to 4,784 tokens for each image, compared to the previous cap of roughly 1,600 tokens). Revisit cost estimates for image-heavy workloads, or downsample before sending if you do not need the additional fidelity.
+   * Coordinates map directly onto your image only when Claude doesn’t downscale it. If your code rescales point or bounding-box coordinates, [use Claude Opus 5.5’s long-edge and visual-token limits](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize). Other limits can make the coordinates wrong with no error.
 
    See [High-resolution image support on Claude Opus 4.7](https://platform.claude.com/docs/en/build-with-claude/vision#high-resolution-image-support-on-claude-opus-4-7) for details.
 
@@ -1563,7 +1555,7 @@ The first item is required on Claude Opus 5.5; the rest are recommended.
 
 2. **Remove effort beta header:** The effort parameter does not require a beta header. Remove the `effort-2025-11-24` beta from your requests.
 
-3. **Remove fine-grained tool streaming beta header:** Fine-grained tool streaming does not require a beta header. Remove the `fine-grained-tool-streaming-2025-05-14` beta from your requests.
+3. **Replace fine-grained tool streaming beta header:** Set `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming, and remove the `fine-grained-tool-streaming-2025-05-14` beta from your requests.
 
 4. **Remove interleaved thinking beta header:** With adaptive thinking, interleaved thinking is automatic on every model that supports adaptive thinking. Remove the `interleaved-thinking-2025-05-14` beta from your requests.
 

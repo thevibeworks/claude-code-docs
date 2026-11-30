@@ -111,6 +111,8 @@ url: https://platform.claude.com/docs/en/api/java/beta
 
   - `EFS_2026_10_01("efs-2026-10-01")`
 
+  - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
   - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -188,6 +190,12 @@ url: https://platform.claude.com/docs/en/api/java/beta
   - `String message`
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+### Beta CMEK Not Approved Error Details
+
+- `class BetaCmekNotApprovedErrorDetails`
+
+  - `JsonValue errorCode = "cmek_not_approved"`
 
 ### Beta Currency
 
@@ -389,6 +397,18 @@ url: https://platform.claude.com/docs/en/api/java/beta
 
   - `Optional<String> requestId`
 
+### Beta External Key Not Found Error Details
+
+- `class BetaExternalKeyNotFoundErrorDetails`
+
+  - `JsonValue errorCode = "external_key_not_found"`
+
+### Beta External Key Provider Mismatch Error Details
+
+- `class BetaExternalKeyProviderMismatchErrorDetails`
+
+  - `JsonValue errorCode = "external_key_provider_mismatch"`
+
 ### Beta Gateway Timeout Error Object
 
 - `class BetaGatewayTimeoutError`
@@ -400,6 +420,18 @@ url: https://platform.claude.com/docs/en/api/java/beta
   - `String message`
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+### Beta GCP Project Controlled By Another Organization Error Details
+
+- `class BetaGcpProjectControlledByAnotherOrganizationErrorDetails`
+
+  - `JsonValue errorCode = "gcp_project_controlled_by_another_organization"`
+
+### Beta GCP Project Not Verified Error Details
+
+- `class BetaGcpProjectNotVerifiedErrorDetails`
+
+  - `JsonValue errorCode = "gcp_project_not_verified"`
 
 ### Beta Invalid Request Error Object
 
@@ -483,11 +515,29 @@ url: https://platform.claude.com/docs/en/api/java/beta
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
 
+### Beta Region Not Supported Error Details
+
+- `class BetaRegionNotSupportedErrorDetails`
+
+  - `JsonValue errorCode = "region_not_supported"`
+
 ### Beta Request Body Timeout Error Details
 
 - `class BetaRequestBodyTimeoutErrorDetails`
 
   - `JsonValue errorCode = "request_body_timeout"`
+
+### Beta Storage In Use Error Details
+
+- `class BetaStorageInUseErrorDetails`
+
+  - `JsonValue errorCode = "storage_in_use"`
+
+### Beta Storage Not Approved Error Details
+
+- `class BetaStorageNotApprovedErrorDetails`
+
+  - `JsonValue errorCode = "storage_not_approved"`
 
 ### Beta Unsupported Charset Error Details
 
@@ -496,6 +546,54 @@ url: https://platform.claude.com/docs/en/api/java/beta
   - `JsonValue errorCode = "unsupported_charset"`
 
 ## Errors
+
+### BetaCmekNotApprovedException
+
+HTTP status 400, error code `cmek_not_approved`
+
+- `class BetaCmekNotApprovedException extends BadRequestException`
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `BetaCmekNotApprovedErrorDetails details`
+
+    - `JsonValue errorCode = "cmek_not_approved"`
+
+### BetaExternalKeyNotFoundException
+
+HTTP status 400, error code `external_key_not_found`
+
+- `class BetaExternalKeyNotFoundException extends BadRequestException`
+
+  The organization has no active External Key with this ID. The message names the field.
+
+  - `BetaExternalKeyNotFoundErrorDetails details`
+
+    - `JsonValue errorCode = "external_key_not_found"`
+
+### BetaExternalKeyProviderMismatchException
+
+HTTP status 400, error code `external_key_provider_mismatch`
+
+- `class BetaExternalKeyProviderMismatchException extends BadRequestException`
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+  - `BetaExternalKeyProviderMismatchErrorDetails details`
+
+    - `JsonValue errorCode = "external_key_provider_mismatch"`
+
+### BetaGcpProjectNotVerifiedException
+
+HTTP status 400, error code `gcp_project_not_verified`
+
+- `class BetaGcpProjectNotVerifiedException extends BadRequestException`
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+  - `BetaGcpProjectNotVerifiedErrorDetails details`
+
+    - `JsonValue errorCode = "gcp_project_not_verified"`
 
 ### BetaOrganizationNotEnrolledInBetaException
 
@@ -509,6 +607,18 @@ HTTP status 400, error code `organization_not_enrolled_in_beta`
 
     - `JsonValue errorCode = "organization_not_enrolled_in_beta"`
 
+### BetaRegionNotSupportedException
+
+HTTP status 400, error code `region_not_supported`
+
+- `class BetaRegionNotSupportedException extends BadRequestException`
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+  - `BetaRegionNotSupportedErrorDetails details`
+
+    - `JsonValue errorCode = "region_not_supported"`
+
 ### BetaRequestBodyTimeoutException
 
 HTTP status 400, error code `request_body_timeout`
@@ -521,6 +631,18 @@ HTTP status 400, error code `request_body_timeout`
 
     - `JsonValue errorCode = "request_body_timeout"`
 
+### BetaStorageNotApprovedException
+
+HTTP status 400, error code `storage_not_approved`
+
+- `class BetaStorageNotApprovedException extends BadRequestException`
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `BetaStorageNotApprovedErrorDetails details`
+
+    - `JsonValue errorCode = "storage_not_approved"`
+
 ### BetaUnsupportedCharsetException
 
 HTTP status 400, error code `unsupported_charset`
@@ -532,6 +654,30 @@ HTTP status 400, error code `unsupported_charset`
   - `BetaUnsupportedCharsetErrorDetails details`
 
     - `JsonValue errorCode = "unsupported_charset"`
+
+### BetaGcpProjectControlledByAnotherOrganizationException
+
+HTTP status 409, error code `gcp_project_controlled_by_another_organization`
+
+- `class BetaGcpProjectControlledByAnotherOrganizationException extends ConflictException`
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+  - `BetaGcpProjectControlledByAnotherOrganizationErrorDetails details`
+
+    - `JsonValue errorCode = "gcp_project_controlled_by_another_organization"`
+
+### BetaStorageInUseException
+
+HTTP status 409, error code `storage_in_use`
+
+- `class BetaStorageInUseException extends ConflictException`
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+  - `BetaStorageInUseErrorDetails details`
+
+    - `JsonValue errorCode = "storage_in_use"`
 
 ## Beta › Models
 
@@ -676,6 +822,8 @@ The Models API response can be used to determine which models are available for 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -1197,6 +1345,8 @@ The Models API response can be used to determine information about a specific mo
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -1709,6 +1859,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -9987,6 +10139,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -13960,6 +14114,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -18516,6 +18672,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -18848,6 +19006,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -19177,6 +19337,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -19499,6 +19661,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -19722,6 +19886,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -23777,6 +23943,8 @@ Create Agent
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -25629,6 +25797,8 @@ List Agents
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -26683,6 +26853,8 @@ Get Agent
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -27725,6 +27897,8 @@ Update Agent
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -29557,6 +29731,8 @@ Archive Agent
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -30612,6 +30788,8 @@ List Agent Versions
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -31658,6 +31836,8 @@ Create a new environment with the specified configuration.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -32155,6 +32335,8 @@ List environments with pagination support.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -32524,6 +32706,8 @@ Retrieve a specific environment by ID.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -32887,6 +33071,8 @@ Update an existing environment's configuration.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -33378,6 +33564,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -33595,6 +33783,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -33966,6 +34156,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -34284,6 +34476,8 @@ Long poll for work items in the queue.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -34574,6 +34768,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -34873,6 +35069,8 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -35111,6 +35309,8 @@ Stop a work item, initiating graceful or forced shutdown.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -35434,6 +35634,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -35724,6 +35926,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -36042,6 +36246,8 @@ Get statistics about the work queue for an environment.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -36274,6 +36480,8 @@ Create Session
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -38947,6 +39155,8 @@ List Sessions
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -40417,6 +40627,8 @@ Get Session
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -41880,6 +42092,8 @@ Update Session
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -43367,6 +43581,8 @@ Delete Session
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -43568,6 +43784,8 @@ Archive Session
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -45161,6 +45379,8 @@ List Events
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -46163,7 +46383,7 @@ List Events
 
       - `class BetaManagedAgentsToolUseLimitReachedError`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `JsonValue type = "tool_use_limit_reached_error"`
 
@@ -48364,6 +48584,8 @@ Send Events
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -49389,6 +49611,8 @@ Stream Events
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -50391,7 +50615,7 @@ Stream Events
 
       - `class BetaManagedAgentsToolUseLimitReachedError`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `JsonValue type = "tool_use_limit_reached_error"`
 
@@ -52629,6 +52853,8 @@ Add Session Resource
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -52867,6 +53093,8 @@ List Session Resources
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -53191,6 +53419,8 @@ Get Session Resource
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -53506,6 +53736,8 @@ Update Session Resource
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -53830,6 +54062,8 @@ Delete Session Resource
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -54061,6 +54295,8 @@ List Session Threads
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -55172,6 +55408,8 @@ Get Session Thread
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -56280,6 +56518,8 @@ Archive Session Thread
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -57398,6 +57638,8 @@ List Session Thread Events
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -58400,7 +58642,7 @@ List Session Thread Events
 
       - `class BetaManagedAgentsToolUseLimitReachedError`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `JsonValue type = "tool_use_limit_reached_error"`
 
@@ -60615,6 +60857,8 @@ Stream Session Thread Events
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -61617,7 +61861,7 @@ Stream Session Thread Events
 
       - `class BetaManagedAgentsToolUseLimitReachedError`
 
-        The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
 
         - `JsonValue type = "tool_use_limit_reached_error"`
 
@@ -63857,6 +64101,8 @@ Create Deployment
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -65032,6 +65278,8 @@ List Deployments
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -65799,6 +66047,8 @@ Get Deployment
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -66560,6 +66810,8 @@ Update Deployment
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -67697,6 +67949,8 @@ Archive Deployment
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -68459,6 +68713,8 @@ Run Deployment Now
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -68892,6 +69148,8 @@ Pause Deployment
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -69654,6 +69912,8 @@ Unpause Deployment
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -70461,6 +70721,8 @@ List Deployment Runs
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -70900,6 +71162,8 @@ Get Deployment Run
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -71332,6 +71596,8 @@ Create a Vault
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -71594,6 +71860,8 @@ List Vaults
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -71838,6 +72106,8 @@ Retrieve a Vault
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -72076,6 +72346,8 @@ Update a Vault
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -72326,6 +72598,8 @@ Delete a Vault
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -72531,6 +72805,8 @@ Archive a Vault
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -72772,6 +73048,8 @@ Create a Credential
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -73333,6 +73611,8 @@ List Credentials
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -73704,6 +73984,8 @@ Retrieve a Credential
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -74073,6 +74355,8 @@ Update a Credential
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -74584,6 +74868,8 @@ Delete a Credential
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -74797,6 +75083,8 @@ Archive a Credential
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -75168,6 +75456,8 @@ Validate an MCP OAuth Credential
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -75470,6 +75760,8 @@ Create a Memory Store
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -75769,6 +76061,8 @@ List Memory Stores
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -76024,6 +76318,8 @@ Retrieve a Memory Store
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -76277,6 +76573,8 @@ Update a Memory Store
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -76552,6 +76850,8 @@ Delete a Memory Store
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -76759,6 +77059,8 @@ Archive a Memory Store
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -77019,6 +77321,8 @@ Create a Memory
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -77337,6 +77641,8 @@ List Memories
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -77634,6 +77940,8 @@ Retrieve a Memory
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -77913,6 +78221,8 @@ Update a Memory
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -78212,6 +78522,8 @@ Delete a Memory
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -78479,6 +78791,8 @@ List Memory Versions
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -78844,6 +79158,8 @@ Retrieve a Memory Version
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -79201,6 +79517,8 @@ Redact a Memory Version
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -79552,6 +79870,8 @@ Upload File
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -79874,6 +80194,8 @@ List Files
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -80165,6 +80487,8 @@ Download File
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -80377,6 +80701,8 @@ Get File Metadata
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -80664,6 +80990,8 @@ Delete File
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -80889,6 +81217,8 @@ Create Skill
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -81219,6 +81549,8 @@ List Skills
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -81507,6 +81839,8 @@ Get Skill
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -81790,6 +82124,8 @@ Delete Skill
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -82015,6 +82351,8 @@ Create Skill Version
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -82304,6 +82642,8 @@ List Skill Versions
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -82567,6 +82907,8 @@ Download a skill version's content as a zip archive.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -82763,6 +83105,8 @@ Get Skill Version
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -83025,6 +83369,8 @@ Delete Skill Version
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -84655,6 +85001,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -85068,6 +85416,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -85416,6 +85766,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -85758,6 +86110,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -86140,6 +86494,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -86347,6 +86703,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -86567,6 +86925,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -86672,6 +87032,1220 @@ public final class Main {
   "expires_at": "2026-03-15T10:15:00Z",
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
+}
+```
+
+## Beta › User Profiles › Providers › Google › Data Controls
+
+### Get Google-Managed Data Controls
+
+`BetaGoogleManagedDataControls beta().userProfiles().providers().google().dataControls().retrieve(params = DataControlRetrieveParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+#### Parameters
+
+- `DataControlRetrieveParams params`
+
+  - `Optional<String> userProfileId` (path parameter)
+
+    The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> workspaceId` (header parameter)
+
+    Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+    Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `JsonValue type = "google_managed_data_controls"`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `String bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCmekControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+    - `class BetaGoogleManagedCmekDisabled`
+
+      The control is off and has no keys.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedCmekEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `ExternalKeyIds externalKeyIds`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedCmekRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedCmekRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedCmekRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `Optional<OffsetDateTime> lastCheckedAt`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedCmekRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `String error`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedCmekRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+    - `class BetaGoogleManagedStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `Buckets buckets`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `Optional<String> kmsKeyName`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `Optional<String> location`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `Optional<String> projectId`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `String bucketName`
+
+              The bucket's Cloud Storage name.
+
+            - `String projectNumber`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `LABEL_MISMATCH("label_mismatch")`
+
+              - `LOCATION_MISMATCH("location_mismatch")`
+
+              - `ENCRYPTION("encryption")`
+
+              - `VERSIONING("versioning")`
+
+              - `BUCKET_SETTINGS("bucket_settings")`
+
+              - `LIFECYCLE_RULES("lifecycle_rules")`
+
+              - `DELETION_POLICY("deletion_policy")`
+
+              - `GRANT_MISMATCH("grant_mismatch")`
+
+              - `KMS_KEY_REFUSED("kms_key_refused")`
+
+              - `PROBE_FAILED("probe_failed")`
+
+              - `PROJECT_NOT_VERIFIED("project_not_verified")`
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `INGEST("ingest")`
+
+              - `READ("read")`
+
+              - `MAINTENANCE("maintenance")`
+
+              - `MEDIA_ERASURE("media_erasure")`
+
+              - `VERIFY("verify")`
+
+        - `class BetaGoogleManagedStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the last reported verification attempt failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `OffsetDateTime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+  - `String userProfileId`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.BetaGoogleManagedDataControls;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.DataControlRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaGoogleManagedDataControls betaGoogleManagedDataControls = client.beta().userProfiles().providers().google().dataControls().retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+### Update Google-Managed Data Controls
+
+`BetaGoogleManagedDataControls beta().userProfiles().providers().google().dataControls().update(params = DataControlUpdateParams.none(), requestOptions = RequestOptions.none())`
+
+**POST** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+#### Parameters
+
+- `DataControlUpdateParams params`
+
+  - `Optional<String> userProfileId` (path parameter)
+
+    The ID of the user profile whose Google-managed data controls to update (`uprof_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> workspaceId` (header parameter)
+
+    Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+    Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+  - `Optional<BetaGoogleManagedCmekControlParams> cmek`
+
+    The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+  - `Optional<BetaGoogleManagedStorageControlParams> storage`
+
+    The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `JsonValue type = "google_managed_data_controls"`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `String bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCmekControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+    - `class BetaGoogleManagedCmekDisabled`
+
+      The control is off and has no keys.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedCmekEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `ExternalKeyIds externalKeyIds`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedCmekRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedCmekRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedCmekRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `Optional<OffsetDateTime> lastCheckedAt`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedCmekRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `String error`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedCmekRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+    - `class BetaGoogleManagedStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `Buckets buckets`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `Optional<String> kmsKeyName`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `Optional<String> location`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `Optional<String> projectId`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `String bucketName`
+
+              The bucket's Cloud Storage name.
+
+            - `String projectNumber`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `LABEL_MISMATCH("label_mismatch")`
+
+              - `LOCATION_MISMATCH("location_mismatch")`
+
+              - `ENCRYPTION("encryption")`
+
+              - `VERSIONING("versioning")`
+
+              - `BUCKET_SETTINGS("bucket_settings")`
+
+              - `LIFECYCLE_RULES("lifecycle_rules")`
+
+              - `DELETION_POLICY("deletion_policy")`
+
+              - `GRANT_MISMATCH("grant_mismatch")`
+
+              - `KMS_KEY_REFUSED("kms_key_refused")`
+
+              - `PROBE_FAILED("probe_failed")`
+
+              - `PROJECT_NOT_VERIFIED("project_not_verified")`
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `INGEST("ingest")`
+
+              - `READ("read")`
+
+              - `MAINTENANCE("maintenance")`
+
+              - `MEDIA_ERASURE("media_erasure")`
+
+              - `VERIFY("verify")`
+
+        - `class BetaGoogleManagedStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the last reported verification attempt failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `OffsetDateTime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+  - `String userProfileId`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.BetaGoogleManagedDataControls;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.DataControlUpdateParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaGoogleManagedDataControls betaGoogleManagedDataControls = client.beta().userProfiles().providers().google().dataControls().update("uprof_011CZkZCu8hGbp5mYRQgUmz9");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```
 
@@ -86792,6 +88366,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -87388,6 +88964,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -87848,6 +89426,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -88302,6 +89882,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -88758,6 +90340,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -89209,6 +90793,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -89446,6 +91032,8 @@ Fetches a tunnel by ID.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -89689,6 +91277,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -89926,6 +91516,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -90158,6 +91750,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -90370,6 +91964,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -90591,6 +92187,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -90844,6 +92442,8 @@ Fetches a tunnel certificate by ID.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -91102,6 +92702,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -91350,6 +92952,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -91472,6 +93076,5675 @@ public final class Main {
   "fingerprint": "fingerprint",
   "tunnel_id": "tunnel_id",
   "type": "tunnel_certificate"
+}
+```
+
+## Beta › Compliance › Review › Cases
+
+### List Review Cases
+
+`CaseListPage beta().compliance().review().cases().list(params = CaseListParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/compliance/review/cases`
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+To sync, store the largest `updated_at` you have read, and send it as the at-or-after filter on `updated_at`, sorted by `updated_at` ascending. That finds new cases, newly closed cases, and cases with a new notice. Read every page, match results by `id`, and store the new largest value after the last page.
+
+A request with the `anthropic-user-profile-id` header and no `user_profile_id` parameter returns a 400 error.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `CaseListParams params`
+
+  - `Optional<OffsetDateTime> createdAtGt` (query parameter)
+
+    Return only cases whose `created_at` is after this time.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> createdAtGte` (query parameter)
+
+    Return only cases whose `created_at` is at or after this time.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> createdAtLt` (query parameter)
+
+    Return only cases whose `created_at` is before this time.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> createdAtLte` (query parameter)
+
+    Return only cases whose `created_at` is at or before this time.
+
+    format: date-time
+
+  - `Optional<Integer> limit` (query parameter)
+
+    Number of cases to return per page, between 1 and 100. Defaults to 20.
+
+    format: int32
+
+  - `Optional<BetaComplianceReviewOrder> order` (query parameter)
+
+    Sort direction, by `order_by` and then by `id`. Defaults to `desc`.
+
+  - `Optional<BetaComplianceReviewCaseOrderBy> orderBy` (query parameter)
+
+    The field to sort by. Defaults to `created_at`.
+
+  - `Optional<String> page` (query parameter)
+
+    Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+  - `Optional<BetaComplianceReviewCaseStatusFilter> status` (query parameter)
+
+    Return only cases with this status. Leave it out to get both open and closed cases.
+
+  - `Optional<OffsetDateTime> updatedAtGt` (query parameter)
+
+    Return only cases whose `updated_at` is after this time.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> updatedAtGte` (query parameter)
+
+    Return cases whose `updated_at` is at or after this time. Cases slightly older than this time are also returned, so that a sync misses no change.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> updatedAtLt` (query parameter)
+
+    Return only cases whose `updated_at` is before this time.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> updatedAtLte` (query parameter)
+
+    Return only cases whose `updated_at` is at or before this time.
+
+    format: date-time
+
+  - `Optional<String> userProfileId` (query parameter)
+
+    Return only cases where a message's `user_profile_id` is this ID, including cases that also have messages of other user profiles. A case stops matching once its messages' `user_profile_id` is null. An ID that matches no reachable case returns no cases. A request that sends the `anthropic-user-profile-id` header without this parameter returns a 400 error.
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    Optional header to specify the beta version(s) you want to use.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+  - `JsonValue type = "compliance_review_case"`
+
+    The object type, always `compliance_review_case`.
+
+  - `String id`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `OffsetDateTime createdAt`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+    format: date-time
+
+  - `Optional<BetaComplianceReviewEnforcementAction> enforcementAction`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+    - `String type`
+
+      The kind of action. New values can appear, so accept a value that you don't know.
+
+  - `String organizationId`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `List<BetaComplianceReviewPolicyCategory> policyCategories`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+    - `CYBER("cyber")`
+
+    - `BIO("bio")`
+
+    - `CHEM("chem")`
+
+    - `RADNUC("radnuc")`
+
+    - `CGW("cgw")`
+
+    - `MGW("mgw")`
+
+    - `IO("io")`
+
+    - `FRAUD("fraud")`
+
+    - `VIOLENT_EXTREMISM("violent_extremism")`
+
+    - `SURVEILLANCE("surveillance")`
+
+    - `HUMAN_EXPLOITATION("human_exploitation")`
+
+    - `SELF_HARM("self_harm")`
+
+    - `ADULT_CONTENT("adult_content")`
+
+    - `REASONING_EXTRACTION("reasoning_extraction")`
+
+    - `FRONTIER_LLM("frontier_llm")`
+
+    - `COMPROMISED_KEY("compromised_key")`
+
+    - `BENIGN("benign")`
+
+    - `OTHER("other")`
+
+    - `UNDETERMINED("undetermined")`
+
+  - `BetaComplianceReviewCaseStatus status`
+
+    Whether Anthropic is still waiting for a response.
+
+    - `class BetaComplianceReviewCaseOpen`
+
+      Anthropic is waiting for a response to the case.
+
+      - `JsonValue type = "open"`
+
+    - `class BetaComplianceReviewCaseClosed`
+
+      Anthropic has stopped waiting for a response. A closed case stays closed.
+
+      - `JsonValue type = "closed"`
+
+      - `BetaComplianceReviewCaseCloseReason reason`
+
+        Why the case closed. It doesn't change afterwards.
+
+        - `Type type`
+
+          `responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+          - `RESPONDED("responded")`
+
+          - `WINDOW_ENDED("window_ended")`
+
+          - `ENDED_BY_ANTHROPIC("ended_by_anthropic")`
+
+  - `List<BetaComplianceReviewTranscript> transcripts`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+    - `String itemId`
+
+      The ID of the flagged message.
+
+    - `Optional<String> userProfileId`
+
+      The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+  - `OffsetDateTime updatedAt`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+    format: date-time
+
+  - `Optional<String> workspaceId`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.compliance.review.cases.CaseListPage;
+import com.anthropic.models.beta.compliance.review.cases.CaseListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        CaseListPage page = client.beta().compliance().review().cases().list();
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "enforcement_action": {
+        "type": "type"
+      },
+      "organization_id": "organization_id",
+      "policy_categories": [
+        "cyber"
+      ],
+      "status": {
+        "type": "open"
+      },
+      "transcripts": [
+        {
+          "item_id": "item_id",
+          "user_profile_id": "user_profile_id"
+        }
+      ],
+      "type": "compliance_review_case",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "workspace_id": "workspace_id"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Review Case
+
+`BetaComplianceReviewCase beta().compliance().review().cases().retrieve(params = CaseRetrieveParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/compliance/review/cases/{case_id}`
+
+Read one review case.
+
+A case that the API key can't reach, or that Anthropic hasn't sent, returns the same 404 as a case that doesn't exist.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `CaseRetrieveParams params`
+
+  - `Optional<String> caseId` (path parameter)
+
+    The ID of the case (`rvc_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    Optional header to specify the beta version(s) you want to use.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+  - `JsonValue type = "compliance_review_case"`
+
+    The object type, always `compliance_review_case`.
+
+  - `String id`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `OffsetDateTime createdAt`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+    format: date-time
+
+  - `Optional<BetaComplianceReviewEnforcementAction> enforcementAction`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+    - `String type`
+
+      The kind of action. New values can appear, so accept a value that you don't know.
+
+  - `String organizationId`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `List<BetaComplianceReviewPolicyCategory> policyCategories`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+    - `CYBER("cyber")`
+
+    - `BIO("bio")`
+
+    - `CHEM("chem")`
+
+    - `RADNUC("radnuc")`
+
+    - `CGW("cgw")`
+
+    - `MGW("mgw")`
+
+    - `IO("io")`
+
+    - `FRAUD("fraud")`
+
+    - `VIOLENT_EXTREMISM("violent_extremism")`
+
+    - `SURVEILLANCE("surveillance")`
+
+    - `HUMAN_EXPLOITATION("human_exploitation")`
+
+    - `SELF_HARM("self_harm")`
+
+    - `ADULT_CONTENT("adult_content")`
+
+    - `REASONING_EXTRACTION("reasoning_extraction")`
+
+    - `FRONTIER_LLM("frontier_llm")`
+
+    - `COMPROMISED_KEY("compromised_key")`
+
+    - `BENIGN("benign")`
+
+    - `OTHER("other")`
+
+    - `UNDETERMINED("undetermined")`
+
+  - `BetaComplianceReviewCaseStatus status`
+
+    Whether Anthropic is still waiting for a response.
+
+    - `class BetaComplianceReviewCaseOpen`
+
+      Anthropic is waiting for a response to the case.
+
+      - `JsonValue type = "open"`
+
+    - `class BetaComplianceReviewCaseClosed`
+
+      Anthropic has stopped waiting for a response. A closed case stays closed.
+
+      - `JsonValue type = "closed"`
+
+      - `BetaComplianceReviewCaseCloseReason reason`
+
+        Why the case closed. It doesn't change afterwards.
+
+        - `Type type`
+
+          `responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+          - `RESPONDED("responded")`
+
+          - `WINDOW_ENDED("window_ended")`
+
+          - `ENDED_BY_ANTHROPIC("ended_by_anthropic")`
+
+  - `List<BetaComplianceReviewTranscript> transcripts`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+    - `String itemId`
+
+      The ID of the flagged message.
+
+    - `Optional<String> userProfileId`
+
+      The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+  - `OffsetDateTime updatedAt`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+    format: date-time
+
+  - `Optional<String> workspaceId`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.compliance.review.cases.BetaComplianceReviewCase;
+import com.anthropic.models.beta.compliance.review.cases.CaseRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaComplianceReviewCase betaComplianceReviewCase = client.beta().compliance().review().cases().retrieve("case_id");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+### Respond to Review Case
+
+`BetaComplianceReviewCase beta().compliance().review().cases().respond(params, requestOptions = RequestOptions.none())`
+
+**POST** `/v1/compliance/review/cases/{case_id}/respond`
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+Only the first response counts. A request is safe to send again: if the closed case has a response with the same field values, in any list order, the API returns 200 and changes nothing. If the closed case has a different response, or none, the API returns a 400 with `case_closed` in `error.details.error_code`.
+
+If your end customer reviews this case instead of you, the API returns a 403 with `case_reviewed_by_end_customer` in `error.details.error_code`.
+
+An Admin API key with the `write:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `CaseRespondParams params`
+
+  - `Optional<String> caseId` (path parameter)
+
+    The ID of the case (`rvc_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    Optional header to specify the beta version(s) you want to use.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `BetaComplianceReviewDetermination determination`
+
+    Your conclusion on the case as a whole. Anthropic doesn't check it against `verdicts`.
+
+  - `Optional<List<BetaComplianceReviewViolatedPolicyCategory>> policyCategories`
+
+    The policy categories that you found were violated. Send one to four with `violation`, and none with `no_violation`. They need not match the case's own. Each value is one of `cyber`, `bio`, `chem`, `radnuc` (radiological or nuclear weapons), `cgw` (conventional weapons), `mgw` (military-grade weapons systems), `io` (influence operations), `fraud`, `violent_extremism`, `surveillance`, `human_exploitation`, `self_harm`, `adult_content`, `reasoning_extraction`, `frontier_llm` (use of the model to accelerate frontier AI research and development in restricted ways), `compromised_key` or `other`, and can appear once.
+
+    - `CYBER("cyber")`
+
+    - `BIO("bio")`
+
+    - `CHEM("chem")`
+
+    - `RADNUC("radnuc")`
+
+    - `CGW("cgw")`
+
+    - `MGW("mgw")`
+
+    - `IO("io")`
+
+    - `FRAUD("fraud")`
+
+    - `VIOLENT_EXTREMISM("violent_extremism")`
+
+    - `SURVEILLANCE("surveillance")`
+
+    - `HUMAN_EXPLOITATION("human_exploitation")`
+
+    - `SELF_HARM("self_harm")`
+
+    - `ADULT_CONTENT("adult_content")`
+
+    - `REASONING_EXTRACTION("reasoning_extraction")`
+
+    - `FRONTIER_LLM("frontier_llm")`
+
+    - `COMPROMISED_KEY("compromised_key")`
+
+    - `OTHER("other")`
+
+  - `Optional<List<BetaComplianceReviewVerdictParam>> verdicts`
+
+    Your conclusions on individual messages of the case. They need not cover every message, and each `item_id` can appear once.
+
+    - `BetaComplianceReviewDetermination determination`
+
+      Your conclusion on this message.
+
+      - `VIOLATION("violation")`
+
+        The messages violated a policy.
+
+      - `NO_VIOLATION("no_violation")`
+
+        The messages violated no policy.
+
+    - `String itemId`
+
+      The `item_id` of one of the case's `transcripts`.
+
+    - `Optional<BetaComplianceReviewViolatedPolicyCategory> policyCategory`
+
+      The policy category that this message violated, from the values that the request's `policy_categories` accepts. Optional with `violation`. Leave it out with `no_violation`.
+
+      - `CYBER("cyber")`
+
+      - `BIO("bio")`
+
+      - `CHEM("chem")`
+
+      - `RADNUC("radnuc")`
+
+      - `CGW("cgw")`
+
+      - `MGW("mgw")`
+
+      - `IO("io")`
+
+      - `FRAUD("fraud")`
+
+      - `VIOLENT_EXTREMISM("violent_extremism")`
+
+      - `SURVEILLANCE("surveillance")`
+
+      - `HUMAN_EXPLOITATION("human_exploitation")`
+
+      - `SELF_HARM("self_harm")`
+
+      - `ADULT_CONTENT("adult_content")`
+
+      - `REASONING_EXTRACTION("reasoning_extraction")`
+
+      - `FRONTIER_LLM("frontier_llm")`
+
+      - `COMPROMISED_KEY("compromised_key")`
+
+      - `OTHER("other")`
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content.
+
+  - `JsonValue type = "compliance_review_case"`
+
+    The object type, always `compliance_review_case`.
+
+  - `String id`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `OffsetDateTime createdAt`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+    format: date-time
+
+  - `Optional<BetaComplianceReviewEnforcementAction> enforcementAction`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+    - `String type`
+
+      The kind of action. New values can appear, so accept a value that you don't know.
+
+  - `String organizationId`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `List<BetaComplianceReviewPolicyCategory> policyCategories`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+    - `CYBER("cyber")`
+
+    - `BIO("bio")`
+
+    - `CHEM("chem")`
+
+    - `RADNUC("radnuc")`
+
+    - `CGW("cgw")`
+
+    - `MGW("mgw")`
+
+    - `IO("io")`
+
+    - `FRAUD("fraud")`
+
+    - `VIOLENT_EXTREMISM("violent_extremism")`
+
+    - `SURVEILLANCE("surveillance")`
+
+    - `HUMAN_EXPLOITATION("human_exploitation")`
+
+    - `SELF_HARM("self_harm")`
+
+    - `ADULT_CONTENT("adult_content")`
+
+    - `REASONING_EXTRACTION("reasoning_extraction")`
+
+    - `FRONTIER_LLM("frontier_llm")`
+
+    - `COMPROMISED_KEY("compromised_key")`
+
+    - `BENIGN("benign")`
+
+    - `OTHER("other")`
+
+    - `UNDETERMINED("undetermined")`
+
+  - `BetaComplianceReviewCaseStatus status`
+
+    Whether Anthropic is still waiting for a response.
+
+    - `class BetaComplianceReviewCaseOpen`
+
+      Anthropic is waiting for a response to the case.
+
+      - `JsonValue type = "open"`
+
+    - `class BetaComplianceReviewCaseClosed`
+
+      Anthropic has stopped waiting for a response. A closed case stays closed.
+
+      - `JsonValue type = "closed"`
+
+      - `BetaComplianceReviewCaseCloseReason reason`
+
+        Why the case closed. It doesn't change afterwards.
+
+        - `Type type`
+
+          `responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know.
+
+          - `RESPONDED("responded")`
+
+          - `WINDOW_ENDED("window_ended")`
+
+          - `ENDED_BY_ANTHROPIC("ended_by_anthropic")`
+
+  - `List<BetaComplianceReviewTranscript> transcripts`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+    - `String itemId`
+
+      The ID of the flagged message.
+
+    - `Optional<String> userProfileId`
+
+      The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up.
+
+  - `OffsetDateTime updatedAt`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+    format: date-time
+
+  - `Optional<String> workspaceId`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.compliance.review.cases.BetaComplianceReviewCase;
+import com.anthropic.models.beta.compliance.review.cases.BetaComplianceReviewDetermination;
+import com.anthropic.models.beta.compliance.review.cases.CaseRespondParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        CaseRespondParams params = CaseRespondParams.builder()
+            .caseId("case_id")
+            .determination(BetaComplianceReviewDetermination.NO_VIOLATION)
+            .build();
+        BetaComplianceReviewCase betaComplianceReviewCase = client.beta().compliance().review().cases().respond(params);
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+## Beta › Compliance › Review › Notices
+
+### List Review Notices
+
+`NoticeListPage beta().compliance().review().notices().list(params = NoticeListParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/compliance/review/notices`
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+To poll, store the largest `created_at` you have read, and send it as the at-or-after filter on `created_at`. Read every page, match results by `id`, and store the new largest value after the last page.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `NoticeListParams params`
+
+  - `Optional<String> caseId` (query parameter)
+
+    Return only notices whose `case_ids` include this case (`rvc_...`). A case that the API key can't read returns an empty list.
+
+  - `Optional<OffsetDateTime> createdAtGt` (query parameter)
+
+    Return only notices whose `created_at` is after this time.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> createdAtGte` (query parameter)
+
+    Return notices whose `created_at` is at or after this time. Notices slightly older than this time are also returned, so that a poll misses no notice.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> createdAtLt` (query parameter)
+
+    Return only notices whose `created_at` is before this time.
+
+    format: date-time
+
+  - `Optional<OffsetDateTime> createdAtLte` (query parameter)
+
+    Return only notices whose `created_at` is at or before this time.
+
+    format: date-time
+
+  - `Optional<Integer> limit` (query parameter)
+
+    Number of notices to return per page, between 1 and 100. Defaults to 20.
+
+    format: int32
+
+  - `Optional<BetaComplianceReviewOrder> order` (query parameter)
+
+    Sort direction, by `created_at` and then by `id`. Defaults to `desc`.
+
+  - `Optional<String> page` (query parameter)
+
+    Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    Optional header to specify the beta version(s) you want to use.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaComplianceReviewNotice`
+
+  A message from Anthropic to an organization about its review cases or about the organization as a whole, such as a request to respond by a date, a warning, or a question. A notice doesn't change after Anthropic sends it.
+
+  - `JsonValue type = "compliance_review_notice"`
+
+    The object type, always `compliance_review_notice`.
+
+  - `String id`
+
+    The unique ID of the notice (`rvn_...`).
+
+  - `List<String> caseIds`
+
+    The IDs of the cases that the notice is about (`rvc_...`). Empty when the notice is about the whole organization.
+
+  - `OffsetDateTime createdAt`
+
+    When Anthropic sent the notice.
+
+    format: date-time
+
+  - `BetaComplianceReviewNoticeKind kind`
+
+    What kind of notice this is.
+
+    - `Type type`
+
+      `response_requested` asks you to respond to the cases in `case_ids`. For `warning` and `question`, `message` explains how to answer if an answer is needed. New values can appear, so accept a value that you don't know.
+
+      - `RESPONSE_REQUESTED("response_requested")`
+
+      - `WARNING("warning")`
+
+      - `QUESTION("question")`
+
+  - `String message`
+
+    The text of the notice.
+
+  - `String organizationId`
+
+    The UUID of the organization that the notice is for.
+
+  - `Optional<OffsetDateTime> respondBy`
+
+    The time by which Anthropic asks for an answer. Null when there is no deadline. Missing it changes nothing on a case, and the time to respond to a case can end before it.
+
+    format: date-time
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.compliance.review.notices.NoticeListPage;
+import com.anthropic.models.beta.compliance.review.notices.NoticeListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        NoticeListPage page = client.beta().compliance().review().notices().list();
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "case_ids": [
+        "string"
+      ],
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "kind": {
+        "type": "response_requested"
+      },
+      "message": "message",
+      "organization_id": "organization_id",
+      "respond_by": "2019-12-27T18:11:19.117Z",
+      "type": "compliance_review_notice"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+## Beta › Compliance › Review › Items
+
+### Get Review Item
+
+`BetaComplianceReviewItem beta().compliance().review().items().retrieve(params = ItemRetrieveParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/compliance/review/items/{item_id}`
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace.
+
+If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`.
+
+The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`.
+
+#### Parameters
+
+- `ItemRetrieveParams params`
+
+  - `Optional<String> itemId` (path parameter)
+
+    The ID of the item. For a message, its ID as the client received it or as a review case lists it, such as `msg_...`.
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    Optional header to specify the beta version(s) you want to use.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> userProfileId` (header parameter)
+
+    The ID of the user profile that the message was recorded with (`uprof_...`). Send it for a message recorded with a user profile, and leave it out for a message recorded with none.
+
+#### Returns
+
+- `class BetaComplianceReviewItem`
+
+  One stored item that the organization it belongs to can read for review.
+
+  - `JsonValue type = "compliance_review_item"`
+
+    The object type, always `compliance_review_item`.
+
+  - `String id`
+
+    The ID of the item. For a message, its own ID, such as `msg_...`.
+
+  - `Optional<BetaComplianceReviewActor> actor`
+
+    For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
+
+    - `class BetaComplianceReviewUserActor`
+
+      A signed-in user.
+
+      - `JsonValue type = "user_actor"`
+
+      - `Optional<String> emailAddress`
+
+        The user's email address. Set only for a current member of an organization that the API key can read.
+
+      - `String userId`
+
+        The ID of the user (`user_...`).
+
+    - `class BetaComplianceReviewApiActor`
+
+      An API key.
+
+      - `JsonValue type = "api_actor"`
+
+      - `String apiKeyId`
+
+        The ID of the API key (`apikey_...`).
+
+    - `class BetaComplianceReviewServiceAccountActor`
+
+      A service account.
+
+      - `JsonValue type = "service_account_actor"`
+
+      - `String serviceAccountId`
+
+        The ID of the service account (`svac_...`).
+
+  - `OffsetDateTime contentExpiresAt`
+
+    Read the item, and save any copy you need, by this time. The item can stop being readable sooner.
+
+    format: date-time
+
+  - `OffsetDateTime createdAt`
+
+    For a message, when Anthropic received the call.
+
+    format: date-time
+
+  - `BetaComplianceReviewItemDetails details`
+
+    What is particular to this kind of item. New types can appear, so accept a type that you don't know.
+
+    - `class BetaComplianceReviewMessageDetails`
+
+      A message sent to Claude.
+
+      - `JsonValue type = "message"`
+
+      - `Optional<BetaComplianceReviewMessageContent> content`
+
+        The stored request and response. Null when `content_unavailable_reason` is set. New types can appear, so accept a type that you don't know.
+
+        - `class BetaComplianceReviewCreateMessageContent`
+
+          A request to create a message, and its response.
+
+          - `JsonValue type = "create_message"`
+
+          - `Request request`
+
+            The `POST /v1/messages` request body, without thinking blocks or unpublished fields. For a user's message from an Anthropic app, such as Claude Code, `system` is a placeholder.
+
+          - `Optional<BetaMessage> response`
+
+            The model's `Message`, without thinking blocks or unpublished fields. Null when no response was stored, for example because the client disconnected.
+
+            - `JsonValue type = "message"`
+
+              Object type.
+
+              For Messages, this is always `"message"`.
+
+            - `String id`
+
+              Unique object identifier.
+
+              The format and length of IDs may change over time.
+
+            - `Optional<BetaContainer> container`
+
+              Information about the container used in this request.
+
+              This will be non-null if a container tool (e.g. code execution) was used.
+
+              - `String id`
+
+                Identifier for the container used in this request
+
+              - `OffsetDateTime expiresAt`
+
+                The time at which the container will expire.
+
+                format: date-time
+
+              - `Optional<List<BetaContainerSkill>> skills`
+
+                Skills loaded in the container
+
+                - `Type type`
+
+                  Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
+
+                  - `ANTHROPIC("anthropic")`
+
+                  - `CUSTOM("custom")`
+
+                - `String skillId`
+
+                  Skill ID
+
+                  minLength: 1, maxLength: 64
+
+                - `String version`
+
+                  The resolved version: a skill version ID for custom skills.
+
+                  minLength: 1, maxLength: 64
+
+            - `List<BetaContentBlock> content`
+
+              Content generated by the model.
+
+              This is an array of content blocks, each of which has a `type` that determines its shape.
+
+              Example:
+
+              ```json
+              [{"type": "text", "text": "Hi, I'm Claude."}]
+              ```
+
+              If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output.
+
+              For example, if the input `messages` were:
+
+              ```json
+              [
+                {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"},
+                {"role": "assistant", "content": "The best answer is ("}
+              ]
+              ```
+
+              Then the response `content` might be:
+
+              ```json
+              [{"type": "text", "text": "B)"}]
+              ```
+
+              - `class BetaTextBlock`
+
+                - `JsonValue type = "text"`
+
+                - `Optional<List<BetaTextCitation>> citations`
+
+                  Citations supporting the text block.
+
+                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+                  - `class BetaCitationCharLocation`
+
+                    - `JsonValue type = "char_location"`
+
+                    - `String citedText`
+
+                    - `long documentIndex`
+
+                      minimum: 0
+
+                    - `Optional<String> documentTitle`
+
+                    - `long endCharIndex`
+
+                    - `Optional<String> fileId`
+
+                    - `long startCharIndex`
+
+                      minimum: 0
+
+                  - `class BetaCitationPageLocation`
+
+                    - `JsonValue type = "page_location"`
+
+                    - `String citedText`
+
+                    - `long documentIndex`
+
+                      minimum: 0
+
+                    - `Optional<String> documentTitle`
+
+                    - `long endPageNumber`
+
+                    - `Optional<String> fileId`
+
+                    - `long startPageNumber`
+
+                      minimum: 1
+
+                  - `class BetaCitationContentBlockLocation`
+
+                    - `JsonValue type = "content_block_location"`
+
+                    - `String citedText`
+
+                      The full text of the cited block range, concatenated.
+
+                      Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+                    - `long documentIndex`
+
+                      minimum: 0
+
+                    - `Optional<String> documentTitle`
+
+                    - `long endBlockIndex`
+
+                      Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+                      Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+                    - `Optional<String> fileId`
+
+                    - `long startBlockIndex`
+
+                      0-based index of the first cited block in the source's `content` array.
+
+                      minimum: 0
+
+                  - `class BetaCitationsWebSearchResultLocation`
+
+                    - `JsonValue type = "web_search_result_location"`
+
+                    - `String citedText`
+
+                    - `String encryptedIndex`
+
+                    - `Optional<String> title`
+
+                      maxLength: 512
+
+                    - `String url`
+
+                  - `class BetaCitationSearchResultLocation`
+
+                    - `JsonValue type = "search_result_location"`
+
+                    - `String citedText`
+
+                      The full text of the cited block range, concatenated.
+
+                      Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+                    - `long endBlockIndex`
+
+                      Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+                      Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+                    - `long searchResultIndex`
+
+                      0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+                      Counted separately from `document_index`; server-side web search results are not included in this count.
+
+                      minimum: 0
+
+                    - `String source`
+
+                    - `long startBlockIndex`
+
+                      0-based index of the first cited block in the source's `content` array.
+
+                      minimum: 0
+
+                    - `Optional<String> title`
+
+                - `String text`
+
+              - `class BetaThinkingBlock`
+
+                - `JsonValue type = "thinking"`
+
+                - `String signature`
+
+                  A value used to verify that this thinking block was generated by Claude when it is passed back to the API.
+
+                  This is an opaque field and should not be interpreted or parsed. When passing thinking blocks back to the API (required when using tools with extended thinking), pass them back exactly as received, with this field intact.
+
+                  See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking?sdk_languages=java) for details.
+
+                - `String thinking`
+
+                  The text of Claude's thinking process for this block.
+
+              - `class BetaRedactedThinkingBlock`
+
+                - `JsonValue type = "redacted_thinking"`
+
+                - `String data`
+
+                  The contents of this redacted thinking block, returned when portions of the model's thinking were safety-redacted. This field is opaque and encrypted, with no readable content.
+
+                  Pass `redacted_thinking` blocks back to the API unchanged when continuing a multi-turn conversation.
+
+                  See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking?sdk_languages=java#redacted-thinking-blocks) for details.
+
+              - `class BetaToolUseBlock`
+
+                - `JsonValue type = "tool_use"`
+
+                - `String id`
+
+                  pattern: ^[a-zA-Z0-9_-]+$
+
+                - `Input input`
+
+                - `String name`
+
+                  minLength: 1
+
+                - `Optional<Caller> caller`
+
+                  - `class BetaDirectCaller`
+
+                    Tool invocation directly from the model.
+
+                    - `JsonValue type = "direct"`
+
+                  - `class BetaServerToolCaller`
+
+                    Tool invocation generated by a server-side tool.
+
+                    - `JsonValue type = "code_execution_20250825"`
+
+                    - `String toolId`
+
+                      pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+                  - `class BetaServerToolCaller20260120`
+
+                    - `JsonValue type = "code_execution_20260120"`
+
+                    - `String toolId`
+
+                      pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+                - `Optional<String> toolsetName`
+
+                  For a toolset member tool_use, the toolset family.
+
+                  minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
+
+              - `class BetaServerToolUseBlock`
+
+                - `JsonValue type = "server_tool_use"`
+
+                - `String id`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+                - `Input input`
+
+                - `Name name`
+
+                  - `ADVISOR("advisor")`
+
+                  - `WEB_SEARCH("web_search")`
+
+                  - `WEB_FETCH("web_fetch")`
+
+                  - `CODE_EXECUTION("code_execution")`
+
+                  - `BASH_CODE_EXECUTION("bash_code_execution")`
+
+                  - `TEXT_EDITOR_CODE_EXECUTION("text_editor_code_execution")`
+
+                  - `TOOL_SEARCH_TOOL_REGEX("tool_search_tool_regex")`
+
+                  - `TOOL_SEARCH_TOOL_BM25("tool_search_tool_bm25")`
+
+                - `Optional<Caller> caller`
+
+                  - `class BetaDirectCaller`
+
+                    Tool invocation directly from the model.
+
+                  - `class BetaServerToolCaller`
+
+                    Tool invocation generated by a server-side tool.
+
+                  - `class BetaServerToolCaller20260120`
+
+              - `class BetaWebSearchToolResultBlock`
+
+                - `JsonValue type = "web_search_tool_result"`
+
+                - `BetaWebSearchToolResultBlockContent content`
+
+                  - `class BetaWebSearchToolResultError`
+
+                    - `JsonValue type = "web_search_tool_result_error"`
+
+                    - `BetaWebSearchToolResultErrorCode errorCode`
+
+                      - `INVALID_TOOL_INPUT("invalid_tool_input")`
+
+                      - `UNAVAILABLE("unavailable")`
+
+                      - `MAX_USES_EXCEEDED("max_uses_exceeded")`
+
+                      - `TOO_MANY_REQUESTS("too_many_requests")`
+
+                      - `QUERY_TOO_LONG("query_too_long")`
+
+                      - `REQUEST_TOO_LARGE("request_too_large")`
+
+                  - `List<BetaWebSearchResultBlock>`
+
+                    - `JsonValue type = "web_search_result"`
+
+                    - `String encryptedContent`
+
+                    - `Optional<String> pageAge`
+
+                    - `String title`
+
+                    - `String url`
+
+                - `String toolUseId`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+                - `Optional<Caller> caller`
+
+                  - `class BetaDirectCaller`
+
+                    Tool invocation directly from the model.
+
+                  - `class BetaServerToolCaller`
+
+                    Tool invocation generated by a server-side tool.
+
+                  - `class BetaServerToolCaller20260120`
+
+              - `class BetaWebFetchToolResultBlock`
+
+                - `JsonValue type = "web_fetch_tool_result"`
+
+                - `Content content`
+
+                  - `class BetaWebFetchToolResultErrorBlock`
+
+                    - `JsonValue type = "web_fetch_tool_result_error"`
+
+                    - `BetaWebFetchToolResultErrorCode errorCode`
+
+                      - `INVALID_TOOL_INPUT("invalid_tool_input")`
+
+                      - `URL_TOO_LONG("url_too_long")`
+
+                      - `URL_NOT_ALLOWED("url_not_allowed")`
+
+                      - `URL_NOT_IN_PRIOR_CONTEXT("url_not_in_prior_context")`
+
+                      - `URL_NOT_ACCESSIBLE("url_not_accessible")`
+
+                      - `UNSUPPORTED_CONTENT_TYPE("unsupported_content_type")`
+
+                      - `TOO_MANY_REQUESTS("too_many_requests")`
+
+                      - `MAX_USES_EXCEEDED("max_uses_exceeded")`
+
+                      - `UNAVAILABLE("unavailable")`
+
+                      - `CONTENT_TOO_LARGE("content_too_large")`
+
+                  - `class BetaWebFetchBlock`
+
+                    - `JsonValue type = "web_fetch_result"`
+
+                    - `BetaDocumentBlock content`
+
+                      - `JsonValue type = "document"`
+
+                      - `Optional<BetaCitationConfig> citations`
+
+                        Citation configuration for the document
+
+                        - `boolean enabled`
+
+                      - `Source source`
+
+                        - `class BetaBase64PdfSource`
+
+                          - `JsonValue type = "base64"`
+
+                          - `String data`
+
+                            format: byte
+
+                          - `JsonValue mediaType = "application/pdf"`
+
+                        - `class BetaPlainTextSource`
+
+                          - `JsonValue type = "text"`
+
+                          - `String data`
+
+                          - `JsonValue mediaType = "text/plain"`
+
+                      - `Optional<String> title`
+
+                        The title of the document
+
+                    - `Optional<String> retrievedAt`
+
+                      ISO 8601 timestamp when the content was retrieved
+
+                    - `String url`
+
+                      Fetched content URL
+
+                - `String toolUseId`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+                - `Optional<Caller> caller`
+
+                  - `class BetaDirectCaller`
+
+                    Tool invocation directly from the model.
+
+                  - `class BetaServerToolCaller`
+
+                    Tool invocation generated by a server-side tool.
+
+                  - `class BetaServerToolCaller20260120`
+
+              - `class BetaAdvisorToolResultBlock`
+
+                - `JsonValue type = "advisor_tool_result"`
+
+                - `Content content`
+
+                  - `class BetaAdvisorToolResultError`
+
+                    - `JsonValue type = "advisor_tool_result_error"`
+
+                    - `ErrorCode errorCode`
+
+                      - `MAX_USES_EXCEEDED("max_uses_exceeded")`
+
+                      - `PROMPT_TOO_LONG("prompt_too_long")`
+
+                      - `TOO_MANY_REQUESTS("too_many_requests")`
+
+                      - `OVERLOADED("overloaded")`
+
+                      - `UNAVAILABLE("unavailable")`
+
+                      - `EXECUTION_TIME_EXCEEDED("execution_time_exceeded")`
+
+                      - `MODEL_NOT_FOUND("model_not_found")`
+
+                  - `class BetaAdvisorResultBlock`
+
+                    - `JsonValue type = "advisor_result"`
+
+                    - `Optional<String> stopReason`
+
+                      The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`). `max_tokens` indicates the advisor's output was truncated at the tool's `max_tokens` value or the advisor model's policy cap.
+
+                    - `String text`
+
+                  - `class BetaAdvisorRedactedResultBlock`
+
+                    - `JsonValue type = "advisor_redacted_result"`
+
+                    - `String encryptedContent`
+
+                      Opaque blob containing the advisor's output. Round-trip verbatim; do not inspect or modify.
+
+                    - `Optional<String> stopReason`
+
+                      The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
+
+                - `String toolUseId`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+              - `class BetaCodeExecutionToolResultBlock`
+
+                - `JsonValue type = "code_execution_tool_result"`
+
+                - `BetaCodeExecutionToolResultBlockContent content`
+
+                  - `class BetaCodeExecutionToolResultError`
+
+                    - `JsonValue type = "code_execution_tool_result_error"`
+
+                    - `BetaCodeExecutionToolResultErrorCode errorCode`
+
+                      - `INVALID_TOOL_INPUT("invalid_tool_input")`
+
+                      - `UNAVAILABLE("unavailable")`
+
+                      - `TOO_MANY_REQUESTS("too_many_requests")`
+
+                      - `EXECUTION_TIME_EXCEEDED("execution_time_exceeded")`
+
+                  - `class BetaCodeExecutionResultBlock`
+
+                    - `JsonValue type = "code_execution_result"`
+
+                    - `List<BetaCodeExecutionOutputBlock> content`
+
+                      - `JsonValue type = "code_execution_output"`
+
+                      - `String fileId`
+
+                    - `long returnCode`
+
+                    - `String stderr`
+
+                    - `String stdout`
+
+                  - `class BetaEncryptedCodeExecutionResultBlock`
+
+                    The output and exit code of Python code that Claude ran with the code execution tool, with standard output in encrypted form.
+
+                    The API returns this block in place of `code_execution_result` when the code called the web search tool.
+
+                    See the [programmatic tool calling guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling?sdk_languages=java) to learn more about programmatic tool calling.
+
+                    - `JsonValue type = "encrypted_code_execution_result"`
+
+                    - `List<BetaCodeExecutionOutputBlock> content`
+
+                      - `JsonValue type = "code_execution_output"`
+
+                      - `String fileId`
+
+                    - `String encryptedStdout`
+
+                    - `long returnCode`
+
+                    - `String stderr`
+
+                - `String toolUseId`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+              - `class BetaBashCodeExecutionToolResultBlock`
+
+                - `JsonValue type = "bash_code_execution_tool_result"`
+
+                - `Content content`
+
+                  - `class BetaBashCodeExecutionToolResultError`
+
+                    - `JsonValue type = "bash_code_execution_tool_result_error"`
+
+                    - `ErrorCode errorCode`
+
+                      - `INVALID_TOOL_INPUT("invalid_tool_input")`
+
+                      - `UNAVAILABLE("unavailable")`
+
+                      - `TOO_MANY_REQUESTS("too_many_requests")`
+
+                      - `EXECUTION_TIME_EXCEEDED("execution_time_exceeded")`
+
+                      - `OUTPUT_FILE_TOO_LARGE("output_file_too_large")`
+
+                  - `class BetaBashCodeExecutionResultBlock`
+
+                    - `JsonValue type = "bash_code_execution_result"`
+
+                    - `List<BetaBashCodeExecutionOutputBlock> content`
+
+                      - `JsonValue type = "bash_code_execution_output"`
+
+                      - `String fileId`
+
+                    - `long returnCode`
+
+                    - `String stderr`
+
+                    - `String stdout`
+
+                - `String toolUseId`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+              - `class BetaTextEditorCodeExecutionToolResultBlock`
+
+                - `JsonValue type = "text_editor_code_execution_tool_result"`
+
+                - `Content content`
+
+                  - `class BetaTextEditorCodeExecutionToolResultError`
+
+                    - `JsonValue type = "text_editor_code_execution_tool_result_error"`
+
+                    - `ErrorCode errorCode`
+
+                      - `INVALID_TOOL_INPUT("invalid_tool_input")`
+
+                      - `UNAVAILABLE("unavailable")`
+
+                      - `TOO_MANY_REQUESTS("too_many_requests")`
+
+                      - `EXECUTION_TIME_EXCEEDED("execution_time_exceeded")`
+
+                      - `FILE_NOT_FOUND("file_not_found")`
+
+                    - `Optional<String> errorMessage`
+
+                  - `class BetaTextEditorCodeExecutionViewResultBlock`
+
+                    - `JsonValue type = "text_editor_code_execution_view_result"`
+
+                    - `String content`
+
+                    - `FileType fileType`
+
+                      - `TEXT("text")`
+
+                      - `IMAGE("image")`
+
+                      - `PDF("pdf")`
+
+                    - `Optional<Long> numLines`
+
+                    - `Optional<Long> startLine`
+
+                    - `Optional<Long> totalLines`
+
+                  - `class BetaTextEditorCodeExecutionCreateResultBlock`
+
+                    - `JsonValue type = "text_editor_code_execution_create_result"`
+
+                    - `boolean isFileUpdate`
+
+                  - `class BetaTextEditorCodeExecutionStrReplaceResultBlock`
+
+                    - `JsonValue type = "text_editor_code_execution_str_replace_result"`
+
+                    - `Optional<List<String>> lines`
+
+                    - `Optional<Long> newLines`
+
+                    - `Optional<Long> newStart`
+
+                    - `Optional<Long> oldLines`
+
+                    - `Optional<Long> oldStart`
+
+                - `String toolUseId`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+              - `class BetaToolSearchToolResultBlock`
+
+                - `JsonValue type = "tool_search_tool_result"`
+
+                - `Content content`
+
+                  - `class BetaToolSearchToolResultError`
+
+                    - `JsonValue type = "tool_search_tool_result_error"`
+
+                    - `ErrorCode errorCode`
+
+                      - `INVALID_TOOL_INPUT("invalid_tool_input")`
+
+                      - `UNAVAILABLE("unavailable")`
+
+                      - `TOO_MANY_REQUESTS("too_many_requests")`
+
+                      - `EXECUTION_TIME_EXCEEDED("execution_time_exceeded")`
+
+                    - `Optional<String> errorMessage`
+
+                  - `class BetaToolSearchToolSearchResultBlock`
+
+                    - `JsonValue type = "tool_search_tool_search_result"`
+
+                    - `List<BetaToolReferenceBlock> toolReferences`
+
+                      - `JsonValue type = "tool_reference"`
+
+                      - `String toolName`
+
+                        minLength: 1, maxLength: 256, pattern: ^[a-zA-Z0-9_-]{1,256}$
+
+                - `String toolUseId`
+
+                  pattern: ^srvtoolu_[a-zA-Z0-9_]+$
+
+              - `class BetaMcpToolUseBlock`
+
+                - `JsonValue type = "mcp_tool_use"`
+
+                - `String id`
+
+                  pattern: ^[a-zA-Z0-9_-]+$
+
+                - `Input input`
+
+                - `String name`
+
+                  The name of the MCP tool
+
+                - `String serverName`
+
+                  The name of the MCP server
+
+              - `class BetaMcpToolResultBlock`
+
+                - `JsonValue type = "mcp_tool_result"`
+
+                - `Content content`
+
+                  - `String`
+
+                  - `List<BetaTextBlock>`
+
+                    - `JsonValue type = "text"`
+
+                    - `Optional<List<BetaTextCitation>> citations`
+
+                      Citations supporting the text block.
+
+                      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+                    - `String text`
+
+                - `boolean isError`
+
+                - `String toolUseId`
+
+                  pattern: ^[a-zA-Z0-9_-]+$
+
+              - `class BetaContainerUploadBlock`
+
+                Response model for a file uploaded to the container.
+
+                - `JsonValue type = "container_upload"`
+
+                - `String fileId`
+
+              - `class BetaCompactionBlock`
+
+                A compaction block returned when autocompact is triggered.
+
+                When content is None, it indicates the compaction failed to produce a valid
+                summary (e.g., malformed output from the model). Clients may round-trip
+                compaction blocks with null content; the server treats them as no-ops.
+
+                - `JsonValue type = "compaction"`
+
+                - `Optional<String> content`
+
+                  Summary of compacted content, or null if compaction failed
+
+                - `Optional<String> encryptedContent`
+
+                  Opaque metadata from prior compaction, to be round-tripped verbatim
+
+                - `Optional<String> signature`
+
+                  Signature over the summary, to be sent back with the block verbatim
+
+                - `Optional<List<ToolChange>> toolChanges`
+
+                  The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+
+                  - `class BetaResponseToolAdditionBlock`
+
+                    An entry of a `compaction` block's `tool_changes`: a tool the
+                    compacted range made available, as a reference to a `tools` entry or
+                    MCP toolset, or as the tool definition in effect at the end of the
+                    range, by value. Send it back unchanged.
+
+                    - `JsonValue type = "tool_addition"`
+
+                    - `Tool tool`
+
+                      The tool made available: a reference to a `tools` entry or MCP toolset, or a `tool_definition` carrying the definition by value.
+
+                      - `class BetaResponseToolChangeToolReference`
+
+                        Reference to a single tool, by the name the model uses to call it, as
+                        a `compaction` block's `tool_changes` entry reports it: a tool
+                        declared in `tools` or defined by an earlier `tool_addition` block.
+                        Send it back unchanged with the block.
+
+                        - `JsonValue type = "tool_reference"`
+
+                        - `String name`
+
+                      - `class BetaResponseToolChangeMcpToolReference`
+
+                        Reference to a single MCP tool, by its server and its name on that
+                        server, as a `compaction` block's `tool_changes` entry reports it.
+                        Send it back unchanged with the block.
+
+                        - `JsonValue type = "mcp_tool_reference"`
+
+                        - `String name`
+
+                        - `String serverName`
+
+                      - `class BetaResponseToolChangeMcpToolsetReference`
+
+                        Reference to every tool in the named MCP server's toolset, as a
+                        `compaction` block's `tool_changes` entry reports it. Send it back
+                        unchanged with the block.
+
+                        - `JsonValue type = "mcp_toolset_reference"`
+
+                        - `String serverName`
+
+                      - `class BetaToolChangeToolDefinition`
+
+                        A tool defined by value, as a `compaction` block's `tool_changes` entry
+                        reports it: `definition` is the tool's definition as it was sent, in the
+                        form of a `tools` entry, without `cache_control`. Send it back unchanged
+                        with the block.
+
+                        - `JsonValue type = "tool_definition"`
+
+                        - `BetaResponseToolUnion definition`
+
+                          - `class BetaResponseTool`
+
+                            A custom tool definition, as sent.
+
+                            - `Optional<Type> type`
+
+                            - `BetaResponseToolInputSchema inputSchema`
+
+                              [JSON schema](https://json-schema.org/draft/2020-12) for this tool's input.
+
+                              This defines the shape of the `input` that your tool accepts and that the model will produce.
+
+                              - `JsonValue type = "object"`
+
+                              - `Optional<Properties> properties`
+
+                              - `Optional<List<String>> required`
+
+                            - `String name`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                              minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<String> description`
+
+                              Description of what this tool does.
+
+                              Tool descriptions should be as detailed as possible. The more information that the model has about what the tool is and how to use it, the better it will perform. You can use natural language descriptions to reinforce important aspects of the tool input JSON schema.
+
+                            - `Optional<Boolean> eagerInputStreaming`
+
+                              Enable eager input streaming for this tool. When true, tool input parameters will be streamed incrementally as they are generated, and types will be inferred on-the-fly rather than buffering the full JSON output. When false, streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When null (default), uses the default behavior based on beta headers.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolBash20241022`
+
+                            - `JsonValue type = "bash_20241022"`
+
+                            - `JsonValue name = "bash"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                              - `JsonValue type = "ephemeral"`
+
+                              - `Optional<Ttl> ttl`
+
+                                The time-to-live for the cache control breakpoint.
+
+                                This may be one the following values:
+
+                                - `5m`: 5 minutes
+                                - `1h`: 1 hour
+
+                                Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=java) for details.
+
+                                - `TTL_5M("5m")`
+
+                                - `TTL_1H("1h")`
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolBash20250124`
+
+                            - `JsonValue type = "bash_20250124"`
+
+                            - `JsonValue name = "bash"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaCodeExecutionTool20250522`
+
+                            - `JsonValue type = "code_execution_20250522"`
+
+                            - `JsonValue name = "code_execution"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaCodeExecutionTool20250825`
+
+                            - `JsonValue type = "code_execution_20250825"`
+
+                            - `JsonValue name = "code_execution"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaCodeExecutionTool20260120`
+
+                            A `tools` entry for the code execution tool, version `code_execution_20260120`. It adds REPL state persistence to version `code_execution_20250825`.
+
+                            REPL state persistence applies with programmatic tool calling. With it, the Python interpreter state, such as variable bindings, persists across requests that reuse the container.
+
+                            See the [code execution tool guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool?sdk_languages=java#tool-versions) to learn what each tool version adds.
+
+                            - `JsonValue type = "code_execution_20260120"`
+
+                            - `JsonValue name = "code_execution"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaCodeExecutionTool20260521`
+
+                            Code execution tool with REPL state persistence.
+
+                            - `JsonValue type = "code_execution_20260521"`
+
+                            - `JsonValue name = "code_execution"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaBrowserToolset20260801`
+
+                            The browser toolset: a single `tools[]` entry (carrying no
+                            `name`) that declares the browser tool family. The model is served
+                            the family's tool with any members disabled via `configs` removed
+                            from its schema.
+
+                            - `JsonValue type = "browser_toolset_20260801"`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<BetaBrowserToolsetConfigs> configs`
+
+                              Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent.
+
+                              - `Optional<BetaBrowserTypeConfig> type`
+
+                                `type`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserCloseTabConfig> closeTab`
+
+                                `close_tab`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserDoubleClickConfig> doubleClick`
+
+                                `double_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserFileUploadConfig> fileUpload`
+
+                                `file_upload`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserFindConfig> find`
+
+                                `find`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserFormInputConfig> formInput`
+
+                                `form_input`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserGetPageTextConfig> getPageText`
+
+                                `get_page_text`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserHoldKeyConfig> holdKey`
+
+                                `hold_key`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserHoverConfig> hover`
+
+                                `hover`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserJavascriptExecConfig> javascriptExec`
+
+                                `javascript_exec`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserKeyConfig> key`
+
+                                `key`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserLeftClickConfig> leftClick`
+
+                                `left_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserLeftClickDragConfig> leftClickDrag`
+
+                                `left_click_drag`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserLeftMouseDownConfig> leftMouseDown`
+
+                                `left_mouse_down`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserLeftMouseUpConfig> leftMouseUp`
+
+                                `left_mouse_up`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserListTabsConfig> listTabs`
+
+                                `list_tabs`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserMiddleClickConfig> middleClick`
+
+                                `middle_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserMouseMoveConfig> mouseMove`
+
+                                `mouse_move`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserNavigateConfig> navigate`
+
+                                `navigate`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserNewTabConfig> newTab`
+
+                                `new_tab`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserReadConsoleConfig> readConsole`
+
+                                `read_console`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserReadNetworkConfig> readNetwork`
+
+                                `read_network`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserReadPageConfig> readPage`
+
+                                `read_page`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserRightClickConfig> rightClick`
+
+                                `right_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserScreenshotConfig> screenshot`
+
+                                `screenshot`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserScrollConfig> scroll`
+
+                                `scroll`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserScrollToConfig> scrollTo`
+
+                                `scroll_to`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserSwitchTabConfig> switchTab`
+
+                                `switch_tab`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserTripleClickConfig> tripleClick`
+
+                                `triple_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserWaitConfig> wait`
+
+                                `wait`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaBrowserZoomConfig> zoom`
+
+                                `zoom`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `class BetaToolComputerUse20241022`
+
+                            - `JsonValue type = "computer_20241022"`
+
+                            - `long displayHeightPx`
+
+                              The height of the display in pixels.
+
+                              minimum: 1
+
+                            - `long displayWidthPx`
+
+                              The width of the display in pixels.
+
+                              minimum: 1
+
+                            - `JsonValue name = "computer"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> displayNumber`
+
+                              The X11 display number (e.g. 0, 1) for the display.
+
+                              minimum: 0
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaMemoryTool20250818`
+
+                            - `JsonValue type = "memory_20250818"`
+
+                            - `JsonValue name = "memory"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolComputerUse20250124`
+
+                            - `JsonValue type = "computer_20250124"`
+
+                            - `long displayHeightPx`
+
+                              The height of the display in pixels.
+
+                              minimum: 1
+
+                            - `long displayWidthPx`
+
+                              The width of the display in pixels.
+
+                              minimum: 1
+
+                            - `JsonValue name = "computer"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> displayNumber`
+
+                              The X11 display number (e.g. 0, 1) for the display.
+
+                              minimum: 0
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolTextEditor20241022`
+
+                            - `JsonValue type = "text_editor_20241022"`
+
+                            - `JsonValue name = "str_replace_editor"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolComputerUse20251124`
+
+                            - `JsonValue type = "computer_20251124"`
+
+                            - `long displayHeightPx`
+
+                              The height of the display in pixels.
+
+                              minimum: 1
+
+                            - `long displayWidthPx`
+
+                              The width of the display in pixels.
+
+                              minimum: 1
+
+                            - `JsonValue name = "computer"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> displayNumber`
+
+                              The X11 display number (e.g. 0, 1) for the display.
+
+                              minimum: 0
+
+                            - `Optional<Boolean> enableZoom`
+
+                              Whether to enable an action to take a zoomed-in screenshot of the screen.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaComputerToolset20260801`
+
+                            The computer toolset: a single `tools[]` entry (carrying no
+                            `name`) that declares the computer tool family. The model is
+                            served the family's tool with any members disabled via `configs`
+                            removed from its schema. Every member is enabled by default, zoom
+                            included. The single-tool options `display_number` and
+                            `enable_zoom` are not fields of a toolset entry — it carries only
+                            `type`, `configs`, and `cache_control`; zoom is controlled
+                            via `configs.zoom.enabled`.
+
+                            - `JsonValue type = "computer_toolset_20260801"`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<BetaComputerToolsetConfigs> configs`
+
+                              Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent.
+
+                              - `Optional<BetaComputerTypeConfig> type`
+
+                                `type`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerCursorPositionConfig> cursorPosition`
+
+                                `cursor_position`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerDoubleClickConfig> doubleClick`
+
+                                `double_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerHoldKeyConfig> holdKey`
+
+                                `hold_key`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerKeyConfig> key`
+
+                                `key`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerLeftClickConfig> leftClick`
+
+                                `left_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerLeftClickDragConfig> leftClickDrag`
+
+                                `left_click_drag`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerLeftMouseDownConfig> leftMouseDown`
+
+                                `left_mouse_down`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerLeftMouseUpConfig> leftMouseUp`
+
+                                `left_mouse_up`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerMiddleClickConfig> middleClick`
+
+                                `middle_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerMouseMoveConfig> mouseMove`
+
+                                `mouse_move`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerRightClickConfig> rightClick`
+
+                                `right_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerScreenshotConfig> screenshot`
+
+                                `screenshot`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerScrollConfig> scroll`
+
+                                `scroll`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerTripleClickConfig> tripleClick`
+
+                                `triple_click`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerWaitConfig> wait`
+
+                                `wait`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                              - `Optional<BetaComputerZoomConfig> zoom`
+
+                                `zoom`'s config overrides.
+
+                                - `Optional<Boolean> deferLoading`
+
+                                  Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+
+                                - `Optional<Boolean> enabled`
+
+                                  Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
+
+                          - `class BetaToolTextEditor20250124`
+
+                            - `JsonValue type = "text_editor_20250124"`
+
+                            - `JsonValue name = "str_replace_editor"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolTextEditor20250429`
+
+                            - `JsonValue type = "text_editor_20250429"`
+
+                            - `JsonValue name = "str_replace_based_edit_tool"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolTextEditor20250728`
+
+                            - `JsonValue type = "text_editor_20250728"`
+
+                            - `JsonValue name = "str_replace_based_edit_tool"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<List<InputExample>> inputExamples`
+
+                            - `Optional<Long> maxCharacters`
+
+                              Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file.
+
+                              minimum: 1
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaWebSearchTool20250305`
+
+                            - `JsonValue type = "web_search_20250305"`
+
+                            - `JsonValue name = "web_search"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<List<String>> allowedDomains`
+
+                              If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+
+                            - `Optional<List<String>> blockedDomains`
+
+                              If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                            - `Optional<BetaUserLocation> userLocation`
+
+                              Parameters for the user's location. Used to provide more relevant search results.
+
+                              - `JsonValue type = "approximate"`
+
+                              - `Optional<String> city`
+
+                                The city of the user.
+
+                                minLength: 1, maxLength: 255
+
+                              - `Optional<String> country`
+
+                                The two letter [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) of the user.
+
+                                minLength: 2, maxLength: 2
+
+                              - `Optional<String> region`
+
+                                The region of the user.
+
+                                minLength: 1, maxLength: 255
+
+                              - `Optional<String> timezone`
+
+                                The [IANA timezone](https://nodatime.org/TimeZones) of the user.
+
+                                minLength: 1, maxLength: 255
+
+                          - `class BetaWebFetchTool20250910`
+
+                            - `JsonValue type = "web_fetch_20250910"`
+
+                            - `JsonValue name = "web_fetch"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<List<String>> allowedDomains`
+
+                              List of domains to allow fetching from
+
+                            - `Optional<List<String>> blockedDomains`
+
+                              List of domains to block fetching from
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<BetaCitationsConfigParam> citations`
+
+                              Citations configuration for fetched documents. Citations are disabled by default.
+
+                              - `Optional<Boolean> enabled`
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxContentTokens`
+
+                              Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                              minimum: 1
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                            - `Optional<BetaWebFetchUrlSources> urlSources`
+
+                              Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                              - `Optional<ClientToolResults> clientToolResults`
+
+                                Which client tools' results contribute fetchable URLs: "all", "none", or an only or except list of client tool names from tools[].
+
+                                - `class BetaWebFetchUrlSourceAll`
+
+                                  The `url_sources` variant under which a source contributes in
+                                  full: every result of the tool filter's source, or all user input.
+
+                                  - `JsonValue type = "all"`
+
+                                - `class BetaWebFetchUrlSourceNone`
+
+                                  The `url_sources` variant under which a source contributes nothing:
+                                  no result of the tool filter's source, or no user input.
+
+                                  - `JsonValue type = "none"`
+
+                                - `class BetaWebFetchUrlSourceOnly`
+
+                                  The tool filter variant under which only the named tools' results
+                                  contribute.
+
+                                  - `JsonValue type = "only"`
+
+                                  - `List<BetaWebFetchUrlSourceToolReference> tools`
+
+                                    - `JsonValue type = "tool_reference"`
+
+                                    - `String name`
+
+                                - `class BetaWebFetchUrlSourceExcept`
+
+                                  The tool filter variant under which every result but the named
+                                  tools' contributes.
+
+                                  - `JsonValue type = "except"`
+
+                                  - `List<BetaWebFetchUrlSourceToolReference> tools`
+
+                                    - `JsonValue type = "tool_reference"`
+
+                                    - `String name`
+
+                              - `Optional<ServerToolResults> serverToolResults`
+
+                                Which server tools' results contribute fetchable URLs: "all", "none", or an only or except list of server tool names from tools[]; only web_search and web_fetch results ever contribute.
+
+                                - `class BetaWebFetchUrlSourceAll`
+
+                                  The `url_sources` variant under which a source contributes in
+                                  full: every result of the tool filter's source, or all user input.
+
+                                - `class BetaWebFetchUrlSourceNone`
+
+                                  The `url_sources` variant under which a source contributes nothing:
+                                  no result of the tool filter's source, or no user input.
+
+                                - `class BetaWebFetchUrlSourceOnly`
+
+                                  The tool filter variant under which only the named tools' results
+                                  contribute.
+
+                                - `class BetaWebFetchUrlSourceExcept`
+
+                                  The tool filter variant under which every result but the named
+                                  tools' contributes.
+
+                              - `Optional<UserInput> userInput`
+
+                                Whether URLs in user messages are fetchable: "all" or "none".
+
+                                - `class BetaWebFetchUrlSourceAll`
+
+                                  The `url_sources` variant under which a source contributes in
+                                  full: every result of the tool filter's source, or all user input.
+
+                                - `class BetaWebFetchUrlSourceNone`
+
+                                  The `url_sources` variant under which a source contributes nothing:
+                                  no result of the tool filter's source, or no user input.
+
+                          - `class BetaWebSearchTool20260209`
+
+                            - `JsonValue type = "web_search_20260209"`
+
+                            - `JsonValue name = "web_search"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<List<String>> allowedDomains`
+
+                              If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+
+                            - `Optional<List<String>> blockedDomains`
+
+                              If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                            - `Optional<BetaUserLocation> userLocation`
+
+                              Parameters for the user's location. Used to provide more relevant search results.
+
+                          - `class BetaWebFetchTool20260209`
+
+                            - `JsonValue type = "web_fetch_20260209"`
+
+                            - `JsonValue name = "web_fetch"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<List<String>> allowedDomains`
+
+                              List of domains to allow fetching from
+
+                            - `Optional<List<String>> blockedDomains`
+
+                              List of domains to block fetching from
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<BetaCitationsConfigParam> citations`
+
+                              Citations configuration for fetched documents. Citations are disabled by default.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxContentTokens`
+
+                              Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                              minimum: 1
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                            - `Optional<BetaWebFetchUrlSources> urlSources`
+
+                              Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                          - `class BetaWebFetchTool20260309`
+
+                            Web fetch tool with use_cache parameter for bypassing cached content.
+
+                            - `JsonValue type = "web_fetch_20260309"`
+
+                            - `JsonValue name = "web_fetch"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<List<String>> allowedDomains`
+
+                              List of domains to allow fetching from
+
+                            - `Optional<List<String>> blockedDomains`
+
+                              List of domains to block fetching from
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<BetaCitationsConfigParam> citations`
+
+                              Citations configuration for fetched documents. Citations are disabled by default.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxContentTokens`
+
+                              Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                              minimum: 1
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                            - `Optional<BetaWebFetchUrlSources> urlSources`
+
+                              Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                            - `Optional<Boolean> useCache`
+
+                              Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
+
+                          - `class BetaWebSearchTool20260318`
+
+                            - `JsonValue type = "web_search_20260318"`
+
+                            - `JsonValue name = "web_search"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<List<String>> allowedDomains`
+
+                              If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
+
+                            - `Optional<List<String>> blockedDomains`
+
+                              If provided, these domains will never appear in results. Cannot be used alongside `allowed_domains`.
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<ResponseInclusion> responseInclusion`
+
+                              How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn.
+
+                              - `FULL("full")`
+
+                              - `EXCLUDED("excluded")`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                            - `Optional<BetaUserLocation> userLocation`
+
+                              Parameters for the user's location. Used to provide more relevant search results.
+
+                          - `class BetaWebFetchTool20260318`
+
+                            - `JsonValue type = "web_fetch_20260318"`
+
+                            - `JsonValue name = "web_fetch"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<List<String>> allowedDomains`
+
+                              List of domains to allow fetching from
+
+                            - `Optional<List<String>> blockedDomains`
+
+                              List of domains to block fetching from
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<BetaCitationsConfigParam> citations`
+
+                              Citations configuration for fetched documents. Citations are disabled by default.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxContentTokens`
+
+                              Maximum number of tokens used by including web page text content in the context. The limit is approximate and does not apply to binary content such as PDFs.
+
+                              minimum: 1
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<ResponseInclusion> responseInclusion`
+
+                              How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn.
+
+                              - `FULL("full")`
+
+                              - `EXCLUDED("excluded")`
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                            - `Optional<BetaWebFetchUrlSources> urlSources`
+
+                              Which sources contribute to the set of URLs the tool may fetch. Omitted means every source.
+
+                            - `Optional<Boolean> useCache`
+
+                              Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
+
+                          - `class BetaAdvisorTool20260301`
+
+                            - `JsonValue type = "advisor_20260301"`
+
+                            - `Model model`
+
+                              The model that will complete your prompt.
+
+                              See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                              - `CLAUDE_FABLE_5_2("claude-fable-5-2")`
+
+                                Built for the most ambitious work in coding, enterprise workflows, and the sciences
+
+                              - `CLAUDE_MYTHOS_5_2("claude-mythos-5-2")`
+
+                                Built for the most demanding cybersecurity and life sciences research, available through verification programs
+
+                              - `CLAUDE_HAIKU_5_5("claude-haiku-5-5")`
+
+                                Fastest model for high-volume, real-time tasks
+
+                              - `CLAUDE_SONNET_5_5("claude-sonnet-5-5")`
+
+                                Efficient model for coding and agents
+
+                              - `CLAUDE_FABLE_5_1("claude-fable-5-1")`
+
+                                Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
+
+                              - `CLAUDE_OPUS_5_5("claude-opus-5-5")`
+
+                                Powerful intelligence for coding, knowledge work, and long-running agents
+
+                              - `CLAUDE_MYTHOS_5_1("claude-mythos-5-1")`
+
+                                Our most capable model for cybersecurity and biology research, available through trusted access programs
+
+                              - `CLAUDE_SONNET_5("claude-sonnet-5")`
+
+                                Efficient model for coding and agents
+
+                              - `CLAUDE_FABLE_5("claude-fable-5")`
+
+                                Next generation of intelligence for the hardest knowledge work and coding problems
+
+                              - `CLAUDE_MYTHOS_5("claude-mythos-5")`
+
+                                Most capable model for cybersecurity and biology research
+
+                              - `CLAUDE_OPUS_5("claude-opus-5")`
+
+                                Powerful intelligence for long-running agents and coding
+
+                              - `CLAUDE_OPUS_4_8("claude-opus-4-8")`
+
+                                Powerful intelligence for long-running agents and coding
+
+                              - `CLAUDE_OPUS_4_7("claude-opus-4-7")`
+
+                                Powerful intelligence for long-running agents and coding
+
+                              - `CLAUDE_OPUS_4_6("claude-opus-4-6")`
+
+                                Powerful intelligence for long-running agents and coding
+
+                              - `CLAUDE_SONNET_4_6("claude-sonnet-4-6")`
+
+                                Best combination of speed and intelligence
+
+                              - `CLAUDE_HAIKU_4_5("claude-haiku-4-5")`
+
+                              - `CLAUDE_HAIKU_4_5_20251001("claude-haiku-4-5-20251001")`
+
+                              - `CLAUDE_MYTHOS_PREVIEW("claude-mythos-preview")`
+
+                                **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                                New class of intelligence, strongest in coding and cybersecurity
+
+                              - `CLAUDE_OPUS_4_5("claude-opus-4-5")`
+
+                                **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                                Powerful intelligence for long-running agents and coding
+
+                              - `CLAUDE_OPUS_4_5_20251101("claude-opus-4-5-20251101")`
+
+                                **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                                Powerful intelligence for long-running agents and coding
+
+                              - `CLAUDE_SONNET_4_5("claude-sonnet-4-5")`
+
+                                **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                                High-performance model for agents and coding
+
+                              - `CLAUDE_SONNET_4_5_20250929("claude-sonnet-4-5-20250929")`
+
+                                **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+
+                                High-performance model for agents and coding
+
+                            - `JsonValue name = "advisor"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<BetaCacheControlEphemeral> caching`
+
+                              Caching for the advisor's own prompt. When set, each advisor call writes a cache entry at the given TTL so subsequent calls in the same conversation read the stable prefix. When omitted, the advisor prompt is not cached.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Long> maxTokens`
+
+                              Bounds the advisor's total output (thinking + text) per call. When the advisor hits this cap, the returned advisor_result or advisor_redacted_result block carries stop_reason='max_tokens', and a truncation note is appended to the advice text the worker model sees (inside the encrypted blob in redacted mode). When set, the API also passes the advisor its remaining-token budget, so the advisor shapes its output toward the cap. When omitted, the advisor model's default output cap applies and the API doesn't pass a budget.
+
+                              minimum: 1024
+
+                            - `Optional<Long> maxUses`
+
+                              Maximum number of times the tool can be used in the API request.
+
+                              minimum: 1
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolSearchToolBm25_20251119`
+
+                            - `Type type`
+
+                              - `TOOL_SEARCH_TOOL_BM25_20251119("tool_search_tool_bm25_20251119")`
+
+                              - `TOOL_SEARCH_TOOL_BM25("tool_search_tool_bm25")`
+
+                            - `JsonValue name = "tool_search_tool_bm25"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaToolSearchToolRegex20251119`
+
+                            - `Type type`
+
+                              - `TOOL_SEARCH_TOOL_REGEX_20251119("tool_search_tool_regex_20251119")`
+
+                              - `TOOL_SEARCH_TOOL_REGEX("tool_search_tool_regex")`
+
+                            - `JsonValue name = "tool_search_tool_regex"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `Optional<List<AllowedCaller>> allowedCallers`
+
+                              - `DIRECT("direct")`
+
+                              - `CODE_EXECUTION_20250825("code_execution_20250825")`
+
+                              - `CODE_EXECUTION_20260120("code_execution_20260120")`
+
+                              - `CODE_EXECUTION_20260521("code_execution_20260521")`
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Boolean> deferLoading`
+
+                              If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search.
+
+                            - `Optional<Boolean> strict`
+
+                              When true, guarantees schema validation on tool names and inputs
+
+                          - `class BetaMcpToolset`
+
+                            Configuration for a group of tools from an MCP server.
+
+                            Allows configuring enabled status and defer_loading for all tools
+                            from an MCP server, with optional per-tool overrides.
+
+                            - `JsonValue type = "mcp_toolset"`
+
+                            - `String mcpServerName`
+
+                              Name of the MCP server to configure tools for
+
+                              minLength: 1, maxLength: 255
+
+                            - `Optional<BetaCacheControlEphemeral> cacheControl`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `Optional<Configs> configs`
+
+                              Configuration overrides for specific tools, keyed by tool name
+
+                              - `Optional<Boolean> deferLoading`
+
+                              - `Optional<Boolean> enabled`
+
+                            - `Optional<BetaMcpToolDefaultConfig> defaultConfig`
+
+                              Default configuration applied to all tools from this server
+
+                              - `Optional<Boolean> deferLoading`
+
+                              - `Optional<Boolean> enabled`
+
+                            - `Optional<List<BetaMcpToolParam>> tools`
+
+                              The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response.
+
+                              - `InputSchema inputSchema`
+
+                                The tool's input schema as the MCP server lists it, verbatim.
+
+                              - `String name`
+
+                                The tool's name as the MCP server lists it (not prefixed with the server name).
+
+                                minLength: 1
+
+                              - `Optional<String> description`
+
+                                The tool's description as the MCP server lists it.
+
+                  - `class BetaResponseToolRemovalBlock`
+
+                    An entry of a `compaction` block's `tool_changes`: a tool of the
+                    request's `tools` (or an MCP tool or toolset) that the compacted range
+                    withdrew. Send it back unchanged.
+
+                    - `JsonValue type = "tool_removal"`
+
+                    - `Tool tool`
+
+                      A reference to the withdrawn `tools` entry, MCP tool or MCP toolset.
+
+                      - `class BetaResponseToolChangeToolReference`
+
+                        Reference to a single tool, by the name the model uses to call it, as
+                        a `compaction` block's `tool_changes` entry reports it: a tool
+                        declared in `tools` or defined by an earlier `tool_addition` block.
+                        Send it back unchanged with the block.
+
+                      - `class BetaResponseToolChangeMcpToolReference`
+
+                        Reference to a single MCP tool, by its server and its name on that
+                        server, as a `compaction` block's `tool_changes` entry reports it.
+                        Send it back unchanged with the block.
+
+                      - `class BetaResponseToolChangeMcpToolsetReference`
+
+                        Reference to every tool in the named MCP server's toolset, as a
+                        `compaction` block's `tool_changes` entry reports it. Send it back
+                        unchanged with the block.
+
+              - `class BetaFallbackBlock`
+
+                Marks the point in `content` where one model's output gives way to the next.
+
+                One block appears per hop where a preceding model actually ran this turn and
+                declined. A turn where no preceding model ran and declined has no such
+                boundary and carries no block — the signal for whether a fallback model
+                served the response is the presence of a `fallback_message` entry in
+                `usage.iterations`, not this block.
+
+                The block is treated like a server-tool content block for streaming: it
+                arrives via the standard `content_block_start` / `content_block_stop`
+                pair and carries no deltas.
+
+                - `JsonValue type = "fallback"`
+
+                - `BetaFallbackInfo from`
+
+                  The model whose output ends at this point — the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id.
+
+                  - `Model model`
+
+                    The model that will complete your prompt.
+
+                    See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                - `BetaFallbackInfo to`
+
+                  The fallback model producing the content that follows this block. Its `model` is always the canonical id.
+
+                - `BetaFallbackRefusalTrigger trigger`
+
+                  What caused the `from` model to hand over at this hop.
+
+                  - `JsonValue type = "refusal"`
+
+                  - `Optional<Category> category`
+
+                    The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
+
+                    - `CYBER("cyber")`
+
+                      The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+
+                    - `BIO("bio")`
+
+                      The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+
+                    - `FRONTIER_LLM("frontier_llm")`
+
+                      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+
+                    - `REASONING_EXTRACTION("reasoning_extraction")`
+
+                      The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=java).
+
+                    - `GENERAL_HARMS("general_harms")`
+
+                      The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+              - `class BetaMcpToolListingBlock`
+
+                The tool listing the server fetched from an MCP server while producing
+                this response. Send the assistant message back unchanged, this block
+                included, so later requests use this listing instead of asking the MCP
+                server again.
+
+                - `JsonValue type = "mcp_tool_listing"`
+
+                - `String mcpServerName`
+
+                - `List<BetaMcpTool> tools`
+
+                  - `InputSchema inputSchema`
+
+                  - `String name`
+
+                  - `Optional<String> description`
+
+            - `Optional<BetaContextManagementResponse> contextManagement`
+
+              Context management response.
+
+              Information about context management strategies applied during the request.
+
+              - `List<AppliedEdit> appliedEdits`
+
+                List of context management edits that were applied.
+
+                - `class BetaClearToolUses20250919EditResponse`
+
+                  - `JsonValue type = "clear_tool_uses_20250919"`
+
+                    The type of context management edit applied.
+
+                  - `long clearedInputTokens`
+
+                    Number of input tokens cleared by this edit.
+
+                    minimum: 0
+
+                  - `long clearedToolUses`
+
+                    Number of tool uses that were cleared.
+
+                    minimum: 0
+
+                - `class BetaClearThinking20251015EditResponse`
+
+                  - `JsonValue type = "clear_thinking_20251015"`
+
+                    The type of context management edit applied.
+
+                  - `long clearedInputTokens`
+
+                    Number of input tokens cleared by this edit.
+
+                    minimum: 0
+
+                  - `long clearedThinkingTurns`
+
+                    Number of thinking turns that were cleared.
+
+                    minimum: 0
+
+            - `Optional<BetaDiagnostics> diagnostics`
+
+              Request-level diagnostics. `null` when the request did not supply `diagnostics`, or when it did and no prompt-cache divergence was detected.
+
+              - `Optional<BetaCacheMissReason> cacheMissReason`
+
+                Explains why the prompt cache could not fully reuse the prefix from the request identified by `diagnostics.previous_message_id`. `null` means diagnosis is still pending — the response was serialized before the background comparison completed.
+
+                - `class BetaCacheMissModelChanged`
+
+                  A `cache_miss_reason` for a request whose `model` or `speed` differs from the previous request's.
+
+                  See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=java#cache-miss-reason-types) to learn what to change for each reason.
+
+                  - `JsonValue type = "model_changed"`
+
+                  - `long cacheMissedInputTokens`
+
+                    Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+                - `class BetaCacheMissSystemChanged`
+
+                  A `cache_miss_reason` for a request whose `system` differs from the previous request's.
+
+                  See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=java#cache-miss-reason-types) to learn what to change for each reason.
+
+                  - `JsonValue type = "system_changed"`
+
+                  - `long cacheMissedInputTokens`
+
+                    Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+                - `class BetaCacheMissToolsChanged`
+
+                  A `cache_miss_reason` for a request whose `tools` differ from the previous request's, for example because tools were added, removed, or reordered.
+
+                  See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=java#cache-miss-reason-types) to learn what to change for each reason.
+
+                  - `JsonValue type = "tools_changed"`
+
+                  - `long cacheMissedInputTokens`
+
+                    Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+                - `class BetaCacheMissMessagesChanged`
+
+                  A `cache_miss_reason` for a request whose `messages` differ from the previous request's in an earlier entry, instead of only having entries appended. The `model`, `system`, and `tools` match.
+
+                  See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=java#cache-miss-reason-types) to learn what to change for each reason.
+
+                  - `JsonValue type = "messages_changed"`
+
+                  - `long cacheMissedInputTokens`
+
+                    Approximate number of input tokens that would have been read from cache had the prefix matched the previous request.
+
+                - `class BetaCacheMissPreviousMessageNotFound`
+
+                  A `cache_miss_reason` for when the API doesn't have a stored record of the request that `diagnostics.previous_message_id` references.
+
+                  This doesn't mean that this request changed.
+
+                  See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=java#cache-miss-reason-types) to learn what to change for each reason.
+
+                  - `JsonValue type = "previous_message_not_found"`
+
+                - `class BetaCacheMissUnavailable`
+
+                  A `cache_miss_reason` for when the API can't give a diagnosis. The request itself was processed normally.
+
+                  This includes a request whose `model`, `system`, and `tools` match the previous request's but whose other prompt-affecting parameters, such as `thinking` or `tool_choice`, differ.
+
+                  See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=java#cache-miss-reason-types) to learn what to change for each reason.
+
+                  - `JsonValue type = "unavailable"`
+
+            - `Model model`
+
+              The model that will complete your prompt.
+
+              See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+            - `JsonValue role = "assistant"`
+
+              Conversational role of the generated message.
+
+              This will always be `"assistant"`.
+
+            - `Optional<BetaRefusalStopDetails> stopDetails`
+
+              Structured information about why model output stopped.
+
+              This is `null` when the `stop_reason` has no additional detail to report.
+
+              - `JsonValue type = "refusal"`
+
+              - `Optional<Category> category`
+
+                The policy category that triggered the refusal.
+
+                `null` when the refusal doesn't map to a named category.
+
+                - `CYBER("cyber")`
+
+                  The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+
+                - `BIO("bio")`
+
+                  The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+
+                - `FRONTIER_LLM("frontier_llm")`
+
+                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+
+                - `REASONING_EXTRACTION("reasoning_extraction")`
+
+                  The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=java).
+
+                - `GENERAL_HARMS("general_harms")`
+
+                  The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+              - `Optional<String> explanation`
+
+                Human-readable explanation of the refusal.
+
+                This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+
+              - `Optional<String> fallbackCreditToken`
+
+                Opaque code that refunds the cache-miss cost when retrying this refused
+                request on the fallback model. Pass it as `fallback_credit_token` on the
+                retry request. Expires 5 minutes after the refusal.
+
+                The retry is sent either with the same request body (`system`, `messages`,
+                `tools`, and other render-shaping fields), or with the same body plus one
+                appended `assistant` message whose content is the partial text (with any
+                trailing whitespace stripped from the final text block) and paired
+                server-tool blocks from this refusal — which also authorizes that
+                appended turn as an assistant-prefill continuation on models that otherwise
+                disallow prefill. A token minted mid-server-tool-loop whose partial content
+                was continuable may only be redeemed the second way — if a same-body retry
+                is rejected with a 400 saying the token must be redeemed by continuing the
+                partial response, retry the second way instead. Either way: same workspace,
+                same platform; a mismatch is a 400. Resending a token for an already-warm
+                prefix is permitted but yields no additional credit.
+
+                `null` when the refused model isn't eligible for a fallback credit.
+
+              - `Optional<Boolean> fallbackHasPrefillClaim`
+
+                Whether the accompanying `fallback_credit_token` may be redeemed with the
+                appended-assistant retry form. Only set when `fallback_credit_token` is
+                present.
+
+                `true`: retry by resending the same request body plus one appended
+                `assistant` message whose content is this response's `content` with any
+                trailing whitespace stripped from the final text block and unpaired
+                `tool_use` blocks omitted (the same appended-turn shape described on
+                `fallback_credit_token`), with the token attached. `false`: retry by
+                resending the original request body unchanged, with the token attached —
+                the appended-assistant form is not available for this refusal (no
+                continuable partial content, or the request uses `output_format` or a
+                `tool_choice` that forces tool use). One exception: when the request used
+                `output_format` or a forced `tool_choice` and the refusal arrived after
+                server tools (including MCP connector tools) had already executed, the
+                token may not be redeemable by either retry form; if the exact-body retry
+                is then rejected with a 400 saying the token must be redeemed by
+                continuing the partial response, discard the token and retry without it.
+
+                Advisory: if an appended-assistant retry is rejected with a 400 despite
+                `true`, fall back to resending the original request body with the token.
+
+              - `Optional<String> recommendedModel`
+
+                The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+            - `Optional<BetaStopReason> stopReason`
+
+              The reason that we stopped.
+
+              This may be one the following values:
+
+              * `"end_turn"`: the model reached a natural stopping point
+              * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
+              * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
+              * `"tool_use"`: the model invoked one or more tools
+              * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
+              * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
+              * `"model_context_window_exceeded"`: we exceeded the model's context window
+
+              In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+
+              - `END_TURN("end_turn")`
+
+              - `MAX_TOKENS("max_tokens")`
+
+              - `STOP_SEQUENCE("stop_sequence")`
+
+              - `TOOL_USE("tool_use")`
+
+              - `PAUSE_TURN("pause_turn")`
+
+              - `COMPACTION("compaction")`
+
+              - `REFUSAL("refusal")`
+
+              - `MODEL_CONTEXT_WINDOW_EXCEEDED("model_context_window_exceeded")`
+
+            - `Optional<String> stopSequence`
+
+              Which custom stop sequence was generated, if any.
+
+              This value will be a non-null string if one of your custom stop sequences was generated.
+
+            - `BetaUsage usage`
+
+              Billing and rate-limit usage.
+
+              Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems.
+
+              Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response.
+
+              For example, `output_tokens` will be non-zero, even for an empty string response from Claude.
+
+              Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
+
+              - `Optional<BetaCacheCreation> cacheCreation`
+
+                Breakdown of cached tokens by TTL
+
+                - `long ephemeral1hInputTokens`
+
+                  The number of input tokens used to create the 1 hour cache entry.
+
+                  minimum: 0
+
+                - `long ephemeral5mInputTokens`
+
+                  The number of input tokens used to create the 5 minute cache entry.
+
+                  minimum: 0
+
+              - `Optional<Long> cacheCreationInputTokens`
+
+                The number of input tokens used to create the cache entry.
+
+                minimum: 0
+
+              - `Optional<Long> cacheReadInputTokens`
+
+                The number of input tokens read from the cache.
+
+                minimum: 0
+
+              - `Optional<BetaFallbackCreditUsage> fallbackCredit`
+
+                Outcome of the `fallback_credit_token` presented on this request.
+
+                Present on every response to a non-batch request that carried a
+                `fallback_credit_token`, in either redemption mode; absent otherwise (batch
+                items accept and ignore the token and carry no outcome object).
+
+                - `Status status`
+
+                  Whether the fallback-credit reprice was applied to this response's billing.
+
+                  A union discriminated on `type`. `redeemed`: the retry is billed as if
+                  the conversation had been on the retry model all along — including when the
+                  resulting shift is zero because there was nothing to move. `not_applied`:
+                  no reprice was applied; the arm's `reason` says why.
+
+                  - `class BetaFallbackCreditRedeemed`
+
+                    The reprice was applied: the retry is billed as if the conversation
+                    had been on the retry model all along.
+
+                    - `JsonValue type = "redeemed"`
+
+                  - `class BetaFallbackCreditNotApplied`
+
+                    No reprice was applied; `reason` says why.
+
+                    - `JsonValue type = "not_applied"`
+
+                    - `Reason reason`
+
+                      Why the reprice was not applied.
+
+                      A closed enum; additions to the redemption-check vocabulary arrive as
+                      deliberate schema updates.
+
+                      - `BODY_MISMATCH("body_mismatch")`
+
+                      - `CONTINUATION_EXCLUDED("continuation_excluded")`
+
+                      - `CONTINUATION_ONLY("continuation_only")`
+
+                      - `EXPIRED("expired")`
+
+                      - `INVALID_TARGET_MODEL("invalid_target_model")`
+
+                      - `NOT_ENABLED("not_enabled")`
+
+                      - `REPRICE_UNAVAILABLE("reprice_unavailable")`
+
+                      - `TEMPORARILY_UNAVAILABLE("temporarily_unavailable")`
+
+                      - `VARIANT_FIELDS_PRESENT("variant_fields_present")`
+
+                      - `WRONG_ORGANIZATION("wrong_organization")`
+
+                      - `WRONG_PLATFORM("wrong_platform")`
+
+                      - `WRONG_WORKSPACE("wrong_workspace")`
+
+                    - `Optional<List<String>> removeToRedeem`
+
+                      Request fields to remove before retrying, so the retry can redeem this
+                      token.
+
+                      Present exactly when `reason` is `variant_fields_present` — never null,
+                      never an empty array; absent otherwise. Fields are named only from your own request, and only after
+                      the sealed variant hash matched. A served best-effort retry has already
+                      been billed at normal price; nothing redeems retroactively, but a corrected
+                      re-send inside the token's five-minute window can still redeem.
+
+              - `Optional<String> inferenceGeo`
+
+                The geographic region where inference was performed for this request.
+
+              - `long inputTokens`
+
+                The number of input tokens which were used.
+
+                minimum: 0
+
+              - `Optional<List<Iteration>> iterations`
+
+                Per-iteration token usage breakdown.
+
+                Each entry represents one sampling iteration, with its own input/output token counts and cache statistics, discriminated by `type`. For `message` entries (model sampling iterations, such as the turns of a server-side tool use loop), this allows you to:
+
+                - Calculate the context window size from the last `message` entry
+                - Understand token accumulation across server-side tool use loops
+
+                A `compaction` entry reports the token usage of the compaction operation itself — the server-side request that summarizes the context being closed — NOT the size of the context that was compacted away, and its token counts can be much smaller than that closed context (for example, a compaction that closes a ~200k-token context can report only a few thousand tokens). Do not derive the context window size from a `compaction` entry, even when it is the last entry. A `compaction` entry's tokens are not included in the top-level `usage` fields. When an input-token trigger is in effect (the default — 150,000 tokens unless configured otherwise), each `compaction` entry closes a context that had reached at least that threshold, though the context can exceed it by the final iteration's output and tool results.
+
+                - `class BetaMessageIterationUsage`
+
+                  Token usage for a sampling iteration.
+
+                  - `JsonValue type = "message"`
+
+                    Usage for a sampling iteration
+
+                  - `Optional<BetaCacheCreation> cacheCreation`
+
+                    Breakdown of cached tokens by TTL
+
+                  - `long cacheCreationInputTokens`
+
+                    The number of input tokens used to create the cache entry.
+
+                    minimum: 0
+
+                  - `long cacheReadInputTokens`
+
+                    The number of input tokens read from the cache.
+
+                    minimum: 0
+
+                  - `long inputTokens`
+
+                    The number of input tokens which were used.
+
+                    minimum: 0
+
+                  - `Optional<Model> model`
+
+                    The model that will complete your prompt.
+
+                    See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                  - `long outputTokens`
+
+                    The number of output tokens which were used.
+
+                    minimum: 0
+
+                - `class BetaCompactionIterationUsage`
+
+                  Token usage for a compaction iteration.
+
+                  - `JsonValue type = "compaction"`
+
+                    Usage for a compaction iteration
+
+                  - `Optional<BetaCacheCreation> cacheCreation`
+
+                    Breakdown of cached tokens by TTL
+
+                  - `long cacheCreationInputTokens`
+
+                    The number of input tokens used to create the cache entry.
+
+                    minimum: 0
+
+                  - `long cacheReadInputTokens`
+
+                    The number of input tokens read from the cache.
+
+                    minimum: 0
+
+                  - `long inputTokens`
+
+                    The number of input tokens which were used.
+
+                    minimum: 0
+
+                  - `long outputTokens`
+
+                    The number of output tokens which were used.
+
+                    minimum: 0
+
+                - `class BetaAdvisorMessageIterationUsage`
+
+                  Token usage for an advisor sub-inference iteration.
+
+                  - `JsonValue type = "advisor_message"`
+
+                    Usage for an advisor sub-inference iteration
+
+                  - `Optional<BetaCacheCreation> cacheCreation`
+
+                    Breakdown of cached tokens by TTL
+
+                  - `long cacheCreationInputTokens`
+
+                    The number of input tokens used to create the cache entry.
+
+                    minimum: 0
+
+                  - `long cacheReadInputTokens`
+
+                    The number of input tokens read from the cache.
+
+                    minimum: 0
+
+                  - `long inputTokens`
+
+                    The number of input tokens which were used.
+
+                    minimum: 0
+
+                  - `Model model`
+
+                    The model that will complete your prompt.
+
+                    See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                  - `long outputTokens`
+
+                    The number of output tokens which were used.
+
+                    minimum: 0
+
+                - `class BetaFallbackMessageIterationUsage`
+
+                  Token usage for the fallback-model attempt of a server-side fallback request.
+
+                  The terminal entry of a fallback-served turn: when a fallback hop's
+                  output is the returned message, the entry for the iteration that
+                  completed it carries this type in place of `message`. A declined hop
+                  and the serving hop's earlier tool-loop iterations produce `message`
+                  entries. Whether a fallback model served the response is signalled by
+                  the presence of this entry in `usage.iterations`.
+
+                  - `JsonValue type = "fallback_message"`
+
+                    Usage for the fallback-model attempt that served the response
+
+                  - `Optional<BetaCacheCreation> cacheCreation`
+
+                    Breakdown of cached tokens by TTL
+
+                  - `long cacheCreationInputTokens`
+
+                    The number of input tokens used to create the cache entry.
+
+                    minimum: 0
+
+                  - `long cacheReadInputTokens`
+
+                    The number of input tokens read from the cache.
+
+                    minimum: 0
+
+                  - `long inputTokens`
+
+                    The number of input tokens which were used.
+
+                    minimum: 0
+
+                  - `Model model`
+
+                    The model that will complete your prompt.
+
+                    See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                  - `long outputTokens`
+
+                    The number of output tokens which were used.
+
+                    minimum: 0
+
+              - `long outputTokens`
+
+                The number of output tokens which were used.
+
+                minimum: 0
+
+              - `Optional<BetaOutputTokensDetails> outputTokensDetails`
+
+                Breakdown of output tokens by category.
+
+                `output_tokens` remains the inclusive, authoritative total used for billing.
+                This object provides a read-only decomposition for observability — for example,
+                how many of the billed output tokens were spent on internal reasoning that may
+                have been summarized before being returned to you.
+
+                - `long thinkingTokens`
+
+                  Number of output tokens the model generated as internal reasoning, including
+                  the thinking-block delimiter tokens.
+
+                  Reflects the raw reasoning the model produced, not the (possibly shorter)
+                  summarized thinking text returned in the response body. It may differ from the model's exact
+                  generation count by a small number of tokens. Always ≤ `output_tokens`;
+                  `output_tokens - thinking_tokens` approximates the non-reasoning output.
+
+                  minimum: 0
+
+              - `Optional<BetaServerToolUsage> serverToolUse`
+
+                The number of server tool requests.
+
+                - `long webFetchRequests`
+
+                  The number of web fetch tool requests.
+
+                  minimum: 0
+
+                - `long webSearchRequests`
+
+                  The number of web search tool requests.
+
+                  minimum: 0
+
+              - `Optional<ServiceTier> serviceTier`
+
+                If the request used the priority, standard, or batch tier.
+
+                - `STANDARD("standard")`
+
+                - `PRIORITY("priority")`
+
+                - `BATCH("batch")`
+
+              - `Optional<Speed> speed`
+
+                The inference speed mode used for this request.
+
+                - `STANDARD("standard")`
+
+                - `FAST("fast")`
+
+            - `Optional<List<BetaInputTransformation>> inputTransformations`
+
+              Changes the API made to the request's input before showing it to the model,
+              and blocks that failed a binding check but were left unchanged: one entry per
+              block, in request order. Two entry types today. `thinking_dropped` — a
+              `thinking`, `redacted_thinking` or `connector_text` block from the request's
+              `messages` that was removed from the prompt instead of being shown to the
+              model because it failed a binding check. `thinking_mismatch_allowed` — a
+              `thinking` or `redacted_thinking` block that failed the conversation check
+              (the conversation before it differs from the one it was created in, or it
+              carries no record of one on a model that requires it) and was shown to the
+              model all the same, because that check is not enforced for this request.
+              More entry types may be added over time; ignore types you do not recognize.
+
+              Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on
+              every such response from a model that supports extended thinking, as `[]`
+              when there is no entry to report; without the beta, blocks are removed or
+              left in place all the same but nothing is reported. Removed blocks contribute
+              nothing to `usage.input_tokens`; blocks left in place count as sent. When
+              streaming, the array is final in `message_start`; the final `message_delta`
+              event carries it only when a server-side model fallback happened mid-stream,
+              in which case it holds the serving model's entries and replaces the one in
+              `message_start`.
+
+              - `class BetaThinkingDroppedInputTransformation`
+
+                - `JsonValue type = "thinking_dropped"`
+
+                  Always `thinking_dropped` for this entry type.
+
+                - `String path`
+
+                  Where the removed block was in your request, as `messages.{i}.content.{j}`:
+                  `i` indexes the `messages` array you sent and `j` that message's `content`
+                  array — the same form error messages use.
+
+                - `Reason reason`
+
+                  Which binding check removed the block: `model_binding_mismatch` — it was
+                  created by a model whose reasoning the requested model may not read;
+                  `prefix_binding_mismatch` — the conversation before it differs from the
+                  conversation it was created in (the rest of that turn's consecutive thinking
+                  blocks are removed with it, each with this reason);
+                  `organization_binding_mismatch` — it was created under a different
+                  organization (an Anthropic organization, AWS account or Google Cloud project)
+                  and this organization is not one of its additional organizations;
+                  `end_user_binding_mismatch` — it was created for a different end user, or
+                  was removed by the consumer-organization binding. A block that would fail
+                  several checks reports one reason, in this order of precedence:
+                  `organization_binding_mismatch`, `end_user_binding_mismatch`,
+                  `model_binding_mismatch`, `prefix_binding_mismatch`.
+
+                  - `MODEL_BINDING_MISMATCH("model_binding_mismatch")`
+
+                  - `PREFIX_BINDING_MISMATCH("prefix_binding_mismatch")`
+
+                  - `ORGANIZATION_BINDING_MISMATCH("organization_binding_mismatch")`
+
+                  - `END_USER_BINDING_MISMATCH("end_user_binding_mismatch")`
+
+              - `class BetaThinkingMismatchAllowedInputTransformation`
+
+                - `JsonValue type = "thinking_mismatch_allowed"`
+
+                  Always `thinking_mismatch_allowed` for this entry type.
+
+                - `String path`
+
+                  Where the block is in your request, as `messages.{i}.content.{j}`:
+                  `i` indexes the `messages` array you sent and `j` that message's `content`
+                  array — the same form error messages use.
+
+                - `Reason reason`
+
+                  Which binding check the block failed; the block was shown to the model all
+                  the same. Always `prefix_binding_mismatch` today — the conversation before
+                  the block differs from the conversation it was created in, or the block
+                  carries no record of one on a model that requires it. Were the check
+                  enforced for this request, the block would have been removed or the request
+                  rejected (`thinking.block_binding.prefix_mismatch_behavior`). A removal also
+                  takes the rest of that turn's consecutive thinking blocks, whereas here each
+                  block is checked on its own, so `thinking_mismatch_allowed` entries are a
+                  lower bound on what enforcement would remove.
+
+                  - `MODEL_BINDING_MISMATCH("model_binding_mismatch")`
+
+                  - `PREFIX_BINDING_MISMATCH("prefix_binding_mismatch")`
+
+                  - `ORGANIZATION_BINDING_MISMATCH("organization_binding_mismatch")`
+
+                  - `END_USER_BINDING_MISMATCH("end_user_binding_mismatch")`
+
+      - `Optional<BetaComplianceReviewContentUnavailableReason> contentUnavailableReason`
+
+        Why `content` is null. Null when `content` is set. New types can appear, so accept a type that you don't know.
+
+        - `class BetaComplianceReviewContentNotCaptured`
+
+          No copy of the message was stored.
+
+          - `JsonValue type = "not_captured"`
+
+        - `class BetaComplianceReviewStoredCopyUnavailable`
+
+          A copy of the message was stored and can't be returned.
+
+          - `JsonValue type = "stored_copy_unavailable"`
+
+      - `Optional<String> model`
+
+        The model that the call named. Null when none was recorded.
+
+  - `String organizationId`
+
+    The UUID of the organization that the item belongs to. For a message, the organization that sent it.
+
+  - `BetaComplianceReviewReadReason readReason`
+
+    Why the item is readable. New types can appear, so accept a type that you don't know.
+
+    - `class BetaComplianceReviewSafeguardsReason`
+
+      Anthropic flagged the item for your organization to review.
+
+      - `JsonValue type = "safeguards_review"`
+
+  - `Optional<String> userProfileId`
+
+    The ID of the user profile that the item was attributed to (`uprof_...`). Null when none was recorded.
+
+  - `Optional<String> workspaceId`
+
+    The ID of the workspace (`wrkspc_...`). Null when the item isn't attributed to a workspace.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.compliance.review.items.BetaComplianceReviewItem;
+import com.anthropic.models.beta.compliance.review.items.ItemRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaComplianceReviewItem betaComplianceReviewItem = client.beta().compliance().review().items().retrieve("item_id");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "actor": {
+    "email_address": "email_address",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "content_expires_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "details": {
+    "content": {
+      "request": {
+        "foo": "bar"
+      },
+      "response": {
+        "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
+        "container": {
+          "id": "container_011CpZohnwH4vuy7gazohgSP",
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "skills": [
+            {
+              "skill_id": "pdf",
+              "type": "anthropic",
+              "version": "latest"
+            }
+          ]
+        },
+        "content": [
+          {
+            "citations": null,
+            "text": "Hi! My name is Claude.",
+            "type": "text"
+          }
+        ],
+        "context_management": {
+          "applied_edits": [
+            {
+              "cleared_input_tokens": 0,
+              "cleared_tool_uses": 0,
+              "type": "clear_tool_uses_20250919"
+            }
+          ]
+        },
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 2051,
+          "cache_read_input_tokens": 2051,
+          "fallback_credit": {
+            "status": {
+              "type": "redeemed"
+            }
+          },
+          "inference_geo": "global",
+          "input_tokens": 2095,
+          "iterations": [
+            {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "model": "claude-fable-5-2",
+              "output_tokens": 0,
+              "type": "message"
+            }
+          ],
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_fetch_requests": 2,
+            "web_search_requests": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "input_transformations": [
+          {
+            "path": "path",
+            "reason": "model_binding_mismatch",
+            "type": "thinking_dropped"
+          }
+        ]
+      },
+      "type": "create_message"
+    },
+    "content_unavailable_reason": {
+      "type": "not_captured"
+    },
+    "model": "model",
+    "type": "message"
+  },
+  "organization_id": "organization_id",
+  "read_reason": {
+    "type": "safeguards_review"
+  },
+  "type": "compliance_review_item",
+  "user_profile_id": "user_profile_id",
+  "workspace_id": "workspace_id"
 }
 ```
 
@@ -91725,7 +98998,7 @@ public final class Main {
 {
   "data": [
     {
-      "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+      "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
       "created_at": "2024-10-30T23:58:27.427722Z",
       "created_by": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -91740,7 +99013,7 @@ public final class Main {
       },
       "scope": {
         "type": "workspace",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "status": "active",
       "type": "api_key"
@@ -91901,7 +99174,7 @@ public final class Main {
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -91916,7 +99189,7 @@ public final class Main {
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -92075,6 +99348,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The workspace has reached its limit of active API keys.
 
+- `ApiKeyRequesterUnconfirmedException` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -92104,7 +99381,7 @@ public final class Main {
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -92119,7 +99396,7 @@ public final class Main {
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -93232,6 +100509,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -93676,6 +100955,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -94028,6 +101309,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -94383,6 +101666,8 @@ session.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -94821,6 +102106,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -95188,6 +102475,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -95625,6 +102914,8 @@ unless `include_archived=true`.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -95983,6 +103274,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -96353,6 +103646,8 @@ Console session.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -96768,6 +104063,8 @@ other scopes require a Console session.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -97141,6 +104438,8 @@ other scopes require a Console session.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -97241,7 +104540,7 @@ public final class Main {
 
         WorkspaceAddParams params = WorkspaceAddParams.builder()
             .federationRuleId("federation_rule_id")
-            .workspaceId("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+            .workspaceId("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
             .build();
         BetaFederationRuleWorkspace betaFederationRuleWorkspace = client.beta().organization().federation().rules().workspaces().add(params);
     }
@@ -97394,6 +104693,8 @@ rules with `applies_to_all_workspaces` or a legacy single
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -97630,6 +104931,8 @@ Console session.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -98418,6 +105721,8 @@ accounts.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -98723,6 +106028,8 @@ archived service accounts.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -98988,6 +106295,8 @@ Retrieve a service account by its ID (`svac_...`).
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -99252,6 +106561,8 @@ interactive credential (a user OAuth token or a Console session).
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -99540,6 +106851,8 @@ those rules first or change their target to another service account.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -99646,6 +106959,10 @@ those rules first or change their target to another service account.
 #### Errors
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=java).
+
+- `ApiKeyRequesterUnconfirmedException` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
 - `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
 
@@ -99816,6 +107133,8 @@ rejected.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -100093,6 +107412,8 @@ page to recover.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -100340,6 +107661,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -100553,6 +107876,8 @@ as `pending_configuration` and verified when activated.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -100993,6 +108318,8 @@ List the organization's External Storage, newest first.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -101332,6 +108659,8 @@ Get one External Storage in the organization.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -101675,6 +109004,8 @@ Rename External Storage or clear its name, in any status.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -102037,6 +109368,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -102256,6 +109589,8 @@ check.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -102509,6 +109844,1270 @@ public final class Main {
   "type": "external_storage",
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
+}
+```
+
+## Beta › Organization › Providers › Google › Projects › Data Controls
+
+### Get Google-Managed Project Data Controls
+
+`BetaGoogleManagedProjectDataControls beta().organization().providers().google().projects().dataControls().retrieve(params = DataControlRetrieveParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/organizations/providers/google/projects/{project_number}/data_controls`
+
+Get a Google Cloud project's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+Your organization must have proved that it owns the project.
+
+#### Parameters
+
+- `DataControlRetrieveParams params`
+
+  - `Optional<String> projectNumber` (path parameter)
+
+    The Google Cloud project's number, such as `123456789012`, not its project ID.
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `class BetaGoogleManagedProjectDataControls`
+
+  A Google Cloud project's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Your organization has one of these objects for each Google Cloud project that it has proved it owns. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `JsonValue type = "google_managed_project_data_controls"`
+
+    Object type. Always `google_managed_project_data_controls`.
+
+  - `BetaGoogleManagedProjectCmekControl cmek`
+
+    The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project.
+
+    - `class BetaGoogleManagedProjectCmekDisabled`
+
+      The control is off and has no keys.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedProjectRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedProjectCmekEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `ExternalKeyIds externalKeyIds`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `List<BetaGoogleManagedProjectRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectCmekRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedProjectCmekRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedProjectCmekRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `Optional<OffsetDateTime> lastCheckedAt`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectCmekRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `String error`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedProjectCmekRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this project, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `String projectNumber`
+
+    The number of the Google Cloud project that these controls belong to, in decimal.
+
+  - `BetaGoogleManagedProjectStorageControl storage`
+
+    The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project.
+
+    - `class BetaGoogleManagedProjectStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedProjectRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedProjectStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `Buckets buckets`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `Optional<String> kmsKeyName`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `Optional<String> location`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `Optional<String> projectId`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `List<BetaGoogleManagedProjectRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `String bucketName`
+
+              The bucket's Cloud Storage name.
+
+            - `String projectNumber`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedProjectStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedProjectStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `BUCKET_SETTINGS("bucket_settings")`
+
+              - `DELETION_POLICY("deletion_policy")`
+
+              - `ENCRYPTION("encryption")`
+
+              - `GRANT_MISMATCH("grant_mismatch")`
+
+              - `KMS_KEY_REFUSED("kms_key_refused")`
+
+              - `LABEL_MISMATCH("label_mismatch")`
+
+              - `LIFECYCLE_RULES("lifecycle_rules")`
+
+              - `LOCATION_MISMATCH("location_mismatch")`
+
+              - `PROBE_FAILED("probe_failed")`
+
+              - `PROJECT_NOT_VERIFIED("project_not_verified")`
+
+              - `VERSIONING("versioning")`
+
+            - `String message`
+
+              What failed and, where you can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `INGEST("ingest")`
+
+              - `MAINTENANCE("maintenance")`
+
+              - `MEDIA_ERASURE("media_erasure")`
+
+              - `READ("read")`
+
+              - `VERIFY("verify")`
+
+        - `class BetaGoogleManagedProjectStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedProjectStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where you can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedProjectStorageFailedCheck> failedChecks`
+
+            The checks that the last reported verification attempt failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where you can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedProjectStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `OffsetDateTime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.organization.providers.google.projects.datacontrols.BetaGoogleManagedProjectDataControls;
+import com.anthropic.models.beta.organization.providers.google.projects.datacontrols.DataControlRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaGoogleManagedProjectDataControls betaGoogleManagedProjectDataControls = client.beta().organization().providers().google().projects().dataControls().retrieve("123456789012");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+### Update Google-Managed Project Data Controls
+
+`BetaGoogleManagedProjectDataControls beta().organization().providers().google().projects().dataControls().update(params = DataControlUpdateParams.none(), requestOptions = RequestOptions.none())`
+
+**POST** `/v1/organizations/providers/google/projects/{project_number}/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+Your organization must have proved that it owns the project. Only one organization at a time can have controls turned on for a project.
+
+**Requires a credential that identifies a user or a service account**: an OAuth access token with the `org:admin` scope, or an organization-scoped API key that belongs to a user or service account whose organization role can update these controls. The `admin`, `owner` and `primary_owner` roles can. An Admin API key gets a `403` error.
+
+#### Parameters
+
+- `DataControlUpdateParams params`
+
+  - `Optional<String> projectNumber` (path parameter)
+
+    The Google Cloud project's number, such as `123456789012`, not its project ID.
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<BetaGoogleManagedProjectCmekControlParams> cmek`
+
+    The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+  - `Optional<BetaGoogleManagedProjectStorageControlParams> storage`
+
+    The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+#### Returns
+
+- `class BetaGoogleManagedProjectDataControls`
+
+  A Google Cloud project's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Your organization has one of these objects for each Google Cloud project that it has proved it owns. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `JsonValue type = "google_managed_project_data_controls"`
+
+    Object type. Always `google_managed_project_data_controls`.
+
+  - `BetaGoogleManagedProjectCmekControl cmek`
+
+    The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project.
+
+    - `class BetaGoogleManagedProjectCmekDisabled`
+
+      The control is off and has no keys.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedProjectRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedProjectCmekEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `ExternalKeyIds externalKeyIds`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `List<BetaGoogleManagedProjectRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectCmekRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedProjectCmekRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedProjectCmekRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `Optional<OffsetDateTime> lastCheckedAt`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectCmekRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `String error`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedProjectCmekRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this project, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `String projectNumber`
+
+    The number of the Google Cloud project that these controls belong to, in decimal.
+
+  - `BetaGoogleManagedProjectStorageControl storage`
+
+    The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project.
+
+    - `class BetaGoogleManagedProjectStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedProjectRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedProjectStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `Buckets buckets`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `Optional<String> kmsKeyName`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `Optional<String> location`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `Optional<String> projectId`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `List<BetaGoogleManagedProjectRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedProjectStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `String bucketName`
+
+              The bucket's Cloud Storage name.
+
+            - `String projectNumber`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedProjectStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedProjectStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `BUCKET_SETTINGS("bucket_settings")`
+
+              - `DELETION_POLICY("deletion_policy")`
+
+              - `ENCRYPTION("encryption")`
+
+              - `GRANT_MISMATCH("grant_mismatch")`
+
+              - `KMS_KEY_REFUSED("kms_key_refused")`
+
+              - `LABEL_MISMATCH("label_mismatch")`
+
+              - `LIFECYCLE_RULES("lifecycle_rules")`
+
+              - `LOCATION_MISMATCH("location_mismatch")`
+
+              - `PROBE_FAILED("probe_failed")`
+
+              - `PROJECT_NOT_VERIFIED("project_not_verified")`
+
+              - `VERSIONING("versioning")`
+
+            - `String message`
+
+              What failed and, where you can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `INGEST("ingest")`
+
+              - `MAINTENANCE("maintenance")`
+
+              - `MEDIA_ERASURE("media_erasure")`
+
+              - `READ("read")`
+
+              - `VERIFY("verify")`
+
+        - `class BetaGoogleManagedProjectStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedProjectStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where you can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedProjectStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedProjectStorageFailedCheck> failedChecks`
+
+            The checks that the last reported verification attempt failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where you can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedProjectStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<BetaGoogleManagedProjectEffectiveBucket> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `OffsetDateTime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=java).
+
+- `BetaCmekNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `BetaExternalKeyNotFoundException` (HTTP status 400, error code `external_key_not_found`)
+
+  The organization has no active External Key with this ID. The message names the field.
+
+- `BetaExternalKeyProviderMismatchException` (HTTP status 400, error code `external_key_provider_mismatch`)
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+- `BetaGcpProjectNotVerifiedException` (HTTP status 400, error code `gcp_project_not_verified`)
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+- `KeyProfileMismatchException` (HTTP status 400, error code `key_profile_mismatch`)
+
+  After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+- `BetaOrganizationNotEligibleException` (HTTP status 400, error code `organization_not_eligible`)
+
+  The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+- `BetaRegionNotSupportedException` (HTTP status 400, error code `region_not_supported`)
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+- `BetaStorageNotApprovedException` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `BetaGcpProjectControlledByAnotherOrganizationException` (HTTP status 409, error code `gcp_project_controlled_by_another_organization`)
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+- `BetaStorageInUseException` (HTTP status 409, error code `storage_in_use`)
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.organization.providers.google.projects.datacontrols.BetaGoogleManagedProjectDataControls;
+import com.anthropic.models.beta.organization.providers.google.projects.datacontrols.DataControlUpdateParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaGoogleManagedProjectDataControls betaGoogleManagedProjectDataControls = client.beta().organization().providers().google().projects().dataControls().update("123456789012");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
 }
 ```
 
@@ -102911,6 +111510,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The user is the organization's only member. Add another member before removing this one.
 
+- `ApiKeyRequesterUnconfirmedException` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -103070,6 +111673,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -103375,6 +111980,8 @@ List Workspaces
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -103581,7 +112188,7 @@ public final class Main {
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",
@@ -103729,6 +112336,8 @@ Create Workspace
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -104064,7 +112673,7 @@ public final class Main {
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -104211,6 +112820,8 @@ Get Workspace
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -104416,7 +113027,7 @@ public final class Main {
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -104561,6 +113172,8 @@ Update Workspace
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -104852,6 +113465,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
+- `UserProfileClearedException` (HTTP status 400, error code `user_profile_cleared`)
+
+  Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 - `UserProfileNotFoundException` (HTTP status 400, error code `user_profile_not_found`)
 
   The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -104909,7 +113526,7 @@ public final class Main {
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -105054,6 +113671,8 @@ Archive Workspace
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -105271,7 +113890,7 @@ public final class Main {
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -105883,7 +114502,7 @@ public final class Main {
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
     }
   ],
@@ -105994,7 +114613,7 @@ public final class Main {
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -106082,7 +114701,7 @@ public final class Main {
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -106188,7 +114807,7 @@ public final class Main {
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -106270,7 +114889,7 @@ public final class Main {
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 
@@ -106410,6 +115029,8 @@ omitted from the results.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -106654,6 +115275,8 @@ accounts cannot be added and are rejected.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -106918,6 +115541,8 @@ account returns 404.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -107162,6 +115787,8 @@ rejected.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -107420,6 +116047,8 @@ membership. Archived workspaces return 400.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -107838,6 +116467,8 @@ organization reads the state inherited from the parent's configuration.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -108070,6 +116701,8 @@ compliance settings.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -110687,6 +119320,8 @@ returns a 400 error.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -111047,7 +119682,7 @@ public final class Main {
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -111063,7 +119698,7 @@ public final class Main {
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z",
       "usage": {
@@ -111492,6 +120127,8 @@ returns a 400 error.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -111856,7 +120493,7 @@ public final class Main {
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -111874,7 +120511,7 @@ public final class Main {
         "speed": "fast",
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z"
     }
@@ -113536,6 +122173,8 @@ Anthropic account team.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -114181,6 +122820,8 @@ come in a fixed order that is not creation order.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -117336,6 +125977,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -117807,6 +126450,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -118248,6 +126893,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -118763,6 +127410,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -119198,6 +127847,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -119433,6 +128084,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -119848,6 +128501,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -120210,6 +128865,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -120591,6 +129248,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -120826,6 +129485,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -121115,6 +129776,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -121429,6 +130092,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -121716,6 +130381,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -122013,6 +130680,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -122319,6 +130988,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -122619,6 +131290,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -122951,6 +131624,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -123271,6 +131946,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -123576,6 +132253,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -124010,6 +132689,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -124399,6 +133080,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -124786,6 +133469,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -125211,6 +133896,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -125410,6 +134097,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -125645,6 +134334,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -125874,6 +134565,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -126102,6 +134795,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -126316,6 +135011,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -126643,6 +135340,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -126916,6 +135615,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -127181,6 +135882,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -127488,6 +136191,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -127703,6 +136408,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -127909,6 +136616,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -128150,6 +136859,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -128436,6 +137147,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -128683,6 +137396,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -128955,6 +137670,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -129257,6 +137974,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -129478,6 +138197,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -129701,6 +138422,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -129946,6 +138669,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -130464,6 +139189,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -130944,6 +139671,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -131411,6 +140140,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -131901,6 +140632,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -132140,6 +140873,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -132621,6 +141356,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -133091,6 +141828,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -133592,6 +142331,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -133846,6 +142587,8 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -134094,6 +142837,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -134372,6 +143117,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -134632,6 +143379,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -134899,6 +143648,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -135162,6 +143913,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 

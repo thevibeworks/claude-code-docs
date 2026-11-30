@@ -44,6 +44,26 @@ If you are an Owner on a Team plan, member requests appear in two places:
 
 From either location you can enable the connector for your organization or dismiss the request. Claude shows the requesting member the outcome the next time they open the connectors directory.
 
+## How Claude suggests connectors
+
+Claude can suggest a connector when your request needs an app or service, whether or not you've connected it. In chat on [Team and Enterprise plans](https://claude.com/pricing), Claude suggests connectors from the ones your organization has added. To get one your organization hasn't added, see [Request a connector on a Team plan](#request-a-connector-on-a-team-plan).
+
+You don't need to name the connector, unless it's for shopping. For example, if you ask Claude to find a trail to hike this weekend, Claude can suggest a connector for a trail-finding app.
+
+Claude doesn't take payment to recommend any connected app. There are no sponsored rankings, no paid placements, and no advertising.
+
+### When Claude asks you to choose a connector
+
+Claude can ask you to choose before it uses some connectors, such as those for music, restaurant booking, and rides. When it asks, you see the connectors that fit your request, and Claude waits for your choice even if you've already connected one of them. Claude can skip that step when you name the connector, have used it for that kind of request before, or have told Claude to use it.
+
+Claude can use other connectors you've connected without asking you to choose.
+
+### Turn off connector suggestions
+
+To stop Claude from searching the directory for connectors to suggest, go to [**Settings > Capabilities**](https://claude.ai/settings/capabilities) on claude.ai or in the Claude desktop app, and turn off the **Connector search** toggle. The toggle is on by default. Your connectors stay connected when you turn it off. In new chats, Claude also stops [asking you to choose a connector](#when-claude-asks-you-to-choose-a-connector). To get suggestions in new chats, turn the **Connector search** toggle back on.
+
+To stop Claude from using a connector in a conversation, see [Use the connector in a conversation](https://claude.com/docs/connectors/getting-started.md#use-the-connector-in-a-conversation). To sign Claude out of the service or set which tools need your approval, see [Manage or disconnect a connector](https://claude.com/docs/connectors/getting-started.md#manage-or-disconnect-a-connector).
+
 ## Recognize when a connector's endpoint changes
 
 Occasionally a provider updates the endpoint URL behind its directory listing, for example moving a server from `https://mcp.example.com/sse` to `https://mcp.example.com/mcp`. This is a routine change on the provider's side. Here is what you may notice in Claude:

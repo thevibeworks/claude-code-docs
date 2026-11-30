@@ -12,7 +12,8 @@ This page is for people who want to find, turn on, and use skills in Claude.
 
 > [!NOTE]
 >
-> * Skills are available on Pro, Max, Ultra, Team, and Enterprise plans. They run in Claude's code sandbox, so **Code execution and file creation** must be on: turn it on under [**Settings > Capabilities**](https://claude.ai/settings/capabilities), or on Team and Enterprise plans ask an Owner to turn it on under **Organization settings > Capabilities**
+> * Skills are available on [Pro, Max, Ultra, Team, and Enterprise plans](https://claude.com/pricing). They run in Claude's code sandbox, so **Code execution and file creation** must be on. On Pro, Max, and Ultra plans, turn it on under [**Settings > Capabilities**](https://claude.ai/settings/capabilities), where it can also be named **Create and edit files**
+> * On Team and Enterprise plans, ask an Owner to turn on **Code execution and file creation** under **Organization settings > Capabilities**
 > * If you want to write a skill of your own, see [Create custom skills](https://claude.com/docs/skills/how-to.md)
 
 For the steps, go to [Find, turn on, and use skills](#find-turn-on-and-use-skills).
@@ -29,21 +30,21 @@ A skill's description matters because it's the only part Claude sees before deci
 
 ## Find, turn on, and use skills
 
-All of your skills are listed at [**Customize > Skills**](https://claude.ai/customize/skills) in claude.ai and the desktop app, including skills that came inside a plugin.
+You find, turn on, and use skills in claude.ai or the Claude desktop app.
 
-**1. Open Customize > Skills**
+**1. Open your skills**
 
-The **Your skills** tab lists the skills you have, grouped by where they came from: **Created by you**, **From your organization**, **Shared with you**, and **From Anthropic & Partners**. The **Discover** tab lists skills you can add.
+In claude.ai, go to [your skills](https://claude.ai/customize/skills/yours). In the desktop app, select **Customize** in the sidebar, then **Skills**, or select **Plugins** if the sidebar shows that instead. To add a skill that isn't in your list, [browse the directory](https://claude.ai/customize/skills) and select **Add** on the skill.
 
 **2. Turn a skill on**
 
-Select **Turn on** on the skill's row, or open the skill and use the switch at the top of its page. A skill's instructions and any scripts it carries run as part of your conversation, and skills someone shares with you or that you upload yourself aren't reviewed by Anthropic, so open the skill and read its `SKILL.md` and files before you turn it on.
+Skills someone shares with you, and skills you upload yourself, aren't reviewed by Anthropic. A skill's instructions and any scripts it carries run as part of your conversation, so open the skill and read its `SKILL.md` and files before you turn it on. To turn it on, select **Turn on** or **Enable** on the skill's row or in its three-dot menu, whichever your list shows. You can also open the skill and turn it on with the switch or the **Enable** button at the top of its page, whichever it shows.
 
 **3. Use it in a conversation**
 
 Describe your task, and Claude loads a skill that's turned on when the task matches the skill's description. To pick one yourself, type `/` in the message box and select the skill.
 
-A plugin's skills appear on **Your skills** too, labeled with the plugin's name. They turn on and off with the plugin, which you manage from [**Customize > Plugins**](https://claude.com/docs/plugins/overview.md#manage-installed-plugins).
+Skills that come inside a plugin turn on and off with the plugin. Manage them from the plugin's page in [your plugins](https://claude.ai/customize/plugins/yours).
 
 On Team and Enterprise plans, a skill's page also shows **Adoption**, **Activity**, and **You** figures for how much your organization and you have used it. [How a plugin is used in your organization](https://claude.com/docs/plugins/overview.md#track-plugin-usage-in-your-organization) explains each one.
 

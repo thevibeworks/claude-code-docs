@@ -191,8 +191,8 @@ Pick the endpoint that matches your ID’s prefix and the data you need. The sam
 
 | You have | You want | Use this endpoint |
 | ----- | ----- | ----- |
-| `claude_file_*` ID | The file’s content | [Download file content](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/download) |
-| `claude_file_*` ID | The file’s metadata only | [Get file metadata](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve) |
+| `claude_file_*` or `claude_proj_file_*` ID | The file’s content | [Download file content](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/download) |
+| `claude_file_*` or `claude_proj_file_*` ID | The file’s metadata only | [Get file metadata](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve) |
 | `claude_gen_file_*` ID | A tool-generated file’s binary content | [Download a Claude-generated file](https://platform.claude.com/docs/en/api/compliance/apps/chats/generated_files/download) |
 | `claude_gen_file_*` ID | A tool-generated file’s metadata only | [Get generated-file metadata](https://platform.claude.com/docs/en/api/compliance/apps/chats/generated_files/retrieve) |
 | `claude_artifact_version_*` ID | One artifact version’s text | [Download artifact content](https://platform.claude.com/docs/en/api/compliance/apps/artifacts/download) |
@@ -236,13 +236,18 @@ Projects bundle related chats together with custom instructions, knowledge base 
 * [List project attachments](https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list)
 * [Get project document content](https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/retrieve)
 
-Project results are sorted by creation date ascending. Attachment results are sorted by `created_at` ascending, with ties broken by `id`. Project list and attachment list responses paginate with an opaque `next_page` page token instead of the `first_id`/`last_id` cursors used by chats and the Activity Feed. Pass the token back as the `page` query parameter on the next request.
+The same endpoints also return projects in the new projects experience, in which Claude runs the work in [remote sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions). See [The new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) for how they differ.
+
+Project results are sorted by creation date ascending. Attachment results are sorted by `created_at` ascending, with ties broken by `id`. Project list and attachment list responses paginate with an opaque `next_page` page token instead of the `first_id`/`last_id` cursors used by chats and the Activity Feed. Pass the token back as the `page` query parameter on the next request. A page of either list can hold fewer entries than `limit`, or none, even when `has_more` is `true`. Keep paginating until `has_more` is `false`. For a project in the new projects experience, attachment results are sorted by file path instead of `created_at`.
 
 ### Project files versus project documents
 
-A project attachment is one of two distinct shapes, identified by the `type` discriminator on each entry:
+A project attachment has one of two shapes. The `type` field on each entry says which one.
 
-Entries with `type` of `project_file` are file uploads (PDFs, images, spreadsheets) whose IDs start with `claude_file_`; download them with [Download file content](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/download). Entries with `type` of `project_doc` are plain-text documents (always `text/plain`) whose IDs start with `claude_proj_doc_`, including documents such as Word files that claude.ai converts to text when they are added to a project; fetch them with [Get project document content](https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/retrieve).
+| `type` | What it holds | ID prefix | Content endpoint |
+| ----- | ----- | ----- | ----- |
+| `project_file` | A file upload, such as a PDF, image, or spreadsheet | `claude_file_`, or `claude_proj_file_` in the new projects experience | [Download file content](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/download) |
+| `project_doc` | A plain-text document (always `text/plain`). This includes a document, such as a Word file, that claude.ai converts to text when it is added to a project. | `claude_proj_doc_` | [Get project document content](https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/retrieve) |
 
 A consumer that walks the attachment list must branch on `type` and call the matching content endpoint for each entry. The following request lists one page of attachments; paginate by passing `next_page` back as the `page` parameter until `has_more` is `false`.
 
@@ -278,13 +283,27 @@ curl --fail-with-body -sS -G \
 }
 ```
 
+### The new projects experience
+
+In the new projects experience, a project is one ongoing conversation in which Claude coordinates related work and starts a thread for each task. See [Let Claude coordinate ongoing work with Projects](https://code.claude.com/docs/en/claude-projects). A classic project bundles chats.
+
+The project endpoints return both kinds in one list and with the same fields. `is_coordinated` says which kind a project is: `true` for a project in the new projects experience, `false` for a classic project.
+
+A project in the new projects experience differs from a classic project as follows:
+
+* **IDs:** Its ID starts with `chan_` instead of `claude_proj_`. Treat project IDs as opaque strings, and read `is_coordinated`, not the prefix, to tell the kinds apart. Every endpoint on this page that reads a project by ID accepts both forms.
+* **Conversations:** It holds remote sessions instead of chats. Its `chats_count` counts those sessions, up to 5,000. To retrieve them, see [List a project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions).
+* **Files:** Each save of a file gives it a new ID, and the previous ID then returns 404. That 404 does not mean the file is gone. To get the current ID, call [List project attachments](https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list) again.
+* **Deleted projects:** When a user deletes a project in the new projects experience, the API stops returning the project and its files, and its sessions are deleted with it. See [Retention and deletion](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retention-and-deletion). A classic project that a user deletes stays listed, with `deleted_at` set.
+* **Delete requests:** [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) and [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) cannot delete a project in the new projects experience or its files. See [Delete not run](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-not-run).
+
 ## Delete content
 
 <Warning>
   Every successful delete is permanent and immediate. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
 </Warning>
 
-The Compliance API exposes hard-delete endpoints for chats, files, project documents, and entire projects. A hard-deleted chat cannot be restored, and it stops appearing in list responses afterward.
+The Compliance API exposes hard-delete endpoints for chats, files, project documents, and entire projects. A hard-deleted chat cannot be restored, and it stops appearing in list responses afterward. These endpoints cannot delete a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) or its files.
 
 * [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete): also deletes the chat’s messages and any files attached to those messages.
 * [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete): handles both chat files and project files.

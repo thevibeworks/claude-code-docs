@@ -38,6 +38,7 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 | Analytics: skills and connectors | Changed. Admin analytics for skills and connectors, in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api), don’t include usage in chat, and hide the names of custom skills, plugins, and connectors. |
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
 | [Skill and plugin security scanning](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise#skill-content-scanning) | Off. The setting can’t be turned on, and skills and plugins are installed without a scan. |
+| [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
 | Claude in Slack (beta) | Off. Claude declines requests, even if an admin turns the product on. |
 | Analytics: smart reports and contribution metrics | Off. Certain analytics are disabled, regardless of admin settings: Claude smart reports (under claude.ai/analytics/insights) and Claude Code contribution metrics from GitHub (beta, under claude.ai/analytics/claude-code). |
 | Claude Security (beta) | Off. Beta feature, turned off regardless of admin settings. |

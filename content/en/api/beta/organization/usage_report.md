@@ -247,6 +247,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -440,7 +442,7 @@ curl https://api.anthropic.com/v1/organizations/usage_report/messages \
       "results": [
         {
           "account_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-          "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+          "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
           "cache_creation": {
             "ephemeral_1h_input_tokens": 0,
             "ephemeral_5m_input_tokens": 0
@@ -457,7 +459,7 @@ curl https://api.anthropic.com/v1/organizations/usage_report/messages \
           "service_tier": "standard",
           "speed": "standard",
           "uncached_input_tokens": 1500,
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"

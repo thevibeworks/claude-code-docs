@@ -366,7 +366,6 @@ Read this section to the end. Then, work through [Migrating to Claude Fable 5.2 
 The Claude Opus 5 section applies to code on Claude Opus 4.8 because the two models share these traits:
 
 * **Request parameters:** Both accept `thinking: {type: "disabled"}`, forced tool choice, and the `computer_20251124` tool.
-* **Fast mode:** Both support fast mode, which is [deprecated on Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability).
 * **Text between tool calls:** Both return the text between tool calls as `text` blocks.
 * **Data retention:** Both are available under legacy zero data retention (Legacy ZDR) arrangements.
 * **Pricing:** Both cost $5 USD per million input tokens and $25 USD per million output tokens. Prompt cache reads cost $0.50 USD per million tokens.
@@ -383,6 +382,13 @@ The rest of this section covers what else changes when you move from Claude Opus
 
 4. **Advice from the advisor tool comes back encrypted:** With the [advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), which is in beta, a Claude Opus 4.8 executor can pair with an advisor that returns its advice as plaintext, such as Claude Opus 4.8. The only advisors a Claude Fable 5.2 executor accepts, Claude Fable 5.2 and Claude Mythos 5.2, return the advice encrypted, as an `advisor_redacted_result` block, so your client can’t read its text. If your code reads the advice text, remove that dependency. See [Result variants](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#result-variants).
 
+5. **Fast mode is available:** Claude Fable 5.2 supports [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) in Messages API requests. Fast mode is not available on Claude Opus 4.8, where requests with `speed: "fast"` return an error. What you do depends on whether your requests set `speed: "fast"`:
+
+   * **Without `speed: "fast"`:** Change nothing. Fast mode is opt-in.
+   * **With `speed: "fast"`:** On Claude Fable 5.2, these requests can run in fast mode at [fast mode prices](https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing). If you don’t want fast mode, remove `speed`. If you do, follow the fast mode item under [What changes from Claude Opus 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#what-changes-from-claude-opus-5), which says what to send on each platform.
+
+   Leave `speed` out of any request that you still send to Claude Opus 4.8, such as a retry.
+
 If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opus 5.5 guide’s migration checklist. Start at the group [Claude Opus 4.7 or earlier](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migration-checklist-from-claude-opus-47) and apply each group after it in turn, up to and including the one that names your model. These groups cover request changes made before Claude Opus 4.8, such as removed sampling parameters and beta headers. Apply that checklist’s fast mode item only if [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek), structured outputs aren’t available for Claude Fable 5.2, so don’t apply the `output_config.format` item there. Remove `output_format` from your requests instead, and validate the JSON in your code.
 
 ### Migration checklist
@@ -393,5 +399,6 @@ If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opu
 * Review prompts near the caching minimum: prompts of 512 tokens or more can create cache entries.
 * If your organization has a Priority Tier commitment, plan capacity separately.
 * If you use the advisor tool and your code reads the advice text, remove that dependency: the advice arrives as an encrypted `advisor_redacted_result` block.
+* If your requests set `speed: "fast"`, remove `speed`. To use fast mode on Claude Fable 5.2 instead, follow the fast mode item under [What changes from Claude Opus 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#what-changes-from-claude-opus-5).
 * Run a fresh effort sweep on your own evals rather than carrying over a setting tuned for Claude Opus 4.8.
 * On Claude Opus 4.7 or earlier, also apply the Claude Opus 5.5 guide’s checklist groups for your model. Leave out the fast mode item unless [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek), also leave out the `output_config.format` item and remove `output_format` from your requests.

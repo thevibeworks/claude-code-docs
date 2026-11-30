@@ -100,7 +100,7 @@ You need the latest version of the `ant` CLI. To check yours, compare the output
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.14.0
+    VERSION=2.14.1
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

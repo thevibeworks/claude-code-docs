@@ -129,6 +129,8 @@ Upload File
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -431,6 +433,8 @@ List Files
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -716,6 +720,8 @@ Download File
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -920,6 +926,8 @@ Get File Metadata
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -1198,6 +1206,8 @@ Delete File
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 

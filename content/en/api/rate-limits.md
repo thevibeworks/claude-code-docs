@@ -139,7 +139,7 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some ro
     | Claude Opus 4.x<sup>2</sup> | 1,000 | 2,000,000 | 400,000 |
     | Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
     | Claude Sonnet 5 | 1,000 | 2,000,000 | 400,000 |
-    | Claude Sonnet 4.x<sup>3</sup> | 1,000 | 2,000,000 | 400,000 |
+    | Claude Sonnet 4.6 | 1,000 | 2,000,000 | 400,000 |
     | Claude Haiku 5.5 | 4,000 | 2,000,000 | 400,000 |
     | Claude Haiku 4.5 | 1,000 | 2,000,000 | 400,000 |
   </Tab>
@@ -154,7 +154,7 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some ro
     | Claude Opus 4.x<sup>2</sup> | 5,000 | 5,000,000 | 1,000,000 |
     | Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
     | Claude Sonnet 5 | 5,000 | 5,000,000 | 1,000,000 |
-    | Claude Sonnet 4.x<sup>3</sup> | 5,000 | 5,000,000 | 1,000,000 |
+    | Claude Sonnet 4.6 | 5,000 | 5,000,000 | 1,000,000 |
     | Claude Haiku 5.5 | 10,000 | 5,000,000 | 1,000,000 |
     | Claude Haiku 4.5 | 5,000 | 5,000,000 | 1,000,000 |
   </Tab>
@@ -169,7 +169,7 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some ro
     | Claude Opus 4.x<sup>2</sup> | 10,000 | 10,000,000 | 2,000,000 |
     | Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
     | Claude Sonnet 5 | 10,000 | 10,000,000 | 2,000,000 |
-    | Claude Sonnet 4.x<sup>3</sup> | 10,000 | 10,000,000 | 2,000,000 |
+    | Claude Sonnet 4.6 | 10,000 | 10,000,000 | 2,000,000 |
     | Claude Haiku 5.5 | 13,000 | 10,000,000 | 2,000,000 |
     | Claude Haiku 4.5 | 10,000 | 10,000,000 | 2,000,000 |
   </Tab>
@@ -182,8 +182,6 @@ Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some ro
 *<sup>1 Fable rate limit is a total limit that applies to combined traffic across Claude Fable 5.1 and Claude Fable 5. Claude Fable 5.2 has a separate rate limit and is not part of this combined bucket. Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5 share a separate combined limit.</sup>*
 
 *<sup>2 Opus rate limit is a total limit that applies to combined traffic across Claude Opus 4.8, Opus 4.7, Opus 4.6, and Opus 4.5. Claude Opus 4.5 is deprecated on the Claude API. For other platforms, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations). Claude Opus 5.5 and Claude Opus 5 each have a separate rate limit and are not part of this combined bucket.</sup>*
-
-*<sup>3 Sonnet 4.x rate limit is a total limit that applies to combined traffic across Sonnet 4.6 and Sonnet 4.5. Claude Sonnet 4.5 is deprecated on the Claude API. For other platforms, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations). Claude Sonnet 5.5 and Claude Sonnet 5 each have a separate rate limit and are not part of this combined bucket.</sup>*
 
 ### Ramp limits
 
@@ -248,7 +246,7 @@ The Message Batches API has its own set of rate limits, which are shared across 
 
 ### Fast mode rate limits
 
-When you use [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) with `speed: "fast"`, dedicated rate limits apply. These limits are separate from standard rate limits. They apply to Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. They also apply to Claude Opus 4.8, where fast mode is deprecated. Fast mode is in research preview for Claude Opus 5.
+When you use [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) with `speed: "fast"`, dedicated rate limits apply. These limits are separate from standard rate limits. They apply to Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale tiers. You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
 

@@ -177,6 +177,12 @@ Cowork, the connection test, and session titles don't go through the launcher. T
 A session doesn't start if Claude Desktop can't use the launcher you named. For example:
 
 * **The launcher file or value**: the file is missing or isn't executable, or the value doesn't follow Claude Code's [launcher value format](https://code.claude.com/docs/en/corporate-launcher#format-of-the-launcher-value).
+* **The version that the launcher runs**: Claude Desktop passes the launcher the path of the Claude Code engine. Have the launcher run the engine at that path, as the [launcher contract](https://code.claude.com/docs/en/corporate-launcher#the-launcher-contract) says, and not another copy of Claude Code. If the launcher runs a different version, Claude Desktop shows a card, such as one of these:
+
+  * **A version that starts**: Claude Desktop stops that process and shows the card `Your organization's launcher started a different Claude Code version`. The card's details name the version that Claude Desktop requires.
+  * **A much older version**: that version can exit at once because it doesn't know an option that Claude Desktop passes. Claude Desktop then shows the card `Your organization's launcher didn't start Claude Code`.
+
+  Sending another message brings the same card. Over SSH, the card's title also names the host.
 * **The `--version` run on an SSH host**: Claude Desktop's [remote server](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#how-a-remote-session-works) on the host runs the launcher with the Claude Code engine's path and `--version`. It does so, with a time limit, when Claude Desktop places the engine on the host or checks the one that is there. Have the launcher run that path with `--version` and exit with Claude Code's status. Claude Desktop passes this run none of the variables that it sets for a session, such as `ANTHROPIC_BASE_URL`, so the launcher must not fail this run because they are missing. If the run doesn't end with status 0 within the limit, the session doesn't start. If the run failed before the limit, Claude Desktop shows the card `Your organization's launcher on <host> didn't start Claude Code during setup`.
 
 #### Devices that skip the corporate launcher

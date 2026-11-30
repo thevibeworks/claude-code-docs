@@ -90,7 +90,7 @@ ant beta:agents retrieve --agent-id bogus \
 ```
 
 ```text Output wrap
-GET "https://api.anthropic.com/v1/agents/bogus?beta=true": 404 Not Found
+GET "https://api.anthropic.com/v1/agents/bogus": 404 Not Found
 Agent not found.
 ```
 

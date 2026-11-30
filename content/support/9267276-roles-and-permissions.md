@@ -30,20 +30,22 @@ To learn more, refer to the following articles:
 
 ## Chat controls
 
-|                         | User | Admin | Owner | Primary Owner |
-| ----------------------- | ---- | ----- | ----- | ------------- |
-| Create and modify chats | ✅    | ✅     | ✅     | ✅             |
-| Use projects            | ✅    | ✅     | ✅     | ✅             |
+|                                                        | User | Admin | Owner | Primary Owner |
+| ------------------------------------------------------ | ---- | ----- | ----- | ------------- |
+| Create and modify chats                                | ✅    | ✅     | ✅     | ✅             |
+| Use projects                                           | ✅    | ✅     | ✅     | ✅             |
+| Use the new version of projects (beta), when turned on | ✅    | ✅     | ✅     | ✅             |
 
 ## Features and integrations
 
-|                            | User | Admin | Owner | Primary Owner |
-| -------------------------- | ---- | ----- | ----- | ------------- |
-| Enable native integrations |      |       | ✅     | ✅             |
-| Enable custom integrations |      |       | ✅     | ✅             |
-| Enable capabilities        |      |       | ✅     | ✅             |
-| Enable public projects     |      |       | ✅     | ✅             |
-| Enable project sharing     |      |       | ✅     | ✅             |
+|                                            | User | Admin | Owner | Primary Owner |
+| ------------------------------------------ | ---- | ----- | ----- | ------------- |
+| Enable native integrations                 |      |       | ✅     | ✅             |
+| Enable custom integrations                 |      |       | ✅     | ✅             |
+| Enable capabilities                        |      |       | ✅     | ✅             |
+| Enable public projects                     |      |       | ✅     | ✅             |
+| Enable project sharing                     |      |       | ✅     | ✅             |
+| Turn on the new version of projects (beta) |      |       | ✅     | ✅             |
 
 ## Membership management
 

@@ -45,6 +45,7 @@ How far a lock reaches depends on where you set it:
 
 * **On the tenant Config page**, the lock reaches everyone in the tenant. The setting becomes read-only for every organization and at both group levels.
 * **On a tenant-wide group setting**, the lock reaches the people that group's settings apply to. They get the locked value even if their organization has set a different one, and organizations cannot set their own value for that group while the lock is in place. Other people in those organizations are not affected.
+* **On an organization group setting**, the lock reaches the people that group's settings apply to. Only the [**Allowed connectors**](https://claude.com/docs/government/config/settings.md#member-added-connectors), **Approved plugin sources**, and **Blocked plugin sources** lists can be locked there.
 
 A group lock does not keep anyone on that group's settings. If someone in the group also belongs to a higher-priority group that has any configuration, that group's settings apply to them instead and the lock does not, as described under [When someone belongs to more than one group](#when-someone-belongs-to-more-than-one-group).
 

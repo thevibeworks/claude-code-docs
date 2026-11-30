@@ -328,7 +328,7 @@ To make plan mode the default for a project's terminal sessions, set `defaultMod
 
 Auto mode lets Claude execute without routine permission prompts. A separate classifier model reviews actions before they run and blocks the ones it [judges risky](#what-the-classifier-blocks-by-default). It looks for actions that go beyond your request, target unrecognized infrastructure, or follow hostile content Claude read.
 
-With Claude Code v2.1.283 or later, auto mode is the [built-in starting permission mode](#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions on every plan and provider. On earlier versions, it's the built-in starting permission mode only on Pro, Max, Ultra, and Team plans.
+With Claude Code v2.1.283 or later, auto mode is the [built-in starting permission mode](#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions on every plan and provider.
 
 By default, the classifier doesn't review recognized `rm` and `rmdir` critical-path removals, such as `rm -rf /` or `rm -rf ~`. [Critical paths](#critical-paths) covers what happens to them in each permission mode.
 
@@ -572,6 +572,15 @@ The thresholds of 3 blocks in a row and 20 blocks total are not configurable. Th
 A [non-interactive](https://code.claude.com/docs/en/headless.md) `-p` run without a [`--permission-prompt-tool`](https://code.claude.com/docs/en/cli-reference#cli-flags) has no prompt to fall back to. When repeated blocks reach a threshold, the action doesn't run and Claude keeps working. Claude Code doesn't stop the run.
 
 Repeated blocks usually mean the classifier is missing context about your infrastructure. Use `/feedback` to report false positives, or have an administrator [configure trusted infrastructure](https://code.claude.com/docs/en/auto-mode-config.md).
+
+#### Countdown after three blocks in a row
+
+If you see `Claude Code will automatically block this request` after three blocks in a row, you have two minutes to answer.
+
+* **To keep the prompt waiting**: press the Up or Down arrow key
+* **If the time runs out**: Claude Code blocks the action and Claude keeps working. To let Claude retry, [approve the action](https://code.claude.com/docs/en/auto-mode-config.md#review-denials) on the **Recently blocked** tab in `/permissions`. Outside [Code Mode](https://code.claude.com/docs/en/code-mode.md), the next prompt in that run of blocks waits until you answer
+
+In terminal sessions with the countdown, blocks count as in a row even when Claude reads files or runs a command your allow rules cover in between.
 
 ### How auto mode evaluates actions
 

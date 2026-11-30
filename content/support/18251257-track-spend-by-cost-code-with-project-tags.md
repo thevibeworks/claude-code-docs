@@ -33,11 +33,12 @@ An owner creates the tag and its values, and anyone who can edit a project can s
 | Chat in a project                                   | Yes                                                                                                                                              |
 | The unified chat and Cowork experience in a project | Yes                                                                                                                                              |
 | Cowork task on your computer                        | Yes. Update to Claude Desktop 3.6556.1 or later and pick one project for the task.                                                               |
+| The new version of projects (beta)                  | Yes, with limits                                                                                                                                 |
 | Claude Code in your terminal or on desktop          | Yes, after you **[set the project for Claude Code](#h_7e7b25dba6)**. Requires Claude Code 2.1.305 or later, or Claude Desktop 3.6556.1 or later. |
 
 Project tags don't apply to:
 
-- Claude Code on the web
+- Claude Code on the web, except in projects on the new version
 
 - Claude for Office
 
@@ -97,7 +98,7 @@ Anyone with "Can edit" access can add a tag to a project:
 
 Claude Code doesn't have a project picker, so users set the project in a settings file. If no project is set, Claude Code usage isn't tagged and there's no warning, so let your users know.
 
-1. Open the project in Claude and copy its ID, which is the last part of the URL: claude.ai/project/**this-part**.
+1. Open the project in Claude and copy the ID that follows /project/ in its URL, stopping at any question mark.
 
 2. Open `.claude/settings.json` in a repository, or `~/.claude/settings.json` to apply it across repositories.
 
@@ -188,6 +189,8 @@ Header: anthropic-beta: analytics-usage-cost-2026-08-24
 - **Characters:** Values can be up to 256 characters and can include spaces and commas. Values that rely on invisible characters, like combined emoji or some Persian or Sinhala words, are rejected.
 
 - **Not included in this beta:** Tags on a single chat or session, splitting spend across tags, renaming tags or values, and spend limits by tag.
+
+- **The new version of projects:** Only the project’s creator can tag it. Upgrading a project copies its tags, but projects upgraded on or before November 30, 2026 may need them added again. They show as “Private project” in the **Spend by project** section of **Organization settings > Usage**. The Admin API and organizations that require trusted devices can’t tag them yet.
 
 ## Frequently asked questions
 

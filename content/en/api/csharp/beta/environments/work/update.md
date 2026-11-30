@@ -125,6 +125,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`

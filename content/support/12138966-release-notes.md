@@ -2,6 +2,12 @@
 
 ## November 2026
 
+### November 30, 2026
+
+**Projects (beta) for Team and Enterprise plans**
+
+The new version of projects is now in beta on Team and Enterprise plans. Users can hand Claude a stream of related work in one conversation, and an owner turns it on in Organization settings. For eligible Team organizations, it starts turning on by default December 9 unless an owner selects "Keep disabled." For more information, see **[Turn on the new version of projects for your Team or Enterprise organization](https://support.claude.com/en/articles/18672918)**.
+
 ### November 24, 2026
 
 **Monthly recap is out of beta**

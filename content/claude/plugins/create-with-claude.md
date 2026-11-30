@@ -6,9 +6,9 @@
 
 > Make a plugin for your own workflow from claude.ai or the desktop app without writing files: choose Create with Claude and answer Claude's questions.
 
-A [plugin](https://claude.com/docs/plugins/overview.md) packages skills, commands, and connectors. You can make one for yourself in claude.ai or the Claude desktop app without writing files: from [**Customize > Plugins**](https://claude.ai/customize/plugins), select **Add > Create with Claude**, describe what you need, and save the plugin Claude produces to your account.
+A [plugin](https://claude.com/docs/plugins/overview.md) packages skills, commands, and connectors. You can make one for yourself in claude.ai or the Claude desktop app without writing files: from [your plugins](https://claude.ai/customize/plugins/yours), select **Add > Create with Claude**, describe what you need, and save the plugin Claude produces to your account.
 
-A plugin you create this way is for you. It lives on your account, and on a Team or Enterprise plan you can [share it](https://claude.com/docs/plugins/share.md) with specific people or your whole organization from its page in Customize. It isn't a directory listing; if you later want that, see [Submit a plugin you created with Claude](#submit-a-plugin-you-created-with-claude) at the end of this page.
+A plugin you create this way is for you. It lives on your account, and on a Team or Enterprise plan you can [share it](https://claude.com/docs/plugins/share.md) with specific people or your whole organization from its page. It isn't a directory listing; if you later want that, see [Submit a plugin you created with Claude](#submit-a-plugin-you-created-with-claude) at the end of this page.
 
 > [!NOTE]
 >
@@ -19,7 +19,7 @@ To begin, [start a new plugin from the Add menu](#start-from-the-add-menu), [des
 
 ## Create the plugin with Claude's help
 
-When you create a plugin with Claude, you start a conversation from the **Add** menu on [**Customize > Plugins**](https://claude.ai/customize/plugins), describe the task you want the plugin to handle, and save the plugin that Claude produces.
+When you create a plugin with Claude, you start a conversation from the **Add** menu on [your plugins](https://claude.ai/customize/plugins/yours), describe the task you want the plugin to handle, and save the plugin that Claude produces.
 
 ### Start from the Add menu
 
@@ -27,7 +27,7 @@ To start a new plugin:
 
 **1. Open the Add menu**
 
-Go to [**Customize > Plugins**](https://claude.ai/customize/plugins) in claude.ai or the desktop app and select **Add**.
+In claude.ai, go to [your plugins](https://claude.ai/customize/plugins/yours). In the desktop app, select **Customize** in the sidebar, then **Plugins**, or select **Plugins** if the sidebar shows that instead. Then select **Add**.
 
 **2. Choose how to create it**
 
@@ -52,7 +52,7 @@ Answer Claude's follow-up questions, such as which of your connectors the plugin
 
 **3. Save the plugin Claude assembles**
 
-Claude writes the skills and commands, includes the connectors you chose, and shows the result as a file card in the conversation. Select **Save plugin** on that card to add it to your account. It's then listed under **Customize > Plugins**, on the **Yours** view.
+Claude writes the skills and commands, includes the connectors you chose, and shows the result as a file card in the conversation. Select **Save plugin** on that card to add it to your account. It's then listed in [your plugins](https://claude.ai/customize/plugins/yours).
 
 ### Review what Claude made
 
@@ -60,7 +60,7 @@ Check the plugin before you rely on it:
 
 **1. Open the plugin**
 
-Open **Customize > Plugins** and select the new plugin.
+Go to [your plugins](https://claude.ai/customize/plugins/yours) and select the new plugin.
 
 **2. Read what it contains**
 
@@ -78,10 +78,10 @@ Start a chat, or a Cowork task in the desktop app, with the kind of request the 
 
 The plugin is on your account for the organization you created it in, so it's available in your chats, in Cowork, and in Claude Code as a synced plugin.
 
-Open the plugin from **Customize > Plugins** to disable or remove it:
+Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours) to disable or remove it:
 
-* **Disable it**: turn off the plugin's toggle
-* **Remove it**: open its menu and select **Remove** to delete it from your account
+* **Disable it**: turn off the plugin's toggle, or select **Disable** in its menu, whichever the page shows
+* **Remove it**: open its menu and select **Remove** or **Delete**, whichever the menu shows, to delete it from your account
 
 To give the plugin to other people in your organization, see [Share a plugin with teammates](https://claude.com/docs/plugins/share.md). It covers sharing with specific people and publishing to your organization's library, both on Team and Enterprise plans.
 

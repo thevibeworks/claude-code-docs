@@ -284,7 +284,7 @@ After you upload, confirm that Claude loads the skill when it should:
 
 **1. Turn the skill on**
 
-Go to [**Customize > Skills**](https://claude.ai/customize/skills) in claude.ai or the desktop app and turn the skill on.
+In claude.ai, go to [your skills](https://claude.ai/customize/skills/yours). In the desktop app, select **Customize** in the sidebar, then **Skills**, or select **Plugins** if the sidebar shows that instead. Then turn the skill on.
 
 **2. Try prompts that should trigger it**
 
@@ -296,7 +296,7 @@ Iterate on the description if Claude isn't using it when expected.
 
 ### Measure whether the skill improves the output
 
-Trying a few prompts tells you the skill loads, not whether Claude's answers are better with it. To check that, use [`skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator), a skill from Anthropic that runs your skill on test prompts you agree on, shows you the results, and helps you revise it. On claude.ai, turn it on under [**Customize > Skills**](https://claude.ai/customize/skills), where it's listed as from Anthropic, then ask Claude to evaluate your skill.
+Trying a few prompts tells you the skill loads, not whether Claude's answers are better with it. To check that, use [`skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator), a skill from Anthropic that runs your skill on test prompts you agree on, shows you the results, and helps you revise it. On claude.ai, check that skill-creator is turned on in [your skills](https://claude.ai/customize/skills/yours), then ask Claude to evaluate your skill.
 
 `skill-creator` does more in Cowork and Claude Code than in chat:
 
@@ -332,7 +332,7 @@ Copy a skill's structure rather than its contents: keep the folder layout and fr
 
 After your skill works, you can give it to other people on its own or as part of a plugin. People you share it with should be able to read what it does, so keep the instructions and scripts plain enough to review.
 
-* **Share or publish one skill**: on Team and Enterprise plans, open the skill from **Customize > Skills** and use the same **Share** and **Publish to org** controls that a plugin has. They work the way [sharing a plugin with specific people](https://claude.com/docs/plugins/share.md#share-a-plugin-with-specific-people) and [publishing a plugin to your organization](https://claude.com/docs/plugins/share.md#publish-a-plugin-to-your-organization) describe
+* **Share or publish one skill**: on Team and Enterprise plans, open the skill from [your skills](https://claude.ai/customize/skills/yours) and use the same **Share** and **Publish to org** controls that a plugin has. They work the way [sharing a plugin with specific people](https://claude.com/docs/plugins/share.md#share-a-plugin-with-specific-people) and [publishing a plugin to your organization](https://claude.com/docs/plugins/share.md#publish-a-plugin-to-your-organization) describe
 * **Package skills and connectors together**: when you want several skills, or a skill plus the connector it uses, installed together, [build a plugin](https://claude.com/docs/plugins/build.md) that contains them
 
 ## Next steps

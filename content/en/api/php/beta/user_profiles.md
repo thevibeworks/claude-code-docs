@@ -973,3 +973,226 @@ var_dump($betaUserProfileActionURL);
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
 ```
+
+## User Profiles › Providers › Google › Data Controls
+
+### Get Google-Managed Data Controls
+
+`$client->beta->userProfiles->providers->google->dataControls->retrieve(string userProfileID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaGoogleManagedDataControls`
+
+**GET** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+#### Parameters
+
+- `userProfileID: string` (path parameter)
+
+  The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`).
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+- `workspaceID?: optional string` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  - `"google_managed_data_controls" type`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `string bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCMEKControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+  - `\Datetime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+  - `string userProfileID`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaGoogleManagedDataControls = $client
+  ->beta
+  ->userProfiles
+  ->providers
+  ->google
+  ->dataControls
+  ->retrieve(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaGoogleManagedDataControls);
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+### Update Google-Managed Data Controls
+
+`$client->beta->userProfiles->providers->google->dataControls->update(string userProfileID, ?BetaGoogleManagedCMEKControlParams cmek, ?BetaGoogleManagedStorageControlParams storage, ?list<AnthropicBeta> betas, ?string workspaceID): BetaGoogleManagedDataControls`
+
+**POST** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+#### Parameters
+
+- `userProfileID: string` (path parameter)
+
+  The ID of the user profile whose Google-managed data controls to update (`uprof_...`).
+
+- `cmek?: optional BetaGoogleManagedCMEKControlParams`
+
+  The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+- `storage?: optional BetaGoogleManagedStorageControlParams`
+
+  The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+- `workspaceID?: optional string` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  - `"google_managed_data_controls" type`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `string bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCMEKControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+  - `\Datetime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+  - `string userProfileID`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaGoogleManagedDataControls = $client
+  ->beta
+  ->userProfiles
+  ->providers
+  ->google
+  ->dataControls
+  ->update(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  cmek: [
+    'type' => 'enabled',
+    'externalKeyIDs' => ['us' => 'ekey_01SDCCSbTxrXDpWc1phhtcfK'],
+  ],
+  storage: ['type' => 'disabled'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaGoogleManagedDataControls);
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```

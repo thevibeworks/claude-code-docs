@@ -76,7 +76,7 @@ Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflect
 
 Claude builds your recap from your recent chats, your Claude Code sessions, and Cowork tasks in the cloud. A line on the page says which of these your recap used. For example, "Based on your Claude chats, cloud Claude Code sessions, and cloud Cowork tasks, not sessions or tasks that run only on your computer."
 
-Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page, with memory on or off.
+Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings.
 
 Your chats on all your devices are included.
 
@@ -118,7 +118,9 @@ People bring all kinds of things to Claude, and some conversations touch on diff
 
 ## Delete your stored recaps
 
-Your recaps are stored until you delete them, a chat or session they used is deleted, or you delete your account. A new recap can also replace or remove the one for the same months. In some cases, a recap can stay stored for longer. Recaps of earlier months can be found in your data export. To delete them, select "Delete stored reflections," or delete an underlying chat or session, or your account.
+Your recaps are stored until you delete them, a chat or session they used is deleted, or you delete your account. From December 7, 2026, we may delete recaps of earlier months that the Reflect page no longer offers. To keep them, export your data before then.
+
+A new recap can also replace or remove the one for the same months. In some cases, a recap can stay stored for longer. Recaps of earlier months can be found in your data export until we delete them. To delete them, select "Delete stored reflections," or delete an underlying chat or session, or your account.
 
 To remove them, open your recap, and select "Delete stored reflections," the last thing on the page, then select "Delete." This removes the stored recaps of the account you're using, for all periods, on all your devices, and can't be undone. In some cases, a recap can stay stored for longer. Learn more about **[our data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
@@ -132,7 +134,7 @@ Your recap is available by default for eligible accounts where memory is on.
 
 You can disable it by turning **Generate memory from chats** off in **Settings > Your Claude** (or Settings > Memory in the older Settings layout). There is no dedicated toggle for the recap, so if the memory setting is on, the recap will also be enabled. Even with memory enabled, your recap is only generated when you open it (**Settings > Wellbeing**, then "View" under **Reflect**, or the **Settings > Reflect** page in the older Settings layout); if you don't open it, Claude won't create a recap for you.
 
-Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page, with memory on or off.
+Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings.
 
 Turning the recap off doesn't affect your chat history or any break reminders or quiet hours you've already set in **Settings > Wellbeing** (or **Settings > Time and focus** in the older Settings layout). We still record the time you have Claude open.
 
@@ -148,7 +150,7 @@ Viewing your recap doesn’t count toward your usage limits. If you start a conv
 
 Check that you're on a Free, Pro, Max, or Ultra plan. The recap isn't available on Team or Enterprise plans.
 ​
-On iOS and Android, update the app to its newest version. On iPhone and iPad, it needs iOS 26 or later for now. The monthly recap isn't on every account yet, so accounts on the same plan may not all see it. On the web and Claude Desktop, in the updated Settings layout, your recap is under **Settings > Wellbeing**.
+On iOS and Android, update the app to its newest version. The monthly recap isn't on every account yet, so accounts on the same plan may not all see it. On the web and Claude Desktop, in the updated Settings layout, your recap is under **Settings > Wellbeing**.
 
 ### Why does a percentage or stat look off?
 
@@ -160,6 +162,6 @@ Your recap reads sessions and tasks that run in the cloud. If you ran many, only
 
 ### Is my recap in my data export?
 
-Your saved recaps are included, even those that the Reflect page doesn't show, for example with memory off, or from earlier months. Recaps that you deleted aren't. Nor is any other recap that the app hides, for example because a chat, session, or task that it used was deleted, or a newer recap for the same months replaced it. In some cases, a recap of a deleted chat, session, or task can stay stored for longer, and may appear in your data export until it's removed.
+Your saved recaps are included, even those that the Reflect page doesn't show, for example with memory off or, until we delete them, from earlier months. Recaps that you deleted aren't. Nor is any other recap that the app hides, for example because a chat, session, or task that it used was deleted, or a newer recap for the same months replaced it. In some cases, a recap of a deleted chat, session, or task can stay stored for longer, and may appear in your data export until it's removed.
 
 Data exports don't include the record of the time you have Claude open, the list of chats that a recap used, or your break reminder and quiet hours settings. You can export your data on the web or Claude Desktop.

@@ -730,7 +730,7 @@ restricted to a single organization.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 64 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 67 more`
 
       - `"access_transparency_enabled"`
 
@@ -740,7 +740,13 @@ restricted to a single organization.
 
       - `"api_zero_data_retention_enabled"`
 
+      - `"artifact_app_full_access_enabled"`
+
+      - `"artifact_app_permissions_enabled"`
+
       - `"artifact_connectors_enabled"`
+
+      - `"artifact_install_as_app_enabled"`
 
       - `"ask_your_org_enabled"`
 

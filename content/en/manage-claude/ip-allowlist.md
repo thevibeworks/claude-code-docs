@@ -59,7 +59,14 @@ On the web and in the desktop apps, blocked users see a page titled **Your curre
 ## Limitations
 
 * **Claude Platform:** The allowlist covers requests to the [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) endpoints, not the agents themselves. It doesn’t apply to any networking in the Claude Managed Agents runtime. The allowlist doesn’t apply to [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview), or [Claude in Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry).
-* **Claude Enterprise:** Claude Design, Claude in Slack, and Claude Academy aren’t covered. If Claude is working on a task in a chat when a user is blocked, the task can continue for up to 24 hours. The user can’t open or control that chat from outside the list.
+
+* **Claude Enterprise:** The allowlist has these limits:
+
+  * Claude Design, Claude in Slack, and Claude Academy aren’t covered.
+  * If Claude is working on a task in a chat when a user is blocked, the task can continue for up to 24 hours. The user can’t open or control that chat from outside the list.
+  * A blocked user’s cloud scheduled tasks keep starting runs on schedule or on GitHub events, with no time limit. This applies to scheduled tasks in Cowork and in the unified Claude experience, and to [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines). The user can’t open or change these scheduled tasks in the Claude apps from outside the list.
+  * To stop new runs for one user, remove the user from the organization, or take away any custom roles that give them the scheduled tasks permission. To stop new runs for every member, an owner can turn off the **Scheduled tasks** setting under **Remote sessions** in [claude.ai > Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities). Scheduled tasks that belong to Claude in Slack can keep running.
+
 * **Key lifetime:** The allowlist limits where a key works, but not for how long. In a Claude Platform organization, set a short [key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration) or move to [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation), which uses short-lived tokens instead of keys. This is safer than allowlisting alone. In a Claude Enterprise organization, an Enterprise Admin API key doesn’t expire.
 
 ## Turn on the allowlist

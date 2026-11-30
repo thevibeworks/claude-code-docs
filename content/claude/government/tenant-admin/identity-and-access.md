@@ -27,7 +27,7 @@ Domains that Anthropic registered on your behalf during onboarding are already v
 
 > [!WARNING]
 >
-> Verify the domain of your own email address first, if your agency owns it. Once your tenant has a verified domain, you can't start sign-in or get the [emailed sign-in link](#emailed-sign-in-link) by entering an address on an unverified domain.
+> Verify the domain of your own email address first, or you can lose access. If your agency doesn't own that domain, contact your Anthropic representative before you verify any domain.
 
 * **Verification delay.** DNS changes take time to propagate, so try again shortly if verification does not succeed on the first attempt.
 * **After verification.** Keep the DNS TXT record in place while you are using Claude for Government.
@@ -36,7 +36,7 @@ Domains that Anthropic registered on your behalf during onboarding are already v
 
 ## Single sign-on
 
-Members sign in through your agency's identity provider (for example, Microsoft Entra, Okta, or ADFS), which needs to support SAML 2.0 or OpenID Connect (OIDC). You need at least one [verified domain](#domains) before you can connect single sign-on.
+Members sign in through your agency's identity provider (for example, Microsoft Entra, Okta, or ADFS), which needs to support SAML 2.0 or OpenID Connect (OIDC). To connect single sign-on, you need a [verified domain](#domains) and a tenant administrator whose email address is at one. If you have no such administrator, [add one by email address](https://claude.com/docs/government/tenant-admin/admins.md#adding-a-tenant-administrator) and have them sign in before you connect.
 
 You register Claude for Government as an application in your identity provider, then enter your provider's connection details here. Once connected, sign-ins are redirected to your provider. A second sign-in from the same browser within a few minutes, such as connecting Claude Desktop right after signing in on the web, may not be redirected again.
 
@@ -85,7 +85,7 @@ People start sign-in from a Claude app, such as Claude Desktop (**Sign in with y
 
 There is no local break-glass account or stored password. Primary Owners and [tenant administrators](https://claude.com/docs/government/tenant-admin/admins.md) can sign in to the web portal without single sign-on, whether or not it is connected: they request a single-use link with **Email me a sign-in link** on the web portal's sign-in page.
 
-Until your tenant has a verified domain, only tenant administrators can get a link. Once it has one, a link is sent only to an active Primary Owner or tenant administrator whose address is exactly on one of your tenant's [verified domains](#domains). One person can get at most five links an hour. The page that follows reads the same whether or not a link is sent.
+Until your tenant has a verified domain, only tenant administrators can get a link. Once it has one, request the link with an address on one of your tenant's [verified domains](#domains). The **Check your email** page appears whether or not a link is sent.
 
 ## SCIM provisioning
 
@@ -132,7 +132,7 @@ Video: Organizations, seats, and routing rules (1 min 37 s). Narrated with an AI
 
 A **routing rule** is an instruction of the form "if a person matches this condition, place them in this organization." A new person whom no routing rule matches is refused: there is no default organization and no fallback. To send people to an organization by group, use a [provisioning rule](#provisioning-rules-scim) rather than the identity provider group rule shown in the video. Before you remove or reorder a sign-in rule, read [When rules move people](#when-rules-move-people).
 
-Before any rule runs, the sign-in flow first checks that the person's email domain is one of your tenant's [**verified domains**](#domains). An address outside your verified domains never reaches your tenant at all, regardless of what rules you've written.
+Sign-in also refuses a new person whose email domain isn't one of your tenant's [**verified domains**](#domains).
 
 A person can arrive by signing in or through your directory, and each way has its own rule list:
 
@@ -159,7 +159,7 @@ The console shows this section once SCIM is connected. Provisioning rules match 
 
 Provisioning rules work the same way as sign-in rules: they're an ordered list, the first match wins, and only one rule can exist per group. Adding, reordering, or removing provisioning rules can move already-placed users.
 
-A provisioning rule doesn't place an account that is in no organization. Your tenant's first administrator starts that way, able to use the admin portal but not Claude. A [sign-in rule](#sign-in-rules) for their email domain does place them, but it applies to everyone on that domain who signs in while it exists. A person with no account gets one in the rule's organization. A member of another organization whom your directory doesn't manage [moves to it](#when-rules-move-people). Removing the rule undoes neither. So add the rule, have the administrator sign out and back in, then remove it. Or contact Anthropic to place them.
+A provisioning rule doesn't place an account that is in no organization. Your tenant's first administrator starts that way, able to use the admin portal but not Claude, and so does one [added by email address](https://claude.com/docs/government/tenant-admin/admins.md#adding-a-tenant-administrator). A [sign-in rule](#sign-in-rules) for their email domain does place them, but it applies to everyone on that domain who signs in while it exists. A person with no account gets one in the rule's organization. A member of another organization whom your directory doesn't manage [moves to it](#when-rules-move-people). Removing the rule undoes neither. So add the rule, have the administrator sign out and back in, then remove it. Or contact Anthropic to place them.
 
 ### Add and remove rules
 

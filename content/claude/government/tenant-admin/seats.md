@@ -27,7 +27,7 @@ The save is rejected in cases such as these:
 
 To move seats between organizations on the same billing account, lower one and raise the other. If no seats remain in the pool, save the reduction first, then the increase.
 
-If an account says **Managed by** an organization's administrators, that organization's [Primary Owners](https://claude.com/docs/government/org-admin/users.md#understanding-roles) manage its seats.
+If an account shows **Managed by** and an organization's name in place of the number fields, that organization's [Primary Owners](https://claude.com/docs/government/org-admin/users.md#understanding-roles) manage the account's seats.
 
 ## How seats affect new users
 
