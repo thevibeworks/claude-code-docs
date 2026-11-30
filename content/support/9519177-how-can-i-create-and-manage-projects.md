@@ -2,13 +2,15 @@
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
 
+This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
+
 ## How to create a project
 
 1. Hover over the left side of your account and click “Projects,” or navigate directly to this section: **[claude.ai/projects](https://claude.ai/projects)**.
 
 2. Click "+ New Project" in the upper right corner.
 
-3. Give your project a name and description (note that Claude will not have access to these details).
+3. Give your project a name and description (note that Claude will not have access to these details). If you see **Project coordinator**, turn it off to create a classic project.
 
 4. If you are on a Team or Enterprise plan, choose the visibility settings:
 
@@ -48,7 +50,7 @@ You'll find the project knowledge base on the right side of your project's main 
 
 ## Share projects
 
-If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect.
+If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect. The new version of projects (beta) can't be shared.
 
 ### To share a project
 

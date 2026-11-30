@@ -66,7 +66,7 @@ Rules that match directory groups pushed over SCIM are managed on the full [Iden
 
 ### Seat tiers and Products steps
 
-Unless your tenant has more than one organization, the wizard includes the **Seat tiers** and **Products** steps. In a tenant with more than one organization, each organization's owner completes them in their own [organization setup wizard](https://claude.com/docs/government/org-admin/setup-wizard.md), which describes both. The optional **Products** step sets which Claude products your members can sign in to, such as Claude Desktop, Claude Code, and Claude for Microsoft 365.
+In a tenant with one active organization, the wizard includes the **Seat tiers** and **Products** steps. With more than one, each organization's owner completes them in their own [organization setup wizard](https://claude.com/docs/government/org-admin/setup-wizard.md), which describes both. The optional **Products** step sets which Claude products your members can sign in to, such as Claude Desktop, Claude Code, and Claude for Microsoft 365.
 
 Seat tiers set each person's spend limits. To [see or change your seat tiers](https://claude.com/docs/government/org-admin/seat-tiers.md) after setup, select **Switch to org view** in the page footer and go to **People > Tiers**.
 

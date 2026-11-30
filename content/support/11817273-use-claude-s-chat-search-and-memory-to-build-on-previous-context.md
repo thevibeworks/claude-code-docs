@@ -62,6 +62,16 @@ In addition to searching past chats, enabling Claude's memory feature adds sever
 
 Claude saves memory as a set of individual topics as you chat, rather than summarizing conversations after they end. Mention that a deadline moved, and your next conversation already knows. Claude saves on its own, and you can also tell Claude to "remember this" to save something directly.
 
+### How Claude reviews your memory
+
+From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note. It doesn't add new facts.
+
+Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** within 14 days.
+
+You can review and edit your memory any time in Settings. Pausing or resetting memory stops this, and the lines that are kept are usually deleted within a week.
+
+As with other deleted data, copies can remain in our systems for up to 30 more days, or longer where the law or our safety policies require.
+
 ### Project memory
 
 Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
@@ -182,7 +192,7 @@ Once Claude has used your linked accounts in Personal Finance in a chat, it's de
 
 - When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but you can delete individual memories while memory is on.
 
-- All memory data is included in data exports.
+- Your saved memory is included in data exports.
 
 - Enterprise data retention policies apply to chat search and incognito chats.
 

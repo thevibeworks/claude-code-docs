@@ -877,7 +877,7 @@ Authorization: Bearer <key>
 
 <Tabs exclude="shell:cURL">
   <Tab title="CLI">
-    If `--base-url` or `ANTHROPIC_BASE_URL` points `ant` at a proxy or gateway that reads `X-Api-Key`, change it to read the key from `Authorization`. `ant` has no flag or environment variable for adding a header of your own, so it can’t send `X-Api-Key`.
+    If `--base-url` or `ANTHROPIC_BASE_URL` points `ant` at a proxy or gateway that reads `X-Api-Key`, change it to read the key from `Authorization`. If you can’t change it, see [Custom headers](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#custom-headers).
   </Tab>
 
   <Tab title="Python">

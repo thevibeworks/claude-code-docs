@@ -173,7 +173,7 @@ A `claude_*_viewed` activity means a Claude app loaded content, not that a perso
 
 A missing `*_deleted` activity does not mean the content still exists. When your organization’s retention policy deletes a chat, project, or published artifact, the Activity Feed records no `claude_chat_deleted`, `claude_project_deleted`, or `claude_published_artifact_deleted` activity. An admin’s change to the policy is recorded as a `data_retention_periods` update in `claude_organization_settings_updated`.
 
-A `ccr_session_deleted` activity records the deletion of a session in the cloud. It can take hours or days to arrive after the Compliance API or your retention policy deletes the session’s chat. Its `created_at` is the time of the deletion, so to collect it, query older time windows again and deduplicate on `id`.
+A `ccr_session_deleted` activity records the deletion of a session in the cloud. It can take hours or days to arrive after the Compliance API or your retention policy deletes the session’s chat. Its `created_at` is the time of the deletion, so to collect it, query older time windows again and deduplicate on `id`. Sessions that are deleted because a user deleted a scheduled task get no such activity; see [Limits for scheduled tasks](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
 
 Activities such as `claude_organization_settings_updated` record a change that someone saves to a setting. When Anthropic changes a setting’s default, the Activity Feed records no activity. For a setting’s current value, call [Get effective organization settings](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#get-effective-organization-settings).
 

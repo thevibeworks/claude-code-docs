@@ -246,9 +246,11 @@ Treat `source.application` as advisory routing metadata, not a trust boundary: d
 
 ## The tool call frame
 
-When Claude produces tool calls, Anthropic sends one tool call frame that lists them. Calls to some of claude.ai’s own tools may be left out, and a response whose only tool calls are left out doesn’t produce a tool call frame; see [Availability](https://platform.claude.com/docs/en/manage-claude/inference-hooks#availability). One verdict covers the whole frame: you can’t allow some tool calls and deny others. The frame goes to the same endpoint as the prompt frame, with the same headers, signature, and top-level fields. Tool calls made by code that Claude runs in the code execution tool are sent the same way, in separate tool call frames, before they run.
+When Claude produces tool calls, Anthropic sends one tool call frame that lists them. One verdict covers the whole frame: you can’t allow some tool calls and deny others. The frame goes to the same endpoint as the prompt frame, with the same headers, signature, and top-level fields. Code that Claude runs in the code execution tool can make tool calls too. Anthropic sends those in separate tool call frames before they run.
 
-It differs from the prompt frame in three ways:
+Some tool calls might be left out, and a response with only such calls produces no tool call frame. See [Availability in the Inference hooks overview](https://platform.claude.com/docs/en/manage-claude/inference-hooks#availability).
+
+The frame differs from the prompt frame in three ways:
 
 * `type` is `"tool_call"`.
 * `messages` holds only the latest message, the `assistant` message Claude just produced: any `text` blocks and one `tool_use` block for each tool call the frame lists, in the order the model produced them. Earlier conversation is left out, because the prompt frame sent before that model call carried it. Read the last entry of `messages`, because the protocol may later add earlier messages before it.
@@ -256,59 +258,30 @@ It differs from the prompt frame in three ways:
 
 Where `session_id` is set, it is the same on both frames. The tool call frame has its own `request_id`, which is opaque like the prompt frame’s.
 
-`tool_info` says who runs or provides the tool, not what the tool can reach. It is one of four kinds, told apart by its `type` field, and each kind carries its own fields. Anthropic sends the first of the following kinds that fits the tool. New kinds may appear: accept a `type` you don’t recognize, and for such a kind rely only on `type`.
+The frame holds each call’s arguments, not its result. A result reaches your server only when it is sent back to Claude in a `tool_result` block of a later prompt frame. Some results are replaced by a placeholder.
 
-An optional field that doesn’t apply is left out, never `null`, so a `tool_info` can be just `{"type": "client"}`. `tool_name` is chosen by whoever defined the tool, and a server’s `toolset_name` by whoever wrote the request or named the connector. Don’t treat either as a trust boundary.
+### What `tool_info` tells you
 
-### Platform tools
+`tool_info` says who runs or provides the tool, not what the tool can reach. Only `type` is on every tool. A field that doesn’t apply or isn’t known is left out, never `null`, so a `tool_info` can be just `{"type": "client"}`.
 
-A platform tool is one that the Claude API itself runs while it serves the request, such as web search or code execution.
-
-| Field | Present | Description |
+| Field | Present on | Description |
 | ----- | ----- | ----- |
-| `type` | Always | `"platform"` |
-| `tool_type` | Always | The tool’s versioned type, such as `web_search_20250305`. Match it exactly; don’t parse a name or a date out of it. |
-| `toolset_name` | Optional | The group of tools it belongs to. |
+| `type` | Every tool | One of the values in the next table. New values might appear. Return a verdict, not an error, for one you don’t recognize. Don’t expect any other field with it. |
+| `tool_type` | Every platform tool and some client tools | The versioned type of a tool that Anthropic defines, such as `web_search_20250305`. Match it exactly; don’t parse a name or a date out of it. |
+| `toolset_name` | Some tools | A name for the server or group of tools that the tool belongs to. It isn’t a stable identifier. |
+| `origin` | Some third-party tools | The scheme, host, and non-default port of the server’s URL. It can be a private or local address, `localhost` included. An absent `origin` means unknown, not safe. |
+| `verified_origin` | Every tool that has `origin` | `true` only when Anthropic connects to the server itself. `false` means only that Anthropic hasn’t confirmed the origin. |
 
-### Application tools
+`type` has one of these values:
 
-An application tool is one that the Anthropic application making the request provides itself, such as claude.ai’s own tools.
+| Value | Meaning |
+| ----- | ----- |
+| `"platform"` | The Claude API runs the tool while it serves the request. |
+| `"application"` | Anthropic runs the tool as part of the application that made the request. |
+| `"third_party"` | The tool is on a server that Anthropic knows of, such as a connector or an MCP server. This doesn’t mean Anthropic has vetted the server. |
+| `"client"` | Any other tool, usually one that the application calling Claude runs. |
 
-| Field | Present | Description |
-| ----- | ----- | ----- |
-| `type` | Always | `"application"` |
-| `toolset_name` | Optional | The group of tools it belongs to. |
-
-A `tool_use` block for a web search tool that claude.ai provides itself:
-
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01LmNoPqRsTuVwXyZaBcDeFg",
-  "tool_name": "web_search",
-  "input": {
-    "query": "comparable deals for unannounced 4.2B USD Acme Corp acquisition"
-  },
-  "tool_info": {
-    "type": "application"
-  }
-}
-```
-
-claude.ai doesn’t always name this tool `web_search`, so don’t match on the name alone. `input` always includes the search query and can hold other fields.
-
-### Third-party tools
-
-A third-party tool is one on a server that Anthropic knows of, such as a claude.ai connector or an MCP server that the request names in `mcp_servers`. This doesn’t mean Anthropic has vetted the server. In voice mode, a call to a claude.ai connector’s tool is `"client"` instead.
-
-| Field | Present | Description |
-| ----- | ----- | ----- |
-| `type` | Always | `"third_party"` |
-| `toolset_name` | Optional | For a server in `mcp_servers`, the name the request gives the server. For any other server, such as a claude.ai connector, the server’s name, copied from `tool_name`. |
-| `origin` | Optional | The scheme, host, and non-default port of the server’s URL. It can be a private or local address, `localhost` included. An absent `origin` means unknown, not safe. |
-| `verified_origin` | Whenever `origin` is | `true` only when Anthropic’s servers connect to the server themselves. Treat `false` as an origin that Anthropic hasn’t confirmed. |
-
-A `tool_use` block for a tool on an MCP server that the request names `crm` in `mcp_servers`:
+An example `tool_use` block for a tool on an MCP server:
 
 ```json
 {
@@ -327,75 +300,15 @@ A `tool_use` block for a tool on an MCP server that the request names `crm` in `
 }
 ```
 
-A `tool_use` block for a tool on a Gmail connector, called in a claude.ai chat:
+### Write rules that keep working
 
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01DeFgHiJkLmNoPqRsTuVwXy",
-  "tool_name": "mcp__Gmail__search_threads",
-  "input": {
-    "query": "from:cfo@example.com newer_than:30d"
-  },
-  "tool_info": {
-    "type": "third_party",
-    "toolset_name": "Gmail",
-    "origin": "https://gmail.mcp.example.com",
-    "verified_origin": false
-  }
-}
-```
+The protocol defines the fields on this page. It doesn’t define which values a given tool arrives with. A tool’s `tool_name`, `input` fields, and `tool_info` values can differ between Claude products and between conversations, and they can change over time. These practices keep your rules working:
 
-For a claude.ai connector, `verified_origin` can be `false` even when Anthropic’s servers connect to the server themselves.
-
-A name copied from `tool_name` can differ from the name the user sees: `mcp__Google_Drive__search_files` gives `Google_Drive`, not `Google Drive`. It can also end in a short suffix (`Gmail-1a2b3c4d`), for example when another of the user’s connectors has the same name. The name isn’t a stable identifier and doesn’t prove which server the tool is on. When `tool_name` has no server name in it, `toolset_name` is left out.
-
-### Client tools
-
-A client tool is any other tool, usually one that the application calling Claude runs. A tool that Anthropic defines but the calling application runs, such as bash or computer use, is a client tool too, and carries its versioned type in `tool_type`. A call to a tool the request doesn’t declare is also `"client"`.
-
-A tool on an MCP server that Claude Code connects to directly from the user’s computer, such as a local MCP server, is a client tool. Its `tool_info` is `{"type": "client"}`, and its `tool_name` is the name Claude Code gives it, in the form `mcp__<server>__<tool>`.
-
-A deny stops the call before Claude Code runs it. The exchange between Claude Code and a local server doesn’t pass through Anthropic, so your AI security server sees the tool’s result only when Claude Code sends it back. Its text is then in a `tool_result` block in the next prompt frame.
-
-| Field | Present | Description |
-| ----- | ----- | ----- |
-| `type` | Always | `"client"` |
-| `tool_type` | Optional | The tool’s versioned type, such as `bash_20250124`, when Anthropic defines the tool. Match it exactly; don’t parse a name or a date out of it. |
-| `toolset_name` | Optional | The group of tools it belongs to, such as `browser`. |
-
-A `tool_use` block for a tool that the calling application declares:
-
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01AbCdEfGhIjKlMnOpQrStUv",
-  "tool_name": "read_file",
-  "input": {
-    "path": "reports/q3.txt"
-  },
-  "tool_info": {
-    "type": "client"
-  }
-}
-```
-
-A `tool_use` block for bash, which Anthropic defines and the calling application runs:
-
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01HiJkLmNoPqRsTuVwXyZaBc",
-  "tool_name": "bash",
-  "input": {
-    "command": "ls -la reports/"
-  },
-  "tool_info": {
-    "type": "client",
-    "tool_type": "bash_20250124"
-  }
-}
-```
+* **Scan all of `input` for sensitive content.** This works however the tool is labeled.
+* **Deny when any one value matches.** A rule that needs several values to match lets the call through when one of them differs or is missing.
+* **Don’t allow on a name or `tool_info.type` alone.** Another tool can have the same values. Only an `origin` with `verified_origin` set to `true` confirms the server’s address.
+* **Choose a verdict for calls that match no rule.** Expect names you haven’t seen.
+* **Check your rules against your own traffic.** Log the `tool_name` and `tool_info` values you receive and review them regularly.
 
 ## Return a verdict
 

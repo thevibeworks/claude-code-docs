@@ -34,13 +34,14 @@ x-api-key: <your-compliance-api-key>
 
 | Parameter | Description |
 | - | - |
-| `since` or `created_at.gte` | The earliest event time to return, as an RFC 3339 timestamp or epoch seconds. If you build the URL yourself, write a `+` in an offset as `%2B`. A lower bound is required on every request that does not carry a cursor. |
+| `since` or `created_at.gte` | The earliest event time to return, as an RFC 3339 timestamp or epoch seconds. If you build the URL yourself, write a `+` in an offset as `%2B`. Optional. |
 | `until` or `created_at.lte` | The latest event time to return, in the same format. Optional. |
 | `after_id` | An opaque cursor that continues from where a previous page left off. Pass the `last_id` value from the previous response. |
 | `before_id` | An opaque cursor that pages in the other direction. Pass the `first_id` value from the previous response. Cannot be combined with `after_id`. |
 | `actor_ids[]` | Return only events performed by the listed actors. Repeat the parameter to pass more than one. |
 | `activity_types[]` | Return only events of the listed types. Repeat the parameter to pass more than one. |
 | `limit` | Maximum events per page, from 1 to 5000. Defaults to 100. |
+| `order` | `desc` returns events newest first, and `asc` returns them oldest first. Defaults to `desc`. Send the same value with every page: `after_id` continues in that order, and `before_id` goes back the other way. |
 
 The exclusive bounds `created_at.gt` and `created_at.lt` are also accepted if your collector needs them.
 
@@ -150,6 +151,5 @@ Listing and revoking existing keys in either portal remains available even when 
 * The OpenTelemetry export from the Claude applications is a separate log stream, configured with **Telemetry endpoint** on the [Config](https://claude.com/docs/government/config/settings.md#telemetry-endpoint) page. It carries per-session tool and telemetry events to a collector you specify, while this API carries administrative audit events.
 * The Compliance API returns governance and audit events only. It does not return conversation content, files, or anything your users type into Claude.
 * Keys created in the tenant admin portal have their own limit of 50 active keys, separate from each organization's [limit](https://claude.com/docs/government/org-admin/admin-api-keys.md#create-a-key).
-* Events are returned newest first within each page.
 * `first_id` and `last_id` are opaque cursors. Pass them back exactly as received rather than constructing them yourself.
 * If your network enforces a [tenant restriction](https://claude.com/docs/government/tenant-admin/tenant-restrictions.md), the same restriction applies to Compliance API requests.

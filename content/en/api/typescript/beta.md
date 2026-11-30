@@ -7,6 +7,62 @@ url: https://platform.claude.com/docs/en/api/typescript/beta
 
 ## Errors
 
+### BetaCMEKNotApprovedError
+
+HTTP status 400, error code `cmek_not_approved`
+
+- `class BetaCMEKNotApprovedError extends BadRequestError`
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `errorCode: "cmek_not_approved"`
+
+  - `details: BetaCMEKNotApprovedErrorDetails`
+
+    - `error_code: "cmek_not_approved"`
+
+### BetaExternalKeyNotFoundError
+
+HTTP status 400, error code `external_key_not_found`
+
+- `class BetaExternalKeyNotFoundError extends BadRequestError`
+
+  The organization has no active External Key with this ID. The message names the field.
+
+  - `errorCode: "external_key_not_found"`
+
+  - `details: BetaExternalKeyNotFoundErrorDetails`
+
+    - `error_code: "external_key_not_found"`
+
+### BetaExternalKeyProviderMismatchError
+
+HTTP status 400, error code `external_key_provider_mismatch`
+
+- `class BetaExternalKeyProviderMismatchError extends BadRequestError`
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+  - `errorCode: "external_key_provider_mismatch"`
+
+  - `details: BetaExternalKeyProviderMismatchErrorDetails`
+
+    - `error_code: "external_key_provider_mismatch"`
+
+### BetaGCPProjectNotVerifiedError
+
+HTTP status 400, error code `gcp_project_not_verified`
+
+- `class BetaGCPProjectNotVerifiedError extends BadRequestError`
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+  - `errorCode: "gcp_project_not_verified"`
+
+  - `details: BetaGCPProjectNotVerifiedErrorDetails`
+
+    - `error_code: "gcp_project_not_verified"`
+
 ### BetaOrganizationNotEnrolledInBetaError
 
 HTTP status 400, error code `organization_not_enrolled_in_beta`
@@ -20,6 +76,20 @@ HTTP status 400, error code `organization_not_enrolled_in_beta`
   - `details: BetaOrganizationNotEnrolledInBetaErrorDetails`
 
     - `error_code: "organization_not_enrolled_in_beta"`
+
+### BetaRegionNotSupportedError
+
+HTTP status 400, error code `region_not_supported`
+
+- `class BetaRegionNotSupportedError extends BadRequestError`
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+  - `errorCode: "region_not_supported"`
+
+  - `details: BetaRegionNotSupportedErrorDetails`
+
+    - `error_code: "region_not_supported"`
 
 ### BetaRequestBodyTimeoutError
 
@@ -35,6 +105,20 @@ HTTP status 400, error code `request_body_timeout`
 
     - `error_code: "request_body_timeout"`
 
+### BetaStorageNotApprovedError
+
+HTTP status 400, error code `storage_not_approved`
+
+- `class BetaStorageNotApprovedError extends BadRequestError`
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `errorCode: "storage_not_approved"`
+
+  - `details: BetaStorageNotApprovedErrorDetails`
+
+    - `error_code: "storage_not_approved"`
+
 ### BetaUnsupportedCharsetError
 
 HTTP status 400, error code `unsupported_charset`
@@ -48,6 +132,34 @@ HTTP status 400, error code `unsupported_charset`
   - `details: BetaUnsupportedCharsetErrorDetails`
 
     - `error_code: "unsupported_charset"`
+
+### BetaGCPProjectControlledByAnotherOrganizationError
+
+HTTP status 409, error code `gcp_project_controlled_by_another_organization`
+
+- `class BetaGCPProjectControlledByAnotherOrganizationError extends ConflictError`
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+  - `errorCode: "gcp_project_controlled_by_another_organization"`
+
+  - `details: BetaGCPProjectControlledByAnotherOrganizationErrorDetails`
+
+    - `error_code: "gcp_project_controlled_by_another_organization"`
+
+### BetaStorageInUseError
+
+HTTP status 409, error code `storage_in_use`
+
+- `class BetaStorageInUseError extends ConflictError`
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+  - `errorCode: "storage_in_use"`
+
+  - `details: BetaStorageInUseErrorDetails`
+
+    - `error_code: "storage_in_use"`
 
 ## Beta › Models
 
@@ -309,6 +421,7 @@ type AnthropicBeta =
   | "experimental-claude-tag-2026-10-21"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "efs-2026-10-01"
+  | "google-managed-data-controls-2026-09-01"
   | "user-profiles-billing-2026-10-01"
   /** @deprecated This value is no longer needed. Remove it from your requests. */
   | "message-batches-2024-09-24"
@@ -4453,7 +4566,7 @@ interface Request {
   /** Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as results may be given out of request order. Must be unique for each request within the Message Batch. */
   custom_id: string; // minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]{1,64}$
   /** Messages API creation parameters for the individual request. See the [Messages API reference](https://platform.claude.com/docs/en/api/messages?sdk_languages=typescript) for full documentation on available parameters. */
-  params: Params;
+  params: MessageCreateParamsNonStreaming;
 }
 
 interface BetaMessageBatchRequestCounts {
@@ -4469,7 +4582,7 @@ interface BetaMessageBatchRequestCounts {
   succeeded: number; // default: 0
 }
 
-interface Params {
+interface MessageCreateParamsNonStreaming {
   /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
   max_tokens: number; // minimum: 0
   /**
@@ -10198,7 +10311,7 @@ interface BetaManagedAgentsCredentialHostUnreachableErrorObject {
   vault_id: string;
 }
 
-/** The turn stopped because the agent loop reached its limit on tool-use rounds (one model response that calls tools, plus running those tools, is one round), not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. */
+/** The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. */
 interface BetaManagedAgentsToolUseLimitReachedErrorObject {
   type: "tool_use_limit_reached_error";
   /** Human-readable error description. */
@@ -17012,6 +17125,378 @@ interface BetaUserProfileEnrollEndUserAction {
 }
 ```
 
+## Beta › User Profiles › Providers › Google › Data Controls
+
+### Get Google-Managed Data Controls
+
+- Signature: `client.beta.userProfiles.providers.google.dataControls.retrieve(userProfileID: string, params?: DataControlRetrieveParams, options?: RequestOptions): BetaGoogleManagedDataControls`
+- Endpoint: `GET /v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+- Beta header: `anthropic-beta: google-managed-data-controls-2026-09-01`
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaGoogleManagedDataControls =
+  await client.beta.userProfiles.providers.google.dataControls.retrieve(
+    "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+  );
+
+console.log(betaGoogleManagedDataControls.user_profile_id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+#### Parameters
+
+```ts
+/** The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`). */
+userProfileID: string; // path parameter
+
+interface DataControlRetrieveParams {
+  /** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  workspace_id?: string; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions. */
+interface BetaGoogleManagedDataControls {
+  /** Object type. Always `google_managed_data_controls`. */
+  type: "google_managed_data_controls";
+  /** The label value that every bucket set up for this profile must have. It never changes. */
+  bucket_label_value: string;
+  /** The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region. */
+  cmek: BetaGoogleManagedCMEKControl;
+  /** The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region. */
+  storage: BetaGoogleManagedStorageControl;
+  /** When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count. */
+  updated_at: string; // format: date-time
+  /** The ID of the user profile that these controls belong to (`uprof_...`). */
+  user_profile_id: string;
+}
+```
+
+#### Types
+
+```ts
+type BetaGoogleManagedCMEKControl = BetaGoogleManagedCMEKDisabled | BetaGoogleManagedCMEKEnabled;
+
+type BetaGoogleManagedStorageControl = BetaGoogleManagedStorageDisabled | BetaGoogleManagedStorageEnabled;
+
+/** The control is off and has no keys. */
+interface BetaGoogleManagedCMEKDisabled {
+  type: "disabled";
+  /** Keys that a region has retired, earliest `expires_at` first. */
+  retired_keys: Array<BetaGoogleManagedRetiredKey>;
+}
+
+/** The control is on and has a key for at least one region. */
+interface BetaGoogleManagedCMEKEnabled {
+  type: "enabled";
+  /** The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out. */
+  external_key_ids: Record<string, string>;
+  /** Keys that a region has retired, earliest `expires_at` first. */
+  retired_keys: Array<BetaGoogleManagedRetiredKey>;
+  /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
+  status: Record<string, BetaGoogleManagedCMEKRegionStatus>;
+}
+
+interface BetaGoogleManagedRetiredKey {
+  /** When this entry is removed, in RFC 3339 format. */
+  expires_at: string; // format: date-time
+  /** The ID of the retired External Key (`ekey_...`). */
+  external_key_id: string;
+  /** The code of the region that retired the key. */
+  region: string;
+}
+
+type BetaGoogleManagedCMEKRegionStatus = BetaGoogleManagedCMEKRegionNotConfigured | BetaGoogleManagedCMEKRegionPending | BetaGoogleManagedCMEKRegionActive | BetaGoogleManagedCMEKRegionFailed | BetaGoogleManagedCMEKRegionSuspended;
+
+/** No key is set for this region. */
+interface BetaGoogleManagedCMEKRegionNotConfigured {
+  type: "not_configured";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+}
+
+/** The region is validating the configured key, or the key has passed validation and the region has not started to apply it. */
+interface BetaGoogleManagedCMEKRegionPending {
+  type: "pending";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+  /** Why the latest validation attempt failed. `null` when no attempt has failed. */
+  error: string | null;
+}
+
+/** The configured key passed validation, and the region applies it. */
+interface BetaGoogleManagedCMEKRegionActive {
+  type: "active";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+  /** Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works. */
+  error: string | null;
+  /** When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report. */
+  last_checked_at: string | null; // format: date-time
+  /** When the status last became `active`, in RFC 3339 format. */
+  validated_at: string; // format: date-time
+}
+
+/** The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key. */
+interface BetaGoogleManagedCMEKRegionFailed {
+  type: "failed";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+  /** Why the region cannot use the configured key. */
+  error: string;
+}
+
+/** Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control. */
+interface BetaGoogleManagedCMEKRegionSuspended {
+  type: "suspended";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+}
+
+/** The control is off and has no buckets. */
+interface BetaGoogleManagedStorageDisabled {
+  type: "disabled";
+  /** Buckets that a region has retired, earliest `expires_at` first. */
+  retired_buckets: Array<BetaGoogleManagedRetiredBucket>;
+}
+
+/** The control is on and has a bucket for at least one region. */
+interface BetaGoogleManagedStorageEnabled {
+  type: "enabled";
+  /** The bucket configured for each region, keyed by region code. A region with no bucket is left out. */
+  buckets: Record<string, BetaGoogleManagedStorageBucket>;
+  /** Buckets that a region has retired, earliest `expires_at` first. */
+  retired_buckets: Array<BetaGoogleManagedRetiredBucket>;
+  /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
+  status: Record<string, BetaGoogleManagedStorageRegionStatus>;
+}
+
+interface BetaGoogleManagedRetiredBucket {
+  /** The bucket's Cloud Storage name. */
+  bucket_name: string;
+  /** When this entry is removed, in RFC 3339 format. */
+  expires_at: string; // format: date-time
+  /** The number of the Google Cloud project that holds the bucket, in decimal. */
+  project_number: string;
+  /** The code of the region that retired the bucket. */
+  region: string;
+}
+
+interface BetaGoogleManagedStorageBucket {
+  /** The bucket's Cloud Storage name. */
+  bucket_name: string;
+  /** The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key. */
+  kms_key_name: string | null;
+  /** The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket. */
+  location: string | null;
+  /** The ID of the project that holds the bucket. `null` until the region has confirmed the bucket. */
+  project_id: string | null;
+  /** The number of the Google Cloud project that holds the bucket, in decimal. */
+  project_number: string;
+}
+
+type BetaGoogleManagedStorageRegionStatus = BetaGoogleManagedStorageRegionNotConfigured | BetaGoogleManagedStorageRegionPending | BetaGoogleManagedStorageRegionActive | BetaGoogleManagedStorageRegionFailed | BetaGoogleManagedStorageRegionSuspended;
+
+/** No bucket is set for this region. */
+interface BetaGoogleManagedStorageRegionNotConfigured {
+  type: "not_configured";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedBucketReference | null;
+}
+
+/** The region is verifying the configured bucket. */
+interface BetaGoogleManagedStorageRegionPending {
+  type: "pending";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedBucketReference | null;
+  /** The checks that the latest reported verification attempt failed. Empty when none has failed. */
+  failed_checks: Array<BetaGoogleManagedStorageFailedCheck>;
+}
+
+/** The configured bucket passed verification, and the region applies it. */
+interface BetaGoogleManagedStorageRegionActive {
+  type: "active";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedBucketReference | null;
+  /** The checks that the latest reported daily verification failed. Empty when it passed. */
+  failed_checks: Array<BetaGoogleManagedStorageFailedCheck>;
+  /** When the status last became `active`, in RFC 3339 format. */
+  validated_at: string; // format: date-time
+}
+
+/** The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket. */
+interface BetaGoogleManagedStorageRegionFailed {
+  type: "failed";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedBucketReference | null;
+  /** The checks that the last reported verification attempt failed. */
+  failed_checks: Array<BetaGoogleManagedStorageFailedCheck>;
+}
+
+/** Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control. */
+interface BetaGoogleManagedStorageRegionSuspended {
+  type: "suspended";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedBucketReference | null;
+}
+
+interface BetaGoogleManagedBucketReference {
+  /** The bucket's Cloud Storage name. */
+  bucket_name: string;
+  /** The number of the Google Cloud project that holds the bucket, in decimal. */
+  project_number: string;
+}
+
+interface BetaGoogleManagedStorageFailedCheck {
+  /** Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values. */
+  check: "label_mismatch" | "location_mismatch" | "encryption" | "versioning" | "bucket_settings" | "lifecycle_rules" | "deletion_policy" | "grant_mismatch" | "kms_key_refused" | "probe_failed" | "project_not_verified";
+  /** What failed and, where the end customer can fix it, what to change. */
+  message: string;
+  /** On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values. */
+  role: "ingest" | "read" | "maintenance" | "media_erasure" | "verify" | null;
+}
+```
+
+### Update Google-Managed Data Controls
+
+- Signature: `client.beta.userProfiles.providers.google.dataControls.update(userProfileID: string, params: DataControlUpdateParams, options?: RequestOptions): BetaGoogleManagedDataControls`
+- Endpoint: `POST /v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+- Beta header: `anthropic-beta: google-managed-data-controls-2026-09-01`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaGoogleManagedDataControls =
+  await client.beta.userProfiles.providers.google.dataControls.update(
+    "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+    {}
+  );
+
+console.log(betaGoogleManagedDataControls.user_profile_id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+#### Parameters
+
+```ts
+/** The ID of the user profile whose Google-managed data controls to update (`uprof_...`). */
+userProfileID: string; // path parameter
+
+interface DataControlUpdateParams {
+  /** The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both. */
+  cmek?: BetaGoogleManagedCMEKControlParams;
+  /** The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both. */
+  storage?: BetaGoogleManagedStorageControlParams;
+  /** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  workspace_id?: string; // header parameter
+}
+```
+
+#### Types
+
+```ts
+type BetaGoogleManagedCMEKControlParams = BetaGoogleManagedCMEKDisabledParams | BetaGoogleManagedCMEKEnabledParams;
+
+type BetaGoogleManagedStorageControlParams = BetaGoogleManagedStorageDisabledParams | BetaGoogleManagedStorageEnabledParams;
+
+/** Turns the control off and removes every region's key. */
+interface BetaGoogleManagedCMEKDisabledParams {
+  type: "disabled";
+}
+
+/** Turns the control on, or changes its keys while it is on. */
+interface BetaGoogleManagedCMEKEnabledParams {
+  type: "enabled";
+  /** The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key. */
+  external_key_ids?: Record<string, string | null> | null;
+}
+
+/** Turns the control off and removes every region's bucket. */
+interface BetaGoogleManagedStorageDisabledParams {
+  type: "disabled";
+}
+
+/** Turns the control on, or changes its buckets while it is on. */
+interface BetaGoogleManagedStorageEnabledParams {
+  type: "enabled";
+  /** The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. */
+  buckets?: Record<string, BetaGoogleManagedBucketReference | null>;
+}
+```
+
 ## Beta › Dreams
 
 ### Create a Dream
@@ -18178,6 +18663,712 @@ interface CertificateArchiveParams {
 }
 ```
 
+## Beta › Compliance › Review › Cases
+
+### List Review Cases
+
+- Signature: `client.beta.compliance.review.cases.list(params?: CaseListParams, options?: RequestOptions): PageCursor<BetaComplianceReviewCase>`
+- Endpoint: `GET /v1/compliance/review/cases`
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+To sync, store the largest `updated_at` you have read, and send it as the at-or-after filter on `updated_at`, sorted by `updated_at` ascending. That finds new cases, newly closed cases, and cases with a new notice. Read every page, match results by `id`, and store the new largest value after the last page.
+
+A request with the `anthropic-user-profile-id` header and no `user_profile_id` parameter returns a 400 error.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const betaComplianceReviewCase of client.beta.compliance.review.cases.list()) {
+  console.log(betaComplianceReviewCase.id);
+}
+```
+
+#### Example response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "enforcement_action": {
+        "type": "type"
+      },
+      "organization_id": "organization_id",
+      "policy_categories": [
+        "cyber"
+      ],
+      "status": {
+        "type": "open"
+      },
+      "transcripts": [
+        {
+          "item_id": "item_id",
+          "user_profile_id": "user_profile_id"
+        }
+      ],
+      "type": "compliance_review_case",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "workspace_id": "workspace_id"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+#### Parameters
+
+```ts
+interface CaseListParams {
+  /** Return only cases whose `created_at` is after this time. */
+  "created_at[gt]"?: string; // query parameter, format: date-time
+  /** Return only cases whose `created_at` is at or after this time. */
+  "created_at[gte]"?: string; // query parameter, format: date-time
+  /** Return only cases whose `created_at` is before this time. */
+  "created_at[lt]"?: string; // query parameter, format: date-time
+  /** Return only cases whose `created_at` is at or before this time. */
+  "created_at[lte]"?: string; // query parameter, format: date-time
+  /** Number of cases to return per page, between 1 and 100. Defaults to 20. */
+  limit?: number; // query parameter, format: int32
+  /** Sort direction, by `order_by` and then by `id`. Defaults to `desc`. */
+  order?: BetaComplianceReviewOrder; // query parameter
+  /** The field to sort by. Defaults to `created_at`. */
+  order_by?: BetaComplianceReviewCaseOrderBy; // query parameter
+  /** Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it. */
+  page?: string; // query parameter
+  /** Return only cases with this status. Leave it out to get both open and closed cases. */
+  status?: BetaComplianceReviewCaseStatusFilter; // query parameter
+  /** Return only cases whose `updated_at` is after this time. */
+  "updated_at[gt]"?: string; // query parameter, format: date-time
+  /** Return cases whose `updated_at` is at or after this time. Cases slightly older than this time are also returned, so that a sync misses no change. */
+  "updated_at[gte]"?: string; // query parameter, format: date-time
+  /** Return only cases whose `updated_at` is before this time. */
+  "updated_at[lt]"?: string; // query parameter, format: date-time
+  /** Return only cases whose `updated_at` is at or before this time. */
+  "updated_at[lte]"?: string; // query parameter, format: date-time
+  /** Return only cases where a message's `user_profile_id` is this ID, including cases that also have messages of other user profiles. A case stops matching once its messages' `user_profile_id` is null. An ID that matches no reachable case returns no cases. A request that sends the `anthropic-user-profile-id` header without this parameter returns a 400 error. */
+  user_profile_id?: string; // query parameter
+  /** Optional header to specify the beta version(s) you want to use. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** A record of an organization's messages that Anthropic flagged and sent to the organization to review. It lists the messages by ID and doesn't include their content. */
+interface BetaComplianceReviewCase {
+  /** The object type, always `compliance_review_case`. */
+  type: "compliance_review_case";
+  /** The unique ID of the case (`rvc_...`). */
+  id: string;
+  /** When Anthropic sent the case. The time you have to respond starts here. */
+  created_at: string; // format: date-time
+  /** The action that Anthropic took before it sent the case. Null when it took none. */
+  enforcement_action: BetaComplianceReviewEnforcementAction | null;
+  /** The UUID of the organization that sent the flagged messages, which the case belongs to. */
+  organization_id: string;
+  /** Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know. */
+  policy_categories: Array<BetaComplianceReviewPolicyCategory>;
+  /** Whether Anthropic is still waiting for a response. */
+  status: BetaComplianceReviewCaseStatus;
+  /** The flagged messages. There is at least one, and the list isn't paginated. */
+  transcripts: Array<BetaComplianceReviewTranscript>;
+  /** When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case. */
+  updated_at: string; // format: date-time
+  /** The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace. */
+  workspace_id: string | null;
+}
+```
+
+#### Types
+
+```ts
+type BetaComplianceReviewOrder =
+  /** Oldest first. */
+  | "asc"
+  /** Newest first. */
+  | "desc";
+
+type BetaComplianceReviewCaseOrderBy =
+  /** Sort by when Anthropic sent the case. */
+  | "created_at"
+  /** Sort by when the case last changed. */
+  | "updated_at";
+
+type BetaComplianceReviewCaseStatusFilter =
+  /** Cases that Anthropic is waiting for a response to. */
+  | "open"
+  /** Cases that Anthropic has stopped waiting on. */
+  | "closed";
+
+interface BetaComplianceReviewEnforcementAction {
+  /** The kind of action. New values can appear, so accept a value that you don't know. */
+  type: string;
+}
+
+type BetaComplianceReviewPolicyCategory = "cyber" | "bio" | "chem" | "radnuc" | "cgw" | "mgw" | "io" | "fraud" | "violent_extremism" | "surveillance" | "human_exploitation" | "self_harm" | "adult_content" | "reasoning_extraction" | "frontier_llm" | "compromised_key" | "benign" | "other" | "undetermined";
+
+type BetaComplianceReviewCaseStatus = BetaComplianceReviewCaseOpen | BetaComplianceReviewCaseClosed;
+
+interface BetaComplianceReviewTranscript {
+  /** The ID of the flagged message. */
+  item_id: string;
+  /** The ID of the user profile that the message belongs to. Null when the message belongs to none, or when the profile can no longer be looked up. */
+  user_profile_id: string | null;
+}
+
+/** Anthropic is waiting for a response to the case. */
+interface BetaComplianceReviewCaseOpen {
+  type: "open";
+}
+
+/** Anthropic has stopped waiting for a response. A closed case stays closed. */
+interface BetaComplianceReviewCaseClosed {
+  type: "closed";
+  /** Why the case closed. It doesn't change afterwards. */
+  reason: BetaComplianceReviewCaseCloseReason;
+}
+
+interface BetaComplianceReviewCaseCloseReason {
+  /** `responded` means that Anthropic recorded a response. `window_ended` means that the time to respond ended with no response. `ended_by_anthropic` means that Anthropic ended the case before that time was over. New values can appear, so accept a value that you don't know. */
+  type: "responded" | "window_ended" | "ended_by_anthropic";
+}
+```
+
+### Get Review Case
+
+- Signature: `client.beta.compliance.review.cases.retrieve(caseID: string, params?: CaseRetrieveParams, options?: RequestOptions): BetaComplianceReviewCase`
+- Endpoint: `GET /v1/compliance/review/cases/{case_id}`
+
+Read one review case.
+
+A case that the API key can't reach, or that Anthropic hasn't sent, returns the same 404 as a case that doesn't exist.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaComplianceReviewCase = await client.beta.compliance.review.cases.retrieve("case_id");
+
+console.log(betaComplianceReviewCase.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+#### Parameters
+
+```ts
+/** The ID of the case (`rvc_...`). */
+caseID: string; // path parameter
+
+interface CaseRetrieveParams {
+  /** Optional header to specify the beta version(s) you want to use. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+### Respond to Review Case
+
+- Signature: `client.beta.compliance.review.cases.respond(caseID: string, params: CaseRespondParams, options?: RequestOptions): BetaComplianceReviewCase`
+- Endpoint: `POST /v1/compliance/review/cases/{case_id}/respond`
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+Only the first response counts. A request is safe to send again: if the closed case has a response with the same field values, in any list order, the API returns 200 and changes nothing. If the closed case has a different response, or none, the API returns a 400 with `case_closed` in `error.details.error_code`.
+
+If your end customer reviews this case instead of you, the API returns a 403 with `case_reviewed_by_end_customer` in `error.details.error_code`.
+
+An Admin API key with the `write:compliance_review_cases` scope can call this endpoint.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaComplianceReviewCase = await client.beta.compliance.review.cases.respond("case_id", {
+  determination: "no_violation"
+});
+
+console.log(betaComplianceReviewCase.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+#### Parameters
+
+```ts
+/** The ID of the case (`rvc_...`). */
+caseID: string; // path parameter
+
+interface CaseRespondParams {
+  /** Your conclusion on the case as a whole. Anthropic doesn't check it against `verdicts`. */
+  determination: BetaComplianceReviewDetermination;
+  /** The policy categories that you found were violated. Send one to four with `violation`, and none with `no_violation`. They need not match the case's own. Each value is one of `cyber`, `bio`, `chem`, `radnuc` (radiological or nuclear weapons), `cgw` (conventional weapons), `mgw` (military-grade weapons systems), `io` (influence operations), `fraud`, `violent_extremism`, `surveillance`, `human_exploitation`, `self_harm`, `adult_content`, `reasoning_extraction`, `frontier_llm` (use of the model to accelerate frontier AI research and development in restricted ways), `compromised_key` or `other`, and can appear once. */
+  policy_categories?: Array<BetaComplianceReviewViolatedPolicyCategory>;
+  /** Your conclusions on individual messages of the case. They need not cover every message, and each `item_id` can appear once. */
+  verdicts?: Array<BetaComplianceReviewVerdictParam>;
+  /** Optional header to specify the beta version(s) you want to use. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Types
+
+```ts
+type BetaComplianceReviewDetermination =
+  /** The messages violated a policy. */
+  | "violation"
+  /** The messages violated no policy. */
+  | "no_violation";
+
+type BetaComplianceReviewViolatedPolicyCategory = "cyber" | "bio" | "chem" | "radnuc" | "cgw" | "mgw" | "io" | "fraud" | "violent_extremism" | "surveillance" | "human_exploitation" | "self_harm" | "adult_content" | "reasoning_extraction" | "frontier_llm" | "compromised_key" | "other";
+
+interface BetaComplianceReviewVerdictParam {
+  /** Your conclusion on this message. */
+  determination: BetaComplianceReviewDetermination;
+  /** The `item_id` of one of the case's `transcripts`. */
+  item_id: string;
+  /** The policy category that this message violated, from the values that the request's `policy_categories` accepts. Optional with `violation`. Leave it out with `no_violation`. */
+  policy_category?: BetaComplianceReviewViolatedPolicyCategory | null;
+}
+```
+
+## Beta › Compliance › Review › Notices
+
+### List Review Notices
+
+- Signature: `client.beta.compliance.review.notices.list(params?: NoticeListParams, options?: RequestOptions): PageCursor<BetaComplianceReviewNotice>`
+- Endpoint: `GET /v1/compliance/review/notices`
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+To poll, store the largest `created_at` you have read, and send it as the at-or-after filter on `created_at`. Read every page, match results by `id`, and store the new largest value after the last page.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const betaComplianceReviewNotice of client.beta.compliance.review.notices.list()) {
+  console.log(betaComplianceReviewNotice.id);
+}
+```
+
+#### Example response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "case_ids": [
+        "string"
+      ],
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "kind": {
+        "type": "response_requested"
+      },
+      "message": "message",
+      "organization_id": "organization_id",
+      "respond_by": "2019-12-27T18:11:19.117Z",
+      "type": "compliance_review_notice"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+#### Parameters
+
+```ts
+interface NoticeListParams {
+  /** Return only notices whose `case_ids` include this case (`rvc_...`). A case that the API key can't read returns an empty list. */
+  case_id?: string; // query parameter
+  /** Return only notices whose `created_at` is after this time. */
+  "created_at[gt]"?: string; // query parameter, format: date-time
+  /** Return notices whose `created_at` is at or after this time. Notices slightly older than this time are also returned, so that a poll misses no notice. */
+  "created_at[gte]"?: string; // query parameter, format: date-time
+  /** Return only notices whose `created_at` is before this time. */
+  "created_at[lt]"?: string; // query parameter, format: date-time
+  /** Return only notices whose `created_at` is at or before this time. */
+  "created_at[lte]"?: string; // query parameter, format: date-time
+  /** Number of notices to return per page, between 1 and 100. Defaults to 20. */
+  limit?: number; // query parameter, format: int32
+  /** Sort direction, by `created_at` and then by `id`. Defaults to `desc`. */
+  order?: BetaComplianceReviewOrder; // query parameter
+  /** Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it. */
+  page?: string; // query parameter
+  /** Optional header to specify the beta version(s) you want to use. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** A message from Anthropic to an organization about its review cases or about the organization as a whole, such as a request to respond by a date, a warning, or a question. A notice doesn't change after Anthropic sends it. */
+interface BetaComplianceReviewNotice {
+  /** The object type, always `compliance_review_notice`. */
+  type: "compliance_review_notice";
+  /** The unique ID of the notice (`rvn_...`). */
+  id: string;
+  /** The IDs of the cases that the notice is about (`rvc_...`). Empty when the notice is about the whole organization. */
+  case_ids: Array<string>;
+  /** When Anthropic sent the notice. */
+  created_at: string; // format: date-time
+  /** What kind of notice this is. */
+  kind: BetaComplianceReviewNoticeKind;
+  /** The text of the notice. */
+  message: string;
+  /** The UUID of the organization that the notice is for. */
+  organization_id: string;
+  /** The time by which Anthropic asks for an answer. Null when there is no deadline. Missing it changes nothing on a case, and the time to respond to a case can end before it. */
+  respond_by: string | null; // format: date-time
+}
+```
+
+#### Types
+
+```ts
+interface BetaComplianceReviewNoticeKind {
+  /** `response_requested` asks you to respond to the cases in `case_ids`. For `warning` and `question`, `message` explains how to answer if an answer is needed. New values can appear, so accept a value that you don't know. */
+  type: "response_requested" | "warning" | "question";
+}
+```
+
+## Beta › Compliance › Review › Items
+
+### Get Review Item
+
+- Signature: `client.beta.compliance.review.items.retrieve(itemID: string, params?: ItemRetrieveParams, options?: RequestOptions): BetaComplianceReviewItem`
+- Endpoint: `GET /v1/compliance/review/items/{item_id}`
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace.
+
+If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`.
+
+The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaComplianceReviewItem = await client.beta.compliance.review.items.retrieve("item_id");
+
+console.log(betaComplianceReviewItem.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "id",
+  "actor": {
+    "email_address": "email_address",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "content_expires_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "details": {
+    "content": {
+      "request": {
+        "foo": "bar"
+      },
+      "response": {
+        "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
+        "container": {
+          "id": "container_011CpZohnwH4vuy7gazohgSP",
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "skills": [
+            {
+              "skill_id": "pdf",
+              "type": "anthropic",
+              "version": "latest"
+            }
+          ]
+        },
+        "content": [
+          {
+            "citations": null,
+            "text": "Hi! My name is Claude.",
+            "type": "text"
+          }
+        ],
+        "context_management": {
+          "applied_edits": [
+            {
+              "cleared_input_tokens": 0,
+              "cleared_tool_uses": 0,
+              "type": "clear_tool_uses_20250919"
+            }
+          ]
+        },
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 2051,
+          "cache_read_input_tokens": 2051,
+          "fallback_credit": {
+            "status": {
+              "type": "redeemed"
+            }
+          },
+          "inference_geo": "global",
+          "input_tokens": 2095,
+          "iterations": [
+            {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "model": "claude-fable-5-2",
+              "output_tokens": 0,
+              "type": "message"
+            }
+          ],
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_fetch_requests": 2,
+            "web_search_requests": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "input_transformations": [
+          {
+            "path": "path",
+            "reason": "model_binding_mismatch",
+            "type": "thinking_dropped"
+          }
+        ]
+      },
+      "type": "create_message"
+    },
+    "content_unavailable_reason": {
+      "type": "not_captured"
+    },
+    "model": "model",
+    "type": "message"
+  },
+  "organization_id": "organization_id",
+  "read_reason": {
+    "type": "safeguards_review"
+  },
+  "type": "compliance_review_item",
+  "user_profile_id": "user_profile_id",
+  "workspace_id": "workspace_id"
+}
+```
+
+#### Parameters
+
+```ts
+/** The ID of the item. For a message, its ID as the client received it or as a review case lists it, such as `msg_...`. */
+itemID: string; // path parameter
+
+interface ItemRetrieveParams {
+  /** Optional header to specify the beta version(s) you want to use. */
+  betas?: Array<AnthropicBeta>; // header parameter
+  /** The ID of the user profile that the message was recorded with (`uprof_...`). Send it for a message recorded with a user profile, and leave it out for a message recorded with none. */
+  user_profile_id?: string; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** One stored item that the organization it belongs to can read for review. */
+interface BetaComplianceReviewItem {
+  /** The object type, always `compliance_review_item`. */
+  type: "compliance_review_item";
+  /** The ID of the item. For a message, its own ID, such as `msg_...`. */
+  id: string;
+  /** For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know. */
+  actor: BetaComplianceReviewActor | null;
+  /** Read the item, and save any copy you need, by this time. The item can stop being readable sooner. */
+  content_expires_at: string; // format: date-time
+  /** For a message, when Anthropic received the call. */
+  created_at: string; // format: date-time
+  /** What is particular to this kind of item. New types can appear, so accept a type that you don't know. */
+  details: BetaComplianceReviewMessageDetails;
+  /** The UUID of the organization that the item belongs to. For a message, the organization that sent it. */
+  organization_id: string;
+  /** Why the item is readable. New types can appear, so accept a type that you don't know. */
+  read_reason: BetaComplianceReviewSafeguardsReason;
+  /** The ID of the user profile that the item was attributed to (`uprof_...`). Null when none was recorded. */
+  user_profile_id: string | null;
+  /** The ID of the workspace (`wrkspc_...`). Null when the item isn't attributed to a workspace. */
+  workspace_id: string | null;
+}
+```
+
+#### Types
+
+```ts
+type BetaComplianceReviewActor = BetaComplianceReviewUserActor | BetaComplianceReviewAPIActor | BetaComplianceReviewServiceAccountActor;
+
+interface BetaComplianceReviewMessageDetails {
+  type: "message";
+  /** The stored request and response. Null when `content_unavailable_reason` is set. New types can appear, so accept a type that you don't know. */
+  content: BetaComplianceReviewCreateMessageContent | null;
+  /** Why `content` is null. Null when `content` is set. New types can appear, so accept a type that you don't know. */
+  content_unavailable_reason: BetaComplianceReviewContentUnavailableReason | null;
+  /** The model that the call named. Null when none was recorded. */
+  model: string | null;
+}
+
+interface BetaComplianceReviewSafeguardsReason {
+  type: "safeguards_review";
+}
+
+/** A signed-in user. */
+interface BetaComplianceReviewUserActor {
+  type: "user_actor";
+  /** The user's email address. Set only for a current member of an organization that the API key can read. */
+  email_address: string | null;
+  /** The ID of the user (`user_...`). */
+  user_id: string;
+}
+
+/** An API key. */
+interface BetaComplianceReviewAPIActor {
+  type: "api_actor";
+  /** The ID of the API key (`apikey_...`). */
+  api_key_id: string;
+}
+
+/** A service account. */
+interface BetaComplianceReviewServiceAccountActor {
+  type: "service_account_actor";
+  /** The ID of the service account (`svac_...`). */
+  service_account_id: string;
+}
+
+interface BetaComplianceReviewCreateMessageContent {
+  type: "create_message";
+  /** The `POST /v1/messages` request body, without thinking blocks or unpublished fields. For a user's message from an Anthropic app, such as Claude Code, `system` is a placeholder. */
+  request: Record<string, unknown>;
+  /** The model's `Message`, without thinking blocks or unpublished fields. Null when no response was stored, for example because the client disconnected. */
+  response: BetaMessage | null;
+}
+
+type BetaComplianceReviewContentUnavailableReason = BetaComplianceReviewContentNotCaptured | BetaComplianceReviewStoredCopyUnavailable;
+
+/** No copy of the message was stored. */
+interface BetaComplianceReviewContentNotCaptured {
+  type: "not_captured";
+}
+
+/** A copy of the message was stored and can't be returned. */
+interface BetaComplianceReviewStoredCopyUnavailable {
+  type: "stored_copy_unavailable";
+}
+```
+
 ## Beta › Organization
 
 ### Get Current Organization
@@ -18252,7 +19443,7 @@ for await (const betaAPIKey of client.beta.organization.apiKeys.list()) {
 {
   "data": [
     {
-      "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+      "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
       "created_at": "2024-10-30T23:58:27.427722Z",
       "created_by": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -18267,7 +19458,7 @@ for await (const betaAPIKey of client.beta.organization.apiKeys.list()) {
       },
       "scope": {
         "type": "workspace",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "status": "active",
       "type": "api_key"
@@ -18387,7 +19578,7 @@ console.log(betaAPIKey.id);
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -18402,7 +19593,7 @@ console.log(betaAPIKey.id);
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -18439,7 +19630,7 @@ console.log(betaAPIKey.id);
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -18454,7 +19645,7 @@ console.log(betaAPIKey.id);
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -18486,6 +19677,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `WorkspaceAPIKeyLimitExceededError` (HTTP status 400, error code `workspace_api_key_limit_exceeded`)
 
   The workspace has reached its limit of active API keys.
+
+- `APIKeyRequesterUnconfirmedError` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
@@ -20069,7 +21264,7 @@ const client = new Anthropic({
 
 const betaFederationRuleWorkspace =
   await client.beta.organization.federation.rules.workspaces.add("federation_rule_id", {
-    workspace_id: "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    workspace_id: "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   });
 
 console.log(betaFederationRuleWorkspace.created_by_actor_id);
@@ -20926,6 +22121,10 @@ interface ServiceAccountArchiveParams {
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
+- `APIKeyRequesterUnconfirmedError` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -21772,6 +22971,449 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
 
+## Beta › Organization › Providers › Google › Projects › Data Controls
+
+### Get Google-Managed Project Data Controls
+
+- Signature: `client.beta.organization.providers.google.projects.dataControls.retrieve(projectNumber: string, params?: DataControlRetrieveParams, options?: RequestOptions): BetaGoogleManagedProjectDataControls`
+- Endpoint: `GET /v1/organizations/providers/google/projects/{project_number}/data_controls`
+- Beta header: `anthropic-beta: google-managed-data-controls-2026-09-01`
+
+Get a Google Cloud project's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+Your organization must have proved that it owns the project.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaGoogleManagedProjectDataControls =
+  await client.beta.organization.providers.google.projects.dataControls.retrieve(
+    "123456789012"
+  );
+
+console.log(betaGoogleManagedProjectDataControls.cmek);
+```
+
+#### Example response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Google Cloud project's number, such as `123456789012`, not its project ID. */
+projectNumber: string; // path parameter
+
+interface DataControlRetrieveParams {
+  /** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** A Google Cloud project's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Your organization has one of these objects for each Google Cloud project that it has proved it owns. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions. */
+interface BetaGoogleManagedProjectDataControls {
+  /** Object type. Always `google_managed_project_data_controls`. */
+  type: "google_managed_project_data_controls";
+  /** The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project. */
+  cmek: BetaGoogleManagedProjectCMEKControl;
+  /** The number of the Google Cloud project that these controls belong to, in decimal. */
+  project_number: string;
+  /** The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project. */
+  storage: BetaGoogleManagedProjectStorageControl;
+  /** When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count. */
+  updated_at: string; // format: date-time
+}
+```
+
+#### Types
+
+```ts
+type BetaGoogleManagedProjectCMEKControl = BetaGoogleManagedProjectCMEKDisabled | BetaGoogleManagedProjectCMEKEnabled;
+
+type BetaGoogleManagedProjectStorageControl = BetaGoogleManagedProjectStorageDisabled | BetaGoogleManagedProjectStorageEnabled;
+
+/** The control is off and has no keys. */
+interface BetaGoogleManagedProjectCMEKDisabled {
+  type: "disabled";
+  /** Keys that a region has retired, earliest `expires_at` first. */
+  retired_keys: Array<BetaGoogleManagedProjectRetiredKey>;
+}
+
+/** The control is on and has a key for at least one region. */
+interface BetaGoogleManagedProjectCMEKEnabled {
+  type: "enabled";
+  /** The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out. */
+  external_key_ids: Record<string, string>;
+  /** Keys that a region has retired, earliest `expires_at` first. */
+  retired_keys: Array<BetaGoogleManagedProjectRetiredKey>;
+  /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
+  status: Record<string, BetaGoogleManagedProjectCMEKRegionStatus>;
+}
+
+interface BetaGoogleManagedProjectRetiredKey {
+  /** When this entry is removed, in RFC 3339 format. */
+  expires_at: string; // format: date-time
+  /** The ID of the retired External Key (`ekey_...`). */
+  external_key_id: string;
+  /** The code of the region that retired the key. */
+  region: string;
+}
+
+type BetaGoogleManagedProjectCMEKRegionStatus = BetaGoogleManagedProjectCMEKRegionNotConfigured | BetaGoogleManagedProjectCMEKRegionPending | BetaGoogleManagedProjectCMEKRegionActive | BetaGoogleManagedProjectCMEKRegionFailed | BetaGoogleManagedProjectCMEKRegionSuspended;
+
+/** No key is set for this region. */
+interface BetaGoogleManagedProjectCMEKRegionNotConfigured {
+  type: "not_configured";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+}
+
+/** The region is validating the configured key, or the key has passed validation and the region has not started to apply it. */
+interface BetaGoogleManagedProjectCMEKRegionPending {
+  type: "pending";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+  /** Why the latest validation attempt failed. `null` when no attempt has failed. */
+  error: string | null;
+}
+
+/** The configured key passed validation, and the region applies it. */
+interface BetaGoogleManagedProjectCMEKRegionActive {
+  type: "active";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+  /** Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works. */
+  error: string | null;
+  /** When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report. */
+  last_checked_at: string | null; // format: date-time
+  /** When the status last became `active`, in RFC 3339 format. */
+  validated_at: string; // format: date-time
+}
+
+/** The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key. */
+interface BetaGoogleManagedProjectCMEKRegionFailed {
+  type: "failed";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+  /** Why the region cannot use the configured key. */
+  error: string;
+}
+
+/** Anthropic has withdrawn or paused its approval of customer-managed keys for this project, so the region does not apply the control. */
+interface BetaGoogleManagedProjectCMEKRegionSuspended {
+  type: "suspended";
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+}
+
+/** The control is off and has no buckets. */
+interface BetaGoogleManagedProjectStorageDisabled {
+  type: "disabled";
+  /** Buckets that a region has retired, earliest `expires_at` first. */
+  retired_buckets: Array<BetaGoogleManagedProjectRetiredBucket>;
+}
+
+/** The control is on and has a bucket for at least one region. */
+interface BetaGoogleManagedProjectStorageEnabled {
+  type: "enabled";
+  /** The bucket configured for each region, keyed by region code. A region with no bucket is left out. */
+  buckets: Record<string, BetaGoogleManagedProjectStorageBucket>;
+  /** Buckets that a region has retired, earliest `expires_at` first. */
+  retired_buckets: Array<BetaGoogleManagedProjectRetiredBucket>;
+  /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
+  status: Record<string, BetaGoogleManagedProjectStorageRegionStatus>;
+}
+
+interface BetaGoogleManagedProjectRetiredBucket {
+  /** The bucket's Cloud Storage name. */
+  bucket_name: string;
+  /** When this entry is removed, in RFC 3339 format. */
+  expires_at: string; // format: date-time
+  /** The number of the Google Cloud project that holds the bucket, in decimal. */
+  project_number: string;
+  /** The code of the region that retired the bucket. */
+  region: string;
+}
+
+interface BetaGoogleManagedProjectStorageBucket {
+  /** The bucket's Cloud Storage name. */
+  bucket_name: string;
+  /** The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key. */
+  kms_key_name: string | null;
+  /** The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket. */
+  location: string | null;
+  /** The ID of the project that holds the bucket. `null` until the region has confirmed the bucket. */
+  project_id: string | null;
+  /** The number of the Google Cloud project that holds the bucket, in decimal. */
+  project_number: string;
+}
+
+type BetaGoogleManagedProjectStorageRegionStatus = BetaGoogleManagedProjectStorageRegionNotConfigured | BetaGoogleManagedProjectStorageRegionPending | BetaGoogleManagedProjectStorageRegionActive | BetaGoogleManagedProjectStorageRegionFailed | BetaGoogleManagedProjectStorageRegionSuspended;
+
+/** No bucket is set for this region. */
+interface BetaGoogleManagedProjectStorageRegionNotConfigured {
+  type: "not_configured";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedProjectEffectiveBucket | null;
+}
+
+/** The region is verifying the configured bucket. */
+interface BetaGoogleManagedProjectStorageRegionPending {
+  type: "pending";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedProjectEffectiveBucket | null;
+  /** The checks that the latest reported verification attempt failed. Empty when none has failed. */
+  failed_checks: Array<BetaGoogleManagedProjectStorageFailedCheck>;
+}
+
+/** The configured bucket passed verification, and the region applies it. */
+interface BetaGoogleManagedProjectStorageRegionActive {
+  type: "active";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedProjectEffectiveBucket | null;
+  /** The checks that the latest reported daily verification failed. Empty when it passed. */
+  failed_checks: Array<BetaGoogleManagedProjectStorageFailedCheck>;
+  /** When the status last became `active`, in RFC 3339 format. */
+  validated_at: string; // format: date-time
+}
+
+/** The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket. */
+interface BetaGoogleManagedProjectStorageRegionFailed {
+  type: "failed";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedProjectEffectiveBucket | null;
+  /** The checks that the last reported verification attempt failed. */
+  failed_checks: Array<BetaGoogleManagedProjectStorageFailedCheck>;
+}
+
+/** Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control. */
+interface BetaGoogleManagedProjectStorageRegionSuspended {
+  type: "suspended";
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedProjectEffectiveBucket | null;
+}
+
+interface BetaGoogleManagedProjectEffectiveBucket {
+  /** The bucket's Cloud Storage name. */
+  bucket_name: string;
+  /** The number of the Google Cloud project that holds the bucket, in decimal. */
+  project_number: string;
+}
+
+interface BetaGoogleManagedProjectStorageFailedCheck {
+  /** Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values. */
+  check: "bucket_settings" | "deletion_policy" | "encryption" | "grant_mismatch" | "kms_key_refused" | "label_mismatch" | "lifecycle_rules" | "location_mismatch" | "probe_failed" | "project_not_verified" | "versioning";
+  /** What failed and, where you can fix it, what to change. */
+  message: string;
+  /** On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values. */
+  role: "ingest" | "maintenance" | "media_erasure" | "read" | "verify" | null;
+}
+```
+
+### Update Google-Managed Project Data Controls
+
+- Signature: `client.beta.organization.providers.google.projects.dataControls.update(projectNumber: string, params: DataControlUpdateParams, options?: RequestOptions): BetaGoogleManagedProjectDataControls`
+- Endpoint: `POST /v1/organizations/providers/google/projects/{project_number}/data_controls`
+- Beta header: `anthropic-beta: google-managed-data-controls-2026-09-01`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+Your organization must have proved that it owns the project. Only one organization at a time can have controls turned on for a project.
+
+**Requires a credential that identifies a user or a service account**: an OAuth access token with the `org:admin` scope, or an organization-scoped API key that belongs to a user or service account whose organization role can update these controls. The `admin`, `owner` and `primary_owner` roles can. An Admin API key gets a `403` error.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaGoogleManagedProjectDataControls =
+  await client.beta.organization.providers.google.projects.dataControls.update(
+    "123456789012",
+    {}
+  );
+
+console.log(betaGoogleManagedProjectDataControls.cmek);
+```
+
+#### Example response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Google Cloud project's number, such as `123456789012`, not its project ID. */
+projectNumber: string; // path parameter
+
+interface DataControlUpdateParams {
+  /** The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both. */
+  cmek?: BetaGoogleManagedProjectCMEKControlParams;
+  /** The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both. */
+  storage?: BetaGoogleManagedProjectStorageControlParams;
+  /** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaCMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `BetaExternalKeyNotFoundError` (HTTP status 400, error code `external_key_not_found`)
+
+  The organization has no active External Key with this ID. The message names the field.
+
+- `BetaExternalKeyProviderMismatchError` (HTTP status 400, error code `external_key_provider_mismatch`)
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+- `BetaGCPProjectNotVerifiedError` (HTTP status 400, error code `gcp_project_not_verified`)
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+- `KeyProfileMismatchError` (HTTP status 400, error code `key_profile_mismatch`)
+
+  After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+- `BetaOrganizationNotEligibleError` (HTTP status 400, error code `organization_not_eligible`)
+
+  The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+- `BetaRegionNotSupportedError` (HTTP status 400, error code `region_not_supported`)
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+- `BetaStorageNotApprovedError` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `BetaGCPProjectControlledByAnotherOrganizationError` (HTTP status 409, error code `gcp_project_controlled_by_another_organization`)
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+- `BetaStorageInUseError` (HTTP status 409, error code `storage_in_use`)
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+#### Types
+
+```ts
+type BetaGoogleManagedProjectCMEKControlParams = BetaGoogleManagedProjectCMEKDisabledParams | BetaGoogleManagedProjectCMEKEnabledParams;
+
+type BetaGoogleManagedProjectStorageControlParams = BetaGoogleManagedProjectStorageDisabledParams | BetaGoogleManagedProjectStorageEnabledParams;
+
+/** Turns the control off and removes every region's key. */
+interface BetaGoogleManagedProjectCMEKDisabledParams {
+  type: "disabled";
+}
+
+/** Turns the control on, or changes its keys while it is on. */
+interface BetaGoogleManagedProjectCMEKEnabledParams {
+  type: "enabled";
+  /** The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key. */
+  external_key_ids?: Record<string, string | null>;
+}
+
+/** Turns the control off and removes every region's bucket. */
+interface BetaGoogleManagedProjectStorageDisabledParams {
+  type: "disabled";
+}
+
+/** Turns the control on, or changes its buckets while it is on. */
+interface BetaGoogleManagedProjectStorageEnabledParams {
+  type: "enabled";
+  /** The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. */
+  buckets?: Record<string, BetaGoogleManagedProjectBucketReference | null>;
+}
+
+interface BetaGoogleManagedProjectBucketReference {
+  /** The bucket's Cloud Storage name. */
+  bucket_name: string;
+  /** The number of the Google Cloud project that holds the bucket, in decimal. */
+  project_number: string;
+}
+```
+
 ## Beta › Organization › Users
 
 ### List Users
@@ -22005,6 +23647,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The user is the organization's only member. Add another member before removing this one.
 
+- `APIKeyRequesterUnconfirmedError` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -22130,7 +23776,7 @@ for await (const betaWorkspace of client.beta.organization.workspaces.list()) {
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",
@@ -22286,7 +23932,7 @@ console.log(betaWorkspace.id);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -22488,7 +24134,7 @@ console.log(betaWorkspace.id);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -22555,7 +24201,7 @@ console.log(betaWorkspace.id);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -22680,6 +24326,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
+- `UserProfileClearedError` (HTTP status 400, error code `user_profile_cleared`)
+
+  Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 - `UserProfileNotFoundError` (HTTP status 400, error code `user_profile_not_found`)
 
   The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -22755,7 +24405,7 @@ console.log(betaWorkspace.id);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -23114,7 +24764,7 @@ for await (const betaWorkspaceMember of client.beta.organization.workspaces.memb
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
     }
   ],
@@ -23183,7 +24833,7 @@ console.log(betaWorkspaceMember.user_id);
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -23242,7 +24892,7 @@ console.log(betaWorkspaceMember.user_id);
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -23287,7 +24937,7 @@ console.log(betaWorkspaceMember.user_id);
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -23345,7 +24995,7 @@ console.log(member.user_id);
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 
@@ -25534,7 +27184,7 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -25550,7 +27200,7 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z",
       "usage": {
@@ -25877,7 +27527,7 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -25895,7 +27545,7 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
         "speed": "fast",
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z"
     }
@@ -34142,14 +35792,54 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ## Types
 
 ```ts
+/** Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic. */
+interface BetaCMEKNotApprovedErrorDetails {
+  error_code: "cmek_not_approved";
+}
+
+/** The organization has no active External Key with this ID. The message names the field. */
+interface BetaExternalKeyNotFoundErrorDetails {
+  error_code: "external_key_not_found";
+}
+
+/** The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes. */
+interface BetaExternalKeyProviderMismatchErrorDetails {
+  error_code: "external_key_provider_mismatch";
+}
+
+/** Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait. */
+interface BetaGCPProjectControlledByAnotherOrganizationErrorDetails {
+  error_code: "gcp_project_controlled_by_another_organization";
+}
+
+/** The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field. */
+interface BetaGCPProjectNotVerifiedErrorDetails {
+  error_code: "gcp_project_not_verified";
+}
+
 /** The beta that the endpoint requires is not enabled for the organization. The message names the beta value. */
 interface BetaOrganizationNotEnrolledInBetaErrorDetails {
   error_code: "organization_not_enrolled_in_beta";
 }
 
+/** The request names a region code that the control does not take from this organization. The message names the field. */
+interface BetaRegionNotSupportedErrorDetails {
+  error_code: "region_not_supported";
+}
+
 /** The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection. */
 interface BetaRequestBodyTimeoutErrorDetails {
   error_code: "request_body_timeout";
+}
+
+/** The bucket is already in use, or was in use recently. Name a different bucket. */
+interface BetaStorageInUseErrorDetails {
+  error_code: "storage_in_use";
+}
+
+/** Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic. */
+interface BetaStorageNotApprovedErrorDetails {
+  error_code: "storage_not_approved";
 }
 
 /** The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these. */

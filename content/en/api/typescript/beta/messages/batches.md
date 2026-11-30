@@ -139,7 +139,7 @@ interface Request {
   /** Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests, as results may be given out of request order. Must be unique for each request within the Message Batch. */
   custom_id: string; // minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]{1,64}$
   /** Messages API creation parameters for the individual request. See the [Messages API reference](https://platform.claude.com/docs/en/api/messages?sdk_languages=typescript) for full documentation on available parameters. */
-  params: Params;
+  params: MessageCreateParamsNonStreaming;
 }
 
 type AnthropicBeta =
@@ -192,6 +192,7 @@ type AnthropicBeta =
   | "experimental-claude-tag-2026-10-21"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "efs-2026-10-01"
+  | "google-managed-data-controls-2026-09-01"
   | "user-profiles-billing-2026-10-01"
   /** @deprecated This value is no longer needed. Remove it from your requests. */
   | "message-batches-2024-09-24"
@@ -227,7 +228,7 @@ interface BetaMessageBatchRequestCounts {
   succeeded: number; // default: 0
 }
 
-interface Params {
+interface MessageCreateParamsNonStreaming {
   /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
   max_tokens: number; // minimum: 0
   /**

@@ -121,6 +121,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -534,6 +536,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -882,6 +886,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -1224,6 +1230,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -1606,6 +1614,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -1813,6 +1823,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -2327,6 +2339,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -2432,5 +2446,1219 @@ public final class Main {
   "expires_at": "2026-03-15T10:15:00Z",
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
+}
+```
+
+## User Profiles › Providers › Google › Data Controls
+
+### Get Google-Managed Data Controls
+
+`BetaGoogleManagedDataControls beta().userProfiles().providers().google().dataControls().retrieve(params = DataControlRetrieveParams.none(), requestOptions = RequestOptions.none())`
+
+**GET** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+#### Parameters
+
+- `DataControlRetrieveParams params`
+
+  - `Optional<String> userProfileId` (path parameter)
+
+    The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> workspaceId` (header parameter)
+
+    Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+    Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `JsonValue type = "google_managed_data_controls"`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `String bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCmekControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+    - `class BetaGoogleManagedCmekDisabled`
+
+      The control is off and has no keys.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedCmekEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `ExternalKeyIds externalKeyIds`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedCmekRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedCmekRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedCmekRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `Optional<OffsetDateTime> lastCheckedAt`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedCmekRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `String error`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedCmekRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+    - `class BetaGoogleManagedStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `Buckets buckets`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `Optional<String> kmsKeyName`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `Optional<String> location`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `Optional<String> projectId`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `String bucketName`
+
+              The bucket's Cloud Storage name.
+
+            - `String projectNumber`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `LABEL_MISMATCH("label_mismatch")`
+
+              - `LOCATION_MISMATCH("location_mismatch")`
+
+              - `ENCRYPTION("encryption")`
+
+              - `VERSIONING("versioning")`
+
+              - `BUCKET_SETTINGS("bucket_settings")`
+
+              - `LIFECYCLE_RULES("lifecycle_rules")`
+
+              - `DELETION_POLICY("deletion_policy")`
+
+              - `GRANT_MISMATCH("grant_mismatch")`
+
+              - `KMS_KEY_REFUSED("kms_key_refused")`
+
+              - `PROBE_FAILED("probe_failed")`
+
+              - `PROJECT_NOT_VERIFIED("project_not_verified")`
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `INGEST("ingest")`
+
+              - `READ("read")`
+
+              - `MAINTENANCE("maintenance")`
+
+              - `MEDIA_ERASURE("media_erasure")`
+
+              - `VERIFY("verify")`
+
+        - `class BetaGoogleManagedStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the last reported verification attempt failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `OffsetDateTime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+  - `String userProfileId`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.BetaGoogleManagedDataControls;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.DataControlRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaGoogleManagedDataControls betaGoogleManagedDataControls = client.beta().userProfiles().providers().google().dataControls().retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+### Update Google-Managed Data Controls
+
+`BetaGoogleManagedDataControls beta().userProfiles().providers().google().dataControls().update(params = DataControlUpdateParams.none(), requestOptions = RequestOptions.none())`
+
+**POST** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+#### Parameters
+
+- `DataControlUpdateParams params`
+
+  - `Optional<String> userProfileId` (path parameter)
+
+    The ID of the user profile whose Google-managed data controls to update (`uprof_...`).
+
+  - `Optional<List<AnthropicBeta>> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+    - `COMPUTER_USE_2024_10_22("computer-use-2024-10-22")`
+
+    - `COMPUTER_USE_2025_01_24("computer-use-2025-01-24")`
+
+    - `OUTPUT_128K_2025_02_19("output-128k-2025-02-19")`
+
+    - `MCP_CLIENT_2025_04_04("mcp-client-2025-04-04")`
+
+    - `MCP_CLIENT_2025_11_20("mcp-client-2025-11-20")`
+
+    - `DEV_FULL_THINKING_2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `INTERLEAVED_THINKING_2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CODE_EXECUTION_2025_05_22("code-execution-2025-05-22")`
+
+    - `CONTEXT_1M_2025_08_07("context-1m-2025-08-07")`
+
+    - `CONTEXT_MANAGEMENT_2025_06_27("context-management-2025-06-27")`
+
+    - `MODEL_CONTEXT_WINDOW_EXCEEDED_2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FAST_MODE_2026_02_01("fast-mode-2026-02-01")`
+
+    - `OUTPUT_300K_2026_03_24("output-300k-2026-03-24")`
+
+    - `USER_PROFILES_2026_03_24("user-profiles-2026-03-24")`
+
+    - `USER_PROFILES_2026_08_18("user-profiles-2026-08-18")`
+
+    - `USER_PROFILES_2026_09_04("user-profiles-2026-09-04")`
+
+    - `ADVISOR_TOOL_2026_03_01("advisor-tool-2026-03-01")`
+
+    - `MANAGED_AGENTS_2026_04_01("managed-agents-2026-04-01")`
+
+    - `DREAMING_2026_04_21("dreaming-2026-04-21")`
+
+    - `THINKING_TOKEN_COUNT_2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `SERVER_SIDE_FALLBACK_2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `SERVER_SIDE_FALLBACK_2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FALLBACK_CREDIT_2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FALLBACK_CREDIT_2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AGENT_MEMORY_2026_07_22("agent-memory-2026-07-22")`
+
+    - `MID_CONVERSATION_TOOL_CHANGES_2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `COMPACT_2026_01_12("compact-2026-01-12")`
+
+    - `COMPUTER_USE_2025_11_24("computer-use-2025-11-24")`
+
+    - `MCP_TUNNELS_2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `STRUCTURED_OUTPUTS_2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TASK_BUDGETS_2026_03_13("task-budgets-2026-03-13")`
+
+    - `THINKING_DISPLAY_UPDATES_2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `THINKING_BINDING_CONTROLS_2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `COMPACT_2026_09_04("compact-2026-09-04")`
+
+    - `INLINE_TOOLS_2026_09_15("inline-tools-2026-09-15")`
+
+    - `MCP_CLIENT_2026_09_15("mcp-client-2026-09-15")`
+
+    - `CE_PLUGINS_2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SPEND_LIMIT_READS_2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TELEMETRY_DESTINATIONS_2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `WEBHOOKS_2026_10_07("webhooks-2026-10-07")`
+
+    - `ADMIN_USER_SIGN_OUT_2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MESSAGE_THREADS_2026_08_12("message-threads-2026-08-12")`
+
+    - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `EFS_2026_10_01("efs-2026-10-01")`
+
+    - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
+
+    - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PROMPT_CACHING_2024_07_31("prompt-caching-2024-07-31")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `PDFS_2024_09_25("pdfs-2024-09-25")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_COUNTING_2024_11_01("token-counting-2024-11-01")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `TOKEN_EFFICIENT_TOOLS_2025_02_19("token-efficient-tools-2025-02-19")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `FILES_API_2025_04_14("files-api-2025-04-14")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+    - `EXTENDED_CACHE_TTL_2025_04_11("extended-cache-ttl-2025-04-11")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `SKILLS_2025_10_02("skills-2025-10-02")`
+
+      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+    - `CACHE_DIAGNOSIS_2026_04_07("cache-diagnosis-2026-04-07")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+    - `CE_USER_MANAGEMENT_2026_07_13("ce-user-management-2026-07-13")`
+
+      **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `Optional<String> workspaceId` (header parameter)
+
+    Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+    Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+  - `Optional<BetaGoogleManagedCmekControlParams> cmek`
+
+    The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+  - `Optional<BetaGoogleManagedStorageControlParams> storage`
+
+    The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions.
+
+  - `JsonValue type = "google_managed_data_controls"`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `String bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCmekControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+    - `class BetaGoogleManagedCmekDisabled`
+
+      The control is off and has no keys.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+    - `class BetaGoogleManagedCmekEnabled`
+
+      The control is on and has a key for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `ExternalKeyIds externalKeyIds`
+
+        The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out.
+
+      - `List<BetaGoogleManagedRetiredKey> retiredKeys`
+
+        Keys that a region has retired, earliest `expires_at` first.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String externalKeyId`
+
+          The ID of the retired External Key (`ekey_...`).
+
+        - `String region`
+
+          The code of the region that retired the key.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedCmekRegionNotConfigured`
+
+          No key is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+        - `class BetaGoogleManagedCmekRegionPending`
+
+          The region is validating the configured key, or the key has passed validation and the region has not started to apply it.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why the latest validation attempt failed. `null` when no attempt has failed.
+
+        - `class BetaGoogleManagedCmekRegionActive`
+
+          The configured key passed validation, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `Optional<String> error`
+
+            Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works.
+
+          - `Optional<OffsetDateTime> lastCheckedAt`
+
+            When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report.
+
+            format: date-time
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedCmekRegionFailed`
+
+          The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+          - `String error`
+
+            Why the region cannot use the configured key.
+
+        - `class BetaGoogleManagedCmekRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<String> effectiveExternalKeyId`
+
+            The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+    - `class BetaGoogleManagedStorageDisabled`
+
+      The control is off and has no buckets.
+
+      - `JsonValue type = "disabled"`
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+    - `class BetaGoogleManagedStorageEnabled`
+
+      The control is on and has a bucket for at least one region.
+
+      - `JsonValue type = "enabled"`
+
+      - `Buckets buckets`
+
+        The bucket configured for each region, keyed by region code. A region with no bucket is left out.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `Optional<String> kmsKeyName`
+
+          The resource name of the Cloud KMS key that the bucket encrypts objects under by default. `null` until the region has confirmed the bucket, and when the bucket has no default key.
+
+        - `Optional<String> location`
+
+          The bucket's location, as Cloud Storage reports it. `null` until the region has confirmed the bucket.
+
+        - `Optional<String> projectId`
+
+          The ID of the project that holds the bucket. `null` until the region has confirmed the bucket.
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+      - `List<BetaGoogleManagedRetiredBucket> retiredBuckets`
+
+        Buckets that a region has retired, earliest `expires_at` first.
+
+        - `String bucketName`
+
+          The bucket's Cloud Storage name.
+
+        - `OffsetDateTime expiresAt`
+
+          When this entry is removed, in RFC 3339 format.
+
+          format: date-time
+
+        - `String projectNumber`
+
+          The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `String region`
+
+          The code of the region that retired the bucket.
+
+      - `Status status`
+
+        Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions.
+
+        - `class BetaGoogleManagedStorageRegionNotConfigured`
+
+          No bucket is set for this region.
+
+          - `JsonValue type = "not_configured"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+            - `String bucketName`
+
+              The bucket's Cloud Storage name.
+
+            - `String projectNumber`
+
+              The number of the Google Cloud project that holds the bucket, in decimal.
+
+        - `class BetaGoogleManagedStorageRegionPending`
+
+          The region is verifying the configured bucket.
+
+          - `JsonValue type = "pending"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported verification attempt failed. Empty when none has failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+              - `LABEL_MISMATCH("label_mismatch")`
+
+              - `LOCATION_MISMATCH("location_mismatch")`
+
+              - `ENCRYPTION("encryption")`
+
+              - `VERSIONING("versioning")`
+
+              - `BUCKET_SETTINGS("bucket_settings")`
+
+              - `LIFECYCLE_RULES("lifecycle_rules")`
+
+              - `DELETION_POLICY("deletion_policy")`
+
+              - `GRANT_MISMATCH("grant_mismatch")`
+
+              - `KMS_KEY_REFUSED("kms_key_refused")`
+
+              - `PROBE_FAILED("probe_failed")`
+
+              - `PROJECT_NOT_VERIFIED("project_not_verified")`
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+              - `INGEST("ingest")`
+
+              - `READ("read")`
+
+              - `MAINTENANCE("maintenance")`
+
+              - `MEDIA_ERASURE("media_erasure")`
+
+              - `VERIFY("verify")`
+
+        - `class BetaGoogleManagedStorageRegionActive`
+
+          The configured bucket passed verification, and the region applies it.
+
+          - `JsonValue type = "active"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the latest reported daily verification failed. Empty when it passed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+          - `OffsetDateTime validatedAt`
+
+            When the status last became `active`, in RFC 3339 format.
+
+            format: date-time
+
+        - `class BetaGoogleManagedStorageRegionFailed`
+
+          The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket.
+
+          - `JsonValue type = "failed"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+          - `List<BetaGoogleManagedStorageFailedCheck> failedChecks`
+
+            The checks that the last reported verification attempt failed.
+
+            - `Check check`
+
+              Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values.
+
+            - `String message`
+
+              What failed and, where the end customer can fix it, what to change.
+
+            - `Optional<Role> role`
+
+              On a check about one of the accounts that Anthropic uses to reach the bucket, that account's kind of access, such as `ingest`. `null` on any other check. Anthropic may add values.
+
+        - `class BetaGoogleManagedStorageRegionSuspended`
+
+          Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control.
+
+          - `JsonValue type = "suspended"`
+
+          - `Optional<BetaGoogleManagedBucketReference> effectiveBucket`
+
+            The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket.
+
+  - `OffsetDateTime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+    format: date-time
+
+  - `String userProfileId`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.BetaGoogleManagedDataControls;
+import com.anthropic.models.beta.userprofiles.providers.google.datacontrols.DataControlUpdateParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaGoogleManagedDataControls betaGoogleManagedDataControls = client.beta().userProfiles().providers().google().dataControls().update("uprof_011CZkZCu8hGbp5mYRQgUmz9");
+    }
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```

@@ -178,6 +178,23 @@ ant messages create \
 
 The CLI detects the file type and encodes binary files as base64 automatically. To force a specific encoding use `@file://` for plain text or `@data://` for base64. Escape a literal leading `@` with a backslash (`\@username`).
 
+## Custom headers
+
+To add your own HTTP headers to the CLI’s API requests, set the `ANTHROPIC_CUSTOM_HEADERS` environment variable. For example, a proxy or gateway between the CLI and the API might require a header. Write each header as `Name: value`, with one header on each line. To use this variable, run the [latest version of `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#installation).
+
+```bash
+ANTHROPIC_CUSTOM_HEADERS="X-Team: docs
+X-Environment: staging" ant models list
+```
+
+To see the headers that a command sends, run it with the [`--debug` flag](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#debugging).
+
+The CLI sends your API key in the [`Authorization` header](https://platform.claude.com/docs/en/api/migration-2026-10-21#sdk-authorization-bearer). If a proxy or gateway requires the key in `X-Api-Key`, add the line `X-Api-Key: <key>` to `ANTHROPIC_CUSTOM_HEADERS`. Then, unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` so that the CLI doesn’t also send `Authorization`.
+
+If you export `ANTHROPIC_CUSTOM_HEADERS`, other programs in the same terminal that read it send those headers too. These include Claude Code and programs that use the SDK.
+
+On [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), the CLI ignores `ANTHROPIC_CUSTOM_HEADERS`, so custom headers are not available.
+
 ## Debugging
 
 Add `--debug` to any command to print the exact HTTP request and response (headers and body) to stderr. API keys are redacted.
@@ -187,7 +204,7 @@ ant --debug beta:agents list
 ```
 
 ```text Output wrap
-GET /v1/agents?beta=true HTTP/1.1
+GET /v1/agents HTTP/1.1
 Host: api.anthropic.com
 Anthropic-Beta: managed-agents-2026-04-01
 Anthropic-Version: 2026-10-21

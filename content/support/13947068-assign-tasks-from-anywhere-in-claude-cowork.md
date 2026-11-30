@@ -1,14 +1,80 @@
 # Assign tasks from anywhere in Claude Cowork
 
+**Important:** Dispatch is being retired. It turns off for accounts in stages, and you'll see a notice in Dispatch seven days before it turns off for your account. You can keep using Dispatch until it turns off. Your memory and chats don't move unless you choose to move them. To keep your memory and chats, see **[Save your Dispatch data and choose where to work next](#h_200467ec94)** below.
+
 Claude Cowork gives you one continuous conversation with Claude that you can reach from your phone or your desktop. With Dispatch, you can message Claude from your phone and have it work on your desktop computer, using your local files, connectors, plugins, and apps, then come back to the finished work.
 
 Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 
 ## Availability
 
-Dispatch is in limited beta on some Pro, Max, and Ultra plans, and it isn't available to new users. If you already use Dispatch, you can keep using it for now, and this article still applies. It requires both the Claude Desktop app and the Claude mobile app. If you don't see Dispatch in the Cowork side panel, use Cowork in the cloud instead of the pairing flow described here.
+Dispatch is in limited beta on some Pro, Max, Ultra, and Team plans, and it isn't available to new users. Dispatch isn't available to organizations with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode). If you already use Dispatch, you can keep using it until it turns off for your account, and this article applies until then. It requires both the Claude Desktop app and the Claude mobile app. If you don't see Dispatch in the Cowork side panel, use Cowork in the cloud instead.
 
 The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+
+---
+
+## Save your Dispatch data and choose where to work next
+
+Dispatch turns off in stages, so your account may turn off earlier or later than someone else's. On the web and in Claude Mobile, the notice points you to Claude Desktop, where you can keep your memory and chats.
+
+### Keep your memory and chats
+
+Your memory and chats don't move unless you choose to move them. Once your notice appears, you can copy your Dispatch data to a project, download it, or do both, depending on your plan and your organization's restrictions. Neither option changes or deletes the data in Dispatch.
+
+To copy or download Dispatch data:
+
+1. Open Claude Desktop on the computer you used with Dispatch, and sign in to the same Claude account.
+
+2. Find the notice in Dispatch, or go to **Settings > Desktop app** and find the **Dispatch is going away** card.
+
+3. Click "Copy to project" or "Download files."
+
+Both options keep the same three things: your Dispatch memory, your chat history, and a list of your scheduled tasks.
+
+- **Copy to project (Pro, Max, and Ultra plans):** Creates a private project called "Claude Dispatch." This uploads the data from your computer to your Claude account. You don't need to have the new version of projects already. Copying turns it on for you, which can take a few minutes.
+
+- **Download files (all plans, except organizations with the HIPAA configuration applied):** Saves a zip file to your Downloads folder.
+
+On Team, Enterprise, and Free plans, and for accounts with zero data retention or other compliance restrictions, only "Download files" is available. Organizations with the HIPAA configuration applied can't use either option.
+
+Both options stay in **Settings > Desktop app** for at least 30 days after your notice appears.
+
+### What happens when you copy to a project
+
+- **Memory:** Your preferences, your ongoing work, and the notes Claude kept are copied into the project's memory and its Library. A note over 100 KB goes to the Library only.
+
+- **Chat history:** Your chat history is added to the project's Library as a file that Claude can read, so you can continue where you left off. Very long chats keep the newest messages, up to 20 MiB when you copy and 64 MiB when you download.
+
+- **Scheduled tasks:** A file lists what each task does, when it runs, and which folders it uses. One-time tasks aren't listed. The file is only a list, so it doesn't run the tasks.
+
+## Where your data stays
+
+After these options are removed, the Dispatch files on your computer stay there, but you can't copy or download them from Claude Desktop.
+
+To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Claude on Linux, and then open the local-agent-mode-sessions folder. On Windows, search for local-agent-mode-sessions. Inside that folder, open the folder named with your account ID, then the one named with your organization ID, then agent. Your memory notes are in memory, and your chat logs are raw files in folders that start with local_ditto_. Copy the files out instead of moving or deleting them. Your list of scheduled tasks usually isn't in this folder.
+
+### What stops when Dispatch turns off
+
+- You can't send messages to Dispatch or pair a new phone.
+
+- Dispatch notifications stop.
+
+- Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+
+- Dispatch no longer appears in Claude Desktop or on the web.
+
+- In Claude Mobile, the Dispatch tab becomes read-only if you have chat history. You can read past chats there for now, so save what you want to keep.
+
+### Where to work next
+
+- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**
+
+- **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+
+- **Claude Code:** Remote Control for Claude Code isn't affected by this change.
+
+**Note:** Projects and Cowork don't match Dispatch feature for feature.
 
 ---
 
@@ -20,7 +86,7 @@ To use this capability, you need:
 
 - The most recent version of the **Claude mobile app** installed on your phone. Existing mobile app users will need to update to the latest version before using this capability.
 
-- **A Pro, Max, or Ultra plan**.
+- **A plan that already has Dispatch**.
 
 - **An active internet connection** on both devices.
 
@@ -35,34 +101,6 @@ Message Claude from your phone on the way to work, then follow up from your desk
 When you assign a task, Claude figures out what kind of work is needed and spins up the right session. Development tasks run in Claude Code; knowledge work runs in Cowork. These sessions appear in their respective sidebars. You can click into any session for details, or wait for the result in the thread.
 
 Claude messages you the outcome (a spreadsheet, a memo, a comparison table, a pull request) rather than showing you every step of the process. You'll get a push notification on your phone when a task is done or when Claude needs your go-ahead.
-
----
-
-## Get started
-
-Follow these steps to get started:
-
-1. Download or update Claude Desktop.
-
-2. Download or update Claude for iOS or Android.
-
-3. Open Cowork on either your phone or your desktop.
-
-4. Click “Dispatch” on the left side panel.
-
-5. You’ll land on a page describing the functionality. Click “Get started”:
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2169954086/419674f781edb2977b93cce062b4/93b1893c-d79a-4eb6-b2f1-2fe3e043bd90)
-
-6. On the next screen, you can give Claude access to your files and keep your computer awake by toggling those on:
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2169955082/de4053ee0eab8fcb9263584bb171/d39b77da-1a69-4682-9fdb-7ed488f236b0)
-
-7. Click “Finish setup.”
-
-8. Start messaging Claude within the “Dispatch” section.
-
-After completing these steps, your continuous conversation with Claude syncs across both surfaces automatically.
 
 ---
 
@@ -112,7 +150,7 @@ From your phone, you can now access everything on your desktop through Claude—
 
 Giving a mobile AI agent remote control of a desktop AI agent creates a chain where instructions from your phone can trigger real actions on your computer: reading, moving, or deleting local files, interacting with connected services, controlling your browser, and using your desktop apps. This is powerful, but it also means mistakes (or malicious content the model encounters along the way) can have real consequences. A manipulated instruction, an unexpected command, or a phishing link opened in your browser could cascade into actions that are difficult or impossible to undo.
 
-Before enabling this, make sure you:
+While you use Dispatch, make sure you:
 
 - Trust every app and service in the chain
 

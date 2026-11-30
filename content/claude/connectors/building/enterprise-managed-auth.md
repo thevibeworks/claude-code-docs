@@ -8,7 +8,7 @@
 
 > [!NOTE]
 >
-> Enterprise Managed Auth is available on Claude Team and Enterprise plans. After your authorization server supports it, email `mcp-review@anthropic.com` to have [your directory listing](https://claude.com/docs/connectors/building/managing-your-listing.md) marked as supporting Enterprise Managed Auth.
+> Enterprise Managed Auth is available on Claude Team and Enterprise plans. After your authorization server supports it, and if [your directory listing](https://claude.com/docs/connectors/building/managing-your-listing.md) is [Verified](https://claude.com/docs/connectors/verification.md#verified), email `mcp-review@anthropic.com` to have the listing marked as supporting Enterprise Managed Auth.
 
 Enterprise Managed Auth (EMA) lets organizations connect their users to your MCP server without sending each user through an OAuth consent screen. Claude presents your authorization server with an identity assertion instead: a signed JSON Web Token (JWT) issued by [the customer's identity provider or by Claude](#who-issues-the-identity-assertion). Your authorization server validates the assertion and returns an access token.
 
@@ -113,7 +113,13 @@ The **Client** check in [Validate the identity assertion](#validate-the-identity
 
 Adding or removing `private_key_jwt` in `token_endpoint_auth_methods_supported` changes which client Claude presents through its metadata document. After customers are set up, that change can make their identity provider-issued sign-ins fail the **Client** check until each administrator runs Claude's auto-connect setup again or enters the new client ID in their identity provider. Tell administrators before you make it.
 
-A Claude-issued request always carries the `resource` parameter ([Resource Indicators, RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)), set to the `resource` in your Protected Resource Metadata when that is your MCP server's URL or a parent of it, and otherwise to your MCP server's URL. An identity provider-issued request carries it whenever the customer's identity provider supports forwarding it. Accept the request whether or not `resource` is present, and use it for audience binding when it is.
+When Claude connects a user to your MCP server, the `resource` parameter ([Resource Indicators, RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)) carries the `resource` value from your Protected Resource Metadata, for both kinds of assertion. A request can also arrive without it. Check the parameter before you issue a token:
+
+* **A value that one of your MCP servers publishes**: issue the access token for that server only. Include every deployment that uses this authorization server, such as staging and regional URLs.
+* **Any other value**: reject the request with `invalid_target`
+* **No `resource` parameter**: don't reject the request for that reason, and validate the assertion as usual
+
+Compare the whole value, not a prefix or the host alone, and ignore a trailing slash, letter case in the host, and a default port. If you change a published `resource` value, keep accepting the old one until [Claude's cached copy refreshes](https://claude.com/docs/connectors/building/lazy-authentication.md#allow-for-discovery-caching).
 
 Your authorization server [validates the assertion](#validate-the-identity-assertion) and returns a standard OAuth token response with an access token. Include `expires_in` so Claude knows when to get a new token. Claude doesn't use a refresh token from this grant, so don't issue one for it. Keep issuing refresh tokens in the interactive OAuth flow, which relies on them.
 
@@ -159,6 +165,8 @@ Before the first check, find the one workspace the assertion is for. If you iden
 8. **Time**: `exp` hasn't passed, `iat` isn't in the future, and `nbf`, when present, has passed. Allow at most 60 seconds of clock skew.
 9. **Replay**: a `jti` claim is present. Accept each `jti` from an issuer once, and remember it at least until the assertion's `exp` plus your clock-skew allowance. Treat `jti` as an opaque string. If you can't check whether a `jti` was already used, reject the request.
 
+Also check the request's `resource` parameter, as the token request step in [Authorization server requirements](#authorization-server-requirements) describes. That check fails with `invalid_target`.
+
 Issue the access token for that workspace only, even when the same user belongs to other workspaces in your product.
 
 ### Claude-issued assertions
@@ -202,7 +210,7 @@ Add your MCP server as a custom connector for the test organization, as [Add the
 
 If your MCP server is already in the [Connectors Directory](https://claude.com/docs/connectors/directory.md), add the custom connector at a different URL from your listing's, such as a staging deployment of the same server. A connector at your listing's URL, whether you add it from the directory or by URL, shows the **Auto-connect** row in its **Authentication** section once your listing is marked as supporting Enterprise Managed Auth. The **Authentication** section is on the connector's **Configuration** tab.
 
-To test at your listing's production URL before your listing is marked, email `mcp-review@anthropic.com` and ask to have Enterprise Managed Auth enabled for your connector in your test organization. Include your listing's name and the **Organization ID**, which you copy from [**Organization settings > Organization and access**](https://claude.ai/admin-settings/organization). If your server needs [`aud_tenant`](#identity-assertion-claims) in Claude-issued assertions, say so in the same email.
+To test at your listing's production URL before your listing is marked, add the custom connector at that URL. If your organization already has your connector from the directory, [choose another test organization](#choose-a-test-organization). Then email `mcp-review@anthropic.com` and ask to have Enterprise Managed Auth enabled for your connector in your test organization. Include your listing's name and the **Organization ID**, which you copy from [**Organization settings > Organization and access**](https://claude.ai/admin-settings/organization). If your server needs [`aud_tenant`](#identity-assertion-claims) in Claude-issued assertions, say so in the same email.
 
 **2. Open the auto-connect setup**
 
@@ -216,7 +224,7 @@ Register the issuer URL as the trusted issuer of a test workspace in your produc
 
 **4. Run the connection test**
 
-Click **Run test** under **Connection status**. The test shows which step failed, what Claude sent and what came back, and, for a Claude-issued assertion that was signed, its decoded claims.
+Click **Test connection** under **Connection status**. The test shows which step failed, what Claude sent and what came back, and decoded claims from the identity assertion that Claude received or signed.
 
 ### Cases to check before launch
 
@@ -228,6 +236,8 @@ Check each of these cases before you launch:
 * An assertion whose `iss` is registered for more than one workspace is refused, unless you identify workspaces by your own tenant ID and the assertion's `aud_tenant` names one of those workspaces
 * The same assertion presented a second time is refused
 * An assertion whose `aud` isn't your authorization server's issuer is refused
+* A token request whose `resource` names a server that isn't one of yours is refused with `invalid_target`
+* A valid token request with no `resource` signs the user in
 * For a Claude-issued assertion, the user is found by verified email within the workspace the assertion resolved to, not by `sub`
 * A Claude-issued assertion for an address your service hasn't verified, on a domain the workspace hasn't verified, is refused
 
@@ -330,6 +340,8 @@ Claude uses the access token once and doesn't store it. For **Claude-issued**, C
 
 ## Launch checklist
 
+Anthropic marks a listing as supporting Enterprise Managed Auth only when the listing is [Verified](https://claude.com/docs/connectors/verification.md#verified). [Connector verification](https://claude.com/docs/connectors/verification.md#list-your-own-connector) explains how a listing becomes Verified.
+
 Confirm each of the following before you ask Anthropic to mark your directory listing as supporting Enterprise Managed Auth:
 
 * Sign-in works end to end for each kind of assertion your server accepts
@@ -338,7 +350,7 @@ Confirm each of the following before you ask Anthropic to mark your directory li
 * Your admin settings let a customer's administrator set the trusted issuer for their workspace
 * Your setup documentation for administrators is published, and its URL is on [your directory listing](https://claude.com/docs/connectors/building/managing-your-listing.md)
 
-Then email `mcp-review@anthropic.com` with your listing's name and the kinds of assertion your server accepts. If your connector isn't listed yet, [submit it](https://claude.com/docs/connectors/building/submission.md) before you email. Anthropic reviews the request and sets which kinds the listing is marked as supporting.
+Then email `mcp-review@anthropic.com` with your listing's name and the kinds of assertion your server accepts. Anthropic reviews the request and sets which kinds the listing is marked as supporting.
 
 If your server needs [`aud_tenant`](#identity-assertion-claims) in Claude-issued assertions, say so in the same email.
 

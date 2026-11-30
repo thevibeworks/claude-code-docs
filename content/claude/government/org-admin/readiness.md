@@ -10,7 +10,7 @@
 
 The **Readiness** page shows what this organization still needs before its members can use Claude, and where each item is resolved. To open it, go to **Settings > Readiness** in the organization admin portal. You would normally work through it once when the organization is first set up and then return whenever the **Settings** menu shows a notification dot. The dot means a required step is unfinished.
 
-The first unfinished required step explains why it is blocked, and either offers a button that takes you to the page where the fix is made or names who it is waiting on, such as **Waiting on Anthropic** or **Waiting on your tenant admin**. A step that isn't required doesn't raise the dot, but members can still be stuck until it is done.
+The first unfinished required step explains why it is blocked, and either offers a button that takes you to the page where the fix is made or names who it is waiting on, such as **Waiting on Anthropic** or **Waiting on your tenant admin**. Other unfinished steps are under **Also review**, each with its reason. Check them too if members can't use Claude.
 
 Your tenant administrator can clear the steps that wait on them from the [tenant Readiness page](https://claude.com/docs/government/tenant-admin/readiness.md), which shows every organization's checklist in one place.
 

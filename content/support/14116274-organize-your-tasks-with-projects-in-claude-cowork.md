@@ -2,6 +2,8 @@
 
 Projects in Claude Cowork let you group related tasks into dedicated workspaces with their own files, context, instructions, and memory. Projects work the same way in Cowork and in Claude. New projects you create in Cowork are saved to your Claude account, so you can pick them up from your other devices. Claude Desktop also moves projects you created from a folder on your computer into your Claude account, and their folders and files stay on your computer. Learn more about **[local projects moved to your Claude account](#h_6a11f1ee1d)**.
 
+**Note:** This article describes classic projects. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
+
 ## Availability
 
 Projects in Cowork require the latest version of Claude Desktop. Download or update at **claude.com/download**.
@@ -74,7 +76,7 @@ For more information about how memory works, see **[Use Claude’s chat search a
 
 ## Share a project
 
-Project sharing is available on Team and Enterprise plans.
+Project sharing is available on Team and Enterprise plans. Projects on the new version (beta) can't be shared.
 
 Cowork projects share the same way as projects in Claude. You can give people in your organization “Can view” or “Can edit” access, and change or remove that access later. Learn more about **[sharing projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects#h_551239a4d4)**.
 
@@ -114,6 +116,6 @@ After the move, the original local project no longer appears in your projects li
 
 ## Current limitations
 
-- Projects are only available in Cowork, not in Claude Code. Support for Claude Code is planned for a future update.
+- Classic projects aren't available in Claude Code. The **[new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** works in Claude Code where it's turned on.
 
 - On Team and Enterprise plans without **Chat and Cowork unified**, projects you create from an existing folder on your computer stay on that computer and aren’t saved to your Claude account.

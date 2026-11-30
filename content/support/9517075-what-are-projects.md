@@ -1,6 +1,6 @@
 # What are projects?
 
-**Note:** A new version of projects is now available in beta, rolling out in stages starting with Claude Code. We've started moving existing projects for some Pro, Max, and Ultra users to the new version. See **[The new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** below.
+**Note:** A new version of projects is now available in beta, rolling out in stages. We've started moving existing projects for some Pro, Max, and Ultra users to the new version. See **[The new version of projects (beta)](#h_e9fb2a161e)** below.
 
 Projects allow you to create self-contained workspaces with their own chat histories and knowledge bases. Within each project, you can upload documents, provide context, and have focused chats with Claude.
 
@@ -8,22 +8,26 @@ Projects are available to all users, including those with free Claude accounts. 
 
 ## The new version of projects (beta)
 
-We're rolling out a new version of projects in stages, starting with Claude Code. In the new version, a project is one conversation: you say what you need as it comes to you, and Claude breaks the work into parallel threads that run in the cloud. Claude tells you what's done and what's waiting on you, and if you close your laptop, the threads keep going. Every thread starts with the project's files, repositories, instructions, and memory, and the project's Library collects the files you add and the files Claude produces.
+We're rolling out a new version of projects in stages. In the new version, a project is one conversation: you say what you need as it comes to you, and Claude breaks the work into parallel threads that run in the cloud. Claude tells you what's done and what's waiting on you, and if you close your laptop, the threads keep going. Every thread starts with the project's instructions, cloud threads also start with its files, repositories, and memory, and Context collects the files you add and the files Claude produces.
 
 ### Who has it
 
-The new version is now available in beta to select Pro, Max, and Ultra subscribers who use Claude Code, and to some Pro, Max, and Ultra users whose existing projects we’ve moved to the new version. If you have it, you'll see "Projects" in the sidebar at **[claude.ai/code](https://claude.ai/code)** and in the Code tab of the Claude desktop app. More Claude Code users on Pro, Max, and Ultra plans will get access as the rollout expands, and chat, Cowork, Team, and Enterprise will follow. If you're on Pro, Max, or Ultra plan and don't have access yet, you can **[join the waitlist](https://claude.com/form/projects)**.
+The new version of projects is rolling out in beta on Pro, Max, and Ultra plans in chat, Cowork, and Claude Code. If you don't have access yet, you can **[join the waitlist](https://claude.com/form/projects)**.
+
+The new version is also in beta on Team and Enterprise plans, where owners control whether it's on. If you have it, you'll see a **Project coordinator** switch if you click "New project" in chat or Cowork. Learn more about **[turning on the new version of projects for your organization](https://support.claude.com/en/articles/18672918)**.
 
 ### Your existing projects
 
 We’ve started moving existing projects for some Pro, Max, and Ultra users to the new version. Nothing is lost or deleted in the move. Everything in your project comes with it: your instructions, files, full chat history, and scheduled tasks. You’ll pick up right where you left off. If you've used an existing project within the last 30 days, we’ll email you before we move your projects. Other existing projects in chat and Cowork stay on the current version for now, and we’ll move them as the rollout expands.
+
+On Team and Enterprise plans, existing projects stay on the current version unless their creator upgrades them.
 
 ### Usage
 
 Projects draw from your plan's usage like any other use of Claude, and running several threads at once uses it faster.
 ​
 
-For more on the new version, see **[Projects](https://code.claude.com/docs/en/claude-projects)** in the Claude Code docs. The rest of this article describes the current version of projects.
+For more on the new version, see **[Projects](https://code.claude.com/docs/en/claude-projects)** in the Claude Code docs. The rest of this article describes the classic version of projects.
 
 ---
 
@@ -43,7 +47,7 @@ For more information on leveraging expanded project knowledge capacity, see **[R
 
 ## Collaboration and sharing (Team and Enterprise plans only)
 
-For users on Team and Enterprise plans, projects can be shared with other members of your organization, enabling powerful collaboration and knowledge sharing capabilities. The sharing system includes:
+For users on Team and Enterprise plans, classic projects can be shared with other members of your organization, enabling powerful collaboration and knowledge sharing capabilities. Projects on the new version (beta) can't be shared with other members. The sharing system in classic projects includes:
 
 **Permission levels:**
 

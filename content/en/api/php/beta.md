@@ -109,6 +109,8 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -186,6 +188,12 @@ url: https://platform.claude.com/docs/en/api/php/beta
   - `string message`
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+### Beta CMEK Not Approved Error Details
+
+- `class BetaCMEKNotApprovedErrorDetails`
+
+  - `"cmek_not_approved" errorCode`
 
 ### Beta Currency
 
@@ -295,6 +303,18 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `?string requestID`
 
+### Beta External Key Not Found Error Details
+
+- `class BetaExternalKeyNotFoundErrorDetails`
+
+  - `"external_key_not_found" errorCode`
+
+### Beta External Key Provider Mismatch Error Details
+
+- `class BetaExternalKeyProviderMismatchErrorDetails`
+
+  - `"external_key_provider_mismatch" errorCode`
+
 ### Beta Gateway Timeout Error Object
 
 - `class BetaGatewayTimeoutErrorObject`
@@ -306,6 +326,18 @@ url: https://platform.claude.com/docs/en/api/php/beta
   - `string message`
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
+
+### Beta GCP Project Controlled By Another Organization Error Details
+
+- `class BetaGCPProjectControlledByAnotherOrganizationErrorDetails`
+
+  - `"gcp_project_controlled_by_another_organization" errorCode`
+
+### Beta GCP Project Not Verified Error Details
+
+- `class BetaGCPProjectNotVerifiedErrorDetails`
+
+  - `"gcp_project_not_verified" errorCode`
 
 ### Beta Invalid Request Error Object
 
@@ -385,11 +417,29 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
 
+### Beta Region Not Supported Error Details
+
+- `class BetaRegionNotSupportedErrorDetails`
+
+  - `"region_not_supported" errorCode`
+
 ### Beta Request Body Timeout Error Details
 
 - `class BetaRequestBodyTimeoutErrorDetails`
 
   - `"request_body_timeout" errorCode`
+
+### Beta Storage In Use Error Details
+
+- `class BetaStorageInUseErrorDetails`
+
+  - `"storage_in_use" errorCode`
+
+### Beta Storage Not Approved Error Details
+
+- `class BetaStorageNotApprovedErrorDetails`
+
+  - `"storage_not_approved" errorCode`
 
 ### Beta Unsupported Charset Error Details
 
@@ -398,6 +448,62 @@ url: https://platform.claude.com/docs/en/api/php/beta
   - `"unsupported_charset" errorCode`
 
 ## Errors
+
+### BetaCMEKNotApprovedException
+
+HTTP status 400, error code `cmek_not_approved`
+
+- `class BetaCMEKNotApprovedException extends BadRequestException`
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `getErrorCode(): "cmek_not_approved"`
+
+  - `getDetails(): BetaCMEKNotApprovedErrorDetails`
+
+    - `"cmek_not_approved" errorCode`
+
+### BetaExternalKeyNotFoundException
+
+HTTP status 400, error code `external_key_not_found`
+
+- `class BetaExternalKeyNotFoundException extends BadRequestException`
+
+  The organization has no active External Key with this ID. The message names the field.
+
+  - `getErrorCode(): "external_key_not_found"`
+
+  - `getDetails(): BetaExternalKeyNotFoundErrorDetails`
+
+    - `"external_key_not_found" errorCode`
+
+### BetaExternalKeyProviderMismatchException
+
+HTTP status 400, error code `external_key_provider_mismatch`
+
+- `class BetaExternalKeyProviderMismatchException extends BadRequestException`
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+  - `getErrorCode(): "external_key_provider_mismatch"`
+
+  - `getDetails(): BetaExternalKeyProviderMismatchErrorDetails`
+
+    - `"external_key_provider_mismatch" errorCode`
+
+### BetaGCPProjectNotVerifiedException
+
+HTTP status 400, error code `gcp_project_not_verified`
+
+- `class BetaGCPProjectNotVerifiedException extends BadRequestException`
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+  - `getErrorCode(): "gcp_project_not_verified"`
+
+  - `getDetails(): BetaGCPProjectNotVerifiedErrorDetails`
+
+    - `"gcp_project_not_verified" errorCode`
 
 ### BetaOrganizationNotEnrolledInBetaException
 
@@ -413,6 +519,20 @@ HTTP status 400, error code `organization_not_enrolled_in_beta`
 
     - `"organization_not_enrolled_in_beta" errorCode`
 
+### BetaRegionNotSupportedException
+
+HTTP status 400, error code `region_not_supported`
+
+- `class BetaRegionNotSupportedException extends BadRequestException`
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+  - `getErrorCode(): "region_not_supported"`
+
+  - `getDetails(): BetaRegionNotSupportedErrorDetails`
+
+    - `"region_not_supported" errorCode`
+
 ### BetaRequestBodyTimeoutException
 
 HTTP status 400, error code `request_body_timeout`
@@ -427,6 +547,20 @@ HTTP status 400, error code `request_body_timeout`
 
     - `"request_body_timeout" errorCode`
 
+### BetaStorageNotApprovedException
+
+HTTP status 400, error code `storage_not_approved`
+
+- `class BetaStorageNotApprovedException extends BadRequestException`
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `getErrorCode(): "storage_not_approved"`
+
+  - `getDetails(): BetaStorageNotApprovedErrorDetails`
+
+    - `"storage_not_approved" errorCode`
+
 ### BetaUnsupportedCharsetException
 
 HTTP status 400, error code `unsupported_charset`
@@ -440,6 +574,34 @@ HTTP status 400, error code `unsupported_charset`
   - `getDetails(): BetaUnsupportedCharsetErrorDetails`
 
     - `"unsupported_charset" errorCode`
+
+### BetaGCPProjectControlledByAnotherOrganizationException
+
+HTTP status 409, error code `gcp_project_controlled_by_another_organization`
+
+- `class BetaGCPProjectControlledByAnotherOrganizationException extends ConflictException`
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+  - `getErrorCode(): "gcp_project_controlled_by_another_organization"`
+
+  - `getDetails(): BetaGCPProjectControlledByAnotherOrganizationErrorDetails`
+
+    - `"gcp_project_controlled_by_another_organization" errorCode`
+
+### BetaStorageInUseException
+
+HTTP status 409, error code `storage_in_use`
+
+- `class BetaStorageInUseException extends ConflictException`
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+  - `getErrorCode(): "storage_in_use"`
+
+  - `getDetails(): BetaStorageInUseErrorDetails`
+
+    - `"storage_in_use" errorCode`
 
 ## Beta › Models
 
@@ -19990,6 +20152,229 @@ var_dump($betaUserProfileActionURL);
 }
 ```
 
+## Beta › User Profiles › Providers › Google › Data Controls
+
+### Get Google-Managed Data Controls
+
+`$client->beta->userProfiles->providers->google->dataControls->retrieve(string userProfileID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaGoogleManagedDataControls`
+
+**GET** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Get the profile's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+#### Parameters
+
+- `userProfileID: string` (path parameter)
+
+  The ID of the user profile whose Google-managed data controls to retrieve (`uprof_...`).
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+- `workspaceID?: optional string` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  - `"google_managed_data_controls" type`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `string bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCMEKControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+  - `\Datetime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+  - `string userProfileID`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaGoogleManagedDataControls = $client
+  ->beta
+  ->userProfiles
+  ->providers
+  ->google
+  ->dataControls
+  ->retrieve(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaGoogleManagedDataControls);
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
+### Update Google-Managed Data Controls
+
+`$client->beta->userProfiles->providers->google->dataControls->update(string userProfileID, ?BetaGoogleManagedCMEKControlParams cmek, ?BetaGoogleManagedStorageControlParams storage, ?list<AnthropicBeta> betas, ?string workspaceID): BetaGoogleManagedDataControls`
+
+**POST** `/v1/user_profiles/{user_profile_id}/providers/google/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+#### Parameters
+
+- `userProfileID: string` (path parameter)
+
+  The ID of the user profile whose Google-managed data controls to update (`uprof_...`).
+
+- `cmek?: optional BetaGoogleManagedCMEKControlParams`
+
+  The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+- `storage?: optional BetaGoogleManagedStorageControlParams`
+
+  The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+- `workspaceID?: optional string` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class BetaGoogleManagedDataControls`
+
+  - `"google_managed_data_controls" type`
+
+    Object type. Always `google_managed_data_controls`.
+
+  - `string bucketLabelValue`
+
+    The label value that every bucket set up for this profile must have. It never changes.
+
+  - `BetaGoogleManagedCMEKControl cmek`
+
+    The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region.
+
+  - `BetaGoogleManagedStorageControl storage`
+
+    The customer-owned storage control: the end customer's Cloud Storage bucket that is set for each region.
+
+  - `\Datetime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+  - `string userProfileID`
+
+    The ID of the user profile that these controls belong to (`uprof_...`).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaGoogleManagedDataControls = $client
+  ->beta
+  ->userProfiles
+  ->providers
+  ->google
+  ->dataControls
+  ->update(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  cmek: [
+    'type' => 'enabled',
+    'externalKeyIDs' => ['us' => 'ekey_01SDCCSbTxrXDpWc1phhtcfK'],
+  ],
+  storage: ['type' => 'disabled'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaGoogleManagedDataControls);
+```
+
+##### Response (200)
+
+```json
+{
+  "bucket_label_value": "2f6d8c3a-91b4-4e57-8a0c-d5e1f7b3a924",
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2026-09-29T09:14:03Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "storage": {
+    "retired_buckets": [],
+    "type": "disabled"
+  },
+  "type": "google_managed_data_controls",
+  "updated_at": "2026-08-30T09:14:03Z",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+}
+```
+
 ## Beta › Dreams
 
 ### Create a Dream
@@ -21792,6 +22177,802 @@ var_dump($betaTunnelCertificate);
 }
 ```
 
+## Beta › Compliance › Review › Cases
+
+### List Review Cases
+
+`$client->beta->compliance->review->cases->list(?\Datetime createdAtGt, ?\Datetime createdAtGte, ?\Datetime createdAtLt, ?\Datetime createdAtLte, ?int limit, ?ComplianceReviewOrder order, ?BetaComplianceReviewCaseOrderBy orderBy, ?string page, ?BetaComplianceReviewCaseStatusFilter status, ?\Datetime updatedAtGt, ?\Datetime updatedAtGte, ?\Datetime updatedAtLt, ?\Datetime updatedAtLte, ?string userProfileID, ?list<AnthropicBeta> betas): PageCursor<BetaComplianceReviewCase>`
+
+**GET** `/v1/compliance/review/cases`
+
+List the review cases of every organization that the API key can reach, newest first by default. Both open and closed cases are returned unless `status` is set.
+
+To sync, store the largest `updated_at` you have read, and send it as the at-or-after filter on `updated_at`, sorted by `updated_at` ascending. That finds new cases, newly closed cases, and cases with a new notice. Read every page, match results by `id`, and store the new largest value after the last page.
+
+A request with the `anthropic-user-profile-id` header and no `user_profile_id` parameter returns a 400 error.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `createdAtGt?: optional \Datetime` (query parameter)
+
+  Return only cases whose `created_at` is after this time.
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  Return only cases whose `created_at` is at or after this time.
+
+- `createdAtLt?: optional \Datetime` (query parameter)
+
+  Return only cases whose `created_at` is before this time.
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  Return only cases whose `created_at` is at or before this time.
+
+- `limit?: optional int` (query parameter)
+
+  Number of cases to return per page, between 1 and 100. Defaults to 20.
+
+- `order?: optional ComplianceReviewOrder` (query parameter)
+
+  Sort direction, by `order_by` and then by `id`. Defaults to `desc`.
+
+- `orderBy?: optional BetaComplianceReviewCaseOrderBy` (query parameter)
+
+  The field to sort by. Defaults to `created_at`.
+
+- `page?: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+- `status?: optional BetaComplianceReviewCaseStatusFilter` (query parameter)
+
+  Return only cases with this status. Leave it out to get both open and closed cases.
+
+- `updatedAtGt?: optional \Datetime` (query parameter)
+
+  Return only cases whose `updated_at` is after this time.
+
+- `updatedAtGte?: optional \Datetime` (query parameter)
+
+  Return cases whose `updated_at` is at or after this time. Cases slightly older than this time are also returned, so that a sync misses no change.
+
+- `updatedAtLt?: optional \Datetime` (query parameter)
+
+  Return only cases whose `updated_at` is before this time.
+
+- `updatedAtLte?: optional \Datetime` (query parameter)
+
+  Return only cases whose `updated_at` is at or before this time.
+
+- `userProfileID?: optional string` (query parameter)
+
+  Return only cases where a message's `user_profile_id` is this ID, including cases that also have messages of other user profiles. A case stops matching once its messages' `user_profile_id` is null. An ID that matches no reachable case returns no cases. A request that sends the `anthropic-user-profile-id` header without this parameter returns a 400 error.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  - `"compliance_review_case" type`
+
+    The object type, always `compliance_review_case`.
+
+  - `string id`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `\Datetime createdAt`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+  - `?BetaComplianceReviewEnforcementAction enforcementAction`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+  - `string organizationID`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `list<BetaComplianceReviewPolicyCategory> policyCategories`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+  - `BetaComplianceReviewCaseStatus status`
+
+    Whether Anthropic is still waiting for a response.
+
+  - `list<BetaComplianceReviewTranscript> transcripts`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+  - `\Datetime updatedAt`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+  - `?string workspaceID`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Compliance\Review\ComplianceReviewOrder;
+use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewCaseOrderBy;
+use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewCaseStatusFilter;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->compliance->review->cases->list(
+  createdAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  limit: 0,
+  order: ComplianceReviewOrder::ASC,
+  orderBy: BetaComplianceReviewCaseOrderBy::CREATED_AT,
+  page: 'page',
+  status: BetaComplianceReviewCaseStatusFilter::OPEN,
+  updatedAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  updatedAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  updatedAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  updatedAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  userProfileID: 'user_profile_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "enforcement_action": {
+        "type": "type"
+      },
+      "organization_id": "organization_id",
+      "policy_categories": [
+        "cyber"
+      ],
+      "status": {
+        "type": "open"
+      },
+      "transcripts": [
+        {
+          "item_id": "item_id",
+          "user_profile_id": "user_profile_id"
+        }
+      ],
+      "type": "compliance_review_case",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "workspace_id": "workspace_id"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Review Case
+
+`$client->beta->compliance->review->cases->retrieve(string caseID, ?list<AnthropicBeta> betas): BetaComplianceReviewCase`
+
+**GET** `/v1/compliance/review/cases/{case_id}`
+
+Read one review case.
+
+A case that the API key can't reach, or that Anthropic hasn't sent, returns the same 404 as a case that doesn't exist.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `caseID: string` (path parameter)
+
+  The ID of the case (`rvc_...`).
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  - `"compliance_review_case" type`
+
+    The object type, always `compliance_review_case`.
+
+  - `string id`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `\Datetime createdAt`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+  - `?BetaComplianceReviewEnforcementAction enforcementAction`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+  - `string organizationID`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `list<BetaComplianceReviewPolicyCategory> policyCategories`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+  - `BetaComplianceReviewCaseStatus status`
+
+    Whether Anthropic is still waiting for a response.
+
+  - `list<BetaComplianceReviewTranscript> transcripts`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+  - `\Datetime updatedAt`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+  - `?string workspaceID`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaComplianceReviewCase = $client->beta->compliance->review->cases->retrieve(
+  'case_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+);
+
+var_dump($betaComplianceReviewCase);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+### Respond to Review Case
+
+`$client->beta->compliance->review->cases->respond(string caseID, BetaComplianceReviewDetermination determination, ?list<BetaComplianceReviewViolatedPolicyCategory> policyCategories, ?list<BetaComplianceReviewVerdictParam> verdicts, ?list<AnthropicBeta> betas): BetaComplianceReviewCase`
+
+**POST** `/v1/compliance/review/cases/{case_id}/respond`
+
+Send your conclusion on a review case. A response closes the case, and a closed case can't be reopened.
+
+Only the first response counts. A request is safe to send again: if the closed case has a response with the same field values, in any list order, the API returns 200 and changes nothing. If the closed case has a different response, or none, the API returns a 400 with `case_closed` in `error.details.error_code`.
+
+If your end customer reviews this case instead of you, the API returns a 403 with `case_reviewed_by_end_customer` in `error.details.error_code`.
+
+An Admin API key with the `write:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `caseID: string` (path parameter)
+
+  The ID of the case (`rvc_...`).
+
+- `determination: BetaComplianceReviewDetermination`
+
+  Your conclusion on the case as a whole. Anthropic doesn't check it against `verdicts`.
+
+- `policyCategories?: optional list<BetaComplianceReviewViolatedPolicyCategory>`
+
+  The policy categories that you found were violated. Send one to four with `violation`, and none with `no_violation`. They need not match the case's own. Each value is one of `cyber`, `bio`, `chem`, `radnuc` (radiological or nuclear weapons), `cgw` (conventional weapons), `mgw` (military-grade weapons systems), `io` (influence operations), `fraud`, `violent_extremism`, `surveillance`, `human_exploitation`, `self_harm`, `adult_content`, `reasoning_extraction`, `frontier_llm` (use of the model to accelerate frontier AI research and development in restricted ways), `compromised_key` or `other`, and can appear once.
+
+- `verdicts?: optional list<BetaComplianceReviewVerdictParam>`
+
+  Your conclusions on individual messages of the case. They need not cover every message, and each `item_id` can appear once.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+#### Returns
+
+- `class BetaComplianceReviewCase`
+
+  - `"compliance_review_case" type`
+
+    The object type, always `compliance_review_case`.
+
+  - `string id`
+
+    The unique ID of the case (`rvc_...`).
+
+  - `\Datetime createdAt`
+
+    When Anthropic sent the case. The time you have to respond starts here.
+
+  - `?BetaComplianceReviewEnforcementAction enforcementAction`
+
+    The action that Anthropic took before it sent the case. Null when it took none.
+
+  - `string organizationID`
+
+    The UUID of the organization that sent the flagged messages, which the case belongs to.
+
+  - `list<BetaComplianceReviewPolicyCategory> policyCategories`
+
+    Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know.
+
+  - `BetaComplianceReviewCaseStatus status`
+
+    Whether Anthropic is still waiting for a response.
+
+  - `list<BetaComplianceReviewTranscript> transcripts`
+
+    The flagged messages. There is at least one, and the list isn't paginated.
+
+  - `\Datetime updatedAt`
+
+    When the case last changed. It changes when Anthropic sends the case, when the case closes, and when Anthropic sends a notice about the case.
+
+  - `?string workspaceID`
+
+    The ID of the workspace that sent the flagged messages (`wrkspc_...`). Null when the messages have no workspace, and it can be null for the default workspace.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewDetermination;
+use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewViolatedPolicyCategory;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaComplianceReviewCase = $client->beta->compliance->review->cases->respond(
+  'case_id',
+  determination: BetaComplianceReviewDetermination::NO_VIOLATION,
+  policyCategories: [BetaComplianceReviewViolatedPolicyCategory::CYBER],
+  verdicts: [
+    [
+      'determination' => BetaComplianceReviewDetermination::VIOLATION,
+      'itemID' => 'item_id',
+      'policyCategory' => BetaComplianceReviewViolatedPolicyCategory::CYBER,
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaComplianceReviewCase);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "enforcement_action": {
+    "type": "type"
+  },
+  "organization_id": "organization_id",
+  "policy_categories": [
+    "cyber"
+  ],
+  "status": {
+    "type": "open"
+  },
+  "transcripts": [
+    {
+      "item_id": "item_id",
+      "user_profile_id": "user_profile_id"
+    }
+  ],
+  "type": "compliance_review_case",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "workspace_id": "workspace_id"
+}
+```
+
+## Beta › Compliance › Review › Notices
+
+### List Review Notices
+
+`$client->beta->compliance->review->notices->list(?string caseID, ?\Datetime createdAtGt, ?\Datetime createdAtGte, ?\Datetime createdAtLt, ?\Datetime createdAtLte, ?int limit, ?ComplianceReviewOrder order, ?string page, ?list<AnthropicBeta> betas): PageCursor<BetaComplianceReviewNotice>`
+
+**GET** `/v1/compliance/review/notices`
+
+List Anthropic's notices to the organizations that the API key can reach, newest first by default. A notice is returned only if the API key can read every case in its `case_ids`.
+
+To poll, store the largest `created_at` you have read, and send it as the at-or-after filter on `created_at`. Read every page, match results by `id`, and store the new largest value after the last page.
+
+An Admin API key with the `read:compliance_review_cases` scope can call this endpoint.
+
+#### Parameters
+
+- `caseID?: optional string` (query parameter)
+
+  Return only notices whose `case_ids` include this case (`rvc_...`). A case that the API key can't read returns an empty list.
+
+- `createdAtGt?: optional \Datetime` (query parameter)
+
+  Return only notices whose `created_at` is after this time.
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  Return notices whose `created_at` is at or after this time. Notices slightly older than this time are also returned, so that a poll misses no notice.
+
+- `createdAtLt?: optional \Datetime` (query parameter)
+
+  Return only notices whose `created_at` is before this time.
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  Return only notices whose `created_at` is at or before this time.
+
+- `limit?: optional int` (query parameter)
+
+  Number of notices to return per page, between 1 and 100. Defaults to 20.
+
+- `order?: optional ComplianceReviewOrder` (query parameter)
+
+  Sort direction, by `created_at` and then by `id`. Defaults to `desc`.
+
+- `page?: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. A cursor works only with the filters and sort order of the request that returned it.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+#### Returns
+
+- `class BetaComplianceReviewNotice`
+
+  - `"compliance_review_notice" type`
+
+    The object type, always `compliance_review_notice`.
+
+  - `string id`
+
+    The unique ID of the notice (`rvn_...`).
+
+  - `list<string> caseIDs`
+
+    The IDs of the cases that the notice is about (`rvc_...`). Empty when the notice is about the whole organization.
+
+  - `\Datetime createdAt`
+
+    When Anthropic sent the notice.
+
+  - `BetaComplianceReviewNoticeKind kind`
+
+    What kind of notice this is.
+
+  - `string message`
+
+    The text of the notice.
+
+  - `string organizationID`
+
+    The UUID of the organization that the notice is for.
+
+  - `?\Datetime respondBy`
+
+    The time by which Anthropic asks for an answer. Null when there is no deadline. Missing it changes nothing on a case, and the time to respond to a case can end before it.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Compliance\Review\ComplianceReviewOrder;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->compliance->review->notices->list(
+  caseID: 'case_id',
+  createdAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  limit: 0,
+  order: ComplianceReviewOrder::ASC,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "case_ids": [
+        "string"
+      ],
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "kind": {
+        "type": "response_requested"
+      },
+      "message": "message",
+      "organization_id": "organization_id",
+      "respond_by": "2019-12-27T18:11:19.117Z",
+      "type": "compliance_review_notice"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+## Beta › Compliance › Review › Items
+
+### Get Review Item
+
+`$client->beta->compliance->review->items->retrieve(string itemID, ?list<AnthropicBeta> betas, ?string userProfileID): BetaComplianceReviewItem`
+
+**GET** `/v1/compliance/review/items/{item_id}`
+
+Read one message that Anthropic flagged for your organization to review, with its request and response.
+
+A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace.
+
+If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`.
+
+The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`.
+
+#### Parameters
+
+- `itemID: string` (path parameter)
+
+  The ID of the item. For a message, its ID as the client received it or as a review case lists it, such as `msg_...`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  Optional header to specify the beta version(s) you want to use.
+
+- `userProfileID?: optional string` (header parameter)
+
+  The ID of the user profile that the message was recorded with (`uprof_...`). Send it for a message recorded with a user profile, and leave it out for a message recorded with none.
+
+#### Returns
+
+- `class BetaComplianceReviewItem`
+
+  - `"compliance_review_item" type`
+
+    The object type, always `compliance_review_item`.
+
+  - `string id`
+
+    The ID of the item. For a message, its own ID, such as `msg_...`.
+
+  - `?BetaComplianceReviewActor actor`
+
+    For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
+
+  - `\Datetime contentExpiresAt`
+
+    Read the item, and save any copy you need, by this time. The item can stop being readable sooner.
+
+  - `\Datetime createdAt`
+
+    For a message, when Anthropic received the call.
+
+  - `BetaComplianceReviewMessageDetails details`
+
+    What is particular to this kind of item. New types can appear, so accept a type that you don't know.
+
+  - `string organizationID`
+
+    The UUID of the organization that the item belongs to. For a message, the organization that sent it.
+
+  - `BetaComplianceReviewSafeguardsReason readReason`
+
+    Why the item is readable. New types can appear, so accept a type that you don't know.
+
+  - `?string userProfileID`
+
+    The ID of the user profile that the item was attributed to (`uprof_...`). Null when none was recorded.
+
+  - `?string workspaceID`
+
+    The ID of the workspace (`wrkspc_...`). Null when the item isn't attributed to a workspace.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaComplianceReviewItem = $client->beta->compliance->review->items->retrieve(
+  'item_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  userProfileID: 'anthropic-user-profile-id',
+);
+
+var_dump($betaComplianceReviewItem);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "actor": {
+    "email_address": "email_address",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "content_expires_at": "2019-12-27T18:11:19.117Z",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "details": {
+    "content": {
+      "request": {
+        "foo": "bar"
+      },
+      "response": {
+        "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
+        "container": {
+          "id": "container_011CpZohnwH4vuy7gazohgSP",
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "skills": [
+            {
+              "skill_id": "pdf",
+              "type": "anthropic",
+              "version": "latest"
+            }
+          ]
+        },
+        "content": [
+          {
+            "citations": null,
+            "text": "Hi! My name is Claude.",
+            "type": "text"
+          }
+        ],
+        "context_management": {
+          "applied_edits": [
+            {
+              "cleared_input_tokens": 0,
+              "cleared_tool_uses": 0,
+              "type": "clear_tool_uses_20250919"
+            }
+          ]
+        },
+        "diagnostics": null,
+        "model": "claude-opus-5-5",
+        "role": "assistant",
+        "stop_details": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "type": "message",
+        "usage": {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 2051,
+          "cache_read_input_tokens": 2051,
+          "fallback_credit": {
+            "status": {
+              "type": "redeemed"
+            }
+          },
+          "inference_geo": "global",
+          "input_tokens": 2095,
+          "iterations": [
+            {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "input_tokens": 0,
+              "model": "claude-fable-5-2",
+              "output_tokens": 0,
+              "type": "message"
+            }
+          ],
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_fetch_requests": 2,
+            "web_search_requests": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        },
+        "input_transformations": [
+          {
+            "path": "path",
+            "reason": "model_binding_mismatch",
+            "type": "thinking_dropped"
+          }
+        ]
+      },
+      "type": "create_message"
+    },
+    "content_unavailable_reason": {
+      "type": "not_captured"
+    },
+    "model": "model",
+    "type": "message"
+  },
+  "organization_id": "organization_id",
+  "read_reason": {
+    "type": "safeguards_review"
+  },
+  "type": "compliance_review_item",
+  "user_profile_id": "user_profile_id",
+  "workspace_id": "workspace_id"
+}
+```
+
 ## Beta › Organization
 
 ### Get Current Organization
@@ -21963,7 +23144,7 @@ var_dump($page);
 {
   "data": [
     {
-      "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+      "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
       "created_at": "2024-10-30T23:58:27.427722Z",
       "created_by": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -21978,7 +23159,7 @@ var_dump($page);
       },
       "scope": {
         "type": "workspace",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "status": "active",
       "type": "api_key"
@@ -22072,7 +23253,7 @@ var_dump($betaAPIKey);
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -22087,7 +23268,7 @@ var_dump($betaAPIKey);
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -22176,6 +23357,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The workspace has reached its limit of active API keys.
 
+- `APIKeyRequesterUnconfirmedException` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -22202,7 +23387,7 @@ var_dump($betaAPIKey);
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -22217,7 +23402,7 @@ var_dump($betaAPIKey);
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"
@@ -23799,7 +24984,7 @@ $betaFederationRule = $client->beta->organization->federation->rules->create(
   attributes: ['foo' => 'string'],
   description: 'description',
   tokenLifetimeSeconds: 60,
-  workspaceID: 'wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ',
+  workspaceID: 'wrkspc_01AbCdEfGhJkLmNpQrStUvWx',
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
@@ -24712,7 +25897,7 @@ $betaFederationRuleWorkspace = $client
   ->workspaces
   ->add(
   'federation_rule_id',
-  workspaceID: 'wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ',
+  workspaceID: 'wrkspc_01AbCdEfGhJkLmNpQrStUvWx',
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
@@ -25905,6 +27090,10 @@ those rules first or change their target to another service account.
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
 
+- `APIKeyRequesterUnconfirmedException` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -26922,6 +28111,273 @@ var_dump($betaExternalStorage);
 }
 ```
 
+## Beta › Organization › Providers › Google › Projects › Data Controls
+
+### Get Google-Managed Project Data Controls
+
+`$client->beta->organization->providers->google->projects->dataControls->retrieve(string projectNumber, ?list<AnthropicBeta> betas): BetaGoogleManagedProjectDataControls`
+
+**GET** `/v1/organizations/providers/google/projects/{project_number}/data_controls`
+
+Get a Google Cloud project's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+Your organization must have proved that it owns the project.
+
+#### Parameters
+
+- `projectNumber: string` (path parameter)
+
+  The Google Cloud project's number, such as `123456789012`, not its project ID.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+#### Returns
+
+- `class BetaGoogleManagedProjectDataControls`
+
+  - `"google_managed_project_data_controls" type`
+
+    Object type. Always `google_managed_project_data_controls`.
+
+  - `BetaGoogleManagedProjectCMEKControl cmek`
+
+    The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project.
+
+  - `string projectNumber`
+
+    The number of the Google Cloud project that these controls belong to, in decimal.
+
+  - `BetaGoogleManagedProjectStorageControl storage`
+
+    The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project.
+
+  - `\Datetime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaGoogleManagedProjectDataControls = $client
+  ->beta
+  ->organization
+  ->providers
+  ->google
+  ->projects
+  ->dataControls
+  ->retrieve('123456789012', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+
+var_dump($betaGoogleManagedProjectDataControls);
+```
+
+##### Response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+### Update Google-Managed Project Data Controls
+
+`$client->beta->organization->providers->google->projects->dataControls->update(string projectNumber, ?BetaGoogleManagedProjectCMEKControlParams cmek, ?BetaGoogleManagedProjectStorageControlParams storage, ?list<AnthropicBeta> betas): BetaGoogleManagedProjectDataControls`
+
+**POST** `/v1/organizations/providers/google/projects/{project_number}/data_controls`
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
+
+Your organization must have proved that it owns the project. Only one organization at a time can have controls turned on for a project.
+
+**Requires a credential that identifies a user or a service account**: an OAuth access token with the `org:admin` scope, or an organization-scoped API key that belongs to a user or service account whose organization role can update these controls. The `admin`, `owner` and `primary_owner` roles can. An Admin API key gets a `403` error.
+
+#### Parameters
+
+- `projectNumber: string` (path parameter)
+
+  The Google Cloud project's number, such as `123456789012`, not its project ID.
+
+- `cmek?: optional BetaGoogleManagedProjectCMEKControlParams`
+
+  The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+- `storage?: optional BetaGoogleManagedProjectStorageControlParams`
+
+  The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header.
+
+#### Returns
+
+- `class BetaGoogleManagedProjectDataControls`
+
+  - `"google_managed_project_data_controls" type`
+
+    Object type. Always `google_managed_project_data_controls`.
+
+  - `BetaGoogleManagedProjectCMEKControl cmek`
+
+    The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project.
+
+  - `string projectNumber`
+
+    The number of the Google Cloud project that these controls belong to, in decimal.
+
+  - `BetaGoogleManagedProjectStorageControl storage`
+
+    The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project.
+
+  - `\Datetime updatedAt`
+
+    When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `BetaCMEKNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `BetaExternalKeyNotFoundException` (HTTP status 400, error code `external_key_not_found`)
+
+  The organization has no active External Key with this ID. The message names the field.
+
+- `BetaExternalKeyProviderMismatchException` (HTTP status 400, error code `external_key_provider_mismatch`)
+
+  The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
+
+- `BetaGCPProjectNotVerifiedException` (HTTP status 400, error code `gcp_project_not_verified`)
+
+  The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+- `KeyProfileMismatchException` (HTTP status 400, error code `key_profile_mismatch`)
+
+  After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
+
+- `BetaOrganizationNotEligibleException` (HTTP status 400, error code `organization_not_eligible`)
+
+  The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+- `BetaRegionNotSupportedException` (HTTP status 400, error code `region_not_supported`)
+
+  The request names a region code that the control does not take from this organization. The message names the field.
+
+- `BetaStorageNotApprovedException` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `BetaGCPProjectControlledByAnotherOrganizationException` (HTTP status 409, error code `gcp_project_controlled_by_another_organization`)
+
+  Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
+
+- `BetaStorageInUseException` (HTTP status 409, error code `storage_in_use`)
+
+  The bucket is already in use, or was in use recently. Name a different bucket.
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaGoogleManagedProjectDataControls = $client
+  ->beta
+  ->organization
+  ->providers
+  ->google
+  ->projects
+  ->dataControls
+  ->update(
+  '123456789012',
+  cmek: ['type' => 'disabled'],
+  storage: ['type' => 'disabled'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaGoogleManagedProjectDataControls);
+```
+
+##### Response (200)
+
+```json
+{
+  "cmek": {
+    "retired_keys": [
+      {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "external_key_id": "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "project_number": "123456789012",
+  "storage": {
+    "retired_buckets": [
+      {
+        "bucket_name": "bucket_name",
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "project_number": "project_number",
+        "region": "us"
+      }
+    ],
+    "type": "disabled"
+  },
+  "type": "google_managed_project_data_controls",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
 ## Beta › Organization › Users
 
 ### List Users
@@ -27229,6 +28685,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `CannotRemoveLastMemberException` (HTTP status 400, error code `cannot_remove_last_member`)
 
   The user is the organization's only member. Add another member before removing this one.
+
+- `APIKeyRequesterUnconfirmedException` (HTTP status 403, error code `api_key_requester_unconfirmed`)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
 - `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
 
@@ -27539,7 +28999,7 @@ var_dump($page);
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",
@@ -27826,7 +29286,7 @@ var_dump($betaWorkspace);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -27974,7 +29434,7 @@ var_dump($betaWorkspace);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -28204,6 +29664,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
+- `UserProfileClearedException` (HTTP status 400, error code `user_profile_cleared`)
+
+  Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 - `UserProfileNotFoundException` (HTTP status 400, error code `user_profile_not_found`)
 
   The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -28273,7 +29737,7 @@ var_dump($betaWorkspace);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -28431,7 +29895,7 @@ var_dump($betaWorkspace);
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",
@@ -28794,7 +30258,7 @@ var_dump($page);
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
     }
   ],
@@ -28887,7 +30351,7 @@ var_dump($betaWorkspaceMember);
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -28959,7 +30423,7 @@ var_dump($betaWorkspaceMember);
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -29047,7 +30511,7 @@ var_dump($betaWorkspaceMember);
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -29120,7 +30584,7 @@ var_dump($member);
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 
@@ -31544,7 +33008,7 @@ $page = $client->beta->organization->analytics->usage->list(
   actorIDs: ['user_01WxYzAbCdEfGhJkMnPqRsTu'],
   actorTypes: [AnalyticsActorType::SERVICE_ACCOUNT_ACTOR],
   agentIDs: ['agent_01VHd3EAGJ6PLkP9LM7DDu3f'],
-  apiKeyIDs: ['apikey_01Rj2N8SVvo6BePZj99NhmiT'],
+  apiKeyIDs: ['apikey_01BcDeFgHjKmNpQrStUvWxYz'],
   claudeTagCategories: [AnalyticsClaudeTagCategory::ENGAGED],
   claudeTagUserIDs: ['U0123ABCDEF'],
   contextWindows: [AnalyticsContextWindow::FROM_0_TO_200K],
@@ -31568,7 +33032,7 @@ $page = $client->beta->organization->analytics->usage->list(
   speeds: [AnalyticsSpeed::FAST],
   timeBucketWidth: AnalyticsTimeBucketWidth::DAY,
   userProfileIDs: ['uprof_01M33NeYUQK2WV9PpYcsPHLi'],
-  workspaceIDs: ['wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ'],
+  workspaceIDs: ['wrkspc_01AbCdEfGhJkLmNpQrStUvWx'],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
@@ -31592,7 +33056,7 @@ var_dump($page);
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -31608,7 +33072,7 @@ var_dump($page);
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z",
       "usage": {
@@ -31831,7 +33295,7 @@ $page = $client->beta->organization->analytics->cost->list(
   actorIDs: ['user_01WxYzAbCdEfGhJkMnPqRsTu'],
   actorTypes: [AnalyticsActorType::SERVICE_ACCOUNT_ACTOR],
   agentIDs: ['agent_01VHd3EAGJ6PLkP9LM7DDu3f'],
-  apiKeyIDs: ['apikey_01Rj2N8SVvo6BePZj99NhmiT'],
+  apiKeyIDs: ['apikey_01BcDeFgHjKmNpQrStUvWxYz'],
   claudeTagCategories: [AnalyticsClaudeTagCategory::ENGAGED],
   claudeTagUserIDs: ['U0123ABCDEF'],
   contextWindows: [AnalyticsContextWindow::FROM_0_TO_200K],
@@ -31855,7 +33319,7 @@ $page = $client->beta->organization->analytics->cost->list(
   speeds: [AnalyticsSpeed::FAST],
   timeBucketWidth: AnalyticsTimeBucketWidth::DAY,
   userProfileIDs: ['uprof_01M33NeYUQK2WV9PpYcsPHLi'],
-  workspaceIDs: ['wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ'],
+  workspaceIDs: ['wrkspc_01AbCdEfGhJkLmNpQrStUvWx'],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
@@ -31885,7 +33349,7 @@ var_dump($page);
         },
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
-        "api_key_id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+        "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -31903,7 +33367,7 @@ var_dump($page);
         "speed": "fast",
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
-        "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+        "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
       "starting_at": "2026-09-01T00:00:00Z"
     }

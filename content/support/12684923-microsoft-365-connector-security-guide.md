@@ -32,16 +32,18 @@ Second, after the Owner enables the connector, a Microsoft Entra Global Administ
 
 You can selectively disable specific capabilities via Microsoft Entra Admin Center. For example:
 
-| **To restrict**         | **Action**                                                             | **Effect**                                |
-| ----------------------- | ---------------------------------------------------------------------- | ----------------------------------------- |
-| All access              | Disable connector in Claude organization settings                      | Complete shutdown                         |
-| SharePoint only         | Revoke Sites.Read.All permission in Entra                              | Blocks SharePoint                         |
-| Email access            | Revoke Mail.Read permission in Entra                                   | Blocks Outlook                            |
-| Teams chat              | Revoke Chat.Read permission in Entra                                   | Blocks Teams                              |
-| Teams messaging (write) | Revoke ChatMessage.Send, ChannelMessage.Send, and Chat.Create in Entra | Blocks Claude from sending Teams messages |
-| OneDrive files          | Revoke Files.Read and/or Files.Read.All                                | Blocks reading files from OneDrive        |
+| **To restrict**               | **Action**                                                                                                                                 | **Effect**                                                                                                                                                                                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| All access                    | Disable connector in Claude organization settings                                                                                          | Complete shutdown                                                                                                                                                                                                                                        |
+| Read email                    | Revoke Mail.Read, Mail.ReadBasic, Mail.Read.Shared, Mail.ReadWrite, MailboxFolder.Read, and MailboxItem.Read in Entra                      | Blocks reading email. Because Mail.ReadWrite also allows reading, this also blocks working with drafts and moving or labeling messages.                                                                                                                  |
+| Send and organize email       | Revoke Mail.Send, Mail.ReadWrite, and MailboxSettings.ReadWrite in Entra                                                                   | Blocks sending and forwarding email, working with drafts, moving or labeling messages, and changing categories, inbox rules, and automatic replies.                                                                                                      |
+| Read Teams chats              | Revoke Chat.Read, Chat.ReadBasic, ChatMember.Read, and ChatMessage.Read in Entra                                                           | Blocks reading Teams chats. Channel messages stay readable unless you also revoke ChannelMessage.Read.All.                                                                                                                                               |
+| Send Teams messages           | Revoke ChatMessage.Send, ChannelMessage.Send, and Chat.Create in Entra                                                                     | Blocks Claude from sending Teams messages                                                                                                                                                                                                                |
+| OneDrive and SharePoint files | Revoke Files.Read, Files.Read.All, Files.ReadWrite.All, and Sites.Read.All in Entra, and any other Files or Sites permission in your grant | Blocks file search, folder search, file reads, and file write tools. Revoking Sites.Read.All alone isn't enough, because Files.Read.All also covers files stored in SharePoint. Email keeps working, and email attachments stay readable with Mail.Read. |
 
-Changes take effect immediately for all people in your organization. People can also choose to disable capabilities during a chat by selectively toggling off the connector's tools.
+The connector has no separate setting for OneDrive files or SharePoint files, and file search needs permissions that cover both (Files.Read.All, Files.ReadWrite.All, or Sites.Read.All). Running admin consent again adds back every permission the connector requests, so revoke again any you still want removed. Permissions granted to one user stay after a tenant-wide revoke: they're on the app's User consent tab, and removing them takes Microsoft Graph or PowerShell.
+
+Some Microsoft Graph permissions overlap, so each row lists the permissions the connector now requests for that access. Your grant may include others, so check it too. If your tenant allows user consent, require assignment on both Claude applications so that only an administrator can approve their permissions. Only the people you assign can then use the connector. See **[Restrict who can use the connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_e493840768)** in Set up the Microsoft 365 connector. Tenant-wide changes apply to everyone in your organization, except people with permissions granted to them individually. People can also choose to disable capabilities during a chat by selectively toggling off the connector's tools.
 
 **4. Microsoft Conditional Access**
 
@@ -65,7 +67,7 @@ To stop members from connecting a work Microsoft 365 account to a Claude account
 
 - Users can only access Microsoft 365 data **they already have permission** for
 
-- SharePoint search requires Sites.Read.All permission. Site-specific permissioning (using *.Selected permissions) is not supported because the underlying search is tenant-wide.
+- SharePoint search uses the Sites.Read.All and Files.Read.All permissions. Site-specific permissioning (using *.Selected permissions) is not supported because the underlying search is tenant-wide.
 
 - Users cannot bypass SharePoint sharing settings or folder permissions.
 
@@ -137,17 +139,27 @@ Owners and Primary Owners can connect a Microsoft Entra tenant and choose Micros
 
 **Read and search tools**
 
+The Required permission columns in the tables below show the main permissions each tool uses. Tools that work with dates or times also use MailboxSettings.Read, when granted, for the user's time zone. Admin consent grants every permission in the Permissions list below, so use that list for a permissions request.
+
 The connector provides **read-only** access to:
 
-| **Tool**                    | **Description**                       | **Required permission** |
-| --------------------------- | ------------------------------------- | ----------------------- |
-| `sharepoint_search`         | Search SharePoint documents and pages | Sites.Read.All          |
-| `sharepoint_folder_search`  | Find SharePoint folders by name       | Sites.Read.All          |
-| `outlook_email_search`      | Search email with sender/date filters | Mail.Read               |
-| `outlook_calendar_search`   | Search calendar events                | Calendars.Read          |
-| `find_meeting_availability` | Find available meeting times          | Calendars.Read          |
-| `chat_message_search`       | Search Teams chat messages            | Chat.Read               |
-| `read_resource`             | Read files, emails, or chat by URI    | Varies by resource type |
+| **Tool**                      | **Description**                                                                                      | **Required permission**                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sharepoint_search`           | Search SharePoint documents and pages                                                                | Files.Read.All, Sites.Read.All                                                                                                                                                                                                                                                                                                                                                                |
+| `sharepoint_folder_search`    | Find SharePoint folders by name                                                                      | Files.Read.All, Sites.Read.All                                                                                                                                                                                                                                                                                                                                                                |
+| `outlook_email_search`        | Search email with sender/date filters                                                                | Mail.Read (Mail.Read.Shared for shared mailboxes)                                                                                                                                                                                                                                                                                                                                             |
+| `outlook_calendar_search`     | Search calendar events                                                                               | Calendars.Read (Calendars.Read.Shared for shared calendars)                                                                                                                                                                                                                                                                                                                                   |
+| `find_meeting_availability`   | Find available meeting times                                                                         | Calendars.Read.Shared                                                                                                                                                                                                                                                                                                                                                                         |
+| `outlook_find_available_time` | Find open times for a meeting with other people                                                      | Calendars.Read.Shared                                                                                                                                                                                                                                                                                                                                                                         |
+| `chat_message_search`         | Search Teams chat and channel messages                                                               | Chat.Read, ChannelMessage.Read.All                                                                                                                                                                                                                                                                                                                                                            |
+| `teams_list_chats`            | List the user's Teams chats                                                                          | Chat.Read                                                                                                                                                                                                                                                                                                                                                                                     |
+| `teams_list_teams`            | List the teams the user belongs to                                                                   | Team.ReadBasic.All                                                                                                                                                                                                                                                                                                                                                                            |
+| `teams_list_channels`         | List the channels in a team                                                                          | Channel.ReadBasic.All                                                                                                                                                                                                                                                                                                                                                                         |
+| `teams_list_channel_messages` | Read messages in a Teams channel                                                                     | ChannelMessage.Read.All                                                                                                                                                                                                                                                                                                                                                                       |
+| `search_people`               | Find people by name or email address                                                                 | People.Read                                                                                                                                                                                                                                                                                                                                                                                   |
+| `get_me`                      | Read the signed-in user's own profile                                                                | User.Read                                                                                                                                                                                                                                                                                                                                                                                     |
+| `get_granted_scopes`          | List the Microsoft Graph permissions the connector has for the signed-in user                        | None                                                                                                                                                                                                                                                                                                                                                                                          |
+| `read_resource`               | Read files, SharePoint pages, emails, calendar events, Teams messages, or meeting transcripts by URI | Depends on what it reads:<br>     Files: Files.Read.All<br>SharePoint pages: Sites.Read.All<br>Email: Mail.Read (Mail.Read.Shared for shared mailboxes)<br>Calendar events: Calendars.Read (Calendars.Read.Shared for shared calendars)<br>Teams chats: Chat.Read<br>Teams channels: ChannelMessage.Read.All<br>Meeting transcripts: OnlineMeetings.Read and OnlineMeetingTranscript.Read.All |
 
 **Write tools**
 
@@ -255,6 +267,14 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 
 - **[User.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#userread)** - Sign in and read user profile (basic requirement)
 
+- **[openid](https://learn.microsoft.com/en-us/graph/permissions-reference#openid)** - Sign in with organizational account
+
+- **[offline_access](https://learn.microsoft.com/en-us/graph/permissions-reference#offline_access)** - Maintain access to data
+
+- **[email](https://learn.microsoft.com/en-us/graph/permissions-reference#email)** - View email address
+
+- **[profile](https://learn.microsoft.com/en-us/graph/permissions-reference#profile)** - View basic profile information
+
 **Mail permissions**
 
 - **[Mail.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mailread)** - Read user mail (required for email tools/resources)
@@ -267,6 +287,8 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 
 - **[MailboxItem.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mail-permissions)** - Read a user's mailbox items
 
+- **[MailboxSettings.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#mailboxsettingsread)** - Read mailbox settings, like the user's time zone
+
 **Calendar permissions**
 
 - **[Calendars.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#calendarsread)** - Read user calendars and events
@@ -275,7 +297,9 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 
 **User directory**
 
-- **[User.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#userreadbasicall)** - Read basic profiles of all users (for meeting availability)
+- **[User.ReadBasic.All](https://learn.microsoft.com/en-us/graph/permissions-reference#userreadbasicall)** - Read basic profiles of all users
+
+- **[People.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#peopleread)** - Find people in the organization, for example to start a chat with them
 
 **Chat permissions**
 
@@ -300,12 +324,6 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 - **[OnlineMeetings.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingsread)** - Read online meetings
 
 - **[OnlineMeetingTranscript.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingtranscriptreadall)** - Read meeting transcripts
-
-- **[OnlineMeetingAiInsight.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingaiinsightread)** - Read all AI Insights for online meetings
-
-- **[OnlineMeetingArtifact.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingartifactreadall)** - Read user's online meeting artifacts
-
-- **[OnlineMeetingRecording.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#onlinemeetingrecordingreadall)** - Read all recordings of online meetings
 
 **Files permissions**
 
@@ -336,8 +354,6 @@ Requested as part of the updated consent set; used only when write tools are ena
 - **[ChannelMessage.Send](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagesend)** - Post or reply in a Teams channel
 
 - **[Chat.Create](https://learn.microsoft.com/en-us/graph/permissions-reference#chatcreate)** - Start a new Teams chat on the user's behalf
-
-- **[People.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#peopleread)**: Find people in the organization to start a chat with
 
 **Sensitivity label setup**
 
@@ -413,7 +429,7 @@ On Free, Pro, Max, and Ultra plans, people can connect a personal Microsoft acco
 
 - **Consent:** Each person consents for their own account. There's no admin step, and Microsoft Entra controls such as Conditional Access and app assignment don't apply.
 
-- **Tools:** Personal accounts get the tools in Available capabilities, plus `search_people`, except the Teams tools, `chat_message_search`, `find_meeting_availability`, `outlook_create_filter`, `outlook_delete_filter`, and `outlook_set_vacation`. `read_resource` can't read Teams content. The `sharepoint_*` tools work on the person's own OneDrive, including shared items they've added to it, and don't use `Sites.Read.All`.
+- **Tools:** Personal accounts get the tools in Available capabilities, except the Teams tools, `chat_message_search`, `find_meeting_availability`, `outlook_find_available_time`, `outlook_create_filter`, `outlook_delete_filter`, and `outlook_set_vacation`. `read_resource` can't read Teams content, SharePoint sites or pages, or meeting transcripts. The `sharepoint_*` tools work on the person's own OneDrive, including shared items they've added to it, and don't use `Sites.Read.All`.
 
 - **Write tools:** There's no admin setting, so write tools are available once connected. Attribution, rate limits, and the attachment restriction still apply. The "Always allow" limits in Available capabilities don't apply to personal accounts.
 

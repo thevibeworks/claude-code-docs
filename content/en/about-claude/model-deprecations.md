@@ -86,7 +86,7 @@ Current and recently retired models are listed in the following table with their
 | claude-sonnet-5-5 | Active | N/A | Not sooner than September 28, 2027 |
 | claude-sonnet-5 | Active | N/A | Not sooner than June 30, 2027 |
 | claude-sonnet-4-6 | Active | N/A | Not sooner than February 17, 2027 |
-| claude-sonnet-4-5-20250929 | Deprecated | September 30, 2026 | November 30, 2026 |
+| claude-sonnet-4-5-20250929 | Retired | September 30, 2026 | November 30, 2026 |
 | claude-sonnet-4-20250514 | Retired | April 14, 2026 | June 15, 2026 |
 | claude-3-7-sonnet-20250219 | Retired | October 28, 2025 | February 19, 2026 |
 | claude-haiku-5-5 | Active | N/A | Not sooner than October 7, 2027 |
@@ -113,6 +113,10 @@ To migrate, see [Migrating from Claude Opus 4.5 or earlier](https://platform.cla
 If you use a platform other than the Claude API, see [Overview](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) for which dates apply. For what to change, see [Migrating to replacements](https://platform.claude.com/docs/en/about-claude/model-deprecations#migrating-to-replacements).
 
 ### 2026-09-30: Claude Sonnet 4.5 model
+
+<Note>
+  This model was retired on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) on November 30, 2026. It is available as a deprecated model on [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids).
+</Note>
 
 On September 30, 2026, Anthropic notified developers using Claude Sonnet 4.5 of its upcoming retirement on the Claude API.
 

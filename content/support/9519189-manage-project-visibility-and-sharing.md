@@ -1,6 +1,6 @@
 # Manage project visibility and sharing
 
-Project visibility and sharing features are available to users on Team or Enterprise plans. This article assumes that public projects and project sharing are enabled for your organization. Admins can turn either off. For more information, see **[Control project sharing for your organization](https://support.claude.com/en/articles/9927533)**.
+Project visibility and sharing features are available to users on Team or Enterprise plans. This article assumes that public projects and project sharing are enabled for your organization. Admins can turn either off. For more information, see **[Control project sharing for your organization](https://support.claude.com/en/articles/9927533)**. This article covers classic projects. The new version of projects (beta) are private to the user who creates them and can't be shared.
 
 Sharing a project with a group requires an Enterprise plan and is currently in beta.
 

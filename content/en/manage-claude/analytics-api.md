@@ -75,7 +75,7 @@ The Claude Enterprise Analytics API provides:
 
 * **User activity:** per-user daily metrics across chat (conversations, messages, projects, files, artifacts), Claude Code (sessions, commits, pull requests, lines of code, tool actions), Chat and Cowork unified (chat activity and Cowork sessions), and other Claude products
 * **Activity summaries:** organization-level daily, weekly, and monthly active users, seat counts, and pending invites
-* **Project, skill, and connector usage:** adoption breakdowns for chat projects, skills, and connectors
+* **Project, skill, and connector usage:** adoption breakdowns for classic projects, the new projects experience, skills, and connectors
 * **Cost and usage reports:** per-user and organization-level token usage and cost over time (usage-based Enterprise plans)
 
 <Note>
@@ -114,7 +114,15 @@ Some activity from users of Chat and Cowork unified, such as voice mode, can sti
 
 A user can appear in both the chat or Cowork counts and the Chat and Cowork unified counts. This can occur on a day when they use Chat and Cowork unified and some of their activity is still reported under chat or Cowork. Weekly and monthly counts can include them in both when the window has activity of both kinds, even on different days. For example, the window might cover days before and after they started using Chat and Cowork unified.
 
-When you filter user activity by project, each day’s project activity is counted in one place only. If a user sent a chat message in Chat and Cowork unified that day, all their project activity is counted in `chat_cowork_unified_metrics.chat`. Otherwise, it is counted in `chat_metrics`.
+When you filter user activity by project, each day’s project activity is counted in one place only. The filter takes the IDs of classic projects only. An ID that starts with `chan_` returns a 400 error. If a user sent a chat message in Chat and Cowork unified that day, all their project activity is counted in `chat_cowork_unified_metrics.chat`. Otherwise, it is counted in `chat_metrics`.
+
+**The new projects experience.** In the new projects experience, a project is one ongoing conversation in which Claude coordinates related work and starts a thread for each task. See [Let Claude coordinate ongoing work with Projects](https://code.claude.com/docs/en/claude-projects). These projects have their own endpoint, `/v1/organizations/analytics/projects`. The classic project usage endpoint, `/v1/organizations/analytics/apps/chat/projects`, reports classic projects only. A classic project bundles chats.
+
+No project ID appears on both endpoints. To cover all of your organization’s project usage, call both. Usage in the new projects experience is not counted in your classic project figures, so those figures can drop as users start using it.
+
+Upgrading a classic project archives it and creates a project in the new projects experience that has its own `chan_` ID. The upgraded project can then appear on both endpoints under two IDs, and no field links them. Its chats stay in the classic project.
+
+On `/v1/organizations/analytics/projects`, `project_id` starts with `chan_` instead of `claude_proj_`, and `distinct_session_count` replaces `distinct_conversation_count`. Each row also has `project_status` (`active` or `archived`), which is `null` for a deleted project. `project_name` is `null` for a private project, a deleted project, or a project with no name. The endpoint takes the same query parameters as the classic project usage endpoint, and its `project_id` filter takes `chan_` IDs only.
 
 **Per-product metric blocks.** Per-product metric objects (for example, Office Agent or Cowork metrics on a user-activity record) are always present on every record. Organizations without usage of that product see zero counts rather than a `null` object. The exception is Chat and Cowork unified: on deployments that do not offer it, its fields are left out of the response. Individual fields inside these objects can be `null`, which means the value is not available. For example, when you filter user activity by project, `distinct_skills_used_count` in `chat_metrics` is `null`. The [Claude Enterprise Analytics API reference](https://platform.claude.com/docs/en/api/beta/organization/analytics) shows which fields can be `null`.
 
