@@ -18,7 +18,7 @@ For Claude Platform, see [What CMEK covers on Claude Platform](https://platform.
 * Scheduled tasks in the unified Claude experience: each task’s name and instructions, and the content of its runs.
 * Claude in Chrome.
 * Claude Science, which is in beta.
-* [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api#customer-managed-encryption-keys) (beta) plugin versions: each version’s description, release notes, components, and files. That page lists which requests still work while your key can’t be used.
+* Plugin versions in the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api#customer-managed-encryption-keys): each version’s description, release notes, files, and list of components, such as its skills and commands. The Plugins API is in beta.
 * Compliance API [local session transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-local-sessions) from sessions on users’ machines. If your key can’t be used, the messages endpoint returns [503 Service Unavailable](https://platform.claude.com/docs/en/manage-claude/compliance-errors#local-sessions-temporarily-unavailable) instead of transcript content. Session metadata is still listed.
 * Backups and snapshots, which inherit the key.
 
@@ -30,18 +30,18 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 
 | Feature | What people see |
 | ----- | ----- |
-| Claude Code on the web | Off. New sessions can’t be started, even if an admin turns the product on. |
-| Claude Code Desktop | Off until an admin turns it on. Available for local sessions once turned on under [claude.ai > Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code). |
+| Claude Code on the web | Off. Members can’t start new sessions, even if an owner turns the product on. |
+| Claude Code Desktop | Off by default. An owner can turn Claude Code Desktop on for local sessions under [claude.ai > Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code). |
 | [Code Review](https://code.claude.com/docs/en/code-review) | Off. Code Review doesn’t run on pull requests. |
 | Artifacts | Changed. Organizations that use Claude Code ZDR can’t turn on Claude Docs or Claude Sheets. |
 | Artifact publishing and sharing | Changed. Artifacts can be shared within your organization, but not publicly. |
-| Analytics: skills and connectors | Changed. Admin analytics for skills and connectors, in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api), don’t include usage in chat, and hide the names of custom skills, plugins, and connectors. |
+| Analytics: skills and connectors | Changed. Admin analytics for skills and connectors don’t include usage in chat, including chat in the unified Claude experience. They also hide the names of custom connectors and replace the names of custom skills and custom plugins with a placeholder. These changes apply in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api). |
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
-| [Skill and plugin security scanning](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise#skill-content-scanning) | Off. The setting can’t be turned on, and skills and plugins are installed without a scan. |
+| [Skill and plugin security scanning](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise#skill-content-scanning) | Off. You can’t turn the setting on, and skills and plugins are installed without a scan. |
 | [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
 | Claude in Slack (beta) | Off. Claude declines requests, even if an admin turns the product on. |
-| Analytics: smart reports and contribution metrics | Off. Certain analytics are disabled, regardless of admin settings: Claude smart reports (under claude.ai/analytics/insights) and Claude Code contribution metrics from GitHub (beta, under claude.ai/analytics/claude-code). |
-| Claude Security (beta) | Off. Beta feature, turned off regardless of admin settings. |
+| Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
+| Claude Security (beta) | Off, regardless of your organization’s settings. |
 | Standalone Claude Design app (being deprecated) | Not supported. See [Encrypted with Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key). |
 
 ## Encrypted with Anthropic’s key
@@ -52,7 +52,7 @@ The features that store this data stay available, but the data isn’t encrypted
 | ----- | ----- |
 | Existing data before key setup | Written before [your key takes effect](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). |
 | Standalone Claude Design app (being deprecated) | The standalone Claude Design app at claude.ai/design is not supported with CMEK, and its data might not be encrypted under your key. The standalone app is closing. Claude Design content in conversations and the **Artifacts** tab is encrypted under your key, as listed under [Encrypted with your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
-| Personal preferences and Cowork Global instructions | [Personal preferences - Instructions for Claude section](https://claude.ai/new#settings/account) and Cowork Global instructions. These are set at the account level and shared across all of a user’s organizations. |
+| Personal preferences and Cowork Global instructions | Cowork **Global instructions** and the **Instructions for Claude** section of [Personal preferences](https://claude.ai/new#settings/account). These are set at the account level and shared across all of a user’s organizations. |
 | Account data for users in your organization | Includes names, email addresses, and profile pictures. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
 | Claude Code telemetry | When Claude Code connects through an LLM gateway or proxy (a custom `ANTHROPIC_BASE_URL`), CMEK does not apply to Claude Code’s operational telemetry. To turn this telemetry off, set the `DISABLE_TELEMETRY` environment variable to `1`, as described under [Telemetry services](https://code.claude.com/docs/en/data-usage#telemetry-services) in the Claude Code documentation. |

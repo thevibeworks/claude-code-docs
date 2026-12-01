@@ -15,7 +15,7 @@ For a directory listing, build a remote MCP server, which reaches people on ever
 > [!NOTE]
 >
 > * If you're building a remote server, see [Build an MCP server for Claude](https://claude.com/docs/connectors/building/index.md)
-> * If you're deploying desktop extensions across a Team or Enterprise organization, see [Install a local connector in the desktop app](https://claude.com/docs/connectors/custom/add-unlisted.md#install-a-local-connector-in-the-desktop-app)
+> * If you're deploying desktop extensions across a Team or Enterprise organization, see [Manage desktop extensions for your organization](https://claude.com/docs/connectors/custom/desktop-extensions-admin.md)
 
 ## Decide when to build an MCPB
 
@@ -144,7 +144,7 @@ Users can install your MCPB in any of these ways:
 
 Each of these install methods opens an installation UI where the user reviews extension details and permissions, configures required settings, grants permissions, and completes installation. Installation is per-user, so each user installs separately on their own system.
 
-For the end-user installation experience and Team and Enterprise admin controls, such as organization management, allowlists, and policy configuration, see [Getting Started with Local MCP Servers on Claude Desktop](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop).
+See [Install a local connector in the desktop app](https://claude.com/docs/connectors/custom/add-unlisted.md#install-a-local-connector-in-the-desktop-app) for the steps your users follow. See [Manage desktop extensions for your organization](https://claude.com/docs/connectors/custom/desktop-extensions-admin.md) for Team and Enterprise controls, such as uploads, the allowlist, and device keys.
 
 ## Get help with MCPB
 
@@ -177,5 +177,5 @@ These external references cover the MCPB format, the MCP protocol, and Claude De
 
 ## Next steps
 
-* [Install a local connector in the desktop app](https://claude.com/docs/connectors/custom/add-unlisted.md#install-a-local-connector-in-the-desktop-app): deploy local MCP servers for Claude Desktop across a Team or Enterprise organization
+* [Manage desktop extensions for your organization](https://claude.com/docs/connectors/custom/desktop-extensions-admin.md): upload an extension for a Team or Enterprise organization and limit which ones members install
 * [Submit your plugin](https://claude.com/docs/plugins/submit.md): list a plugin that includes your local MCP server in the directory

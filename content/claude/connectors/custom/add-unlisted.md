@@ -24,12 +24,17 @@ A connector by URL suits internet-hosted services and public APIs. A desktop ext
 
 | You have | Use | Works in |
 | - | - | - |
-| The URL of a remote MCP server | [Add a connector by URL](#add-a-connector-by-url) | Free, Pro, Max, Ultra, Team, and Enterprise plans |
+| The URL of a remote MCP server | [Add a connector by URL](#add-a-connector-by-url) | [Free, Pro, Max, Ultra, Team, and Enterprise plans](https://claude.com/pricing) |
 | A desktop extension | [Install a local connector in the desktop app](#install-a-local-connector-in-the-desktop-app) | The Claude desktop app, signed in to claude.ai |
 
 ## Add a connector by URL
 
 You can add any third-party connector as a custom connector as long as you have the URL of its remote MCP server. On Team and Enterprise plans, an Owner adds the connector for the organization, and members then connect with their own account.
+
+Claude connects to the server from Anthropic's infrastructure, so make sure that Claude can reach it from the public internet on port 443. If the server isn't open to the internet:
+
+* **Server on your private network**: if you're on an Enterprise plan, see whether an [MCP tunnel](https://claude.com/docs/connectors/mcp-tunnels/overview) fits
+* **Server behind a firewall**: allow the outbound ranges on Anthropic's [IP addresses](https://platform.claude.com/docs/en/api/ip-addresses) page
 
 > [!WARNING]
 >
@@ -244,9 +249,9 @@ You can install a desktop extension in the Claude desktop app when you're signed
 
 To install an extension you have as a `.mcpb` file:
 
-**1. Open Settings > Extensions**
+**1. Open the Extensions page**
 
-In the Claude desktop app, go to **Settings > Extensions**.
+In the Claude desktop app, go to **Settings > Desktop app** and select **Manage** next to **Extensions**. If your **Settings** menu has an **Extensions** row, select that row instead.
 
 **2. Drag in the file**
 
@@ -260,7 +265,25 @@ The extension then appears in the list on the **Extensions** page.
 
 ### Get a desktop extension from your organization
 
-On Team and Enterprise plans, your organization can build its own desktop extensions and package them with MCPB. It deploys them through enterprise software management and controls which extensions you can install.
+On Team and Enterprise plans, your organization can upload its own desktop extensions and limit which ones you can install. To install one that your organization uploaded:
+
+**1. Open the extension directory**
+
+In the Claude desktop app, go to **Settings > Desktop app**, select **Manage** next to **Extensions**, and then select **Browse extensions**. If your **Settings** menu has an **Extensions** row, select that row instead of **Desktop app** and **Manage**.
+
+**2. Select the extension**
+
+Select the extension your organization uploaded.
+
+**3. Install it**
+
+Select **Install**, and then confirm.
+
+If an extension on your **Extensions** page shows **Disabled** and **Not allowed in your current organization.**, Claude Desktop turned it off. Ask an Owner to allow it or, if you installed it from an `.mcpb` file, to upload it and add it to the allowlist so that you can install it from the directory.
+
+> [!NOTE]
+>
+> If you manage extensions for your organization, see [Manage desktop extensions for your organization](https://claude.com/docs/connectors/custom/desktop-extensions-admin.md).
 
 ### Build and package a desktop extension
 

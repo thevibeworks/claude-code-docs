@@ -307,7 +307,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
-      - uses: anthropics/setup-ant@v1 # installs the ant CLI
+      - name: Install the ant CLI
+        run: |
+          VERSION=2.14.1
+          curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token
         run: |
           curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
