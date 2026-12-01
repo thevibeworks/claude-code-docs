@@ -196,7 +196,7 @@ macOS sometimes requires a restart of the requesting process after you grant Scr
 The server only appears on eligible setups. Check that:
 
 * You're on macOS. Computer use in the CLI is not available on Linux or Windows. On Windows, use [computer use in Desktop](https://code.claude.com/docs/en/desktop.md#let-claude-use-your-computer) instead.
-* Your plan [includes computer use](https://code.claude.com/docs/en/feature-availability.md#availability-by-subscription-plan). Run `/status` to confirm your subscription. On Team or Enterprise, you need v2.1.332 or later. If it's still missing, ask an Owner whether your organization and role have it.
+* Your plan [includes computer use](https://code.claude.com/docs/en/feature-availability.md#availability-by-subscription-plan). Run `/status` to confirm your subscription. On Team or Enterprise, you need v2.1.332 or later. If the server is still missing, ask an Owner whether computer use is on for your organization and role.
 * You're authenticated through claude.ai. Computer use is not available with third-party providers like Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. If you access Claude exclusively through a third-party provider, you need a separate claude.ai account to use this feature.
 * You're in an interactive session. Computer use is not available in non-interactive mode with the `-p` flag.
 

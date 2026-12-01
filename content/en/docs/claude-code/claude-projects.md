@@ -30,7 +30,7 @@ With a project, you send work to Claude as it comes up and check back on the res
 * **Set context once**: every new thread starts with the project's instructions, so a rule you state once, such as which branch to target, reaches all of them.
 * **Walk away and come back to finished work**: the [Overview pane](#see-what-needs-you-in-overview) shows which threads finished, which pull requests are ready for review, and which thread is waiting for your answer.
 
-Projects you already use in claude.ai chat or Cowork are [classic projects](#classic-projects), an earlier kind of project that groups conversations and reference files but has no threads.
+[Classic projects](#classic-projects) are the earlier kind of project in claude.ai chat and Cowork. They group conversations and reference files but have no threads.
 
 ## When to use a project
 
@@ -238,7 +238,7 @@ Set the model and [effort level](https://code.claude.com/docs/en/model-config.md
 * **Threads**: the model and effort for new threads. To use a different model for one task, ask for it in the task; for a thread already running, use that thread's model picker.
 * **Coordinator**: the model for Claude in the project conversation.
 
-You don't manage context windows in a project. Threads compact automatically, and the conversation works from recent messages, recent threads, and project memory rather than its full history. Put anything Claude should remember in [project memory](#give-a-project-standing-context). If one thread outgrows its context, it shows [Claude ran out of context on this turn](#context-limit).
+Threads [compact](https://code.claude.com/docs/en/glossary.md#compaction) automatically, and the conversation works from recent messages, recent threads, and project memory rather than its full history. Put anything Claude should remember in [project memory](#give-a-project-standing-context). If one thread outgrows its context, it shows [Claude ran out of context on this turn](#context-limit).
 
 ### Tune how Claude runs a project
 
@@ -443,6 +443,8 @@ Go to [**Organization settings > Projects**](https://claude.ai/admin-settings/pr
 ![The Projects page of organization settings, showing the Project coordinator setting marked Beta with its toggle turned on.](https://mintcdn.com/claude-code/L16X4BRRR8wh6IgM/images/projects-admin-coordinator-light.png?fit=max\&auto=format\&n=L16X4BRRR8wh6IgM\&q=85\&s=76c1761add8f61e59437226fbc1fc992)
 
 To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button.
+
+For billing and data exports, see the Help Center article [Turn on the new version of projects for your Team or Enterprise organization](https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization).
 
 ### Organization and seat requirements
 
