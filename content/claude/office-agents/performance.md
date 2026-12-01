@@ -274,8 +274,9 @@ After you turn on the policy, open this folder:
 
 ### Search your OpenTelemetry collector
 
-Claude sends one trace for every user turn, including steps that failed.
-Search your collector for traces at the time of the problem. See
+Your collector can hold traces of what Claude did in each turn,
+including steps that failed. Search it for traces at the time of the
+problem. See
 [Configure a custom OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md).
 
 ## References

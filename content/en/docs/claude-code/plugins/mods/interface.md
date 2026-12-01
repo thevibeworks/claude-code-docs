@@ -282,7 +282,7 @@ on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
 
 While Claude works, the spinner animates as before, and `under the spinner` appears below it.
 
-The permission prompt isn't a render site, so a mod can't change what it shows. The question dialog, `AskUserQuestion`, is one, so a mod can change that dialog when Claude asks a question. A tree for the dialog has to hold the reference exactly once, with your elements above it. Otherwise, Claude Code draws its own dialog.
+To add to the question dialog, `AskUserQuestion`, return a tree that holds the reference exactly once, with your elements above it. Otherwise, Claude Code draws its own dialog.
 
 ### Open a pane at the right time
 

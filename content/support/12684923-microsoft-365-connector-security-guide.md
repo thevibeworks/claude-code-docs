@@ -20,7 +20,7 @@ The connector provides **multiple layers of access control** to address your sec
 
 **1. Microsoft Entra tenant requirement**
 
-People connecting a work or school account must authenticate with a Microsoft 365 account tied to a Microsoft Entra tenant, on every Claude plan. A Microsoft Entra Global Administrator must complete a one-time consent process before anyone in the tenant can connect.
+People connecting a work or school account must authenticate with a Microsoft 365 account tied to a Microsoft Entra tenant, on every Claude plan. A Microsoft Entra Global Administrator must complete a one-time consent process before anyone in the tenant can connect. To keep people from approving other apps' access to your Microsoft 365 data themselves, a Global Administrator can choose “Do not allow user consent” under **Entra ID > Enterprise apps > Consent and permissions > User consent settings**.
 
 **2. Organization-level gating (Team and Enterprise plans)**
 

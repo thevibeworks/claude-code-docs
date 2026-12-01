@@ -44,7 +44,7 @@ To choose your installation preference:
 
 To activate and configure the Salesforce MCP Connector:
 
-1. Your Salesforce admin follows Salesforce's setup guide to turn on the Salesforce MCP server.
+1. Your Salesforce admin follows Salesforce's setup guide to turn on the Salesforce MCP server, which is off by default, and create an External Client App. The app needs the callback URL `https://claude.ai/api/mcp/auth_callback`, the `mcp_api` and `refresh_token` scopes, and "Issue JSON Web Token (JWT)-based access tokens for named users" selected. A new app can take up to 30 minutes to work.
 
 2. The admin sends you the External Client App's consumer key and consumer secret.
 

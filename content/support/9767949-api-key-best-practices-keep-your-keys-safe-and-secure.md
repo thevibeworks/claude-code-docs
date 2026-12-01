@@ -113,7 +113,7 @@ Anthropic has partnered directly with GitHub to provide an extra layer of protec
 
 - To prevent potential abuse, Anthropic automatically deactivates the exposed API key.
 
-- The affected user receives a detailed email notification from Anthropic about the incident.
+- The affected user receives a detailed email notification from Anthropic about the incident. If you get this email, delete that key instead of turning it back on, create a new one, and update any apps that used it.
 
 ## What should I do if I suspect my API key has been compromised?
 

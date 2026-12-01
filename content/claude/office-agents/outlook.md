@@ -69,13 +69,13 @@ Shared mailboxes and mailboxes you open as a delegate are also not
 supported. Claude for Outlook searches, triages, and moves mail only in
 your own mailbox.
 
-Anthropic has not tested Claude for Outlook with Outlook 2021 or 2024
-perpetual or volume-licensed editions, including Office LTSC. Microsoft
-ended support for Office 2021 and Office LTSC 2021 on October 13, 2026.
-
 Gmail, Yahoo, iCloud, IMAP, and POP accounts added to Outlook are not
 supported. Microsoft states that Outlook on Windows does not support add-ins
 on these accounts.
+
+Anthropic has not tested Claude for Outlook with Outlook 2021 or 2024
+perpetual or volume-licensed editions, including Office LTSC. Microsoft
+ended support for Office 2021 and Office LTSC 2021 on October 13, 2026.
 
 ### Install for yourself
 
@@ -119,7 +119,7 @@ store add-ins, or deploy Claude for Outlook for you. Features that
 look beyond the open email, such as triage, search, and free/busy lookups,
 also need a one-time approval to read your mailbox, which in some
 organizations only an administrator can give. See
-[Troubleshoot installation](#troubleshoot-installation).
+[Troubleshoot installation and setup](#troubleshoot-installation-and-setup).
 
 ### Remove the add-in
 
@@ -238,7 +238,7 @@ Outlook to see it.
 Complete the [Microsoft Graph admin consent](#grant-microsoft-graph-consent)
 step below.
 
-### Troubleshoot installation
+### Troubleshoot installation and setup
 
 Find your symptom below.
 
@@ -321,6 +321,10 @@ sensitivity label check that this client cannot run. That screen has no
 "Continue without mailbox access" option, and Try again will not help. To use
 Claude on that email, update Outlook or use Outlook on the web.
 
+If access is already approved and Claude also cannot read attachments or
+change a draft you have open, see
+[Claude cannot search, read attachments, or change an open draft](#claude-cannot-search-read-attachments-or-change-an-open-draft).
+
 #### The setup screen says "Couldn't connect to Microsoft Graph"
 
 This message can mean that access to your mailbox has not been approved
@@ -335,9 +339,24 @@ to grant you access", follow
 
 If it still fails, ask your Microsoft 365 administrator whether they have
 completed [Microsoft Graph consent](#grant-microsoft-graph-consent). If the
-screen shows "Copy error for support", send them the copied text. To use
-Claude in the meantime, select "Continue without mailbox access". Triage,
-search, and free/busy lookups stay off until the connection works.
+screen shows "Copy error for support", send them the copied text. If it shows
+"Copy link for your admin", send them the link. To use Claude in the meantime,
+select "Continue without mailbox access". Triage, search, and free/busy lookups
+stay off until the connection works.
+
+#### The setup screen says "Connect your mailbox"
+
+Claude uses your mailbox for search, triage, and calendar, and has not
+connected to it yet. Select "Connect mailbox" and follow the steps from
+Microsoft. If Microsoft says an admin must approve, select "Copy link for your
+admin" and send the link to your Microsoft 365 administrator. See
+[Grant Microsoft Graph consent](#grant-microsoft-graph-consent) for what the
+administrator does.
+
+To use Claude in the meantime, select "Continue without mailbox access".
+Triage, search, and free/busy lookups stay off until the connection works.
+To connect later, select the warning button in the row with the + button at
+the message box. It offers "Connect" and "Copy link".
 
 #### The Claude pane is blank or does not load
 
@@ -350,6 +369,43 @@ If the pane stays blank, check that your Outlook is one of the
 or volume-licensed editions can run add-ins in an older browser engine, and
 the Claude pane may stay blank there. Update to a current Microsoft 365
 subscription version of Outlook, or use Outlook on the web.
+
+#### Claude cannot search, read attachments, or change an open draft
+
+If only features that look beyond the open email, such as triage, search,
+and free/busy lookups, do not work, mailbox access may not be approved yet.
+See [Mailbox features are unavailable](#mailbox-features-are-unavailable).
+
+If Claude also cannot read attachments on the open email or change a draft
+you have open, check the causes below.
+
+* **An older version of Chrome or Microsoft Edge in Outlook on the web**:
+  at version 137 or earlier, these features may not work. Update the browser
+  to the latest version, then restart it. If you cannot update it, ask your
+  IT administrator.
+* **An older WebView2 Runtime in Outlook on Windows**: Outlook on Windows
+  shows add-ins in the Microsoft Edge WebView2 Runtime, and at version 137
+  or earlier these features may not work. The runtime updates itself by
+  default, separately from Outlook and Microsoft 365 updates. If it is out
+  of date, your organization may manage its updates. Ask your IT
+  administrator to update it to the latest version, then restart Outlook.
+  See
+  [Microsoft's guidance on WebView2 and Microsoft 365 Apps](https://learn.microsoft.com/en-us/deployoffice/webview2-install).
+* **A content blocker**: some content blockers, such as ad blockers, have
+  the same effect, even in a current browser. Turn off the content blocker,
+  then reload the page or restart Outlook, and try again.
+
+#### Outlook shows "Claude is unavailable for this email" or "Can't check this email's label"
+
+Your organization blocks sensitivity labels, and the email has a blocked
+label or Claude could not check its label. See
+[Block documents and email by sensitivity label](https://claude.com/docs/office-agents/sensitivity-labels.md).
+
+#### Messages fail or the model menu is missing on a third-party platform
+
+On a third-party platform, Outlook supports fewer models than Excel,
+PowerPoint, and Word. See
+[Outlook messages fail or the model menu is missing](https://claude.com/docs/office-agents/third-party-platforms.md#outlook-messages-fail-or-the-model-menu-is-missing).
 
 ### Grant Microsoft Graph consent
 
@@ -375,8 +431,9 @@ can use Claude for Outlook without additional Microsoft prompts. The grant
 takes effect immediately. Only the add-in rollout itself can take up to 72
 hours.
 
-If this step is skipped, people may see "Your admin needs to approve
-access" or "Couldn't connect to Microsoft Graph" on the Claude setup screen.
+If this step is skipped, people may see "Connect your mailbox", "Your admin
+needs to approve access", or "Couldn't connect to Microsoft Graph" on the
+Claude setup screen.
 If they try again from there, Microsoft may show its own "Need admin
 approval" window.
 
@@ -472,7 +529,7 @@ GCC High, so `graph_cloud=us-gov-dod` is always required for DoD.
 ### Connect through a third-party platform
 
 If your organization routes API traffic through an internal LLM gateway,
-Amazon Bedrock, Google Cloud Vertex AI, or Azure AI Foundry, you can use
+Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry, you can use
 the add-in without Claude accounts. This is the same gateway pattern used
 by Claude Code.
 
@@ -609,7 +666,7 @@ When you sign in with a Claude account and connect directly to Anthropic, you
 can choose from the models in the
 model menu, which depend on your plan and your organization's settings. When
 you connect through a
-third-party platform such as Amazon Bedrock, Vertex AI, Azure AI Foundry,
+third-party platform such as Amazon Bedrock, Vertex AI, Microsoft Foundry,
 or an LLM gateway, Claude for Outlook supports Claude Opus 4.7 and later
 and Claude Sonnet 5 and later. Earlier model generations are not available
 in Outlook on those platforms. If messages fail or the model menu is missing,
@@ -628,9 +685,32 @@ The add-in never sends mail or invites. It does not request
 the `Mail.Send` permission. Every draft lands unsent in Outlook's compose
 or appointment form, and you click Send.
 
-![Claude reads the open item via Office.js and uses Microsoft Graph for mailbox-wide actions; the Graph token stays in the browser.](https://mintcdn.com/claude-ai/-4jzPa4NasvobarI/images/office-agents/architecture/outlook-graph.png?fit=max\&auto=format\&n=-4jzPa4NasvobarI\&q=85\&s=3760f3ba806ce4cb2f835cfa2e409eae)
+![Claude reads the open item via Office.js and uses Microsoft Graph for mailbox-wide actions; the Graph token stays in the browser.](https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/outlook-graph.png?fit=max\&auto=format\&n=ipa6YoLZhjD3jbxx\&q=85\&s=d155d2c0ee1bb10010167fdc5f1bd68e)
 
 Outlook mailbox access: the open item comes through Office.js, broader mailbox actions use Microsoft Graph, and the Graph token stays in the browser.
+
+Claude asks for your approval before it uses the add-in's own access to
+search your email by keyword or date, or to list more than 25 emails from
+your folders in a single step. A step is one piece of code that Claude runs,
+and a request can take several steps.
+
+Without asking, in each step Claude can list up to 25 emails from your
+folders, such as the newest emails in a folder or the emails from one sender,
+and can open emails it has already found. Over several steps, Claude can read
+more than 25 emails in total without asking. It can also read the emails you
+select in Outlook and the conversation you have open. These don't count
+toward the 25.
+
+To stop being asked on this device, select "Always allow mailbox search" on
+the approval card, or turn on the "Always allow mailbox search" switch in
+Settings. Selecting the button on the card turns on the same switch, so you
+can check it or turn it off in Settings later.
+
+While that switch is on, Claude also reads the subject, sender, date, and a
+short preview of up to five emails in your mailbox that involve or mention
+one person: the sender of the message you have open or, if you sent that
+message, its first recipient other than you. Turn the switch off in Settings
+to stop these lookups and to be asked again.
 
 Connectors are separate from the add-in's own access. A
 [connector](https://claude.com/docs/office-agents/connectors-and-skills.md), such as Microsoft 365,
@@ -639,6 +719,8 @@ each connector action, unless you selected the "Always allow" button for that
 connector, such as "Always allow Microsoft 365 tools", on its approval card.
 Your organization can remove that button. Some actions, such as sending mail
 or Teams messages through the Microsoft 365 connector, still ask every time.
+When Claude searches mail through a connector, that connector's approval
+applies, not the "Always allow mailbox search" switch.
 
 Where mailbox content goes after Claude reads it depends on how you
 connect.
@@ -653,9 +735,9 @@ keep a server-side copy or index of your mailbox.
 ### When you connect through a third-party platform
 
 The prompt goes only to the inference endpoint you configured, such as
-Amazon Bedrock, Vertex AI, Azure AI Foundry, or an LLM gateway. On Amazon
+Amazon Bedrock, Vertex AI, Microsoft Foundry, or an LLM gateway. On Amazon
 Bedrock, Vertex AI, or a gateway that routes to them, no mailbox content
-reaches Anthropic. On Azure AI Foundry, Anthropic operates the Claude models
+reaches Anthropic. On Microsoft Foundry, Anthropic operates the Claude models
 and processes prompts as an independent processor for Microsoft, as
 described in
 [Claude in Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry).
@@ -690,10 +772,10 @@ For Claude for Outlook use, inputs and outputs are deleted on Anthropic's
 backend within 30 days of receipt or generation, except as described in
 [How long do you store my organization's data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)
 
-Enterprise organizations can route full audit telemetry from Claude for
+Enterprise organizations can route audit telemetry from Claude for
 Outlook to their own OpenTelemetry collector for integration with a SIEM
 or observability platform. See
-[Configure a custom OpenTelemetry collector](https://claude.com/docs/office-agents/enterprise-readiness.md)
+[Configure a custom OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md)
 for setup. On Pro, Max, and Team plans, observability and audit
 export are not available. Claude for Outlook does not inherit custom
 data retention settings your organization may have configured and is not
@@ -711,8 +793,7 @@ Claude for Outlook does not support the following.
   Outlook's Smart Alerts, so it does not check or hold a message or
   invite when you select Send. To have a draft checked, ask Claude to
   review it before you send.
-* Shared mailboxes and mailboxes you open as a delegate. Claude for
-  Outlook searches, triages, and moves mail only in your own mailbox.
+* Shared mailboxes and mailboxes you open as a delegate.
 * Mailbox-wide features without Microsoft Graph consent. Features that
   look beyond the open email or event, such as search, triage, reading a
   whole thread, free/busy lookups, and move or flag actions, need
@@ -744,9 +825,11 @@ working with email from external or untrusted senders.
 Claude for Outlook is not recommended for:
 
 * Unattended sending. The add-in never sends mail or invites; every
-  draft lands unsent for your review. After you select "Always allow" for
-  a connector, Claude can use it without asking, and some connectors can
-  send.
+  draft lands unsent for your review. Some connectors can send. After you
+  select the "Always allow" button for such a connector, Claude can send
+  through it without asking, except for actions that
+  [still ask every time](#how-claude-accesses-your-mailbox), such as
+  sending mail through the Microsoft 365 connector.
 * Client-facing or counterparty correspondence without reading the draft
   first.
 * Replacing your judgment on which emails matter or how to handle a
@@ -765,42 +848,3 @@ Follow these guidelines to use Claude for Outlook safely and effectively.
 * Apply appropriate Microsoft 365 permissions and Conditional Access
   policies for the add-in.
 * Maintain human oversight for anything leaving your organization.
-
-## Troubleshooting
-
-### Claude cannot search, read attachments, or change an open draft
-
-If only features that look beyond the open email, such as search, triage,
-and calendar, do not work, mailbox access may not be approved yet. See
-[Grant Microsoft Graph consent](#grant-microsoft-graph-consent).
-
-If Claude also cannot read attachments on the open email or change a draft
-you have open, check the causes below.
-
-* **An older version of Chrome or Microsoft Edge in Outlook on the web**:
-  at version 137 or earlier, these features may not work. Update the browser
-  to the latest version, then restart it. If you cannot update it, ask your
-  IT administrator.
-* **An older WebView2 Runtime in Outlook on Windows**: Outlook on Windows
-  shows add-ins in the Microsoft Edge WebView2 Runtime, and at version 137
-  or earlier these features may not work. The runtime updates itself by
-  default, separately from Outlook and Microsoft 365 updates. If it is out
-  of date, your organization may manage its updates. Ask your IT
-  administrator to update it to the latest version, then restart Outlook.
-  See
-  [Microsoft's guidance on WebView2 and Microsoft 365 Apps](https://learn.microsoft.com/en-us/deployoffice/webview2-install).
-* **A content blocker**: some content blockers, such as ad blockers, have
-  the same effect, even in a current browser. Turn off the content blocker,
-  then reload the page or restart Outlook, and try again.
-
-### Outlook shows "Claude is unavailable for this email" or "Can't check this email's label"
-
-Your organization blocks sensitivity labels, and the email has a blocked
-label or Claude could not check its label. See
-[Block documents and email by sensitivity label](https://claude.com/docs/office-agents/sensitivity-labels.md).
-
-### Messages fail or the model menu is missing on a third-party platform
-
-On a third-party platform, Outlook supports fewer models than Excel,
-PowerPoint, and Word. See
-[Outlook messages fail or the model menu is missing](https://claude.com/docs/office-agents/third-party-platforms.md#outlook-messages-fail-or-the-model-menu-is-missing).

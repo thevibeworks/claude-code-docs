@@ -170,15 +170,15 @@ The spend limit applies to all members of the group. Members who also have an in
 
 ### Choose how multi-group spend limits resolve
 
-If a member belongs to more than one group with a spend limit, the **Multi-group spend limit** setting controls which limit applies.
+If a member belongs to more than one group with a spend limit, the **When members have more than one limit** setting (previously **Member limit from groups**) controls which limit applies.
 
 1. Navigate to **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
 
-2. Find **Member limit** from groups in the **Spending defaults** section.
+2. Find **When members have more than one limit** in the **Spending defaults** section.
 
-3. Select "Higher group limit" or "Lower group limit" from the dropdown.
+3. Select "Highest limit" or "Lowest limit" (previously "Higher group limit" and "Lower group limit") from the dropdown.
 
-Select "Lower group limit" to set a broad limit on a large group and create subgroups with tighter budgets. Select "Higher group limit" to set a conservative baseline on a large group and grant more headroom to specific teams.
+Select "Lowest limit" to set a broad limit on a large group and create subgroups with tighter budgets. Select "Highest limit" to set a conservative baseline on a large group and grant more headroom to specific teams.
 
 ### How spend limits are resolved
 
@@ -186,7 +186,7 @@ When determining a member's effective spend limit, the system evaluates in this 
 
 1. **Individual limit**—if the member has an individual spend limit set, that limit applies regardless of group membership.
 
-2. **Group limit**—if the member has no individual limit, the system checks their group memberships. If the member belongs to multiple groups with spend limits, your **Multi-group spend limit** setting determines whether the higher or lower limit applies.
+2. **Group limit**—if the member has no individual limit, the system checks their group memberships. If the member belongs to multiple groups with spend limits, your **When members have more than one limit** setting determines whether the highest or lowest limit applies.
 
 3. **No limit**—if the member has no individual limit and belongs to no groups with spend limits, no spend limit is applied.
 

@@ -24,7 +24,7 @@ Find the section for what you're writing or reading:
 * **The marketplace file**: [Top-level fields](#top-level-fields) and [Plugin entries](#plugin-entries)
 * **An entry's `source`**: [Plugin sources](#plugin-sources)
 * **A `source` object in settings**: [Marketplace sources](#marketplace-sources)
-* **Output from [`claude plugin validate <path>`](https://code.claude.com/docs/en/plugins/cli-reference)**: [Validation messages](#validation-messages), which maps each message to the field it names
+* **Output from [`claude plugin validate <path>`](https://code.claude.com/docs/en/plugins/cli-reference)**: [Validation messages](#validation-messages)
 
 ## Marketplace file
 

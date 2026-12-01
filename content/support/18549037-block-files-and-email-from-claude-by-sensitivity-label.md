@@ -126,7 +126,7 @@ To check the add-ins, see **[Check that blocking works](https://claude.com/docs/
 
 To stop blocking a label, open “Blocked sensitivity labels,” then remove it.
 
-To stop blocking all of your organization's labels, disconnect the tenant. If another Claude organization is connected to your tenant, the labels it blocks stay blocked in the Microsoft 365 connector. The approval you gave Claude in Microsoft Entra stays until you remove it in Microsoft Entra.
+To stop blocking all of your organization's labels, disconnect the tenant. If another Claude organization is connected to your tenant, the labels it blocks stay blocked in the Microsoft 365 connector. The approval you gave Claude in Microsoft Entra stays until you remove it in Microsoft Entra. To remove it, an admin with at least the Cloud Application Administrator role can go to **Entra ID > Enterprise apps**, set the application type filter to **All applications**, open **M365 Tenant Verification for Claude**, go to **Properties**, and click “Delete.” This removes the approval for every Claude organization connected to your tenant.
 
 If your organization moves off the Enterprise plan or enables HIPAA, label blocking isn't available anymore. You can't add labels, and the ones on your list may not be blocked. You can still remove the labels from your list.
 
@@ -162,6 +162,8 @@ Claude compares your list with the label that Microsoft reports, or the label st
 
 - **Content Claude creates:** new files and emails.
 
+- **Inbox rules:** a rule Claude creates applies to email that arrives later, including email with a blocked label. The rule can move or copy that email, mark it as read, or set its category or importance. It can't forward, redirect, or delete email. Label blocking still applies when Claude tries to read the email.
+
 - **The add-ins:** see **[What is not covered](https://claude.com/docs/office-agents/sensitivity-labels#what-is-not-covered)**.
 
 **Labels that encrypt content:** add each one you want blocked to your list. Don't rely on the encryption alone to keep the content from Claude.
@@ -175,6 +177,8 @@ The list in Organization settings doesn't apply to these setups, which have thei
 - **The local Microsoft 365 connector in Claude Desktop:** see **[Block content by sensitivity label](https://claude.com/docs/third-party/claude-desktop/connectors-m365#block-content-by-sensitivity-label)**.
 
 - **Add-ins that use a third-party platform,** for example through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, an API key, or a gateway: see **[Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)**.
+
+Local MCP servers and desktop extensions that people add themselves in Claude Desktop aren't covered either. To stop them for people signed in to your organization, turn off “Allow local MCP servers” and choose “Block all desktop extensions” in **Organization settings > Plugins > Connectors** (beta). A policy on the computer can override these settings. See **[Manage Claude Desktop from Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)**.
 
 ## Troubleshooting
 

@@ -49,7 +49,7 @@ Members can have different roles in each workspace, allowing fine-grained access
 | Workspace User | Use playground only |
 | Workspace Limited Developer | Create and manage API keys, use the API (with some limits in the Claude Console, listed after this table) |
 | Workspace Developer | Create and manage API keys, use the API |
-| Workspace Admin | Full control over workspace settings and members |
+| Workspace Admin | Manage workspace settings and members (adding service accounts also requires the organization developer or admin role) |
 | Workspace Billing | View workspace billing information (inherited from organization billing role) |
 
 The following limits apply only to the Claude Console’s interface, not to the API. In the Console, a Workspace Limited Developer cannot:
@@ -57,16 +57,22 @@ The following limits apply only to the Claude Console’s interface, not to the 
 * Open or start sessions, open memory stores, or manage deployments for [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 * Download or delete files on the [Files](https://platform.claude.com/files) page
 
+These limits help keep members from seeing session content by accident. They aren’t a security control. With an API key or [`ant auth login`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#interactive-login), a Workspace Limited Developer has the same access as a Workspace Developer. In the Admin API, the Workspace Limited Developer role is `workspace_restricted_developer`.
+
 ### Role inheritance
 
 * **Organization admins** automatically receive Workspace Admin access to all workspaces.
 * **Organization billing members** automatically receive Workspace Billing access to all workspaces.
 * **Organization users and developers** must be explicitly added to each workspace.
-* **Service accounts** are added to workspaces on the [Service accounts](https://platform.claude.com/settings/service-accounts) page (`platform.claude.com/settings/service-accounts`) in the Claude Console: select **Add to workspace** in the account’s menu or on its own page. To see the accounts in one workspace, filter the list by workspace.
+* **Service accounts** are added to workspaces on the [Service accounts](https://platform.claude.com/settings/service-accounts) page (`platform.claude.com/settings/service-accounts`) in the Claude Console: select **Add to workspace** in the account’s menu or on its own page. To see the accounts in one workspace, filter the list by workspace. To add one, you must be an organization admin, or an organization developer who is a Workspace Admin in that workspace.
 
 <Note>
   The Workspace Billing role cannot be manually assigned. It’s inherited from having the organization billing role.
 </Note>
+
+### Key creation by role
+
+Workspace Limited Developers, Workspace Developers, and Workspace Admins can create two [key types](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) in their workspace: personal keys and legacy workspace keys. The [Claude Code workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#claude-code-workspace) is an exception. A member’s [organization role](https://platform.claude.com/docs/en/manage-claude/admin-api#organization-roles-and-permissions) determines whether they can create service account keys, keys for the default workspace, or keys scoped to the organization. See [Who can create which key](https://platform.claude.com/docs/en/manage-claude/api-keys#who-can-create-which-key) on the Developer API keys page.
 
 ### Access on cloud platforms
 

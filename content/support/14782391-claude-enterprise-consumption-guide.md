@@ -80,7 +80,7 @@ Note the following precedence rules:
 
 - **Individual limits always override group limits**, regardless of which is higher.
 
-- **If a user belongs to multiple groups with different limits**, the **Multi-group spend limit** setting under **Spending defaults** controls whether the higher or lower limit applies. The seat-type default limit is included in this comparison.
+- **If a user belongs to multiple groups with different limits**, the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** controls whether the highest or lowest limit applies. The seat-type default limit is included in this comparison. However, with "Lowest limit," it isn't counted for a user in a group with an active pooled budget above $0, unless that default is $0. Those members can spend past the seat limit, up to any other limit that applies to them, such as the pooled budget.
 
 - **Org-wide limits remain the hard ceiling.**
 

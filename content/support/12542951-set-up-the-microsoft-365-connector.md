@@ -414,6 +414,8 @@ If your organization blocks sensitivity labels (beta, Enterprise plans), the con
 
 ### Conditional Access is blocking the connection
 
+This section covers the Microsoft 365 connector. An `ofid_` code from another connector doesn't by itself mean Conditional Access is blocking it.
+
 A Conditional Access block shows up in one of three ways:
 
 - A user sees "Authorization with the MCP server failed" and a reference code starting with `ofid_` when they try to connect. Our Support team can look up that code.
@@ -439,6 +441,8 @@ The error code tells you what kind of policy it is:
 - `AADSTS53003`: a policy set to block access. The Conditional Access tab tells you which one. If it's based on location, see the next section.
 
 - `AADSTS50076`: a policy required multi-factor authentication on a server-side request. Disconnecting and reconnecting Microsoft 365 clears it. If it keeps happening, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
+
+- `AADSTS50158`: a policy required an external security check, such as a third-party MFA provider or terms of use. The Conditional Access tab can show which policy required it.
 
 - `AADSTS53000`: a policy requires a compliant device. The similar code `AADSTS530003` means a policy requires a managed device. In both cases the member needs to reconnect from a device that meets the policy. Learn more in the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
 

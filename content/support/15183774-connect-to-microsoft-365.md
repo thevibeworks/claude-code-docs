@@ -112,6 +112,8 @@ Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting l
 
 - Your IT team may need to approve third-party app access. If your organization restricts unapproved apps, ask your admin to check organizational policies.
 
+- If Microsoft keeps asking you to verify or sends you back to sign in, a Conditional Access policy may be blocking the connection. Ask your Microsoft Entra admin to see **[Conditional Access is blocking the connection](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_c7635fb6e2)**.
+
 - Try a different browser, or disable ad blockers and privacy extensions that might block authentication popups.
 
 - Clear cookies and cache and try again.

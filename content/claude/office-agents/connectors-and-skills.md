@@ -13,7 +13,7 @@ PowerPoint, Word, and Outlook. Both are enabled in your Claude settings.
 >
 > This page describes Connectors and Skills when you sign in with your
 > Claude account directly. When connecting through a third-party platform
-> such as Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an
+> such as Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an
 > LLM gateway, connectors are the MCP servers your admin configures.
 > Skills from your Claude settings aren't available there, but built-in
 > skills, skills your admin provides, and skills you upload are. See the

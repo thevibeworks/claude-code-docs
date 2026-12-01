@@ -319,7 +319,7 @@ If a member belongs to two or more groups with different settings for the same p
 
 For example, if Group A sets a plugin to "Not available" and Group B sets it to "Installed by default," a member in both groups gets the plugin installed by default.
 
-**Note:** This differs from how group spend limits resolve. Spend limits apply either the higher or lower group value depending on your **Multi-group spend limit** setting. Plugin access applies the most permissive value, because groups here are meant to enable access for teams that need a tool, not to act as a security boundary. If you need to hard-block a plugin, set its org-wide preference to "Not available" and only grant access to the groups that should have it.
+**Note:** This differs from how group spend limits resolve. Spend limits apply either the highest or lowest group value depending on your **When members have more than one limit** setting (previously **Member limit from groups**). Plugin access applies the most permissive value, because groups here are meant to enable access for teams that need a tool, not to act as a security boundary. If you need to hard-block a plugin, set its org-wide preference to "Not available" and only grant access to the groups that should have it.
 
 ### What happens when a group is deleted
 

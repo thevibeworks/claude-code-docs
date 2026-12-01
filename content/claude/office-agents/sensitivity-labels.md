@@ -18,8 +18,8 @@ task pane shows a message instead.
 > organization manages the add-ins from the Enterprise Admin Console, set
 > document access policies on the console's Office Agents page instead. See
 > [Change settings or turn off sign-in](https://claude.com/docs/office-agents/admin-console.md#change-settings-or-turn-off-sign-in).
-> If you connect through Amazon Bedrock, Google Cloud Vertex AI, Azure AI
-> Foundry, an API key, or a gateway, use `access_policies` instead. See
+> If you connect through Amazon Bedrock, Google Cloud Vertex AI,
+> Microsoft Foundry, an API key, or a gateway, use `access_policies` instead. See
 > [Admin feature controls](https://claude.com/docs/office-agents/third-party-platforms.md#admin-feature-controls).
 
 ## Set up label blocking

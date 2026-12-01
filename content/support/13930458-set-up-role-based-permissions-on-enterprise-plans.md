@@ -350,7 +350,7 @@ Note the following precedence rules:
 
 - Individual limits always override group limits, regardless of which is higher.
 
-- If a user belongs to multiple groups with different limits, the **Multi-group spend limit** setting under **Spending defaults** controls whether the higher or lower limit applies.
+- If a user belongs to multiple groups with different limits, the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** controls whether the highest or lowest limit applies.
 
 - Org-wide limits remain the hard ceiling.
 

@@ -80,6 +80,8 @@ Owners and Primary Owners on **seat-based Enterprise plans only** can set spend 
 
 Select the "By group" tab to see **Standard seats** and **Premium seats** groups. Click the "..." icon next to the current limit, then "Edit limit." This opens a modal where you can either select "Set dollar amount" and input an amount, or click "Unlimited" to remove the limit for that seat type. Click "Set limit" to save your changes.
 
+If the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** is "Lowest limit," a seat spend limit isn't counted for members of a group with an active pooled budget above $0, unless that limit is $0. Those members can spend past the seat limit, up to any other limit that applies to them, such as the pooled budget.
+
 ---
 
 ## User-level spend limits

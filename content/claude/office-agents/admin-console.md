@@ -118,7 +118,7 @@ You can start from this text:
 ```text wrap theme={null}
 Please sign in to <organization name> from the Claude add-in in Excel, PowerPoint, Word, or Outlook.
 
-1. Open the add-in. If it's already connected, select "Logout" from the "More options" menu, then "Sign out" if asked. Logging out deletes your saved Outlook conversations and writing style.
+1. Open the add-in. If it's already connected, select "Logout" from the "More options" menu, then "Sign out" if asked. Logging out permanently deletes your saved Outlook conversations, writing style, and what Claude has learned about your writing.
 2. Select "Log in". In the browser, select "Connect". If asked, pick the organization marked "Enterprise 3P".
 3. Check that the page shows "Authorizing for" with <organization name>. Only then select "Authorize".
    - If it shows something else, select "Switch organization", pick <organization name>, and select "Authorize".
@@ -136,22 +136,40 @@ supported MCP servers. The
 [collector](https://claude.com/docs/office-agents/opentelemetry.md#endpoint-requirements) and the
 servers must allow CORS too.
 
-The add-in doesn't use a server's "Default state". A server set to "Off" works
-like any other, and members can switch it off in the
-["Connectors" menu](https://claude.com/docs/office-agents/connectors-and-skills.md#connectors).
-
-To withhold a server from everyone, remove it in the console. To withhold it
-from a group, leave it out of the server list in that group's permission
-policy. Either step also withholds the server in Claude Desktop.
-
 * **When changes take effect**: a change usually reaches an add-in that's
   online within about 10 minutes. If it doesn't, ask the member to restart
   the Office app.
+* **Skill limits**: list up to 200 skills under "Skill bundles". The add-in's
+  [limits on skill downloads](https://claude.com/docs/office-agents/third-party-platforms.md#skill-limits-for-a-bootstrap-endpoint)
+  apply too.
+* **Skill URLs**: the console refuses a pre-signed Amazon S3 URL, because that
+  URL holds an AWS access key ID. To serve a skill file from S3, use a URL
+  with no key ID in it, such as an Amazon CloudFront URL.
+* **Configuration size**: the console stores at most 256 KiB for your whole
+  configuration, including Claude Desktop settings and permission policies.
+  Long skill URLs and descriptions can reach this limit before you list 200
+  skills. Whichever setting you change, a save that goes over the limit fails
+  with "The configuration as a whole: Must be at most 256 KiB as JSON." To
+  save, shorten skill URLs or descriptions, or remove skills.
 * **After you change the connection**: ask members to select "Logout" and
-  sign in again. Logging out deletes their saved Outlook conversations and
-  writing style.
+  sign in again. Logging out
+  [deletes their saved Outlook conversations and writing style](https://claude.com/docs/office-agents/data-storage.md#outlook-data-deleted-when-a-sign-in-ends).
   A new gateway address or header applies without logging out if their
   token still works.
 * **To turn off sign-in**: turn off the switch and select "Save changes".
   Members then see "Claude
   isn't available for your organization here".
+
+## Withhold an MCP server
+
+You can withhold a server from both the add-in and Claude Desktop in two ways:
+
+* **From everyone**: remove it in the console.
+* **From a group**: set a server list in that group's
+  [permission policy](https://claude.com/docs/third-party/claude-desktop/admin-console.md#per-group-permission-policies)
+  without it. A member keeps the server if they're also in a group whose
+  policy selects it.
+
+The add-in doesn't use a server's "Default state". A server set to "Off" works
+like any other, and members can switch it off in the
+["Connectors" menu](https://claude.com/docs/office-agents/connectors-and-skills.md#connectors).

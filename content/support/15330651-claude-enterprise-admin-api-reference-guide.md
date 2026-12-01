@@ -35,7 +35,7 @@ Pass the key in the **`x-api-key`** header on every request.
 
 ## Create an Admin API key for your Claude Enterprise organization
 
-1. **Sign in as the Primary Owner**—Only the Primary Owner of your Claude Enterprise parent organization can create these keys.
+1. **Sign in as the Primary Owner**—Only your organization's own Primary Owner can create these keys, even if your organization is linked to a parent organization.
 
 2. **Open API settings**—Go to **[Organization settings > API](https://claude.ai/admin-settings/api-access)** and find the **Keys** section.
 

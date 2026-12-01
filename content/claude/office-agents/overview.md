@@ -40,11 +40,11 @@ The pages below cover each surface and the features that span them.
 These pages cover enterprise admin setup and observability.
 
 * [Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms.md):
-  connect through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry,
+  connect through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry,
   or an LLM gateway.
 * [Security, admin auditability, and analytics](https://claude.com/docs/office-agents/enterprise-readiness.md):
   security architecture diagrams, OpenTelemetry audit, usage analytics,
   and spend tracking.
 * [Configure a custom OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md):
-  route the full audit trail to a collector you operate, with the
+  route the audit trail to a collector you operate, with the
   configuration keys and span reference.
