@@ -440,6 +440,8 @@ Go to [**Organization settings > Capabilities**](https://claude.ai/admin-setting
 
 Go to [**Organization settings > Projects**](https://claude.ai/admin-settings/projects) and turn on the **Project coordinator** setting. [Project coordinator](#how-a-project-is-organized) is the role Claude takes in a project.
 
+![The Projects page of organization settings, showing the Project coordinator setting marked Beta with its toggle turned on.](https://mintcdn.com/claude-code/L16X4BRRR8wh6IgM/images/projects-admin-coordinator-light.png?fit=max\&auto=format\&n=L16X4BRRR8wh6IgM\&q=85\&s=76c1761add8f61e59437226fbc1fc992)
+
 To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button.
 
 ### Organization and seat requirements

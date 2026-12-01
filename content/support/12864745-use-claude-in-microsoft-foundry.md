@@ -10,6 +10,6 @@ This integration enables developers to:
 
 - **Build in your preferred language:** Access Claude using Python, TypeScript, C#, Go, Java, PHP, and Ruby SDKs with Microsoft Entra authentication.
 
-If you need support while using Claude through Microsoft Foundry, review the **[Azure AI services support and help options](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-agent/ask-foundry-agent)**. For specific details, including support channels, SLAs, escalation protocols, etc., please consult your Foundry agreement.
+If you need support while using Claude through Microsoft Foundry, review the **[Azure AI services support and help options](https://learn.microsoft.com/en-us/azure/ai-services/cognitive-services-support-options)**. For specific details, including support channels, SLAs, escalation protocols, etc., please consult your Foundry agreement.
 
 Refer to **[our Claude Docs](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)** for more information.

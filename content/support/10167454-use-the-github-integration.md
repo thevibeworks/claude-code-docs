@@ -14,9 +14,9 @@ For more information on enabling GitHub within your account, see **[Use connecto
 
 2. Select "Add from GitHub" from the drop-down.
 
-3. Use the file browser to select specific files and folders.
+3. Search for a repository or paste its URL, then select "Add repository." Claude adds the repository's URL to your message.
 
-4. When you send your message, Claude will access and process the content to inform its response.
+4. Send your message.
 
 ### Projects
 
@@ -40,7 +40,7 @@ For more information on enabling GitHub within your account, see **[Use connecto
 
 - **Grant access yourself if you can**: You can choose between letting Claude access all repos or specific ones.
 
-- **Request access if you don't have the necessary permissions**: The administrators of your GitHub organization will receive an email notification about your request. Once they approve the request, you'll be able to sync and access the repository in Claude.
+- **Request access if you don't have the necessary permissions**: The administrators of your GitHub organization will receive an email notification about your request. Once they approve the request, you'll be able to sync and access the repository in Claude. If private repositories from an organization still don't appear, that organization may require single sign-on. See **[Repositories from an organization don't appear after connecting](#h_ccfa48205f)**.
 
 ---
 

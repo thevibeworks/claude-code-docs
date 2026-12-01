@@ -208,7 +208,7 @@ On [Claude in Microsoft Foundry](https://platform.claude.com/docs/en/build-with-
 | Claude Mythos 5.2 | `claude-mythos-5-2-fast` |
 | Claude Opus 5.5 | `claude-opus-5-5-fast` |
 
-A request that sets `speed` on a deployment of the standard model, such as `claude-opus-5-5`, returns an error.
+A deployment returns an error for a `speed` value it does not support, even if the model supports that speed. For example, a `claude-opus-5-5` deployment rejects `"fast"`, so use `claude-opus-5-5-fast` instead.
 
 ## Rate limits
 

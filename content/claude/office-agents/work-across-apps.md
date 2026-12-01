@@ -22,7 +22,7 @@ make changes in another.
 >
 > Working across apps is available when you sign in with your Claude
 > account directly. It is not supported when connecting through Amazon
-> Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an LLM gateway.
+> Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an LLM gateway.
 
 ## Requirements
 

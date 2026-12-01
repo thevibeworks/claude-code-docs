@@ -1958,7 +1958,7 @@ Surface members whose spend has jumped week over week.
 
    With `time_bucket_width` set, each member has one row for each day with usage. Go through every page to collect every member’s full series.
 
-2. Group rows by `group.actor.user_id`. For each member, sum the most recent 7 days and the prior 7 days. Flag members whose recent week exceeds the prior week by your chosen multiple (for example, three). Cost for recent days can still change. For repeatable comparisons, set `ending_at` at or before a `data_refreshed_at` you have already seen (see [Data freshness](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness)).
+2. Group rows by `group.actor.user_id`. For each member, sum the most recent 7 days and the prior 7 days. Flag members whose recent week exceeds the prior week by your chosen multiple (for example, three). Cost for recent days can still change, and the last day might be partial (see [Data freshness](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness)). To leave that day out, set both dates 1 day earlier in step 1.
 
 3. Act on flagged members: adjust the cap with `POST /v1/organizations/spend_limits`, or contact the member.
 

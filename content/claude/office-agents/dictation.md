@@ -21,7 +21,7 @@ the composer in real time.
 > Dictation is also available only for organizations using direct Claude
 > authentication. It is not supported when Claude for M365 connects through
 > a third-party platform such as Amazon Bedrock, Google Cloud Vertex AI,
-> Azure AI Foundry, or an LLM gateway. See
+> Microsoft Foundry, or an LLM gateway. See
 > [Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms.md)
 > for platform support details.
 

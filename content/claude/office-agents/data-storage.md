@@ -71,15 +71,15 @@ holds and what it is scoped to.
 | `claude-mcp-gateways` | Client registrations, and access and refresh tokens, for connectors the user has authorized | The connector's address, not the individual user |
 | `claude-mail-style` | Claude for Outlook only: learned writing style, draft preferences, and scratchpad | One user |
 | `claude-memory` | Only with a Claude account sign-in, and only when memory is on: notes that Claude saves so it can use them in later conversations, such as the user's role, their feedback on Claude's work, and details of their projects. A note can include content from a document Claude read. Each note holds its file name, its text, the user's ID, and the time it was last changed | One user |
-| `claude-office-inflight` | Crash-detection records. There is one record for each add-in pane that is running a tool call. It holds a random ID for the pane, the conversation's ID, the tool's name, the Office app and its version, the start time, and, in Excel, Word, and PowerPoint, the document's file path or URL if it had one when the add-in opened. When the add-in opens and finds a record from a call that began more than 10 minutes earlier, which usually means Office or the add-in closed during the call, it sends a usage event for that record and deletes it. The event carries the pane's and the conversation's IDs, the Office app and its version, the time from the call's start until the record was found, and the tool's name, with a connector's tool reported only as a connector tool. It does not carry the document's path. [Data retention](#data-retention) gives when each record is deleted | The device profile, not the individual user |
-| `claude-office-snipped-results` | Parts of the current conversation that were moved out of Claude's working context, which can include document content. A saved conversation keeps its own copy in `claude-chat-history`. [Data retention](#data-retention) gives when this store is emptied | The device profile, not the individual user |
+| `claude-office-inflight` | Crash-detection records. There is one record for each add-in pane that is running a tool call. It holds a random ID for the pane, the conversation's ID, the Office app and its version, the start time, the tool's name, and, in Excel, Word, and PowerPoint, the document's file path or URL if it had one when the add-in opened. In place of the name of a connector's tool, or of a tool that the add-in does not have, it holds a fixed label, and it notes that the name was checked. When the add-in opens and finds a record from a call that began more than 10 minutes earlier, which usually means Office or the add-in closed during the call, it sends a usage event for that record and deletes it. The event carries the pane's and the conversation's IDs, the Office app and its version, the time from the call's start until the record was found, and the tool's name or its fixed label. It does not carry the document's path. [Data retention](#data-retention) gives when each record is deleted | The device profile, not the individual user |
+| `claude-office-snipped-results` | No conversation content from current versions of the add-in, which keep the parts of a conversation that were moved out of Claude's working context in memory and, for a saved conversation, in `claude-chat-history`. Current versions store only the time of the last sign-out or account switch here. Earlier versions also kept those parts here. Those parts can include document content. [Data retention](#data-retention) gives when what earlier versions left is deleted | The device profile, not the individual user |
 | Local storage | Settings, onboarding and terms flags, the active sign-in profile, a per-installation identifier and a one-way hash of the user's Entra ID object ID, either of which [chat history can be keyed to](#what-chat-history-is-keyed-to), and file identifiers for two markers: a file where the user started a new chat, kept until a message is sent or a saved conversation is opened there, and a file whose last conversation the pane is reopening, kept until it shows. Where sensitivity label checks are on for your organization, also the IDs of the Microsoft Entra tenants linked to it, the IDs of the labels it blocks, and when the add-in last checked them | The browser profile |
 
 Conversations, memory notes, and the Outlook writing style guide are scoped to
 the individual user. Uploaded skills, connector registrations, crash-detection
-records, and conversation parts moved out of Claude's working context are
-scoped to the storage location instead, so anyone who reaches the same store
-shares them. The Windows and macOS sections below describe what splits a store
+records, and conversation parts that earlier versions of the add-in moved out
+of Claude's working context are scoped to the storage location instead, so
+anyone who reaches the same store shares them. The Windows and macOS sections below describe what splits a store
 on each platform.
 
 This only applies where people share a single operating system account. That
@@ -314,7 +314,7 @@ the table.
 | Any store | When the browser profile runs out of storage quota, the oldest conversations are deleted to make room. In Office on macOS and in Safari, none are deleted this way: a conversation that no longer fits stops being saved, so messages after its last save are not kept |
 | `claude-memory` | A note is kept until it is deleted or the browser profile is wiped. Claude can delete a note, for example when the user asks it to forget something. When Claude saves a note, the chat shows a notice with an Undo button, which removes the note or restores its earlier text. There is no setting to view or delete notes, and deleting saved conversations does not delete notes |
 | `claude-office-inflight` | Each record is deleted when its tool call ends, or when the user stops Claude, starts a new chat, or opens a saved conversation. It is also deleted while Claude waits for the user to answer a question or approve an action, and written again afterwards. If Office or the add-in closes or reloads during the call, the record is deleted the next time a Claude for M365 add-in that uses the same store opens, once more than 10 minutes have passed since the call began |
-| `claude-office-snipped-results` | Emptied when the user starts a new chat or deletes all chats. Replaced with a saved conversation's parts when a saved conversation is opened. Content left when the add-in closes stays until Claude next moves content out of its working context or asks for moved content back, a saved conversation is opened, or a new chat starts |
+| `claude-office-snipped-results` | Content that an earlier version of the add-in left here is deleted when the user starts a new chat, deletes all chats, or opens a saved conversation, and the first time in a new chat that Claude moves content out of its working context or asks for moved content back |
 | Claude for Outlook data | Also deleted at a sign-out or an account switch. See [Outlook data deleted when a sign-in ends](#outlook-data-deleted-when-a-sign-in-ends) |
 | Sensitivity label list in local storage | Removed when the user signs out. A list that is 7 days old is removed the next time the add-in reads it |
 | Everything else | Kept until the user deletes it or the browser profile is wiped |
@@ -374,7 +374,7 @@ no server keeps a copy to restore it from. The add-in deletes the following:
   preferences in `claude-mail-style`.
 * The text in the Writing style field, and the text that Claude added to the
   Outlook Instructions field.
-* Everything in `claude-office-snipped-results`.
+* Everything in `claude-office-snipped-results` except the time of that deletion.
 
 Conversations in Excel, PowerPoint, and Word are kept, and so are memory notes.
 The table below shows when the deletion happens.
@@ -384,9 +384,8 @@ The table below shows when the deletion happens.
 | The user signs out in Outlook, or in an Office app that shares its storage | Immediately, after the user confirms | Every user's |
 | A different Claude account opens Claude for Outlook, and the previous account left conversations or writing style data | When the user selects "Delete and continue". Selecting "Use another account" signs out and deletes nothing | The previous account's |
 
-The Writing style and Instructions fields and `claude-office-snipped-results`
-are shared by all users of the storage, so a deletion can change them for the
-signed-in user too.
+The Writing style and Instructions fields are shared by all users of the
+storage, so a deletion can change them for the signed-in user too.
 
 A deletion that is interrupted is tried again when a task pane next opens, up
 to five times. An account switch is noticed only if the previous account was

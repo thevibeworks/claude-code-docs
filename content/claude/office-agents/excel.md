@@ -113,7 +113,7 @@ file you upload in Step 1.
 ### Connect through a third-party platform
 
 If your organization routes AI traffic through Amazon Bedrock, Google Cloud
-Vertex AI, Azure AI Foundry, or an LLM gateway, your admin can deploy
+Vertex AI, Microsoft Foundry, or an LLM gateway, your admin can deploy
 the add-in without individual Claude accounts. See
 [Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms.md).
 
@@ -216,7 +216,7 @@ access settings also apply, and a model appears here only if your role
 permits it. See
 [Manage model access for your organization](https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization)
 for how those settings interact with each product. If you connect
-through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, or an
+through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an
 LLM gateway, the available models come from that platform and your
 admin's configuration instead of your Claude.ai model access settings.
 See [Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms.md)
