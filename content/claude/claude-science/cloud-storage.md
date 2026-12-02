@@ -2,11 +2,15 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Cloud storage
+# Cloud storage in the Claude Science desktop app
 
-> Connect Amazon S3, Google Cloud Storage, or Azure Blob Storage so Claude can read data and write results in place, with your permission.
+> In the Claude Science desktop app, export artifacts to cloud storage you've connected, and see how its credentials are kept.
 
-Connect Amazon S3, Google Cloud Storage, or Azure Blob Storage so Claude can read data and write results in place, with your permission.
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+
+In the Claude Science desktop app, you can export artifacts to Amazon S3, Google Cloud Storage, or Azure Blob Storage that you've connected.
 
 In **Settings > Credentials**, choose **AWS**, **Google Cloud**, or **Microsoft Azure**, then Connect. Provide the credential (access key, service-account JSON, HMAC key, service principal, or connection string) and list the bucket names (AWS, GCP) or **Blob containers** (Azure) this credential covers. S3-compatible stores use the AWS form with the **S3-compatible endpoint** field; you'll need to allowlist that endpoint host separately.
 

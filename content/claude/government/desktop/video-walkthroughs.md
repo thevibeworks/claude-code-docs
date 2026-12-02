@@ -104,7 +104,7 @@ Video: Connectors, plugins, and skills from your agency (2 min). Narrated with a
 
 ### Your account, usage limits, and getting help
 
-The **Account**, **Usage**, and **Sessions** pages, signing in again after an idle timeout, the diagnostic report, and who to ask for what. Read more: [Your account](https://claude.com/docs/government/account/overview.md).
+The **Account**, **Usage**, and **Sessions** pages, signing in again after an idle timeout, the [diagnostic report](https://claude.com/docs/government/account/overview.md#make-a-diagnostic-report), and who to ask for what. Read more: [Your account](https://claude.com/docs/government/account/overview.md).
 
 <video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/YDtHc5-l5SyaZ87y/images/government/videos/user-05-your-account-usage-limits-and-getting-help-v4.mp4?fit=max&auto=format&n=YDtHc5-l5SyaZ87y&q=85&s=958cd63c3c91a3e7b3ad3fb2d41e8ddf" aria-label="Video walkthrough: Your account, usage limits, and getting help" />
 
@@ -127,3 +127,47 @@ Video: Your account, usage limits, and getting help (1 min 16 s). Narrated with 
 > Export it to a file, then review it before you attach it to your ticket, so you know what you are sharing.
 >
 > Ask your organization's owner about your access or allowance, and your IT help desk about the app.
+
+## Optional features
+
+This video covers a feature that your administrator can turn on.
+
+### Move to a new computer
+
+Exporting your Claude Desktop data to a zip file on your old computer, importing it on your new one, what comes along, and when to use the Web import as well. Read more: [Move your data to another computer](https://claude.com/docs/government/desktop/import.md#move-your-data-to-another-computer).
+
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/RX1lCTztp1MNSuoW/images/government/videos/user-06-move-to-a-new-computer.mp4?fit=max&auto=format&n=RX1lCTztp1MNSuoW&q=85&s=bf07664cc4e87e1090faf7af7d280d85" aria-label="Video walkthrough: Move to a new computer" />
+
+Video: Move to a new computer (2 min 38 s). Narrated with an AI-generated voice, with on-screen captions.
+
+> [accordion] Transcript
+>
+> If your organization allows it, you can move your Claude Desktop data to a new computer. Both computers need an up-to-date Claude Desktop and the same operating system. On your old computer, open the account menu, then select Settings.
+>
+> Open the Import and export page. If it has no Export button, update Claude Desktop, then ask your administrator. Select Export, then Export again in the dialog, and choose where to save the zip file. If the export skipped anything, the last screen lists it. The zip file is not encrypted, so keep it private.
+>
+> Copy the zip file to your new computer, in a way that your organization allows. If you use Code, also copy the folders you work in to the same place on the new computer. Open each one in Code and select Trust workspace. Then, in Settings, under Import and export, select Import, then Choose file.
+>
+> Pick the zip file, select Continue, then select Import. Claude Desktop asks whether the file is your own export. If you made the file yourself, select Import as my own.
+>
+> When the import finishes, the dialog reports what came over. Select Done.
+>
+> Your chats appear in the sidebar, and your projects under Projects.
+>
+> When you choose Import as my own, your conversations come along, with their files and Claude's memory. If your organization allows them, skills you saved, plugins you uploaded, and scheduled tasks come along, turned off.
+>
+> Claude won't follow imported project instructions until you accept them.
+>
+> Some data stays behind, such as sign-ins, connectors, and folders you added to a project or task.
+>
+> Why not just import from Claude for Government Web? That import brings only what was in the web app, not your work in Claude Desktop.
+>
+> If you ran the Web import on your old computer, the zip file also carries the chats and projects from the web app.
+>
+> You can use both imports. If the Web import already ran on the new computer, Claude Desktop lists the projects that are in both. Select Merge into existing, so each project appears once.
+>
+> To continue an imported chat, send your message. The first time in each one, Claude asks you to confirm. Select Trust and resume to continue.
+>
+> This is a copy, not a sync. Your data stays on the old computer, so keep that computer until you finish the move.
+>
+> Delete every copy of the zip file when you no longer need it.

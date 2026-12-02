@@ -1,0 +1,73 @@
+> ## Documentation Index
+> Fetch the complete documentation index at: https://claude.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Troubleshoot Claude Science in Claude
+
+> Fix problems with finding, adding, or using Claude Science in Claude, and see how to contact support.
+
+When Claude Science in Claude doesn't work, find the problem you have and try its fixes.
+
+> [!NOTE]
+>
+> For the Claude Science desktop app, see its [troubleshooting page](https://claude.com/docs/claude-science/troubleshooting.md).
+
+## When you can't find the Claude Science plugin
+
+Try these on a computer:
+
+* Reload the page. In the Claude desktop app, select **View > Reload**. Do this too after you turn on Claude Science in a browser.
+* On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science). In the Claude desktop app, you can also go to **Settings > Capabilities > Claude Science**.
+* Check that you're signed in to the account you want.
+
+Claude Science in Claude is in beta and still rolling out, so you may not have it yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on.
+
+## When adding the plugins doesn't work
+
+Find what Claude shows you:
+
+* **The setup window doesn't open, or a notice says that Claude Science couldn’t be turned on**: reload the page and try again.
+* **Some plugins couldn’t be added**: go to [claude.ai/science](https://claude.ai/science) to check which plugins are on.
+* **A plugin can’t currently be added here**: open Claude on your computer.
+* **Claude Science needs to be set up first**: reload the page. Then add it at [claude.ai/science](https://claude.ai/science).
+
+## When Claude doesn't use the plugins
+
+Claude decides when to use the plugins. If it answers without them, try these:
+
+* Name Claude Science in your message, such as "Use Claude Science to compare these two groups."
+* If you added the **Claude Science** plugin, ask for it in a new chat. If you see **Science** when you select **+** in the message box, select it before you send your first message.
+* Start a new chat that isn't Incognito. In an Incognito chat, Claude can't create files or run code. Do the same if Claude says that some of Claude Science isn't available in the chat.
+* In a project that has threads, Claude can't currently run analyses with Claude Science. Start a new chat outside the project. To see which kind of project you have, see [What are projects?](https://support.claude.com/en/articles/9517075)
+* On a Pro, Max, or Ultra plan, check that **Create and edit files** is on in **Settings > Capabilities**. In some accounts, it's called **Code execution and file creation**. On Team and Enterprise plans, an Owner controls this setting.
+
+## When Claude can't reach a website or database
+
+Some plugins look things up on public websites. If Claude can't reach a site that a plugin covers, add the plugin that covers the site. On Team and Enterprise plans, an Owner may need to add it first. [Connectors and skills](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md) shows what each one covers.
+
+On a Pro, Max, or Ultra plan, also check both of these in **Settings > Capabilities**:
+
+* **Use the internet while making files** (in some accounts, **Allow network egress**) is on.
+* **Allow plugin-listed web requests** is on.
+
+On Team and Enterprise plans, an Owner controls these settings.
+
+To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan look for allowed websites or allowed domains in **Settings > Capabilities**. On Team and Enterprise plans, ask an Owner.
+
+Then ask again. If Claude still can't reach the site, wait a few minutes and start a new chat. Network settings in the Claude Science desktop app don't apply in Claude by themselves.
+
+## When Claude asks for approval often
+
+Use the permission setting in the message box to change how independently Claude works. With **Auto**, Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. **Manual** asks before Claude uses new tools or opens new sites. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
+
+## When a message is flagged
+
+If Claude switches models or pauses during a conversation, these Help Center articles say which kinds of requests can be flagged and what happens next:
+
+* [Why Claude switched models in your conversation with Opus 5 or Opus 5.5](https://support.claude.com/en/articles/16049681)
+* [Why Claude switched models in your conversation with Sonnet 5.5](https://support.claude.com/en/articles/17161993)
+* [Why Claude switched models in your conversation with Fable models](https://support.claude.com/en/articles/15363606)
+
+## Get help
+
+If this doesn't fix it, [contact support](https://support.claude.com/en/articles/9015913). Include what you asked and what Claude showed.

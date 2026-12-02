@@ -17,3 +17,5 @@ Generation (RAG), and build agents that execute tasks using your enterprise syst
 and data sources. Since Amazon Bedrock is serverless, you don't have to manage any infrastructure, and you can securely integrate and deploy generative AI capabilities into your applications using the AWS services you are already familiar with.
 
 You can learn more about Anthropic’s Claude models in Amazon Bedrock [here](https://aws.amazon.com/bedrock/claude/).
+
+With Claude via AWS AI Factories, Claude is served through Amazon Bedrock in your own data center, in approved geographies, on infrastructure built and operated by AWS. Deployment timing depends on your site.

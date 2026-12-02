@@ -85,7 +85,7 @@ To stop members from connecting a work Microsoft 365 account to a Claude account
 
 - The Microsoft 365 Connector doesn’t see or store passwords.
 
-**7. Sensitivity labels (beta, Enterprise plans)**
+**7. Sensitivity labels (Enterprise plans)**
 
 Owners and Primary Owners can connect a Microsoft Entra tenant and choose Microsoft Purview sensitivity labels to block. The connector then checks SharePoint and OneDrive files, email, and email attachments before it gives Claude the content:
 

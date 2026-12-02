@@ -100,7 +100,7 @@ If you signed up for your Claude account using Apple's Hide My Email feature, fo
 
 2. Click "Continue with email" on Claude, Claude Desktop, or Claude Mobile.
 
-3. A secure login link will be sent to your Apple ID email.
+3. A secure login link will be sent to the address you entered, and Apple forwards it to the inbox set in your Apple Hide My Email settings. If you don't see it, check that forwarding is on and goes to an inbox you can open. Learn more about **[managing your apps with Sign in with Apple](https://support.apple.com/en-us/102571)**.
 
 4. Click the “Sign in with Claude.ai” link in the email you received to log in.
 

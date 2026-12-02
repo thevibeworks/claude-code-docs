@@ -219,17 +219,11 @@ server from the add-in.
 
 If a server shows "Connection failed" in the "Connectors" menu, or a member
 sees an error after selecting "Connect", check that the server meets the
-[CORS requirements](https://claude.com/docs/office-agents/third-party-platforms.md#cors-requirements)
-for `https://pivot.claude.ai`. With OAuth sign-in, the authorization server
-must meet them too. The server must also:
-
-* List `Content-Type`, `Mcp-Protocol-Version`, and each name under "Headers" in
-  `Access-Control-Allow-Headers`.
-* List `Mcp-Session-Id` in both `Access-Control-Allow-Headers` and
-  `Access-Control-Expose-Headers`, if the server uses sessions.
-* With OAuth sign-in, list `Authorization` in `Access-Control-Allow-Headers` and
-  `WWW-Authenticate` in `Access-Control-Expose-Headers`. A registration
-  endpoint on the server's own origin must allow each name under "Headers" too.
+[CORS requirements for connectors](https://claude.com/docs/office-agents/third-party-platforms.md#cors-requirements-for-connectors).
+Where those requirements say `headers`, use the names under "Headers". With
+OAuth sign-in, the authorization server must meet them too, and both servers
+must meet the
+[OAuth sign-in requirements](https://claude.com/docs/office-agents/third-party-platforms.md#oauth-sign-in-requirements).
 
 ## Withhold an MCP server
 

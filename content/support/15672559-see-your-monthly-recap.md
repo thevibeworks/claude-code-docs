@@ -164,9 +164,9 @@ It's an estimate of the time you spend in Claude, not of the time Claude works f
 
 On a computer, time when Claude is on your screen but you're in another window or app is usually left out, even if Claude is working. To do this, we record a daily total of that time while memory is on, as part of the record of the time you have Claude open. It stays if you turn memory off or delete your stored recaps. Days when memory was off, and time on some devices, can read noticeably higher.
 
-On the web and Claude Desktop, time in a background tab or a minimized window is normally left out. Counting usually pauses about five minutes after your last click, tap, keystroke, scroll, or mouse movement in Claude, even if Claude is still working. In Claude for iOS and Android, time counts while the app is open on your screen. If you use Claude on two devices at once, both count. Time in incognito chats counts too. Claude Code in a terminal isn't counted.
+On the web and Claude Desktop, time in a background tab or a minimized window is normally left out. Counting usually pauses about five minutes after your last click, tap, keystroke, scroll, or mouse movement in Claude, even if Claude is still working. In Claude for iOS and Android, time counts while the app is open on your screen. On some Android devices and iPads, time when Claude isn't in focus, such as when you're in another app beside it, may be left out. We record a daily total of that time too, while memory is on, as part of the same record. It stays if you turn memory off or delete your stored recaps. If you use Claude on two devices at once, both count. Time in incognito chats counts too. Claude Code in a terminal isn't counted.
 
-Break reminders can also count time when Claude is on your computer screen but you're in another window or app. So a reminder can come on a day for which Time spent shows less than the amount you set.
+Break reminders can also count time when Claude is on your screen but you're in another window or app. So a reminder can come on a day for which Time spent shows less than the amount you set.
 
 ### Why is some of my Claude Code or Cowork work missing?
 
@@ -174,6 +174,6 @@ Your recap reads sessions and tasks that run in the cloud. If you ran many, only
 
 ### Is my recap in my data export?
 
-Your saved recaps are included, even those that the Reflect page doesn't show, for example with memory off or, until we delete them, from earlier months. Recaps that you deleted aren't. Nor is any other recap that the app hides, for example because a chat, session, or task that it used was deleted, or a newer recap for the same months replaced it. In some cases, a recap of a deleted chat, session, or task can stay stored for longer, and may appear in your data export until it's removed.
+Your saved recaps are included, even those that the Reflect page doesn't show, for example with memory off or, until we delete them, from earlier months. Recaps that you deleted aren't included, nor is any other recap that the app hides, for example because a chat, session, or task that it used was deleted, or a newer recap for the same months replaced it. Recaps that used a deleted chat, or a chat in a deleted project, are usually left out. In some cases, a recap of a deleted chat, session, or task can stay stored for longer, and may appear in your data export until it's removed.
 
 Data exports don't include the record of the time you have Claude open, the list of chats that a recap used, or your break reminder and quiet hours settings. You can export your data on the web or Claude Desktop.

@@ -219,7 +219,7 @@ The reference below covers the tokens you can set in `overrides`. The interactiv
 > | `inactive` | Secondary text such as hints, timestamps, and disabled items |
 > | `subtle` | Faint borders, dividers, and symbols |
 > | `suggestion` | Autocomplete suggestions and selection highlight in pickers |
-> | `permission` | Dialog borders, including permission prompts and pickers |
+> | `permission` | Permission prompt borders |
 > | `remember` | Memory and `CLAUDE.md` indicators |
 >
 > #### Status colors
@@ -240,7 +240,7 @@ The reference below covers the tokens you can set in `overrides`. The interactiv
 > | Token | Controls |
 > | :- | :- |
 > | `promptBorder` | Input box border |
-> | `planMode` | Plan mode accent, plan messages, and plan-mode dialogs |
+> | `planMode` | Plan mode accent and plan messages |
 > | `autoAccept` | Accept-edits mode accent |
 > | `bashBorder` | Input box border when entering a `!` shell command |
 > | `ide` | IDE connection indicator |

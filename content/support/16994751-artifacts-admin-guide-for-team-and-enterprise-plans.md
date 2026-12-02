@@ -74,7 +74,7 @@ A project or design system that moves to Claude becomes an artifact. To let user
 
 ## Manage sharing outside your organization
 
-Two separate settings control what users can share outside your organization. Turning on one doesn't turn on the other. For what users see and which artifacts can't leave your organization, see **[Share artifacts](https://support.claude.com/en/articles/9547008-publish-and-share-artifacts)**.
+Three separate settings control what users can share outside your organization. Turning on one doesn't turn on the others. The third, **Email invitations within your parent organization**, is for Enterprise plans, and reaches only people in the other organizations under your parent organization. For what users see and which artifacts can't leave your organization, see **[Share artifacts](https://support.claude.com/en/articles/9547008-publish-and-share-artifacts)**.
 
 ### External sharing
 
@@ -108,9 +108,79 @@ The artifact's owner can then share it with anyone who has the link. **External 
 
 2. Turn on **Email invitations outside your organization**.
 
-**Important:** Turning **Email invitations outside your organization** off blocks access for people users already invited, until you turn it back on. Accepted invitations aren't deleted, and pending ones still expire 30 days after they were sent.
+**Important:** Turning **Email invitations outside your organization** off blocks access for people users already invited, until you turn it back on. Accepted invitations aren't deleted, and pending ones still expire 30 days after they were sent. If **Email invitations within your parent organization** is on, people who meet its conditions keep their access. People who don't meet its conditions can't open the artifact again after a few minutes. If they're signed in to another organization under your parent organization, an artifact they already have open can keep loading its files for up to an hour.
 
-People invited to a doc made with Claude Docs can also ask their own Claude to work on it, within the access they were given. What their Claude reads becomes part of a chat in their account, and Claude may save short facts from it to their memory. There’s no separate setting for this: turning **Email invitations outside your organization** off blocks both the people and their Claude from opening the doc.
+People invited to a doc made with Claude Docs can also ask their own Claude to work on it, within the access they were given. What their Claude reads becomes part of a chat in their account, and Claude may save short facts from it to their memory. There’s no separate setting for this: turning **Email invitations outside your organization** off blocks both the people and their Claude from opening the doc, except for people who keep access through **Email invitations within your parent organization**.
+
+### Email invitations within your parent organization
+
+Available in beta on Enterprise plans.
+
+A parent organization contains your company's organizations. **Email invitations within your parent organization** lets users invite specific people in other organizations under your parent organization to an artifact by email, even when **Email invitations outside your organization** is off. It's off by default.
+
+To turn on **Email invitations within your parent organization**:
+
+1. Navigate to **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
+
+2. Turn on **Email invitations within your parent organization**.
+
+The setting appears only if your organization belongs to a parent organization, and you can turn it on only while **Artifacts** is on. If yours is the only organization under your parent organization, this setting has no effect.
+
+Each organization decides for its own artifacts. The setting covers the artifacts your organization owns. To share in both directions, an Owner or Primary Owner of each organization turns it on in their own organization. The invited person's organization isn't asked.
+
+**Who can be invited**
+
+The address is checked when the invitation is sent. The address and the organization are both checked when it's accepted and every time the person opens the artifact.
+
+Both of these must be true:
+
+- **Verified domain:** The person's email address is at a domain your parent organization has verified. The match is exact, so verifying example.com doesn't cover team.example.com. If your parent organization has no verified domain, nobody can be invited this way. Learn more about **[verifying a domain](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso#h_dba6dc0ec9)**.
+
+- **Same parent organization:** The person is signed in, with the invited address, to another organization under your parent organization.
+
+Someone who is already in your organization is added to the artifact directly and doesn't get an invitation.
+
+**Who can invite, and at what access level**
+
+The artifact's owner and anyone who can edit it can invite people, including invited people who can edit it. The owner is notified when someone else invites a person or changes an invited person's access. On Enterprise plans with custom roles, the person inviting needs the **Artifacts** capability.
+
+Invited people can be given Viewer, Commenter, or Editor access.
+
+**How invited people are treated**
+
+Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
+
+- **Finding people:** Names in other organizations aren't suggested. Users type or paste the full email address.
+
+- **Groups:** A group can't be used to share with people in another organization.
+
+- **Limit:** They count toward the limit of 50 invited people per artifact.
+
+- **Connectors:** Parts of an artifact that use connectors don't work for them.
+
+- **Where they're listed:** In the **Share** menu they appear in the list of invited people, below the people in your organization. In **Organization settings > Artifacts**, the artifact is marked **Shared outside**, and you can remove them as described in **[See and remove outside access](#h_929aa51571)**.
+
+- **Copies:** Anyone who accepts an invitation, at any access level, can duplicate most artifacts into their own organization. Your organization doesn't control that copy, and removing the person's access doesn't remove it. They can't duplicate docs, sheets, dashboards, whiteboards, or Motion artifacts.
+
+**What the invited person's organization needs**
+
+People can accept an invitation and open the artifact in a web browser even if **Artifacts** is off in their own organization. To do more than view, they need **Artifacts** turned on in their own organization. Their custom role, if they have one, can also stop them editing or duplicating. While it's off in their organization:
+
+- They can't read or add comments, edit, or duplicate the artifact
+
+- Docs and sheets don't load
+
+Invitations under this setting aren't available to people signed in to an organization with a HIPAA-ready configuration.
+
+**Organizations that can't turn this on**
+
+The organizations that can't invite people outside the organization can't use this setting either. They include those with HIPAA-ready configurations, customer-managed encryption keys (CMEK), education or K-12 terms, organization-wide zero data retention (ZDR), or a hybrid deployment. For most of them, the setting appears but is locked. Organizations with zero data retention (ZDR) for Claude Code can turn it on. ZDR doesn't cover artifacts.
+
+**Turn it off**
+
+**Important:** While **Email invitations outside your organization** is off, turning **Email invitations within your parent organization** off blocks access for people already invited this way. They see "Page not found." New page loads are blocked within a few minutes, usually about one. Live editing in a tab that's already open can continue for up to 15 minutes. Invitations aren't deleted, so access comes back if you turn the setting on again. Pending invitations still expire 30 days after they were sent.
+
+While **Email invitations outside your organization** is on, turning this setting off changes nothing.
 
 ### See and remove outside access
 
@@ -136,9 +206,9 @@ Other artifacts, including docs and artifacts that use connected apps or ask Cla
 
 - **By link:** When **External sharing** is on, or you've allowed it for that artifact, anyone with the link can open it. Most artifacts shared this way open without a Claude account or sign-in. Docs and sheets open only for people signed in to Claude, who can only view them. Legacy artifacts shared from a chat also need a Claude account, and some other artifacts show part or all of their content only after the visitor signs in. Connected apps and Claude features don't work for people who open the link from outside your organization or without signing in.
 
-- **By email invitation:** When **Email invitations outside your organization** is on, people you invite sign in to Claude with the invited address. This setting is on by default on Team plans and off by default on Enterprise plans. Some organizations can't invite people outside the organization, including those with HIPAA-ready configurations, CMEK, education or K-12 terms, zero data retention with redaction, or a hybrid deployment.
+- **By email invitation:** When **Email invitations outside your organization** is on, people you invite sign in to Claude with the invited address. This setting is on by default on Team plans and off by default on Enterprise plans. Some organizations can't invite people outside the organization, including those with HIPAA-ready configurations, CMEK, education or K-12 terms, organization-wide zero data retention (ZDR), or a hybrid deployment. On Enterprise plans, **Email invitations within your parent organization** allows invitations to people in the other organizations under your parent organization while this setting is off. Organizations that can't invite people outside the organization can't use it either.
 
-To keep artifacts inside your organization, leave **External sharing** and **Email invitations outside your organization** off. An artifact you've allowed individually can still be shared by link.
+To keep artifacts inside your organization, leave **External sharing**, **Email invitations outside your organization**, and **Email invitations within your parent organization** off. An artifact you've allowed individually can still be shared by link.
 
 Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
@@ -301,7 +371,7 @@ Artifacts, including designs, decks, and docs, count toward each user's existing
 
 ## Monitor usage
 
-- **Compliance API:** Artifacts made in conversations and the **Artifacts** tab are recorded at the artifact level. For docs, events for the doc itself are recorded, but activity inside a doc, like edits and comments, isn't recorded yet.
+- **Compliance API:** Artifacts made in conversations and the **Artifacts** tab are recorded at the artifact level. For docs, events for the doc itself are recorded, but activity inside a doc, like edits and comments, isn't recorded yet. Turning **Email invitations within your parent organization** on or off is recorded as an activity, with the setting's value before and after the change.
 
 - **Claude Data:** You can see every shared Claude Data artifact with its owner and visibility. In **Organization settings > Artifacts**, under **Published artifacts**, filter **Type** to **Data**. The Compliance API records when Claude Data artifacts are created, viewed, edited, or deleted, but doesn't include their content.
 
@@ -359,7 +429,7 @@ Yes, on Enterprise plans, with custom roles. Each template has its own capabilit
 
 ### What's the difference between external sharing and email invitations?
 
-**External sharing** lets users publish an artifact that anyone outside your organization can open with a link. **Email invitations outside your organization** lets users invite named people outside your organization to a specific artifact. Each has its own setting.
+**External sharing** lets users publish an artifact that anyone outside your organization can open with a link. **Email invitations outside your organization** lets users invite named people outside your organization to a specific artifact. **Email invitations within your parent organization** (Enterprise plans) lets users invite named people in the other organizations under your parent organization. Each has its own setting.
 
 ### Who can share a design system with everyone, set the default, or delete one?
 

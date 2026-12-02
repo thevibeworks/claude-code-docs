@@ -33,6 +33,16 @@ Turning off **Claude Desktop**, **Claude Code**, or **Claude for Microsoft 365**
 
 From November 10, 2026, members whose settings give them Cowork get the [**Standard** home](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude) in Claude Desktop 4.29.0 or later: turning off Chat or Advanced file analysis has no effect for them. To change the home, use the **Config** page, not `desktopHome` in a device management profile.
 
+### Turn on export and import between computers
+
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/RX1lCTztp1MNSuoW/images/government/videos/admin-11-export-and-import-between-computers.mp4?fit=max&auto=format&n=RX1lCTztp1MNSuoW&q=85&s=f7e375df707deb884e7da241c4c282d7" aria-label="Video walkthrough: Export and import between computers" />
+
+Video: Export and import between computers (1 min 31 s). Narrated with an AI-generated voice, with on-screen captions.
+
+[Transcript](https://claude.com/docs/government/video-walkthroughs.md#export-and-import-between-computers)
+
+To let members [move their Claude Desktop data to another computer](https://claude.com/docs/government/desktop/import.md#move-your-data-to-another-computer), go to **Settings > Config > Product availability** in the admin portal, expand [**Export and import between computers**](#export-and-import-between-computers), turn on its switch, and click **Save changes**.
+
 ## Sessions and access
 
 | Setting | What it does | Default | Applies to |

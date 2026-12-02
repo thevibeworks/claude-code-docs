@@ -2,11 +2,15 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# The reviewer
+# The reviewer in the Claude Science desktop app
 
-> A built-in verification step that independently re-reads Claude's recent responses, the approved plan, saved artifacts, and the execution record, then checks whether its claims match what ran.
+> The reviewer in the Claude Science desktop app is a built-in verification step that re-reads Claude's work and checks its claims against what ran.
 
-The reviewer is a built-in verification step that independently re-reads Claude's recent responses, the approved plan, saved artifacts, and the execution record, then checks whether Claude's claims match what actually ran. It runs automatically after responses and periodically during long work, and you can trigger it any time with **Request review**. Automatic review is on by default on Max, Ultra, Team, and Enterprise plans; on the Pro plan it starts off, and you can turn it on per session.
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+
+In the Claude Science desktop app, the reviewer is a built-in verification step that independently re-reads Claude's recent responses, the approved plan, saved artifacts, and the execution record, then checks whether Claude's claims match what actually ran. It runs automatically after responses and periodically during long work, and you can trigger it any time with **Request review**. Automatic review is on by default on Max, Ultra, Team, and Enterprise plans; on the Pro plan it starts off, and you can turn it on per session.
 
 ## Examples of what the reviewer checks
 
@@ -17,15 +21,7 @@ The reviewer is a built-in verification step that independently re-reads Claude'
 * An approved plan step that wasn't completed.
 * A conclusion not supported by the method used.
 
-This isn't a complete list. The reviewer checks whether claims match the record; it doesn't re-run analyses. It can flag a conclusion that doesn't follow from the method that was run, but it doesn't judge whether that method was the right choice for your research question. Go to Settings > Specialists to customize the Reviewer or create your own specialist to perform additional reviews and judgments customized to the way you work.
-
-## How Claude responds to findings
-
-If the reviewer finds something, each finding appears as a card directly under the message it refers to, showing what the reviewer found and the finding's status. A message with more than three findings shows the first three and a **Show all** control. Click a card to open it in place and read the reviewer's reason, and select the **View reviewer transcript** button on the open card for the reviewer's full transcript. Claude reads the findings and addresses them in its next message, either by correcting the work or by explaining why the finding doesn't apply.
-
-## Adding your own review criteria
-
-In **Settings** > **Specialists**, open **Reviewer** and add checks in the **Instructions** field. Your criteria are added to every review; they can't remove or weaken built-in checks.
+This isn't a complete list. The reviewer checks whether claims match the record; it doesn't re-run analyses. It can flag a conclusion that doesn't follow from the method that was run, but it doesn't judge whether that method was the right choice for your research question.
 
 ## Controls
 

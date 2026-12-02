@@ -104,10 +104,6 @@ Members of the workspace can then export their own conversations. The toggle doe
 
 In Claude Desktop, go to **Settings → Import & export** and click **Import…** to open the **Import from Claude** wizard.
 
-![Claude Desktop settings with Import and export selected and the Import from Claude wizard open on step 1, showing Sign in to claude.ai and Choose file buttons.](https://mintcdn.com/claude-ai/HpR2FaaZXZXkiUcV/images/third-party/import/import-wizard-start.png?fit=max\&auto=format\&n=HpR2FaaZXZXkiUcV\&q=85\&s=526562f1c9c0abd66e9b56d0328808db)
-
-Step 1 of the import wizard, before a source is chosen.
-
 The wizard has three steps: **Chats** (your claude.ai export), **Cowork & Code** (local sessions on this machine), and **Review**. Skip any step you don't need. A fourth step, **Duplicates**, appears after the import only when an imported project has the same name as one you already have. See [If a project already exists](#if-a-project-already-exists).
 
 ## Step 1: claude.ai chats and projects
@@ -128,7 +124,7 @@ You can pull your claude.ai history straight into the wizard by signing in, or d
 >
 > Back in Claude Desktop, click **Fetch export**. The wizard requests an export from claude.ai, downloads it, and shows what it found.
 >
-> ![Import from Claude wizard step 1 showing a claude.ai export row with the account email and a summary of 7 chats and 1 project.](https://mintcdn.com/claude-ai/HpR2FaaZXZXkiUcV/images/third-party/import/import-signed-in.png?fit=max\&auto=format\&n=HpR2FaaZXZXkiUcV\&q=85\&s=dafc4cbfffd685321442cbd72fd73993)
+> ![Import from Claude wizard step 1 showing a claude.ai export row with the account email and a summary of 7 chats and 1 project.](https://mintcdn.com/claude-ai/xEU5aUrWogVFdhjp/images/third-party/import/import-signed-in.png?fit=max\&auto=format\&n=xEU5aUrWogVFdhjp\&q=85\&s=346e093163208401bd29fa6c4d91a9c4)
 >
 > The wizard after the export finishes downloading.
 
@@ -148,7 +144,7 @@ You can pull your claude.ai history straight into the wizard by signing in, or d
 >
 > Download the `.zip`, then in the import wizard click **Choose file…** and select it.
 >
-> ![Import from Claude wizard step 1 showing a selected member-data zip file with a summary of 7 chats and 1 project.](https://mintcdn.com/claude-ai/HpR2FaaZXZXkiUcV/images/third-party/import/import-choose-file.png?fit=max\&auto=format\&n=HpR2FaaZXZXkiUcV\&q=85\&s=5cb868969ebed88801296f696796d0f1)
+> ![Import from Claude wizard step 1 showing a selected member-data zip file with a summary of 7 chats and 1 project.](https://mintcdn.com/claude-ai/xEU5aUrWogVFdhjp/images/third-party/import/import-choose-file.png?fit=max\&auto=format\&n=xEU5aUrWogVFdhjp\&q=85\&s=7d4219271a9e453af07a12d96f922708)
 >
 > Step 1 with a downloaded export selected.
 
@@ -160,7 +156,7 @@ The wizard scans this machine for Cowork and Claude Code sessions from an earlie
 
 From a folder that you add, the wizard imports only sessions, their output files, and project names. If you copy only the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) from another device, the wizard doesn't import that device's Code sessions. To move Code sessions, attached files, memory, project files, and your other data from another device, [export your data on that device](#move-your-data-to-another-device) instead.
 
-![Import from Claude wizard step 2, Cowork and Code, listing 5 local sessions with a time-range selector and an option to add another location.](https://mintcdn.com/claude-ai/RVrsc-fMoqOV1t9C/images/third-party/import/import-local-sessions.png?fit=max\&auto=format\&n=RVrsc-fMoqOV1t9C\&q=85\&s=24f96c7b665e4a82fa8f552c20c60312)
+![Import from Claude wizard step 2, Cowork and Code, listing 5 local sessions with a time-range selector and an option to add another location.](https://mintcdn.com/claude-ai/xEU5aUrWogVFdhjp/images/third-party/import/import-local-sessions.png?fit=max\&auto=format\&n=xEU5aUrWogVFdhjp\&q=85\&s=e97c261af9e8aa88a4a77ed814e46f8c)
 
 Local sessions found on this machine.
 
@@ -172,11 +168,7 @@ If you add the same folder again, the wizard skips the sessions it marks as alre
 
 The **Review** step summarizes what will be added. Click **Import** to copy everything into your local session store.
 
-![Import from Claude wizard step 3 showing a claude.ai export summary of 7 chats and 1 project alongside 5 local Cowork and Code sessions, with an Import button.](https://mintcdn.com/claude-ai/HpR2FaaZXZXkiUcV/images/third-party/import/import-review.png?fit=max\&auto=format\&n=HpR2FaaZXZXkiUcV\&q=85\&s=c7939485c7185afbf1ef7518a94db2d6)
-
-The review summary before import.
-
-![Import from Claude wizard success screen showing a checkmark and the number of sessions imported.](https://mintcdn.com/claude-ai/RVrsc-fMoqOV1t9C/images/third-party/import/import-success.png?fit=max\&auto=format\&n=RVrsc-fMoqOV1t9C\&q=85\&s=4c7be49e3961f082808af10edc50eb56)
+![Import from Claude wizard success screen showing a checkmark and the number of sessions imported.](https://mintcdn.com/claude-ai/xEU5aUrWogVFdhjp/images/third-party/import/import-success.png?fit=max\&auto=format\&n=xEU5aUrWogVFdhjp\&q=85\&s=8da950ef3c95192bfa0982cef262aa41)
 
 Import complete. Imported chats appear in the sidebar and imported projects appear on the Projects page.
 
@@ -184,7 +176,7 @@ Import complete. Imported chats appear in the sidebar and imported projects appe
 
 When an imported project has the same name as a project already in Claude Desktop, you have two choices for each duplicate. Make them in the wizard's **Duplicates** step, which comes after the import finishes, or [on the **Projects** page](#merge-or-keep-a-duplicate-on-the-projects-page).
 
-![Import from Claude wizard step 4, Duplicates, headed These projects already exist, listing five Northwind projects each with Merge into existing and Keep separate buttons and a Continue button.](https://mintcdn.com/claude-ai/XDpDaIQ3J0Amhn8h/images/third-party/import/import-duplicates.png?fit=max\&auto=format\&n=XDpDaIQ3J0Amhn8h\&q=85\&s=798f75d5a508ebcb7082373b5cf95d84)
+![Import from Claude wizard step 4, Duplicates, headed These projects already exist, listing five Northwind projects each with Merge into existing and Keep separate buttons and a Continue button.](https://mintcdn.com/claude-ai/xEU5aUrWogVFdhjp/images/third-party/import/import-duplicates.png?fit=max\&auto=format\&n=xEU5aUrWogVFdhjp\&q=85\&s=dbbdf276f75e3636c3f30e384ee8125b)
 
 The Duplicates step, listing imported projects that match ones you already have.
 

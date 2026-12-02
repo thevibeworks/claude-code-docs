@@ -7,6 +7,58 @@
       "since": "2026-09-01",
       "reason": "moved -> https://claude.com/docs/claude-science/comments"
     },
+    "https://claude.com/docs/claude-science/comments": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/artifacts"
+    },
+    "https://claude.com/docs/claude-science/example-gallery": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/bio-drift": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/chem-titration": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/clin-km": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/cs-pagerank-tiny": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/eng-beam": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/mat-xrd": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/math-ulam": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/phys-doubleslit": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/example-gallery/soc-schelling-small": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/overview"
+    },
+    "https://claude.com/docs/claude-science/glossary": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/core-concepts"
+    },
+    "https://claude.com/docs/claude-science/literature-access": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://claude.com/docs/claude-science/connectors-and-skills"
+    },
     "https://claude.com/docs/claude-science/run-on-windows": {
       "since": "2026-09-11",
       "reason": "moved -> https://claude.com/docs/claude-science/get-started"
@@ -1638,6 +1690,10 @@
     "https://support.claude.com/en/articles/17274727-artifact-usage-promotion": {
       "since": "2026-10-16",
       "reason": "HTTP 404"
+    },
+    "https://support.claude.com/en/articles/17318731-use-claude-code-local-mode-and-claude-cowork-local-mode-on-a-hipaa-ready-enterprise-plan": {
+      "since": "2026-12-02",
+      "reason": "moved -> https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers"
     },
     "https://support.claude.com/en/articles/17440474-migrate-from-standalone-claude-design-to-claude": {
       "since": "2026-10-23",

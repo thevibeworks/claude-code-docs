@@ -22,9 +22,9 @@ The first step is a read-only summary of what Anthropic has already set up for y
 
 ### Domains step
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/KCl5HZFMS3Q5oYkr/images/government/videos/admin-02-verify-your-domain-and-connect-single-sign-on-v2.mp4?fit=max&auto=format&n=KCl5HZFMS3Q5oYkr&q=85&s=2a78c1fdc3d2036f5fe723047931d514" aria-label="Video walkthrough: Verify your domain and connect single sign-on" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/8K2LDRlfzMhS-sR8/images/government/videos/admin-02-verify-your-domain-and-connect-single-sign-on-v3.mp4?fit=max&auto=format&n=8K2LDRlfzMhS-sR8&q=85&s=c4d061a76aa5c51e7622b7fb0f1e2286" aria-label="Video walkthrough: Verify your domain and connect single sign-on" />
 
-Video: Verify your domain and connect single sign-on (2 min 24 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Verify your domain and connect single sign-on (1 min 44 s). Narrated with an AI-generated voice, with on-screen captions.
 
 [Transcript](https://claude.com/docs/government/video-walkthroughs.md#verify-your-domain-and-connect-single-sign-on)
 

@@ -2,11 +2,15 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Artifacts in Claude Science
+# Artifacts in the Claude Science desktop app
 
-> Artifacts in Claude Science are files Claude saves into a project, such as figures, datasets, and reports. Open, version, trace, and delete them.
+> Artifacts in the Claude Science desktop app are files Claude saves into a project, such as figures and reports. Open, version, trace, and delete them.
 
-In Claude Science, an artifact is a file Claude saves into the project: a figure, processed dataset, report, notebook, or other output. Artifacts are stored on your computer in the app's data folder and persist until you delete them. Files Claude writes in a session's [workspace folder](https://claude.com/docs/claude-science/core-concepts.md#projects-and-sessions) are temporary. Claude Science clears that folder about 12 hours after Claude's last reply in the session, even if the session is still open. Each [delegated track](https://claude.com/docs/claude-science/core-concepts.md#delegation) has a workspace folder of its own, which is cleared about 6 hours after the track ends. To keep one of these files, ask Claude to save it as an artifact.
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+
+In the Claude Science desktop app, an artifact is a file Claude saves into the project: a figure, processed dataset, report, notebook, or other output. Artifacts are stored in the app's data folder, on the computer or server where you use the app, and persist until you delete them. Files Claude writes in a session's [workspace folder](https://claude.com/docs/claude-science/core-concepts.md#projects-and-sessions) are temporary. Claude Science clears that folder about 12 hours after Claude's last reply in the session, even if the session is still open. Each [delegated track](https://claude.com/docs/claude-science/core-concepts.md#delegation) has a workspace folder of its own, which is cleared about 6 hours after the track ends. To keep one of these files, ask Claude to save it as an artifact.
 
 > [!NOTE]
 >
@@ -18,13 +22,31 @@ Click a linked file or a figure in the conversation to open it in a tab beside t
 
 Files you attach or drop into the composer, and images you paste into it, are listed under **Your uploads**.
 
-To copy artifacts outside the app, use **Download** for a single file, or open the project's folder under \~/.claude-science and copy the files directly.
+To copy artifacts and chats outside the app, see [Download your work](#download-your-work).
 
 ## Versions
 
-When Claude saves the same filename again in the same session, the artifact gains a new version. You can also edit text-based artifacts (Markdown, code, plain text) directly: click **Edit content**, make changes, and **Save** to create a new version. In a Markdown file, you can click a plain-text cell in the body of a table and type, and the app saves the change as a new version. Images, PDFs, HTML, and table files such as CSV can't be edited in place.
+When Claude saves the same filename again in the same session, the artifact gains a new version.
 
 When an artifact file is open, a version stepper and a diff toggle appear. In diff mode, you can choose which earlier version to compare against; the previous version is the default. Older versions are read-only; to restore one, ask Claude to save it again. Links Claude puts in the conversation point to the specific version that existed at the time.
+
+## Download your work
+
+After access to the app ends, you can't open your work in the app. Your work stays on the computer or server where you use the app. To add it to Claude, see [Migration FAQ](https://claude.com/docs/claude-science/migration-faq.md). To keep copies that you can open without the app, download them before access ends.
+
+To download artifacts:
+
+* **One file**: in **Files** in the sidebar, open the artifact's menu and choose **Download**. You can also copy files from the project's folder, which is inside the folder that **Settings > Storage > Data location** shows.
+* **A project**: select the project's name, then **Download artifacts…**.
+* **One session**: open the session, select **Session menu** (the three-dot button), then **Download artifacts**.
+
+For a project or a session, check the artifacts you want and select the **Download** button. Hidden artifacts start unchecked. You get one zip:
+
+* It has the newest version of each artifact you checked. To keep an older version, open the file, use the arrows next to the version number to go to it, and select **Download**.
+* Chats, files you uploaded, comments, and provenance aren't in it. To keep the script or notebook behind an artifact, download it from the **Code** tab of [Provenance](#provenance).
+* Some files that a program loads automatically are renamed to start with `_`, and `renamed_files.txt` lists them (version 0.1.73 and later).
+
+To export a session's chat, open the session, select **Session menu** (the three-dot button), then **Export session**, and then **Download**. You get a JSON file that lists the session's artifacts without their files, so download those too. It can't be loaded into Claude Science on another computer.
 
 ## Provenance
 

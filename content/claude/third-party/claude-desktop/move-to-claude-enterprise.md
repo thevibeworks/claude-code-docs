@@ -18,8 +18,8 @@ The migration never changes or deletes the Claude (third-party) data. Nothing mi
 
 * Chats, which appear in Cowork
 * Cowork sessions and projects, with their folders, except a few system or network folders and [folders that `allowedWorkspaceFolders` leaves out](#check-the-allowedworkspacefolders-list)
-* Code sessions in folders Claude Code trusts
-* Scheduled tasks, on or off as before, except Code tasks in untrusted folders
+* Code sessions in folders that Claude Code on this computer trusts
+* Scheduled tasks, on or off as before, except Code tasks in untrusted folders. Some Cowork tasks can then [move to the cloud](#scheduled-cowork-tasks-that-move-to-the-cloud).
 * Local MCP servers and most desktop extensions, as before
 * App preferences
 
@@ -27,28 +27,42 @@ The migration never changes or deletes the Claude (third-party) data. Nothing mi
 
 * Skills, and plugins users uploaded, after you turn on the [skills settings](#before-you-begin)
 * Plugin marketplaces users added over HTTPS from github.com, gitlab.com, bitbucket.org, or a GitHub Enterprise host your organization connected to Claude, after the [skills settings](#before-you-begin). Claude must be able to access the repository. Users then install the plugins they want in **Customize > Plugins**.
-* Personal instructions the account doesn't have yet, after **Add instructions** in **Settings > Import**
-* Cowork [memory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#memory), after the [memory settings](#before-you-begin) and **Add to memory** in **Settings > Import**. Claude saves what's useful to the user's memory, in its own words.
-* Code sessions in untrusted folders, after the user trusts the folder and adds them in **Settings > Import**
+* Personal instructions the account doesn't have yet, after **Add instructions** in **Settings > Privacy > Import**
+* Cowork [memory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#memory), after the [memory settings](#before-you-begin) and **Add to memory** in **Settings > Privacy > Import**. Claude saves what's useful to the user's memory, in its own words.
+* Code sessions in untrusted folders on this computer, after the user trusts the folder and adds the sessions in **Settings > Privacy > Import**
 
 **Not migrated:**
 
 * Remote connectors, other plugin marketplaces, and plugins users didn't upload. Set them up again.
 * Skills with plugin components or an unreadable header, or over about 10 MB or 200 files
 * Scheduled Code tasks in folders Claude Code doesn't trust
+* Code sessions on SSH hosts, unless Claude Code on this computer trusts the session's matching folder in the user's home folder. For example, for a session in `/home/alice/work/repo` on the host, the matching folder is `~/work/repo` on this computer. Sessions that don't migrate stay in the Claude (third-party) data and on the host. A migrated session is a session on this computer, not on the host. The following sessions never migrate, even when the matching folder is trusted:
+  * On a Mac, sessions in host folders under `/home`
+  * Sessions in which the user continued an earlier conversation on the host with `/resume`, and sessions forked from those sessions
 * A few system or network folders. The user can attach most of them again.
 * Session and project folders that [`allowedWorkspaceFolders` leaves out](#check-the-allowedworkspacefolders-list)
 * Live artifacts (interactive pages). The **Artifacts** page in Claude Enterprise doesn't list them. Their files stay on the computer, by default in [`~/Claude/`](https://claude.com/docs/third-party/claude-desktop/data-storage#data-shared-with-standard-claude-desktop).
 * [Designs and slide decks](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md), and design systems that users added on their computers. They stay on the computer, in the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) of Claude (third-party). If you move everyone to Claude Enterprise, first have users [export the designs and decks they need](#before-you-begin).
-* [Project memory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-memory). A migrated project starts without the memory that Claude kept for it in Claude (third-party), and **Notes from Cowork** in **Settings > Import** doesn't include it.
+* [Project memory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-memory). A migrated project starts without the memory that Claude kept for it in Claude (third-party), and **Notes from Cowork** in **Settings > Privacy > Import** doesn't include it.
 
 Migrated sessions stay on the computer and don't sync to claude.ai. Continuing one sends its content to Anthropic. Uploaded skills, added instructions, added Cowork memory, plugin marketplaces, and MCP tool on/off settings go to the user's account. Claude also sends standard usage data.
+
+If [**Chat and Cowork unified**](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) is on for a user, Claude Desktop also moves their local projects to their Claude account, migrated ones included. A project's details, such as its name, description, and instructions, go to the user's Claude account, and its folders, files, and sessions stay on the computer. See [Local projects moved to your Claude account](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork#h_6a11f1ee1d). Claude Desktop can also move the user's scheduled Cowork tasks, as described under [Scheduled Cowork tasks that move to the cloud](#scheduled-cowork-tasks-that-move-to-the-cloud).
+
+### Scheduled Cowork tasks that move to the cloud
+
+If a user can run Cowork tasks in the cloud, for example because [**Chat and Cowork unified**](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) is on for them, Claude Desktop can move their scheduled Cowork tasks that are on, migrated tasks included, to run in your Claude Enterprise organization in the cloud. The move happens in the background. The user isn't asked first, and sees the change in the app afterward. If your organization has the [HIPAA configuration](https://claude.com/docs/cowork/hipaa-setup.md) applied, Claude Desktop doesn't move any tasks.
+
+* **What leaves the computer**: the task's settings, such as its name, prompt, model, and schedule, and the paths of any folders and files the task uses, but not the files themselves. A paused copy of the task stays on the computer.
+* **What a moved task's runs do**: each run reaches the task's folders through Claude Desktop on the user's computer, which must be open. A run can read and change files in those folders, and run commands on them in Cowork's sandbox on that computer. The contents of files that a run reads go to Anthropic.
+* **Approvals during a run**: a run reads, changes, and runs commands on files in the task's folders without waiting for anyone's approval, whatever the task's permission mode. It deletes files there only after a person approves. A migrated task that uses folders or files on the computer arrives set to **Manually approve** and, where your organization allows the [**Automatically approve**](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode) mode, switches to **Automatically approve** when it moves.
+* **How to keep tasks on users' computers**: before users first sign in to Claude Enterprise, in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities), under **Remote sessions**, turn off the **Scheduled tasks** toggle (in some organizations, **Routines**). Members then can't use tasks that run in the cloud on a schedule or from a webhook, whether from Claude Code, Cowork, or Chat. If you turn the toggle off later, tasks that already moved stop running, and their copies on the computers stay paused.
 
 ## Before you begin
 
 1. **Update first.** Update every computer to Claude Desktop 4.16336.0 or later before the configuration change. Each user's work migrates on the version installed when they first open Claude Enterprise after the change. A computer that migrated on an earlier release writes the [status file](#check-whether-a-computer-has-finished-migrating) after it updates, if `importThirdPartyHistoryIntoOrgUUID` is still deployed. A computer that migrated before 3.1623.0 also adds plugin marketplaces after it updates, but doesn't add folders to the sessions and projects that it already migrated. If a user moved to a new computer with a [Claude Desktop export](https://claude.com/docs/third-party/claude-desktop/import.md#move-your-data-to-another-device), update the new computer to 5.11492.0 or later before the configuration change. Earlier releases don't migrate the export's scheduled tasks, its projects that have no sessions, or the project instructions that the user accepted.
 2. **Turn on the skills settings.** In [**Organization settings > Plugins & skills > Policy**](https://claude.ai/admin-settings/skills?tab=policy), turn on **User-created skills** and **Skill and plugin security scanning**. For custom roles, also give them the skills permissions in [**Organization settings > Roles**](https://claude.ai/admin-settings/roles). Skills need both settings. Plugins and plugin marketplaces need only **User-created skills**.
-3. **Turn on memory.** For Cowork to use each user's memory, turn on **Memory** and [**Chat and Cowork unified**](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Users turn on memory for themselves in the [steps for each user](#steps-for-each-user).
+3. **Turn on memory.** For Cowork to use each user's memory, turn on **Memory** and [**Chat and Cowork unified**](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Users turn on memory for themselves in the [steps for each user](#steps-for-each-user). When **Chat and Cowork unified** is on, Claude Desktop also moves each user's local projects to their Claude account and can move their [scheduled Cowork tasks to the cloud](#scheduled-cowork-tasks-that-move-to-the-cloud), as described under [What is migrated](#what-is-migrated).
 4. **Replace the controls** listed in [What changes for your security controls](#what-changes-for-your-security-controls).
 5. **Check the folder list.** If you set `allowedWorkspaceFolders`, follow [Check the `allowedWorkspaceFolders` list](#check-the-allowedworkspacefolders-list).
 6. **Export designs and slide decks.** If you move everyone to Claude Enterprise, have users [export the designs and decks they need](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#use-design-and-slides) to files before the configuration change.
@@ -57,6 +71,8 @@ Special cases:
 
 * If the policy or profile that carries your Claude settings sets [`requireCoworkFullVmSandbox`](https://claude.com/docs/third-party/claude-desktop/configuration#requirecoworkfullvmsandbox) to `true`, Claude Enterprise applies the key, although Claude (third-party) ignores it. Cowork then runs only in its VM sandbox, and the migration waits until you remove the key. Remove the key as part of the configuration change, and keep it removed afterward. If you set it again, users can't continue their migrated Cowork sessions. If your organization needs Cowork to run only in its VM sandbox in Claude Enterprise, ask your Anthropic account team before you migrate.
 * If your organization needs HIPAA, make it HIPAA-ready before users first sign in. A HIPAA-ready organization migrates no skills, local MCP servers, extensions, plugins, plugin marketplaces, instructions, or Cowork memory.
+* If your organization has the [HIPAA configuration](https://claude.com/docs/cowork/hipaa-setup.md#when-claude-desktop-deletes-cowork-tasks) applied, Claude Desktop deletes migrated chats, Cowork sessions, and Code sessions that are inactive for more than `cleanupPeriodDays` days (30 by default), starred ones included. For chats and Cowork sessions, the inactive days count from the migration. For a Code session, they count from its last activity in Claude (third-party), so Claude Desktop deletes Code sessions that were already inactive that long at its first check after the migration. Users see no message. The deletion removes only the copies in Claude Enterprise and doesn't touch the Claude (third-party) data on the computer.
+* If **Skill and plugin security scanning** is locked off for your organization for a reason other than HIPAA, such as zero data retention or customer-managed encryption keys, skills don't migrate, but plugins and plugin marketplaces do. **Settings > Privacy > Import** doesn't offer the skills. Tell users to upload them in **Customize > Skills** instead.
 * With the MSIX install on Windows versions before Windows 11 (build 22000), for example on Windows 10, update Claude in place. Uninstalling or resetting it can delete the [Claude (third-party) data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives).
 * On Linux, where Claude Desktop is in [beta](https://code.claude.com/docs/en/desktop-linux), the same steps apply, with the keys as JSON in the root-owned file [`/etc/claude-desktop/managed-settings.json`](https://claude.com/docs/third-party/claude-desktop/configuration-format#the-linux-configuration-file). If that file doesn't meet the ownership and permission rules described there, Claude ignores every key in it. Use an unlocked desktop keyring on each computer, such as GNOME Keyring or KDE Wallet, so that Claude can protect what it saves.
 
@@ -92,7 +108,7 @@ While a user works in Claude Enterprise, most of your cloud provider settings in
 * Code sessions' telemetry, SSH host limits (any host is allowed until you set a list), and session retention (`cleanupPeriodDays`): Claude Code's managed settings.
 * Remote [managed MCP servers](https://claude.com/docs/third-party/claude-desktop/configuration.md#managedmcpservers): add them as connectors. The Microsoft 365 connector keeps working.
 
-Telemetry opt-outs, the egress list for Code sessions, Cowork's session retention, and locally run managed MCP servers have no replacement. Migrated plugins aren't scanned. Migrated skills and plugins arrive on or off as before, with their hooks and tool permissions.
+Telemetry opt-outs, the egress list for Code sessions, and locally run managed MCP servers have no replacement. Cowork's session retention has no replacement unless your organization has the HIPAA configuration applied. In that case, `cleanupPeriodDays` also applies to Cowork sessions, including migrated chats, as described under the special cases in [Before you begin](#before-you-begin). Migrated plugins aren't scanned. Migrated skills and plugins arrive on or off as before, with their hooks and tool permissions.
 
 The command sandbox in Code sessions stays on only where the policy or profile itself sets [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders). The same list decides which folders Cowork sessions keep, as described under [Check the `allowedWorkspaceFolders` list](#check-the-allowedworkspacefolders-list).
 
@@ -146,7 +162,7 @@ On Linux, add these keys at the top level of the existing object in `/etc/claude
 
 Deploy to a few computers on each operating system, then to the rest. If the policy or profile sets `allowedWorkspaceFolders`, first open a migrated project and a session in it on those few computers, and check that their files are there. Send users the [steps for each user](#steps-for-each-user).
 
-Afterward, keep `importThirdPartyHistoryIntoOrgUUID` deployed and keep the Claude (third-party) data. **Settings > Import** needs both. Work done in Claude Enterprise stays there and doesn't appear in Claude (third-party).
+Afterward, keep `importThirdPartyHistoryIntoOrgUUID` deployed and keep the Claude (third-party) data. **Settings > Privacy > Import** needs both. Work done in Claude Enterprise stays there and doesn't appear in Claude (third-party).
 
 To roll everyone back, restore your earlier configuration. If users could switch, also set [`deploymentMode`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode) to `3p` and `disableDeploymentModeChooser` to `true` in the policy or profile. Claude then opens with your cloud provider for everyone.
 
@@ -157,7 +173,7 @@ Claude shows no error on screen when nothing migrates. The app's `main.log` usua
 * `importThirdPartyHistoryIntoOrgUUID` didn't arrive as a device policy.
 * Claude opened with your cloud provider instead of asking the user to sign in to Claude Enterprise. If you removed the cloud provider keys, one of them is still set. If you kept them, the user didn't click **Or sign in with Claude.ai** yet.
 * The user signed in to another organization.
-* Cowork runs only in its VM sandbox in Claude Enterprise, so the migration waits. Claude doesn't show **Settings > Import**, and writes `Cowork is not in host-loop mode` to `main.log` each time it opens. If [`requireCoworkFullVmSandbox`](https://claude.com/docs/third-party/claude-desktop/configuration#requirecoworkfullvmsandbox) is in the policy or profile, remove it as described under the special cases in [Before you begin](#before-you-begin), then have the user quit Claude fully and open it again. If the key isn't there, ask your Anthropic account team.
+* Cowork runs only in its VM sandbox in Claude Enterprise, so the migration waits. Claude doesn't show **Import** in **Settings > Privacy**, and writes `Cowork is not in host-loop mode` to `main.log` each time it opens. If [`requireCoworkFullVmSandbox`](https://claude.com/docs/third-party/claude-desktop/configuration#requirecoworkfullvmsandbox) is in the policy or profile, remove it as described under the special cases in [Before you begin](#before-you-begin), then have the user quit Claude fully and open it again. If the key isn't there, ask your Anthropic account team.
 * If you kept the cloud provider keys and the welcome screen doesn't show **Or sign in with Claude.ai**, `disableDeploymentModeChooser` is still set or `deploymentMode` is `3p`. Remove both keys from the policy or profile, and `disableDeploymentModeChooser` from what your bootstrap server returns.
 * On Linux, Claude rejected `/etc/claude-desktop/managed-settings.json`, for example because of its ownership, its permissions, or invalid JSON, and read none of its keys. Search `main.log` in `~/.config/Claude/logs/` for `managed-settings.json`.
 
@@ -183,12 +199,13 @@ Claude adds an entry under `imports` when a Claude account signs in to your orga
   * `no_third_party_profile`: this user account has no Claude (third-party) chats or sessions folder.
   * `third_party_profile_removed`: that folder was removed after the migration began.
   * `third_party_profile_not_recognized`: Claude can't confirm that the folder belongs to Claude (third-party).
-  * `no_third_party_sessions`: the folder holds no chats or sessions to migrate.
+  * `no_third_party_sessions`: the folder holds no chats or sessions that Claude offers to migrate.
   * `import_record_unreadable`: the reason for `unknown`.
-* `gaps`: the steps that found something and couldn't migrate all of it, such as a plugin that Claude couldn't install or local MCP servers left for **Settings > Import**. A `complete` entry can still list gaps. `gaps` never lists Code sessions in untrusted folders or chats that a user starts with your cloud provider after the migration. `null` means that an earlier release started the migration for this entry and didn't record gaps.
-* `pending` and `gaps` use Claude's step names, such as `sessions`, `projects`, `scheduledTasks`, `skills`, `plugins`, and `extensions`.
+* `gaps`: the steps that found something and couldn't migrate all of it, such as a plugin that Claude couldn't install or local MCP servers left for **Settings > Privacy > Import**. A `complete` entry can still list gaps. If a user later uses **Settings > Privacy > Import** to add items that a step left behind, Claude doesn't remove the step from `gaps`. `gaps` never lists chats that a user starts with your cloud provider after the migration. It also never lists Code sessions that Claude doesn't offer to migrate, such as sessions in untrusted folders, or sessions on an SSH host whose matching folder on this computer isn't trusted. `null` means that an earlier release started the migration for this entry and didn't record gaps.
+  * `memory`: some Cowork memory stays only in the Claude (third-party) data.
+* `pending` and `gaps` use Claude's step names, such as `sessions`, `projects`, `scheduledTasks`, `memory`, `skills`, `plugins`, and `extensions`.
 
-An entry has finished when its `state` is `complete` or `nothing_to_copy`. A computer has finished when it has at least one entry for your organization and every such entry has finished. After that, keep `importThirdPartyHistoryIntoOrgUUID` deployed and keep the Claude (third-party) data, even when `gaps` is empty. **Settings > Import** needs both.
+An entry has finished when its `state` is `complete` or `nothing_to_copy`. A computer has finished when it has at least one entry for your organization and every such entry has finished. After that, keep `importThirdPartyHistoryIntoOrgUUID` deployed and keep the Claude (third-party) data, even when `gaps` is empty. **Settings > Privacy > Import** needs both.
 
 A finished entry can change later. A Claude Desktop update, or a new step that Anthropic turns on, can change a `complete` entry back to `in_progress`. An entry with `no_third_party_profile` or `no_third_party_sessions` changes if the user later creates chats or sessions with your cloud provider.
 
@@ -198,6 +215,10 @@ An entry can stay `in_progress`:
 * While Cowork runs only in its VM sandbox, as described under [Nothing migrated](#nothing-migrated)
 * While the [skills settings](#before-you-begin) are off
 * While Anthropic has paused a step
+
+Where **Skill and plugin security scanning** is locked off for a reason other than HIPAA, such as zero data retention or customer-managed encryption keys, an entry stays `in_progress` with only `skills` in `pending`. The entry stays like this even when the user's Claude (third-party) folder has no chats or sessions. Count this entry as finished.
+
+In a HIPAA-ready organization, Claude Desktop 18.19841.0 and later doesn't leave the `skills`, `plugins`, and `marketplaces` steps in `pending`. Before Claude Desktop 18.19841.0, a HIPAA-ready organization's entry stays `in_progress` with `skills` in `pending`, and `pending` can also list `plugins` and `marketplaces`. When `pending` lists no other steps, count the entry as finished.
 
 If you delete the file, Claude writes it again the next time Claude opens signed in to your organization.
 
@@ -212,14 +233,14 @@ Your chats (now in Cowork), sessions, projects, and scheduled tasks appear. Your
 * If a scheduled task asks to use a tool, choose **Allow for all scheduled runs**.
 * If a session or project is missing its folder, your files are still where they were. Attach the folder again. If Claude refuses it, ask your IT team which folders are allowed, and move the files there.
 * Turn on [memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c9b905eb3f) in your settings. You can add **Notes from Cowork** to your memory only while memory is on.
-* In **Settings > Import**, click **Add instructions** for each set of instructions listed, **Add to memory** until **Notes from Cowork** disappears, and **Import…** if a skill is missing from **Customize > Skills**. Claude may leave out notes on how it should respond, so add those to your [instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features).
+* In **Settings > Privacy > Import**, click **Add instructions** for each set of instructions listed, **Add to memory** until **Notes from Cowork** disappears, and **Import…** if a skill is missing from **Customize > Skills**. Claude may leave out notes on how it should respond, so add those to your [instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features).
 * Set up remote connectors and any missing plugin marketplaces again, install the plugins you want in **Customize > Plugins**, and add any keys or sign-ins your plugins and extensions need.
 
 If your IT team kept your cloud provider available, you can switch between it and Claude Enterprise:
 
 * **To go back to your cloud provider**, choose **Log out** from the account menu, then quit Claude and open it again. Claude opens with your cloud provider whenever you start it while logged out of Claude Enterprise. Sign in to your cloud provider again if Claude asks. Your Claude Enterprise work is kept for when you return.
-* **To return to Claude Enterprise**, choose **Sign out** from the account menu. Then click **Or sign in with Claude.ai** on the welcome screen. Claude restarts. Sign in, and your work is where you left it. Projects and scheduled tasks that you created with your cloud provider also appear. In **Settings > Import**, click **Import…** to add chats and sessions that you started with your cloud provider, and click **Add to memory** until **Notes from Cowork** disappears.
+* **To return to Claude Enterprise**, choose **Sign out** from the account menu. Then click **Or sign in with Claude.ai** on the welcome screen. Claude restarts. Sign in, and your work is where you left it. Projects and scheduled tasks that you created with your cloud provider also appear. In **Settings > Privacy > Import**, click **Import…** to add chats and sessions that you started with your cloud provider, and click **Add to memory** until **Notes from Cowork** disappears.
 
 > [!WARNING]
 >
-> Don't click **Remove** on the home page banner or in **Settings > Import**. It deletes your migrated chats, sessions, and projects, including any work you added after the migration.
+> Don't click **Remove** on the home page banner or in **Settings > Privacy > Import**. It deletes your migrated chats, sessions, and projects, including any work you added after the migration.

@@ -54,7 +54,7 @@ After you install a plugin, it's recorded on your account for the organization y
 
 ### Bundled connectors
 
-Adding a plugin doesn't add a connector to your account or sign you in to anything. To see the connectors a plugin includes, open the plugin from **Customize > Plugins** and select its **Connectors** tab. Each connector shows one of these states:
+On Free, Pro, Max, and Ultra plans, Claude may connect a plugin's connector when you add the plugin, or ask you to sign in to it. On Team and Enterprise plans, an Owner adds a plugin's connectors for the organization. To see the connectors a plugin includes, open the plugin from **Customize > Plugins** and select its **Connectors** tab. Each connector shows one of these states:
 
 * **Connected**: the connector is already connected on your account, so there's nothing more to do
 * **Not connected**: the connector is on your account, but you haven't signed in to the service yet. Connect it from this tab

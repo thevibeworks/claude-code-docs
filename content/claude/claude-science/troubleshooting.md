@@ -2,13 +2,17 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Troubleshoot Claude Science
+# Troubleshoot the Claude Science desktop app
 
-> Fix errors you see while using Claude Science: being signed out, capacity retries, Agent Failed, environment setup, connectors, git, dictation, and updates.
+> Fix errors in the Claude Science desktop app: being signed out, capacity retries, Agent Failed, environment setup, connectors, git, dictation, and updates.
 
-This page covers error messages that Claude Science shows while you work. Other problems have their own troubleshooting sections:
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
 
-* Installing and signing in for the first time: [Troubleshooting first launch](https://claude.com/docs/claude-science/get-started.md#troubleshooting-first-launch).
+This page covers error messages that the Claude Science desktop app shows while you work. Other problems have their own troubleshooting sections:
+
+* Opening the app and signing in: [Troubleshooting first launch](https://claude.com/docs/claude-science/get-started.md#troubleshooting-first-launch).
 * Running Claude Science on a Linux server: the troubleshooting table on [Run on a remote Linux server](https://claude.com/docs/claude-science/run-on-remote-linux-server.md#troubleshooting).
 * Proxies, TLS inspection, and package mirrors: [Troubleshooting corporate network errors](https://claude.com/docs/claude-science/corporate-networks.md#troubleshooting-corporate-network-errors).
 * A session that pauses at a usage limit: [When you reach a usage limit](https://claude.com/docs/claude-science/overview.md#when-you-reach-a-usage-limit).
@@ -209,7 +213,7 @@ In version 0.1.67 and later, the notice can show one of these two sentences, wit
 
 ### Not updated; the current version still works
 
-On Linux, the "Update available" notice shows these words on its **Reason** line when the new version checked your computer before it was installed and couldn't confirm that it would start there. Claude Science keeps running the version you had. The rest of the line says what the new version needs. If it names bubblewrap or socat, version 0.1.71 and later run both only from system folders or a copy you've approved. Install them with the command for your distribution in the Linux tab of [Install](https://claude.com/docs/claude-science/get-started.md#install). Without administrator access, [get a copy of your own](https://claude.com/docs/claude-science/run-on-remote-linux-server.md#approve-your-own-copy-of-bubblewrap-or-socat) first, then run the install command from that tab again: it keeps the version you have and prints the steps to approve that copy.
+On Linux, the "Update available" notice shows these words on its **Reason** line when the new version checked your computer before it was installed and couldn't confirm that it would start there. Claude Science keeps running the version you had. The rest of the line says what the new version needs. If it names bubblewrap or socat, version 0.1.71 and later run both only from system folders or a copy you've approved. Install them with the command for your distribution in the Linux tab of [Open the app](https://claude.com/docs/claude-science/get-started.md#open-the-app). Without administrator access, ask your administrator to install them, or on 0.1.71 and later, [get a copy of your own and approve it](https://claude.com/docs/claude-science/run-on-remote-linux-server.md#approve-your-own-copy-of-bubblewrap-or-socat). On 0.1.70 and earlier, which can't approve a copy, stay on the version you have until they're installed, or follow the steps in [not approved](#not-approved). If Anthropic [requires a later version](https://claude.com/docs/claude-science/manage-on-devices.md#required-updates), Claude doesn't reply until you update.
 
 ### Couldn't check for updates
 
@@ -224,7 +228,7 @@ On a Mac where Claude Science opens in its own window, the **Updates** window sh
 
 On Linux, version 0.1.71 can refuse to start after you type `claude-science update` if your bubblewrap or socat isn't in `/usr/bin`, `/usr/local/bin`, or `/bin`. That includes copies from conda, pixi, a cluster module, or your home folder. The refusal includes "Sandbox unavailable:". The `claude-science sandbox approve` command that it suggests then says "not approved", for example if your copy needs a library "which this system does not have".
 
-To go back to version 0.1.70, run this command in a terminal on the computer where Claude Science runs. The flag is safe only in this command, because version 0.1.70 stores sessions the same way as version 0.1.71:
+To go back to version 0.1.70, run this command in a terminal on the computer where Claude Science runs. If Anthropic [requires a later version](https://claude.com/docs/claude-science/manage-on-devices.md#required-updates), Claude doesn't reply on 0.1.70 until you update. The flag is safe only in this command, because version 0.1.70 stores sessions the same way as version 0.1.71:
 
 ```bash theme={null}
 claude-science update --to f866abff --accept-layout-downgrade
@@ -232,7 +236,7 @@ claude-science update --to f866abff --accept-layout-downgrade
 
 When it prints "Updated" and `f866abff`, start Claude Science again.
 
-Claude Science then offers 0.1.71 again. Don't type `claude-science update` until you've approved copies that work. [Updating from the app](https://claude.com/docs/claude-science/update-claude-science.md#update-from-the-app) or with the Linux command under [Install Claude Science again](https://claude.com/docs/claude-science/update-claude-science.md#install-claude-science-again) is safe, because you keep your version if the new one can't start.
+Claude Science then offers a newer version again. [Updating from the app](https://claude.com/docs/claude-science/update-claude-science.md#update-from-the-app) is safe, because you keep your version if the new one can't start. Version 0.1.70 can't approve copies of its own, so ask your administrator to install bubblewrap 0.8.0 or later and socat in a system folder. If you can't, first make new copies with the `conda create` command below, which works on 0.1.70. Only if that succeeds, stop the app with `claude-science stop`, type `PATH="$HOME/claude-science-tools/bin:$PATH" claude-science update`, approve the new copies, and start Claude Science again. Don't approve the copy that was refused. If the update refuses, you stay on 0.1.70. If it installs, no older version is kept, so if approving then fails, contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 Instead of going back, run the commands for your case in a terminal, type `y` at "Approve? \[y/N]", and start Claude Science again. If only one of the two tools is your own copy, give only that tool's option, `--bwrap` or `--socat`. If you installed the tools with `pixi global install`, approve pixi's real programs, because its launchers in `~/.pixi/bin`, which `command -v bwrap socat` shows, can't be approved:
 
@@ -249,7 +253,7 @@ conda create -y --copy --override-channels -p ~/claude-science-tools -c conda-fo
 claude-science sandbox approve --bwrap ~/claude-science-tools/bin/bwrap --socat ~/claude-science-tools/bin/socat
 ```
 
-On 0.1.70, which has no `sandbox approve`, these approve commands don't work. Run the `conda create` line if you use conda, then the Linux install command. In the approval steps that it prints, give the paths of copies that work, such as `~/claude-science-tools/bin/bwrap` and `~/claude-science-tools/bin/socat` or pixi's real programs, not what `command -v bwrap socat` shows, which would be refused. If you have neither conda nor pixi, stay on 0.1.70 and ask your administrator to install bubblewrap 0.8.0 or later and socat in `/usr/local/bin`.
+On 0.1.70 and earlier, which have no `sandbox approve`, these approve commands don't work. Ask your administrator to install bubblewrap 0.8.0 or later and socat in `/usr/local/bin`. Until then, stay on the version you have, or follow the steps for updating without an administrator above. If Anthropic [requires a later version](https://claude.com/docs/claude-science/manage-on-devices.md#required-updates), Claude doesn't reply until you update.
 
 ### Not using the data folder that config.toml names
 

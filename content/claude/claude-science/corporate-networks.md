@@ -2,11 +2,15 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Use Claude Science on a corporate network
+# Use the Claude Science desktop app on a corporate network
 
-> How to run Claude Science behind an outbound proxy, a TLS-inspecting proxy, an internal package mirror, and an egress firewall, with the settings your network team needs for each.
+> How to run the Claude Science desktop app behind an outbound proxy, a TLS-inspecting proxy, an internal package mirror, and an egress firewall, with the settings your network team needs for each.
 
-Claude Science runs on each member's computer and connects out for sign-in, the Claude API, and package and research hosts, usually through controls your IT organization manages on a corporate network. This page shows the administrator who runs those controls how to point Claude Science at an internal package mirror, configure an outbound proxy and TLS inspection, and hand the firewall team the [network requirements](https://claude.com/docs/claude-science/network-requirements.md) it needs.
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+
+The Claude Science desktop app runs on each member's computer and connects out for sign-in, the Claude API, and package and research hosts, usually through controls your IT organization manages on a corporate network. This page shows the administrator who runs those controls how to point Claude Science at an internal package mirror, configure an outbound proxy and TLS inspection, and hand the firewall team the [network requirements](https://claude.com/docs/claude-science/network-requirements.md) it needs.
 
 Claude Science makes three kinds of outbound connections, each passing through a different part of your network policy:
 
@@ -117,7 +121,7 @@ Before you deploy, have members select **Remove** under **Settings > Network > P
 Before rollout, test the file on one machine where Claude Science has never run:
 
 1. Deploy the file for a member with a standard account.
-2. Install Claude Science, sign in as that member, and let environment setup finish.
+2. Open the Claude Science desktop app, sign in as that member, and let environment setup finish. The member may need to meet the [sign-in requirement](https://claude.com/docs/claude-science/overview.md#requirements).
 3. Look in your mirror's request log for the file's login on both the Python index and the conda channel.
 
 If the test doesn't pass, see [Mirror sign-in fails with a deployed credential file](#mirror-sign-in-fails-with-a-deployed-credential-file).
