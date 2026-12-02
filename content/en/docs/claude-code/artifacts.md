@@ -142,7 +142,7 @@ Each link is the artifact's link with an anchor on the end, such as `#overview`.
 
 ### Let someone edit with you
 
-People you share with are viewers by default: they see each version you publish but can't change the page. On Team and Enterprise plans, you can also make someone an editor. In the share dialog, add a person and switch their role from **viewer** to **editor**.
+By default, people you give access in an artifact's [share dialog](#share-an-artifact) see each version you publish but can't change the page. On Team and Enterprise plans, you can also make someone an editor. In the share dialog, add a person and select **Editor** as their role.
 
 An editor publishes new versions the same way you [update the artifact from another session](#update-an-artifact): they give Claude the artifact's URL, or attach it from [`/artifacts`](#find-an-artifact-again), and Claude pulls the current content and republishes with their changes. Everyone with the page open sees each update live.
 
@@ -165,12 +165,12 @@ When Claude reads the artifact with WebFetch, WebFetch's own [prompting rules](h
 
 ## Collect comments on an artifact
 
-When you share an artifact within your organization, the people you share it with can leave comments on the page, and you can have Claude read those comments and reply to them. You need Claude Code v2.1.221 or later. Claude reads the comments in two cases:
+To let people in your organization comment on an artifact, open the [share dialog](#share-an-artifact) and give them the **Commenter** role. You can have Claude read their comments and reply to them. You need Claude Code v2.1.221 or later. Claude reads the comments in two cases:
 
 * **You ask Claude to read them**: give Claude the artifact's URL and ask for the comments.
 * **Someone who can edit the artifact sends a comment to Claude**: in a thread on the page, they send a comment with **Send to Claude**, or mention `@claude` in one. Either way, they activate the thread.
 
-Claude can reply to or resolve only an activated thread. Other threads stay open until a person resolves them on the page. Viewers see each reply attributed to Claude, via you.
+Claude can reply to or resolve only an activated thread. Other threads stay open until a person resolves them on the page. People reading a thread see your name on the replies from your session, as `Claude · via <your name>`.
 
 If you share an artifact publicly, people whose only access is the public link don't see its comments and can't add any. Existing comment threads stay on the artifact, and you and its editors can still read and reply to them.
 

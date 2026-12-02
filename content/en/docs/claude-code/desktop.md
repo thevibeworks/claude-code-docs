@@ -114,7 +114,7 @@ In Enterprise deployments that route Desktop to Google Cloud's Agent Platform, a
 
 ### Preview your app
 
-Claude can start a dev server and open it in the Browser pane to verify its changes. This works for frontend web apps as well as backend servers: Claude can test API endpoints, view server logs, and iterate on issues it finds. In most cases, Claude starts the server automatically after editing project files. You can also ask Claude to preview at any time. By default, Claude [auto-verifies](#auto-verify-changes) changes after every edit.
+Claude can start a dev server and open it in the Browser pane to verify its changes. This works for frontend web apps as well as backend servers: Claude can test API endpoints, view server logs, and iterate on issues it finds. You can ask Claude to preview at any time.
 
 In a local session, click an HTML, PDF, or video path in the chat to open it in the Browser pane. In an SSH or WSL session, you can [preview an HTML file](#preview-html-files-in-ssh-and-wsl-sessions).
 
@@ -515,17 +515,18 @@ Add folders before the session starts or while it runs:
 
 ### Archive a session
 
-Before you archive a session whose worktree has uncommitted changes, see [Keep uncommitted changes when a session is archived](#keep-uncommitted-changes-when-a-session-is-archived). To archive a session, hover over it in the sidebar, open its menu, and select **Archive**. The session moves to your [archived sessions](#organize-and-find-sessions).
+Before you archive a session that has a worktree, see [Keep uncommitted changes when a session is archived](#keep-uncommitted-changes-when-a-session-is-archived). To archive a session, hover over it in the sidebar, open its menu, and select **Archive**. The session moves to your [archived sessions](#organize-and-find-sessions).
 
 To have sessions archive themselves when their pull request merges or closes, turn on **Auto-archive after PR merge or close** in **Settings > Code** or **Settings > Claude Code**. Cloud sessions and sessions that are still running don't archive themselves.
 
 #### Keep uncommitted changes when a session is archived
 
-You can lose uncommitted changes in a session's worktree when the session is archived, so commit what you want to keep first:
+You can lose work in a session's worktree when the session is archived, so save what you want to keep first:
 
-* **If Desktop asks about the changes**: select **Archive anyway** to discard them, or cancel and commit them
+* **If you need files that Git ignores, such as `.env`**: copy them to a folder outside the worktree before the session is archived. They don't count as changes, so Desktop can delete the worktree
+* **If Desktop asks about uncommitted changes**: select **Archive anyway** to discard them, or cancel and commit them
 * **If the only changes are untracked files**: commit the ones you want to keep before a pull request that Claude opened in the session merges, because Desktop can then delete them without asking
-* **In any other case**: the worktree stays on disk with its changes. For a local session, Desktop removes both about 30 days after the session is archived or you last open it, whichever is later. To keep the changes, open the session from the [**Archived** tab](#organize-and-find-sessions) and select **Unarchive**
+* **In any other case with uncommitted changes**: the worktree stays on disk with its changes. For a local session, Desktop removes both about 30 days after the session is archived or you last open it, whichever is later. To keep the changes, open the session from the [**Archived** tab](#organize-and-find-sessions) and select **Unarchive**
 
 ### Organize and find sessions
 
@@ -576,14 +577,15 @@ Claude Code applies three safety behaviors across sessions:
 
 ### Start a task that Claude suggests
 
-When Claude notices something worth fixing outside your current task, it suggests that work as a task. In local and SSH sessions on the [current layout](#check-which-layout-you-have), the suggestion is a card in the chat, and its buttons either start the task or keep it in this session:
+When Claude notices something worth fixing outside what you're working on, it suggests that work in the chat. If you want the work done, you choose whether it runs in a separate session or in this one.
 
-* **Start**: starts the task in another session. By default the task runs in the current session's environment. The card then shows the started session's state, and the [sidebar](#work-in-parallel-with-sessions) lists the started session under the current session.
-* **Do it here**: sends the task to the current session as a message
-* **Options**: review or change settings such as the environment, model, [worktree](#run-a-session-in-its-own-worktree), and permissions before you click **Start**
-* **Start all**: when the card lists several tasks, starts each task in its own session without waiting for one task to finish before starting the next
+In local, SSH, and cloud sessions on the [current layout](#check-which-layout-you-have), start it from the suggestion:
 
-In cloud sessions, and in local and SSH sessions on the earlier layout, the suggestion is a **Suggested task** card. To start the task where the card's main button says, for example **Send to cloud** or **Start with worktree**, click that button. Click the caret beside the main button for other ways to start the task, including **Do it here**.
+* **Run it in a separate session**: click the **Start session** button. To change the environment, model, [worktree](#run-a-session-in-its-own-worktree), or permissions, click the **Options** button first. From a local or SSH session, the new session uses this session's environment by default and appears under this session in the [sidebar](#work-in-parallel-with-sessions).
+* **Run several in parallel**: when Claude suggests more than one task together, click the **Start all** button to give each its own session.
+* **Handle it in this session**: click the **Do it here** button to send the work to Claude as a message.
+
+On the earlier layout, click the main button on the **Suggested task** card, such as **Send to cloud** or **Start with worktree**, to run the work where the label says. For other choices, including **Do it here**, click the caret beside that button.
 
 ### Run long-running tasks in the cloud
 
@@ -744,7 +746,7 @@ Auto-verify is on by default. Disable it per-project by adding `"autoVerify": fa
 }
 ```
 
-When disabled, preview tools are still available and you can ask Claude to verify at any time. Auto-verify makes it automatic after every edit.
+When disabled, preview tools are still available and you can ask Claude to verify at any time.
 
 #### Configuration fields
 
@@ -1642,7 +1644,7 @@ Delete `~/.claude/remote/`. To remove Claude Code's own files in `~/.claude/` an
 
 To end one session's Claude Code process, [archive the session](#archive-a-session) in Desktop while Desktop is connected to the remote machine. The process keeps running after its task is done and after you quit Desktop.
 
-Before you archive a session whose worktree has uncommitted changes, see [Keep uncommitted changes when a session is archived](#keep-uncommitted-changes-when-a-session-is-archived).
+Before you archive a session that has a worktree, see [Keep uncommitted changes when a session is archived](#keep-uncommitted-changes-when-a-session-is-archived).
 
 ##### See which user the processes run as
 
@@ -2484,8 +2486,6 @@ To reduce the number of firewall wildcards, allow these Anthropic hosts instead.
 ```text theme={null}
 anthropic.com
 api.anthropic.com
-a-api.anthropic.com
-a-cdn.anthropic.com
 s-cdn.anthropic.com
 assets-proxy.anthropic.com
 claude.ai
