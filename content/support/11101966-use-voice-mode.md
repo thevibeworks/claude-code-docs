@@ -2,7 +2,7 @@
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
 
-Voice mode is a beta feature available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone.
+Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ## What is voice mode?
 
@@ -38,9 +38,7 @@ Voice mode transforms how you interact with Claude by:
 
 1. Open the Claude app on your device.
 
-2. Tap the voice mode icon (sound wave symbol next to the microphone icon) in the text input field:
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2042359690/68879db64559ecf87991f73ce058/671ff972-9e08-4686-bc04-955dab4b2de3)
+2. Tap the voice mode icon (sound wave symbol next to the microphone icon) in the text input field.
 
 3. Choose a voice to personalize your experience.
 
@@ -178,7 +176,7 @@ On Free, Pro, Max, and Ultra plans, you can choose to share your voice recording
 
 ### Will my voice conversations be saved?
 
-Yes, as text. The transcript is saved in your chat history just like a typed chat. The audio itself isn't kept unless you choose to share it. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
+Yes, as text. The transcript is saved in your chat history just like a typed chat. The audio itself isn't kept unless you choose to share it. On Apple Watch, your iPhone sharing choice applies. With "Ask each time," the watch doesn't ask, so nothing is shared, and any recording is typically deleted within two days. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
 
 ### What's the difference between dictation and voice mode?
 

@@ -717,8 +717,21 @@ Connectors are separate from the add-in's own access. A
 can send mail, messages, or invites. Claude asks for your approval before
 each connector action, unless you selected the "Always allow" button for that
 connector, such as "Always allow Microsoft 365 tools", on its approval card.
-Your organization can remove that button. Some actions, such as sending mail
-or Teams messages through the Microsoft 365 connector, still ask every time.
+
+Some approval cards have no "Always allow" button, and Claude asks every
+time:
+
+* Some actions always need your approval, such as sending mail or Teams
+  messages through the Microsoft 365 connector. The card says "This tool
+  requires your approval each time it is used."
+* If you
+  [connect directly to Anthropic](#when-you-connect-directly-to-anthropic),
+  your Claude organization's admins may have removed the button for every
+  connector, for one connector, or for some of a connector's tools. The card
+  says "Your organization requires approval each time this tool is used."
+  Claude then asks even if you selected "Always allow" for that connector
+  before.
+
 When Claude searches mail through a connector, that connector's approval
 applies, not the "Always allow mailbox search" switch.
 

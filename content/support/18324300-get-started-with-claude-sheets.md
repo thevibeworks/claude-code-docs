@@ -148,4 +148,4 @@ Claude Sheets is in beta and covers common spreadsheet work. We’re adding more
 
 - **Platforms:** Web, desktop, Claude for iOS, and Claude for Android.
 
-- **Data controls:** Claude Sheets is a beta product. It isn’t yet available to organizations with HIPAA-ready configurations or with zero data retention for Claude Code. Sheets aren’t covered by zero data retention.
+- **Data controls:** Claude Sheets is a beta product. It isn’t yet available to organizations with HIPAA-ready configurations. In organizations with zero data retention (ZDR) for Claude Code, Claude Sheets is available in chat and Cowork, and isn't covered by zero data retention. It isn't available in Claude Code.

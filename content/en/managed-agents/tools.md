@@ -32,6 +32,9 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock:
+      availability: beta
+      note: On Amazon Bedrock, the web fetch and web search tools are not available.
     Claude Platform on AWS: beta
 ---
 
@@ -540,6 +543,9 @@ Agent toolset is in beta on every model.
 | Status | Cloud platforms |
 | ----- | ----- |
 | Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+
+1. On Amazon Bedrock, the web fetch and web search tools are not available.
 
 ### Required beta headers
 

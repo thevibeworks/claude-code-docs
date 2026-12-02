@@ -4627,18 +4627,6 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                                 Powerful intelligence for long-running agents and coding
 
-                              - `"claude-sonnet-4-5"`
-
-                                **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                High-performance model for agents and coding
-
-                              - `"claude-sonnet-4-5-20250929"`
-
-                                **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                High-performance model for agents and coding
-
                               - `string`
 
                             - `name: "advisor"`

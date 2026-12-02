@@ -6,7 +6,7 @@
 
 > Build, test, and export a Claude Desktop on 3P configuration from inside the app, with validation and per-provider guidance
 
-The in-app configuration window is the recommended way to configure Claude Desktop for third-party inference. It validates values as you enter them, shows exactly which fields your inference provider requires, and computes the network egress allowlist for your settings. The **Test connection** button sends a test request to your endpoint, except with the **Vertex AI** provider, where you [check the connection by sending a message](https://claude.com/docs/third-party/claude-desktop/vertex.md#check-the-connection-to-google-cloud).
+The in-app configuration window is the recommended way to configure Claude Desktop for third-party inference. It validates values as you enter them, shows exactly which fields your inference provider requires, and computes the network egress allowlist for your settings. The **Test connection** button sends a test request to your endpoint, except with some credential kinds of the **Vertex AI** provider, where you [check the connection by sending a message](https://claude.com/docs/third-party/claude-desktop/vertex.md#check-the-connection-to-google-cloud).
 
 ## Open the configuration window
 
@@ -39,7 +39,7 @@ Use the **Export** menu to generate deployment artifacts for a fleet:
 
 See [Deploy with MDM](https://claude.com/docs/third-party/claude-desktop/mdm.md) or [Deploy with a bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md) to distribute what you exported.
 
-When a managed profile on the device sets any key other than the [app-behavior keys and the keys treated like them](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence), the window opens in read-only mode and shows the deployed values. Its **Export** menu offers **JSON config (redacted)**, a file to [import into the Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md#start-from-an-existing-configuration-file). This option requires Claude Desktop 4.23118.0 or later. Author new configurations from a device without such a profile.
+When a managed profile on the device sets any key other than [app-behavior keys](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence), the window opens in read-only mode and shows the deployed values. Its **Export** menu offers **JSON config (redacted)**, a file to [import into the Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md#start-from-an-existing-configuration-file). This option requires Claude Desktop 4.23118.0 or later. Author new configurations from a device without such a profile.
 
 ### Set up a device without MDM
 

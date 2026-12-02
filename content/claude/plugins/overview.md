@@ -104,7 +104,7 @@ A plugin can contain skills, commands, MCP connectors, and agents. Chat, Cowork,
 | Skills | Instructions Claude follows when a task matches, such as your team's process for a weekly report. They're listed in **Customize > Skills** alongside your own skills. | Chat, Cowork, Claude Code |
 | Commands | Named actions. In Cowork and Claude Code you run one by typing `/plugin-name:command`. In chat a command loads as a skill. | Chat, Cowork, Claude Code |
 | MCP connectors | Access to an external tool or data source. You add or connect each one from the plugin's **Connectors** tab. | Chat, Cowork, Claude Code |
-| Agents | Specialists Claude can delegate part of a task to | Cowork, Claude Code |
+| Agents | Specialists Claude can delegate part of a task to | Cowork, Claude Code. Chat skips them except in a conversation with the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude). |
 
 [Plugin feature support across platforms](https://claude.com/docs/plugins/platform-support.md) lists every component by app.
 

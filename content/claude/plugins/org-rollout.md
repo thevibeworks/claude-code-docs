@@ -64,7 +64,7 @@ A developer can end up with the plugin from both routes. Claude Code loads one p
 
 ## Build one repository for both audiences
 
-One plugin folder can serve both audiences, because each surface skips the components it doesn't load. Hooks and agents load in Cowork and Claude Code and not in chat, and a local MCP server doesn't run in chat. Check each component you include against [Plugin feature support across platforms](https://claude.com/docs/plugins/platform-support.md) before you promise a behavior to people who only use chat.
+One plugin folder can serve both audiences, because each surface skips the components it doesn't load. Check each component you include against [Plugin feature support across platforms](https://claude.com/docs/plugins/platform-support.md) before you promise a behavior to people who only use chat.
 
 ## Update a plugin you've rolled out
 

@@ -26,7 +26,7 @@ Configure monitoring from **Organization settings > Data and privacy**:
 
    | Field | Description | Example |
    | - | - | - |
-   | **OTLP endpoint** | Your OpenTelemetry collector URL | `http://collector.example.com:4318` |
+   | **OTLP endpoint** | Your OpenTelemetry collector URL. See [Collector requirements for cloud sessions](#collector-requirements-for-cloud-sessions). | `https://collector.example.com` |
    | **OTLP protocol** | Transport protocol | `http/json` or `http/protobuf` |
    | **OTLP headers** | Authentication headers for your collector | `Authorization=Bearer your-token` |
    | **Resource attributes** | OTel resource attributes attached to exported events | `deployment.environment=prod,team=platform` |
@@ -40,6 +40,26 @@ Configure monitoring from **Organization settings > Data and privacy**:
 > By default, Cowork runs the OTel exporter on the user's device and sends events over that device's network connection. Make sure your collector is reachable from users' devices.
 >
 > You don't need to add your collector to the **Additional allowed domains** field in **Organization settings > Capabilities**. If sessions run in the Cowork VM and your organization restricts network egress, Cowork adds your collector's hostname to the session's allowlist for you.
+
+### Collector requirements for cloud sessions
+
+To receive events from Cowork sessions that run in the cloud, your collector must be reachable from the public internet, because those events come from Anthropic's servers. For these sessions, the URL you enter in the **OTLP endpoint** field in **Organization settings > Data and privacy** must also meet these requirements, among others:
+
+* The URL starts with `https://`
+* The URL has no username or password in it
+* The URL uses a hostname, not an IP address
+* The hostname uses only the letters a to z, digits, hyphens, and dots
+* The hostname resolves in public DNS, and only to public IP addresses
+
+If the URL doesn't meet these requirements, Cowork sessions that run in the cloud send no events to it. You can still save the settings, and sessions on users' devices can send events to that URL.
+
+For cloud sessions, make your collector available on port 443, the port that an `https://` URL uses when it names no port. If the URL names another port, such as `:4318`, events from cloud sessions can fail to reach your collector. If your collector listens on another port, put a load balancer or reverse proxy that listens on port 443 in front of it. Then enter the URL of that load balancer or reverse proxy in the **OTLP endpoint** field in **Organization settings > Data and privacy**.
+
+> [!WARNING]
+>
+> Because your collector is reachable from the public internet, configure it to require authentication. Use a credential that can only send events, and enter it as a header in the **OTLP headers** field in **Organization settings > Data and privacy**.
+
+To find out whether events from cloud sessions carry content, see [Monitor Claude Cowork activity with OpenTelemetry](https://support.claude.com/en/articles/14477985) in the Help Center.
 
 ## Events
 
@@ -118,6 +138,8 @@ All [standard attributes](#standard-attributes), plus:
 
 Logged when the model completes a response that includes text output. Requires Claude desktop app version 1.17377 or later.
 
+Claude can also write to the user by calling a message tool, for example to show a code snippet in the middle of a task. If [model response text is captured](#content-capture), that message is logged as a separate event, with the text in `response` and a `tool_use_id` attribute. Otherwise the message has no model response event. The separate event requires Claude Desktop 18.19841.0 or later. For the names of the message tools, see [Assistant response event](https://code.claude.com/docs/en/monitoring-usage#assistant-response-event) in the Claude Code documentation.
+
 **Event name**: `assistant_response`
 
 **Attributes**:
@@ -132,6 +154,7 @@ All [standard attributes](#standard-attributes), plus:
 | `request_id` | API request identifier |
 | `response_length` | Length of the response |
 | `response` | Model response text. Includes text output only; thinking content is excluded. Truncated to 60 KB. When model response capture is disabled, the value is the literal string `<REDACTED>`. |
+| `tool_use_id` | Present when Claude sent the text by calling a message tool. The [tool result event](#tool-result-event) for that call has the same value. |
 
 By default, model responses are captured when [`otlpContentCapture`](https://claude.com/docs/third-party/claude-desktop/telemetry#content-capture) includes `assistantResponses`, and also whenever user prompts are captured.
 

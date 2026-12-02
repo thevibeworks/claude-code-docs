@@ -132,7 +132,7 @@ The Office Agents page controls Office apps, features, document access
 policies, and skills.
 
 The add-in also uses the console's model list, OpenTelemetry collector, and
-supported MCP servers. The
+[some MCP servers](#check-which-mcp-servers-the-add-in-uses). The
 [collector](https://claude.com/docs/office-agents/opentelemetry.md#endpoint-requirements) and the
 servers must allow CORS too.
 
@@ -160,6 +160,77 @@ servers must allow CORS too.
   Members then see "Claude
   isn't available for your organization here".
 
+## Check which MCP servers the add-in uses
+
+The add-in uses a server from "Managed MCP servers", on the Connectors page
+under Desktop 3P, only if its settings match this table. The add-in can't
+apply tool rules, so any rule removes the whole server from the add-in, even
+one set to "allow".
+
+| Setting | What the add-in needs |
+| - | - |
+| "Transport" | "Streamable HTTP", or "SSE (legacy)" if the server also accepts Streamable HTTP |
+| "Tool policy" | No rules |
+| "Headers helper script" | Empty |
+| "OAuth" | "None" or "Auto-register (dynamic client registration)" |
+
+The add-in also doesn't use the built-in "Microsoft 365", "Web search", and
+"GitHub" servers.
+
+Members don't see a server that the add-in doesn't use, and neither the add-in
+nor the console says why. If the add-in can use no server, it shows no
+["Connectors" menu](https://claude.com/docs/office-agents/connectors-and-skills.md#connectors).
+
+Where you set a tool rule decides who loses the server in the add-in:
+
+* **In the server's "Tool policy"**: all members lose it. A group's
+  [permission policy](https://claude.com/docs/third-party/claude-desktop/admin-console.md#per-group-permission-policies)
+  can't clear the rule.
+* **In a group's permission policy**: every member of that group loses it,
+  even if another of their groups selects the server without a rule.
+
+> [!WARNING]
+>
+> Claude Desktop uses the same tool rules. If you remove a rule to bring a
+> server back to the add-in, a tool set to "blocked" can run in both Claude
+> Desktop and the add-in. To keep a tool blocked, keep the rule. The server then
+> stays out of the add-in.
+>
+> Without a rule, the member's approval is the add-in's only check on a tool.
+> The add-in asks before each call, unless the member selects the "Always allow"
+> button for that server, such as "Always allow FactSet tools". That choice
+> covers all of the server's tools.
+
+A server that the add-in uses connects in one of two ways:
+
+* **"None" with at least one entry under "Headers"**: the add-in sends those
+  headers and connects with no sign-in. A server that needs no sign-in still
+  needs one entry, such as `X-Tenant-ID`.
+* **"Auto-register (dynamic client registration)", or "None" with no
+  "Headers"**: each member selects "Connect" in the "Connectors" menu and signs
+  in with OAuth. The authorization server must support dynamic client
+  registration.
+
+Use OAuth sign-in for a server that needs a credential. With sign-in through
+the console, the add-in has no supported way to send a fixed key or token. The
+console refuses a header that looks like a credential, such as `Authorization`
+or `X-API-Key`, and the headers helper script that it suggests removes the
+server from the add-in.
+
+If a server shows "Connection failed" in the "Connectors" menu, or a member
+sees an error after selecting "Connect", check that the server meets the
+[CORS requirements](https://claude.com/docs/office-agents/third-party-platforms.md#cors-requirements)
+for `https://pivot.claude.ai`. With OAuth sign-in, the authorization server
+must meet them too. The server must also:
+
+* List `Content-Type`, `Mcp-Protocol-Version`, and each name under "Headers" in
+  `Access-Control-Allow-Headers`.
+* List `Mcp-Session-Id` in both `Access-Control-Allow-Headers` and
+  `Access-Control-Expose-Headers`, if the server uses sessions.
+* With OAuth sign-in, list `Authorization` in `Access-Control-Allow-Headers` and
+  `WWW-Authenticate` in `Access-Control-Expose-Headers`. A registration
+  endpoint on the server's own origin must allow each name under "Headers" too.
+
 ## Withhold an MCP server
 
 You can withhold a server from both the add-in and Claude Desktop in two ways:
@@ -168,8 +239,16 @@ You can withhold a server from both the add-in and Claude Desktop in two ways:
 * **From a group**: set a server list in that group's
   [permission policy](https://claude.com/docs/third-party/claude-desktop/admin-console.md#per-group-permission-policies)
   without it. A member keeps the server if they're also in a group whose
-  policy selects it.
+  policy selects it, unless
+  [a tool rule](#check-which-mcp-servers-the-add-in-uses) removes it from the
+  add-in.
 
 The add-in doesn't use a server's "Default state". A server set to "Off" works
 like any other, and members can switch it off in the
 ["Connectors" menu](https://claude.com/docs/office-agents/connectors-and-skills.md#connectors).
+
+No console setting removes the "Always allow" button, such as "Always allow
+FactSet tools", from a connector's approval card in the add-in. A tool policy
+doesn't remove it either: the add-in doesn't connect to a server that has any
+tool policy rule in the console, whatever the rule's value. To keep a server's
+tools from members, withhold the server.

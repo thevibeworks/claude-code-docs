@@ -220,7 +220,7 @@ Origin-pinned (A URL that a bootstrap server delivers must share the origin of b
 
 Since 1.2581.0
 
-**Bedrock base URL.** Bedrock: https\:// and the host of a VPC endpoint or gateway proxy, no path. Bedrock Mantle: the full SDK base URL with the /anthropic path.
+**Bedrock base URL.** For VPC endpoints or gateway proxies. Enter https\:// and the host, plus any path it needs. Amazon’s Bedrock Mantle hosts need /anthropic.
 
 ***
 
@@ -323,7 +323,7 @@ Since 1.2581.0
 
 > [accordion] More detail
 >
-> Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own, and keep any `credential_process` program where the user cannot write.
+> Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own. The safest place for a `credential_process` program is where the user cannot write.
 
 ***
 
@@ -340,6 +340,8 @@ Since 1.13576.0
 ***
 
 Set `inferenceModels` to a list of Amazon Bedrock inference-profile IDs, for example `us.anthropic.claude-sonnet-5`. With a bearer token or credential helper, Claude Desktop auto-discovers available Claude models from your account if `inferenceModels` is unset. With the other credential types, the list is required. Application-inference-profile ARNs and provisioned-throughput ARNs are also accepted; pair them with a [`labelOverride`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels) so the picker shows a readable name instead of the raw ARN. See the [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemodels).
+
+Without a list, the model picker can offer every Claude inference profile that your account lists, including `global.` profiles, and a new session can start on a `global.` profile. AWS can process a request to a `global.` profile in [any commercial AWS Region](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html). A sub-agent that asks for a model by a tier alias, such as `opus`, can also change prefix: when your account lists no profile with the session's prefix for that model, the sub-agent uses another profile for the model. To limit the models that sessions and sub-agents run on to one prefix, such as `eu.`, set `inferenceModels` to IDs with that prefix only. A sub-agent then uses a listed ID or the session's own model.
 
 ## What users experience
 

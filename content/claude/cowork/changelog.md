@@ -6,6 +6,91 @@
 
 > Release notes for Claude Desktop
 
+**v18.19841.1**
+
+2026-12-01
+
+Bundled Claude Code version: 2.1.334.
+
+For administrators of SSH hosts: SSH helper version edb2ad3a106edb03d3c0ac4bde42f95ac690d975. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Changed how Claude Desktop versions are numbered: the first number moves to 18. These notes also cover 18.19841.0, which some computers got first, with Claude Code 2.1.332. If you update from 6.28899.6 or earlier, read the notes for 7.37095.0 too, because those changes also arrive.
+* Added installing an artifact as an app with its own window and icon (beta) on macOS and Windows. On Enterprise plans, an owner must turn it on first. IT admins can turn it off on a computer with settings in the policy templates. This feature isn't available in third-party deployments.
+* Added a warning on Windows when machine policy in `HKLM` keeps per-user policy in `HKCU` from applying. The log and the diagnostic report name the settings that aren't applied. To apply one of those settings, set it in `HKLM`, then restart Claude.
+* Changed MDM profiles with only app-behavior keys, such as `disableWslSessions`: they override user values, and server values in third-party deployments, only for the keys they set and keys that could undo them. Other values, such as an old proxy, now apply. To enforce an app-behavior key, add it.
+* Changed local MCP servers that the app starts, including an administrator's, and most desktop extensions to start in a fixed folder: home on Linux, `/` on macOS, and on Windows `System32` for MSIX installs or else Claude's program folder. Use full paths for files that a server's configuration names.
+* Changed marketplace plugins that have no `plugin.json` of their own: a command that the marketplace's entry defines by name can be missing. To keep such a command, ship it as a file in the plugin's `commands` folder.
+* Changed approval cards: a shortcut such as Cmd+Enter on macOS, or Ctrl+Enter on Windows and Linux, usually no longer needs a second press. Number keys answer a tool's approval card only while the card has keyboard focus. From an empty message box, that shortcut allows and Esc denies.
+* Improved screen reader support. VoiceOver commands no longer open Quick Entry. Quick Entry's controls on macOS and its window on Windows and Linux now have names. The "Couldn't connect to Claude" and crash screens take focus. Tab returns to Claude after a screen reader reaches a blank area.
+* Fixed many cases of approval buttons and cards ignoring a click until you clicked again. On some Macs, Allow and Upload in folder, local network and artifact prompts did not respond at all.
+* Fixed one cause of losing an existing file when a download that replaced it failed to save on a network or virtual drive. Saving to some of these drives fails, sometimes without a message, or can still lose the file being replaced, so choose a local folder on the computer that runs Claude instead.
+* Fixed a file being lost when you chose to replace it with two downloads that finished at the same time. The second download now saves under the next free name, such as `report_1.pdf`.
+* Fixed Claude freezing on macOS when VoiceOver or Full Keyboard Access was turned on while computer use was enabled.
+* Fixed some causes of Claude and the taskbar freezing on Windows while Claude was starting. Windows again hides the tray icon after each update. This change doesn't apply to third-party deployments.
+
+**Code**
+
+* Changed the Claude Code version that SSH hosts need to 2.1.334. If you install Claude Code on your SSH hosts yourself, or serve it from your own mirror, add 2.1.334 before computers update. Until you do, updated computers might not start or reach SSH sessions on those hosts.
+* Changed the OpenTelemetry `service.name` from `claude-code` to `claude-code-desktop` when no service name is set, as is often the case on SSH hosts and in WSL. Update dashboards, alerts and filters that match `claude-code` to also match `claude-code-desktop`.
+* Changed `allowedWorkspaceFolders`: where Claude Code managed settings apply, on the computer or on a Linux or macOS SSH host, the app refuses changes by Claude's file tools to a folder whose `mode` is `ro`. To let Claude edit such a folder, set its `mode` to `rw`.
+* Changed SSH sessions behind an organization's launcher that stays running: once Claude Code runs, the launcher's exit code 137 counts as a kill of Claude Code, and the app usually restarts Claude Code and continues the turn. The launcher shouldn't exit with 137 for any other reason.
+* Changed new local sessions whose worktree's folder can't be set up: a session that you start usually starts in the project folder instead of stopping, and a notice says so. Claude then edits your files directly, on the folder's current branch. You can change the Worktree location in Settings.
+* Changed deleting a local session: you may not be able to resume its conversation in a terminal afterwards, including a conversation that you continued there or opened in the app by resuming or importing it. Delete can now also offer to delete the session's closed side chats.
+* Changed `allowedWorkspaceFolders` on SSH hosts: if a listed folder is a symbolic link and stops working, check where the link leads and list the project folders there.
+* Changed split view: Claude in a local session can now open your other Code sessions beside it, not only the ones it started. In Manual, Accept edits and Plan modes it asks you first. Opening a session can start it and continue its work, as when you open it yourself.
+* Fixed picking a branch for a new local session without a worktree losing commits, edits or an ignored file such as `.env`. The app now stops and says why. This fix doesn't apply to third-party deployments.
+* Fixed some cases of lost messages in local sessions: earlier messages when a conversation file was locked or not readable, a message when Claude Code failed to start, and queued messages held after an error when you rewound or edited a message. The app now keeps these messages.
+* Fixed unsaved file edits being lost, or saved outside the session's branch, when you closed a session's own window, or archived or deleted a session while the edits were in another window, in one of several selected sessions, or behind a minimized window. The app asks first or keeps the session.
+* Fixed some cases of a worktree being removed with work in it: by automatic cleanup, when you archived or deleted its session, when another session was using it or had entered it, and, on macOS, when a new session started. The app now leaves such a worktree on disk.
+* Fixed SSH faults: some first messages to a host that was still connecting being refused, doing nothing or starting in Manual, sessions ending on a slow link while large messages were sent, some commands being stopped after a reconnect, and some `ProxyCommand` connections failing on Windows.
+* Fixed Rewind in a new fork of a local, SSH or WSL session overwriting or deleting files that the original session had changed. Rewind in a new fork now restores only files that Claude edited in that fork.
+* Fixed causes of lost or damaged files: a Files pane save emptying the file on a full disk, removing a plugin marketplace deleting your own folder of that name, which the app now usually moves aside, and `~/.claude.json` with a syntax error being reset when you typed in a session with no folder.
+
+**Cowork**
+
+* Added keyboard access to live artifacts and, in third-party deployments, designs and slide decks: Tab to the artifact, press Enter to go in, and press F6 or Esc to come back.
+* Changed what happens when Cowork's workspace stops unexpectedly. Claude's next command no longer starts the workspace again, and commands fail until it starts. To start it, send a message in a new task.
+* Changed the tools in Cowork's workspace. Scripts that import `uno`, `unoserver` or `pyoo` now need `libreoffice-python` instead of `python3`. Word 2003 XML files can show as XML or fail to convert. The Netpbm tools, such as `pnmtopng`, are removed.
+* Changed some HTML, SVG and React files in tasks on your computer to show as code until you choose Show preview.
+* Fixed a cause of files that Claude had just written inside Cowork's workspace on Windows coming back empty after a quit, an update or a restart of the workspace. Quitting can take a few seconds longer while the files are saved.
+* Fixed one cause of Claude overwriting a file that another program had just created in a connected folder.
+* Fixed, on Windows, most cases of Claude's shell commands saving a shortened copy of a file that another program just changed, or seeing a just moved or deleted folder as empty, and new files that Claude creates by appending reading as blank in a Documents folder that Windows keeps available offline.
+* Fixed one cause of a file being deleted when Claude's shell commands changed only the letter case of its name in a redirected Documents folder on Windows. The command now reports success, but the name keeps its old letter case.
+* Fixed Claude failing to save over a file whose name starts with an underscore on some mapped network drives on Windows.
+* Fixed NumPy in Cowork's workspace sometimes returning wrong results when code used it from several threads at once, or crashing on a very large matrix calculation. Large matrix multiplications can now take longer.
+* Fixed plugins failing to install or update when a marketplace keeps them in a separate public GitHub repository. In third-party deployments, `coworkEgressAllowedHosts` must allow `github.com`.
+
+**3P**
+
+* Added `codeSessionRetentionIncludeSshAndWsl` (default off): deletes idle SSH and WSL sessions from the computer, with no undo, 7 days past the `codeSessionRetentionDays` period, or usually 37 days if work waits or may still run. It can end Claude Code on SSH hosts.
+* Added `replacesBuiltinTools` to `managedMcpServers` entries, so web fetch can get every page through an organization's own MCP tool. Set it on one server only, or web fetch turns off.
+* Added `sshHostProgramsPreinstalled` (beta): the app runs the programs that it would install on a Linux SSH host only from a root-owned folder that you fill. Set it by device management. Fill hosts for each release before devices update, or they can't connect.
+* Added an Accessibility group in Settings. Popups can stay on screen until you close them, and turning off Dynamic conversations keeps every message of a long chat on the page.
+* Added details of recent app crashes and errors to the diagnostic report. Devices that block essential telemetry now log app crashes and some errors on the device, don't send them, and keep crash dumps, which can hold conversation text, on disk until they are logged.
+* (breaking) Changed crash and error reports to go to claude.ai instead of Sentry. Blocking the Sentry hosts no longer stops them. To stop them, set `disableEssentialTelemetry` to `true`. To keep them, allow `claude.ai`. You can remove the Sentry hosts once every device has updated.
+* Changed auto-compact in the Code tab: on a model with a 1M-token context window, Claude Code now compacts a long session near 400K tokens and shows a notice that says so. To keep 1M for that model, type `/autocompact 1m`.
+* Changed `sonnet` to mean Sonnet 5.5 instead of Sonnet 4.5 with Vertex AI and Foundry, unless an `inferenceModels` entry has `anthropicFamilyTier` set to `sonnet`. That entry should name a current Sonnet that your account serves. With Bedrock, `sonnet` still means Sonnet 4.5.
+* Changed `opus` to mean Opus 5.5 instead of Opus 4.6 with Foundry, unless an `inferenceModels` entry has `anthropicFamilyTier` set to `opus`. New Foundry sessions with no `inferenceModels` start on Sonnet 5.5. If an older Code conversation says the model isn't available, type `/model default`.
+* Changed Amazon Bedrock with an API key or credential helper and no `inferenceModels`: new sessions with no saved model start on a geographic profile, such as `eu.`, where AWS lists one. AWS charges more for it, under a separate quota. To keep `global.`, list `global.` IDs in `inferenceModels`.
+* Changed git entries in `allowedPluginMarketplaces`: the app copies files behind symbolic links, and the update fetches these marketplaces again, even at a pinned commit. A plugin whose folder or manifest is a submodule or a link it can't copy is left out. Use real files there, then update the pin.
+* Changed Cowork and Chat where `allowedWorkspaceFolders` lists the home folder or a folder above it: `~/.claude/CLAUDE.md` and `~/.claude/rules` don't load. Put instructions for all Cowork tasks in Global instructions in Settings.
+* Changed open chats, tasks and local Code sessions: after a change to Desktop's configuration, Claude Code's managed settings or `managed-mcp.json`, the next message usually restarts Claude Code and continues. A plugin change does too, for Code only on macOS. A task's background work can end.
+* Changed connector calls: the app refuses a call to a tool that the connector's server didn't list when it last connected. If a reconnect brings renamed tools, start a new session. If it brings fewer tools, quit and reopen Claude once the server or gateway lists them all again.
+* Changed session retention to keep a Code session past its retention period when its conversation history can't be cleaned up, and to try again about a day later, or sooner if the app restarts.
+* Changed Cowork tasks where `otlpContentCapture` lists `assistantResponses`, `userPrompts` or `toolDetails`: Claude can now send you messages during a task. A collector that captures Claude's responses gets each message as a response. `toolDetails` alone records only the message's length.
+* Changed `claudeAiImport.exportEnabled`: an export now also holds designs and slide decks (beta). Import brings them, without comments or script-saved data, if the new computer allows them and the user chooses "Import as my own". Removing that import deletes them, with any changes made since.
+* Changed Cowork's workspace on Windows to take memory as it needs it, so it can start on computers that are low on memory. If memory runs out later, a command can fail after a long wait or the workspace can stop, usually with no message about memory.
+* Removed the Beta label from `skillScanningEnabled`. Skill scanning is generally available, and it stays off until an administrator turns it on.
+* Improved sign-ins that can't renew themselves. The notice at the bottom of the window stays until you sign in. A turn on an SSH host or in WSL can wait up to four minutes for an identity provider sign-in, and work left running on SSH hosts reconnects after you sign in at launch.
+* Improved prompt caching in Cowork with Bedrock, Vertex AI, Foundry and gateways. The instructions that every task shares are now cached apart from each task's own instructions, so a new task can reuse them.
+* Fixed remote MCP faults: a connector with no `oauth` setting not using its stored sign-in, Connect not starting a new sign-in after a refused token, Disconnect missing where a sign-in is needed again, and tool calls failing when the structured result is a list or a single value.
+* Fixed AWS sign-in with an AWS profile failing on networks that inspect TLS traffic. The sign-in now trusts the certificates installed on the computer, unless you name your own certificate file, such as with `ca_bundle` in the AWS profile. Restart Claude after installing a certificate.
+* Fixed Claude in Chrome reporting that it isn't connected on macOS 27 with the Enterprise Admin Console. Where Claude in Chrome is on and the app finds the extension in Chrome or Edge, the app adds its native messaging host file for that browser, unless IT installed one for all users.
+* Fixed conversations failing at every message after a gateway or provider rewrote an API error about Claude's earlier thinking. On a 400 or 422 error with no known cause, the app now sends the request again, then again without that thinking, so a refused message can reach the gateway three times.
+* Fixed Test connection in the Setup window not testing Vertex AI, and timing out on some first Amazon Bedrock setups. With a Vertex AI credentials file or Application Default Credentials, the test now sends one request to a model in your list, which Google Cloud bills.
+
 **v7.37095.0**
 
 2026-11-24
@@ -46,7 +131,6 @@ For administrators of SSH hosts: SSH helper version edb2ad3a106edb03d3c0ac4bde42
 * Fixed Stash and Discard in the "Uncommitted changes" dialog deleting ignored files that had taken the place of a committed file or folder, and Stash undoing edits to files marked assume-unchanged without saving those edits. The dialog now stops and names the files.
 * Fixed open files becoming read-only, and unsaved edits unsavable, after choosing a folder for a session that started without one.
 * Fixed local worktree sessions started from another branch comparing with, and opening their pull requests against, the default branch. The fix needs that branch to be on GitHub and a signed-in `gh`.
-* Fixed some local worktree sessions opened from a repository subfolder running Claude at the repository root instead of in that subfolder. Claude now asks before it reads or edits files outside the subfolder. This fix doesn't apply to third-party deployments.
 * Fixed some SSH connections failing with "Claude Code won't start" where Claude Code on the host is slow to start the first time, and the SSH sign-in dialog closing before the sign-in had been tried.
 * Fixed some SSH sessions in the Mac and Linux apps stopping to wait for you after a short network drop while you were away, on hosts that allow one session per connection and ask you to sign in yourself.
 * Fixed an idle Terminal tab ending the whole SSH session on some Linux hosts that log out idle terminals. The fix applies in the Mac and Linux apps when the app can sign in again directly and without a prompt, so not through a jump host or `ProxyCommand`.

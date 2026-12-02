@@ -327,10 +327,11 @@ either sign-in, each file a user attaches produces a `file.upload` span
 whenever your collector receives spans, and `agent.query` carries the
 MCP connection counts.
 
-The add-in takes the MCP connection counts once, when it finishes
-loading the connectors of the user's Claude account. They count every
-MCP server that is connected or has failed at that moment, including
-servers from your deployment's configuration. On a third-party platform
+The add-in takes the MCP connection counts and the three `mcp.fetch_*`
+attributes when it finishes loading the connectors of the user's Claude
+account. The counts cover every MCP server that is connected or has
+failed at that moment, including servers from your deployment's
+configuration. On a third-party platform
 connection, including one that your organization manages from the
 Enterprise Admin Console, the add-in does not load a Claude account's
 connectors, so the counts read 0 even while MCP servers from your
@@ -353,23 +354,29 @@ Each user turn produces up to five span types. `agent.query` is the
 root, and `agent.stream` and `agent.compaction` are its children.
 `agent.tool_execution` is a child of `agent.stream`, or of `agent.query`
 when the tool starts after its model call has ended. `file.upload`
-arrives as a separate root span. The four `agent.*` spans each carry
-`agent.surface` (`sheet`, `doc`, `slide`, or `mail`), `agent.vendor`
-(`m` for Microsoft), and `session.id`, and, with a Claude account or
-Claude for Government sign-in, `user.email`, `user.account_uuid`, and
-`organization.id`, so each can be filtered on its own. `file.upload`
+arrives as a separate root span.
+
+The four `agent.*` spans each carry `agent.surface`, `agent.vendor`, and
+`session.id`, so each can be filtered on its own. With a Claude account
+or Claude for Government sign-in, they also carry `user.email`,
+`user.bucket`, `user.account_uuid`, and `organization.id`. `file.upload`
 carries `session.id` and, with one of those sign-ins, `user.email`;
 correlate it to a turn by `session.id` and timestamp, since it has its
-own trace ID. Attributes marked *content* carry user-generated data.
-Attributes marked *Claude sign-in only* are populated only when users
-sign in with a Claude account or a Claude for Government sign-in.
-Members who sign in through the Enterprise Admin Console get only
-`user.email` and `user.account_uuid` of these, and Claude for Government
-sign-ins never get `org.rate_limit_tier`.
-Attributes marked *managed settings document only* are sent only to a
-collector delivered by an administrator-managed settings document, and
-only when the administrator selected the attribute's category, as
-described under [What the collector receives](#what-the-collector-receives).
+own trace ID.
+
+The attribute tables use three marks:
+
+* *content*: the attribute carries user-generated data.
+* *Claude sign-in only*: the attribute is sent only when users sign in
+  with a Claude account or a Claude for Government sign-in. Members who
+  sign in through the Enterprise Admin Console also get `user.email`,
+  `user.bucket`, and `user.account_uuid`, and no other attribute with
+  this mark. Claude for Government sign-ins never get
+  `org.rate_limit_tier`.
+* *managed settings document only*: the attribute is sent only to a
+  collector delivered by an administrator-managed settings document, and
+  only when the administrator selected the attribute's category, as
+  described under [What the collector receives](#what-the-collector-receives).
 
 ### Resource attributes
 
@@ -391,7 +398,7 @@ Root span, one per user turn. SpanKind `INTERNAL`.
 | Attribute | Description |
 | - | - |
 | `agent.surface` | `sheet`, `doc`, `slide`, or `mail` |
-| `agent.vendor` | `m` |
+| `agent.vendor` | `m`, for Microsoft |
 | `user.message` *content* | User prompt, truncated per the attribute cap |
 | `user.message_chars` | Pre-truncation length of the prompt |
 | `session.id` | Random identifier the add-in generates when the task pane loads. A new one replaces it when the chat is cleared, for example when the user starts a new chat, deletes all chats, or signs out. Opening an earlier chat from the history list keeps it, so one value can cover several chats |
@@ -400,16 +407,35 @@ Root span, one per user turn. SpanKind `INTERNAL`.
 | `office.platform` | `PC`, `Mac`, `OfficeOnline`, `iOS`, `Android`, or `Universal` |
 | `office.version` | Office build number |
 | `user.email` *Claude sign-in only* | User email |
+| `user.bucket` *Claude sign-in only* | A whole number from 0 to 29 that the add-in computes from a SHA-256 hash of the user's email, for approximate counts of users. The same email address always gives the same number. Different users can share a number, and the email cannot be worked out from it |
 | `user.account_uuid` *Claude sign-in only* | Claude account UUID |
 | `organization.id` *Claude sign-in only* | Claude organization UUID |
 | `org.rate_limit_tier` *Claude sign-in only* | Subscription tier |
+| `org.type` *Claude sign-in only* | The plan type of the user's Claude organization, such as `claude_team` or `claude_enterprise`. With a Claude for Government sign-in, the fixed value `external_gateway` |
 | `mcp.configured_count` | MCP servers connected or failed when the add-in finished loading the connectors of the user's Claude account, including servers from your deployment's configuration. 0 on a third-party platform connection, including one managed from the Enterprise Admin Console |
 | `mcp.connected_count` | Of the servers in `mcp.configured_count`, those that were connected |
 | `mcp.failed_count` | Of the servers in `mcp.configured_count`, those that had failed to connect |
+| `mcp.fetch_status` | How the add-in's reading of the list of the user's Claude account connectors ended, in the load that `mcp.configured_count` describes: `success`, `error`, `timeout`, `no_auth`, or `not_attempted` |
+| `mcp.fetch_duration_ms` | Time the add-in spent reading that list, in milliseconds. The add-in reads the list in pages of up to 100 connectors, so the time can cover several requests. About 0 when `mcp.fetch_status` is `no_auth`, since no request is sent. Absent when `mcp.fetch_status` is `not_attempted` |
+| `mcp.fetch_http_status` | HTTP status of the last response the add-in received while reading that list. With `error` or `timeout` it can be 200, from an earlier page of the list or from a response the add-in could not read. Absent when `mcp.fetch_status` is `not_attempted` or `no_auth`, and when no response arrived |
 | `file.upload.count` | Files attached to the turn |
+| `file.upload.image_count` | Of those files, images: MIME type `image/*` |
+| `file.upload.document_count` | Of those files, documents: `application/pdf`, `application/json`, `application/xml`, any `text/*` type, and any MIME type that contains `document`, `spreadsheet`, or `presentation`, such as those of .docx, .xlsx, and .pptx files. Any other type, such as `application/msword` or `application/vnd.ms-excel`, counts under `file.upload.other_count` |
+| `file.upload.other_count` | Of those files, all others |
 | `file.upload.total_bytes` | Total uploaded bytes |
 | `error.name` | Exception class name, on failure |
 | `agent.query_phase` | Phase at failure, on failure |
+
+`mcp.fetch_status` takes one of five values:
+
+* **success**: the add-in read the list.
+* **error**: a request for the list was refused or failed.
+* **timeout**: a response took more than 5 seconds.
+* **no\_auth**: the add-in had no Claude sign-in token to send.
+* **not\_attempted**: the load that `mcp.configured_count` describes had not
+  finished by the end of the turn, or the add-in does not load the
+  connectors of the user's Claude account, as on a third-party platform
+  connection, including one managed from the Enterprise Admin Console.
 
 ### agent.stream
 
@@ -454,6 +480,9 @@ primary record of what the model did to the document.
 | `tool.output` *content* | Serialized tool output, truncated per the attribute cap |
 | `tool.output_chars` | Full output length in characters |
 | `tool.error_type` | Error classification, on failure |
+| `tool.office_error_code` | Error code from Microsoft's Office.js API, set mainly on failed `execute_office_js` calls, for example `PropertyNotLoaded` or `InvalidArgument`. The add-in records a code it does not recognize as `other`. Absent when the error has no such code, such as a JavaScript error in the script |
+| `tool.office_error_location` | `chart` if Office.js reports that a failed call's error came from a chart object, otherwise `other`. Absent when Office.js reports no location |
+| `tool.script_mentions_charts` | Boolean. Whether the script of an `execute_office_js` call contains `.charts`, the Office.js property that holds a worksheet's charts. Set when the span starts, so some calls that the user declines carry it too. Sheet surface only |
 
 The add-in sets `tool.accept_decision` when the tool starts. The value
 records whether the add-in required the user's approval at that moment.
@@ -542,6 +571,19 @@ Spans carry timestamped events for lifecycle transitions:
 * `agent.tool_execution`: `tool_init`, `tool_run`, `tool_result`, `tool_error`
 * `agent.compaction`: `compaction_start`, `compaction_complete`, `compaction_error`
 * `file.upload`: `exception`
+
+Each `file_upload` event on `agent.query` describes one file attached to
+the turn and carries three attributes:
+
+| Attribute | Description |
+| - | - |
+| `file_id` | The same value as [`file.upload.file_id`](#file-upload) on that file's `file.upload` span |
+| `mime_type` | The file's MIME type. It can differ from `file.upload.mime_type`, which records the type the browser reported before the upload |
+| `content_category` | `image`, `document`, or `other`, by the same rules as `file.upload.image_count`, `file.upload.document_count`, and `file.upload.other_count` |
+
+Every collector that receives spans gets these three attributes,
+whichever [content categories](#what-the-collector-receives) it
+receives.
 
 One counter also appears as a span event. `office_agent.token.usage` is
 emitted on each `agent.stream` span whose call completes, once for each

@@ -35,7 +35,7 @@ No per-device preparation is required. Generate an API key in your gateway and p
 
 ### Single sign-on with your identity provider
 
-Instead of distributing a shared gateway API key, you can have each user sign in with their own work account. The first time a user opens Claude Desktop, the app opens their browser to your organization's normal sign-in page (Microsoft Entra ID, Okta, or any OpenID Connect provider). After they sign in, the app sends a per-user token to your gateway on every request, and your gateway checks that token to confirm who the user is.
+Instead of distributing a shared gateway API key, you can have each user sign in with their own work account. The first time a user opens Claude Desktop, the app opens their browser to your organization's normal sign-in page (Microsoft Entra ID, Okta, or another OpenID Connect provider that doesn't require a client secret). After they sign in, the app sends a per-user token to your gateway on every request, and your gateway checks that token to confirm who the user is.
 
 You need three things in place:
 
@@ -284,6 +284,10 @@ Since 1.6889.0
 >
 > HTTPS issuer with OIDC discovery. Set this, or set the authorization and token URLs instead.
 >
+> > [accordion] More detail
+> >
+> > Enter your identity provider's discovery URL without `/.well-known/openid-configuration`. End it with a slash if the `issuer` value in the discovery document ends with a slash.
+>
 > **authorizationUrl** `string`
 >
 > HTTPS authorization endpoint. Used with the token URL when no issuer is set.
@@ -310,6 +314,8 @@ Since 1.6889.0
 >
 > > [accordion] More detail
 > >
+> > When unset, the browser sign-in requests `openid profile email offline_access`.
+> >
 > > In ID-token mode, `offline_access` is not added to scopes that you set. Include it yourself, or users sign in again each time the token expires.
 >
 > **appendOfflineAccess** `boolean` (default: true)
@@ -333,6 +339,10 @@ Since 1.6889.0
 > **redirectPort** `integer`
 >
 > Fixed loopback port for the sign-in redirect. Leave unset to use a free port each time.
+>
+> > [accordion] More detail
+> >
+> > Leave unset for Entra ID, which accepts any loopback port. Set it for an identity provider that requires an exact port match, such as Okta. Register `http://127.0.0.1:<port>/callback` there, or `http://localhost:<port>/callback` if `redirectHost` is `localhost`.
 >
 > **redirectHost** `enum`
 >
@@ -395,6 +405,10 @@ Since 2.7032.0
 >
 > HTTPS issuer with OIDC discovery. Set this, or set the authorization and token URLs instead.
 >
+> > [accordion] More detail
+> >
+> > Enter your identity provider's discovery URL without `/.well-known/openid-configuration`. End it with a slash if the `issuer` value in the discovery document ends with a slash.
+>
 > **authorizationUrl** `string`
 >
 > HTTPS authorization endpoint. Used with the token URL when no issuer is set.
@@ -421,6 +435,8 @@ Since 2.7032.0
 >
 > > [accordion] More detail
 > >
+> > When unset, the browser sign-in requests `openid profile email offline_access`.
+> >
 > > In ID-token mode, `offline_access` is not added to scopes that you set. Include it yourself, or users sign in again each time the token expires.
 >
 > **appendOfflineAccess** `boolean` (default: true)
@@ -444,6 +460,10 @@ Since 2.7032.0
 > **redirectPort** `integer`
 >
 > Fixed loopback port for the sign-in redirect. Leave unset to use a free port each time.
+>
+> > [accordion] More detail
+> >
+> > Leave unset for Entra ID, which accepts any loopback port. Set it for an identity provider that requires an exact port match, such as Okta. Register `http://127.0.0.1:<port>/callback` there, or `http://localhost:<port>/callback` if `redirectHost` is `localhost`.
 >
 > **redirectHost** `enum`
 >
@@ -535,18 +555,27 @@ Chat, Cowork, and Code sessions keep a long conversation within the model's cont
 * **Standard entry**: 1M tokens for a model the session recognizes as having a native 1M context window, as listed under [the context window behind a gateway](https://code.claude.com/docs/en/model-config#context-window-behind-a-gateway) in the Claude Code documentation, and 200K tokens for every other model ID, including an ID the session doesn't recognize whose `inferenceModels` entry doesn't set [`behavesAs`](https://claude.com/docs/third-party/claude-desktop/models#map-an-unrecognized-model-id-to-a-claude-model). On Claude Desktop versions earlier than 2.19675.0, a session assumes 200K tokens on this entry for every model.
 * **1M context window entry**, or the single entry from `prefer1m` or `modelPrefer1mContext`: 1M tokens, regardless of the model ID.
 
-If the gateway or the provider accepts less than the window a session assumes, requests past that limit fail. The session then compacts and retries only when the provider's too-long error reaches it unchanged. To make sessions compact earlier than the window they assume, for example when your provider serves a natively 1M model with only a 200K window, see [Set the auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window) in the Claude Code documentation. For a model ID the session doesn't recognize, see [Context window for unrecognized model IDs](#context-window-for-unrecognized-model-ids).
+If the gateway or the provider accepts less than the window a session assumes, requests past that limit fail. The session then compacts and retries only when the provider's too-long error reaches it unchanged. To make sessions compact earlier, for example when your provider serves a natively 1M model with only a 200K window, see [Set the auto-compact window](https://code.claude.com/docs/en/model-config#set-the-auto-compact-window) in the Claude Code documentation. For a model ID the session doesn't recognize, see [Context window for unrecognized model IDs](#context-window-for-unrecognized-model-ids). For the size at which a Code session compacts on a 1M model, see [Compaction in Code sessions on 1M models](#compaction-in-code-sessions-on-1m-models).
 
-The following table lists what the model configuration and the gateway need to provide so that sessions use the full context window and compact when they reach it, and how to check each requirement.
+The following table lists what the model configuration and the gateway need to provide so that sessions can use the full context window and can compact, and how to check each requirement.
 
 | Requirement | What fails without it | How to check |
 | - | - | - |
-| [Set a larger context window](https://claude.com/docs/third-party/claude-desktop/models.md#set-a-larger-context-window-for-a-model) for each model your provider serves with a 1M-token context window but a session assumes 200K tokens for. With discovery, mark the model (see [Models](#models)) and set `modelPrefer1mContext`. Where you use `supports1m` or mark the model, also accept the `context-1m-2025-08-07` value in the `anthropic-beta` request header. | Sessions on the model assume a 200K-token window, even when the provider accepts 1M. If the gateway rejects the header value with a `400` whose message contains `context-1m-2025-08-07`, the session sends the request again without the value and assumes a 200K-token window. After a `400` with only your gateway's own text, such as `upstream rejected the request`, the session doesn't send the request again, and the user's first message fails. | From a new session that uses the 1M window, confirm in the gateway's logs that requests above 200K input tokens succeed and, where you use `supports1m` or mark the model, that requests carry the header value. |
+| [Set a larger context window](https://claude.com/docs/third-party/claude-desktop/models.md#set-a-larger-context-window-for-a-model) for each model your provider serves with a 1M-token context window but a session assumes 200K tokens for. With discovery, mark the model (see [Models](#models)) and set `modelPrefer1mContext`. Where you use `supports1m` or mark the model, also accept the `context-1m-2025-08-07` value in the `anthropic-beta` request header. | Sessions on the model assume a 200K-token window, even when the provider accepts 1M. If the gateway rejects the header value with a `400` whose message contains `context-1m-2025-08-07`, the session sends the request again without the value and assumes a 200K-token window. After a `400` with only your gateway's own text, such as `upstream rejected the request`, the session doesn't remove the value, and the user's first message fails. | From a new session that uses the 1M window, confirm in the gateway's logs that requests above 200K input tokens succeed and, where you use `supports1m` or mark the model, that requests carry the header value. |
 | [Stream responses](https://code.claude.com/docs/en/llm-gateway-protocol#streaming) through without buffering, including the provider's SSE `ping` events, and set the response timeout on every proxy and load balancer on the route longer than your slowest complete response. | The summary request carries the whole conversation, and while the provider works on it, pings can be the only bytes on the connection. If a proxy buffers them, the session sees no bytes, and each attempt fails after about five minutes, or later if you raised `inferenceStreamIdleTimeoutSec`. If a proxy's response timeout is shorter than the response takes, it ends the request with its own error, such as `504`. | Run a streaming request with `curl -N` against the hostname clients use and confirm that events print as they are generated, not in one burst at the end. |
 | Return the provider's `usage` object unchanged on every response, including `cache_creation_input_tokens` and `cache_read_input_tokens`. | The session counts the conversation's tokens from the `usage` of the latest response. With the cache fields missing it undercounts, and requests reach the provider's limit before the session compacts. | Compare the `usage` object in the gateway's upstream response log with the one the client receives for the same request. They should be identical, and where the provider supports prompt caching, `cache_read_input_tokens` is above zero after the first turn. |
-| [Forward the provider's status code and error body unchanged](https://code.claude.com/docs/en/llm-gateway-protocol#automatic-retry-and-error-forwarding) when it rejects a request. | Where the provider's too-long error is the compaction trigger, the session compacts and retries only if that error reaches it unchanged. With a rewritten error, the session shows the error and doesn't compact. | Send an oversized request through the gateway and confirm that the client receives the provider's status code and error body. |
+| [Forward the provider's status code and error body unchanged](https://code.claude.com/docs/en/llm-gateway-protocol#automatic-retry-and-error-forwarding) when it rejects a request. | Where the provider's too-long error is the compaction trigger, the session compacts and retries only if that error reaches it unchanged. With a rewritten error, the session doesn't compact. | Send an oversized request through the gateway and confirm that the client receives the provider's status code and error body. |
 
 The entry for [`inferenceStreamIdleTimeoutSec`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencestreamidletimeoutsec) gives how long a session waits with and without keep-alive pings. Raise that key if your provider needs longer than that before its first output on a large request.
+
+#### Compaction in Code sessions on 1M models
+
+By default, a Code session compacts at an auto-compact window that Anthropic tunes per model. On a model ID that contains the name of a current model with a native 1M context window, such as `bedrock/us.anthropic.claude-opus-5`, a Code session compacts near 400K tokens. For the sessions that compact at a larger size, such as scheduled tasks, see [Sessions that run past 400K by default](https://code.claude.com/docs/en/model-config#sessions-that-run-past-400k-on-auto) in the Claude Code documentation. On Claude Desktop versions earlier than 18.19841.1, a Code session on these models compacts near the [context window that the session assumes](#context-window-and-compaction).
+
+To let Code sessions use the full 1M tokens, add a `modelSettings` entry for each model version to [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) on each device. For the entry's format, see [Compaction near 400K on a 1M model](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model) in the Claude Code documentation. Add the entries according to what the device has:
+
+* **The device already has Claude Code managed settings**: add the entries to those settings, and leave [`parentSettingsBehavior`](https://claude.com/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) as it is, set or unset.
+* **The device has no Claude Code managed settings yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that the policy from Claude Desktop still applies.
 
 #### Context window for unrecognized model IDs
 
@@ -566,7 +595,19 @@ On models with [preserved thinking](https://platform.claude.com/docs/en/build-wi
 On these models, your gateway needs to do the following:
 
 * **Forward the request content unchanged**: send `system`, `tools`, and `messages` to the provider as the session sent them, including the [attribution block](https://code.claude.com/docs/en/llm-gateway-protocol#system-prompt-attribution-block) that Claude Code puts first in the `system` array. To check, compare these fields in the request that the gateway received and in the one that it sent to the provider. Apart from `cache_control` markers, their content should be identical.
-* **Forward the rejection unchanged**: when the provider's status code and error body reach the session unchanged, the session removes the earlier thinking blocks and retries. The user sees only the reply. If your gateway rewrites the error, the user can see the error. Each later message in that conversation then fails the same way. To check, see the error-forwarding requirement in [Context window and compaction](#context-window-and-compaction).
+* **Forward the rejection unchanged**: when the provider's status code and error body reach the session unchanged, the session removes the earlier thinking blocks and retries. The user sees only the reply. To check, see the error-forwarding requirement in [Context window and compaction](#context-window-and-compaction).
+
+If your gateway changes the rejection's status code or replaces its message, Claude Desktop 18.19841.1 or later handles the rejection as follows:
+
+* **A `422` that keeps the provider's message**: the session removes the earlier thinking blocks and retries. The user sees only the reply.
+* **A `400` or `422` with only your gateway's own text**: the session can [send the request two more times](https://code.claude.com/docs/en/llm-gateway-protocol#retry-unchanged-then-without-earlier-thinking), first unchanged and then without the earlier thinking blocks. If one of these requests succeeds, the user sees only the reply.
+* **Another status code, such as `403` or `500`, or an error inside a response stream that started with `200`**: the user sees the error, and each later message in the conversation fails the same way.
+
+In these versions, on any model, a `400` or `422` with only your gateway's own text can lead to the same two requests when the refused request carries thinking blocks, even when the response carries `x-should-retry: false`. Examples are a refusal by your gateway's content filter and another provider error that your gateway rewrote, such as the too-long error.
+
+Both requests go through your gateway, and the second one has no `thinking` or `redacted_thinking` blocks in its `messages`. A refusal at a later message can lead to two more requests. If your gateway refuses every request for one message this way, the user sees the error, which can end with `If other sessions work and this one keeps failing, start a new session.`
+
+Keep forwarding the rejection unchanged, because the session doesn't send these two requests in every case. In earlier versions of Claude Desktop, if your gateway changes the rejection's status code or replaces its message, each later message in the conversation fails.
 
 ### MCP tool search
 
@@ -758,7 +799,7 @@ A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) is 
 
 > [!NOTE]
 >
-> Google Workspace can be used as the identity provider, but in the default `id_token` mode Google does not issue a fresh ID token on background refresh, so users are prompted to sign in again roughly once an hour. Setting `bearerTokenType` to `access_token` avoids this. Entra ID and Okta are not affected in either mode.
+> Don't use Google Workspace as the identity provider for [single sign-on](#single-sign-on-with-your-identity-provider). Google's token endpoint requires a client secret even for a client of the **Desktop app** type, and Claude Desktop doesn't send a client secret in this sign-in. To sign users in with Google, use a gateway that runs its own sign-in, such as a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway-deploy#identity-provider-setup).
 
 **`Auto mode’s safety check was unavailable` or `Auto mode is unavailable`, after actions that show as `Blocked`.** The session can't read the verdicts of the provider's [Auto mode review](#auto-mode-checks). Follow the `server_unrecognized_result` row under [Auto mode check results in the diagnostic report](#auto-mode-check-results-in-the-diagnostic-report). If Code shows `Connection problem` cards instead, or Cowork shows `API Error: Connection lost mid-response` first, the responses end before the verdicts arrive. See the streaming requirement in [Context window and compaction](#context-window-and-compaction).
 
@@ -806,4 +847,4 @@ On a routing alias or another model ID that sessions don't recognize, a session 
 
 For `Prompt is too long` without `automatic compaction failed`, or your gateway's own request-too-large error shown in the session, check the `usage` and error-forwarding requirements in [Context window and compaction](#context-window-and-compaction) first. [Prompt is too long](https://code.claude.com/docs/en/errors#prompt-is-too-long) in the Claude Code error reference covers the other causes.
 
-**Every message in one conversation fails, and new conversations work.** In the gateway's logs, find the provider's response to one of the failed requests. If its message says that a thinking block is `bound to a different conversation`, compare it with the response that your gateway returned for that request. If the status code or the error body differs, see [Gateway requirements for preserved thinking](#gateway-requirements-for-preserved-thinking). Once your gateway forwards the error unchanged, the user's next message in the same conversation goes through.
+**Every message in one conversation fails, and new conversations work.** In Claude Desktop 18.19841.1 or later, the error can end with `If other sessions work and this one keeps failing, start a new session.` In Code, the user selects **View details** on the error card to see the error's text. In the gateway's logs, find the provider's response to a failed request that carries earlier thinking blocks. If its message says that a thinking block is `bound to a different conversation`, compare it with the response that your gateway returned for that request. If the status code or the error body differs, see [Gateway requirements for preserved thinking](#gateway-requirements-for-preserved-thinking). Once your gateway forwards the error unchanged, the user's next message in the same conversation goes through.

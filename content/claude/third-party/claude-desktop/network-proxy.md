@@ -56,7 +56,7 @@ Both keys are read once at launch; a change takes effect the next time the app s
 
 If you point `egressProxyUrl` at a local forwarding proxy on the device, write the proxy's address as `http://127.0.0.1:<port>`. An `https://` loopback proxy cannot pass TLS verification from inside Cowork's sandboxed shell, so the shell's commands fail to connect. The app logs a warning at sandbox start when it sees that combination.
 
-The app reads `egressProxyUrl` and `egressProxyPacUrl` only from an MDM profile, registry policy, or local configuration file, and ignores them in a bootstrap server's response. These keys also belong to the same group of app-behavior keys as the update keys. When an MDM profile or registry policy sets any key in that group, the app ignores values for these two keys in a local configuration file. See [Update keys and managed precedence](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
+The app reads `egressProxyUrl` and `egressProxyPacUrl` only from an MDM profile, registry policy, or local configuration file, and ignores them in a bootstrap server's response. When an MDM profile or registry policy sets either key, the app ignores both keys in a local configuration file. Some other keys in the profile, such as `disableAutoUpdates`, do the same, as listed under [Update keys and managed precedence](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 On Linux, or wherever you deploy the local configuration file, the key sits alongside your other settings:
 
@@ -187,15 +187,18 @@ On macOS, if the agent's inference requests or remote MCP connections still fail
 
 In Chat, Cowork, and local Code sessions, the agent then trusts the CA certificates in that file. A `NODE_EXTRA_CA_CERTS` value set with `launchctl setenv` has no effect on Claude Desktop.
 
+On macOS, `curl` and `git` commands in a local Code session don't read `NODE_EXTRA_CA_CERTS`. If those commands fail certificate verification, create a separate PEM file that holds the contents of `/etc/ssl/cert.pem` followed by your private CA certificates. Include in that file every private CA that `git`, `pip`, and Python's `requests` library need, because the two variables that you set next make those tools use that file in place of a CA file named in git's `http.sslCAInfo` setting, in pip's own settings, or on a `requests` session. Store that file under `/Library/Application Support/ClaudeCode/`, as step 2 describes. Add `CURL_CA_BUNDLE` and `GIT_SSL_CAINFO` to the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings), as step 3 shows, set both to that file's path, and then quit and reopen Claude Desktop.
+
 ## Troubleshoot
 
-**"Can't reach" banner.** The app could not get a response from the inference host the banner names. Behind a proxy this usually means the proxy resolved for that host is unreachable, requires a sign-in the app cannot perform, or does not allow the host. Use **Copy report for IT** on the banner to capture the details, confirm the device's OS proxy settings (or the pinned key) point at a reachable HTTP proxy, and confirm the proxy allows the inference host listed in [Required egress paths](https://claude.com/docs/third-party/claude-desktop/telemetry.md#required-egress-paths).
+**"Can't reach" banner.** The app could not get a response from the host the banner names. Behind a proxy this usually means the proxy resolved for that host is unreachable, requires a sign-in the app cannot perform, or does not allow the host. Use **Copy report for IT** on the banner to capture the details, confirm the device's OS proxy settings (or the pinned key) point at a reachable HTTP proxy, and confirm the proxy allows the inference host listed in [Required egress paths](https://claude.com/docs/third-party/claude-desktop/telemetry.md#required-egress-paths).
 
 **Confirm which proxy is in effect.** Open `main.log` in the app's [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md) and look for these lines:
 
 * **Key pinned**: at startup, `[egress-proxy] pinned to fixed proxy at proxy.example.com:8080; OS proxy settings ignored` (or `pinned to PAC script at …`)
 * **Proxy handed to the agent**: logged the first time and whenever it changes, for example `Resolved system proxy for Code sessions: http://proxy.example.com:8080`
 * **Last proxy reused**: a `Keeping system proxy` line, when the OS answer was direct, SOCKS, or missing
+* **Last proxy not handed to a local Code session**: a `Kept system proxy` line that contains `handing out no proxy`
 * **SOCKS answer from the OS**: a `Skipping SOCKS proxy entry` line
 * **Proxy variables from Claude Code managed settings**: a line that names the variables set or replaced, and the settings file they came from
 * **Proxy handed to the built-in GitHub connector**: a `[github-mcp] bundled server connected` line that lists `HTTPS_PROXY` under `envKeys`
@@ -207,7 +210,7 @@ For Cowork's sandboxed shell, open `cowork_vm_node.log` in the same directory an
 
 **Agent connects directly while the app is proxied.** The OS or PAC answer for the inference endpoint was `DIRECT` or SOCKS-only. Adjust the PAC rule for the inference host, or pin `egressProxyUrl`.
 
-**New sessions keep using a proxy after the device leaves its network.** Once the app has been given a proxy for the inference endpoint, it keeps handing that proxy to new sessions while the OS or PAC answer is a direct connection, a SOCKS proxy, or no answer. Quit and reopen Claude Desktop.
+**New sessions keep using a proxy after the device leaves its network.** Once the app has been given a proxy for the inference endpoint, it keeps handing that proxy to new sessions while the OS or PAC answer is a direct connection, a SOCKS proxy, or no answer. To clear the proxy, quit and reopen Claude Desktop. Before the app starts a local Code session while the OS or PAC answer is a direct connection, the app tries to connect to that proxy and to the inference endpoint. If the inference endpoint accepts the connection and the proxy doesn't, the app starts that session without that proxy. The app doesn't make this check for a session that a [corporate launcher](https://claude.com/docs/third-party/claude-desktop/code.md#start-code-sessions-through-a-corporate-launcher) starts.
 
 **The built-in GitHub connector's tools fail after the device changes networks.** The connector's server keeps the proxy that the app resolved when the server started. Quit and reopen Claude Desktop.
 

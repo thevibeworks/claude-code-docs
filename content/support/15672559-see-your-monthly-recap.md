@@ -28,7 +28,7 @@ A short headline and paragraph describing your month with Claude. It names the a
 
 ### Your time with Claude
 
-Three headline stats: your **most active day**, your **peak hour**, and your **total conversations**. Below them, a daily activity chart shows how your conversations were spread across the period.
+Three headline stats: your **most active day**, your **peak hour**, and your **total conversations**. Below them, a daily activity chart shows how your conversations were spread across the period. Select "Time spent" at the top of the chart to see an estimate of your time with Claude across your devices, for days from November 22, 2026. See **How is Time spent counted?** below.
 
 To set quiet hours and breaks, go to **Settings > Wellbeing** (in the older Settings layout, click "Set quiet hours and breaks" below the chart). See **[Set break reminders and quiet hours](https://support.claude.com/en/articles/15672868)** for details.
 
@@ -68,7 +68,7 @@ On iOS and Android, and in the older Settings layout on the web: a shortcut to y
 
 ### At the bottom of the page
 
-Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflections."
+Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflections." The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu.
 
 ---
 
@@ -76,7 +76,7 @@ Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflect
 
 Claude builds your recap from your recent chats, your Claude Code sessions, and Cowork tasks in the cloud. A line on the page says which of these your recap used. For example, "Based on your Claude chats, cloud Claude Code sessions, and cloud Cowork tasks, not sessions or tasks that run only on your computer."
 
-Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings.
+Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings. The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu.
 
 Your chats on all your devices are included.
 
@@ -102,6 +102,8 @@ Your recap is designed to leave out some conversations and sessions, including:
 
 - We still record the time you have Claude open during them.
 
+Time spent includes your time in them on the web, in Claude Desktop, and in Claude for iOS and Android, and is designed to count only the time, not use what's in them. On iOS and Android, "Days with Claude" under Time spent can count a day on which you only had these.
+
 Learn more about **[memory](https://support.claude.com/en/articles/11817273)**, **[incognito chats](https://support.claude.com/en/articles/12260368)**, and health features on **[iOS](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps#h_21f4b10d6d)** and **[Android](https://support.claude.com/en/articles/11869629-use-claude-with-android-apps#h_62b72ef926)**.
 
 ---
@@ -119,10 +121,10 @@ People bring all kinds of things to Claude, and some conversations touch on diff
 ## Delete your stored recaps
 
 Your recaps are stored until you delete them, a chat or session they used is deleted, or you delete your account. From December 7, 2026, we may delete recaps of earlier months that the Reflect page no longer offers. To keep them, export your data before then.
-
+​
 A new recap can also replace or remove the one for the same months. In some cases, a recap can stay stored for longer. Recaps of earlier months can be found in your data export until we delete them. To delete them, select "Delete stored reflections," or delete an underlying chat or session, or your account.
 
-To remove them, open your recap, and select "Delete stored reflections," the last thing on the page, then select "Delete." This removes the stored recaps of the account you're using, for all periods, on all your devices, and can't be undone. In some cases, a recap can stay stored for longer. Learn more about **[our data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+To remove them, open your recap, and select "Delete stored reflections," the last thing on the page, then select "Delete." The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu. This removes the stored recaps of the account you're using, for all periods, on all your devices, and can't be undone. In some cases, a recap can stay stored for longer. Learn more about **[our data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
 Your chats aren't deleted. Ratings and notes that you sent as feedback, and the record of the time you have Claude open, stay. Your goals also stay. With memory on, a new recap may be generated the next time you open the page.
 
@@ -134,7 +136,7 @@ Your recap is available by default for eligible accounts where memory is on.
 
 You can disable it by turning **Generate memory from chats** off in **Settings > Your Claude** (or Settings > Memory in the older Settings layout). There is no dedicated toggle for the recap, so if the memory setting is on, the recap will also be enabled. Even with memory enabled, your recap is only generated when you open it (**Settings > Wellbeing**, then "View" under **Reflect**, or the **Settings > Reflect** page in the older Settings layout); if you don't open it, Claude won't create a recap for you.
 
-Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings.
+Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings. The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu.
 
 Turning the recap off doesn't affect your chat history or any break reminders or quiet hours you've already set in **Settings > Wellbeing** (or **Settings > Time and focus** in the older Settings layout). We still record the time you have Claude open.
 
@@ -155,6 +157,16 @@ On iOS and Android, update the app to its newest version. The monthly recap isn'
 ### Why does a percentage or stat look off?
 
 Claude generates your recap's summary and topic breakdown from your chats and your sessions and tasks in the cloud, so occasional inaccuracies can occur in the proportions or the narrative summary. Use the thumbs feedback on the page to let us know if something looks wrong. If you use more than one Claude account, each account’s recap covers that account only.
+
+### How is Time spent counted?
+
+It's an estimate of the time you spend in Claude, not of the time Claude works for you. It can read higher or lower than the time you really spent.
+
+On a computer, time when Claude is on your screen but you're in another window or app is usually left out, even if Claude is working. To do this, we record a daily total of that time while memory is on, as part of the record of the time you have Claude open. It stays if you turn memory off or delete your stored recaps. Days when memory was off, and time on some devices, can read noticeably higher.
+
+On the web and Claude Desktop, time in a background tab or a minimized window is normally left out. Counting usually pauses about five minutes after your last click, tap, keystroke, scroll, or mouse movement in Claude, even if Claude is still working. In Claude for iOS and Android, time counts while the app is open on your screen. If you use Claude on two devices at once, both count. Time in incognito chats counts too. Claude Code in a terminal isn't counted.
+
+Break reminders can also count time when Claude is on your computer screen but you're in another window or app. So a reminder can come on a day for which Time spent shows less than the amount you set.
 
 ### Why is some of my Claude Code or Cowork work missing?
 

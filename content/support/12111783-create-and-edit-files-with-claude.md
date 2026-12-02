@@ -52,7 +52,7 @@ To give Claude access to external data sources, toggle **Allow network egress** 
 
 ### Enabling on Claude Mobile
 
-To enable or disable this feature on Claude for iOS or Android, tap your initials or name in the left sidebar to open Settings. Select "Capabilities" and toggle **Code execution and file creation** on or off.
+To enable or disable this feature on Claude for iOS or Android on Free, Pro, Max, and Ultra plans, open the side menu and tap the gear (or your initials or photo) to open Settings. Select "Capabilities" and toggle **Code execution and file creation** on or off.
 
 ---
 

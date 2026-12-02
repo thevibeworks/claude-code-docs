@@ -96,11 +96,11 @@ are sorted chronologically (time ascending) by created_at.
 
 - `data: array of object`
 
-  List of projects sorted by creation date ascending
+  List of projects sorted by creation date ascending. A page can hold fewer than `limit` projects, even none, while `has_more` is true.
 
   - `id: string`
 
-    Project identifier (tagged ID)
+    Project identifier. Opaque: more than one prefix is in use (`claude_proj_`, `chan_`), so compare identifiers as whole strings and read a project's kind from `is_coordinated`.
 
   - `created_at: string`
 
@@ -110,7 +110,7 @@ are sorted chronologically (time ascending) by created_at.
 
   - `deleted_at: string or null`
 
-    Timestamp when the project was deleted by an end user, or null otherwise
+    Timestamp when the project was deleted by an end user, or null otherwise. Always null when `is_coordinated` is true.
 
     format: date-time
 
@@ -118,9 +118,13 @@ are sorted chronologically (time ascending) by created_at.
 
     URL to view this project in claude.ai
 
+  - `is_coordinated: boolean`
+
+    If true, the project's conversations are remote sessions; if false, they are chats
+
   - `is_private: boolean`
 
-    If false, the project is visible to all organization members; if true the project is accessible only to the creator and specified collaborators
+    If false, the project is visible to all organization members; if true the project is accessible only to the creator and specified collaborators. Always true when `is_coordinated` is true.
 
   - `name: string`
 
@@ -132,7 +136,7 @@ are sorted chronologically (time ascending) by created_at.
 
   - `updated_at: string`
 
-    Project last update timestamp
+    Project last update timestamp. When `is_coordinated` is true, it moves only when the project's own record changes: a message in one of its sessions does not move it.
 
     format: date-time
 

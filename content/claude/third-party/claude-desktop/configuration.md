@@ -81,6 +81,7 @@
 | [`sshTransport`](#sshtransport) | SSH connection engine | Capabilities | Admin Console |
 | [`sshHostSandboxUnavailable`](#sshhostsandboxunavailable) | When the sandbox cannot start on an SSH host | Capabilities | Admin Console |
 | [`remoteFileDownloads`](#remotefiledownloads) | SSH and WSL file downloads | Capabilities | Admin Console |
+| [`sshHostProgramsPreinstalled`](#sshhostprogramspreinstalled) | Use preinstalled programs on SSH hosts | Capabilities | |
 | [`chatTabEnabled`](#chattabenabled) | Allow Chat | Capabilities | Admin Console |
 | [`desktopHome`](#desktophome) | Desktop home | Capabilities | Admin Console |
 | [`chatAdvancedFileAnalysisEnabled`](#chatadvancedfileanalysisenabled) | Advanced file analysis | Capabilities | Admin Console |
@@ -161,6 +162,7 @@
 | [`chatSessionRetentionDays`](#chatsessionretentiondays) | Chat retention period | Limits | Admin Console |
 | [`coworkSessionRetentionDays`](#coworksessionretentiondays) | Cowork retention period | Limits | Admin Console |
 | [`codeSessionRetentionDays`](#codesessionretentiondays) | Code retention period | Limits | Admin Console |
+| [`codeSessionRetentionIncludeSshAndWsl`](#codesessionretentionincludesshandwsl) | Delete idle SSH and WSL Code sessions | Limits | Admin Console |
 | [`inferenceMaxTokensPerWindow`](#inferencemaxtokensperwindow) | Max tokens per window | Limits | Admin Console |
 | [`inferenceTokenWindowHours`](#inferencetokenwindowhours) | Token cap window | Limits | Admin Console |
 | [`inferenceTokenWarningPercent`](#inferencetokenwarningpercent) | Token limit warning | Limits | Admin Console |
@@ -242,7 +244,7 @@ object: name → valueSince 1.8089.0
 
 > [accordion] More detail
 >
-> This key is stored and distributed as plain configuration. For tokens, and for values that differ per user or session, have `inferenceCredentialHelper` print JSON with a `headers` field. On a conflict, the helper script's header takes priority.
+> This key is stored and distributed as plain configuration. For tokens, and for values that differ per user, have `inferenceCredentialHelper` print JSON with a `headers` field. Neither this key nor the helper script can give a chat, Cowork task or Code session its own header value. On a conflict, the helper script's header takes priority.
 
 ***
 
@@ -254,7 +256,7 @@ Consent required (A value that a bootstrap server delivers applies only after th
 
 Since 1.2581.0
 
-**Helper script.** Absolute path to an executable that prints the credential, optionally with per-request headers.
+**Helper script.** Absolute path to an executable that prints the credential, optionally with headers to add to every model request.
 
 > [accordion] More detail
 >
@@ -355,7 +357,7 @@ Since 1.44121.1
 >
 > SOCKS proxies and embedded credentials (`user:pass@`) are rejected.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -381,7 +383,7 @@ Since 1.44121.1
 >
 > What `egressProxyUrl` exempts from its proxy skips the PAC file too.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -500,6 +502,10 @@ Since 1.6889.0
 >
 > HTTPS issuer with OIDC discovery. Set this, or set the authorization and token URLs instead.
 >
+> > [accordion] More detail
+> >
+> > Enter your identity provider's discovery URL without `/.well-known/openid-configuration`. End it with a slash if the `issuer` value in the discovery document ends with a slash.
+>
 > **authorizationUrl** `string`
 >
 > HTTPS authorization endpoint. Used with the token URL when no issuer is set.
@@ -526,6 +532,8 @@ Since 1.6889.0
 >
 > > [accordion] More detail
 > >
+> > When unset, the browser sign-in requests `openid profile email offline_access`.
+> >
 > > In ID-token mode, `offline_access` is not added to scopes that you set. Include it yourself, or users sign in again each time the token expires.
 >
 > **appendOfflineAccess** `boolean` (default: true)
@@ -549,6 +557,10 @@ Since 1.6889.0
 > **redirectPort** `integer`
 >
 > Fixed loopback port for the sign-in redirect. Leave unset to use a free port each time.
+>
+> > [accordion] More detail
+> >
+> > Leave unset for Entra ID, which accepts any loopback port. Set it for an identity provider that requires an exact port match, such as Okta. Register `http://127.0.0.1:<port>/callback` there, or `http://localhost:<port>/callback` if `redirectHost` is `localhost`.
 >
 > **redirectHost** `enum`
 >
@@ -611,6 +623,10 @@ Since 2.7032.0
 >
 > HTTPS issuer with OIDC discovery. Set this, or set the authorization and token URLs instead.
 >
+> > [accordion] More detail
+> >
+> > Enter your identity provider's discovery URL without `/.well-known/openid-configuration`. End it with a slash if the `issuer` value in the discovery document ends with a slash.
+>
 > **authorizationUrl** `string`
 >
 > HTTPS authorization endpoint. Used with the token URL when no issuer is set.
@@ -637,6 +653,8 @@ Since 2.7032.0
 >
 > > [accordion] More detail
 > >
+> > When unset, the browser sign-in requests `openid profile email offline_access`.
+> >
 > > In ID-token mode, `offline_access` is not added to scopes that you set. Include it yourself, or users sign in again each time the token expires.
 >
 > **appendOfflineAccess** `boolean` (default: true)
@@ -660,6 +678,10 @@ Since 2.7032.0
 > **redirectPort** `integer`
 >
 > Fixed loopback port for the sign-in redirect. Leave unset to use a free port each time.
+>
+> > [accordion] More detail
+> >
+> > Leave unset for Entra ID, which accepts any loopback port. Set it for an identity provider that requires an exact port match, such as Okta. Register `http://127.0.0.1:<port>/callback` there, or `http://localhost:<port>/callback` if `redirectHost` is `localhost`.
 >
 > **redirectHost** `enum`
 >
@@ -717,7 +739,7 @@ booleanSince 4.16336.0
 
 stringSince 1.8089.0
 
-**Claude API key.** Leave blank to sign in with your browser, or to supply the key via a credential helper.
+**Claude API key.** Key for the Claude API. To sign in with your browser or use a helper script instead, change Credential kind.
 
 [Admin Console](#the-works-with-column): Not available.
 
@@ -743,7 +765,7 @@ Origin-pinned (A URL that a bootstrap server delivers must share the origin of b
 
 Since 1.2581.0
 
-**Bedrock base URL.** Bedrock: https\:// and the host of a VPC endpoint or gateway proxy, no path. Bedrock Mantle: the full SDK base URL with the /anthropic path.
+**Bedrock base URL.** For VPC endpoints or gateway proxies. Enter https\:// and the host, plus any path it needs. Amazon’s Bedrock Mantle hosts need /anthropic.
 
 ***
 
@@ -846,9 +868,11 @@ Since 1.2581.0
 
 **AWS config directory.** Folder with AWS config/credentials. Defaults to \~/.aws when no bearer token is set.
 
+[Guide for this setting](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#amazon-bedrock-with-a-named-profile)
+
 > [accordion] More detail
 >
-> Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own, and keep any `credential_process` program where the user cannot write.
+> Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own. The safest place for a `credential_process` program is where the user cannot write.
 
 ***
 
@@ -997,6 +1021,10 @@ Since 1.10628.0
 >
 > HTTPS issuer with OIDC discovery. Set this, or set the authorization and token URLs instead.
 >
+> > [accordion] More detail
+> >
+> > Enter your identity provider's discovery URL without `/.well-known/openid-configuration`. End it with a slash if the `issuer` value in the discovery document ends with a slash.
+>
 > **authorizationUrl** `string`
 >
 > HTTPS authorization endpoint. Used with the token URL when no issuer is set.
@@ -1012,6 +1040,10 @@ Since 1.10628.0
 > **redirectPort** `integer`
 >
 > Fixed loopback port for the sign-in redirect. Leave unset to use a free port each time.
+>
+> > [accordion] More detail
+> >
+> > Leave unset for Entra ID, which accepts any loopback port. Set it for an identity provider that requires an exact port match, such as Okta. Register `http://127.0.0.1:<port>/callback` there, or `http://localhost:<port>/callback` if `redirectHost` is `localhost`.
 >
 > **redirectHost** `enum`
 >
@@ -1147,9 +1179,9 @@ Since 5.11492.0
 >
 > MDM profile only. Applies where the profile sets `forceLoginOrgUUID` and uses Claude Console sign-in with the Anthropic (Claude API) provider.
 >
-> Off or unset, an unlisted organization’s sign-in still works, with a configuration warning in main.log. When on, Chat, Cowork, and Code don’t start on it, and the app renews the saved sign-in with Anthropic at each launch. If that fails, no session starts.
+> Off or unset, an unlisted organization’s sign-in works, with a configuration warning in main.log. When on, Chat, Cowork, and Code do not start on it, and the app renews the saved sign-in with Anthropic at each launch. If that fails, no session starts.
 >
-> Before you turn it on, add your Claude Console organization’s ID to the list. Your Claude organization’s ID doesn’t cover it. People with a key saved by an earlier version must then sign in again. An unreadable value counts as on, and a `[]` or unreadable list then allows no organization. Update all devices first. An earlier version ignores this key, and on Linux can reject the whole file.
+> Before you turn it on, add your Claude Console organization’s ID to the list. Your Claude organization’s ID does not cover it. People with a key saved by an earlier version must then sign in again. An unreadable value counts as on, and a `[]` or unreadable list then allows no organization. Update all devices first. An earlier version ignores this key, and on Linux can reject the whole file.
 
 ***
 
@@ -1186,7 +1218,7 @@ booleanSince 1.28929.0
 
 object\[]Since 1.2581.0
 
-**Model list.** Override the auto-discovered model list. First entry is the default.
+**Model list.** Models to show in the picker. They replace any that the app discovers. First entry is the default.
 
 > [accordion] More detail
 >
@@ -1213,7 +1245,7 @@ object\[]Since 1.2581.0
 >
 > **name** `string` *required*
 >
-> Model ID exactly as the provider expects it. The first entry is the default model.
+> The provider’s exact ID, such as us.anthropic.claude-sonnet-5 on Bedrock, claude-sonnet-5 on Vertex AI, or your deployment name on Foundry.
 >
 > **labelOverride** `string`
 >
@@ -1409,7 +1441,7 @@ booleanSince 2.42304.0
 >
 > Set `sshHostAllowlist` too. While it allows no host, Code has nowhere to start a session. SSH to `localhost` counts as local. Other names for this device are blocked only by leaving them out of `sshHostAllowlist`.
 >
-> Chat and Cowork still run on the device. A running session goes on until its process stops, and then cannot be resumed. Claude Code started from a terminal ignores this key. Code routines set to run on the device are held while the key is set.
+> Chat and Cowork still run on the device. A running session ends at its next message or later, and cannot be resumed. Claude Code started from a terminal ignores this key. Code routines set to run on the device are held while the key is set.
 >
 > `false` does not undo a `true` in Claude Code's managed setting of the same name. Where a bootstrap server or the Admin Console delivers configuration, set this key in it. That configuration replaces the MDM profile's value, even if it omits this key.
 
@@ -1555,7 +1587,7 @@ One of: `warn`, `refuse`
 >
 > In an administrator’s configuration, it applies unless `coworkEgressAllowedHosts` holds `*` and `allowedWorkspaceFolders` is unset. Unreadable values count as `refuse`.
 >
-> It has no effect where a host’s launcher locates Claude Code. Where a host’s managed settings replace yours, it applies only if settings there turn a sandbox on. For both, set `sandbox.enabled` and `sandbox.failIfUnavailable` in the host’s managed settings.
+> It has no effect where a host’s launcher locates Claude Code. Where a host’s managed settings replace yours, it applies only if settings there turn a sandbox on. For both, see the guide: host settings can require one, but also apply outside SSH sessions.
 >
 > It does not protect against the host’s account, repository settings, hooks, MCP servers, `!` commands, or approved terminal commands.
 >
@@ -1589,6 +1621,30 @@ One of: `all`, `limited`, `none`
 > * If MDM sets your connection keys, set it beside them. On Windows and macOS, machine policy hides per-user policy.
 > * Alone or beside app-behavior keys, it wins over the console. Otherwise a server or console that omits it wins.
 > * Alone, this key marks the device as managed. WSL sessions need a machine-wide `disableWslSessions` of `false`. Shell commands can lose network until the user lists hosts in Setup. `coworkEgressAllowedHosts` here would replace the user's configuration.
+
+***
+
+#### `sshHostProgramsPreinstalled`
+
+boolean
+
+MDM only (You can set the key only in an MDM profile or the local configuration file. Claude Desktop ignores it in a bootstrap server's response. Where a key's description says MDM profile only, you cannot set the key in the local configuration file either.)
+
+Beta (The feature that the key configures is in beta.)
+
+Since 6.6395.0
+
+**Use preinstalled programs on SSH hosts.** On SSH hosts, run Claude’s helper, and Claude Code unless a launcher locates it, only from a folder that you fill. Device management only.
+
+[Guide for this setting](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#preinstall-the-remote-server-and-claude-code-on-ssh-hosts)
+
+[Admin Console](#the-works-with-column): Not available.
+
+> [accordion] More detail
+>
+> The app takes its helper, and Claude Code unless a host's launcher locates it, only from root-owned `/usr/libexec/claude-desktop-ssh`, and uploads neither. It refuses macOS, Windows and unprepared hosts. It does not stop code run as the user.
+>
+> Hold updates until hosts have each release's programs, or devices cannot connect. In Windows machine policy, it hides all user policy. Turning it on or off interrupts work. If no device policy can be read, the app may still upload.
 
 ***
 
@@ -1660,13 +1716,13 @@ string\[]Since 1.2581.0
 
 > [accordion] More detail
 >
-> Does not cover web search, model requests or MCP servers.
+> Not covered: web search, model requests, and MCP servers.
 >
 > * **Entries:** a hostname, a wildcard (`*.corp.com`, subdomains only) or `*` for all.
-> * **Ports:** an entry other than `*` can end in `:port`, which only Code ignores. Update all devices first: older versions then block every host in Cowork's shell.
+> * **Ports:** all but `*` can end in `:port`, which only Code ignores. Update all devices first: older versions then block every host in Cowork's shell.
 > * **Plugins:** command-line tools also reach hosts their plugin declares.
-> * **Built-in browser:** a list other than `*`, even an empty one, limits Claude's browsing.
-> * **Code:** a list other than `*` locks Claude Code's sandbox on, for shell commands only, where it runs (see `allowedWorkspaceFolders`). So does an unset list, except where a local file is the only configuration and `blockReadsOutsideWorkingDirectories` is off. Claude Code's own managed settings win by default.
+> * **Built-in browser:** any list but `*`, even empty, limits Claude's browsing.
+> * **Code:** any list but `*` locks Claude Code's sandbox on, for shell commands only, where it runs (see `allowedWorkspaceFolders`). So does an unset list, unless a local file is the only configuration and `blockReadsOutsideWorkingDirectories` is off. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 ***
 
@@ -1678,10 +1734,10 @@ object\[]Since 1.2581.0
 
 > [accordion] More detail
 >
-> Claude can read and write in every listed folder unless its `mode` is `ro`. An empty list allows none.
+> Claude can read and write in each listed folder unless its `mode` is `ro`. An empty list allows none.
 >
-> * **Paths:** `~` and these variables expand per user: `%OneDrive%`, `%OneDriveCommercial%`, `%OneDriveConsumer%`, `%APPDATA%`, `%LOCALAPPDATA%`, `%USERNAME%`, `%XDG_DOCUMENTS_DIR%`. An entry with any other variable, or an unset one, adds no folder.
-> * **Code shell commands:** this key turns on Claude Code's sandbox on macOS, and on Linux and WSL2 where bubblewrap and socat work. There, most writes outside the list are refused, and most reads are not. Elsewhere, Windows included, only Claude's file tools follow the list. Claude Code's own managed settings win by default.
+> * **Paths:** `~` and these expand per user: `%OneDrive%`, `%OneDriveCommercial%`, `%OneDriveConsumer%`, `%APPDATA%`, `%LOCALAPPDATA%`, `%USERNAME%`, `%XDG_DOCUMENTS_DIR%`. Any other variable, or an unset one, adds no folder.
+> * **Code shell commands:** this key turns on Claude Code's sandbox on macOS, and on Linux and WSL2 where bubblewrap and socat work. There, most writes outside the list are refused, and most reads are not. Elsewhere, Windows included, only file tools follow the list. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 >
 > Do not list a home folder: it holds SSH keys and shell start-up files.
 
@@ -1707,10 +1763,10 @@ object\[]Since 1.2581.0
 >
 > > [accordion] More detail
 > >
-> > * **Code on the device:** Claude's file tools cannot change the folder. Shell commands still can.
-> > * **Code over SSH:** the same, but shell commands are partly limited where Claude Code's sandbox runs on the host. Nothing is enforced on Windows hosts.
+> > * **Code on the device:** Claude's file tools cannot change the folder. Shell commands can.
+> > * **Code over SSH or in WSL:** the same, but shell commands are partly limited where Claude Code's sandbox runs there. Nothing is enforced on Windows hosts.
 > >
-> > In Code, a device or SSH host with Claude Code managed settings enforces nothing, unless they set `parentSettingsBehavior` to `merge`. Where a folder must not change, use the operating system's permissions. A read-only folder that holds Claude's own data, such as the home folder, is enforced in Cowork only.
+> > In Code, a device or SSH host with Claude Code managed settings limits only file tools, unless they set `parentSettingsBehavior` to `merge`. Where a folder must not change, use operating system permissions. A read-only folder that holds Claude's own data, such as the home folder, is enforced in Cowork only.
 
 ***
 
@@ -1723,12 +1779,12 @@ booleanSince 1.46388.1
 > [accordion] More detail
 >
 > * **File tools** refuse most reads outside the session folder and any `allowedWorkspaceFolders`, in every permission mode.
-> * **Shell commands:** where Claude Code's sandbox runs (see `allowedWorkspaceFolders`), most reads in the home folder and other user folders are refused. Elsewhere, Claude Code asks for approval when it recognizes such a read. It cannot see what a running script or other program reads.
+> * **Shell commands:** where Claude Code's sandbox runs (see `allowedWorkspaceFolders`), most reads in the home folder and other user folders are refused. Elsewhere, Claude Code asks when it recognizes such a read. It cannot see what a script or program reads.
 > * **Users** can re-open folders, even their whole home folder, in their own Claude Code settings.
 >
-> The user's git configuration files stay readable, and they can hold credentials. If the app cannot download its Claude Code, sessions may run on an older copy without this block.
+> The user's git configuration files stay readable and can hold credentials. If the app cannot download its Claude Code, sessions may run on an older copy without this block.
 >
-> Claude Code's own managed settings win by default.
+> Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 ***
 
@@ -1837,11 +1893,7 @@ booleanSince 1.25927.0
 
 #### `skillScanningEnabled`
 
-boolean
-
-Beta (The feature that the key configures is in beta.)
-
-Since 3.1623.0
+booleanSince 3.1623.0
 
 **Scan user-created skills.** Run a security scan on each skill a user creates or uploads before it can be used. Skills that fail the security scan are blocked.
 
@@ -1871,12 +1923,12 @@ booleanSince 1.37937.0
 
 > [accordion] More detail
 >
-> Turning it back on restores those marketplaces. Off also stops plugins kept in skills folders, with their hooks and servers, and /plugin-authoring.
+> Turning it back on restores those marketplaces. Off also stops plugins in skills folders, with their hooks and servers, and /plugin-authoring.
 >
 > * It does not limit Claude Code in a terminal.
-> * Claude Code's own managed settings win by default. Restrict marketplaces in those settings as well.
+> * Claude Code managed settings usually win without `parentSettingsBehavior: merge`. Restrict marketplaces in those settings too.
 >
-> Applies only while the app runs in third-party mode. If users could otherwise sign in to Claude.ai on the device, also set `deploymentMode` to `3p`, or `disableDeploymentModeChooser`.
+> Applies only while the app runs in third-party mode. A user who chooses Claude.ai at sign-in can leave that mode. To prevent that, see `deploymentMode`.
 
 ***
 
@@ -1890,7 +1942,7 @@ booleanSince 1.37937.0
 >
 > Plugins that are already installed, or placed on disk outside the app, are not removed or blocked.
 >
-> Applies only while the app runs in third-party mode. If users could otherwise sign in to Claude.ai on the device, also set `deploymentMode` to `3p`, or `disableDeploymentModeChooser`.
+> Applies only while the app runs in third-party mode. A user who chooses Claude.ai at sign-in can leave that mode. To prevent that, see `deploymentMode`.
 
 ***
 
@@ -1898,7 +1950,7 @@ booleanSince 1.37937.0
 
 booleanSince 2.110.0
 
-**Allow scheduled tasks.** Allow scheduled tasks in Cowork and Code. When off, scheduling is hidden, existing tasks stop running and Claude cannot create new ones.
+**Allow scheduled tasks.** Allow scheduled tasks in Cowork and Code. When off, scheduled tasks stop running, and neither users nor Claude can create new ones.
 
 > [accordion] More detail
 >
@@ -2009,13 +2061,13 @@ object: name → valueSince 1.8089.0
 
 > [accordion] More detail
 >
-> Entries use the same tool names and rules as `disabledBuiltinTools`, with the same limits. Command rules are not a security boundary, and `Bash(…)` rules do not cover `PowerShell`.
+> Entries use the tool names, rules, and limits of `disabledBuiltinTools`.
 >
-> `ask` also turns off the user's saved “always allow” choices for that tool. A scheduled task in Cowork waits at the prompt.
+> `ask` also turns off each user's saved “always allow” choices for that tool. A scheduled Cowork task waits at the prompt.
 >
-> **Rules such as `Bash(curl *)`:** Claude Code's own managed settings win by default. A tool name such as `Bash` still applies. Update all devices first: an older version drops these rules, so the tool runs without a prompt.
+> With `ask` on `Write` and `Edit` alone, Claude's shell commands can change files without a prompt. To cover those commands, set `Bash` to `ask`.
 >
-> An unusable entry is dropped and recorded as a configuration error.
+> **Rules such as `Bash(curl *)`:** Claude Code managed settings usually win without `parentSettingsBehavior: merge`. A tool name such as `Bash` still applies. Update all devices first: an older version drops these rules, so the tool runs without a prompt.
 
 ***
 
@@ -2068,8 +2120,6 @@ Since 1.19367.0
 > MDM profile only. Only a machine-wide `false` (`HKLM`) allows WSL sessions on a device with any managed configuration.
 >
 > Under `allowedWorkspaceFolders`, a WSL session needs bubblewrap and socat in the distro, and its shell commands can read the Windows drives under `/mnt`. Claude Code's server-managed settings, among others, can remove its sandbox and `blockReadsOutsideWorkingDirectories`: see the Path help of `allowedWorkspaceFolders`.
->
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
 
 ***
 
@@ -2089,8 +2139,6 @@ booleanSince 2.7032.0
 > * **Not used:** for sessions on a Windows device, in WSL, in Cowork, and for the connection test and title generation.
 >
 > To stop users bypassing the launcher, set this key in your MDM profile, with `disableDeploymentModeChooser` if that profile sets more than app-behavior keys.
->
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
 
 ***
 
@@ -2269,7 +2317,7 @@ Since 5.11492.0
 
 > [accordion] More detail
 >
-> Entries use the `coworkEgressAllowedHosts` format: `host`, `host:port`, or `*.example.com` for its subdomains only. An IPv6 address goes in brackets, such as `[2001:db8::5]`, and a single-label name such as `intranet` is matched exactly. A bare `*` admits every site, as before this setting. A listed site, such as a TLS-inspecting proxy, gets the first matching certificate without asking. Other sites get none from these panes, which also make no background requests to a host you declared unless an entry names it. The app’s own windows and connections are unaffected. Only machine-wide device management can set it: a value from per-user Windows policy or the local configuration file is shown but not applied. A change applies at the next start.
+> Entries use the `coworkEgressAllowedHosts` format: `host`, `host:port`, or `*.example.com` for its subdomains only. An IPv6 address goes in brackets, such as `[2001:db8::5]`, and a single-label name such as `intranet` is matched exactly. A bare `*` admits every site. A listed site gets the first matching certificate without asking. If a TLS-inspecting proxy asks for a certificate in a site’s place, list that site, not the proxy. Unlisted sites get none from these panes, which also make no background requests to a host you declared unless an entry names it. Only machine-wide device management can set it: a value from per-user Windows policy or the local configuration file is shown but not applied. A change applies at the next start.
 
 ***
 
@@ -2289,7 +2337,7 @@ objectSince 1.10628.0
 >
 > > [accordion] More detail
 > >
-> > The user confirms another device’s export is their own. Memory and some app preferences apply at once. Tasks, plugins, and skills arrive turned off. Local MCP servers start when the user adds them in a dialog. Each needs its setting on: `scheduledTasksEnabled`, `userPluginUploadsEnabled`, `skillCreationEnabled`, `isLocalDevMcpEnabled`.
+> > The user confirms another device’s export is their own. Memory and some app preferences apply at once. Designs and slide decks come where users can list and open them, unless their own setting is off. Tasks, plugins, and skills arrive turned off. Local MCP servers start when the user adds them in a dialog. Each needs its setting on: `scheduledTasksEnabled`, `userPluginUploadsEnabled`, `skillCreationEnabled`, `isLocalDevMcpEnabled`.
 >
 > **allowedOrganizationUuids** `string[]`
 >
@@ -2324,7 +2372,7 @@ objectSince 1.10628.0
 >
 > > [accordion] More detail
 > >
-> > The zip can contain sessions, projects and their files, memory, scheduled tasks, saved skills, uploaded plugins, some app preferences, and local MCP server commands. Passwords or API keys in them are included. Treat it as sensitive data.
+> > The zip can contain sessions, projects and their files, memory, scheduled tasks, saved skills, and uploaded plugins. It can also contain designs and slide decks, some app preferences, and local MCP server commands. Passwords or API keys in them are included. Treat it as sensitive data.
 > >
 > > This setting does not cover the `/export` command.
 >
@@ -2410,13 +2458,13 @@ object\[]Since 1.2581.0
 
 > [accordion] More detail
 >
-> Values of an entry's `toolPolicy`, per tool name:
+> An entry's `toolPolicy` by tool name its server lists:
 >
 > * `allow`: pre-approves the tool, except in Code and for built-in connector tools that send or cannot be undone. In Automatically approve, the safety check still judges each call.
 > * `ask`: every call needs approval, with no option to always allow. A scheduled Cowork task waits at the prompt.
-> * `blocked`: the tool is removed from the session.
+> * `blocked`: removes the tool from the session.
 >
-> A name can contain `*`, as in `read_*`. When several wildcards match, the strictest applies. An exact name normally takes priority over a wildcard. To block by default, use `"*": "blocked"` plus exact `allow` entries. On a plugin server that Claude Code runs, the stricter value applies.
+> A name can contain `*`, as in `read_*`. If names overlap, Claude's calls normally follow the strictest: a wildcard `ask` takes priority over an exact `allow`. To block by default, use `"*": "blocked"`. Exact `allow` names stay allowed, except on a plugin server that Claude Code runs.
 
 > [accordion] Child attributes
 >
@@ -2717,7 +2765,7 @@ object\[]Since 1.2581.0
 > > > >
 > > > > > [accordion] More detail
 > > > > >
-> > > > > For a GCC High or DoD tenant, leave this unset and set `authorizationServer` to `https://login.microsoftonline.us/<tenant-id>/v2.0`.
+> > > > > For a GCC High or DoD tenant, leave this unset and set `authorizationServer` to `["https://login.microsoftonline.us/<tenant-id>/v2.0"]`.
 > > > >
 > > > > **oauth.authFlow** `enum`
 > > > >
@@ -2740,17 +2788,21 @@ object\[]Since 1.2581.0
 > > > >
 > > > > **oauth.appendOfflineAccess** `boolean`
 > > > >
-> > > > Adds offline\_access to the authorize request so the IdP returns a refresh token for silent renewal.
+> > > > Requests offline\_access (for a refresh token) even where the app cannot see that your IdP supports it. Leave unset for Google.
 > > > >
 > > > > > [accordion] More detail
 > > > > >
-> > > > > Leave off if `scope` already includes `offline_access` or the server rejects it.
+> > > > > Usually leave this unset: browser sign-in adds `offline_access` when your identity provider lists it in `scopes_supported`. **Off** does not stop that. Off only stops the app asking Google for a refresh token.
 > > > > >
-> > > > > If you set `authorizationUrl` and `tokenUrl`, this switch does not work on its own. Add `offline_access` to `scope` instead.
+> > > > > **On** also adds it when it is not listed. With `authorizationUrl` and `tokenUrl` the app reads no such list: use On if your provider accepts that scope.
+> > > > >
+> > > > > If neither `scope` nor the MCP server names a scope, the app adds nothing, so set `scope`.
 > > > >
 > > > > **oauth.omitResource** `boolean`
 > > > >
 > > > > Sends no OAuth resource parameter. Use only if your identity provider rejects it. Requires Client ID, Scope and one sign-in server.
+> > > >
+> > > > [Guide for this setting](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#omit-the-resource-parameter)
 > > > >
 > > > > > [accordion] More detail
 > > > > >
@@ -2889,6 +2941,23 @@ object\[]Since 1.2581.0
 > > > * This is a starting point, not a restriction: each user can turn the connector on. To withhold a connector, remove it or block its tools with `toolPolicy`.
 > > > * Adding `off` to a connector already in use turns it off for all users who have not switched it on themselves, scheduled tasks included.
 > > > * This setting does not apply to a plugin's server that matches this entry.
+> >
+> > **replacesBuiltinTools** `object`
+> >
+> > Makes Claude’s web fetch get every page through a tool of this server. Set it on one server only, or web fetch turns off.
+> >
+> > > [accordion] More detail
+> > >
+> > > * Also list `WebFetch` in `disabledBuiltinTools` for older versions, for Claude Code outside the app, and for groups without this server.
+> > > * The server decides what it reaches: `coworkEgressAllowedHosts` and the sandbox do not limit it.
+> > > * Write rules and hooks on `WebFetch`. Beside a `domain:` deny or ask rule, the tool must return `destination_url` in its structured content.
+> > > * Web fetch stops for anyone given this server who has it turned off.
+> >
+> > > [accordion] Child attributes (1)
+> > >
+> > > **replacesBuiltinTools.WebFetch** `string`
+> > >
+> > > Name of the tool that returns a page as text. It gets the page’s URL in an argument named url. Unset keeps Claude Desktop’s own fetch.
 >
 > > [tab] stdio
 > >
@@ -3004,6 +3073,23 @@ object\[]Since 1.2581.0
 > > > [accordion] More detail
 > > >
 > > > A PNG of 48 by 48 pixels or smaller works well. Keep icons small: Windows Group Policy holds the whole `managedMcpServers` list in one value of at most 65,535 characters.
+> >
+> > **replacesBuiltinTools** `object`
+> >
+> > Makes Claude’s web fetch get every page through a tool of this server. Set it on one server only, or web fetch turns off.
+> >
+> > > [accordion] More detail
+> > >
+> > > * Also list `WebFetch` in `disabledBuiltinTools` for older versions, for Claude Code outside the app, and for groups without this server.
+> > > * The server decides what it reaches: `coworkEgressAllowedHosts` and the sandbox do not limit it.
+> > > * Write rules and hooks on `WebFetch`. Beside a `domain:` deny or ask rule, the tool must return `destination_url` in its structured content.
+> > > * Web fetch stops for anyone given this server who has it turned off.
+> >
+> > > [accordion] Child attributes (1)
+> > >
+> > > **replacesBuiltinTools.WebFetch** `string`
+> > >
+> > > Name of the tool that returns a page as text. It gets the page’s URL in an argument named url. Unset keeps Claude Desktop’s own fetch.
 >
 > > [tab] policy-only
 > >
@@ -3061,13 +3147,13 @@ booleanDefault: trueSince 1.2581.0
 
 > [accordion] More detail
 >
-> On third-party deployments, `false` covers `.mcpb` bundles and plugins from every marketplace, your organization's included. In Code there, it also stops a user's or a project's own local MCP servers. Plugins in the org-plugins directory on the device are not affected.
+> On third-party deployments, `false` covers `.mcpb` bundles and plugins from any marketplace, your organization's too. In Code there, it also stops a user's or project's own local MCP servers. Plugins in the device's org-plugins directory are exempt.
 >
 > Other plugin code, such as hooks and language servers, is not covered.
 >
-> A `false` from an MDM profile limits local `managedMcpServers` entries to those in that same profile, exactly as written there.
+> A `false` from an MDM profile limits local `managedMcpServers` entries to those in that profile, exactly as written.
 >
-> Claude Code's own managed settings win by default.
+> Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 ***
 
@@ -3083,7 +3169,7 @@ object\[]Since 2.2553.0
 > * **Once set:** no entry allows a plugin's local (`stdio`) server, and servers that a user or a project configures for Claude Code are not connected.
 > * **`policy-only`:** a `managedMcpServers` entry with that `transport` does not allow its server. List the server's own URL here too.
 >
-> Claude Code's own managed settings win by default.
+> Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 > [accordion] Child attributes (1)
 >
@@ -3101,13 +3187,13 @@ object\[]Since 2.16120.0
 
 > [accordion] More detail
 >
-> An entry matches an address, not a server. The same server under another host name or IP address, or behind a plugin's local server, is not matched. To keep a plugin's servers out whatever address they use, set `allowedPluginMcpServers`.
+> An entry matches an address, not a server. The same server under another host name or IP, or behind a plugin's local server, is not matched. To keep plugin servers out at any address, set `allowedPluginMcpServers`.
 >
 > * **Entries:** `{"serverUrl": "https://*.example.com/*"}`. This example does not match `http://`, `wss://` or `example.com` itself. A pattern with no scheme matches nothing.
-> * **Not affected:** `managedMcpServers` and servers from the org-plugins directory on the device.
-> * **Any other form**, such as `serverName`, is reported and blocks every plugin's remote server.
+> * **Not affected:** `managedMcpServers` and servers from the device's org-plugins directory.
+> * **Other forms**, such as `serverName`, are reported and block all remote plugin servers.
 >
-> Claude Code's own managed settings win by default.
+> Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 > [accordion] Child attributes (1)
 >
@@ -3232,7 +3318,7 @@ booleanDefault: falseSince 1.2581.0
 > * text you set for display
 > * a one-way digest of a session ID
 >
-> Leave this off unless your policy requires zero outbound telemetry.
+> The app sends no memory dumps. With this on, it only logs crashes.
 
 ***
 
@@ -3248,7 +3334,7 @@ booleanDefault: falseSince 1.2581.0
 >
 > The product-usage analytics come from the app and from Claude Code. Turning this on also stops Claude Code's error reports, its plugin auto-updates unless its settings allow them, and other nonessential requests to Anthropic.
 >
-> Applies only while the app runs in third-party mode. If users could otherwise sign in to Claude.ai on the device, also set `deploymentMode` to `3p`, or `disableDeploymentModeChooser`.
+> Applies only while the app runs in third-party mode. A user who chooses Claude.ai at sign-in can leave that mode. To prevent that, see `deploymentMode`.
 
 ***
 
@@ -3265,7 +3351,7 @@ booleanDefault: falseSince 1.2581.0
 > * Artifacts still render locally.
 > * Excel files in the Code tab preview only through Claude’s workspace (the local VM).
 > * Spellcheck underlines are off on Linux.
-> * The Code tab’s pull request bar stops updating or adding GitLab merge requests and Gerrit changes. GitHub pull requests still show. Claude Code may still check GitLab or Gerrit with your command-line sign-ins unless Block nonessential telemetry is on.
+> * The Code tab’s pull request bar stops updating or adding GitLab merge requests and Gerrit changes. GitHub pull requests still show. Claude Code may still check GitLab or Gerrit unless Block nonessential telemetry is on.
 >
 > Windows still downloads a dictionary for a language it cannot check natively. This key does not stop that download.
 
@@ -3441,7 +3527,7 @@ booleanDefault: falseSince 1.2581.0
 >
 > On Windows the notice covers installs from the MSIX package, not the Microsoft Store version or the .exe installer. The switch to the newer version may end the Cowork tasks of other users signed in on that device.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -3459,8 +3545,6 @@ booleanSince 3.6556.1
 > * **macOS:** outside third-party deployments, if the keychain is locked and the device is locked or idle, Claude closes instead of restarting.
 > * **Windows:** Claude may not reopen, and other signed-in users' Cowork tasks may end.
 > * If it stays closed, scheduled tasks and background work stop until a user opens it.
->
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
 
 ***
 
@@ -3479,7 +3563,7 @@ integerRange: 1–72Since 3.6556.1
 > * The restart waits while Claude is mid-task on the device.
 > * On macOS with no number set, it also waits up to 72 hours while the keychain is locked.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -3498,7 +3582,7 @@ integerRange: 1–72Since 1.2581.0
 >
 > An update usually installs sooner, after 10 minutes with no window in use or task running.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -3513,8 +3597,6 @@ booleanDefault: falseSince 1.26832.0
 > The installer still downloads from `downloads.claude.ai`, so keep that host open.
 >
 > If an MDM profile sets `bootstrapUrl` to a `config.claude.com` URL and leaves `bootstrapEnabled` on, the app reads the feed from `releases.claude.com` whatever this key says. Turn this key on anyway: an older version reads the feed there only when the key is on.
->
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
 
 ***
 
@@ -3535,7 +3617,7 @@ One of: `stable` (default), `staggered`
 > * Users who sign in to Claude.ai follow `stable`, unless their organization manages Claude Desktop from the Admin Console.
 > * No effect on Linux or Microsoft Store installs.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -3553,7 +3635,7 @@ integerDefault: 24Range: 0–336Since 1.40609.0
 >
 > When an MDM profile that sets more than app-behavior keys first reaches a running app, the restart dialog can show with no countdown.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -3567,7 +3649,7 @@ integerDefault: 10Range: 2–30Since 1.46388.1
 >
 > A change that needs a restart starts the `relaunchEnforcementHours` countdown.
 >
-> If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for one is ignored. Put all you use there.
+> In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
 ***
 
@@ -3609,12 +3691,12 @@ integerRange: 1–3,650Since 1.52386.0
 >
 > * a session while it is running or open on screen
 > * another account's sessions, until that account signs in
-> * Code sessions on an SSH host or in WSL
+> * SSH and WSL Code sessions, unless a separate setting adds them
 > * Cowork background tasks that the sidebar does not list
 > * a Cowork task's artifacts
 > * Claude Code's prompt history, plans and shell snapshots
 >
-> A value that cannot be read as a whole number of days deletes nothing.
+> A value that cannot be read deletes nothing.
 >
 > To keep some people's idle sessions, set all three periods to 3650 days in the configuration that sets their periods.
 
@@ -3634,12 +3716,12 @@ integerRange: 1–3,650Since 1.52386.0
 >
 > * a session while it is running or open on screen
 > * another account's sessions, until that account signs in
-> * Code sessions on an SSH host or in WSL
+> * SSH and WSL Code sessions, unless a separate setting adds them
 > * Cowork background tasks that the sidebar does not list
 > * a Cowork task's artifacts
 > * Claude Code's prompt history, plans and shell snapshots
 >
-> A value that cannot be read as a whole number of days deletes nothing.
+> A value that cannot be read deletes nothing.
 >
 > To keep some people's idle sessions, set all three periods to 3650 days in the configuration that sets their periods.
 
@@ -3659,14 +3741,30 @@ integerRange: 1–3,650Since 1.52386.0
 >
 > * a session while it is running or open on screen
 > * another account's sessions, until that account signs in
-> * Code sessions on an SSH host or in WSL
+> * SSH and WSL Code sessions, unless a separate setting adds them
 > * Cowork background tasks that the sidebar does not list
 > * a Cowork task's artifacts
 > * Claude Code's prompt history, plans and shell snapshots
 >
-> A value that cannot be read as a whole number of days deletes nothing.
+> A value that cannot be read deletes nothing.
 >
 > To keep some people's idle sessions, set all three periods to 3650 days in the configuration that sets their periods.
+
+***
+
+#### `codeSessionRetentionIncludeSshAndWsl`
+
+booleanSince 18.19841.0
+
+**Delete idle SSH and WSL Code sessions.** Permanently delete SSH and WSL Code sessions idle for the Code retention period plus 7 days. May end idle Claude Code on SSH hosts.
+
+> [accordion] More detail
+>
+> Needs `codeSessionRetentionDays` set.
+>
+> * Expired sessions go at once. Host and WSL files stay, transcripts too. If the host has none, the conversation is gone.
+> * On a connected host, the app first ends idle Claude Code, as far as it can tell, with work it cannot see.
+> * Known work (background commands, queued messages) or being unable to end it delays this, usually to the period plus 37 days. Then it is stopped or lost. Claude Code may still run.
 
 ***
 
@@ -4066,7 +4164,7 @@ object\[]Since 1.8089.0
 >
 > * If a `managedMcpServers` entry is for the same server (same URL, otherwise same name), the entry here is ignored. Put the locks in that entry's `toolPolicy`. On an operating system where that local (`stdio`) entry has no `command`, the entry here applies.
 > * Update all devices first: an older version ignores this list and enforces no locks.
-> * Claude Code's own managed settings win by default.
+> * Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 > [accordion] Child attributes (2)
 >
@@ -4154,6 +4252,10 @@ Since 1.10628.0
 >
 > HTTPS issuer with OIDC discovery. Set this, or set the authorization and token URLs instead.
 >
+> > [accordion] More detail
+> >
+> > Enter your identity provider's discovery URL without `/.well-known/openid-configuration`. End it with a slash if the `issuer` value in the discovery document ends with a slash.
+>
 > **authorizationUrl** `string`
 >
 > HTTPS authorization endpoint. Used with the token URL when no issuer is set.
@@ -4169,6 +4271,10 @@ Since 1.10628.0
 > **redirectPort** `integer`
 >
 > Fixed loopback port for the sign-in redirect. Leave unset to use a free port each time.
+>
+> > [accordion] More detail
+> >
+> > Leave unset for Entra ID, which accepts any loopback port. Set it for an identity provider that requires an exact port match, such as Okta. Register `http://127.0.0.1:<port>/callback` there, or `http://localhost:<port>/callback` if `redirectHost` is `localhost`.
 >
 > **redirectHost** `enum`
 >
@@ -4341,7 +4447,7 @@ These profiles are examples, not built-in presets. Adjust them for your environm
 
 ### Tool permissions for managed MCP servers
 
-Each [`managedMcpServers`](#managedmcpservers) entry can carry a `toolPolicy` that sets the approval state per tool:
+Each [`managedMcpServers`](#managedmcpservers) entry can carry a `toolPolicy` that sets the approval state per tool, by the tool's name as the server lists it. In Claude Desktop 18.19841.0 or later, while a server is connected, the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation.md#troubleshooting) lists each name in the server's `toolPolicy` that matches none of the server's tools. The report doesn't check an entry whose `transport` is `policy-only`. A `toolPolicy` takes these values:
 
 * `"allow"`: in Cowork sessions, the tool runs without an approval prompt, except that a built-in server's [irreversible actions](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#how-built-in-servers-behave) stay at the `"ask"` setting or a stricter one. In local Code sessions and Code sessions on an SSH host, `"allow"` doesn't pre-approve the tool, so the user can see an approval prompt for it. For a server that a plugin provides, see [Set tool permissions for a plugin server](https://claude.com/docs/third-party/claude-desktop/extensions.md#set-tool-permissions-for-a-plugin-server).
 * `"ask"`: every call that Claude makes needs approval; the prompt offers no approval that lasts for the session or longer. A plugin's [hook](https://claude.com/docs/third-party/claude-desktop/extensions.md#plugin-hooks) can answer the approval prompt in the user's place. To run only the hooks that your Claude Code managed settings provide, see [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/extensions.md#turn-off-user-hooks).

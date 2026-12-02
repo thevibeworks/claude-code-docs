@@ -185,7 +185,7 @@ If your roles have fixed names, such as `anthropic-efs-ingest`, restore that sam
 
 <Where bucket="gcs" label="Google Cloud Storage">
 
-See [If your Cloud Storage bucket stops working](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-if-your-bucket-stops-working).
+See [If your Cloud Storage bucket stops working](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-if-your-bucket-stops-working).<Where method="api" label="Admin API"> To get your bucket’s status, see [Check your bucket’s status](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-check).</Where>
 
 </Where>
 
@@ -691,6 +691,8 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
   </Accordion>
 
   <Accordion title="The activate request returns failed checks">
+    <Where bucket="s3" label="Amazon S3">
+
     If a check fails, the request returns a 400 error with `error.details.error_code` set to `storage_verification_failed`. `error.details.failed_checks` lists each problem as an object with `check`, `role`, and `message`. Fix each problem that `failed_checks` lists and call activate again. The `already_registered` check has its own fix, later in this item.
 
     If the first `message` starts with “Anthropic could not assume the verify role”, check the following in order:
@@ -707,7 +709,21 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
 
     [The attach request](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach) can fail with the `already_registered` check too. If the check fails for `safeguards_storage`, the fix is the same. If the check fails for `transcripts_storage`, contact your Anthropic account team. If your roles have fixed names, an `already_registered` failure at attach can also mean that another organization has used this AWS account.
 
+    If Anthropic refuses your bucket’s AWS account ID, bucket name, or region, the activate request returns a 400 error with no `error.details.error_code`. Its `message` says what to do.
+
     If the activate request or [the attach request](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach) returns a 503 error with no `error.details.error_code`, Anthropic couldn’t run its check, so try again in a few minutes. If it keeps happening, tell your Anthropic account team.
+
+    </Where>
+
+    <Where bucket="gcs" label="Google Cloud Storage">
+
+    If a check fails, the request returns a 400 error with `error.details.error_code` set to `storage_verification_failed`. Do what each `message` in `error.details.failed_checks` says. If you apply again, wait 10 minutes. Then, send the request again. If a `message` says to create new External Storage, activate the new one instead. For common failures, see [If an apply or Test setup fails](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#if-an-apply-fails) and [Update a bucket from an earlier setup file](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#update-a-bucket).
+
+    If Anthropic refuses your bucket’s region, project number, or bucket name, the request returns a 400 error with no `error.details.error_code`. Its `message` says what to do.
+
+    If the request returns a 503 error with no `error.details.error_code`, Anthropic couldn’t run its check, so try again in a few minutes. If it keeps happening, tell your Anthropic account team.
+
+    </Where>
   </Accordion>
 
   <Accordion title="The attach request returns an error about Anthropic’s approval">
@@ -726,7 +742,7 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
   <Accordion title="The attach request refuses your bucket in transcripts_storage">
     The request returns a 400 error. A failed check changes nothing, so a `safeguards_storage` in the same request isn’t attached either. What to do depends on the error:
 
-    * If `error.details.error_code` is `storage_verification_failed` and `error.details.failed_checks` holds one object whose `check` is `transcripts_support`, sending the request again doesn’t help. The object’s `message` says why. [Troubleshooting for customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting) says what to do.
+    * If `error.details.error_code` is `storage_verification_failed` and `error.details.failed_checks` holds one object whose `check` is `transcripts_support`, <Where bucket="s3" label="Amazon S3">sending the request again doesn’t help. The object’s `message` says why. [Troubleshooting for customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting) says what to do.</Where> <Where bucket="gcs" label="Google Cloud Storage">do what the object’s `message` says, then send the request again.</Where>
     * If `check` is `already_registered`, or the error says that storage can’t be attached for transcripts yet, contact your Anthropic account team.
     * For any other check, fix what its `message` says and send the request again.
 
@@ -734,6 +750,8 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
   </Accordion>
 
   <Accordion title="Your bucket’s default encryption key changed">
+    <Where bucket="s3" label="Amazon S3">
+
     If your bucket’s default encryption key changed after you activated the bucket and no workspace uses the bucket yet, Anthropic refuses the attach, because it checks the bucket again at that point. To use another key with IAM roles you created with your own tooling, follow these steps:
 
     1. Delete this External Storage.
@@ -743,6 +761,18 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
     5. Register your bucket again and activate it.
 
     Anthropic’s CloudFormation template and Terraform file set the roles up for one key and have no supported way to use another. For a setup with fixed role names, such as `anthropic-efs-ingest`, don’t register the same bucket again. Create a new bucket with the file from [Get your setup file](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage?method=api#get-the-setup-file).
+
+    </Where>
+
+    <Where bucket="gcs" label="Google Cloud Storage">
+
+    The setup file sets your bucket’s default key, so don’t change it. Each time you attach your bucket to a workspace, Anthropic checks that the default key is the one the bucket had when you activated it. If it isn’t, the attach request returns a 400 error with `error.details.error_code` set to `storage_verification_failed` and an `encryption` check in `error.details.failed_checks`.
+
+    To set the key back, apply again from the same folder with the same values. Check that the plan destroys nothing. Then, send the attach request again. Objects written under the other key stay encrypted with it, so keep that key enabled.
+
+    If you can’t set the key back or you want to use another key, contact your Anthropic account team. Do this before you register a new bucket with a new name and apply a new setup file from a new empty folder.
+
+    </Where>
   </Accordion>
 
   <Accordion title="Only some of a workspace request’s changes were saved">

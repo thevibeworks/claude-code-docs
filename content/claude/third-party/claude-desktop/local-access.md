@@ -16,7 +16,7 @@ Set [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-deskt
 | - | - |
 | Unset | Unrestricted. Users can attach any folder they have OS-level access to, matching standard Claude Desktop. |
 | `["~/Documents/Claude", "/Volumes/Shared/Projects"]` | Users may attach only folders **inside** one of the listed roots. |
-| `[]` | No folders may be attached. The agent can still create files in its own sandbox scratch space, but cannot read or write the user's filesystem. |
+| `[]` | No folders may be attached, and Code sessions don't start. The agent can still create files in its own sandbox scratch space and work with the files that Claude Desktop keeps for the user, such as skills, live artifacts, and memory notes. The agent cannot read or write the rest of the user's filesystem. |
 
 A leading `~` expands to the user's home directory, so a single profile can express per-user roots like `~/Documents/Claude` across the fleet. A path may also reference one of a fixed set of environment-variable tokens, such as `%OneDrive%` or `%USERNAME%`, listed in the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#allowedworkspacefolders). An entry that references any other `%VAR%`, or a variable that is unset on the device, adds no folder.
 
@@ -54,6 +54,14 @@ What the agent can do on the network drive depends on whether the drive was mapp
 * **Mapped later, or unreachable at sandbox start:** file tools still work, but shell commands cannot reach the drive. Copy the relevant files to a local folder before running a script or build against them.
 
 The sandbox can stay running between sessions. A drive the user maps while the sandbox is already up falls into the second case until the sandbox next restarts. For an attached folder below a DFS link, file tools still work but shell commands can't reach the folder, even if the drive was mapped before the sandbox started. Copy the relevant files to a local folder before running a script or build against them.
+
+> [!WARNING]
+>
+> In Cowork, tell users not to attach a network folder that Windows keeps available offline through Offline Files, such as a redirected Documents folder. In that kind of folder, a shell command that the agent runs to rename or save a file can instead delete the file from both the user's computer and the file server. The command can delete the file even if the user never approved deleting files.
+>
+> Have users work in a folder on the computer's `C:` drive and copy the results to the network folder themselves. To keep users from attaching any network folder, list only local folders in [`allowedWorkspaceFolders`](#workspace-folder-allowlist).
+>
+> If a file goes missing during a Cowork session, look in the same folder for a file whose name starts with a dot and ends in `.tmp`. That file can hold the missing file's earlier contents, and the user can rename it to the original name to restore them. Some file servers hide files whose names start with a dot, so if no such file shows, turn on **Hidden items** under **View** in File Explorer.
 
 The agent cannot attach a network-drive path on its own; only the user can, through the folder picker. This is a security boundary.
 

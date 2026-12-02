@@ -31,15 +31,15 @@ A component marked "Ignored" is skipped on that surface, and a component marked 
 | :- | :- | :- | :- | :- |
 | Skills (`skills/<name>/SKILL.md`) | Loads | Loads | Loads | [Create custom skills](https://claude.com/docs/skills/how-to.md) |
 | Commands (`commands/*.md`) | Loads as a skill; Claude applies it when it fits | Loads; you run it by typing `/plugin-name:command` | Loads | |
-| Agents (`agents/*.md`) | Ignored | Loads | Loads | |
-| Hooks (`hooks/hooks.json`) | Ignored | Loads | Loads | [Hooks](https://code.claude.com/docs/en/plugins/components#hooks) in the Claude Code docs |
+| Agents (`agents/*.md`) | Ignored, except in a conversation with the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) | Loads | Loads | |
+| Hooks (`hooks/hooks.json`) | Ignored, except in a conversation with the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) | Loads | Loads | [Hooks](https://code.claude.com/docs/en/plugins/components#hooks) in the Claude Code docs |
 | Remote MCP server, `http` or `sse` with a fixed URL | Listed on the plugin's **Connectors** tab; works once you add or connect it there | Loads; connect it from the plugin's **Connectors** tab | Loads | [Bundle a connector with its skill](https://claude.com/docs/plugins/build.md#bundle-an-mcp-connector-with-its-skill) |
 | Local MCP server, a command the app starts, including `.mcpb` bundles | Ignored | Loads when the Cowork session runs on your computer | Loads | On the web, the plugin's **Connectors** tab marks it **Runs in each session** |
 | MCP server that references `${user_config.*}` values | Ignored when the URL contains the reference | Ignored when a referenced option has no default; Cowork doesn't prompt for values | Loads; prompts you for the values | [User configuration](https://code.claude.com/docs/en/plugins/components#user-configuration) |
 | Executables in a top-level `bin/` directory | Can't be installed | Can't be installed | Loads | |
 | LSP servers, output styles, themes, `settings` | Ignored | Ignored | Loads | [Plugin components](https://code.claude.com/docs/en/plugins/components) |
 
-When you submit a plugin to the directory, the portal derives the surfaces it supports from these same rules and shows them to you before you submit. The directory lists a [mod](https://code.claude.com/docs/en/plugins/mods/overview), which is code a plugin names under `modules` in `hooks/hooks.json`, for Claude Code.
+When you submit a plugin to the directory, the portal shows you the surfaces it supports before you submit. The directory lists a [mod](https://code.claude.com/docs/en/plugins/mods/overview), which is code a plugin names under `modules` in `hooks/hooks.json`, for Claude Code.
 
 ## Compare installation, sync, and admin controls
 

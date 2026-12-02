@@ -4,7 +4,7 @@
 
 # Enterprise Managed Auth for connectors
 
-> Support auto-connect in Claude by accepting identity assertions from a customer's identity provider or from Claude, so users skip the OAuth consent step.
+> Let organizations connect their users to your connector automatically. Accept identity assertions from their identity provider or Claude to skip OAuth consent.
 
 > [!NOTE]
 >
@@ -33,9 +33,9 @@ The flow is defined by the [MCP enterprise managed authorization extension](http
 Each customer workspace, meaning the customer's tenant in your product, trusts one or more issuers of identity assertions. Each issuer is one of these kinds:
 
 * **Identity provider-issued**: the customer's identity provider issues and signs the assertion under its own issuer URL, for a user who signed in to Claude through the organization's single sign-on (SSO).
-* **Claude-issued**: Claude issues and signs the assertion under an issuer URL that belongs to the customer's Claude organization. The URL has the form `https://identity.anthropic.com/issuers/<issuer-id>`, where `<issuer-id>` differs for each Claude organization and isn't the organization's ID. Claude-issued assertions are in beta.
+* **Claude-issued**: Claude issues and signs the assertion under an issuer URL that belongs to the customer's Claude organization. The URL has the form `https://identity.anthropic.com/issuers/<issuer-id>`, where `<issuer-id>` differs for each Claude organization and isn't the organization's ID.
 
-Okta is the supported identity provider for identity provider-issued assertions. The token format and the exchange at your token endpoint are the same for both kinds.
+Right now, Claude supports identity provider-issued assertions only from Okta. The token format and the exchange at your token endpoint are the same for both kinds.
 
 ## Prerequisites
 
@@ -94,7 +94,7 @@ grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
 The `client_id` is the client Claude is registered under, which for a Client ID Metadata Document is the document's URL. If that client has a secret or key, require it on this request:
 
 * **Client secret**: accept `client_secret_post`, because Claude sends the secret in the request body.
-* **Signed client assertion**: if you use Claude's Client ID Metadata Document and list `private_key_jwt` in `token_endpoint_auth_methods_supported`, Claude can use the client ID `https://claude.ai/oauth/mcp-oauth-client-metadata/confidential_client`. Accept it as well as the public document's URL, and verify the client assertion with the keys at the `jwks_uri` in the `confidential_client` document.
+* **Signed client assertion**: if you use Claude's Client ID Metadata Document and list `private_key_jwt` in `token_endpoint_auth_methods_supported`, Claude uses the client ID `https://claude.ai/oauth/mcp-oauth-client-metadata/confidential_client`. Accept it as well as the public document's URL, and verify the client assertion with the keys at the `jwks_uri` in the `confidential_client` document.
 
 **3. Return an access token**
 
@@ -118,13 +118,12 @@ This example shows the decoded payload of a Claude-issued assertion:
   "scope": "read write",
   "aud_tenant": "your-tenant-id",
   "iat": 1790000000,
-  "nbf": 1789999985,
   "exp": 1790000045,
   "jti": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 }
 ```
 
-An identity provider can leave out `email` and `nbf`, and set a different lifetime. Either kind of assertion can leave out `scope` and `aud_tenant`. These claims need extra handling:
+An identity provider can leave out `email` and set a different lifetime. Either kind of assertion can leave out `scope` and `aud_tenant`. These claims need extra handling:
 
 * **`aud_tenant`**: your ID for the customer's workspace, for when `iss` alone doesn't identify one. Administrators enter it in Claude for Claude-issued assertions, and otherwise in their identity provider if it has the field. Claude doesn't check the value, so use it only to choose the workspace.
 * **`client_id`**: for identity provider-issued assertions, the customer's identity provider sets this claim, and it must match the client ID that Claude presents to you. Name that client ID in your [setup documentation](#provide-setup-documentation). Adding or removing `private_key_jwt` can change that client ID and stop these sign-ins until administrators update it, so tell them first.
@@ -147,7 +146,7 @@ Then run these checks in order on every token request. Reject a failed **Resourc
 5. **Audience**: `aud` is your authorization server's `issuer`, exactly as published, as a string or as an array with one element.
 6. **Client**: the `client_id` claim equals the `client_id` of this request.
 7. **Subject**: a `sub` claim is present.
-8. **Time**: `exp` hasn't passed, `iat` isn't in the future, and `nbf`, when present, has passed. Allow at most 60 seconds of clock skew.
+8. **Time**: `exp` hasn't passed and `iat` isn't in the future. Allow at most 60 seconds of clock skew.
 9. **Replay**: accept each `jti` from an issuer once, and remember it until `exp` plus your clock skew. Reject the request if `jti` is missing or you can't check it.
 10. **Resource**: if the request has a `resource` parameter ([RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)), the whole value matches the `resource` that one of your MCP servers publishes, staging included, ignoring a trailing slash, host letter case, and a default port. Issue the token for that server only. A request without `resource` passes this check.
 
@@ -197,7 +196,7 @@ After your server meets the [authorization server requirements](#authorization-s
 3. **A consent screen**: name the workspace, say what approval turns on, and let only the workspace's administrators approve.
 4. **Your issuer in the redirect**: include `iss` ([RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)), set to your metadata's `issuer`, in every redirect back to Claude. Set `authorization_response_iss_parameter_supported` to `true` in your metadata.
 5. **One extra token response field**: return `ema_setup_endpoint`, an `https` URL on the same origin as your issuer, token endpoint, or MCP server. Return no refresh token.
-6. **A setup endpoint**: accept a `PUT` with `ema_issuer`, store it as a trusted issuer of the token's workspace, turn on Enterprise Managed Auth, and return your tenant ID as `aud_tenant` if you use one. If you allow one issuer per workspace, replace the current one. Otherwise, add it. Earlier issuers stay trusted until an administrator removes them in your [admin settings](#admin-settings-in-your-product), so say that on the consent screen.
+6. **A setup endpoint**: accept a `PUT` with `ema_issuer`, store it as the only trusted issuer of the token's workspace, turn on Enterprise Managed Auth, and return your tenant ID as `aud_tenant` if you use one. Say on the consent screen that approval replaces any current issuers. If you allow several issuers, administrators add the others in your [admin settings](#admin-settings-in-your-product).
 7. **Checks on every call**: the token carries the scope, the approver administers the workspace, no other customer's workspace has registered the issuer, and the issuer passes your admin settings checks. Accept Claude issuer URLs, which are `https` URLs with the exact host `identity.anthropic.com` and the path `/issuers/<issuer-id>`. If the workspace has single sign-on set up, also accept the issuer URL of the identity provider account that it signs in through. Refuse any other issuer, even when an administrator approved the request.
 
 ### Express admin setup requests
@@ -296,7 +295,7 @@ Check that an assertion from a registered issuer signs the right user in, both w
 * A `resource` that isn't one of your servers
 * A Claude-issued assertion for an address your service hasn't verified, on a domain the workspace hasn't verified
 
-For express admin setup, check that an administrator gets a passing connection test with each kind of issuer, and that every redirect back to Claude carries `iss` as your metadata advertises. If you allow several issuers, check that a second run shows both in your admin settings. Then check that your server refuses:
+For express admin setup, check that an administrator gets a passing connection test with each kind of issuer, and that every redirect back to Claude carries `iss` as your metadata advertises. Check that a run with a different issuer replaces the current ones. Then check that your server refuses:
 
 * The scope, when the approver isn't a workspace administrator
 * The scope, for another client or a redirect URI that doesn't match in full
@@ -315,7 +314,7 @@ Anthropic marks only Verified listings as supporting Enterprise Managed Auth, an
 Then email `mcp-review@anthropic.com` with:
 
 * Your listing's name
-* The kinds of assertion your server accepts
+* Whether your server accepts Claude-issued assertions, identity provider-issued assertions, or both
 * The URL of your setup documentation
 * Whether you support express admin setup
 * Whether your server requires a tenant ID (`aud_tenant`), so that administrators see the **Tenant ID** field

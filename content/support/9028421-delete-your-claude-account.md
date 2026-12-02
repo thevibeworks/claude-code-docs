@@ -30,13 +30,15 @@ For detailed cancellation instructions, including for Claude for iOS and Android
 
 These steps apply to Claude for iOS, listed on the App Store as Claude by Anthropic.
 
-1. Open the Claude app and tap "Settings."
+1. Open the Claude app and open the side menu.
 
-2. Find the **Account** section and tap "Profile."
+2. Tap the gear (or your initials or photo) at the bottom left to open Settings.
 
-3. Tap "Delete account."
+3. Tap “Profile.”
 
-4. Tap "Delete" to confirm.
+4. Tap "Delete account."
+
+5. Tap "Delete" to confirm.
 
 ## Delete your account on Claude for Android
 
@@ -44,13 +46,13 @@ These steps apply to Claude for Android, listed on Google Play as Claude by Anth
 
 1. Open the Claude app and tap the menu button in the upper left corner.
 
-2. Tap your initials in the lower left corner.
+2. Tap the gear (or your initials or photo) at the bottom of the menu.
 
-3. Tap "Profile."
+3. Tap “Profile.”
 
-4. Under **Account Actions**, tap "Delete Account."
+4. Tap “Delete account.”
 
-5. Tap "I Understand" to confirm.
+5. Tap “I understand,” then tap “Delete” to confirm.
 
 ## What happens when you delete your account
 

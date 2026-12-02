@@ -501,16 +501,6 @@ type BetaManagedAgentsModel =
    * @deprecated Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
    */
   | "claude-opus-4-5-20251101"
-  /**
-   * High-performance model for agents and coding
-   * @deprecated Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-   */
-  | "claude-sonnet-4-5"
-  /**
-   * High-performance model for agents and coding
-   * @deprecated Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-   */
-  | "claude-sonnet-4-5-20250929"
   | (string & {});
 
 /** An object that defines additional configuration control over model use */
@@ -824,7 +814,7 @@ interface BetaManagedAgentsWebFetchURLSourceToolReference {
 
 interface BetaMonetaryAmount {
   /** Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied. */
-  amount: string; // pattern: ^(0|[1-9]\d*)$
+  amount: string; // maxLength: 19, pattern: ^(0|[1-9]\d*)$
   /** Uppercase ISO-4217 currency code. `USD` is the only currency currently supported; the accepted set is closed and grows only when a new currency is priced. */
   currency: BetaCurrency;
 }
