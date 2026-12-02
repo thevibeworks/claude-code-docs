@@ -20,7 +20,7 @@ role.
 
 - `project_id: string`
 
-  The project ID (tagged ID, e.g., claude_proj_abc123)
+  The project ID, as the list endpoint returns it (e.g., claude_proj_abc123)
 
 ### Query parameters
 

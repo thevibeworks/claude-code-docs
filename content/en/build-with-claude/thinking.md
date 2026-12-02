@@ -1324,7 +1324,7 @@ Thinking is available on every model and eligible for zero data retention and HI
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Data handling
 

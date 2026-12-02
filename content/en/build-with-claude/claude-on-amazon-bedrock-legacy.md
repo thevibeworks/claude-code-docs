@@ -326,15 +326,29 @@ The following examples show how to generate text from Claude on Bedrock:
 
 <Tabs>
   <Tab title="cURL">
-    <Note>
-      Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK examples in the other tabs handle automatically. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
-    </Note>
+    Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
   </Tab>
 
   <Tab title="CLI">
-    <Note>
-      The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
-    </Note>
+    The [latest version of `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#installation) sends this request to `bedrock-runtime` when you set `ANTHROPIC_BEDROCK_REGION` or pass `--bedrock-region`. It signs the request with credentials from the default AWS credential chain, unless `AWS_BEARER_TOKEN_BEDROCK` is set.
+
+    These settings take precedence over the region and can send the request elsewhere, so leave them unset:
+
+    * `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`
+    * An `ant` profile set with `--profile` or `ANTHROPIC_PROFILE`
+    * [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) variables
+    * Settings for other cloud platforms
+
+    To check, run `ant auth status` with the same region setting, and confirm that the `Bedrock` row is marked `(active)`.
+
+    ```bash
+    ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
+      --model global.anthropic.claude-opus-5-5 \
+      --max-tokens 1024 \
+      --message '{role: user, content: "Hello, world"}'
+    ```
+
+    The CLI sends [API version `2026-10-21`](https://platform.claude.com/docs/en/api/versioning), which the models numbered 4.6 or lower in the [model table](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) don’t support on Amazon Bedrock. To call them, use the SDK version in [Install an SDK for accessing Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#install-an-sdk-for-accessing-bedrock).
   </Tab>
 
   <Tab title="Python">
@@ -558,15 +572,20 @@ To provide a token programmatically:
 
 <Tabs>
   <Tab title="cURL">
-    <Note>
-      This section shows how to configure a bearer token in an SDK client, which also reads the token from the `AWS_BEARER_TOKEN_BEDROCK` environment variable. To make direct HTTP requests with a bearer token, see the [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/).
-    </Note>
+    This section shows how to configure a bearer token in an SDK client, which also reads the token from the `AWS_BEARER_TOKEN_BEDROCK` environment variable. To make direct HTTP requests with a bearer token, see the [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/).
   </Tab>
 
   <Tab title="CLI">
-    <Note>
-      The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
-    </Note>
+    The `ant` CLI reads the token from the `AWS_BEARER_TOKEN_BEDROCK` environment variable. For the settings to leave unset and the models that need the SDK instead, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+
+    ```bash
+    AWS_BEARER_TOKEN_BEDROCK="your-bearer-token" \
+      ANTHROPIC_BEDROCK_REGION=us-west-2 \
+      ant messages create \
+        --model us.anthropic.claude-opus-5-5 \
+        --max-tokens 1024 \
+        --message '{role: user, content: "Hello!"}'
+    ```
   </Tab>
 
   <Tab title="Python">
@@ -837,15 +856,18 @@ The model IDs for Claude Opus 4.6, Sonnet 4.6, and Sonnet 4.5 (deprecated) alrea
 
 <Tabs>
   <Tab title="cURL">
-    <Note>
-      Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK examples in the other tabs handle automatically. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
-    </Note>
+    Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
   </Tab>
 
   <Tab title="CLI">
-    <Note>
-      The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
-    </Note>
+    For the settings to leave unset and the models that need the SDK instead, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+
+    ```bash
+    ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
+      --model global.anthropic.claude-opus-5-5 \
+      --max-tokens 1024 \
+      --message '{role: user, content: "Hello, world"}'
+    ```
   </Tab>
 
   <Tab title="Python">
@@ -988,15 +1010,18 @@ To use regional endpoints, replace the `global.` prefix with a regional prefix s
 
 <Tabs>
   <Tab title="cURL">
-    <Note>
-      Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK examples in the other tabs handle automatically. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
-    </Note>
+    Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
   </Tab>
 
   <Tab title="CLI">
-    <Note>
-      The `ant` CLI does not support Amazon Bedrock. Use one of the SDK examples instead.
-    </Note>
+    For the settings to leave unset and the models that need the SDK instead, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+
+    ```bash
+    ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
+      --model us.anthropic.claude-opus-5-5 \
+      --max-tokens 1024 \
+      --message '{role: user, content: "Hello, world"}'
+    ```
   </Tab>
 
   <Tab title="Python">

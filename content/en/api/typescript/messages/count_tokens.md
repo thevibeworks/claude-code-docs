@@ -100,7 +100,7 @@ interface MessageCountTokensParams {
   cache_control?: CacheControlEphemeral | null;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: OutputConfig;
-  /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
+  /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
   speed?: "standard" | "fast" | null;
   /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices?sdk_languages=typescript#give-claude-a-role). */
   system?: string | Array<TextBlockParam>;
@@ -309,16 +309,6 @@ type Model =
    * @deprecated Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
    */
   | "claude-opus-4-5-20251101"
-  /**
-   * High-performance model for agents and coding
-   * @deprecated Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-   */
-  | "claude-sonnet-4-5"
-  /**
-   * High-performance model for agents and coding
-   * @deprecated Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-   */
-  | "claude-sonnet-4-5-20250929"
   | (string & {});
 
 interface CacheControlEphemeral {

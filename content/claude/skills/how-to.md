@@ -136,6 +136,13 @@ After the frontmatter, the rest of the file is the instructions Claude follows w
 
 Keep your main `SKILL.md` under 500 lines. Move detailed reference material to separate files.
 
+For [Claude Desktop on third-party (3P)](https://claude.com/docs/third-party/claude-desktop/overview.md) and Claude Code, use either of these forms for a dollar amount below the frontmatter in `SKILL.md`:
+
+* **A backslash before the dollar sign, such as `\$5,000`**: both products remove the backslash. Keep the backslash out of the `description`
+* **No dollar sign, such as `USD 5,000`**: Claude's output can then say USD too
+
+Otherwise, both products can treat the `$5` in `$5,000` as an [argument placeholder](https://code.claude.com/docs/en/skills#available-string-substitutions). The `$5` can become a word that someone types after [selecting the skill with `/`](https://claude.com/docs/skills/overview#find-turn-on-and-use-skills) in the app's message box or at the Claude Code prompt.
+
 ### Complete example
 
 ```markdown SKILL.md theme={null}

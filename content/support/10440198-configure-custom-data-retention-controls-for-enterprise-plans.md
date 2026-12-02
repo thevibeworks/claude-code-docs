@@ -48,7 +48,7 @@ When data reaches the end of its retention period:
 
 - **For chats:** All standalone chats (chats not inside a project) will be deleted. Chats inside a project follow the project’s retention period. Moving a chat into a project places it under the project’s retention period; moving a chat out of a project makes it standalone again, and it becomes eligible for deletion under the chat retention period based on its last activity.
 
-- **For projects:** All projects will be deleted, including any chats within those projects.
+- **For projects:** All projects will be deleted, including any chats within those projects. The project retention period also applies to the new version of projects (beta), with some exceptions.
 
 - **For artifacts:** Artifacts are deleted under a retention period that covers artifacts, not with the chat or project they were made in. This includes artifacts Claude creates in chats, with some exceptions. For example, Research reports and artifacts in some older chats are deleted with their chat, along with any link published from them. A retention period that covers artifacts doesn't delete artifacts published with a public link.
 

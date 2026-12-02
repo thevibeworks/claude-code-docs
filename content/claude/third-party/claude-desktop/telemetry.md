@@ -133,9 +133,9 @@ To include content in the export, set `otlpContentCapture` to an array of catego
 
 Your collector doesn't get a [`user_prompt`](https://claude.com/docs/cowork/monitoring#user-prompt-event) event for some messages that people send. On Claude Desktop 5.11492.5 and later, your collector gets the event for more of these messages. Don't rely on content capture alone to keep what people type.
 
-Listing `userPrompts` also captures model responses by default, even if `assistantResponses` isn't listed.
+Listing `userPrompts` also captures model responses by default, even if `assistantResponses` isn't listed. Model responses include the messages that Claude sends in the middle of a Cowork task.
 
-To capture user prompts and redact model response text, set `OTEL_LOG_ASSISTANT_RESPONSES` to `0` in the `env` block of [Claude Code's own managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings), and leave `rawApiBodies` out of `otlpContentCapture`. Each [`assistant_response`](https://claude.com/docs/cowork/monitoring#model-response-event) event still arrives, with `<REDACTED>` in place of the text. Requires Claude Desktop 2.37337.1 or later.
+To capture user prompts and redact model response text, set `OTEL_LOG_ASSISTANT_RESPONSES` to `0` in the `env` block of [Claude Code's own managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings), and leave `rawApiBodies` out of `otlpContentCapture`. Your collector still receives [`assistant_response`](https://claude.com/docs/cowork/monitoring#model-response-event) events, with `<REDACTED>` in place of the text. Requires Claude Desktop 2.37337.1 or later.
 
 Check these points before you deploy the setting:
 
@@ -318,9 +318,7 @@ With [`updateViaUpdatesHost`](https://claude.com/docs/third-party/claude-desktop
 
 | Host | Purpose |
 | - | - |
-| `*.sentry.io` | Crash and error reporting |
-| `*.ingest.us.sentry.io` | Crash and error reporting |
-| `sentry.io` | Crash and error reporting |
+| `claude.ai` | Crash and error reporting |
 | `claude.ai` | Performance timing |
 | `browser-intake-datadoghq.com` | Performance timing |
 | `browser-intake-us3-datadoghq.com` | Performance timing |
@@ -329,6 +327,8 @@ With [`updateViaUpdatesHost`](https://claude.com/docs/third-party/claude-desktop
 | `browser-intake-ap2-datadoghq.com` | Performance timing |
 | `browser-intake-datadoghq.eu` | Performance timing |
 | `browser-intake-ddog-gov.com` | Performance timing |
+
+Claude Desktop 18.19841.0 and later send the app's crash and error reports to `claude.ai`, so blocking the Sentry hosts doesn't stop the reports from these versions. To stop the reports, set [`disableEssentialTelemetry`](https://claude.com/docs/third-party/claude-desktop/configuration#disableessentialtelemetry) to `true`. Earlier versions send the reports to Sentry, at `sentry.io`, `*.sentry.io`, and `*.ingest.us.sentry.io`, so keep those hosts allowed until every device has updated.
 
 ### Non-essential telemetry (`disableNonessentialTelemetry: false`)
 

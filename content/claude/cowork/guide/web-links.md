@@ -43,7 +43,7 @@ When a scheduled task starts on its schedule, Claude can't ask you, even if you'
 
 In some organizations, web fetch isn't available, and Claude fetches no links. An admin can also require a prompt before each fetch. **Allow all for this website** might then cover only the current link.
 
-If your organization deploys Claude Desktop with its own model provider, this page doesn't apply. Your admin's [list of allowed hosts](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) decides which pages Claude can fetch.
+If your organization deploys Claude Desktop with its own model provider, this page doesn't apply. Your admin's [list of allowed hosts](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) decides which pages Claude can fetch. Your admin can instead set up a connector that fetches pages for Claude. That connector, not the list of allowed hosts, then decides which pages Claude can fetch.
 
 ## Related
 

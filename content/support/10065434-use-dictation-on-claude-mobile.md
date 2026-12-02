@@ -54,13 +54,13 @@ Dictation is currently available in these languages:
 
 ## Change your language settings
 
-To change your speech input language:
+To change your dictation language on Claude for iOS or Android:
 
-1. Tap your initials in the upper right corner.
+1. Open the side menu and tap the gear (or your initials or photo) to open Settings.
 
-2. Select “Speech Input Language.”
+2. On Free, Pro, Max, and Ultra plans, tap “Voice and dictation,” then “Language” under Dictation. On Team and Enterprise plans, tap “Voice,” then “Language.”
 
-3. Choose your preferred language from the dropdown.
+3. Choose your preferred language.
 
 ## Data privacy
 

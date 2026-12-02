@@ -6,6 +6,15 @@
 
 > Release notes for Claude Science, including new features, improvements, and bug fixes by version.
 
+**0.1.76**
+
+December 1, 2026
+
+* Windows: this update includes a newer version of the engine that displays the Claude Science window, with security fixes. It downloads once (about 150 MB) while you keep working. Then the window closes and reopens by itself, while Claude keeps working. If you quit Claude Science before the download finishes, it can take a few minutes longer to open the next time
+* In **Settings > Network**, a site that's turned off now stays off even if a wildcard in its group covers it, such as `rest.ensembl.org` under `*.ensembl.org`. Code that Claude runs on your computer, and connectors there that use the site, can't reach it until you turn it back on or allow it when Claude asks. With `*.ncbi.nlm.nih.gov` off, that stops lookups in ClinVar, dbSNP, GEO, and PubChem, among others
+* Fixed several ways that a Python kernel could hang, or end and lose its variables: after you stopped a cell, after very long output or error text, and when a background thread went on printing
+* Bug fixes and reliability improvements
+
 **0.1.75**
 
 November 24, 2026

@@ -80,7 +80,7 @@ Create your custom roles before enabling any features or migrating members. This
 
 2. Click "Add  role."
 
-3. Name the role and enable the appropriate capabilities on the **Capabilities** tab, or choose "All capabilities" or "All generally available" to grant everything at once:
+3. Name the role and enable the appropriate capabilities on the **Capabilities** tab, or choose "All capabilities" or "All generally available" to grant everything at once.
 
 4. On the **Permissions** tab, set admin permissions for the role. See **Step 3**.
 
@@ -128,7 +128,7 @@ The **Permissions** tab also includes **Owner access** (beta), which gives the r
 
 ### Verify enforcement
 
-Verify admin permissions after you’ve migrated members to "Custom" roles (Step 7). See **Step 11: Verify and monitor**.
+Verify admin permissions after you’ve migrated members to "Custom" roles (Step 8). See **Step 11: Verify and monitor**.
 
 ---
 
@@ -166,17 +166,17 @@ Choosing “Always allow,” “Needs approval,” or “Blocked” applies that
 
 ### Set how members connect
 
-The **How members connect** dropdown controls whether the role's members sign in to connectors with their own accounts or connect automatically through your identity provider:
+The **How members connect** dropdown controls whether the role's members sign in to connectors with their own accounts or through auto-connect:
 
 - **Individually:** Members sign in to each connector with their own account.
 
-- **Managed authorization:** Members connect through your identity provider automatically, without signing in themselves.
+- **Auto-connect:** Members connect automatically through the identity source set for each connector, without signing in themselves.
 
-- **Set per connector:** Choose Individually or Managed authorization separately for each connector, instead of one setting for all of them.
+- **Set per connector:** Choose Individually or Auto-connect separately for each connector, instead of one setting for all of them.
 
-If a connector has both **Individually** and **Managed authorization** turned on, Claude tries managed authorization first. If that fails, members can still sign in individually with their own account, so they're not locked out of the connector while an identity provider issue gets resolved.
+If a connector has both **Individually** and **Auto-connect** turned on, Claude tries auto-connect first. If that fails, members can still sign in individually with their own account, so they're not locked out of the connector while an identity provider issue gets resolved.
 
-Choosing **Individually** or **Managed authorization** in the **All connectors** row sets a baseline for every connector at once, including any connector you add later. Use it to set a role’s default, then override individual connectors.
+Choosing **Individually** or **Auto-connect** in the **All connectors** row sets a baseline for every connector at once, including any connector you add later. Use it to set a role’s default, then override individual connectors.
 
 ### Set per-tool permissions
 
@@ -192,7 +192,7 @@ If you have unsaved edits when you open a linked role, you’re asked to discard
 
 ### Verify enforcement
 
-Verify connector permissions after you’ve migrated members to "Custom" roles (Step 7). See **Step 11: Verify and monitor**.
+Verify connector permissions after you’ve migrated members to "Custom" roles (Step 8). See **Step 11: Verify and monitor**.
 
 **Important:** If your organization uses Claude Code, enabling connector permissions also applies your organization-wide tool policy to Claude Code. This can only narrow tool access there, never widen it, and it affects all members. Review your organization-wide tool policy before enablement if Claude Code is widely deployed. Connector permissions and Claude Code Managed Settings compose by most-restrictive. See **[Claude Code settings](https://code.claude.com/docs/en/settings#settings-files)**.
 
@@ -336,7 +336,7 @@ Enabling a feature at the organization level doesn't mean everyone gets it—cus
 
 To assign a per-user monthly spend limit to a group:
 
-1. Navigate to the **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
+1. Navigate to **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.
 
 2. Select the "By group/tier" tab under **Spend limits**.
 
@@ -360,7 +360,7 @@ Membership changes take effect automatically—users inherit or lose limits as s
 
 ## Step 11: Verify and monitor
 
-1. **Spot-check access**: Open the "⋮" menu on a the right side of a member's row in **[Organization settings > Members](https://claude.ai/admin-settings/members)** and select "View effective role." The modal shows every capability, admin permission, and connector the member has across all their roles, with a "Granted by" label naming which role provides each one. You can do the same for a group from **[Organization settings > Groups](https://claude.ai/admin-settings/groups)**. For details, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
+1. **Spot-check access**: Open the "⋮" menu on the right side of a member's row in **[Organization settings > Members](https://claude.ai/admin-settings/members)** and select "View effective role." The modal shows every capability, admin permission, and connector the member has across all their roles, with a "Granted by" label naming which role provides each one. You can do the same for a group from **[Organization settings > Groups](https://claude.ai/admin-settings/groups)**. For details, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
 2. **Test the restricted state**: Log in as (or ask) a member who should not have a feature like Cowork. They should see it greyed out with the message "Contact your admin to request access to this feature."
 
@@ -468,7 +468,7 @@ Yes. The organization-level toggle must be on for custom roles to control per-me
 
 ### What happens if a member whose role is set to "Custom" isn't in any groups?
 
-They have no custom role permissions, so all features that require permissions are greyed out or hidden. Make sure every member whose roles is set to "Custom" is in at least one group that's assigned to a custom role.
+They have no custom role permissions, so all features that require permissions are greyed out or hidden. Make sure every member whose role is set to "Custom" is in at least one group that's assigned to a custom role.
 
 ### A model is missing from a member's model picker.
 

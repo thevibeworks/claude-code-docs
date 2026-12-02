@@ -336,6 +336,13 @@ array to vary it per user.
 Unknown slugs are ignored, so setting a slug from a newer add-in version
 on an older deployment is safe.
 
+No slug or other configuration key removes the "Always allow" button, such as
+"Always allow FactSet tools", from a connector's approval card. To keep a
+connector from your users, leave its server out of `mcp_servers`. If you
+manage the add-in from the Enterprise Admin Console,
+[withhold the server](https://claude.com/docs/office-agents/admin-console.md#withhold-an-mcp-server)
+there instead.
+
 Disabling `web_search` pairs with the `mcp_servers` key: attach your own
 search tool from a server inside your network, and with the built-in
 search disabled the model uses the tool you provide. This keeps search

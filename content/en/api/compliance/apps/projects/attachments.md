@@ -24,7 +24,7 @@ GET /v1/compliance/apps/projects/documents/{claude_proj_doc_id} endpoint.
 
 - `project_id: string`
 
-  The project ID (tagged ID, e.g., claude_proj_abc123)
+  The project ID, as the list endpoint returns it (e.g., claude_proj_abc123)
 
 ### Query parameters
 
@@ -66,7 +66,7 @@ GET /v1/compliance/apps/projects/documents/{claude_proj_doc_id} endpoint.
 
     - `id: string`
 
-      File identifier (e.g., 'claude_file_abcd')
+      File identifier (e.g., 'claude_file_abcd'). Opaque: in a project whose `is_coordinated` is true it starts with `claude_proj_file_`, and each save of the file gives it a new `id` and `created_at`, after which the old `id` is not found.
 
     - `created_at: string`
 
@@ -76,7 +76,7 @@ GET /v1/compliance/apps/projects/documents/{claude_proj_doc_id} endpoint.
 
     - `filename: string`
 
-      Display name of the file (e.g., 'document.pdf')
+      Display name of the file (e.g., 'document.pdf'). In a project whose `is_coordinated` is true, its path from the project's root.
 
     - `md5: string or null`
 
@@ -180,7 +180,7 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID/attachmen
 
     - `id: string`
 
-      File identifier (e.g., 'claude_file_abcd')
+      File identifier (e.g., 'claude_file_abcd'). Opaque: in a project whose `is_coordinated` is true it starts with `claude_proj_file_`, and each save of the file gives it a new `id` and `created_at`, after which the old `id` is not found.
 
     - `created_at: string`
 
@@ -190,7 +190,7 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID/attachmen
 
     - `filename: string`
 
-      Display name of the file (e.g., 'document.pdf')
+      Display name of the file (e.g., 'document.pdf'). In a project whose `is_coordinated` is true, its path from the project's root.
 
     - `md5: string or null`
 

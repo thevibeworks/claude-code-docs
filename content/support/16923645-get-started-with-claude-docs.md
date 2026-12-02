@@ -233,3 +233,5 @@ A few things to be aware of:
 - **Mobile:** You can't change sharing settings in the Claude app for iOS and Android.
 
 - **VoiceOver and typing:** In Chrome versions 150 to 152, and in Claude Desktop, VoiceOver doesn't read text as you type or move through it in a doc. Use Chrome 153 or later. Safari works for docs too.
+
+- **Zero data retention (ZDR) for Claude Code:** In organizations with zero data retention for Claude Code, Claude Docs is available in chat and Cowork, and isn’t covered by zero data retention. It isn’t available in Claude Code.

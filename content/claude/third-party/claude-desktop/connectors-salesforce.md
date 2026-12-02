@@ -24,6 +24,7 @@ Also in Setup, create an External Client App for Claude Desktop with these OAuth
 * The OAuth scopes `mcp_api` and `refresh_token`
 * Proof Key for Code Exchange (PKCE) required
 * Access tokens issued as JSON Web Tokens (JWTs)
+* **Require Secret for Web Server Flow** and **Require Secret for Refresh Token Flow** not selected
 * An OAuth policy that lets users self-authorize
 
 Copy the app's **Consumer Key**, which is its client ID. With PKCE, Claude Desktop needs no client secret.

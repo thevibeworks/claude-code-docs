@@ -1193,18 +1193,6 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           Powerful intelligence for long-running agents and coding
 
-        - `ClaudeSonnet4_5("claude-sonnet-4-5")`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
-        - `ClaudeSonnet4_5_20250929("claude-sonnet-4-5-20250929")`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
       - `CacheControlEphemeral? CacheControl`
 
         Top-level cache control automatically applies a cache_control marker to the last cacheable block in the request.
@@ -1319,7 +1307,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
         The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
 
-        Some models require the `fast-mode-2026-02-01` beta header for any `speed` value. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=csharp) for which models.
+        Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=csharp) for which models.
 
         - `Standard("standard")`
 
@@ -4908,18 +4896,6 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             Powerful intelligence for long-running agents and coding
 
-          - `ClaudeSonnet4_5("claude-sonnet-4-5")`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
-          - `ClaudeSonnet4_5_20250929("claude-sonnet-4-5-20250929")`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
         - `JsonElement Role = "assistant"`
 
           Conversational role of the generated message.
@@ -6358,18 +6334,6 @@ await foreach (var messageBatchIndividualResponse in client.Messages.Batches.Res
 
             Powerful intelligence for long-running agents and coding
 
-          - `ClaudeSonnet4_5("claude-sonnet-4-5")`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
-          - `ClaudeSonnet4_5_20250929("claude-sonnet-4-5-20250929")`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
         - `JsonElement Role = "assistant"`
 
           Conversational role of the generated message.
@@ -7570,18 +7534,6 @@ await foreach (var messageBatchIndividualResponse in client.Messages.Batches.Res
 
           Powerful intelligence for long-running agents and coding
 
-        - `ClaudeSonnet4_5("claude-sonnet-4-5")`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
-        - `ClaudeSonnet4_5_20250929("claude-sonnet-4-5-20250929")`
-
-          **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-          High-performance model for agents and coding
-
       - `JsonElement Role = "assistant"`
 
         Conversational role of the generated message.
@@ -8743,18 +8695,6 @@ await foreach (var messageBatchIndividualResponse in client.Messages.Batches.Res
         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
         Powerful intelligence for long-running agents and coding
-
-      - `ClaudeSonnet4_5("claude-sonnet-4-5")`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
-
-      - `ClaudeSonnet4_5_20250929("claude-sonnet-4-5-20250929")`
-
-        **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        High-performance model for agents and coding
 
     - `JsonElement Role = "assistant"`
 

@@ -200,7 +200,7 @@ The event names the bucket in `data.id`, which starts with `estrg_`:
 
 ### Respond to a storage event
 
-After you return `2xx` for either event, [get the bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage?method=api#api-check) with `GET /v1/organizations/external_storage/{external_storage_id}`. Use `data.id` as the ID, and an Admin API key or an `org:admin` token. The requests in this section need the `anthropic-beta: efs-2026-10-01` header.
+After you return `2xx` for either event, [get the bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage?method=api#api-check) with `GET /v1/organizations/external_storage/{external_storage_id}`. Use `data.id` as the ID, and an Admin API key or an `org:admin` token. The requests in this section need the `anthropic-beta: efs-2026-10-01` header. For a Google Cloud Storage bucket, the same request and its statuses are in [Check your bucket’s status](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage?bucket=gcs\&method=api#gcs-api-check).
 
 The response isn’t a live test. `status.healthy` says whether the bucket passed the latest check that reached a result, and `status.last_checked_at` says when that check ran.
 

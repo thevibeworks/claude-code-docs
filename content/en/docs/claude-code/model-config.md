@@ -887,9 +887,7 @@ To keep sessions at a 200K window, set `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` in you
 
 On the Anthropic API, Haiku 5.5 runs with the 1M context window on every plan, with no `[1m]` suffix to select. Its model ID is `claude-haiku-5-5`. To use it, run `/model claude-haiku-5-5` in a session, or start Claude Code from your shell with `claude --model claude-haiku-5-5`.
 
-A Haiku 5.5 request costs more per token when its prompt is longer than 100K tokens. See [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) for both rates.
-
-Sessions auto-compact at about 967K tokens by default. To compact earlier, [set a smaller auto-compact window](#set-the-auto-compact-window) for the model.
+A Haiku 5.5 request costs more per token when its prompt is longer than 100K tokens. See [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing) for both rates. By default, a Haiku 5.5 session compacts [near 400K tokens](#compaction-near-400k-on-a-1m-model), or [later in some cases](#sessions-that-run-past-400k-on-auto). To compact earlier, [set a smaller auto-compact window](#set-the-auto-compact-window) for the model.
 
 ## Context window and auto-compaction
 
@@ -937,11 +935,66 @@ If you don't set an auto-compact window, Claude Code compacts when the conversat
 
 * Sonnet 4.6 and Opus 4.6 without [extended context](#extended-context) compact at the 200K boundary
 * When you set [`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`](https://code.claude.com/docs/en/env-vars), models with a native 1M window, such as Sonnet 5 and the Fable models, compact at the 200K boundary
-* Models running with a native 1M window compact before the window fills, at about 967K tokens by default. These include the Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later. Behind a custom `ANTHROPIC_BASE_URL`, see [the context window behind a gateway](#context-window-behind-a-gateway)
+* Current models with a native 1M window compact [near 400K tokens](#compaction-near-400k-on-a-1m-model) by default or [later in some cases](#sessions-that-run-past-400k-on-auto). These models include the Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later. Behind a custom `ANTHROPIC_BASE_URL`, see [the context window behind a gateway](#context-window-behind-a-gateway)
 * Sessions on a model ID Claude Code doesn't recognize, such as an [LLM gateway](https://code.claude.com/docs/en/llm-gateway) alias, compact at the context window Claude Code assumes for the ID; see [Correct the window for a gateway or custom model ID](#correct-the-window-for-a-gateway-or-custom-model-id)
-* [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md#manage-context) on most models compact before these thresholds
+* [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md#manage-context) can compact before these thresholds
 
 See the [`idleCompaction`](https://code.claude.com/docs/en/settings-reference#idlecompaction) setting for when Claude Code also compacts a conversation you leave idle.
+
+#### Compaction near 400K on a 1M model
+
+By default, your session uses `auto`, an auto-compact window that Anthropic tunes per model for the best cost and performance. On [current models with a native 1M context window](#default-auto-compact-thresholds), `auto` is 400K, so your session compacts near 400K tokens, or [later in some cases](#sessions-that-run-past-400k-on-auto). Your later requests are smaller when compaction runs sooner, so long sessions use fewer tokens.
+
+A notice like this one means your session is on `auto` at 400K:
+
+```text theme={null}
+This session is on auto, which now autocompacts near 400k tokens instead of 1m to lower the cost of long sessions. To opt out, run /autocompact 1m.
+```
+
+On `auto` at 400K, compaction runs at about 367K tokens. The [status line's](https://code.claude.com/docs/en/statusline.md#context-window-fields) `used_percentage` then reads about 37%, because it counts against the full 1M.
+
+`auto` is the recommended setting, so you can keep working as you are. To use the full 1M, set the window yourself:
+
+* **Use the full 1M on the current model**: run `/autocompact 1M` in your session. On your own machine, the size is saved for later sessions on that model version, and compaction runs at about 967K tokens.
+
+* **Keep 1M for your organization**: in [managed settings](https://code.claude.com/docs/en/managed-settings.md), add a [`modelSettings`](https://code.claude.com/docs/en/settings-reference#modelsettings) entry for each 1M model version, such as `"claude-opus-5-5": { "autoCompactWindow": 1000000 }`. The managed entry replaces the size a developer saved for that model. A developer can still override it with `--autocompact` or `CLAUDE_CODE_AUTO_COMPACT_WINDOW`.
+
+  If a computer that runs the Desktop app has no managed settings yet, also set [`parentSettingsBehavior`](https://code.claude.com/docs/en/settings-reference#parentsettingsbehavior) to `"merge"` so [Desktop's own policy](https://code.claude.com/docs/en/managed-settings.md#let-an-embedding-host-add-policy) still applies. If Desktop users on Windows work in WSL, also [allow WSL sessions](https://code.claude.com/docs/en/admin-setup.md#wsl-sessions-in-claude-code-desktop), which Desktop turns off on managed devices.
+
+* **Use the full 1M in cloud sessions**: run `/autocompact 1M` for the current [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md#manage-context). For later sessions on one repository, commit the same `modelSettings` entry to its `.claude/settings.json`. Or add `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` to your cloud environment's [variables](https://code.claude.com/docs/en/cloud-environments.md#set-environment-variables), which applies to every model. A [project's threads](https://code.claude.com/docs/en/claude-projects.md#choose-models-and-let-claude-manage-context) keep their own window.
+
+* **Set a size for every model or in scripts**: see [Set the auto-compact window](#set-the-auto-compact-window).
+
+A conversation you leave idle can still compact below the size you set. To prevent that, turn off [idle compaction](https://code.claude.com/docs/en/settings-reference.md#idlecompaction).
+
+To check your session's auto-compact window, run `/autocompact` with no value. In a resumed conversation, wait for a reply from Claude first. Check again after you switch to a newer model, because Anthropic continues to evaluate `auto` for future models and can set a different window.
+
+#### Answer the one-time 400K prompt
+
+If you see a prompt titled **Autocompact now defaults to 400k tokens**, choose which of your native 1M models use [`auto` at 400K](#compaction-near-400k-on-a-1m-model):
+
+| If you choose | What happens to those models |
+| :- | :- |
+| **Apply (all models)** | They move to `auto`, and you lose the sizes you saved for them |
+| **Apply** for the current model only | That model moves to `auto`. The others keep their saved size, or get 1M saved if they were on `auto`. |
+| **Keep** | Your saved sizes stay, and models in your `/model` picker that were on `auto` get 1M saved. When you switch to a model version released later, you have no saved size for it. |
+
+If you close the prompt, no setting changes, so models on `auto` compact near 400K. In a cloud session, your answer lasts for that session. To change your answer later, run `/autocompact 1M` or `/autocompact auto` for the model you're using.
+
+#### Sessions that run past 400K by default
+
+In cases such as these, your session's auto-compact window on a current native 1M model is larger than 400K, so the session can run past 400K tokens before it compacts:
+
+| Case | Auto-compact window your session uses |
+| :- | :- |
+| You send more than about 180K tokens of system prompt, tools, and instruction files with each request | Raised for that conversation |
+| You start the session by resuming a conversation that's already past 400K tokens, such as with `claude --resume` | 1M until the conversation compacts |
+| You run a [Desktop scheduled task](https://code.claude.com/docs/en/desktop-scheduled-tasks.md), a [cloud scheduled task](https://code.claude.com/docs/en/routines.md), or a session in a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments) | 1M |
+| You run a Claude Code version before v2.1.334. For a local Desktop session, check the [Code tab's Claude Code version](https://code.claude.com/docs/en/desktop.md#claude-code-version-in-the-code-tab), which can differ from your terminal's. | 1M |
+
+To compact sooner, update Claude Code if you run an older version, or [set a smaller window](#set-the-auto-compact-window).
+
+If you see the notice `Raised this conversation's auto-compact window`, use fewer tools or shorter instruction files instead, because a smaller window can refill right after each compaction. In a terminal session, run `/autocompact` to see the raised size.
 
 ### Correct the window for a gateway or custom model ID
 

@@ -8,6 +8,47 @@
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v18.19841.1**
+
+2026-12-01
+
+| MDM key | Type | Description |
+| - | - | - |
+| [`sshHostProgramsPreinstalled`](https://claude.com/docs/third-party/claude-desktop/configuration#sshhostprogramspreinstalled) · Beta | `boolean` | Use preinstalled programs on SSH hosts |
+| [`codeSessionRetentionIncludeSshAndWsl`](https://claude.com/docs/third-party/claude-desktop/configuration#codesessionretentionincludesshandwsl) | `boolean` | Delete idle SSH and WSL Code sessions |
+
+**JSON (e.g. for non-MDM users or Bootstrap):**
+
+```json theme={null}
+{
+  "codeSurface": {
+    "sshHostProgramsPreinstalled": "<boolean>"
+  },
+  "sessionRetention": {
+    "codeIncludeSshAndWsl": "<boolean>"
+  }
+}
+```
+
+This section also covers 18.19841.0, which some computers got first.
+
+`sshHostProgramsPreinstalled` is new in the configuration reference, and some earlier versions already read it. It is read from device management only. A value in a local configuration file, or served by a bootstrap server or the Admin Console, is ignored. Fill each host for each release before devices update to it, or they cannot connect to it. In Windows machine policy, this key hides all per-user policy.
+
+`codeSessionRetentionIncludeSshAndWsl` is off unless it is `true`, and it acts only where `codeSessionRetentionDays` is set. Set both keys in the same configuration. Sessions that are already past the period plus 7 days can be deleted soon after a device gets the key, and a delete cannot be undone. Files on the SSH host and inside WSL stay.
+
+Update all devices before you put `codeSessionRetentionIncludeSshAndWsl` in a device profile. Older versions on Linux can refuse a profile with a key that they do not know, and older versions on Windows refuse a profile with only such keys. The settings made in Setup then stop applying as well.
+
+**Changed:**
+
+* **Breaking:** `disableEssentialTelemetry`: crash and error reports now go to `claude.ai`, not to Sentry. Blocking the Sentry hosts no longer stops them. Earlier versions still use the Sentry hosts.
+* App-behavior keys, such as `disableAutoUpdates`, `egressProxyUrl` and `disableWslSessions`: an MDM profile that sets only such keys now overrides user and server values only for the keys that it names and the keys that could undo them. Other user and server values apply from the first launch of this version. A key that the profile names with an empty or unreadable value also overrides user and server values for that key. To enforce another app-behavior key, set it in the profile.
+* `allowedPluginMarketplaces`: for git repositories, the app now puts a copy of each symbolic link's target in the link's place, and fetches each such marketplace again after the update, even at a pinned commit. A plugin whose folder or manifest is a submodule, or a link that the app cannot copy, is left out. Replace those with real files, then update the pin.
+* `allowedWorkspaceFolders`: on a computer, or a Linux or macOS SSH host, that has Claude Code managed settings, the app refuses changes by Claude's file tools in Code to a folder whose `mode` is `ro`. To let Claude edit such a folder, set its `mode` to `rw`.
+* `allowedWorkspaceFolders`: where the list holds the home folder or a folder above it, Cowork and Chat do not load `~/.claude/CLAUDE.md` or `~/.claude/rules`. On an SSH host, if a listed folder is a symbolic link and stops working, check where the link leads and list the project folders there.
+* `managedMcpServers`: a local or remote entry can set `replacesBuiltinTools`, so that web fetch gets every page through a tool of that server. Set it on one server only, or web fetch turns off. The server decides what it reaches. This setting is new in the configuration reference. It works in versions from 6.28899.6, and in 6.28899.2 it only turns web fetch off.
+* `scheduledTasksEnabled`: when it is `false`, Scheduled in Cowork and Routines in Code stay available while a person has tasks saved on the computer. Each page lists those tasks with only a Delete button, and they still do not run.
+* `skillScanningEnabled` is no longer marked Beta. The default is unchanged.
+
 **v7.37095.0**
 
 2026-11-24

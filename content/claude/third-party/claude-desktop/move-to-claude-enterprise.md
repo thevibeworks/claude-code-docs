@@ -148,7 +148,7 @@ Deploy to a few computers on each operating system, then to the rest. If the pol
 
 Afterward, keep `importThirdPartyHistoryIntoOrgUUID` deployed and keep the Claude (third-party) data. **Settings > Import** needs both. Work done in Claude Enterprise stays there and doesn't appear in Claude (third-party).
 
-To roll everyone back, restore your earlier configuration. If users could switch, also set `disableDeploymentModeChooser` to `true` in the policy or profile. Claude then opens with your cloud provider for everyone.
+To roll everyone back, restore your earlier configuration. If users could switch, also set [`deploymentMode`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode) to `3p` and `disableDeploymentModeChooser` to `true` in the policy or profile. Claude then opens with your cloud provider for everyone.
 
 ### Nothing migrated
 

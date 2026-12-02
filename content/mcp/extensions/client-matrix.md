@@ -44,6 +44,9 @@ This matrix shows which MCP clients support each [official extension](https://mo
 | [Glean](https://www.glean.com/) | | | | | | |
 | [mcp-use](https://github.com/mcp-use/mcp-use) | | | | | | |
 | [OpenCode](https://opencode.ai/) | | | | | | [Partial (push)](https://github.com/anomalyco/opencode/pull/65271) |
+| [Eve](https://github.com/vercel/eve) | | | | | | [Partial (webhook)](https://github.com/vercel/eve/blob/main/docs/connections/mcp.mdx) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | | | | | | [Partial (webhook)](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) |
+| [OpenClaw](https://github.com/openclaw/openclaw) | | | | | | [Partial (webhook)](https://docs.openclaw.ai/automation/mcp-events) |
 
 > [!NOTE]
 >

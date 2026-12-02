@@ -44,6 +44,6 @@ Under a profile that manages the configuration, the app ignores any configuratio
 
 stringSince 1.8089.0
 
-**Claude API key.** Leave blank to sign in with your browser, or to supply the key via a credential helper.
+**Claude API key.** Key for the Claude API. To sign in with your browser or use a helper script instead, change Credential kind.
 
 ***

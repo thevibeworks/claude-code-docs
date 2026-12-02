@@ -172,7 +172,7 @@ A plugin can carry more than the explorer shows, but not every Claude app uses a
 
 * **Skills and commands** load everywhere. In chat, a command loads as a skill that Claude applies when it fits
 * **A remote MCP server** in `.mcp.json` appears under **Connectors** on the plugin's page in chat and Cowork, and works once the person adds or connects it there; Claude Code connects to it directly
-* **Agents and hooks** load in Cowork and Claude Code; chat ignores them without an error
+* **Agents and hooks** load in Cowork and Claude Code. Except in a conversation with the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude), which combines chat and Cowork, chat ignores them without an error
 * **A local MCP server**, one the app starts as a command, loads in Claude Code and in Cowork sessions that run on the person's computer; chat ignores it
 * **A top-level `bin/` directory** stops claude.ai and Cowork from installing the plugin at all
 
@@ -266,7 +266,7 @@ Loading the plugin shows that its parts appear. To measure whether its skills im
 
 Before you submit the plugin to the directory, run `claude plugin validate ./expense-reports`, then select **Validate** in the [developer portal](https://claude.ai/directory/manage). The portal runs every validation check, and [Run the checks before you submit](https://claude.com/docs/plugins/pre-submission-checklist.md#run-the-checks-before-you-submit) explains each result.
 
-When something is missing on one surface and present on another, check it against [Check what each app loads](#check-what-each-app-loads) before debugging. An agent that never appears in chat, or a local server that chat doesn't start, is the surface behaving as designed.
+When something is missing on one surface and present on another, check it against [Check what each app loads](#check-what-each-app-loads) before debugging. A local server that chat doesn't start is the surface behaving as designed.
 
 ## Add Claude Code-only components
 

@@ -156,9 +156,14 @@ Then click **Export** to produce a `.mobileconfig` (macOS) or `.reg` (Windows) f
 
 ### Check the connection to Google Cloud
 
-With the **Vertex AI** provider selected in the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window), the **Test connection** button doesn't send a test request to Google Cloud. If your credential helper fails, the result names the error. Otherwise, the result reads `Vertex auth cannot be probed from the main process.`
+With the **Vertex AI** provider selected in the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window), what the **Test connection** button does depends on **Credential kind**:
 
-To check the connection, send a message through it:
+* **Cloud vendor profile**: the button sends a short test request to a model from your **Model list** through the app's Claude Code runtime.
+* **Any other credential kind**: the button doesn't send a test request to Google Cloud. If your credential helper fails, the result names the error. Otherwise, the result says that the app can't send a test request with this credential kind.
+
+In earlier releases, the button sends no test request with any credential kind, and the result reads `Vertex auth cannot be probed from the main process.`
+
+To check the connection with any credential kind, send a message through it:
 
 1. In the in-app configuration window, click **Apply Changes**.
 2. Click **Save & Restart**. If your changes are already saved, click **Relaunch now** instead.
@@ -304,6 +309,10 @@ Since 1.10628.0
 >
 > HTTPS issuer with OIDC discovery. Set this, or set the authorization and token URLs instead.
 >
+> > [accordion] More detail
+> >
+> > Enter your identity provider's discovery URL without `/.well-known/openid-configuration`. End it with a slash if the `issuer` value in the discovery document ends with a slash.
+>
 > **authorizationUrl** `string`
 >
 > HTTPS authorization endpoint. Used with the token URL when no issuer is set.
@@ -319,6 +328,10 @@ Since 1.10628.0
 > **redirectPort** `integer`
 >
 > Fixed loopback port for the sign-in redirect. Leave unset to use a free port each time.
+>
+> > [accordion] More detail
+> >
+> > Leave unset for Entra ID, which accepts any loopback port. Set it for an identity provider that requires an exact port match, such as Okta. Register `http://127.0.0.1:<port>/callback` there, or `http://localhost:<port>/callback` if `redirectHost` is `localhost`.
 >
 > **redirectHost** `enum`
 >

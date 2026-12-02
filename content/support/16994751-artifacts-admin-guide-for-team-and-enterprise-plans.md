@@ -335,7 +335,7 @@ When an artifact is shared with a group, access follows current group membership
 
 - **CMEK:** Artifacts are available.
 
-- **Zero data retention (ZDR) for Claude Code:** Most artifact types, but not Claude Docs, are available in chat and Cowork, and aren’t covered by ZDR. They aren’t available in Claude Code.
+- **Zero data retention (ZDR) for Claude Code:** Artifacts are available in chat and Cowork, and aren’t covered by ZDR. They aren’t available in Claude Code.
 
 - **Education and K-12 organizations:** Email invitations aren't available.
 
