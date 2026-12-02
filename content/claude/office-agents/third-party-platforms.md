@@ -145,7 +145,7 @@ Microsoft Foundry.
 | `<resource>.services.ai.azure.com` | If using Foundry direct | Microsoft Foundry inference endpoint; replace `<resource>` with your resource name. |
 | Your Vertex AI gateway URL | If using Vertex AI direct through your own gateway | The gateway or proxy set in `gcp_base_url`. Connections made while it is set do not call `aiplatform.googleapis.com` or `<region>-aiplatform.googleapis.com`. Google sign-in still uses `accounts.google.com` and `oauth2.googleapis.com`. |
 | Your Foundry gateway URL | If using Foundry direct through your own gateway | The gateway or proxy set in `azure_base_url`. Connections made while it is set do not call `<resource>.services.ai.azure.com`. |
-| Your MCP server URLs | If using connectors | The remote MCP servers listed in `mcp_servers`. The task pane calls them directly from the user's machine, so each must allow CORS for `https://pivot.claude.ai`. For servers that use OAuth sign-in, the same applies to their authorization server. |
+| Your MCP server URLs | If using connectors | The remote MCP servers listed in `mcp_servers`. The task pane calls them directly from the user's machine, so each must allow CORS for `https://pivot.claude.ai`. For servers that use OAuth sign-in, the same applies to their authorization server. See [Connector requirements for IT teams](#connector-requirements-for-it-teams). |
 | `graph.microsoft.com` | If using Outlook | Microsoft Graph mailbox and calendar API. |
 
 ## Deploy the add-in for your organization
@@ -706,8 +706,8 @@ redirect URI added. Set up:
 
 When `gateway_auth_source=entra` is set, the add-in ignores any
 `azure_api_key` it receives: the administrator chose keyless sign-in.
-Each user sees a one-time Microsoft sign-in prompt if silent sign-in is
-not available; afterwards the add-in connects automatically.
+Each user sees a Microsoft sign-in prompt if silent sign-in is not
+available. On a first sign-in, the add-in then connects automatically.
 
 ### Route Foundry direct through your own gateway
 
@@ -944,6 +944,213 @@ token, as described in
 [Change or update your gateway connection](#change-or-update-your-gateway-connection).
 Signing out deletes saved Claude for Outlook conversations. A bootstrap
 endpoint keeps the token current, so users don't have to sign out.
+
+## Connector requirements for IT teams
+
+Connectors on a third-party platform are the remote MCP servers you list
+in the `mcp_servers` configuration key or in the
+[Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md). The add-in calls
+each server directly from the user's machine, with no Anthropic service in
+between, so the server has to accept requests from a browser.
+
+### List a server in `mcp_servers`
+
+`mcp_servers` is a JSON array with one entry for each server. Set it in the
+manifest to give everyone the same list, or return it from a bootstrap
+endpoint to vary the list by user. In the manifest URL, URL-encode the JSON
+and put it after `#`. See
+[Keep credentials out of the manifest URL query string](#keep-credentials-out-of-the-manifest-url-query-string).
+
+| Field | Required | Description |
+| - | - | - |
+| `url` | Yes | The server's MCP endpoint, as an `https` URL. The add-in sends every MCP request to it as a `POST`. |
+| `label` | No | The name shown in the "Connectors" menu. Defaults to the URL's host and path. |
+| `headers` | No | Header names and values sent with every MCP request to the server, such as a static API key. |
+| `discover` | No | Whether users sign in to the server with OAuth. Defaults to `false` when the entry has `headers` and to `true` when it doesn't. |
+
+The following example lists one server of each kind: OAuth sign-in, a static
+header, and no authentication.
+
+```json theme={null}
+[
+  { "url": "https://mcp.example.com/mcp", "label": "Research" },
+  {
+    "url": "https://tools.example.com/mcp",
+    "label": "Internal tools",
+    "headers": { "X-Api-Key": "sk-tools-xxxxx" }
+  },
+  { "url": "https://docs.example.com/mcp", "label": "Public docs", "discover": false }
+]
+```
+
+### Choose whether users sign in
+
+The `discover` field decides what the add-in does with a server when it
+loads.
+
+* **`discover: true`**: the server appears in the "Connectors" menu with a
+  "Connect" button, and the add-in sends it nothing until the user selects
+  that button. Once the user has signed in, the add-in adds
+  `Authorization: Bearer` with the user's token to every request, along with
+  any `headers` you set. While it holds that token, it connects each time it
+  loads.
+* **`discover: false`**: the add-in connects as soon as it loads, with only
+  the `headers` you set. Users see no "Connect" button. If the connection
+  fails, the menu shows "Connection failed" and a retry button.
+
+Set `"discover": false` on a server that needs no authentication. Such an
+entry has no `headers`, so without the field the add-in offers a sign-in
+that the server can't complete.
+
+After you change `discover`, an add-in that is already running can keep
+showing the old "Connect" button until it reloads. Ask users to restart
+Excel, PowerPoint, Word, or Outlook, or to reload the page in Office on the
+web.
+
+A server that comes from the Enterprise Admin Console has no `discover`
+field. With no headers, it always offers a sign-in. With headers and no
+OAuth setting, it connects as soon as the add-in loads. See
+[Check which MCP servers the add-in uses](https://claude.com/docs/office-agents/admin-console.md#check-which-mcp-servers-the-add-in-uses)
+for the console servers that don't appear in the "Connectors" menu.
+
+### OAuth sign-in requirements
+
+For every server that offers "Connect", whether you list it in
+`mcp_servers` or in the Enterprise Admin Console, the add-in runs the OAuth
+2.0 authorization-code grant with PKCE from the browser. The server and its
+authorization server must meet all of these requirements:
+
+* **Metadata**: the server names its authorization server in OAuth
+  protected-resource metadata, as in RFC 9728, or serves
+  authorization-server metadata, as in RFC 8414, at
+  `/.well-known/oauth-authorization-server` on its own origin. The add-in
+  uses protected-resource metadata only if its `resource` is on the MCP
+  server's origin, at the server's path or a parent of that path. It reads
+  the first entry of `authorization_servers` and no other.
+* **One origin**: `issuer`, `authorization_endpoint`, `token_endpoint`, and
+  `registration_endpoint` all share the authorization server's scheme,
+  host, and port. When the MCP server serves the metadata itself, that
+  origin is the MCP server's own. The add-in refuses metadata that sends
+  any of them to another origin.
+* **HTTPS**: the authorization server uses `https`.
+* **Open registration**: the metadata includes a `registration_endpoint`
+  that accepts dynamic client registration, as in RFC 7591, for a public
+  client with no secret. `mcp_servers` has no field for a client ID that
+  you registered in advance. For a server in `mcp_servers` without open
+  registration, set a static credential in `headers` instead.
+* **Redirect URI**: the authorization server accepts
+  `https://pivot.claude.ai/auth/gateway-callback`. See
+  [Why sign-in redirects through pivot.claude.ai](#why-sign-in-redirects-through-pivot-claude-ai).
+* **Resource parameter**: when the add-in uses protected-resource metadata,
+  it sends that metadata's `resource` value as the `resource` parameter, as
+  in RFC 8707, on its authorization and token requests. The authorization
+  server accepts that parameter.
+* **CORS**: the authorization server meets the
+  [CORS requirements for connectors](#cors-requirements-for-connectors).
+
+The authorization server can be on a different origin from the MCP server,
+such as your identity provider's, if the MCP server names it in
+protected-resource metadata. It has to meet each of these requirements, open
+registration included. It also has to serve its own metadata, as in RFC 8414
+or OpenID Connect Discovery, with an `issuer` that matches the entry in
+`authorization_servers`.
+
+To sign users in through an identity provider that doesn't meet these
+requirements, run your own authorization server that does, on the MCP
+server's origin or on a separate origin. If the MCP server publishes
+protected-resource metadata, that metadata must name this authorization
+server. The add-in opens the server's authorization endpoint in the user's
+browser, and the endpoint can redirect users to your identity provider. Your
+authorization server then sends the browser to the redirect URI and issues
+the tokens.
+
+### CORS requirements for connectors
+
+Every request to a connector comes from `https://pivot.claude.ai`, so the
+browser discards any response that lacks CORS headers. A server can work
+in Claude Desktop or Claude Code, which don't enforce CORS, and still fail
+in the add-in.
+
+The MCP server must do all of the following:
+
+* Return `Access-Control-Allow-Origin: https://pivot.claude.ai` or `*` on
+  every response, including errors. Without it, the add-in can't tell a
+  `401` from a network failure.
+* Answer the `OPTIONS` preflight with a 2xx status without asking for
+  credentials.
+* List in `Access-Control-Allow-Headers` each request header in the
+  following table that applies to the server.
+* If it assigns session IDs, return
+  `Access-Control-Expose-Headers: Mcp-Session-Id` so that the add-in can
+  read the ID and send it back.
+
+| Request header | When the add-in sends it |
+| - | - |
+| `content-type` | Always |
+| `mcp-protocol-version` | Always |
+| `mcp-session-id` | After the server returns a session ID |
+| `authorization` | After an OAuth sign-in, or when you set it in `headers` |
+| Each name in the entry's `headers` | Always |
+
+`Authorization` and `WWW-Authenticate` have extra rules:
+
+* **`Authorization`**: in `Access-Control-Allow-Headers`, the `*` wildcard
+  doesn't cover this header per the Fetch specification. List it explicitly
+  if the server receives it.
+* **`WWW-Authenticate`**: a server that names its protected-resource metadata
+  only in this header of a `401`, and not at a well-known path, must also
+  list the header in `Access-Control-Expose-Headers`. The address in the
+  header must be on the MCP server's own origin, or the add-in ignores it.
+
+For a server that users sign in to, the authorization server needs CORS
+too:
+
+* **Metadata and token endpoints**: return `Access-Control-Allow-Origin`.
+  The browser sends no preflight for these requests.
+* **Registration endpoint**: return `Access-Control-Allow-Origin`, answer
+  the preflight, and allow `content-type`. If the endpoint is on the MCP
+  server's own origin, also allow each name in the entry's `headers`.
+
+### Test the CORS preflight for a connector
+
+To check how a server answers the browser's CORS preflight, send one from
+your terminal. The following command asks for the two headers that the
+add-in sends to every server. In `Access-Control-Request-Headers`, add each
+other header from the table in
+[CORS requirements for connectors](#cors-requirements-for-connectors) that
+applies to the server.
+
+```bash theme={null}
+curl -si -X OPTIONS https://mcp.example.com/mcp -H "Origin: https://pivot.claude.ai" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type,mcp-protocol-version"
+```
+
+The response needs all of the following:
+
+* A 2xx status
+* `Access-Control-Allow-Origin` set to `https://pivot.claude.ai` or `*`
+* An `Access-Control-Allow-Headers` value that covers every name you sent
+
+This command checks the preflight only. The responses to the `POST`
+requests need their own CORS headers.
+
+### Microsoft 365 connector
+
+The Microsoft 365 connector that Anthropic hosts at
+`microsoft365.mcp.claude.com` isn't supported in the add-ins on a
+third-party platform. If you list it in `mcp_servers`, users can't connect
+to it, and no setting on your side changes that.
+
+Leave the connector out of `mcp_servers`. Removing it doesn't affect Claude
+Desktop, which reads its own `managedMcpServers` key. See
+[Connect to Microsoft 365](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md).
+The add-ins skip the Microsoft 365 entries that the Enterprise Admin Console
+sets up for Claude Desktop, so they don't appear in the "Connectors" menu.
+
+To sign users in to your own MCP server through Microsoft Entra ID, run an
+authorization server that meets the
+[OAuth sign-in requirements](#oauth-sign-in-requirements) and redirects
+users to Entra ID. Entra ID doesn't offer dynamic client registration, so
+the MCP server can't name Entra ID itself as its authorization server.
 
 ## Example gateway configuration with LiteLLM
 
@@ -1281,6 +1488,34 @@ Foundry sign-in, confirm the Entra app has the Azure Cognitive Services
 `user_impersonation` permission with admin consent and that
 `entra_scope` is `https://cognitiveservices.azure.com/.default`.
 
+The error in the chat pane depends on your connection:
+
+* **LLM gateway**: "Your organization's gateway didn't allow this request (HTTP 401)."
+* **Foundry**: "Your organization's Foundry setup didn't allow this request (HTTP 401)."
+* **Vertex AI with `gcp_base_url`**: "Your organization's Vertex gateway didn't allow this request (HTTP 401)."
+* **other connections**: "Authentication failed. Please sign out and sign back in."
+
+On the first three, the error then says to try again and to contact the
+administrator. Where a new sign-in can bring a new token or key, such as with
+Microsoft Entra ID or Google sign-in, it also suggests signing out and back
+in. In Outlook, the sentence about which models Outlook needs can take the
+place of the try-again sentence.
+
+To see the gateway's or provider's own message, select Copy error details,
+or the copy icon, next to the error, and read the text under `Raw error`.
+
+Logging out deletes saved Outlook conversations, and it doesn't fix a 401
+while the connection details and the sign-in stay the same. Work through the
+checks at the start of this section first, even if the error says to sign
+out. Logging out and signing in again helps in cases such as these:
+
+* **new connection details**: your IT team issued a new token, key, or URL that a bootstrap endpoint can't apply for you.
+* **Google sign-in with `gcp_base_url`**: the gateway's policy allows the user, and the error continues. A new sign-in gets a new Google token.
+* **Microsoft Entra ID sign-in**: the checks find nothing wrong, and the error continues. The add-in renews this sign-in silently, and it might no longer be able to. After logging out, select Authorize access if it appears, then select Continue on the form for your connection type.
+
+See
+[Change or update your gateway connection](#change-or-update-your-gateway-connection).
+
 In Outlook, if the model menu is missing or these checks don't explain the
 error, see
 [Outlook messages fail or the model menu is missing](#outlook-messages-fail-or-the-model-menu-is-missing).
@@ -1384,7 +1619,7 @@ error in the chat pane depends on the HTTP status it returns.
 | Status | Error in the chat pane |
 | - | - |
 | 400 | Starts with "Something went wrong with your request." |
-| 401 | Starts with "Authentication failed." and tells the user to sign out and sign back in. Some gateways return this status when a key or team isn't allowed to call the model. Signing out doesn't help then, and it deletes saved Outlook conversations. |
+| 401 | Starts with "Your organization's gateway didn't allow this request (HTTP 401)." or "Your organization's Foundry setup didn't allow this request (HTTP 401)." Some gateways return this status when a key or team isn't allowed to call the model. Logging out doesn't help then, and it deletes saved Outlook conversations. |
 | 403 | Starts with "Access denied." On a gateway, the gateway's own message can follow. |
 | 404 | Names the model and says that it "isn't available in your organization's Claude setup. Ask your administrator to enable it." |
 
@@ -1534,6 +1769,63 @@ another in the menu. If every model fails, confirm that at least one of the
 models in the menu is enabled in the account or project that serves your
 requests and, on a gateway, that the gateway routes that model's ID. Then
 choose that model in the menu.
+
+### A connector shows "Connection failed" or can't sign in
+
+The add-in couldn't use the MCP server from the user's machine. To read the
+error, select the + button at the bottom of the chat pane, select
+Connectors, and rest the pointer on a connector marked "Connection failed".
+
+* **The error says "Failed to fetch", "Load failed", or "timed out"**: the
+  browser gave the add-in no response. Check for each of these causes:
+  * **Blocked host**: confirm that the server's host, and its authorization
+    server's host, are on your [Network allowlist](#network-allowlist).
+  * **Missing CORS headers**: check the
+    [CORS requirements for connectors](#cors-requirements-for-connectors).
+  * **`http` address**: the add-in's page uses `https`, so the browser
+    blocks its requests to an address such as
+    `http://tools.example.com/mcp`. Serve the MCP endpoint over `https`, and
+    list the `https` address.
+  * **Slow server**: "timed out" can also mean that the server took more
+    than 15 seconds to answer.
+* **The server works in Claude Desktop or Claude Code**: those apps don't
+  enforce CORS. Check the
+  [CORS requirements for connectors](#cors-requirements-for-connectors).
+* **The error says the server "refused the credentials it was sent (HTTP
+  401\)"**: the add-in tried to connect without a user sign-in, and the
+  server answered `401`.
+  * **A server in `mcp_servers`**: check that the names and values in the
+    entry's `headers` are still valid on the server. If the entry has no
+    `headers`, add the credential that the server expects in `headers`. If
+    users should sign in to the server with OAuth, set `"discover": true` on
+    its entry.
+  * **A server from the Enterprise Admin Console**: check that the entries
+    under "Headers" are still valid on the server. If the server needs a
+    credential, set "OAuth" to "Auto-register (dynamic client registration)"
+    so that members sign in, as in
+    [Check which MCP servers the add-in uses](https://claude.com/docs/office-agents/admin-console.md#check-which-mcp-servers-the-add-in-uses).
+    The server must then meet the
+    [OAuth sign-in requirements](#oauth-sign-in-requirements).
+* **The server needs no authentication but shows "Connect"**: the add-in
+  offers a sign-in that the server can't complete. Once you change the
+  setting, an add-in that is already running can keep showing "Connect" until
+  it reloads.
+  * **A server in `mcp_servers`**: set `"discover": false` on its entry. See
+    [Choose whether users sign in](#choose-whether-users-sign-in).
+  * **A server from the Enterprise Admin Console**: add at least one entry
+    under "Headers", such as `X-Tenant-ID`, and set "OAuth" to "None". The
+    server must allow that header. See
+    [CORS requirements for connectors](#cors-requirements-for-connectors).
+* **"Connect" ends in an error**: the error appears on the card that
+  "Connect" opens, not in the list. Compare the server with the
+  [OAuth sign-in requirements](#oauth-sign-in-requirements), and its
+  authorization server with the
+  [CORS requirements for connectors](#cors-requirements-for-connectors).
+* **A server from the Enterprise Admin Console is missing from the menu**:
+  check whether the add-in can use it. See
+  [Check which MCP servers the add-in uses](https://claude.com/docs/office-agents/admin-console.md#check-which-mcp-servers-the-add-in-uses).
+* **The connector is Microsoft 365**: see
+  [Microsoft 365 connector](#microsoft-365-connector).
 
 ### Streaming responses fail or hang
 

@@ -2,11 +2,15 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Manage Claude Science on devices
+# Manage the Claude Science desktop app on devices
 
-> Claude Science is a desktop application that stores member content locally.
+> The Claude Science desktop app stores member content locally. See where it writes data and how to deploy its configuration with device management.
 
-Claude Science is a desktop application that stores member content locally. This page covers what IT and endpoint teams need to know: where the app writes data, how to deploy configuration with device management, what changes when Claude Science opens in its own window on a Mac, what telemetry is sent, and what members see when Anthropic requires an update.
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+
+The Claude Science desktop app stores member content locally. This page covers what IT and endpoint teams need to know: where the app writes data, how to deploy configuration with device management, what changes when Claude Science opens in its own window on a Mac, what telemetry is sent, and what members see when Anthropic requires an update.
 
 ## Where the app stores data
 
@@ -20,7 +24,7 @@ Sign-in tokens and the shared package environment live under the default data fo
 * **A wipe of the default data folder** signs the member out, and deletes their environments and any work stored there, including work from before another data directory was set. On Windows and Linux, it also makes custom connectors' sign-ins and the keys and tokens saved under **Settings > Credentials** unreadable, wherever the data directory is.
 * **A wipe of the data directory** deletes the member's work, their custom connectors and those connectors' sign-ins, and the keys and tokens saved under **Settings > Credentials**. If that's another data directory, the member stays signed in.
 
-After a wipe, the member signs in again if signed out, and sets up again any connectors or keys that the wipe deleted or left unreadable.
+A wipe also removes the work a member could add to Claude, so have members add it first at [claude.ai/move-claude-science](https://claude.ai/move-claude-science). After a wipe, the member signs in again if signed out, and sets up again any connectors or keys that the wipe deleted or left unreadable.
 
 On Windows and macOS, the program is in these places:
 
@@ -43,7 +47,7 @@ To set configuration keys organization-wide, deploy the per-member config.toml (
 | - | - |
 | `disable_telemetry = true` | Stops the app from sending product-usage telemetry and error reports to Anthropic. |
 | `data_dir = "<path>"` | Keeps conversations, artifacts, and workspaces in a managed location (for example, a new folder your backup tooling covers). Work already on the computer stays in the old folder, and Claude Science no longer shows it. On macOS, keep the data folder inside the member's home folder. |
-| `auto_update = false` under `[update]` | Turns off the background check for updates; pair with your own distribution channel. On a Mac where Claude Science opens in its own window, the key requires version 0.1.69 or later. A member can still check for and install an update from inside Claude Science. |
+| `auto_update = false` under `[update]` | Turns off the background check for updates. On a Mac where Claude Science opens in its own window, the key requires version 0.1.69 or later. A member can still check for and install an update from inside Claude Science. |
 | `enabled = false` under `[sandbox.network]` | Blocks network access from the app's local code-execution sandbox. The similarly named `network_isolated` key under `[sandbox]` doesn't control this. |
 
 The [configuration file reference](https://claude.com/docs/claude-science/configuration-file-reference.md) documents the network-related keys and their defaults, and [Use Claude Science on a corporate network](https://claude.com/docs/claude-science/corporate-networks.md) covers the proxy, TLS-inspection, and mirror settings.
@@ -95,4 +99,4 @@ Windows still treats versions signed with the certificate used through version 0
 
 ## Required updates
 
-Anthropic may set a minimum supported version of the app. When a member's installed version falls below that floor, the app tells the member to [update Claude Science](https://claude.com/docs/claude-science/update-claude-science.md), and Claude doesn't reply until the member updates. Admins don't configure this floor; it's set by Anthropic. If your organization distributes the app through its own channel with auto-update disabled, plan to push updates promptly when Anthropic raises the floor.
+Anthropic may set a minimum supported version of the app. When a member's installed version falls below that floor, the app tells the member to [update Claude Science](https://claude.com/docs/claude-science/update-claude-science.md), and Claude doesn't reply until the member updates. Admins don't configure this floor; it's set by Anthropic. If you've turned off the background check for updates, tell members to update from inside Claude Science when Anthropic raises the floor. The app is no longer offered for download, so your MDM or endpoint tool can push only copies you already have.

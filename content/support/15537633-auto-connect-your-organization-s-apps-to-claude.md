@@ -192,7 +192,7 @@ Currently, you can provision these connectors through auto-connect:
 
 - Mixpanel (see **[Mixpanel’s documentation](https://docs.mixpanel.com/docs/mcp/claude-enterprise-managed-auth)**)
 
-- Monday.com (see **[Monday’s documentation](https://developer.monday.com/api-reference/docs/mcp-enterprise-managed-auth-claude)**)
+- Monday.com (see **[Monday’s documentation](https://developer.monday.com/api-reference/docs/mcp-claude-auto-connect)**)
 
 - Notion (see **[Notion’s documentation](https://www.notion.com/help/set-up-enterprise-managed-connections-for-notion-mcp)**)
 

@@ -2,11 +2,15 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Command line settings
+# Command line settings for the Claude Science desktop app
 
-> Reference for the claude-science command: its subcommands, the serve flags, the single-use login link, and the environment variables you can set.
+> Reference for the Claude Science desktop app's claude-science command: its subcommands, the serve flags, the single-use login link, and environment variables.
 
-Reference for the claude-science command: its subcommands, the serve flags, the single-use login link, and the environment variables you can set.\
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+
+Reference for the Claude Science desktop app's claude-science command: its subcommands, the serve flags, the single-use login link, and the environment variables you can set.\
 claude-science serve starts Claude Science and opens the web app in your browser at a single-use login link. On Linux, everyday use is that one command. The others manage the running program: they mint login links, report status, follow logs, install updates, and merge data directories. On Windows, the installer adds the command to your PATH for new terminals. There the app window you open from the Start menu is the everyday way in, and the commands below manage the same running program.
 
 ## Commands
@@ -36,7 +40,7 @@ claude-science serve starts Claude Science and opens the web app in your browser
 
 On a Mac where Claude Science opens in its own window, `claude-science update --to` doesn't change the app, so you can't roll the app back this way. `claude-science update --to <build>` installs one specific build. `<build>` is an 8-character build ID such as `3f9a01bc`, not a version number. `claude-science update --check` prints the ID of the installed build as `Current`.
 
-In a browser tab and in the Windows app, Claude Science checks for updates in the background and shows **Update available** when one is ready. Note the `Current` ID before you choose **Restart to update**, so you know which build to go back to.
+In a browser tab and in the Windows app, Claude Science checks for updates in the background and shows **Update available** when one is ready. Note the `Current` ID before you choose **Restart to update**, so you know which build to go back to. If Anthropic has set a [minimum version](https://claude.com/docs/claude-science/manage-on-devices.md#required-updates) and the build you go back to is below it, Claude doesn't reply until you update. `claude-science --version` prints the installed build's version.
 
 If a newer build has already changed how your data directory stores sessions, the command refuses an older build and installs nothing, because an older build can permanently lose part of every session it writes to. The refusal names a flag that overrides it, `--accept-layout-downgrade`, and says when that is safe. If you cannot tell from the message whether it is safe for you, do not add the flag.
 
@@ -97,17 +101,3 @@ An app started from the macOS Dock or Finder, or from the Windows Start menu, do
 * **Windows**: set the variable as a user environment variable, then quit and reopen the app.
 
 See [How the environment variables reach the app](https://claude.com/docs/claude-science/corporate-networks.md#how-the-environment-variables-reach-the-app).
-
-## See also
-
-> [card] [Run on a remote Linux server](https://claude.com/docs/claude-science/run-on-remote-linux-server.md)
->
-> Install Claude Science on a server and use it from your own browser through an SSH tunnel.
-
-> [card] [Configuration file reference](https://claude.com/docs/claude-science/configuration-file-reference.md)
->
-> Find the `config.toml` file and set its network-related keys.
-
-> [card] [Remote compute clusters](https://claude.com/docs/claude-science/remote-compute-clusters.md)
->
-> Connect an SSH host and run jobs on it.

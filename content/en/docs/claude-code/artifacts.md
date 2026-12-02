@@ -165,12 +165,12 @@ When Claude reads the artifact with WebFetch, WebFetch's own [prompting rules](h
 
 ## Collect comments on an artifact
 
-To let people in your organization comment on an artifact, open the [share dialog](#share-an-artifact) and give them the **Commenter** role. You can have Claude read their comments and reply to them. You need Claude Code v2.1.221 or later. Claude reads the comments in two cases:
+To let people in your organization comment on an artifact, open the [share dialog](#share-an-artifact) and give them the **Commenter** role. You can have Claude read their comments and reply to them. You need Claude Code v2.1.221 or later. To have Claude read the comments, do one of these:
 
-* **You ask Claude to read them**: give Claude the artifact's URL and ask for the comments.
-* **Someone who can edit the artifact sends a comment to Claude**: in a thread on the page, they send a comment with **Send to Claude**, or mention `@claude` in one. Either way, they activate the thread.
+* **Ask Claude to read them**: give Claude the artifact's URL and ask for the comments.
+* **Send a comment to Claude**: in a thread on the page, send a comment with the **Send to Claude** checkbox selected, or mention `@claude` in one. Either way, you activate the thread. Only people who can edit the artifact can send a comment to Claude.
 
-Claude can reply to or resolve only an activated thread. Other threads stay open until a person resolves them on the page. People reading a thread see your name on the replies from your session, as `Claude · via <your name>`.
+Claude can reply to or resolve only a thread you activated. Threads nobody activated stay open until a person resolves them on the page. People reading a thread see your name on the replies from your session, as `Claude · via <your name>`.
 
 If you share an artifact publicly, people whose only access is the public link don't see its comments and can't add any. Existing comment threads stay on the artifact, and you and its editors can still read and reply to them.
 
@@ -184,17 +184,19 @@ Before v2.1.326, Claude needs [feature-flag fetching](https://code.claude.com/do
 
 ### Let Claude reply to comments on its own
 
-After your session publishes an artifact, Claude Code watches that artifact for comments. When someone who can edit the artifact sends a comment to Claude, it reaches your session right away, and Claude can read the thread and reply without you asking.
+After your session publishes an artifact, Claude Code watches that artifact for comments. When you send Claude a comment on the artifact, the comment reaches your session right away, and Claude can read the thread and reply without you asking.
 
 You need Claude Code v2.1.228 or later.
 
-Your [permission mode](https://code.claude.com/docs/en/permission-modes.md) decides what Claude does when a sent comment arrives:
+Your [permission mode](https://code.claude.com/docs/en/permission-modes.md) decides what Claude does when you send Claude a comment:
 
-* **Claude replies on its own**: if you're in a permission mode that lets Claude post the reply without asking you, Claude reads the thread and replies. You see a notice such as `Auto-replied to comment thread on Artifact: <name>`.
-* **Claude waits for you**: outside plan mode, when posting the reply [would need your approval](#when-claude-code-asks-before-publishing), you see `Comments are waiting on Artifact: <name>`. Claude then asks you for approval to read the thread, and again to post the reply.
-* **Claude pauses in plan mode**: you see `Comments are waiting on Artifact: <name>`, and Claude doesn't reply until you leave plan mode and ask it to read and reply.
+* **Claude replies on its own**: if you're in a permission mode that lets Claude post the reply without asking you, Claude reads the thread and replies.
+* **Claude waits for you**: outside plan mode, when posting the reply [would need your approval](#when-claude-code-asks-before-publishing), you see `Comments are waiting on Artifact: <name>`. Claude then asks you for approval to read the thread, and again to post the reply. If you don't see a notice for a later comment, ask Claude to read and reply.
+* **Claude pauses in plan mode**: you see `Comments are waiting on Artifact: <name>`, and Claude doesn't reply until you leave plan mode and ask it to read and reply. You may not see the notice for every comment.
 
-Claude also stops replying on its own to an artifact after it handles 60 sent comments or thread activations on that artifact within an hour. You see `Comments are waiting on Artifact: <name>` once, and Claude picks up again as that hour's comments age out.
+When another editor sends Claude a comment, the comment can also reach a session on your computer, and Claude can read the thread without you asking. Claude can answer in that thread once you've sent your own comment to Claude there.
+
+After 60 comments or thread activations from other editors on an artifact within an hour, Claude skips their new comments there until that hour's comments age out.
 
 Run `/tasks` to see the artifacts your session is watching. `/tasks` groups the watches Claude Code started on its own under the **System tasks** row. Press `Enter` on that row to list them.
 

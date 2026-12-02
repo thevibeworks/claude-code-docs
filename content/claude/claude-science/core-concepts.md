@@ -2,13 +2,17 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Core concepts
+# Core concepts of the Claude Science desktop app
 
-> A project groups related sessions and the artifacts they produce.
+> In the Claude Science desktop app, a project groups related sessions and the artifacts they produce.
+
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
 
 ## Projects and sessions
 
-A project groups related sessions and the artifacts they produce. Projects also let you set up custom instructions for Claude to read at the start of every session. Folder permissions you grant persist across sessions and apply to all projects.
+In the Claude Science desktop app, a project groups related sessions and the artifacts they produce. Projects also let you set up custom instructions for Claude to read at the start of every session. Folder permissions you grant persist across sessions and apply to all projects.
 
 A session is one conversation thread. Each session has its own workspace folder and multiple running kernels. From version 0.1.73, Claude Science is designed to keep Claude from opening another session's workspace files unless the current session came from that session through **Continue as a new session** or as a side chat. To use such files in the project's other sessions, have Claude first save them as [artifacts](https://claude.com/docs/claude-science/artifacts.md).
 
@@ -44,10 +48,6 @@ Most standing grants are listed in **Settings > Permissions** and can be revoked
 
 **Read & write** lets Claude save, change, and delete files in the folder, but code Claude runs can only read it, with exceptions on Windows (see [Sandbox](#sandbox)). When Claude overwrites a file there, Claude Science keeps the earlier version only in some cases, such as when another program may be writing it. Builds, package installs, and git writes there fail. See [Files in granted folders](https://claude.com/docs/claude-science/troubleshooting.md#files-in-granted-folders), [Environments in granted folders](https://claude.com/docs/claude-science/tools-and-environments.md#environments-in-granted-folders), and [Git in granted folders](https://claude.com/docs/claude-science/troubleshooting.md#git-in-granted-folders).
 
-## Plans
-
-Claude might choose to propose a plan before starting multi-step work. You approve the plan or iterate with Claude on refining it; plan text can't be edited directly. Approved plan steps appear in the conversation and are marked complete as work finishes.
-
 ## Sandbox
 
 By default, Claude's code runs inside an operating-system sandbox on your computer, except steps you approve to run outside it, such as jobs on remote compute. The sandbox's network is deny-by-default: outbound connections go through a local proxy that allows only package managers, the scientific databases behind Featured connectors, and hosts you or your organization have approved.
@@ -71,7 +71,7 @@ Outside your home directory, code can read these locations without a grant:
 
 ## Delegation
 
-**Delegation** lets Claude split a request into independent tracks that run in parallel. Turn it on or off per session in the session settings menu; your last choice becomes the default for new sessions. When work splits, a marker appears in the conversation for each track with a status indicator. Click a marker to open that track's transcript. **Stop** ends the whole session; individual tracks can't be stopped separately.
+**Delegation** lets Claude split a request into independent tracks that run in parallel. **Stop** ends the whole session; individual tracks can't be stopped separately.
 
 ## Memory
 
@@ -80,9 +80,3 @@ Memory lets Claude save short facts about you, your projects, and your files acr
 Saved facts are stored in the app's local database on your computer; they aren't synced to Anthropic. The Memory settings page lists every saved fact. You can edit, delete, add, or clear facts there. A per-session toggle in the session settings menu turns memory off for that session only.
 
 Facts Claude recalls for a session are sent to Anthropic as part of that session's conversation, and Anthropic retains them as [How Claude Science works with your data](https://claude.com/docs/claude-science/how-claude-science-works-with-your-data.md) describes. On Team and Enterprise plans, your organization's admin can turn memory off for the organization. Memory is then off for you whatever you chose, and your saved facts stay on your computer, where you can still review and delete them (see [Memory](https://claude.com/docs/claude-science/admin-controls.md#memory) in the admin controls).
-
-## Composer shortcuts
-
-* `@` inserts an artifact or uploaded file by name
-* `#` inserts a past session by title
-* `/` inserts a skill

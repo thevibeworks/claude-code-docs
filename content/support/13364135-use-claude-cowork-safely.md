@@ -96,11 +96,13 @@ Scheduled tasks run in the cloud, which means Claude can work when you're away f
 
 - **Avoid sensitive data and consequential actions.** Don't schedule tasks that access sensitive files, send messages on your behalf, make purchases, or take other actions that are difficult to undo.
 
-- **Review outputs after each run.** Check the results of scheduled tasks regularly to make sure Claude is performing as expected. You can review past runs from the "Scheduled" page in the left sidebar.
+- **Be specific when a task browses the web.** Name the sites Claude should use and the actions it should take there. This lowers the chance that Claude follows misleading instructions on a page or does something you didn't intend.
+
+- **Review outputs after each run.** Check the results of scheduled tasks regularly to make sure Claude is performing as expected. You can review past runs from **[your scheduled tasks page](https://claude.ai/scheduled-task)**.
 
 - **Pause tasks you're not actively using.** If you no longer need a scheduled task, pause or delete it rather than leaving it running in the background.
 
-Scheduled tasks run on their own even when your computer is off. Review past runs from the “Scheduled” page in the left sidebar on any surface. For more on setting up and managing scheduled tasks, see **[Schedule recurring tasks in Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork)**.
+Scheduled tasks run on their own even when your computer is off. Review past runs from **[your scheduled tasks page](https://claude.ai/scheduled-task)** on any surface. For more on setting up and managing scheduled tasks, see **[Schedule recurring tasks in Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork)**.
 
 **4. Match your oversight to the stakes**
 
@@ -135,6 +137,8 @@ For more information, see **[Let Claude use your computer in Cowork](https://sup
 Only give Claude internet access to sites you trust. Web content is a primary vector for prompt injection attacks—malicious instructions can be hidden in websites, emails, or documents Claude reads.
 
 When you run a Cowork session in the Chrome side panel, Claude can see the page you're on, including pages behind a login. Be deliberate about which tabs are open when you use it, and remember that the session is saved to your history.
+
+When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about **[sensitive information in the built-in browser](https://support.claude.com/en/articles/16607400)** and **[sensitive information in Claude in Chrome](https://support.claude.com/en/articles/12902428)**.
 
 **Important:** Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**, or Claude in Chrome via **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
 

@@ -259,7 +259,7 @@ Keys apply.
 ## Sensitivity labels
 
 Your organization can block Microsoft Purview sensitivity labels in Claude.
-This feature is in beta on Enterprise plans. With blocking on, Claude does
+This feature is available on Enterprise plans. With blocking on, Claude does
 not work with a workbook that has a blocked label, and does not upload an
 attached file that has one. If Claude cannot read a workbook's label, it
 does not work with the workbook either. See

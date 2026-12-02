@@ -2,11 +2,15 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Update Claude Science
+# Update the Claude Science desktop app
 
-> Install the latest version of Claude Science on Mac, Windows, or Linux, and get past an Update required message or an update that fails.
+> Update the Claude Science desktop app on Mac, Windows, or Linux, and get past an Update required message or an update that fails.
 
-Your projects, conversations, and artifacts stay in your data folder. Updating stops running sessions, so afterward select **Resume** in any session that shows it above the message box.
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+
+In the Claude Science desktop app, your projects, conversations, and artifacts stay in your data folder. Updating stops running sessions, so afterward select **Resume** in any session that shows it above the message box.
 
 ## Update from the app
 
@@ -26,13 +30,13 @@ If you can't find the menu, leave Claude Science open for ten minutes. Then quit
 
 > [!WARNING]
 >
-> Download Claude Science again only if the window from step 2 says "install the newest Claude Science app over this one", or if Claude Science won't open and says "This copy of Claude Science can't be opened". Then [install Claude Science again](#install-claude-science-again). The download is the app that opens in a browser tab, not the app you have.
+> If the window from step 2 says "install the newest Claude Science app over this one", or if Claude Science won't open and says "This copy of Claude Science can't be opened", contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) with the exact words you see. The app is no longer offered for download, including to install it again. You can still add your work to Claude (see [Reinstalling and new computers](#reinstalling-and-new-computers)).
 
 If you still can't update, [get help](#if-the-update-still-fails).
 
 ## From a terminal or on a server
 
-Run these commands in a terminal on the computer where Claude Science runs. The second one stops running sessions. On Linux, if `command -v bwrap` or `command -v socat` prints a path that isn't in `/usr/bin`, `/usr/local/bin`, or `/bin`, [update from the app](#update-from-the-app) or [install Claude Science again](#install-claude-science-again) instead, and see [not approved](https://claude.com/docs/claude-science/troubleshooting.md#not-approved).
+Run these commands in a terminal on the computer where Claude Science runs. The second one stops running sessions. On Linux, if `command -v bwrap` or `command -v socat` prints a path that isn't in `/usr/bin`, `/usr/local/bin`, or `/bin`, [update from the app](#update-from-the-app) instead, and see [not approved](https://claude.com/docs/claude-science/troubleshooting.md#not-approved).
 
 ```bash theme={null}
 claude-science update
@@ -41,18 +45,15 @@ claude-science stop
 
 If `claude-science stop` says "Not killing pid", press Ctrl-C in the terminal where Claude Science is running, or restart the computer. If it tells you to remove a file, don't. Then start Claude Science the way you usually do, and open the new link that it prints.
 
-## Install Claude Science again
+## Reinstalling and new computers
 
-On a Mac where Claude Science opens in its own window, do this only if [the steps for that Mac](#a-mac-app-in-its-own-window) sent you here, and [get help](#if-the-update-still-fails) if they didn't. On Windows, if an update said "restart aborted" or "The update is installed", follow [the Windows steps](#if-the-update-still-fails) first. Installing again doesn't replace your data folder. If your projects don't appear afterward, don't delete any folders, and get help.
+You can use the Claude Science desktop app where it's already installed, until the [date for your plan](https://claude.com/docs/claude-science/migration-faq.md). It's no longer offered for download, including to install it again or on another computer, even if a message in the app tells you to reinstall. If an update failed, follow [If the update still fails](#if-the-update-still-fails). Don't delete any folders, because your work is in them.
 
-1. Quit Claude Science. On a Mac, Control-click **Claude Science** in the Dock and choose **Quit**. On Windows, right-click its icon in the notification area of the taskbar and choose **Quit Claude Science**.
-2. Download the installer from [claude.com/product/claude-science](https://claude.com/product/claude-science) and open it. On a Mac, choose **Install**.
+You don't need the app to add your work to Claude, and you may be able to use Claude Science in Claude. On the computer that has your work, go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science). Your work is in the `orgs` folder inside the folder that **Settings > Storage > Data location** shows, which is `.claude-science` in your home folder unless you changed it. If you changed it, `.claude-science` may also have an `orgs` folder, with earlier projects.
 
-On Linux, run this installer in a terminal instead, then run `claude-science stop` and start Claude Science again:
-
-```bash theme={null}
-curl -fsSL https://claude.ai/install-claude-science.sh | bash
-```
+* **Work on a server**: stop the app with `claude-science stop`, and copy the `orgs` folder to your computer, if your institution's data policies allow it. Then choose the copied folder.
+* **Team and Enterprise plans**: your admin may need to turn on Claude Science in Claude or allow you to add your app work, or adding may not be available for your organization yet.
+* **The computer is gone**: your work isn't synced to your Claude account, so it's only in a backup of your data folder, if you have one.
 
 ## If the update still fails
 
@@ -61,8 +62,8 @@ curl -fsSL https://claude.ai/install-claude-science.sh | bash
 * **The message says "restart aborted" or "The update is installed"**: on a Mac or Linux, if you started Claude Science from a terminal, follow [the terminal steps](#from-a-terminal-or-on-a-server). Otherwise, follow [restart aborted](https://claude.com/docs/claude-science/troubleshooting.md#restart-aborted).
 * **The message says "Not using the data folder that config.toml names"**: the update didn't install, and you're still on the version you had. Follow [Not using the data folder that config.toml names](https://claude.com/docs/claude-science/troubleshooting.md#not-using-the-data-folder-that-config-toml-names).
 * **The message says "the new version couldn't start"**: you're still on the version you had. Updating again, even from a terminal, gets the same version until a newer one is released, so contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) with the exact words you see.
-* **On Linux, version 0.1.71 won't start after you typed `claude-science update`**: see [not approved](https://claude.com/docs/claude-science/troubleshooting.md#not-approved) before you try 0.1.71 again. To go back to version 0.1.70, run this command in a terminal on the computer where Claude Science runs, then start Claude Science again (the flag is safe only in this command):
+* **On Linux, version 0.1.71 won't start after you typed `claude-science update`**: see [not approved](https://claude.com/docs/claude-science/troubleshooting.md#not-approved) before you try 0.1.71 again. If Anthropic [requires a later version](https://claude.com/docs/claude-science/manage-on-devices.md#required-updates), Claude doesn't reply on 0.1.70 until you update. To go back to version 0.1.70, run this command in a terminal on the computer where Claude Science runs, then start Claude Science again (the flag is safe only in this command):
   ```bash theme={null}
   claude-science update --to f866abff --accept-layout-downgrade
   ```
-* **Anything else**: on a Mac where Claude Science opens in its own window, contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) with your version and the exact words you see. Anywhere else, [install Claude Science again](#install-claude-science-again), and contact support if that doesn't work.
+* **Anything else**: contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) with your version and the exact words you see.

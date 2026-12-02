@@ -16,6 +16,12 @@ If you're on an Enterprise plan and a model or effort level you expect is missin
 
 **Note:** You can change the model, effort level, or thinking setting at any point in a conversation. Changes apply starting with Claude's next response.
 
+### Change the model on iPhone
+
+Tap the model name in the message box. If you don't see it, tap the message box first. Then tap the model you want, or tap "More models" for others.
+
+To change effort, tap "Effort" in the same list, then choose a level. Some models don't have effort levels.
+
 ---
 
 ## Choose an effort level

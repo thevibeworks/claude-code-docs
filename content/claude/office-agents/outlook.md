@@ -735,6 +735,10 @@ time:
 When Claude searches mail through a connector, that connector's approval
 applies, not the "Always allow mailbox search" switch.
 
+On a third-party platform, the Microsoft 365 connector that Anthropic hosts
+isn't supported. See
+[Microsoft 365 connector](https://claude.com/docs/office-agents/third-party-platforms.md#microsoft-365-connector).
+
 Where mailbox content goes after Claude reads it depends on how you
 connect.
 

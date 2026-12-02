@@ -180,7 +180,7 @@ In Claude Desktop 6.6395.0 or later, you can leave out `tokens.css` when you add
 2. Choose the folder, with `README.md` at its top level, and confirm. The folder's name becomes the design system's title.
 3. Open the **⋯** menu on its row to make it the default, update it, or remove it.
 
-![Settings, Design systems, with one design system named Acme Design System. Its menu offers Update, Set as your default, and Remove.](https://mintcdn.com/claude-ai/msdr55ad2blOjJDO/images/third-party/design-systems-settings.png?fit=max\&auto=format\&n=msdr55ad2blOjJDO\&q=85\&s=e12c7297fb76bdb241f7289b5310aae8)
+![The Design systems page in Settings, with one design system named Acme Design System. Its menu offers Update, Set as your default, and Remove.](https://mintcdn.com/claude-ai/xEU5aUrWogVFdhjp/images/third-party/design-systems-settings.png?fit=max\&auto=format\&n=xEU5aUrWogVFdhjp\&q=85\&s=9e1936ba20dc3a271c2c5e7e419917b6)
 
 A design system added from a folder, with its menu open.
 
@@ -283,7 +283,7 @@ In MDM or on a bootstrap server, set `allowedPluginMarketplaces` and `artifactsD
 
 After you change the list of design systems, users see the new list once they restart Claude Desktop.
 
-![Settings, Design systems, with Acme Design System marked Org default and Acme Events marked Organization.](https://mintcdn.com/claude-ai/msdr55ad2blOjJDO/images/third-party/design-systems-organization.png?fit=max\&auto=format\&n=msdr55ad2blOjJDO\&q=85\&s=ca900a4e60abbf58fecb7e5b0dc1a400)
+![The Design systems page in Settings, with Acme Design System marked Org default and Acme Events marked Organization.](https://mintcdn.com/claude-ai/xEU5aUrWogVFdhjp/images/third-party/design-systems-organization.png?fit=max\&auto=format\&n=xEU5aUrWogVFdhjp\&q=85\&s=de8332f7979e60fa646e9948debde343)
 
 What users see in Settings.
 

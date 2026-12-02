@@ -159,6 +159,8 @@ Look the user up among the members of the workspace the assertion resolved to, a
 
 A Claude-issued assertion names a current member of the issuer's Claude organization by the address of their Claude account. If no workspace member has that address, reject the request, or create the user only when the workspace has verified the address's domain with your service.
 
+When you reject a valid assertion of either kind because the user isn't a member of the workspace or has no seat in it, return `access_denied` ([ID-JAG section 4.4.3](https://www.ietf.org/archive/id/draft-ietf-oauth-identity-assertion-authz-grant-06.html#section-4.4.3)). Name the cause in `error_description`, which administrators see when they test the connection.
+
 > [!WARNING]
 >
 > Sign a user in by `email` only when your service has verified that user's email address, or when the address is on an email domain the workspace has verified. An issuer URL isn't a secret, and whoever runs an identity provider can put any address in `email`, so someone can register another customer's issuer URL, or an identity provider of their own, in a workspace they control.

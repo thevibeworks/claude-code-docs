@@ -47,3 +47,7 @@ Video: Your account, usage limits, and getting help (1 min 16 s). Narrated with 
 At the bottom of every page in this portal you will find your email address and a **Sign out** button. Signing out from the footer ends the session you are currently using. Whether your next sign-in asks for your credentials depends on your agency's single sign-on setup.
 
 > **For organization owners and tenant administrators:** The footer also includes a **Switch to admin view** link that takes you back to the administrative area.
+
+## Make a diagnostic report
+
+If your help desk asks for a diagnostic report, open Claude Desktop, go to **Help > Troubleshooting > Generate Diagnostic Report**, and click **Export to file**. On Windows and Linux, **Help** is in the application menu (☰). Review [what the report contains](https://claude.com/docs/third-party/claude-desktop/installation.md#troubleshooting) before you share the file.

@@ -2,9 +2,13 @@
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Claude Science changelog
+# Claude Science desktop app changelog
 
-> Release notes for Claude Science, including new features, improvements, and bug fixes by version.
+> Release notes for the Claude Science desktop app, including new features, improvements, and bug fixes by version.
+
+> [!WARNING]
+>
+> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
 
 **0.1.76**
 
@@ -294,7 +298,7 @@ September 14, 2026
 
 September 10, 2026
 
-* Claude Science is now available for Windows: download it from [claude.com/product/claude-science](https://claude.com/product/claude-science), and see [Get started](https://claude.com/docs/claude-science/get-started.md) for setup
+* Claude Science is now available for Windows. See [Get started](https://claude.com/docs/claude-science/get-started.md) for setup
 * Various bug fixes and improvements
 
 **0.1.43**

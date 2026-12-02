@@ -13,7 +13,7 @@ task pane shows a message instead.
 
 > [!NOTE]
 >
-> Sensitivity label blocking is in beta on Enterprise plans. It applies when
+> Sensitivity label blocking is available on Enterprise plans. It applies when
 > you sign in with an account in your Claude organization. If your
 > organization manages the add-ins from the Enterprise Admin Console, set
 > document access policies on the console's Office Agents page instead. See
@@ -36,10 +36,14 @@ Grant it before you block a label. Otherwise, received email shows "Can't
 check this email's label".
 
 In the add-ins, labels are blocked for members who are signed in with an
-account in that Claude organization. An add-in that was open before your
-organization blocked its first label does not check labels until you reopen
-it. After later changes, wait 15 minutes, then reload the add-in and reopen
-the document if you have it open.
+account in that Claude organization. If another Claude organization has
+also connected your tenant, the add-ins block the labels that either
+organization chose.
+
+An add-in that was open before your organization blocked its first label
+does not check labels until you reopen it. After later changes, wait 15
+minutes, then reload the add-in and reopen the document if you have it
+open.
 
 ## Check that blocking works
 

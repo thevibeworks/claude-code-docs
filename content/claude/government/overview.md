@@ -40,9 +40,9 @@ A **billing account** is where your agency's credits and seats live. Anthropic s
 
 ## The three views
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/5EEJdCfVLA4TXwAN/images/government/videos/admin-01-finding-your-way-around-v4.mp4?fit=max&auto=format&n=5EEJdCfVLA4TXwAN&q=85&s=7dfd584b37c668da3c017639446819f5" aria-label="Video walkthrough: Finding your way around" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/jKHhheTr_Wjmxqtm/images/government/videos/admin-01-finding-your-way-around-v5.mp4?fit=max&auto=format&n=jKHhheTr_Wjmxqtm&q=85&s=778799c0b46040c73dc677047944bfeb" aria-label="Video walkthrough: Finding your way around" />
 
-Video: Finding your way around (2 min 24 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Finding your way around (1 min 39 s). Narrated with an AI-generated voice, with on-screen captions.
 
 [Transcript](https://claude.com/docs/government/video-walkthroughs.md#finding-your-way-around)
 

@@ -41,11 +41,11 @@ Legacy artifacts show "Publish" or "Share & copy link" instead of "Share." To sh
 
 ### Choose an access level
 
-| **Access**    | **What people can do**                                                                    |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| **Can view**  | Open the artifact and read its comments.                                                  |
-| **Commenter** | Everything in **Can view**, plus add comments and download any files the artifact offers. |
-| **Can edit**  | Everything in **Commenter**, plus make changes.                                           |
+| **Access**    | **What people can do**                                                                  |
+| ------------- | --------------------------------------------------------------------------------------- |
+| **Viewer**    | Open the artifact and read its comments.                                                |
+| **Commenter** | Everything in **Viewer**, plus add comments and download any files the artifact offers. |
+| **Editor**    | Everything in **Commenter**, plus make changes.                                         |
 
 ---
 
@@ -57,9 +57,9 @@ You can invite specific people by email to access an artifact. They sign in to C
 
 ### Before you invite someone
 
-- **Who can invite:** The artifact's owner. On Team and Enterprise plans, anyone who can edit the artifact can also invite people, including people invited from outside your organization. The owner is notified of any sharing changes someone else makes.
+- **Who can invite:** The artifact's owner. On Team and Enterprise plans, anyone who can edit the artifact can also invite people, including people invited from outside your organization. The owner is notified when someone else invites a person or changes an invited person's access.
 
-- **Team and Enterprise plans:** **Email invitations outside your organization** needs to be on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. It's on by default on Team plans and off on Enterprise plans. If you don't see the option, ask an Owner or Primary Owner.
+- **Team and Enterprise plans:** **Email invitations outside your organization** needs to be on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. It's on by default on Team plans and off on Enterprise plans. If you don't see the option, ask an Owner or Primary Owner. On Enterprise plans, an Owner can turn on **Email invitations within your parent organization** instead, to allow invitations only to colleagues in your company's other organizations.
 
 - **The invitee needs a Claude account** with the email address you invited. If they don't have one, they need to create one with that address before they can open the artifact. Claude doesn't tell you whether or not they have an account.
 
@@ -77,17 +77,35 @@ You can invite specific people by email to access an artifact. They sign in to C
 
 3. Select the **Invite** option that shows their address.
 
-4. Under **Their access**, choose "Can view," "Commenter," or "Can edit."
+4. Under **Their access**, choose "Viewer," "Commenter," or "Editor."
 
 5. Click "Invite."
 
 On Team and Enterprise plans, if you type the address of someone in your organization, they're added to the artifact directly instead of getting an invitation.
 
+### Invite a colleague in another organization
+
+Available in beta on Enterprise plans.
+
+If your company has more than one organization under the same parent organization, an Owner can let you invite colleagues in the others, even when **Email invitations outside your organization** is off. If the steps here don't work, ask your admin whether **Email invitations within your parent organization** is on.
+
+Follow the steps in **[Send an invitation](#h_1fe690a184)**, with two differences:
+
+- **Type the full address.** Colleagues in other organizations aren't suggested as you type. Use their work email address, at a domain your company has verified.
+
+- **Check the label.** When only this setting allows invitations, the **Invite** option reads "Within your parent organization" for an address at a domain your company has verified. Any other address is refused: "Your organization only allows inviting people with an email address at your company. Check the address, or ask your admin."
+
+**What your colleague does**
+
+They follow **[Open an artifact you were invited to](#h_d1cba1a299)**, signed in with the address you invited. They also need to be signed in to an organization under the same parent organization. If they belong to more than one organization, or also have a personal account, they switch to the right one first. Otherwise they see "This invitation isn't available" or "Page not found."
+
+Your colleague counts as someone invited from outside your organization in every other way, including the limit of 50 people per artifact. At any access level, they can duplicate most artifacts into their own organization, and removing their access doesn't remove that copy. See **[What people you invite can do](#h_13ad8c9c2c)**. To comment, edit, or open a doc or sheet, they need **Artifacts** turned on in their own organization.
+
 ### What people you invite can do
 
-People you invite from outside your organization with "Can edit" access can invite others, the same as people in your organization who can edit the artifact. The artifact’s owner is notified of any sharing changes. Parts of the artifact that use Claude or your connectors don't work for them. Docs are different: people you invite to a doc can ask their own Claude to work on it. Learn more about **[how people you invite can use Claude in a doc](https://support.claude.com/en/articles/16923645)**. People with "Can edit" access can't delete the artifact, and they can upload only images and videos to it.
+People you invite from outside your organization with "Editor" access can invite others, the same as people in your organization who can edit the artifact. The artifact’s owner is notified when someone else invites a person or changes an invited person's access. Parts of the artifact that use Claude or your connectors don't work for them. Docs are different: people you invite to a doc can ask their own Claude to work on it. Learn more about **[how people you invite can use Claude in a doc](https://support.claude.com/en/articles/16923645)**. People with "Editor" access can't delete the artifact, and they can upload only images and videos to it.
 
-People you invite with “Commenter” or "Can edit" access can comment, but they can't mention people, and they don’t get email notifications about comments. They can’t ask Claude in a comment, except in a doc, where people with "Can edit" access can. They can't comment on a sheet, or on any artifact that's also shared with "Anyone with the link."
+People you invite with “Commenter” or "Editor" access can comment, but they can't mention people, and they don’t get email notifications about comments. They can’t ask Claude in a comment, except in a doc, where people with "Editor" access can. They can't comment on a sheet, or on any artifact that's also shared with "Anyone with the link."
 
 ### Manage people you've invited
 
@@ -105,7 +123,7 @@ If someone didn't get an invitation email because they didn't have a Claude acco
 
 - **If the person who sent an invitation leaves your organization or loses edit access:** Their pending invitations stop working. People who already accepted keep access until someone removes them.
 
-- **If an owner turns off email invitations:** People you invited can't open the artifact until the setting is turned back on. Accepted invitations aren't deleted, and pending ones still expire 30 days after they were sent.
+- **If an owner turns off email invitations:** People you invited can't open the artifact until the setting is turned back on. Accepted invitations aren't deleted, and pending ones still expire 30 days after they were sent. Colleagues you invited at a domain your company has verified keep access while they're signed in to another organization under your parent organization and **Email invitations within your parent organization** is on.
 
 ### Limits
 

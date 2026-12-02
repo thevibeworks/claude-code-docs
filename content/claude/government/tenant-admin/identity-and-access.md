@@ -130,7 +130,7 @@ Video: Organizations, seats, and routing rules (1 min 37 s). Narrated with an AI
 
 [Transcript](https://claude.com/docs/government/video-walkthroughs.md#organizations-seats-and-routing-rules)
 
-A **routing rule** is an instruction of the form "if a person matches this condition, place them in this organization." A new person whom no routing rule matches is refused: there is no default organization and no fallback. To send people to an organization by group, use a [provisioning rule](#provisioning-rules-scim) rather than the identity provider group rule shown in the video. Before you remove or reorder a sign-in rule, read [When rules move people](#when-rules-move-people).
+A **routing rule** is an instruction of the form "if a person matches this condition, place them in this organization." A new person whom no routing rule matches is refused: there is no default organization and no fallback. To send people to an organization by group, use a [provisioning rule](#provisioning-rules-scim). Before you remove or reorder a sign-in rule, read [When rules move people](#when-rules-move-people).
 
 Sign-in also refuses a new person whose email domain isn't one of your tenant's [**verified domains**](#domains).
 
