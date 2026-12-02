@@ -147,26 +147,22 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   ```
 
   ```java Java
-  import com.anthropic.models.messages.OutputConfig;
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  void main() {
-      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_SONNET_5_5)
+      .maxTokens(4096L)
+      .addUserMessage("Analyze the trade-offs between microservices and monolithic architectures")
+      .outputConfig(OutputConfig.builder()
+          .effort(OutputConfig.Effort.MEDIUM)
+          .build())
+      .build();
 
-      MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_SONNET_5_5)
-          .maxTokens(4096L)
-          .addUserMessage("Analyze the trade-offs between microservices and monolithic architectures")
-          .outputConfig(OutputConfig.builder()
-              .effort(OutputConfig.Effort.MEDIUM)
-              .build())
-          .build();
-
-      Message response = client.messages().create(params);
-      response.stopReason().ifPresent(reason -> IO.println("Stop reason: " + reason));
-      response.content().stream()
-          .flatMap(block -> block.text().stream())
-          .forEach(textBlock -> IO.println(textBlock.text()));
-  }
+  Message response = client.messages().create(params);
+  response.stopReason().ifPresent(reason -> IO.println("Stop reason: " + reason));
+  response.content().stream()
+      .flatMap(block -> block.text().stream())
+      .forEach(textBlock -> IO.println(textBlock.text()));
   ```
 
   ```php PHP
@@ -1218,7 +1214,7 @@ Replace each prefill according to what it was for:
 
 ### Migrating from Claude Sonnet 4 or earlier
 
-Claude Sonnet 4 is retired on the Claude API but available on Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Claude 3.7 Sonnet is retired. From either model, first apply every preceding section, then these changes:
+First, apply every preceding section. Then, make these changes:
 
 * **Tool versions:** Use `text_editor_20250728`, with the tool name `str_replace_based_edit_tool` and no `undo_edit` command. Use `code_execution_20260521`. See the [text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool) and the [code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version).
 * **Stop reasons:** Handle `refusal`. Claude 4.5 and later models also stop with `model_context_window_exceeded` at the context window limit. See [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).

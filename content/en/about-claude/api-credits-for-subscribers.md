@@ -66,7 +66,7 @@ If you don’t have a Claude Console organization, create one in the Console at 
   </Step>
 
   <Step title="Start building">
-    Your credits appear in the **Promotional credits** section of the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Console. Create an API key and make your first request. See [Get started](https://platform.claude.com/docs/en/get-started).
+    Your credits appear in the **Promotional credits** section of the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Console. Make your first request in the linked organization. See [Get started with Claude](https://platform.claude.com/docs/en/get-started).
   </Step>
 </Steps>
 
@@ -95,7 +95,7 @@ These API credits can only be used on the Claude Platform. The following table s
 * **Timing.** Credits arrive each billing cycle, shortly after your plan payment is processed. On annual plans, credits arrive monthly.
 * **Order.** Included credits are spent first, then any credits you’ve purchased. Auto-reload is based only on your purchased balance. It reloads when that balance reaches your threshold, even if included credits remain.
 * **Expiry.** Unused credits expire at the end of each billing cycle (or monthly for annual plans) and don’t roll over.
-* **Sharing.** Every API key and workspace in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace’s [spend limit](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits).
+* **Sharing.** All usage of the [covered products](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers#what-the-credits-cover) in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace’s [spend limit](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits).
 * **Visibility.** Your credits appear in the **Promotional credits** section of the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Console, with the amount and expiry date.
 * **Your Claude plan.** Credits don’t change your usage limits in Claude or Claude Code.
 

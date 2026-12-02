@@ -171,6 +171,26 @@ Tag the release in git when other plugins declare a version range on yours, beca
 
 To tag, run `claude plugin tag` in your shell from the plugin directory. It creates a `{name}--v{version}` tag. Add `--push` to send the tag to `origin`. The [`plugin tag` reference](https://code.claude.com/docs/en/plugins/cli-reference#plugin-tag) lists its flags.
 
+### Offer an earlier compatible release
+
+To keep serving users whose Claude Code version is outside your newest release's [`engines` range](https://code.claude.com/docs/en/plugins/manifest-reference#fields), tag an earlier release that supports their version. Those users can then get that release when they install from your marketplace or update from a lower version. They need Claude Code v2.1.323 or later.
+
+For a `github`, `url`, `git-subdir`, or relative-path [source](https://code.claude.com/docs/en/plugins/marketplace-reference.md#plugin-sources), set up your tags and marketplace entry so that Claude Code can find the release:
+
+* **Tag each release**: set `version` in `plugin.json`, then [create and push a tag](https://code.claude.com/docs/en/plugins/dependencies.md#create-a-release-tag) in [the repository that hosts the plugin](https://code.claude.com/docs/en/plugins/dependencies.md#tag-plugin-releases-for-version-resolution). To tag a past release, check out its commit first
+* **Keep a compatible release among your five highest tags**: Claude Code tries up to five, highest first. It skips pre-release versions and tags at or above the out-of-range release's version, so increment `version` when you change the range
+* **Match the names**: give the entry the same `name` as `plugin.json`, because Claude Code looks up tags by the entry's name
+* **Leave `engines` out of the entry**: set the range in `plugin.json`. Claude Code applies the entry's range to an earlier release that sets none, which can exclude those users
+* **Leave the source unpinned**: omit `ref` and `sha` from the source. For a relative path, tell users to add your marketplace's git repository without a ref such as `#stable`
+* **Plan for users with no GitHub SSH key**: for a source written as `owner/repo`, or a relative path in a marketplace added that way, tell them to set [`CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`](https://code.claude.com/docs/en/env-vars#variables) so that the tag lookup uses HTTPS
+
+To test the setup:
+
+1. [Install a Claude Code version](https://code.claude.com/docs/en/setup.md#install-a-specific-version), v2.1.323 or later, that the earlier release supports and the newest doesn't.
+2. Add the marketplace from its git host.
+3. With the plugin not yet installed, run `claude plugin install deploy-helper@your-marketplace` in your shell.
+4. Look for text such as `Installed 1.4.0, the newest that works on your version`.
+
 ### Rename or remove a plugin
 
 Never change a published plugin's `name`. After a rename, users who already installed it lose the plugin, because their install is recorded under the old name. A `renames` entry in your marketplace file migrates them instead. Change `displayName` when you want a different label.

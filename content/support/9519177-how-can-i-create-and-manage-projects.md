@@ -82,9 +82,9 @@ Your **[Projects page](https://claude.ai/projects)** has three tabs: "Your proje
 
 ---
 
-## Star projects for quick access
+## Pin projects for quick access
 
-Starring a project allows for quick access from your projects and chats list, visible when hovering over the left side of your account. You can star a project from two different areas:
+Pinning a project allows for quick access from your projects and chats list, visible when hovering over the left side of your account. You can pin a project from two different areas:
 
 ### From the “Projects” page
 
@@ -92,15 +92,15 @@ Starring a project allows for quick access from your projects and chats list, vi
 
 2. Click on the three dots ("..." button) on the upper right corner of the project.
 
-3. Select "Star" from the menu that appears.
+3. Select "Pin" from the menu that appears.
 
 ### From the project
 
 1. Open the relevant project.
 
-2. Click on the star icon in the upper right corner.
+2. Click on the pin icon in the upper right corner.
 
-3. The project will now appear in your starred items in the left side panel of your account.
+3. The project will now appear in your pinned items in the left side panel of your account.
 
 ---
 
@@ -198,7 +198,7 @@ There are two ways to make archived project active again:
 
 1. Navigate to the project
 
-2. Click on the three dots ("..." button) next to the star.
+2. Click on the three dots ("..." button) next to the pin.
 
 3. Select "Delete."
 

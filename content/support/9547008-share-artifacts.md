@@ -185,7 +185,7 @@ Legacy artifacts show "Publish" (Free, Pro, Max, and Ultra plans) or "Share & co
 
 3. Copy the public link and send it.
 
-Publishing adds the artifact to **[Artifacts](https://claude.ai/artifacts)** in your sidebar, so you can find it again outside the original chat.
+Publishing adds the artifact to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again outside the original chat.
 
 **Who can open a published chat artifact:**
 

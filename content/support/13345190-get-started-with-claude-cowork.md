@@ -178,7 +178,7 @@ Claude pauses until you choose "Allow once" or decline. Your answer replaces Aut
 
 "Always ask" applies only to the tool you choose. Claude may be able to get the same information with a different tool, in this connector or another one, without asking you. If other tools can reach that information, set them to "Always ask" too, if they have this option.
 
-Scheduled tasks may wait for your answer or finish without the tool. To let one task use the tool without asking, click "Scheduled" in the left sidebar on the web or in Claude Desktop, then open the task and edit it. Set its approval mode to Manual, and choose "Allow for all scheduled runs" when Claude asks.
+Scheduled tasks may wait for your answer or finish without the tool. To let one task use the tool without asking, click "Scheduled" in the left sidebar on the web or in Claude Desktop, or go to **[your scheduled tasks](https://claude.ai/scheduled-task)**. Then open the task and edit it. Set its approval mode to Manual, and choose "Allow for all scheduled runs" when Claude asks.
 
 ---
 
@@ -214,7 +214,7 @@ Plugins customize how Claude works for your role, team, and company. Each one bu
 
 ## Schedule recurring tasks
 
-You can set up tasks that Claude runs automatically or on demand. To schedule a task, type `/schedule` in any Cowork task. You can also click "Scheduled" in the left sidebar to view, create, and manage your scheduled tasks.
+You can set up tasks that Claude runs automatically or on demand. To schedule a task, type `/schedule` in any Cowork task. You can also click "Scheduled" in the left sidebar, or go to **[your scheduled tasks](https://claude.ai/scheduled-task)**, to view, create, and manage your scheduled tasks.
 
 Scheduled tasks run in the cloud, so they don't need your computer to be awake or the desktop app open.
 

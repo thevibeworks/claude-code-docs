@@ -138,6 +138,12 @@ Go to [**Claude's access > Channels**](https://claude.ai/admin-settings/claude-t
 
 Start a fresh thread in the channel and ask Claude to use what you added, such as running the tool your setup script installed. Threads already underway keep the environment they started on, so an existing thread won't show the change.
 
+> [!WARNING]
+>
+> If you choose a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), give each session its own container. Run each runner process in a fresh container or VM that's destroyed when the process exits, with `--capacity 1` and the default `--drain-grace-sec 0`, and don't reuse a filesystem between runner restarts.
+>
+> A session keeps a local copy of its transcript on the runner's disk, and can keep a copy of Claude's [memory](https://claude.com/docs/claude-tag/users/memory.md) there too. Sessions that share a container or a disk can read and change each other's copies, including sessions from different channels. See [Harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy#harden-your-deployment).
+
 ### Which environment a channel's sessions use
 
 When a session starts, Claude uses the first environment it finds, in this order:

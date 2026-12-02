@@ -301,7 +301,7 @@ To edit a file yourself, use the [file pane](#arrange-your-workspace):
 
 By default, your edits in the file pane save on their own, so the pane shows no **Save** button. To save your edits yourself, uncheck **Auto save** in the pane's **⋮** menu. With **Auto save** off, click **Save** after you change a file to write your edits, or **Cancel** to revert them.
 
-If the pane warns that the file changed on disk, click **Override** to write your edits over the version on disk, or **Discard** to drop your edits.
+If the pane warns that the file changed on disk, choose in the warning whether to save your edits over that version or discard them.
 
 ### Open files in other apps
 
@@ -1404,7 +1404,7 @@ Windows remote machines get less testing than Linux ones. Try your own work ther
 
 Expect these limits, among others, on a Windows remote machine:
 
-* **Terminal**: the [terminal](#run-commands-in-the-terminal) doesn't open in a session whose folder is a Windows path, such as `C:/projects/app`
+* **Terminal**: if the [terminal](#run-commands-in-the-terminal) doesn't open in a session whose folder is a Windows path, such as `C:/projects/app`, ask Claude to run your commands or use `ssh` in your own terminal
 * **Sandbox**: Claude Code runs there on native Windows, where it runs commands unsandboxed. See [where the sandbox runs](https://code.claude.com/docs/en/sandboxing.md).
 * **Plugins**: Desktop doesn't copy a plugin that holds a file or folder name Windows can't store, such as a name with `:`. The session lists the plugins that Desktop left out.
 * **MCP servers while disconnected**: to use MCP servers from your computer's `claude_desktop_config.json` [while Desktop is disconnected](#limits-while-desktop-is-disconnected), [connect through the OpenSSH client](#use-your-ssh-configuration) with Claude Desktop v6.6395.0 or later. Otherwise, keep Desktop connected while a task uses those servers.
@@ -1739,9 +1739,9 @@ To use an [MCP server](https://code.claude.com/docs/en/mcp.md) from `~/.claude.j
 
 #### Plugin hooks that don't run in an SSH session
 
-Desktop doesn't always send a plugin's [hooks](https://code.claude.com/docs/en/hooks.md) with the copy of the plugin that it puts on the remote machine, and hooks that it omits don't run. When your computer or the remote machine runs Windows, Desktop omits them. When both run macOS or Linux, you might not get them either:
+When Desktop copies a plugin to the remote machine, it sometimes omits the plugin's [hooks](https://code.claude.com/docs/en/hooks.md), and those hooks don't run. When your computer or the remote machine runs Windows, Desktop omits them. When both run macOS or Linux, you might not get them either:
 
-* **With a Claude account**: Anthropic has turned on sending hooks for only some people's accounts, and you can't look up which, so don't count on them for a guardrail.
+* **With a Claude account**: Desktop sends hooks for only some accounts, and you can't look up which, so don't count on them for a guardrail.
 * **With a [third-party provider](https://code.claude.com/docs/en/third-party-integrations.md)**: see [Plugin hooks on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions#plugin-hooks-on-the-remote-host) for when Desktop sends them.
 
 A message in the session that the plugin "runs without its hooks" confirms that Desktop omitted them, though not every session shows one. If a message says instead that a hook "gave no usable answer", skip to [Fix a hook that gave no usable answer](#fix-a-hook-that-gave-no-usable-answer).
@@ -1750,11 +1750,11 @@ If the hook is a guardrail, one that your organization relies on to block action
 
 * **A message says to install the plugin on the remote machine**: see [Install a plugin on the remote machine](#install-a-plugin-on-the-remote-machine)
 * **The "runs without its hooks" message names a step**: take that step, then start a new session. If the step is to ask your administrator, leave the rest of this section to them.
-* **That message names no step or comes back, or the hook doesn't run and the session shows no message**: define the hook on the remote machine
+* **That message comes back, or anything else**: define the hook on the remote machine
 
 ##### Define a plugin's hook on the remote machine
 
-To make a plugin's hook run in SSH sessions whether or not Desktop sends it, define the same hook in [settings](https://code.claude.com/docs/en/hooks.md#hook-locations) on the remote machine. Do this on each machine that people connect to.
+To make a plugin's hook run in SSH sessions whether or not Desktop sends it, define the same hook in [settings](https://code.claude.com/docs/en/hooks.md#hook-locations) on each remote machine that people connect to.
 
 **1. Copy the hook's scripts**
 
@@ -1781,7 +1781,7 @@ Copy the hook from the plugin's `hooks/hooks.json`. In it, replace `${CLAUDE_PLU
 Put a guardrail in managed settings, and a hook for your own use in your user settings:
 
 * **A guardrail**: add the hook to a [managed settings file or policy](https://code.claude.com/docs/en/managed-settings.md#where-each-mechanism-stores-the-policy) on that machine, and make sure that everyone the hook applies to can read the file. Keep the hook out of [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md), because those settings also reach other computers where people sign in to your organization, and those computers lack its scripts.
-* **Your own use**: add the hook to `~/.claude/settings.json` on the remote machine. If your organization limits hooks, as [`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedhooksonly) and [`strictPluginOnlyCustomization.hooks`](https://code.claude.com/docs/en/settings-reference#strictpluginonlycustomization-hooks) do, ask your administrator to add it to managed settings instead. Ask them wherever the limit is set: on your computer, on the remote machine, or in [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md).
+* **Your own use**: add the hook to `~/.claude/settings.json` on the remote machine. If your organization limits hooks, as [`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedhooksonly) and [`strictPluginOnlyCustomization.hooks`](https://code.claude.com/docs/en/settings-reference#strictpluginonlycustomization-hooks) do, ask your administrator to add it to managed settings instead.
 
 For example, suppose that the plugin's `hooks/hooks.json` runs `"${CLAUDE_PLUGIN_ROOT}/scripts/guard.sh"` before each Bash command, and that you copied the plugin's `scripts` folder to `/opt/claude-hooks/`.
 
@@ -1825,13 +1825,13 @@ To tell the new hook from the plugin's own, have the copied script create a file
 2. Try a harmless action that the new hook blocks or changes, and one that it leaves alone
 3. Check both results, and check that the file is there
 
-When the test passes, undo the change to the script and delete the file. If the new hook doesn't act, go over the variables, permissions and programs in the first two steps again. See [How Claude Code combines managed sources](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources) for when Claude Code skips a managed settings file. For other causes, see [Hook not firing](https://code.claude.com/docs/en/hooks-guide.md#hook-not-firing).
+When the test passes, undo the change to the script and delete the file. If the new hook doesn't act, go over the variables, permissions and programs in the first two steps again. For other causes, see [Hook not firing](https://code.claude.com/docs/en/hooks-guide.md#hook-not-firing).
 
 If you later start to deliver server-managed settings or an MDM policy for Claude Code, go through the previous step and test the hook again.
 
 **5. Block the action when the hook fails**
 
-For a guardrail, add `"onFailure": "block"` beside `"command"` in the new hook, so that Claude Code blocks the action when the hook itself fails. Add it only once the test has passed, because with it a broken hook blocks the action too. To test the setting, follow [Block the action when a hook fails](https://code.claude.com/docs/en/hooks.md#block-the-action-when-a-hook-fails).
+For a guardrail, once the test passes, add `"onFailure": "block"` beside `"command"`, so that Claude Code blocks the action when the hook itself fails. Then [test the setting](https://code.claude.com/docs/en/hooks.md#block-the-action-when-a-hook-fails).
 
 If Desktop sends the plugin's hooks as well, both copies can run. If you see a hook that isn't a guardrail act twice, remove the copy in settings.
 
@@ -1846,6 +1846,15 @@ If a message in the session says to install the plugin on the remote machine, [i
 If the session shows `A hook of the "<plugin>" plugin gave no usable answer, so it didn't check this action`, the hook failed on the remote machine. Check that the programs the hook's command calls, such as `python3` or `jq`, are installed on that machine. For other causes, see [Hook error in output](https://code.claude.com/docs/en/hooks-guide.md#hook-error-in-output).
 
 To block the action when the hook fails, set [`onFailure: "block"`](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) on the hook.
+
+#### Restrict hooks in SSH sessions
+
+To restrict the hooks that run in SSH sessions, set one of these keys to `true` in [managed settings](#managed-settings) on the remote machine, not on your computer:
+
+* **[`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedhooksonly)**: only [hooks that your organization deploys](https://code.claude.com/docs/en/settings-reference.md#what-runs-under-allowmanagedhooksonly) run. Hooks from the plugins that Desktop copies don't
+* **[`disableAllHooks`](https://code.claude.com/docs/en/settings-reference#disableallhooks)**: every configured hook is disabled, managed ones included
+
+On a machine that had no managed settings before, also set [`parentSettingsBehavior`](https://code.claude.com/docs/en/settings-reference#parentsettingsbehavior) to `"merge"`. If you deliver server-managed settings or an MDM policy for Claude Code, see [Check how your managed settings combine](#define-a-plugins-hook-on-the-remote-machine). Then start a new session, and check that a hook that the key disables doesn't run.
 
 #### Open an SSH session from a link
 
@@ -2492,6 +2501,8 @@ sso.claude.com
 *.claudemcpcontent.com
 ```
 
+With either list, also allow `hcaptcha.com` and `*.hcaptcha.com` for the [hCaptcha](https://www.hcaptcha.com) check at sign-in. If you block the hCaptcha hosts, sign-in can fail with a "couldn't verify your browser" message.
+
 If your organization has [IP allowlisting](https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting) enabled for Claude, route `bridge.claudeusercontent.com` through the same proxy egress as `claude.ai` and `api.anthropic.com`. If you can't route it that way, add the egress address your proxy uses for that host to your organization's IP allowlist, but only when that address is dedicated to your organization: a shared proxy egress range also admits the proxy vendor's other customers.
 
 Anthropic checks connections to that host against your organization's IP allowlist using the address they arrive from. If your proxy sends traffic for it out through an address that isn't on that allowlist, Claude in Chrome and other features that connect through the bridge stop working while the rest of the app keeps working.
@@ -2518,6 +2529,23 @@ Desktop can be distributed through enterprise deployment tools:
 For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](https://code.claude.com/docs/en/network-config.md).
 
 For the full enterprise configuration reference, see the [enterprise configuration guide](https://support.claude.com/en/articles/12622667-enterprise-configuration).
+
+#### Run the Code tab on Windows virtual desktops (VDI)
+
+[Local, cloud, and SSH sessions](#environment-configuration) in the Code tab don't need nested virtualization on a Windows virtual desktop. [Cowork](https://claude.com/docs/cowork/overview) and [WSL sessions](https://code.claude.com/docs/en/desktop-wsl.md) need nested virtualization for the virtual machine that each uses inside the virtual desktop. You can install and start Desktop without nested virtualization.
+
+To deploy Desktop, add it to your base image and persist its data:
+
+* **Base image**: with administrator rights, run the [provisioning command](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows) to add the MSIX package to the image
+* **User data**: on non-persistent virtual desktops, persist each user's Windows profile. If you use roaming profiles, add a profile container or another tool that persists `%LOCALAPPDATA%`, because roaming profiles exclude it by default. Make sure that your tool persists all of these folders under `%LOCALAPPDATA%`: `Claude-Data`, `Claude-3p`, and `Packages\Claude_pzs8sxrjxfjjc`. If you use FSLogix, check [what it keeps](https://claude.com/docs/third-party/claude-desktop/data-storage#virtual-desktops).
+
+Without those folders, users lose Desktop's data at each Windows sign-in. For example, they sign in to their Claude account again, lose their list of local and SSH sessions, and re-add their own SSH connections. Desktop also can't [rejoin a task](#reopen-a-session-after-you-quit-desktop) still running on a remote machine.
+
+To run Code tab sessions on remote machines instead of on your virtual desktops, [turn off local sessions and distribute SSH connections](#turn-off-local-sessions-and-distribute-ssh-connections).
+
+> [!NOTE]
+>
+> For what Cowork shows without nested virtualization, see [Deploy Claude Desktop for Windows](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows).
 
 ## Coming from the CLI?
 

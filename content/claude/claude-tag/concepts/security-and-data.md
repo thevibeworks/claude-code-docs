@@ -37,6 +37,10 @@ When a thread goes quiet, its sandbox is released; replying in the thread builds
 * **Persists:** The thread, its visible work, and anything pushed to a branch, opened as a pull request, or posted into Slack.
 * **Does not persist:** Files that existed only inside the sandbox. To keep generated files, ask Claude to push them to a branch or post them in the thread.
 
+> [!WARNING]
+>
+> In a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), give each session its own container. Sessions that share a container or a disk can read and change each other's local copies of transcripts and memory. See [Create the environment and choose it on a scope](https://claude.com/docs/claude-tag/admins/customize.md#create-the-environment-and-choose-it-on-a-scope) for the runner settings.
+
 Claude Tag retains channel memory and session transcripts. Because of that retention, Claude Tag isn't available to organizations with Zero Data Retention (ZDR) enabled. Claude Tag also isn't available to organizations with a customer-managed encryption (CMEK) policy, or to organizations that have the [HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://claude.com/docs/claude-tag/admins/healthcare.md#plan-and-organization-requirements).
 
 ### Credential storage
@@ -111,7 +115,7 @@ Artifacts you publish from your own Claude Code sessions work differently: they 
 
 By default, anyone in a connected Slack workspace can invoke Claude in channels, with or without a Claude account. An Owner can narrow that on the **Advanced** tab of the **Slack** page, which the **Slack** row on the **Channels** tab under **Claude's access** opens:
 
-* **Team plans**: **Restrict to your organization** limits Claude to people with a Claude account in your organization
+* **Team plans**: outside [Slack Connect channels](https://claude.com/docs/claude-tag/admins/restrict-access.md#who-can-use-claude-in-a-slack-connect-channel), **Restrict to your organization** limits Claude to people with a Claude account in your organization
 * **Enterprise plans**: **Restrict to roles with Claude Tag access** limits Claude to members whose role grants the **Claude Tag in Slack** capability
 
 See [Restrict who can use Claude](https://claude.com/docs/claude-tag/admins/restrict-access.md#restrict-who-can-use-claude). The restriction governs DMs as well as channels.
