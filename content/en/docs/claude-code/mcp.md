@@ -572,7 +572,9 @@ Use a terminal session in these cases:
 
 * **claude.ai connector in the desktop app**: it gets no tasks in local sessions
 * **Server from `claude_desktop_config.json`**: it gets no tasks either, so [add it to the CLI](#installing-mcp-servers) first
-* **Task that asks questions**: neither app shows a task's question, and Claude Code asks the server to cancel the task unless an [`Elicitation` hook](https://code.claude.com/docs/en/hooks#elicitation) accepts the request
+* **Task that asks questions**: unless you set an [`Elicitation` hook](https://code.claude.com/docs/en/hooks#elicitation) that accepts the request, the task can end when it asks:
+  * **VS Code**: you can't answer, so Claude Code asks the server to cancel the task
+  * **Desktop app**: a prompt for your answer can open if the task asks while Claude is still replying to your message. If none opens or you decline, Claude Code asks the server to cancel the task.
 
 Once the server accepts the job, you can see or stop the task in VS Code's [`/tasks`](https://code.claude.com/docs/en/vs-code#monitor-background-processes) or the desktop app's [**Background tasks** pane](https://code.claude.com/docs/en/desktop.md#watch-background-tasks). If no row appears while Claude waits on the call, or the tool fails, check these causes:
 
@@ -1151,6 +1153,8 @@ In v2.1.229, Claude Code sent `http://127.0.0.1:PORT/callback` instead, and serv
 
 **2. Add the server with your credentials**
 
+If you already added the server, run `claude mcp remove <name>` first.
+
 The tabs cover both commands: `claude mcp add` takes your client ID and callback port as flags, and `claude mcp add-json` takes them in an `oauth` object. If you registered a redirect URI, set the callback port to the port in that URI.
 
 > [tab] claude mcp add
@@ -1489,13 +1493,13 @@ After you remove your entry with `claude mcp remove <name>` and connect the serv
 
 ### Add a connector from your terminal
 
-To add a remote MCP server to your claude.ai account as a connector, run `claude mcp add --web` with a name you choose and the server's `https://` address. This requires Claude Code v2.1.330 or later and a claude.ai login on a Pro, Max, or Ultra plan.
+To add a remote MCP server to your claude.ai account as a connector, run `claude mcp add --web` with a name you choose and the server's `https://` address. This requires a claude.ai login and Claude Code v2.1.330 or later on a Pro, Max, or Ultra plan. On a Team or Enterprise plan, it requires v2.1.332 or later.
 
 The connector lives on your claude.ai account, so your Claude Code configuration doesn't change. To add the server there instead, or to set a scope, headers, or OAuth options, use [`claude mcp add --transport http`](#option-1-add-a-remote-http-server).
 
 > [!NOTE]
 >
-> On a Team or Enterprise plan, `claude mcp add --web` stops with `--web isn't available yet`. Look for a connector with the server's name or address at [claude.ai/customize/connectors](https://claude.ai/customize/connectors). If it's there, click **Connect** and go to step 4. If it isn't, ask an Owner to add it in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors) on claude.ai, then click **Connect** and go to step 4.
+> On a Team or Enterprise plan, run the command in step 1, then use [Add a connector on a Team or Enterprise plan](#add-a-connector-on-a-team-or-enterprise-plan) in place of step 2.
 
 **1. Run the command**
 
@@ -1534,6 +1538,14 @@ In an open session, run `/reload-plugins`, which also reloads connectors. Or sta
 
 To stop using a connector in Claude Code, see [Disable claude.ai connectors](#disable-claude-ai-connectors). To remove it from your account, go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors). You can't remove a connector with `claude mcp remove`.
 
+#### Add a connector on a Team or Enterprise plan
+
+On a Team or Enterprise plan, an Owner can add connectors for the organization, and members connect them. When you run `claude mcp add --web`, Claude Code checks the address against your organization's connectors and the connector directory. Follow the case that matches, in place of [step 2](#add-a-connector-from-your-terminal):
+
+* **A connector your organization added at that address**: sign in on the page that opens, or connect it at [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Then continue from [step 3](#add-a-connector-from-your-terminal).
+* **A verified listing your organization hasn't added**: claude.ai shows a **Request** button or a note on who can add it. If you can add connectors, add and connect it from the listing, then continue from [step 3](#add-a-connector-from-your-terminal). Otherwise, click **Request** or ask an Owner. If the command is still waiting, press Enter, and it ends with `claude.ai doesn't list`. Run it again once your organization has added it.
+* **Any other address, or the message `Claude Code couldn't check this address`**: the command stops. Look for the connector at [claude.ai/customize/connectors](https://claude.ai/customize/connectors). If it's there, connect it, then run `/reload-plugins` in an open session or start a new one. If it isn't, ask an Owner to add it in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors) on claude.ai, or add it there if you can. Then run the command again.
+
 #### Messages from `claude mcp add --web`
 
 Each row quotes part of a message.
@@ -1543,20 +1555,23 @@ The command stops at the message unless the row says it continues:
 | Message | What to do |
 | :- | :- |
 | `--web isn't available with` or `--web is off here` | `--web` needs [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching). If you turned fetching off, turn it back on. Otherwise, such as on a [third-party provider](https://code.claude.com/docs/en/third-party-integrations.md) or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), add the server to your Claude Code configuration with `--transport http`. |
-| `--web isn't available yet` | On a Team or Enterprise plan, follow the note under [Add a connector from your terminal](#add-a-connector-from-your-terminal). On a Pro, Max, or Ultra plan, try again: the check for your plan may not have finished. If the message stays, add the connector at [claude.ai/customize/connectors](https://claude.ai/customize/connectors), or add the server to your Claude Code configuration with `--transport http`. |
+| `--web isn't available yet` | Check that your version and plan [support the command](#add-a-connector-from-your-terminal), then try again: the check for your plan may not have finished. If the message stays, add the server to your Claude Code configuration with `--transport http`. On a Team or Enterprise plan, you can instead follow the **Any other address** case under [Add a connector on a Team or Enterprise plan](#add-a-connector-on-a-team-or-enterprise-plan). |
 | `--web takes only a name and an https address` | Remove the options the message names, or drop `--web` and use `--transport http` |
 | `The name must be 1 to 128 characters` | Change the name to meet the limits the message lists |
 | `--web needs a name, then an https:// address` | Give the name first, then the full address with `https://`: `claude mcp add --web <name> <url>` |
 | `--web needs an https:// address` | Change the address. For an `http://` server, use `--transport http`. |
 | `--web needs the host name in ASCII` | Change the address to use the host name the message shows |
 | `claude.ai connectors connect from Anthropic's servers` | Add the server to your Claude Code configuration with `--transport http` |
-| `That address looks like it has a secret` | Remove the secret and try again, or add the connector yourself at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) |
+| `That address looks like it has a secret` | Remove the secret and try again, or use [claude.ai/customize/connectors](https://claude.ai/customize/connectors) as the message says |
+| `Claude Code didn't find that address` or `Claude Code couldn't check this address` | Follow the **Any other address** case under [Add a connector on a Team or Enterprise plan](#add-a-connector-on-a-team-or-enterprise-plan) |
 | `Claude Code couldn't reach claude.ai` | Try again. If it keeps failing, check your network connection. |
 | `Claude Code couldn't read your claude.ai connectors` | Check that [a claude.ai login is active](#use-mcp-servers-from-claude-ai), that [connectors aren't turned off](#disable-claude-ai-connectors), that [`CLAUDE_CODE_SAFE_MODE`](https://code.claude.com/docs/en/env-vars#variables) isn't set, and that your network allows claude.ai |
 | `Your organization manages this computer's MCP servers` | Ask your administrator to add the server to the [managed configuration](https://code.claude.com/docs/en/managed-mcp.md) |
 | `Your MCP settings or your organization's policy don't allow` | Check [`deniedMcpServers` and `allowedMcpServers`](https://code.claude.com/docs/en/managed-mcp#policy-based-control-with-allowlists-and-denylists), or ask your administrator |
 | `A connector at that address is on your claude.ai account, but Claude Code can't use it` | Run `/mcp` in the project where you ran the command and turn the connector on. If your MCP settings or your organization's policy block it, check `deniedMcpServers` and `allowedMcpServers`, or ask your administrator. |
+| `turned off by your organization's connector settings` | Ask an Owner for access to the connector |
 | `Stopped waiting after 10 minutes` | Do what the rest of the message says |
+| `claude.ai doesn't list` | Run the command again once your organization has added the connector |
 | `works without a sign-in, but claude.ai hasn't marked it as connected` | Claude Code won't load the connector's tools. Add the server to your Claude Code configuration with `--transport http`. |
 | `claude.ai didn't say whether` | Check at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) that the connector is connected, then run `/reload-plugins` |
 | `Claude Code can't tell if` | Check at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) that the connector is connected, then run `/reload-plugins` |

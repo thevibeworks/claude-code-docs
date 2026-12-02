@@ -348,6 +348,16 @@ Either that app doesn't draw the site or element, or the session is one where th
 * **The VS Code extension is older than 2.1.299**: the chat panel draws for mods from [extension version](https://code.claude.com/docs/en/vs-code.md#install-the-extension) 2.1.299. Check the version in VS Code's Extensions view and update the extension there.
 * **The extension is older than 2.1.304 and the session doesn't fetch feature flags**: update the extension, or run `claude` in VS Code's integrated terminal instead. Sessions on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry skip the fetch. For the others that skip it, such as a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) session, see [Features that need feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching).
 
+## An audio clip doesn't play
+
+If [`$.audio.play`](https://code.claude.com/docs/en/plugins/mods/reference#look-up) is silent in a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md) in the Desktop app's Code tab, check whether sound is off, whether the window has focus, and whether the call rejects:
+
+* **Sound is off**: once the app receives a clip, a speaker button appears in the session's title bar. If the button is crossed out, select it to turn on sound, then trigger the clip again.
+* **The window doesn't have focus, or a permission prompt or question is waiting**: a clip that starts then is skipped unless it loops. Click in the window or respond, then trigger the clip again.
+* **The call rejects**: catch the error and pass `error.message` to [`$.ui.log`](https://code.claude.com/docs/en/plugins/mods/api#show-something-without-starting-a-turn), then fix the cause it names. If the message includes `the app that shows this session can't play the clip`, convert the clip to a PCM WAV file of at most 1 MiB.
+
+If the clip stays silent after these checks, or the speaker button is missing, follow [Find out why a mod does nothing](#find-out-why-a-mod-does-nothing).
+
 ## An edit or a value is lost
 
 The mod runs, and a change you made or a value it kept isn't there.

@@ -1260,7 +1260,7 @@ managed:
 | `hooks` | CLI | Org-wide [hooks](https://code.claude.com/docs/en/hooks.md) |
 | `managedMcpServers` | CLI | Remote MCP servers [provided to every matching developer](https://code.claude.com/docs/en/managed-mcp.md#provide-servers-through-managed-settings) alongside the servers they add themselves, `http` and `sse` only. See [MCP servers in a policy](#mcp-servers-in-a-policy). Requires Claude Code v2.1.259 or later on the gateway server and on clients. Earlier clients ignore the key. |
 
-Because these settings arrive over the network, the CLI shows each developer a security approval dialog before applying the settings listed below:
+Because these settings arrive over the network, the CLI shows each developer a security approval dialog before applying settings such as the following:
 
 * `hooks`
 * `env` variables that require the developer's approval, such as proxy and base-URL variables

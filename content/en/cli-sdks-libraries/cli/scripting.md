@@ -96,17 +96,17 @@ Agent not found.
 
 ## Use the CLI from Claude Code
 
-[Claude Code](https://code.claude.com/docs/en/overview) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](https://code.claude.com/docs/en/overview) can run the `ant` CLI for you. With the CLI [installed and authenticated](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), you can ask Claude Code to operate on your API resources directly. For example:
 
 * “List my recent agent sessions and summarize which ones errored.”
 * “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”
 * “Pull the events for session `session_01...` and tell me where the agent got stuck.”
 
-Claude Code runs `ant` commands, parses the structured output, and reasons over the results (no custom integration code required).
+Claude Code runs `ant` commands, parses the structured output, and uses the results to complete your request (no custom integration code required).
 
 ## Authenticate curl requests with CLI credentials
 
-Scripts that call the API with `curl` or another HTTP client can use the credentials stored by [`ant auth login`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#authentication) instead of a static API key. The OAuth access token goes in the `Authorization` header as a bearer token; the `x-api-key` header is only for static API keys.
+To call the API with `curl` or another HTTP client, use your [`ant auth login`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#authentication) credentials instead of a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys). The OAuth access token goes in the `Authorization` header as a bearer token, and `x-api-key` is only for API keys. In CI, use [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation).
 
 `ant auth print-credentials --access-token` prints the active profile’s access token, refreshing it first if it is expired or near expiry:
 

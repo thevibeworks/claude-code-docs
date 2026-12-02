@@ -29,11 +29,28 @@ Go to [**Claude's access > Channels > Slack**](https://claude.ai/admin-settings/
 | Enterprise | **Restrict to roles with Claude Tag access** | Anyone in the connected Slack workspace can use Claude, even without a Claude account | Only members whose role grants the **Claude Tag in Slack** capability can use Claude |
 | Team | **Restrict to your organization** | Anyone in the connected Slack workspace can use Claude, even without a Claude account | Only Slack users with a Claude account in your organization can use Claude |
 
-The toggle applies to channels and DMs alike. While the toggle is off, a [DM from a member who hasn't connected a Claude account](#direct-messages-from-members-without-a-claude-account) can bill to your organization.
+The toggle applies to channels and DMs alike. On the Team plan, the toggle doesn't always require sign-in in [Slack Connect channels](#who-can-use-claude-in-a-slack-connect-channel). While the toggle is off, a [DM from a member who hasn't connected a Claude account](#direct-messages-from-members-without-a-claude-account) can bill to your organization.
 
 > [!NOTE]
 >
 > You may see the earlier three-option **Members** dropdown instead of the toggle. The **Access** group keeps the dropdown while your organization's stored choice matches neither toggle state. That happens for an Enterprise organization that previously chose **Open to any organization member** (now marked deprecated), and for a Team organization still restricted by role from an earlier Enterprise plan. Switch to one of the toggle's two states. The dropdown is then replaced by the toggle, and the deprecated option is no longer offered.
+
+#### Require sign-in for members in unsupported regions
+
+Messages reach Claude through Slack's servers, so Claude doesn't check where a sender is located. If your Slack workspace includes people outside the [supported countries and regions](https://www.anthropic.com/supported-countries), require sign-in. Anthropic restricts sign-in from unsupported regions.
+
+Requiring sign-in applies to people in supported regions too. Anyone who sends Claude a request needs a connected Claude account that meets [your plan's requirement](#restrict-who-can-use-claude).
+
+Go to [**Claude's access > Channels > Slack**](https://claude.ai/admin-settings/claude-tag/channels/slack), open the **Advanced** tab, and under **Access** make the change for your plan:
+
+* **Enterprise**: turn on the **Restrict to roles with Claude Tag access** toggle. Each person then needs a connected Claude account in your organization and a role that grants **Claude Tag in Slack**.
+* **Team**: turn on the **Restrict to your organization** toggle. Outside Slack Connect channels, each person then needs a connected Claude account in your organization. For Slack Connect channels, also [turn Claude off there](#who-can-use-claude-in-a-slack-connect-channel).
+
+These limits apply after you turn on the toggle:
+
+* **Location after sign-in**: Claude doesn't check where someone with a connected account sends a message from.
+* **Reading and context**: people who haven't signed in can still read Claude's replies in channels they're in, and Claude can read their posts as context.
+* **Apps, bots, and workflows**: the toggle covers messages people send themselves. Claude can still [reply to an app, bot, or workflow post](https://claude.com/docs/claude-tag/users/when-claude-responds.md#messages-from-other-apps-and-bots) that includes `@Claude`.
 
 #### Restrict by role on Enterprise
 
@@ -282,7 +299,8 @@ In a Slack Connect channel, Claude also doesn't search your workspace, look up p
 
 People from the other company can talk to Claude by mentioning `@Claude` or by replying in a thread Claude is part of, and Claude answers them. Everyone in the channel, including the other company's people, can read what Claude posts.
 
-* **Limit Claude to your organization.** Go to [**Claude's access > Channels > Slack**](https://claude.ai/admin-settings/claude-tag/channels/slack), open the **Advanced** tab, and turn on the **Restrict to your organization** toggle (**Restrict to roles with Claude Tag access** on Enterprise). Someone from the other company who then mentions `@Claude` to start a conversation gets a message only they can see, and in an existing thread Claude declines their request. The toggle applies to channels and DMs alike, so members of your workspace without a Claude account (on Enterprise, without a role that grants **Claude Tag in Slack**) lose access too.
+* **Limit who can use Claude on Enterprise.** Go to [**Claude's access > Channels > Slack**](https://claude.ai/admin-settings/claude-tag/channels/slack), open the **Advanced** tab, and turn on the **Restrict to roles with Claude Tag access** toggle. Someone from the other company who then mentions `@Claude` to start a conversation gets a message only they can see, and in an existing thread Claude declines their request. The toggle applies to channels and DMs alike, so members of your workspace without a role that grants **Claude Tag in Slack** lose access too.
+* **Turn Claude off in Slack Connect channels on Team.** The **Restrict to your organization** toggle doesn't always require sign-in in these channels, for the other company's people or your own. To stop Claude from answering there, go to [**Claude's access > Channels**](https://claude.ai/admin-settings/claude-tag?access=channels) and open the **Slack** page. On its **Advanced** tab, set **How should Claude work in channels with guests** to **Restrict**. Do the same on each workspace's or channel's page that has its own value. Claude then also stops replying in channels with guests that those pages cover.
 * **Automatic replies.** While the channel's [**Respond automatically**](https://claude.com/docs/claude-tag/users/when-claude-responds.md#turn-automatic-replies-on-or-off) setting is on, messages from your members that don't mention Claude reach it, and Claude may reply to some of them on its own. Outside the threads Claude is part of, messages from the other company's people that don't mention Claude reach it only as context, not as requests.
 * **Commands.** Your organization's members can send `@Claude` followed by `!help`, `!mute`, `!unmute`, `!restart`, or `!fast`. People from the other company can use only `!help`, and other [commands](https://claude.com/docs/claude-tag/users/commands.md) do nothing there.
 
@@ -589,6 +607,7 @@ These are controls an admin might look for that Claude Tag doesn't have.
 * **A switch to turn workspace search off.** Claude can search public channels by keyword the same way any Slack user can; it can't read a channel's full history unless it's been added there. No setting turns workspace search off. The [**Channels Claude can search**](#limit-which-channels-claude-can-search) setting narrows it to channels Claude is in. No setting enables search in [channels that include guests](#restrict-guest-channels), where it's unavailable.
 * **Session length enforcement.** Your organization's Slack session-length policy is not enforced on this surface.
 * **IP allowlist and tenant restrictions for Slack messages.** Your Claude organization's [IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist) and [tenant restrictions](https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions), available on the Enterprise plan, don't cover the messages people send Claude in Slack. Those messages reach Anthropic from Slack's servers rather than from the sender's network. Both controls still apply to your organization on claude.ai, for example when an Owner changes Claude Tag settings. To limit who can message Claude in Slack, see [Restrict who can use Claude](#restrict-who-can-use-claude).
+* **Location-based access for Slack messages.** See [Require sign-in for members in unsupported regions](#require-sign-in-for-members-in-unsupported-regions).
 
 ## Related resources
 

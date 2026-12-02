@@ -180,7 +180,7 @@ When your paid plan ends, you can’t open Personal Finance, and Claude can’t 
 
 ## Unlink your banks after your plan has ended
 
-1. On the web, click "Customize" in the sidebar. If you see "Plugins" instead, go to claude.ai/customize/connectors/yours and skip step 2.
+1. On the web, click "Customize" in the sidebar. If you don't see "Customize," go to claude.ai/customize/connectors/yours and skip step 2.
 
 2. Click "Connectors," then click "Yours."
 

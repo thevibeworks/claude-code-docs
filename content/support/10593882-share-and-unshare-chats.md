@@ -6,7 +6,7 @@ Learn how to create shareable links to your chats with Claude. While chats are a
 
 To share a chat:
 
-1. Click the "Share" button in the upper right corner of your chat.
+1. Click "Share" in the upper right corner of your chat. If you don't see it, click the arrow next to the chat's title and select "Share session" or "Share chat."
 
 2. Click the "Share" button in the pop out to create a shareable link.
 
@@ -30,7 +30,7 @@ If Claude used your linked accounts in Personal Finance, the snapshot shows your
 
 To unshare a chat:
 
-1. Navigate to the "Share" menu.
+1. Click "Share" in the upper right corner of your chat. If you don't see it, click the arrow next to the chat's title and select "Share session" or "Share chat."
 
 2. Click the visibility dropdown.
 

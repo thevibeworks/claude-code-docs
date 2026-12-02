@@ -8,7 +8,7 @@ Our unified directory brings skills, connectors, and plugins together in one pla
 
 1. Open Claude or Claude Desktop
 
-2. Click “Customize” in the left sidebar.
+2. Click "Customize" or "Plugins" in the left sidebar. On the web, you can also go to the Customize page (**[claude.ai/customize](http://claude.ai/customize)**).
 
 3. Click on the tab you want to view: Skills, Connectors, or Plugins.
 

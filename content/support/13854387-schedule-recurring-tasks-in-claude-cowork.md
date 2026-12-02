@@ -36,7 +36,7 @@ Each scheduled task runs as its own Cowork session. You can review the results w
 
 If you've set a connector tool to "Always ask," a scheduled task that uses it may wait for your answer or finish without the tool. Learn more in **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
-Scheduled tasks run remotely, so they run on their cadence even when your computer is asleep or the Claude Desktop app is closed. Review upcoming and past runs by clicking "Scheduled" in the left sidebar on any surface.
+Scheduled tasks run remotely, so they run on their cadence even when your computer is asleep or the Claude Desktop app is closed. Review upcoming and past runs by clicking "Scheduled" in the left sidebar on any surface. If you don't see it, go to your scheduled tasks (**[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**).
 
 **Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, and on Team and Enterprise plans with Cowork in the cloud turned on, scheduled tasks you created on your computer move to the cloud automatically. Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
 
@@ -62,7 +62,7 @@ There are two ways to create a scheduled task in Cowork:
 
 **Create with Claude**
 
-1. Click “Scheduled” in the left sidebar to land on the **Scheduled tasks** page.
+1. Click “Scheduled” in the left sidebar to land on the **Scheduled tasks** page. If you don't see it, go to **[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**.
 
 2. Click “New task” in the upper right, then choose "Create with Claude."
 
@@ -78,7 +78,7 @@ There are two ways to create a scheduled task in Cowork:
 
 **Set up manually**
 
-1. Click “Scheduled” in the left sidebar to land on the **Scheduled tasks** page.
+1. Click “Scheduled” in the left sidebar to land on the **Scheduled tasks** page. If you don't see it, go to **[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**.
 
 2. Click “New task” in the upper right, then choose “Set up manually.”
 
@@ -102,7 +102,7 @@ There are two ways to create a scheduled task in Cowork:
 
 ## Manage your scheduled tasks
 
-To view and manage all your scheduled tasks, click “Scheduled” in the left sidebar. From here you can:
+To view and manage all your scheduled tasks, click “Scheduled” in the left sidebar. If you don't see it, go to your scheduled tasks (**[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**). From here you can:
 
 - View all the scheduled tasks you’ve created
 

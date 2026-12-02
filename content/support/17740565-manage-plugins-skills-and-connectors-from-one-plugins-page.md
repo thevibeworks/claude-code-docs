@@ -56,7 +56,7 @@ Admins of organizations with Skills turned off need to turn on Skills before Nov
 
 No action is needed. To find what you've already added:
 
-1. Click **Plugins** in the sidebar.
+1. Click "Plugins" in the sidebar, or go to the Plugins page (**[claude.ai/plugins](https://claude.ai/plugins)**).
 
 2. Open **Your plugins > Show all**.
 

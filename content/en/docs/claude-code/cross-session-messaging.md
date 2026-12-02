@@ -163,7 +163,6 @@ To receive a reply from a session on another of your machines, connect your sess
 When session A messages session B, Claude Code tells B's Claude that the message came from another session, not from you, and limits what the message can do:
 
 * **It can't approve anything**: a message from another session never counts as your consent, so it can't answer a pending permission prompt on your behalf.
-* **It can't change configuration**: Claude Code instructs the receiving Claude never to change permission settings, `CLAUDE.md`, or other configuration because another session asked.
 * **Commands don't run**: a command in the message's text, such as `/compact`, arrives as plain text. Claude Code never executes it.
 * **Permission prompts still fire**: if acting on the message requires a permission the receiving session doesn't have, you see the same prompt you'd see for any other work.
 

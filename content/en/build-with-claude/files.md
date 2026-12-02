@@ -471,7 +471,7 @@ The following examples read a text file and send its contents as plain text:
 
 <CodeGroup>
   ```bash cURL
-  # Encode the file's text as a JSON string so that quotes and line breaks are safe
+  # Encode the text of the file as a JSON string so that quotes and line breaks are safe
   TEXT_JSON=$(jq -Rs . document.txt)
 
   curl https://api.anthropic.com/v1/messages \
@@ -1036,7 +1036,7 @@ Deleting an expired file with `DELETE /v1/files/{file_id}` removes its metadata 
 
 Where you audit Files API requests depends on how you make them.
 
-When the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) is on for your organization, its [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) records these operations made with a Claude API key or from the Claude Console:
+When your organization’s [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) is on, its [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) records these operations from the Claude Console, a [CLI sign-in](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli), or a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys):
 
 | Operation | Request | Activity type |
 | ----- | ----- | ----- |

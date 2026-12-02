@@ -29,15 +29,13 @@ There are two ways to check:
 
 A list response might hold no user profiles or fewer than `limit` before the list ends, so keep requesting pages until `next_page` is `null`.
 
-To find out when an action opens or ends, list your user profiles at regular intervals. Compare `enforcement_status` and `enforcement_actions` with what you saw last time. If a user profile drops out of the list, it either has no open action or was deleted. Don’t rely on `updated_at` to spot a change, because changes to these fields don’t reliably update it.
+To find out when an action opens or ends, list your user profiles at regular intervals. Compare `enforcement_status` and `enforcement_actions` with what you saw last time. If a user profile drops out of the list, it either shows no open action or was deleted.
 
 Anthropic doesn’t send webhook events for these changes.
 
 ### Read the enforcement fields
 
-Each user profile in a create, retrieve, update, or list response carries two fields, `enforcement_status` and `enforcement_actions`. If a response has neither, see [If the enforcement fields are missing](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-the-enforcement-fields-are-missing). On Claude Platform on AWS, the fields don’t report actions (see [If you use Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws)).
-
-Anthropic sets both fields, so if a create or update request includes either one, the API returns a `400`.
+Each user profile in a create, retrieve, update, or list response carries two fields, `enforcement_status` and `enforcement_actions`.
 
 The following example shows these two fields on a retrieved user profile and leaves out most of its other fields:
 
@@ -61,13 +59,11 @@ The following example shows these two fields on a retrieved user profile and lea
 
 `enforcement_status` summarizes the open actions in one value:
 
-* `unrestricted`: No action is open.
-* `restricted`: At least one action is open and none of them is a ban.
+* `unrestricted`: The user profile shows no open action.
+* `restricted`: At least one action is open and none of them is a ban. If a restriction has an end date, you don’t need to stop serving the end customer. Such a restriction might cover only some models.
 * `banned`: A ban is open.
 
-`enforcement_status` is separate from `external_user_details.account_status`, which records your own decision about the account.
-
-`enforcement_actions` lists the open actions and is empty when there are none. An action drops off the list once it ends, so if you need a history, store the actions you read. Each action has these fields:
+`enforcement_actions` lists the open actions and is empty when there are none. Each action has these fields:
 
 * `type`: `restriction` or `ban`.
 * `id`: The action’s ID, which starts with `enac_`.
@@ -76,7 +72,11 @@ The following example shows these two fields on a retrieved user profile and lea
 * `opened_at`: When Anthropic opened the action.
 * `expires_at`: When the action ends by itself. It’s `null` when the action has no end date.
 
-Anthropic can add values to these fields, so make sure your code can handle [a value it doesn’t recognize](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-a-field-has-a-value-that-you-dont-recognize).
+Anthropic can add values to these fields, so make sure your code can handle [a value it doesn’t recognize](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-a-field-has-a-value-that-you-dont-recognize). An action drops off the `enforcement_actions` list once it ends, so if you need a history, store the actions you read.
+
+Even when `enforcement_status` is `unrestricted`, Anthropic can refuse a request that carries the user profile’s ID for a reason that the enforcement fields don’t show. If you ask Anthropic about a refused request, include its [request ID](https://platform.claude.com/docs/en/api/errors#request-id) and the user profile’s ID.
+
+On Claude Platform on AWS, the enforcement fields don’t always report actions (see [If you use Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws)). If a response has neither `enforcement_status` nor `enforcement_actions`, see [If the enforcement fields are missing](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-the-enforcement-fields-are-missing).
 
 ## Update a user profile
 
@@ -86,21 +86,23 @@ Update a user profile when the end customer’s details or account status change
 * Each field you send in [`external_user_details`](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer) replaces the stored value. You can’t clear a value, because the API rejects `null` with a `400`.
 * `metadata` merges key by key. A key you send overwrites its stored value, an empty string deletes the key, and any key you leave out stays as it is.
 
-The cURL samples on this page send an access token, such as a [workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) token, from `ANTHROPIC_AUTH_TOKEN`. Because that variable takes precedence over federation environment variables and federation profiles, set it only in the shell where you run the samples.
-
 The following example marks the account as suspended and deletes a `trial_cohort` metadata key:
 
 <CodeGroup>
-  ```bash cURL
-  curl "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
-    -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "external_user_details": {"account_status": "suspended"},
-      "metadata": {"trial_cohort": ""}
-    }'
-  ```
+  <CodeGroupItem>
+    This sample and others like it on this page send an access token from `ANTHROPIC_AUTH_TOKEN`, such as a [workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) token. Set that variable only in the shell where you run them. The SDK and the CLI also read it, and it takes precedence over federation environment variables and federation profiles.
+
+    ```bash cURL
+    curl "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
+      -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+      -H "anthropic-version: 2026-10-21" \
+      -H "content-type: application/json" \
+      -d '{
+        "external_user_details": {"account_status": "suspended"},
+        "metadata": {"trial_cohort": ""}
+      }'
+    ```
+  </CodeGroupItem>
 
   ```bash CLI
   ant user-profiles update \
@@ -216,14 +218,16 @@ The following example marks the account as suspended and deletes a `trial_cohort
   ```
 </CodeGroup>
 
+`enforcement_status` is separate from `external_user_details.account_status`, which records your own decision about the account. Anthropic sets `enforcement_status` and `enforcement_actions`, so if a create or update request includes either of these fields, the API returns a `400`.
+
 ## Delete a user profile
 
 [`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/en/api/user_profiles/delete) deletes a user profile and the details you supplied for it, including `name`, `external_user_details`, and `metadata`. It doesn’t remove the trust and safety records that Anthropic keeps about that user profile ID. You can delete user profiles on the Claude API and Claude Platform on AWS.
 
 Delete a user profile when an end customer closes their account or asks you to erase their data:
 
-* **The customer leaves:** Stop sending the user profile’s ID on their requests, and then delete the user profile.
-* **The customer stays with you after an erasure request:** Create a new user profile, switch their requests to its ID, and then delete the old user profile.
+* **The end customer leaves:** Stop sending the user profile’s ID on their requests, and then delete the user profile.
+* **The end customer stays with you after an erasure request:** Create a new user profile, switch their requests to its ID, and then delete the old user profile.
 
 If the customer stays and a workspace has the old user profile attached, that workspace rejects requests that carry the new ID. Before you switch, see [If a workspace has a user profile attached](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached).
 
@@ -327,12 +331,16 @@ Treat a value you don’t recognize as follows:
 | `enforcement_actions[].reason` | `unspecified` |
 | `enforcement_actions[].action` | `null` |
 
+### If you check `updated_at` for changes
+
+Don’t rely on `updated_at` to spot a change, because changes to `enforcement_status` and `enforcement_actions` don’t reliably update it. For what to compare instead, see [Find user profiles that have an open action](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#find-profiles-that-have-an-open-action).
+
 ### If the enforcement fields are missing
 
-If a response has neither `enforcement_status` nor `enforcement_actions`, check the request’s `anthropic-beta` header. The `user-profiles-2026-09-04` beta and any earlier user profiles beta leave both fields out and make the `enforcement_status[]` list filter return a `400`. Remove that beta, but keep any others.
+If a response has neither `enforcement_status` nor `enforcement_actions`, check the request’s `anthropic-beta` header. The `user-profiles-2026-09-04` beta and any earlier user profiles beta leave both fields out and make the `enforcement_status[]` list filter return a `400`. Remove that beta, but keep any other betas.
 
 With the SDK or the CLI, call `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`) instead of `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`), because the beta namespace sends the `user-profiles-2026-08-18` beta.
 
 ### If you use Claude Platform on AWS
 
-On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), the enforcement fields don’t report actions: `enforcement_status` is always `unrestricted`, and `enforcement_actions` is always empty. Anthropic also doesn’t refuse requests there because of an open action.
+On [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), don’t rely on the enforcement fields to report actions. A user profile there can show an open action, or it can show `unrestricted` and an empty `enforcement_actions` while one is open.

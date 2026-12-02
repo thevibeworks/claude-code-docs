@@ -608,7 +608,9 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Vision (images)](https://platform.claude.com/docs/en/build-with-claude/vision)
 * [Web domain restrictions](https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions)
 * [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)
+  * [Dynamic filtering](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering)
 * [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)
+  * [Dynamic filtering](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#dynamic-filtering)
 
 ### Claude Managed Agents
 
