@@ -2384,7 +2384,7 @@ The status is the proxy's answer to the `CONNECT`. The host never answered, so e
 * `HTTP 407`: the proxy requires credentials it didn't get. Put them in the proxy URL, as [Basic authentication](https://code.claude.com/docs/en/network-config.md#basic-authentication) shows.
 * `HTTP 403`: the proxy refuses to tunnel to `*.frame.claudeusercontent.com`. Ask whoever runs the proxy to allow that host, which [Network access requirements](https://code.claude.com/docs/en/network-config.md#network-access-requirements) lists.
 * Any other status, such as `HTTP 502`: the proxy didn't open the tunnel for its own reason, such as failing to reach the host. Look the status up in the proxy's logs.
-* `unreadable reply` in place of a status: whatever is at the proxy address didn't answer with an HTTP status line. Check that the address is an HTTP proxy.
+* `unreadable reply`, or other text that ends in `readable reply`, in place of a status: the server at the proxy address didn't answer with an HTTP status line. Check that the address is an HTTP proxy and that the proxy is running.
 
 **What to do:**
 
