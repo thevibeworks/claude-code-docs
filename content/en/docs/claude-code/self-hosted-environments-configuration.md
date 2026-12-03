@@ -380,7 +380,9 @@ name="runner-${CLAUDE_RUNNER_SESSION_ID}"
 4. If your platform still has the workload from the first request, because nothing [removed](#make-on-demand-runners-exit-when-idle) it when its runner exited, the hook creates no new workload and no runner starts
 5. Each later spawn request for the session ends the same way
 
-Open your own hook and read what it does when the workload already exists, for example when your platform rejects the duplicate name. Find that behavior in the first column to see what the re-opened session shows in the **Activity** tab:
+Open your own hook and read what it does when the workload already exists, for example when your platform rejects the duplicate name.
+
+The following table lists hook responses and what the re-opened session shows in the **Activity** tab:
 
 | When the workload exists, your hook | **Queued** changes to **Failed** | Spawn error |
 | :- | :- | :- |

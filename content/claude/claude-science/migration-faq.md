@@ -8,7 +8,7 @@
 
 > [!WARNING]
 >
-> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
 
 Claude Science (beta) is moving from the standalone Claude Science desktop app into Claude. You can use the app where it's already installed until:
 
@@ -66,19 +66,19 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > Featured connectors are included in Claude Science in Claude. Specialists and skills arrive turned off if they were off in the app, or had restrictions there that can't carry over. You can turn them on in Plugins or Customize, whichever your sidebar shows.
 >
-> **Doesn't come over, but you can set it up again in Claude:**
+> **Doesn't come over automatically, but you can set it up again in Claude:**
 >
 > * Connector sign-ins, custom connectors, and cloud storage connections, where Claude supports them.
+> * Remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team once your admin turns it on). It now connects over HTTPS instead of SSH.
 > * Permissions you gave the app. Add folders from the + menu in the Claude desktop app, choose Auto or Manual in the chat box, and choose "Always allow" for connector actions when Claude asks. You can also choose it in Plugins or Customize > Connectors, whichever your sidebar shows. On Team and Enterprise, your admin may limit these options.
 > * Websites you allowed (Team and Enterprise). Copy your list, or find it in the full report you can download after adding, and ask your admin to add them.
+> * Modal connections. New plugin coming soon from Modal. Check the Claude Directory for updates. You keep your Modal account, images, and data.
+> * BioNeMo NIM connections. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the Claude Directory for updates.
 >
 > **Doesn't come over, and isn't available in Claude yet:**
 >
 > * Saved credentials, like API keys and passwords. Some services let you sign in instead.
 > * Package mirror settings.
-> * SSH settings. You can connect your own compute over HTTPS instead of SSH.
-> * Modal connections. New plugin coming soon from Modal. Check the Claude Directory for updates. You keep your Modal account, images, and data.
-> * BioNeMo NIM connections. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the Claude Directory for updates.
 >
 > **Doesn't come over, and stays where it is:**
 >

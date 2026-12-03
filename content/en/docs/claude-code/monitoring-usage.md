@@ -1737,7 +1737,7 @@ Without `OTEL_LOG_TOOL_DETAILS`, these events drop the identifying detail:
 
 Rows for `safety_event` apply only to a session on v2.1.307 through v2.1.311 that [still sends the event](#safety-event).
 
-When building detection rules, look up the signal you want to monitor and query your backend for the corresponding event and attributes:
+For detection rules, the following table lists signals with the event and attributes to query:
 
 | Signal | Event | Key attributes |
 | - | - | - |

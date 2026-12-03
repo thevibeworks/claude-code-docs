@@ -517,7 +517,9 @@ When `allowManagedMcpServersOnly` is `true`, allowlists from user, project, and 
 
 ## How restrictions appear to users
 
-For what users see at startup when `managed-mcp.json` is deployed and the session also has `--mcp-config` servers, see [Exclusive control with managed-mcp.json](#exclusive-control-with-managed-mcp-json). Use this table to recognize the other reports and to tell users what to expect before you roll out a change:
+For what users see at startup when `managed-mcp.json` is deployed and the session also has `--mcp-config` servers, see [Exclusive control with managed-mcp.json](#exclusive-control-with-managed-mcp-json).
+
+The following table shows what users see in other cases:
 
 | Restriction | What the user sees |
 | :- | :- |
