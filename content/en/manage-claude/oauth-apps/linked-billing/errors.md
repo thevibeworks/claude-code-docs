@@ -67,7 +67,7 @@ For these causes, `error_description` reads `the user declined the request`, so 
 
 Each customer’s organization can have only one connection to your app at a time, and so can each of your profiles. `error_description` says which of these two causes applies:
 
-1. **The organization already has a connection**, through another of your profiles. This is the usual cause, and `error_description` starts `This organization already has an active connection`. On your [User profiles page](https://platform.claude.com/user-profiles), look for another profile of this customer that shows as **Linked**. Anthropic doesn’t show which organization a profile is linked to, so confirm with the customer that it’s theirs.
+1. **The organization already has a connection**, through another of your profiles. This is the usual cause, and `error_description` starts `This organization already has an active connection`. On your [User profiles page](https://platform.claude.com/customers/user-profiles), look for another profile of this customer that shows as **Linked**. Anthropic doesn’t show which organization a profile is linked to, so confirm with the customer that it’s theirs.
 
    * **You find it:** Bill the customer through that profile, or [unlink that profile](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#unlink-a-customer) and send the customer to approve again with the profile that was refused.
    * **None of this customer’s profiles is linked:** The person might have selected an organization that belongs to another of your customers. Send them to approve again, and ask them to check which organization they select.
@@ -160,7 +160,7 @@ Check these causes in order:
 
 2. **The customer hasn’t linked through this app.** The [connection status](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#check-a-links-status) reads `not_connected`. A profile linked only through another of your apps, such as a [separate test app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#if-you-run-several-apps), isn’t linked to this one. Until the customer [links through this app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#send-them-to-approve), a request can bill only you, with `bill_to: "self"`.
 
-3. **The connection has ended.** The connection status reads `disconnected`, and the profile shows as **Unlinked** on your [User profiles page](https://platform.claude.com/user-profiles). The status’s `last_revoked_reason.type` says why. Until the customer [links again](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#link-a-customer-again), a request can bill only you, with `bill_to: "self"`.
+3. **The connection has ended.** The connection status reads `disconnected`, and the profile shows as **Unlinked** on your [User profiles page](https://platform.claude.com/customers/user-profiles). The status’s `last_revoked_reason.type` says why. Until the customer [links again](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#link-a-customer-again), a request can bill only you, with `bill_to: "self"`.
 
 4. **The connection status reads `connected`, and the request is still refused.**
 
@@ -184,7 +184,7 @@ Check these causes in order:
 3. **The customer’s organization.** You can’t see its status from your side, so ask the customer how their organization pays for its Claude API usage.
 
    * **It isn’t eligible:** It must [pay Anthropic directly](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#eligible-customers). Some organizations billed through a cloud marketplace can link, and then every request that you bill to them gets this error.
-   * **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](https://platform.claude.com/settings/billing) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached), try again later.
+   * **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](https://platform.claude.com/spending/billing) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached), try again later.
 
 4. **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
 
@@ -192,9 +192,9 @@ Check these causes in order:
 
 Ask a person with the Admin or Billing role at the customer to check these in the Claude Console. The response doesn’t say which one applies:
 
-* **Their spend cap for your app:** On the page for your app under [Linked platforms](https://platform.claude.com/linked-platforms), they can set or raise it. A cap set there replaces the default cap that they set for all linked platforms.
-* **Their organization’s monthly spend limit:** Under [Spend limits](https://platform.claude.com/settings/billing#spend-limits), they can raise it.
-* **Their credit balance:** On their [Billing page](https://platform.claude.com/settings/billing), they can buy credits. A purchase can take some time to apply, so a request soon after it can still get this error. If so, try again later. Some credits can’t pay for these requests: see [Which credits can pay](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#which-credits-can-pay). A balance above $0 USD can therefore still get this error.
+* **Their spend cap for your app:** On the page for your app under [Linked platforms](https://platform.claude.com/keys/linked-platforms), they can set or raise it. A cap set there replaces the default cap that they set for all linked platforms.
+* **Their organization’s monthly spend limit:** Under [Spend limits](https://platform.claude.com/spending/billing#spend-limits), they can raise it.
+* **Their credit balance:** On their [Billing page](https://platform.claude.com/spending/billing), they can buy credits. A purchase can take some time to apply, so a request soon after it can still get this error. If so, try again later. Some credits can’t pay for these requests: see [Which credits can pay](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#which-credits-can-pay). A balance above $0 USD can therefore still get this error.
 
 While your app isn’t live, a cap can’t go above $50 USD. A refusal at $50 USD then lasts until the next month begins (UTC): see [Caps while testing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#caps-while-testing).
 
@@ -205,7 +205,7 @@ An organization that has billing set up but no credit gets this code. One whose 
 What to do depends on when the error arrives:
 
 * **Before a reply starts:** Anthropic can’t bill the customer’s organization, for example because it’s suspended. The response doesn’t say why. Ask the customer to check their Claude account and their billing status with Anthropic.
-* **After Claude has started a reply:** Usually, the organization’s credit ran out, though a suspension can also cut a reply. Ask the customer to buy credits on their [Billing page](https://platform.claude.com/settings/billing) or to check their account.
+* **After Claude has started a reply:** Usually, the organization’s credit ran out, though a suspension can also cut a reply. Ask the customer to buy credits on their [Billing page](https://platform.claude.com/spending/billing) or to check their account.
 
 A request that isn’t streamed gets an HTTP `402` in both cases, so follow both. A customer who has no credit when the request arrives gets [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached) instead.
 

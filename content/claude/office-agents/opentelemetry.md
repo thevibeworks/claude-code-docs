@@ -156,7 +156,7 @@ A record can carry these attributes, in addition to the
 | `error_code` | Error code from Office or from the failed request, when there is one |
 | `http_status` | Status of a failed HTTP request, when there is one |
 | `stack_frames` | Up to three stack frames, each a function name, a script file or URL, and a line number, without the error message. By default the add-in cuts each URL down to its scheme, host, port, and path |
-| `reason`, `outcome`, `kind`, `attempts`, `count`, `cap` | Values that add detail to some messages, usually a fixed code or a count. A few hold a short phrase from the add-in's code. The `reason` of a skill that failed to load holds that error's text, and the `reason` of a settings document the add-in could not read can quote a value from that document |
+| `reason`, `outcome`, `kind`, `attempts`, `count`, `cap` | Values that add detail to some messages, usually a fixed code or a count. A few hold a short phrase from the add-in's code. The `reason` of a settings document the add-in could not read can quote a value from that document |
 | `session_id` | Same value as `session.id` on spans |
 | `surface`, `vendor` | Same values as `agent.surface` and `agent.vendor` on spans |
 | `office.platform`, `office.host_detail` | The Office platform and, in Outlook, the Outlook client, when the add-in recorded them |
@@ -189,6 +189,47 @@ collector forward to your backend. The collector makes the authenticated
 call to your backend, so no credential needs to appear in export headers
 that reach every signed-in user's browser.
 
+### Address format
+
+Set `otlp_endpoint` to the collector's base URL: a full URL that starts
+with `https://` and does not end in `/v1/traces`. The add-in appends
+`/v1/traces` for spans and `/v1/logs` for log records.
+
+Browsers block requests from the add-in to most `http://` addresses. Some
+browsers allow the user's own machine, such as `localhost`, and others do
+not.
+
+The add-in refuses an address that has any of these faults:
+
+* It is not a valid URL. A space in or just after the host name makes it
+  invalid.
+* It uses a scheme other than `https://` or `http://`. This happens when a host
+  name and port leave out `https://`: the browser reads the host name as the
+  scheme.
+* It contains a user name or password. If your collector needs credentials,
+  send them in `otlp_headers`.
+* It leads to the add-in's own server. This happens when an address leaves out
+  `https://`, or has a stray space after `https:`.
+
+Once the add-in has loaded a refused address, and until a corrected address
+takes effect:
+
+* The add-in sends no traces or logs, to your collector or to Anthropic, and
+  does not send the headers you configured.
+* Metrics and usage events are not affected. They report that an address was
+  refused, without the address.
+* The task pane shows no message. The browser console of the task pane shows
+  one warning that starts with `[claude] Telemetry collector not used`.
+
+When a corrected address takes effect depends on where you set it:
+
+| Where the address is set | When the correction takes effect |
+| - | - |
+| Claude admin console | The next time the add-in loads |
+| Enterprise Admin Console | As [Change settings or turn off sign-in](https://claude.com/docs/office-agents/admin-console.md#change-settings-or-turn-off-sign-in) describes |
+| Bootstrap endpoint response | When the add-in next loads, or at its next scheduled call to the endpoint, before the response expires |
+| Manifest URL or Entra ID claim | For users who are already connected, after they log out and sign in again. Logging out deletes their saved Outlook conversations and writing style |
+
 ## Set up the collector
 
 Configuration differs by how your users sign in.
@@ -213,7 +254,7 @@ described in
 
 | Key | Format | Description |
 | - | - | - |
-| `otlp_endpoint` | HTTPS URL | Collector base URL. Trailing slashes are stripped |
+| `otlp_endpoint` | HTTPS URL | Collector base URL. One trailing slash is stripped |
 | `otlp_headers` | `key1=value1,key2=value2` | Optional authentication headers |
 | `otlp_resource_attributes` | `key1=value1,key2=value2` | Optional attributes added to the resource of every span and log record. See [Label spans with resource attributes](#label-spans-with-resource-attributes) |
 

@@ -50,7 +50,7 @@ If your identity provider isn’t among the [identity providers](https://platfor
 
 The app is your product’s registration with Anthropic. It ties your redirect URI, the address in your product that receives the browser after a customer approves, to a client ID.
 
-1. On the [OAuth apps](https://platform.claude.com/settings/oauth-apps) page in the Console, click **Create**.
+1. On the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console, click **Create**.
 
 2. Enter your app’s name and redirect URI.
 

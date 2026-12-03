@@ -9,7 +9,7 @@
 A remote MCP server can let Claude in one of three ways:
 
 * **OAuth 2.0**: each user signs in to your service with their own account when they connect
-* **A static credential**: an organization Owner enters an API key or bearer token once when adding the connector, and Claude sends it in a request header on every call. This is in beta
+* **A static credential**: Claude sends an API key or bearer token in a request header on every call. On a custom connector, the person who adds the connector enters it once
 * **No authentication**: the server accepts requests from anyone who has its URL
 
 This page is for developers building a remote MCP server that people use in Claude. The same authentication infrastructure backs claude.ai, Claude Desktop, Claude mobile, Claude Code, and Cowork, so the requirements here apply to all of them.
@@ -40,14 +40,14 @@ Claude supports the following authentication types for remote MCP servers.
 | `oauth_cimd` | OAuth 2.0 with [Client ID Metadata Document](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#client-id-metadata-documents) | Supported by default |
 | `oauth_anthropic_creds` | OAuth 2.0 with [Anthropic-held client credentials](#anthropic-held-client-credentials) | Supported. [Enter the client in the developer portal](#enter-your-oauth-client-in-the-developer-portal) |
 | `custom_connection` | Custom URL or OAuth client credentials [entered at connection time](#credentials-entered-at-connection-time) | Contact `mcp-review@anthropic.com` |
-| `static_headers` | Fixed credential (API key or bearer token) entered by an organization Owner as a request header when adding the connector | Beta, for a limited set of organizations |
+| `static_headers` | Fixed credential (API key or bearer token) sent as a request header. On a custom connector, the person adding the connector enters it | Custom connectors on Free, Pro, Max, Ultra, Team, and Enterprise plans |
 | `none` | No authentication (authless server) | Supported by default. To leave some tools open and require sign-in for others, see [Lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md) |
 
 If your server URL varies per customer, read [Servers with per-customer URLs](#servers-with-per-customer-urls) before you pick a type.
 
 ### Static credentials in request headers
 
-With a static credential, an organization Owner enters an API key or bearer token once when they add your connector, and Claude sends it in a request header on every call from anyone in that organization. This type is in beta and available to a limited set of organizations. Owners whose organization doesn't have access don't see the **Request headers** section when they add a connector. If your server uses it:
+With a static credential, Claude sends an API key or bearer token in a request header on every call. Custom connectors can use it on Free, Pro, Max, Ultra, Team, and Enterprise plans, and the person who adds the connector enters the credential once. On Team and Enterprise plans, an Owner adds the connector and enters the credential for everyone in the organization. If your server uses it:
 
 * **Read the credential from a request header**: standard authentication header names such as `authorization`, `x-api-key`, and `x-auth-token` work for every connector. If you need a different header name, Anthropic has to approve it before Owners can save the connector, so ask `mcp-review@anthropic.com` first
 * **Never accept it in the URL**: don't read tokens from query parameters such as `?token=` or `?apiKey=`. URLs end up in server logs, proxies, and browser history, and the MCP authorization specification [prohibits access tokens in the query string](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#token-requirements)
@@ -144,7 +144,7 @@ For each request header on your listing, select the **Anthropic holds one shared
 
 ### Credentials entered at connection time
 
-`custom_connection`, labeled **Custom URL or credentials at connection time** in the submission portal, asks each customer for the OAuth client that Claude should use, instead of Claude registering one or Anthropic holding one.
+`custom_connection` asks each customer for the OAuth client that Claude should use, instead of Claude registering one or Anthropic holding one.
 
 Each customer must be able to create an OAuth client in your product, which usually means an administrator sets up the connector for their organization. If your customers can't create OAuth clients, use CIMD or DCR instead.
 
@@ -257,7 +257,7 @@ When a customer adds your server by URL as a custom connector, Claude identifies
 
 * **Support CIMD or DCR**: customers can then connect without registering a client with you first. See [DCR and CIMD details](#dcr-and-cimd-details) for what each needs from your authorization server
 * **Require a client secret only for confidential clients**: the secret is optional in the dialog, so customers need one only if your authorization server requires confidential-client authentication
-* **Use request headers for a fixed API key or token**: for servers that authenticate with a fixed credential rather than OAuth, request header authentication (`static_headers`) is available in beta. See [Supported authentication types](#supported-authentication-types) and [Authenticate with request headers](https://claude.com/docs/connectors/custom/add-unlisted.md#authenticate-with-request-headers) for what Owners see
+* **Use request headers for a fixed API key or token**: for servers that authenticate with a fixed credential rather than OAuth, request header authentication (`static_headers`) is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. See [Supported authentication types](#supported-authentication-types) and [Authenticate with request headers](https://claude.com/docs/connectors/custom/add-unlisted.md#authenticate-with-request-headers) for what customers see when they add your server
 
 ## Network reference
 

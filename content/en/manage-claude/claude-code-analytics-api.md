@@ -10,7 +10,7 @@ description: Programmatically access your organization's Claude Code usage analy
 
 If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](https://platform.claude.com/docs/en/manage-claude/admin-api-keys) page. An individual Console account must first set up an organization on the [Organization settings](https://platform.claude.com/settings/organization) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
-The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, allowing organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](https://platform.claude.com/claude-code) in the Claude Console, without the complexity of the OpenTelemetry integration.
+The Claude Code Analytics Admin API provides programmatic access to daily aggregated usage metrics for Claude Code users, allowing organizations to analyze developer productivity and build custom dashboards. This API provides more detail than the basic [Analytics dashboard](https://platform.claude.com/spending/claude-code) in the Claude Console, without the complexity of the OpenTelemetry integration.
 
 This API allows you to better monitor, analyze, and optimize your Claude Code adoption:
 
@@ -290,7 +290,7 @@ The Claude Code Analytics API helps you understand and optimize your team’s de
 
 * [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api)
 * [Admin API reference](https://platform.claude.com/docs/en/api/beta/organization)
-* [Claude Code Analytics dashboard](https://platform.claude.com/claude-code) in the Claude Console
+* [Claude Code Analytics dashboard](https://platform.claude.com/spending/claude-code) in the Claude Console
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) - Track token usage and cost across your organization
 * [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) - Retrieve audit and activity data
 * [Identity and access management](https://code.claude.com/docs/en/iam)

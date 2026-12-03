@@ -72,6 +72,7 @@ Platforms that manage or route connections between MCP clients and servers.
 | Client | [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview.md) | [Client Credentials](https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials.md) | [Enterprise Auth](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization.md) | [Skills](https://modelcontextprotocol.io/extensions/skills/overview.md) | [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview.md) | [Events](https://modelcontextprotocol.io/extensions/events/overview.md) |
 | - | :-: | :-: | :-: | :-: | :-: | :-: |
 | [Archestra.AI](https://www.archestra.ai/) | | | | | | |
+| [agentgateway](https://agentgateway.dev/) | | | | | | |
 
 > [!NOTE]
 >

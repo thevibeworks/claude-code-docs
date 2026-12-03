@@ -31,9 +31,9 @@ If you have configured Enterprise Frontier Safeguards for a workspace, your own 
 
 Anthropic’s Claude Managed Agents service doesn’t run sessions or [dreams](https://platform.claude.com/docs/en/managed-agents/dreams) in a workspace with Anthropic Human Review off. That workspace’s existing sessions stop accepting new messages. The [Batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) refuses new batches in that workspace too. To run sessions, dreams, or batches, create them in a workspace that has Anthropic Human Review on.
 
-To configure Anthropic Human Review for a workspace, go to the [Data retention](https://platform.claude.com/settings/privacy) page as an Organization Admin. A change can take up to 2 hours to apply. Workspaces that use Enterprise Frontier Safeguards always have Anthropic Human Review off. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, using Enterprise Frontier Safeguards is the only way to turn it off.
+To configure Anthropic Human Review for a workspace, go to the [Data retention](https://platform.claude.com/data-controls/retention) page as an Organization Admin. A change can take up to 2 hours to apply. Workspaces that use Enterprise Frontier Safeguards always have Anthropic Human Review off. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, using Enterprise Frontier Safeguards is the only way to turn it off.
 
-You can enforce Anthropic Human Review settings across your new workspaces by [setting a workspace policy](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) on your organization’s [Data retention](https://platform.claude.com/settings/privacy) page.
+You can enforce Anthropic Human Review settings across your new workspaces by [setting a workspace policy](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) on your organization’s [Data retention](https://platform.claude.com/data-controls/retention) page.
 
 For more, see [Set up Enterprise Frontier Safeguards on Claude Platform](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console), [Turn on EFS on Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#turn-on-efs-for-a-workspace), or [Turn on EFS on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#turn-on-efs-for-a-workspace).
 
@@ -85,7 +85,7 @@ Here’s how to read the response:
 * **An `anthropic_access` event:** Someone at Anthropic viewed your data. The [reason codes](https://platform.claude.com/docs/en/manage-claude/access-transparency#reason-codes) explain why.
 * **A 400 error, `Compliance API is not enabled for this organization`:** The Compliance API is off. Turn it on with the **Compliance API** toggle, wait about 1 minute, then send the Activity Feed request again.
 
-To turn on the Compliance API, use the **Compliance API** toggle on the [Compliance](https://platform.claude.com/settings/security) page in the Claude Console. Your IAM principal needs the `aws-external-anthropic:UpdateComplianceSettings` action on `Resource: "*"`. The `AnthropicFullAccess` policy includes this action.
+To turn on the Compliance API, use the **Compliance API** toggle on the [Compliance](https://platform.claude.com/data-controls/compliance) page in the Claude Console. Your IAM principal needs the `aws-external-anthropic:UpdateComplianceSettings` action on `Resource: "*"`. The `AnthropicFullAccess` policy includes this action.
 
 ## Next steps
 

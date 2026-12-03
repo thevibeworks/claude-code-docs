@@ -26,7 +26,7 @@ If your Claude Console sidebar doesn’t show **Account managed by AWS**, follow
 
 * You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). You need its compartment ID for the sample key policy.
 
-In the Claude Console, open the [Data retention](https://platform.claude.com/settings/privacy) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](https://platform.claude.com/docs/en/api/organization/workspaces/retrieve) endpoint returns it as `compartment_id`.
+In the Claude Console, open the [Data retention](https://platform.claude.com/data-controls/retention) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](https://platform.claude.com/docs/en/api/organization/workspaces/retrieve) endpoint returns it as `compartment_id`.
 
 ## In AWS: create the key
 
@@ -185,7 +185,7 @@ Sign in to the Claude Console through AWS. To script this part instead, use the 
 
 <Steps>
   <Step title="Open the encryption key settings">
-    In the Claude Console, open [Encryption keys](https://platform.claude.com/settings/privacy#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+    In the Claude Console, open [Encryption keys](https://platform.claude.com/data-controls/retention#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
   </Step>
 
   <Step title="Add the key">

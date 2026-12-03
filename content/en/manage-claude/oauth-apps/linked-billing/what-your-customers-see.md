@@ -38,7 +38,7 @@ With [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-ap
 
 ## How it works
 
-For example, an Admin at Acme approves your app on Claude’s approval page and sets a monthly spend cap of $200 USD for it. Later, Acme can change the cap or unlink your app on its [Linked platforms](https://platform.claude.com/linked-platforms) page. Anthropic emails Acme’s Admin and Billing members when the connection is made and when Acme unlinks your app. It also emails them when spend reaches 80 percent of the cap.
+For example, an Admin at Acme approves your app on Claude’s approval page and sets a monthly spend cap of $200 USD for it. Later, Acme can change the cap or unlink your app on its [Linked platforms](https://platform.claude.com/keys/linked-platforms) page. Anthropic emails Acme’s Admin and Billing members when the connection is made and when Acme unlinks your app. It also emails them when spend reaches 80 percent of the cap.
 
 ### Approving your app
 
@@ -64,7 +64,7 @@ In these cases, the approval goes differently:
 
 ### After linking
 
-The connection belongs to the customer’s whole Claude organization, not to the person who approved it, so it stays if that person leaves. The customer manages it on the [Linked platforms](https://platform.claude.com/linked-platforms) page in their Claude Console. There, a member with the Admin or Billing role can see what your app has cost this month. They can also set a spend cap for it. To unlink it, they click your app, then **Unlink**, and confirm in the dialog box.
+The connection belongs to the customer’s whole Claude organization, not to the person who approved it, so it stays if that person leaves. The customer manages it on the [Linked platforms](https://platform.claude.com/keys/linked-platforms) page in their Claude Console. There, a member with the Admin or Billing role can see what your app has cost this month. They can also set a spend cap for it. To unlink it, they click your app, then **Unlink**, and confirm in the dialog box.
 
 A connection ends in these ways, and some of them email the customer’s Admin and Billing members:
 
@@ -84,7 +84,7 @@ If your app still exists and no new connection replaces the ended one, requests 
 
 Your app’s spend cap is an amount in US dollars that limits what your app can bill a customer each month. The approval page labels it a monthly spend limit. Two other settings are easy to confuse with it:
 
-* **The organization’s Monthly spend limit:** It limits all of the organization’s usage and is set under [Spend limits](https://platform.claude.com/settings/billing#spend-limits). Your app’s cap can be higher than it.
+* **The organization’s Monthly spend limit:** It limits all of the organization’s usage and is set under [Spend limits](https://platform.claude.com/spending/billing#spend-limits). Your app’s cap can be higher than it.
 * **The customer’s default cap:** It applies in full to each linked app that has no cap of its own.
 
 Your app’s cap or the organization’s limit can refuse the requests that you bill to the customer, with the [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached) error. So can a lack of [credit that can pay](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#which-credits-can-pay). The error doesn’t say which. Your app’s cap works this way:

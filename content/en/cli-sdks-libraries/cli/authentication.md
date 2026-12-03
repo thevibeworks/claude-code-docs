@@ -85,7 +85,7 @@ The `unset` and `export` commands changed environment variables only in the shel
 
 ## API key
 
-The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](https://platform.claude.com/settings/keys).
+The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 
 <Tabs>
   <Tab title="zsh">

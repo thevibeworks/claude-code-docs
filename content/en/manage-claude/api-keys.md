@@ -35,7 +35,7 @@ A personal or service account key is scoped to one workspace or to the organizat
 
 ## Key expiration
 
-You choose a key’s expiration when you create it on the [API keys](https://platform.claude.com/settings/keys) page (`platform.claude.com/settings/keys`) in the Claude Console, and you can’t change the expiration afterward. The choices are:
+You choose a key’s expiration when you create it on the [API keys](https://platform.claude.com/keys/api-keys) page (`platform.claude.com/keys/api-keys`) in the Claude Console, and you can’t change the expiration afterward. The choices are:
 
 * A preset: 3 hours, 1 day, 7 days, or 30 days
 * A custom date and time
@@ -62,11 +62,11 @@ The default workspace has no member list, so organization developers and admins 
 
 For what each role allows, see [Organization roles and permissions](https://platform.claude.com/docs/en/manage-claude/admin-api#organization-roles-and-permissions) on the Admin API page and [Workspace roles and permissions](https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions) on the Workspaces page.
 
-An organization admin can turn off key creation on the [Security](https://platform.claude.com/settings/identity) page in the Claude Console. **Allow creating new API keys** controls the whole organization. **Allow creating new API keys in default workspace** controls only keys scoped to the default workspace.
+An organization admin can turn off key creation on the [Security](https://platform.claude.com/settings/security) page in the Claude Console. **Allow creating new API keys** controls the whole organization. **Allow creating new API keys in default workspace** controls only keys scoped to the default workspace.
 
 If you can’t create the key you need, what to do depends on why:
 
-* **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](https://platform.claude.com/settings/keys) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
+* **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](https://platform.claude.com/keys/api-keys) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
 * **Create key is missing or disabled, or the Console says you don’t have permission:** Ask an organization admin. They can change your role, change the key creation settings, or create a service account key for your workload.
 
 ## Create and use a key
@@ -389,7 +389,7 @@ The header itself can also cause an error:
 
 ## Keep a key safe
 
-Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked. The [API keys](https://platform.claude.com/settings/keys) page in the Claude Console has two ways to stop a key:
+Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked. The [API keys](https://platform.claude.com/keys/api-keys) page in the Claude Console has two ways to stop a key:
 
 * **Disable** can be undone: **Re-enable** turns the key back on. You can’t re-enable a key while **Allow creating new API keys** is turned off (see [Who can create which key](https://platform.claude.com/docs/en/manage-claude/api-keys#who-can-create-which-key)).
 * **Delete** is permanent.
@@ -408,20 +408,20 @@ What to replace a workspace key with depends on where the code runs:
 * **Code that you run on your own computer:** Use CLI sign-in. See the Authentication page’s [Sign in with the CLI](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli) section.
 * **Other code:** Use a personal or service account key.
 
-If you need a new service account, an organization admin creates it on the [Service accounts](https://platform.claude.com/settings/service-accounts) page in the Claude Console. The admin also adds it to the workspace.
+If you need a new service account, an organization admin creates it on the [Service accounts](https://platform.claude.com/keys/service-accounts) page in the Claude Console. The admin also adds it to the workspace.
 
 To replace a workspace key with a personal or service account key:
 
 1. **Decide the key type.** This page’s [Key types](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) section says which to use.
 2. **Create the new key.** Scope it to the old key’s workspace unless the integration needs more than one workspace. For a service account key, ask an organization admin to create it.
 3. **Deploy the new key.** Replace the old key wherever the integration reads it, usually the `ANTHROPIC_API_KEY` environment variable or a secrets manager entry. For a key scoped to the organization, also send the `anthropic-workspace-id` header (see [Select a workspace](https://platform.claude.com/docs/en/manage-claude/api-keys#select-a-workspace)).
-4. **Retire the old key.** Disable the workspace key on the [API keys](https://platform.claude.com/settings/keys) page in the Claude Console. Confirm that requests still succeed, then delete it.
+4. **Retire the old key.** Disable the workspace key on the [API keys](https://platform.claude.com/keys/api-keys) page in the Claude Console. Confirm that requests still succeed, then delete it.
 
 ## Manage keys with the Admin API
 
 Organization admins who automate key management can use the endpoints in the [Admin API reference](https://platform.claude.com/docs/en/api/organization), such as [List API Keys](https://platform.claude.com/docs/en/api/organization/api_keys/list) and [Retrieve API Key](https://platform.claude.com/docs/en/api/organization/api_keys/retrieve). For the credentials these endpoints accept, see [Admin API authentication](https://platform.claude.com/docs/en/manage-claude/admin-api#authentication). To get a Console Admin API key, see [Create a key for a Claude Console organization](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization).
 
-These endpoints return a partly hidden hint of a key’s secret, never the secret itself. To get a key, create one on the [API keys](https://platform.claude.com/settings/keys) page in the Claude Console.
+These endpoints return a partly hidden hint of a key’s secret, never the secret itself. To get a key, create one on the [API keys](https://platform.claude.com/keys/api-keys) page in the Claude Console.
 
 ## Special cases
 

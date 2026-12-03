@@ -154,8 +154,6 @@ Some organizations can't use file transfers, including:
 
 - Organizations set up for FERPA, and Claude for Teachers accounts
 
-Sending files isn't available to organizations that allow inference hooks.
-
 ### What happens if a connector can't receive files
 
 Remove the connector and add it again from the **[connectors directory](https://claude.ai/directory)**. Check who has access to it afterward, because removing it can reset that.

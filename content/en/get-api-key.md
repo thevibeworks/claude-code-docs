@@ -22,7 +22,7 @@ Your role must allow you to create a key. To check which roles can, see [Who can
   </Step>
 
   <Step title="Open the API keys page">
-    In the Claude Console, open the [API keys](https://platform.claude.com/settings/keys) page (`platform.claude.com/settings/keys`).
+    In the Claude Console, open the [API keys](https://platform.claude.com/keys/api-keys) page (`platform.claude.com/keys/api-keys`).
   </Step>
 
   <Step title="Create a key">
