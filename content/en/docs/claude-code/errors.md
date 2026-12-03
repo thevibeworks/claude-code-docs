@@ -76,6 +76,7 @@ Match the message you see to a section below.
 | `This organization has been disabled` | [Authentication](#this-organization-has-been-disabled) |
 | `Your organization has disabled API key authentication` | [Authentication](#your-organization-has-disabled-api-key-authentication) |
 | `Your organization has disabled Claude subscription access` | [Authentication](#your-organization-has-disabled-claude-subscription-access) |
+| `Claude Code can't use your Claude subscription, usually because a payment is past due` | Follow the fix in the message. |
 | `Scheduled tasks are off for your organization` | [Authentication](#routines-are-disabled-by-your-organizations-policy) |
 | `Routines are off for your organization` | [Authentication](#routines-are-disabled-by-your-organizations-policy) |
 | `Remote Control is only available when using Claude via api.anthropic.com` | [Authentication](#remote-control-requires-the-anthropic-api) |
@@ -403,6 +404,7 @@ Match the message you see to a section below.
 | `Skipping connection (recent failure cached; retries automatically in 15 min, or edit the plugin config to retry now)` | [Plugin errors](#skipping-connection-recent-failure-cached) |
 | `is not added on this machine, so your organization's marketplace policy keeps its plugins off` | [Add a marketplace](https://code.claude.com/docs/en/plugins/install.md#add-a-marketplace) |
 | `A mod's http.fetch hook stopped this request` | [Turn mods on or off](https://code.claude.com/docs/en/plugins/mods/overview.md#turn-mods-on-or-off) |
+| `Subagent spawn denied by a plugin` / `Workflow agent spawn denied by a plugin` | [Turn mods on or off](https://code.claude.com/docs/en/plugins/mods/overview.md#turn-mods-on-or-off) |
 | `hook was skipped. "<mod>" runs first and sent the event on past it.` | If you listed the quoted mod in [`prependPlugins`](https://code.claude.com/docs/en/settings-reference#prependplugins) in your user settings, change that mod. Otherwise, ask your administrator. |
 | `<file>: changed while it was read` | If `claude plugin validate` printed this, rerun it. Otherwise, restart the session. |
 | `installed mods are off for now` | [Check whether mods can load](https://code.claude.com/docs/en/plugins/mods/troubleshoot.md#check-whether-mods-can-load) |
@@ -591,7 +593,6 @@ Match the message you see to a section below.
 | `Denying Bash also turns off the PowerShell tool, so Claude has neither` | [Configuration warnings](#denying-bash-also-turns-off-the-powershell-tool) |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT is set, but the 200K limit isn't enforced` | [Configuration warnings](#the-200k-limit-isnt-enforced) |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" reads as <N> tokens, so Claude Code treats it as the 100k minimum` | [Values and warnings for `CLAUDE_CODE_AUTO_COMPACT_WINDOW`](https://code.claude.com/docs/en/model-config#claude_code_auto_compact_window-values) |
-| `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" is too large, so Claude Code treats it as the 1M maximum` | [Values and warnings for `CLAUDE_CODE_AUTO_COMPACT_WINDOW`](https://code.claude.com/docs/en/model-config#claude_code_auto_compact_window-values) |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" isn't a usable size, so Claude Code ignores it` | [Values and warnings for `CLAUDE_CODE_AUTO_COMPACT_WINDOW`](https://code.claude.com/docs/en/model-config#claude_code_auto_compact_window-values) |
 | `Model "<model>" isn't recognized · context assumed to be <N> tokens` / `Claude Code doesn't recognize the model "<model>", so it assumes a context window of <N> tokens` | [Correct the window for a gateway or custom model ID](https://code.claude.com/docs/en/model-config.md#correct-the-window-for-a-gateway-or-custom-model-id) |
 | `Model "<model>" isn't recognized · did you mean "<suggestion>"?` / `Claude Code doesn't recognize the model "<model>". Did you mean "<suggestion>"?` | [Fix a mistyped model name](https://code.claude.com/docs/en/model-config.md#fix-a-mistyped-model-name) |
@@ -1025,7 +1026,7 @@ Before a window runs out, Claude Code can warn you that you've used most of it, 
 
 ### Usage credits required for 1M context
 
-The selected model uses the 1M-token extended context window, and your plan only includes it through usage credits.
+Your request needs the 1M-token extended context window, and your plan only includes it through usage credits.
 
 ```text theme={null}
 API Error: Usage credits required for 1M context · run /usage-credits to turn them on (they take effect after you restart Claude Code), or /model to switch to standard context
@@ -1035,9 +1036,9 @@ In a session the Claude Desktop app runs, the hint names no commands: it points 
 
 This is an entitlement check, not a quota exhaustion. It fires even when your session and weekly allowances have capacity remaining. See [Extended context](https://code.claude.com/docs/en/model-config.md#extended-context) for which plans include 1M context directly and which require usage credits.
 
-When this error appears mid-conversation because the context grew past 200K tokens, Claude Code automatically compacts the conversation back under the standard context limit and keeps the session at that limit afterward, so no action is needed. On versions before v2.1.172, the error repeated on every subsequent request including `/compact`; run `/clear` on those versions to recover. The steps below apply when you explicitly selected a `[1m]` model.
-
 **What to do:**
+
+The steps below apply when you explicitly selected a `[1m]` model.
 
 * Run `/model` and select the variant without the `[1m]` suffix to fall back to the standard context window
 * Where the message names `/usage-credits`, run it to turn on metered billing for the 1M variant on Pro, Max, and Ultra, or to request usage credits from your admin on Team and Enterprise. Once usage credits are on, restart Claude Code or start a new session, whichever the message says. Until then, the session stays at the standard context limit.
@@ -1045,6 +1046,8 @@ When this error appears mid-conversation because the context grew past 200K toke
 * To remove 1M variants from the model picker entirely, set [`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`](https://code.claude.com/docs/en/env-vars)
 
 Before v2.1.268, the message ended with `run /usage-credits to turn them on, or /model to switch to standard context` and didn't mention restarting.
+
+On versions before v2.1.172, the error repeated on every subsequent request including `/compact`; run `/clear` on those versions to recover.
 
 ### The prompt to confirm went unanswered
 
@@ -1379,13 +1382,13 @@ Environment variables and `apiKeyHelper` take precedence over `/login`, so runni
 
 ### Your organization has disabled Claude subscription access
 
-Your Claude organization doesn't allow signing in to Claude Code with a subscription login. Running `/login` again with the same account returns the same error.
+This message means the API isn't accepting subscription logins for your Claude organization:
 
 ```text theme={null}
 Your organization has disabled Claude subscription access for Claude Code · Use an Anthropic API key instead, or ask your admin to enable access
 ```
 
-This is a server-side organization setting, so it can't be overridden from local settings, environment variables, or CLI flags.
+You can't turn subscription access back on with local settings, environment variables, or CLI flags.
 
 The Agent SDK and `-p` non-interactive mode surface this as the `oauth_org_not_allowed` error code.
 
@@ -2574,7 +2577,9 @@ When automatic compaction runs on this error, it normally summarizes your oldest
 
 Claude Code skips this recovery when the content it would carry forward holds no model reply and less than about 1,000 tokens of your own text, such as a short retry sent after an oversized paste. Run `/clear` to start fresh. Before v2.1.269, compaction failed whenever it couldn't summarize a whole exchange, so a session in that state hit this error again on every turn.
 
-A single-exchange conversation has no earlier turns to summarize. When automatic compaction would have run on one, Claude Code skips the attempt and explains what fills the request instead. When the API doesn't report token counts in its error, the message reads:
+A single-exchange conversation has no earlier turns to summarize. When automatic compaction would have run on one, you see one of the messages below instead.
+
+When the API doesn't report token counts in its error, the message quotes the provider's error after `the provider said:` or reads:
 
 ```text theme={null}
 Prompt is too long · this conversation is a single exchange and cannot be compacted — the request size comes mostly from system prompt, tool definitions, or attachments.
@@ -4382,7 +4387,7 @@ When the restart had no conversation to reopen, for example because `/tui` was y
 
 You ran [`/desktop`](https://code.claude.com/docs/en/desktop#coming-from-the-cli) or its alias `/app` in a session, or [`claude --desktop`](https://code.claude.com/docs/en/cli-reference#cli-flags) in your shell, and the system command Claude Code uses to open Claude Desktop failed. After `/desktop`, the session stays in the terminal; `claude --desktop` prints the message without the `Error:` prefix and exits with status 1.
 
-The text in parentheses names the command that failed, with its exit status and the first line of its error output when it produced them. On macOS that command is `open`, as in this example; on Windows it is `rundll32`:
+The failed command appears in parentheses, as in this macOS example:
 
 ```text theme={null}
 Error: Couldn't open Claude Desktop (`open` exited 1: LSOpenURLsWithRole() failed for the URL claude://resume?session=<session-id> with error -10814). Open Claude Desktop and try again.
@@ -4391,7 +4396,9 @@ Error: Couldn't open Claude Desktop (`open` exited 1: LSOpenURLsWithRole() faile
 **What to do:**
 
 * Open Claude Desktop yourself, then run `/desktop` or `claude --desktop` again
-* To read the failed command's full error output, turn on debug logging with `/debug` and run `/desktop` again, or run `claude --desktop --debug-file <path>`, then check the debug log
+* To read the failed command's full error output on macOS or Windows, try again with debug logging on, then check the debug log:
+  * In a session, run `/debug`, then `/desktop`
+  * In your shell, run `claude --desktop --debug-file <path>`
 
 Before v2.1.285, the message ended `Open Claude Desktop and run /desktop again.` Before v2.1.275, it was `Failed to open Claude Desktop. Please try opening it manually.` and didn't say what failed.
 

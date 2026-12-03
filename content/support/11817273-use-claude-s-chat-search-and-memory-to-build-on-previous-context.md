@@ -124,7 +124,7 @@ After you send your first message, a crossed-out memory icon appears next to the
 
 2. Tap "+" next to the message box.
 
-3. Turn off the "Memory" switch and close the sheet.
+3. Turn off the "Memory" switch and close the sheet. If you don't see the switch, tap “More” first.
 
 4. Send your first message.
 

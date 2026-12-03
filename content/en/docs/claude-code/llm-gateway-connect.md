@@ -162,11 +162,11 @@ Run `/status` to confirm which credential source is active. If startup shows an 
 
 ## Configure each surface
 
-The CLI reads the environment variables and settings files above. The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Claude Tag and the web. The sections below cover whether those settings reach each one.
+The CLI reads the variables you set [in your shell](#set-as-shell-environment-variables) or [in a settings file](#set-in-a-settings-file). The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Claude Tag and the web.
 
 ### VS Code extension
 
-Set the gateway variables for the [VS Code extension](https://code.claude.com/docs/en/vs-code.md) in `claudeCode.environmentVariables`, in VS Code's own user settings opened with the **Preferences: Open User Settings (JSON)** command. The extension checks credentials from this setting before launching, so it's the reliable place for the gateway credential; values in `~/.claude/settings.json` reach the spawned process but not the extension's own login check.
+To set the gateway variables for the [VS Code extension](https://code.claude.com/docs/en/vs-code.md), run the **Preferences: Open User Settings (JSON)** command and add them to the `claudeCode.environmentVariables` setting:
 
 ```json theme={null}
 {

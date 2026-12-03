@@ -8,7 +8,7 @@ Research is available for users with paid Claude plans (Pro, Max, Ultra, Team, o
 
 **Important:**  You must have **[web search](https://support.claude.com/en/articles/10684626)** turned on for research to function.
 
-Click the “+” button on the bottom left of your chat interface, then "Research." A blue indicator will appear on the bottom of the chat window. Click the indicator again to disable research.
+Click the “+” button on the bottom left of your chat interface, then "Research." On Claude Mobile, if you don't see it, tap “More” first. A blue indicator will appear on the bottom of the chat window. Click the indicator again to disable research.
 
 ## Use research
 

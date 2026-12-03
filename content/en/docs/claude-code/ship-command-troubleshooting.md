@@ -130,7 +130,7 @@ Check the pull request and your checkout first:
 | :- | :- |
 | On GitHub, the branch has no pull request, and `/steward` doesn't open one | See [/ship committed or pushed nothing](#%2Fship-committed-or-pushed-nothing) |
 | The pull request's branch isn't checked out in this session | Check it out |
-| The pull request carries one of [PR Steward](https://code.claude.com/docs/en/pr-steward.md)'s labels, such as `claude-pr-steward-watching` | To take over, remove the label and pull the branch, as Claude's message says |
+| The pull request has a [PR Steward](https://code.claude.com/docs/en/pr-steward.md) label, such as `claude-pr-steward-watching` | To take over the pull request, [stop PR Steward](https://code.claude.com/docs/en/pr-steward-pull-requests.md#start-or-stop-pr-steward-on-one-pull-request) and pull the branch |
 
 ### A session setting blocks a watch
 
@@ -195,7 +195,7 @@ Where a row gives two wordings, the second is the one from before v2.1.331.
 
 ### A file that the watch relies on changed
 
-A watch ends when something changes a file that `gh`, `git`, or `/steward` relies on. Files such as these count:
+When something changes a file that `gh`, `git`, or `/steward` relies on, your watch ends. Check files such as these for changes:
 
 * **Git's settings**: `git push -u`, `git branch -u`, and `git remote add` change them. An editor such as VS Code can also add a setting to `.git/config` when it opens the repository or you switch back to it
 * **`.claude/settings.local.json`**: Claude Code writes it when you answer a permission prompt with "Yes, and don't ask again"

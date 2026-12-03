@@ -43,7 +43,7 @@ See [which version to use and how to check yours](https://code.claude.com/docs/e
 
 Nothing the mod adds appears, and the [`mods active` line](https://code.claude.com/docs/en/plugins/mods/overview#see-which-mods-a-session-loaded) in `/plugin` doesn't name it. The hooks module didn't load. When Claude Code refused it, the debug log has a line that starts with `hooks module`, the mod's name, and `not loaded:`, as in `hooks module first-mod@inline not loaded: disableAllHooks in managed settings` for a mod loaded with `--plugin-dir`.
 
-Read the reason after the colon. The [refusal messages](#refusal-messages) section lists each one. If the log has no such line, work through the other entries in this group.
+In the debug log, find the text that follows `not loaded:` and look it up in [Refusal messages](#refusal-messages). If the debug log has no `not loaded:` line for your mod, work through the other entries under [The mod doesn't load](#the-mod-doesn’t-load).
 
 Some settings stop a mod and leave the rest of its plugin working. [Turn mods on or off](https://code.claude.com/docs/en/plugins/mods/overview.md#turn-mods-on-or-off) names them.
 
@@ -51,7 +51,7 @@ Some settings stop a mod and leave the rest of its plugin working. [Turn mods on
 
 The line starts with the mod's name and goes to stderr. The hooks module was refused. A non-interactive run has no transcript, so the message goes to stderr.
 
-Read the reason after the colon. The [refusal messages](#refusal-messages) section lists each one.
+Find the text that follows `not loaded:` in the message and look it up in [Refusal messages](#refusal-messages).
 
 ### Refusal messages
 
@@ -277,7 +277,7 @@ Before v2.1.307, a `refused:` line for any site reported any tree that didn't va
 
 ### `needs a key`, `is drawn twice`, or `key each once`
 
-An element in the tree your `ui.render` hook returns has no valid [`key`](https://code.claude.com/docs/en/plugins/mods/interface#which-controls-need-a-key), or two elements share one. Find the message you got:
+An element in the tree your `ui.render` hook returns has no valid [`key`](https://code.claude.com/docs/en/plugins/mods/interface#which-controls-need-a-key), or two elements share one. The following messages each have a fix:
 
 * **`<Input> needs a key` or `<Select> needs a key`**: the element has no `key` prop, or its `key` is empty or isn't a string, as in `key: 3`. Give it a non-empty string as its `key`.
 * **`<Button> needs a key`**: give the button a non-empty string as its `key`

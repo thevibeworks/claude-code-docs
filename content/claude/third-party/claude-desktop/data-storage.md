@@ -326,8 +326,8 @@ The old device keeps its data until you [remove it](#removing-data).
 When a user chooses an export file to import, Claude Desktop unzips the file into the `import-bundles` folder of the user's [application-data directory](#where-data-lives). If the app can't use that folder, for example because the user's account can't open it, the import wizard shows **Couldn’t unpack this export** with the code `UNPACK_FOLDER_BLOCKED`. Take these steps on the user's device:
 
 1. Have the user quit Claude Desktop. Closing its window can leave the app running.
-2. Delete `import-bundles`. The folder holds only unzipped copies of export files. The export files themselves stay where the user saved them.
-3. Have the user open Claude Desktop and import the file again. The app creates the folder again.
+2. Delete `import-bundles`, whether it's a folder, a file, or a link. If it's a link, delete only the link, not what it points to. The `import-bundles` folder holds only unzipped copies of export files. The export files themselves stay where the user saved them.
+3. Have the user open Claude Desktop and import the same export file. The app creates the folder again.
 
 If the message comes back, send the code and a [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation.md#troubleshooting) to your Anthropic representative.
 

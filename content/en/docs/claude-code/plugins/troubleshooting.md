@@ -618,7 +618,7 @@ To fix the install:
 A plugin that declares dependencies can fail to install, or install and stay disabled, when a dependency can't be satisfied. Most messages reach you at install time or at load time:
 
 * **During install**: the refusal comes back as the install's error message
-* **When the plugin loads**: the `/plugin` **Errors** tab shows the problem, and Claude Code keeps the affected plugin disabled until you resolve it
+* **When the plugin loads**: the `/plugin` **Errors** tab shows the problem
 
 The table lists common messages and their fixes. It quotes load-time messages as `claude plugin list` prints them. To declare dependencies as an author, see [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies.md).
 
@@ -913,7 +913,7 @@ A plugin bundles an MCP server, and the **Errors** tab shows `Invalid MCP server
 
 #### `Invalid MCP server config for "<server>": <error>`
 
-The server's configuration passes the schema check, but Claude Code can't resolve it for this session. The text after the colon names the cause and decides the fix:
+What you fix depends on the error after the server name, for example:
 
 * **`Missing environment variables: <names>`**: set those variables in the shell you start Claude Code from, then start a new session
 * **`URL is unset or invalid`**: a `${user_config.*}` option that the URL uses isn't set. Run `/plugin configure <plugin>` to set it
@@ -935,7 +935,7 @@ To read the error the server printed while starting, run `claude --debug` and op
 >
 > When a connection to a [plugin's stdio server](https://code.claude.com/docs/en/mcp.md#plugin-provided-mcp-servers) failed less than 15 minutes before you ran `claude --debug`, Claude Code [doesn't start the server](https://code.claude.com/docs/en/errors.md#skipping-connection-recent-failure-cached). In the new session, select **Reconnect** from the server's menu in `/mcp` to start it, then open the log.
 
-A server entry in `.mcp.json` that fails the schema doesn't appear in the **Errors** tab. Claude Code drops that server and records `Invalid MCP server config for <server> in <path>` only in that debug log. To find the entry without loading the plugin, run `claude plugin validate` in your shell on the plugin directory, which reports it as an error.
+If a server entry in the plugin's `.mcp.json` fails the schema, Claude Code drops that server and records `Invalid MCP server config for <server> in <path>` in the debug log. To find the entry without loading the plugin, run `claude plugin validate` in your shell on the plugin directory, which reports it as an error.
 
 Before v2.1.281, `claude plugin validate` didn't check `.mcp.json`.
 
