@@ -15,7 +15,7 @@ with Claude"
       Quickstart
     </HomeQuickChip>
 
-    <HomeQuickChip icon="Key" href="https://platform.claude.com/settings/keys">
+    <HomeQuickChip icon="Key" href="https://platform.claude.com/keys/api-keys">
       Get API key in Claude Console
     </HomeQuickChip>
 
@@ -335,7 +335,7 @@ with Claude"
             Administering Claude
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/keys/api-keys">
             API keys in Claude Console
           </HomeJourneyLink>
 
@@ -393,7 +393,7 @@ with Claude"
             Administering Claude
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/keys/api-keys">
             API keys in Claude Console
           </HomeJourneyLink>
 

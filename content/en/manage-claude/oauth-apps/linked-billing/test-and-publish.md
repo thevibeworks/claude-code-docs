@@ -36,7 +36,7 @@ featureMetadata:
 
 A new [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing) app starts in testing, where only the [test users](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#manage-test-users) you name can link their organizations to it. To open it to your customers, you prove your domain and [publish the app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#publish-the-app), and Anthropic reviews it. This page also covers how the [spend cap works while you test](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#caps-while-testing) and how to change or delete the app.
 
-The [OAuth apps](https://platform.claude.com/settings/oauth-apps) page in the Claude Console displays each app’s status:
+The [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Claude Console displays each app’s status:
 
 | Status | What it means |
 | ----- | ----- |
@@ -59,7 +59,7 @@ Until your app is live, its **Who can link** setting reads **Test users only**, 
 
 Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) where they have the Admin or Billing role. That organization can’t be the one that owns the app. To test the app yourself, add your own address and link a second Claude organization of yours.
 
-1. Open the app from the [OAuth apps](https://platform.claude.com/settings/oauth-apps) page in the Console.
+1. Open the app from the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console.
 2. On the **Settings** tab, find the **Test users** list under **Who can link**.
 3. Enter the email address of a test user’s Claude account and click **Add**. Repeat for each test user.
 4. Click **Save changes**.
@@ -148,7 +148,7 @@ The Console checks an app in testing for proven domains only when you publish. W
 Requests that bill a customer are refused, every OAuth token is revoked, and the client ID stops working. Anthropic doesn’t email your customers, so tell them first. To delete the app:
 
 1. On the app’s **Settings** tab, save or discard any unsaved changes.
-2. Under **Danger zone**, click **Delete app** and confirm with **Delete app**. The app’s row menu on the [OAuth apps](https://platform.claude.com/settings/oauth-apps) page also has **Delete**.
+2. Under **Danger zone**, click **Delete app** and confirm with **Delete app**. The app’s row menu on the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page also has **Delete**.
 
 To offer Linked billing again, create a new app, and have each customer link it. The new app starts in testing with a new client ID, and customers’ spend caps don’t carry over.
 

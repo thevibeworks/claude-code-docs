@@ -18,7 +18,7 @@ Claude Science in Claude adds tools for scientific research to Claude. It comes 
 
 ## What you can do with Claude Science in Claude
 
-Describe a research question or an analysis in plain language. Claude can help with the hard parts of research: forming hypotheses, designing experiments, and working through complex analyses. It can also review literature and draft manuscripts. When your data needs analyzing, Claude writes and runs the code, including on your own computer and compute clusters. Then it sends you the files it made, such as figures and tables, in the chat.
+Describe a research question or an analysis in plain language. Claude can help with the hard parts of research: forming hypotheses, designing experiments, and working through complex analyses. It can also review literature and draft manuscripts. When your data needs analyzing, Claude writes and runs the code, including on [your own compute clusters and, on Pro, Max, and Ultra, your own computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). Then it sends you the files it made, such as figures and tables, in the chat.
 
 To change a figure, tell Claude what you want in plain language, and keep refining it together. You can also explore your results in interactive scientific viewers for proteins, molecules, genome tracks, sequence alignments, and more.
 

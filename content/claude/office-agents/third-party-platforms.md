@@ -494,10 +494,28 @@ The load runs in the background and a chat never waits for it:
   skills that it has.
 * A skill that fails to load keeps the copy the pane already had, until a later
   load of that skill succeeds. The copy is held only in memory: if the pane
-  reloads while the file still fails, the skill is missing until it loads. The
-  add-in sends the warning log record `Bootstrap skill failed to load`
-  to your [OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md).
+  reloads while the file still fails, the skill is missing until it loads.
 * A list of skills that is open when the load ends shows the new skill.
+
+For each skill that fails to load, the add-in sends the warning log record
+`Bootstrap skill failed to load` to your
+[OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md). The record doesn't
+name the skill. Earlier versions of the add-in sent the error's text in the
+record's `reason`. The `reason` is now one of these values. In this table, the
+file is the downloaded file or the decoded bytes of the entry's `content`.
+
+| `reason` | Meaning |
+| - | - |
+| `TimeoutError`, `AbortError` | The download took more than 15 seconds. |
+| `http_error` | The file's server returned an error status, which `http_status` holds. |
+| `TypeError` | Usually, the browser gave the add-in no response or only part of one: the network blocks the host, the CORS headers are missing, or the server redirects. |
+| `url_refused` | The `url` is not a valid HTTPS URL. |
+| `sha256_mismatch` | The file does not match the entry's `sha256`. |
+| `sha256_malformed` | The entry's `sha256` is not 64 hexadecimal characters. |
+| `invalid zip` | The file starts like a zip file, and the add-in can't read it as one. |
+| `no SKILL.md` | The file is empty, or it is a zip file whose `SKILL.md` is missing or empty. The add-in looks for `SKILL.md` at the top of the zip file, or in a single folder that holds everything in the zip file. |
+| `spec has neither content nor url` | The entry's `content` and `url` are both missing or empty. |
+| `other_error` | Any other failure, such as `content` that isn't valid base64. `exception.type` holds the error's name. |
 
 To remove every skill, return an empty `skills` array. If a response has
 no `skills` key, the add-in keeps the skills that it has.

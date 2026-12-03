@@ -6,7 +6,7 @@
 
 > See which languages and packages Claude Science in Claude has, and what happens to data Claude has loaded.
 
-In Claude Science in Claude, Claude runs code in the cloud by default to analyze data and make files. It can also run code on your own computer through the Claude desktop app, or on your own compute, such as an HPC cluster, when you connect it. For how this works in any chat, see [Create and edit files with Claude](https://support.claude.com/en/articles/12111783).
+In Claude Science in Claude, Claude runs code in the cloud by default to analyze data and make files. It can also run code on your own compute, such as an HPC cluster, when you connect it, or, on Pro, Max, and Ultra, on your own computer through the Claude desktop app. See [Your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). For how this works in any chat, see [Create and edit files with Claude](https://support.claude.com/en/articles/12111783).
 
 > [!NOTE]
 >
@@ -16,7 +16,7 @@ In Claude Science in Claude, Claude runs code in the cloud by default to analyze
 
 Claude writes and runs code, such as Python and shell commands. Common scientific packages are ready to use, such as NumPy, pandas, SciPy, and Matplotlib. To check for a package, ask Claude in a chat. Claude can install more Python packages if **Use the internet while making files** (in some accounts, **Allow network egress**) is on. On Team and Enterprise plans, an Owner controls this setting.
 
-On your own computer, code can download Python packages but can't reach other websites. Steps that need R or conda run in the cloud.
+On your own computer, code can download Python packages and use R with common packages, but can't reach other websites. Steps that need conda or other R packages run in the cloud.
 
 Code doesn't run in Incognito chats.
 

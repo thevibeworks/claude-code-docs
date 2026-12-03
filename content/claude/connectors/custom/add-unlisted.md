@@ -54,15 +54,15 @@ Go to [**Organization settings > Connectors**](https://claude.ai/admin-settings/
 
 **2. Add a custom connector**
 
-Select **Add**, then **Custom**. If Claude asks for the connector type, choose **Web**.
+Select **Add** or **Add connector**, then the option that adds a custom connector. If Claude asks for the connector type, choose **Web**.
 
-**3. Enter a name and the server URL**
+**3. Enter the server URL**
 
-Enter a name for the connector and the remote MCP server URL. If the dialog shows **Continue**, click it.
+Enter the remote MCP server URL. If the dialog shows **Continue**, click it.
 
-**4. Choose authentication settings**
+**4. Check the name and the sign-in settings**
 
-Choose how people sign in, and enter any credentials the server needs. Keep any option marked **Detected** unless the server's documentation says otherwise. See [Choose authentication settings](#choose-authentication-settings).
+Check the connector's name, or enter one. Choose how people sign in, and enter any credentials the server needs. Keep any option marked **Detected** unless the server's documentation says otherwise. See [Choose authentication settings](#choose-authentication-settings).
 
 **5. Add the connector**
 
@@ -70,7 +70,7 @@ Click **Add**.
 
 #### Connect as a member
 
-Once an Owner has added the connector, each member connects to it with their own account:
+Once an Owner has added the connector, each member finds it in their connectors:
 
 **1. Open your connectors**
 
@@ -82,7 +82,7 @@ Find the connector that's labeled as custom.
 
 **3. Connect**
 
-Click **Connect** to authenticate.
+If the connector shows **Connect**, click it, and sign in if the server asks you to.
 
 ### On a Free, Pro, Max, or Ultra plan
 
@@ -96,13 +96,13 @@ Go to the [Connectors directory](https://claude.ai/customize/connectors).
 
 Select **Add**, then **Add custom connector**.
 
-**3. Enter a name and the server URL**
+**3. Enter the server URL**
 
-Enter a name for the connector and the remote MCP server URL, then click **Continue**.
+Enter the remote MCP server URL, and a name if the dialog asks for one. Then click **Continue**.
 
-**4. Choose authentication settings**
+**4. Check the name and the sign-in settings**
 
-If Claude can read the server's settings, it selects them and marks them **Detected**. Keep those options unless the server's documentation says otherwise, and enter any credentials the server needs. To learn what each option does, see [Choose authentication settings](#choose-authentication-settings).
+If the dialog shows a **Name** field, check the name, or enter one. If Claude can read the server's settings, it selects them and marks the sign-in choice **Detected**. Keep those options unless the server's documentation says otherwise, and enter any credentials the server needs. To learn what each option does, see [Choose authentication settings](#choose-authentication-settings).
 
 **5. Add the connector**
 
@@ -110,29 +110,31 @@ Click **Add**.
 
 **6. Connect**
 
-If the connector shows **Connect**, click it and sign in.
+If the connector shows **Connect**, click it, and sign in if the server asks you to.
 
 ### Choose authentication settings
 
-The layout of the **Add custom connector** dialog varies by organization. If yours shows everything on one screen, find the OAuth client and request headers under **Advanced**. If yours has two steps, it asks you to choose among the settings in this section.
+The **Add custom connector** dialog has more than one form, and the forms name some of these settings differently. Where this section gives two names, use the one that your dialog shows.
 
-For **MCP server URL**, enter the HTTPS address where the server accepts MCP requests, for example `https://mcp.example.com/mcp`.
+For the server URL, enter the HTTPS address where the server accepts MCP requests, for example `https://mcp.example.com/mcp`.
 
-For **Authentication**, choose how people connect to the server:
+Choose how people connect to the server:
 
-* **Sign in now**: each user signs in through the server's OAuth flow before using the connector
-* **Sign in when needed**: Claude connects without credentials and prompts users to sign in when the server asks
-* **No sign-in**: anyone with access to the server URL can use the connector. If the server uses an API key, choose **No sign-in** and add the key under **Request headers**. Claude stores the key as the connector's credential
+* **OAuth** or **Sign in now**: each user signs in through the server's OAuth flow before using the connector
+* **Sign in when needed**: Claude connects without credentials and prompts users to sign in when the server asks. If you don't see it as a choice, choose **OAuth** and turn it on in the three-dot menu under **Other options**
+* **API key**: everyone who uses the connector shares the key that you enter, and Claude stores it as the connector's credential. If the dialog doesn't offer **API key**, choose **No sign-in** and add the key under **Request headers**
+* **No sign-in**: anyone with access to the server URL can use the connector
+* **Auto-connect**: where the dialog offers it, members connect without signing in themselves. You [set it up](https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude) after you add the connector
 
-For **OAuth client**, choose how Claude identifies itself to the server's authorization server. You see this setting unless you chose **No sign-in**.
+For **OAuth client**, choose how Claude identifies itself to the server's authorization server. You see this setting unless you choose **API key** or **No sign-in**. Keep the option that Claude selected unless the server's documentation says otherwise.
 
-* **Use Claude's published identity**: the recommended option. The server reads Claude's client details from a Client ID Metadata Document that Anthropic hosts. You set nothing up, and the server must support this method
-* **Register automatically**: Claude registers OAuth clients with the server as users connect, using Dynamic Client Registration. This works with most servers and adds client registrations over time
-* **Use your own OAuth client**: enter a client ID you registered with the server. Leave the secret blank unless your authorization server requires one. See [Authentication for connectors](https://claude.com/docs/connectors/building/authentication.md)
+* **Claude's OAuth client (CIMD)** or **Use Claude's published identity**: the recommended option. The server reads Claude's client details from a Client ID Metadata Document that Anthropic hosts. You set nothing up, and the server must support this method
+* **Automatic registration (DCR)** or **Register automatically**: Claude registers OAuth clients with the server as users connect, using Dynamic Client Registration. This works with most servers and adds client registrations over time
+* **Your own OAuth client** or **Use your own OAuth client**: enter a client ID you registered with the server. Leave the secret blank unless your authorization server requires one. See [Authentication for connectors](https://claude.com/docs/connectors/building/authentication.md)
 
-For **Request headers**, add fixed credentials such as API keys that Claude sends on every request. See [Authenticate with request headers](#authenticate-with-request-headers).
+To send other fixed headers on every request, use **Add extra header** or **Request headers**, whichever the dialog shows. See [Authenticate with request headers](#authenticate-with-request-headers).
 
-Change **Advanced > Transport** only if the server's documentation says to. A URL ending in `/sse` selects the older SSE transport.
+If the dialog has **Advanced > Transport**, change it only if the server's documentation says to. A URL ending in `/sse` selects the older SSE transport.
 
 #### Add the GitHub MCP server
 
@@ -140,32 +142,36 @@ The settings that work for GitHub's remote MCP server depend on which of its URL
 
 * **Base URL `https://api.githubcopilot.com/mcp/`**: you don't register an OAuth client. People sign in to GitHub through a client that Anthropic has already registered with GitHub
 * **A toolset or read-only URL**, such as `https://api.githubcopilot.com/mcp/x/issues` or a GitHub MCP server URL ending in `/readonly`: these URLs need a GitHub App that you register yourself, entered with both its client ID and its client secret
-* **Read-only tools without a GitHub App**: if your **Add custom connector** dialog has a **Request headers** section, enter the base URL, then in that section choose **Custom header** and enter `X-MCP-Readonly` as the name and `true` as the value, as described in [Authenticate with request headers](#authenticate-with-request-headers). GitHub's server then limits the connector to its read-only tools for everyone who uses it
+* **Read-only tools without a GitHub App**: enter the base URL, then add a request header. Choose **Custom header** and enter `X-MCP-Readonly` as the name and `true` as the value, as described in [Authenticate with request headers](#authenticate-with-request-headers). GitHub's server then limits the connector to its read-only tools for everyone who uses it
 
 To register the GitHub App for a toolset or read-only URL:
 
 1. In GitHub's developer settings for your account or organization, [register a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app) with `https://claude.ai/api/mcp/auth_callback` as its callback URL.
 2. Generate a client secret for the App, and copy it along with the client ID.
 3. Install the GitHub App on each GitHub organization or account whose repositories people need to reach. Installing it on an organization needs the approval of one of that organization's admins.
-4. In the **Add custom connector** dialog, under **OAuth client**, choose **Use your own OAuth client** and enter both the client ID and the client secret. GitHub doesn't issue a token without the secret, so a connector with only a client ID fails when people sign in.
+4. In the **Add custom connector** dialog, under **OAuth client**, choose the option for your own OAuth client and enter both the client ID and the client secret. GitHub doesn't issue a token without the secret, so a connector with only a client ID fails when people sign in.
 
 To stop Claude from using write tools on a GitHub connector that's already added, each person can set those tools to **Blocked** under [**Tool permissions**](https://claude.com/docs/connectors/getting-started.md#manage-or-disconnect-a-connector) on the connector's page.
 
 ### Authenticate with request headers
 
-> [!NOTE]
->
-> Request header authentication is in beta and available to a limited set of organizations. If you don't see the **Request headers** section in the **Add custom connector** dialog, your organization doesn't have access yet.
+If your MCP server authenticates with an API key, bearer token, or other fixed credential instead of OAuth, add it to the **Add custom connector** dialog as a request header. Claude stores each header value securely, doesn't show it again after you save, and sends it on every request to your server. Request headers are available on Free, Pro, Max, Ultra, Team, and Enterprise plans.
 
-If your MCP server authenticates with an API key, bearer token, or other fixed credential instead of OAuth, configure it in the **Request headers** section of the **Add custom connector** dialog. Claude stores each header value securely, doesn't show it again after you save, and sends it on every request to your server.
+To find where to add a request header, look at how the dialog asks you to choose a sign-in:
 
-Request headers suit services where everyone in your organization shares one credential, such as an internal tool or a service account. If each person needs to sign in with their own account, use OAuth instead.
+* **A Sign-in method menu**: to send a key, choose **API key**, enter the key, and under **Send as**, choose the header Claude sends it in. For any other header, click **Add extra header** under **Other options**
+* **Sign-in or Authentication choices, with API key chosen**: enter the key and choose the header Claude sends it in. Add any other headers under **Additional headers**
+* **Sign-in or Authentication choices, with another option chosen**: add headers under **Request headers**. If **API key** is one of the choices, choosing **No sign-in** hides the headers
+
+In a dialog with Sign-in or Authentication choices, if you don't see **Additional headers** or **Request headers**, open **Advanced**.
+
+Request headers suit services that take one fixed credential, such as an internal tool or a service account. On a Team or Enterprise plan, everyone in the organization uses that credential. If each person needs to sign in with their own account, use OAuth instead.
 
 You can also use request headers in addition to OAuth, including OAuth with your own pre-registered client credentials. Claude sends the headers on every request alongside the OAuth bearer token. Use this to verify where a request came from, to pass additional client metadata, or to work with tunnels and gateways that need their own routing header. On an OAuth connection you can't configure `Authorization` as a request header, because OAuth uses that header.
 
 #### Add a request header
 
-A request header holds a fixed credential, such as an API key, that Claude stores and sends on every request to your server. To add one:
+A request header holds a fixed credential, such as an API key, that Claude stores and sends on every request to your server. To add one where the dialog shows **Request headers**:
 
 **1. Open Request headers**
 
@@ -191,14 +197,14 @@ Anthropic reviews and approves each custom header name before Claude sends it to
 
 #### Enter the full header value
 
-Claude sends the value exactly as you enter it. It doesn't add an authentication scheme or any other prefix. For an `Authorization` header, include the scheme in the value, as this table shows.
+Under **Request headers**, Claude sends the value exactly as you enter it. It doesn't add an authentication scheme or any other prefix. For an `Authorization` header, include the scheme in the value, as this table shows.
 
 | You enter | Claude sends |
 | - | - |
 | `Bearer your-token` | `Authorization: Bearer your-token` |
 | `your-token` | `Authorization: your-token` |
 
-Most servers that use bearer tokens reject a value without the `Bearer ` scheme. If your server's documentation shows `Authorization: Bearer YOUR_TOKEN`, enter `Bearer ` followed by your token, including the space. The same applies to Basic authentication, where you enter `Basic ` followed by the base64-encoded credentials.
+Most servers that use bearer tokens reject a value without the `Bearer ` scheme. If your server's documentation shows `Authorization: Bearer YOUR_TOKEN`, enter `Bearer ` followed by your token, including the space. The same applies to Basic authentication, where you enter `Basic ` followed by the base64-encoded credentials. Where the dialog shows **Send as**, **Authorization: Bearer** adds the `Bearer ` scheme, so enter the key alone. For Basic, choose **Authorization (no prefix)**.
 
 ### Turn connectors on or off in a chat
 
@@ -235,11 +241,11 @@ Go to [**Organization settings > Connectors**](https://claude.ai/admin-settings/
 
 Open the three-dot menu on the connector's row.
 
-**3. Delete the connector**
+**3. Remove the connector**
 
-Select **Delete**, then confirm.
+Select the option that removes the connector, such as **Remove from your team** or **Remove from your organization**, then confirm.
 
-You can't change authentication settings after you add a connector. That covers OAuth credentials and request headers. To change them, or to change the connector's URL, remove the connector and add it again with the new details. Members then need to reconnect.
+You can't change authentication settings after you add a connector. That covers OAuth credentials and request headers. To change them, or to change the connector's URL, remove the connector and add it again with the new details. Members who signed in then need to reconnect.
 
 ## Install a local connector in the desktop app
 

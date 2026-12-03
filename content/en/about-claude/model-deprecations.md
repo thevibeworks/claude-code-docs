@@ -39,7 +39,7 @@ Before a model retires, Anthropic announces the retirement on this page. Anthrop
 
 To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
 
-1. Go to the [Usage](https://platform.claude.com/usage) page in Claude Console.
+1. Go to the [Usage](https://platform.claude.com/spending/api-usage) page in Claude Console.
 2. Click **Export**.
 3. Review the downloaded CSV to see usage broken down by API key and model.
 

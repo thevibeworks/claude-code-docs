@@ -82,7 +82,7 @@ To change the voice later:
 
 Voice mode can use the same Claude models you use in text chat, so it can keep up with harder questions, not just quick ones. The models available to you in voice mode follow your plan. When you turn on voice mode, it starts with the model you last used in text chat (for example, Sonnet, Opus, Haiku) and will automatically switch to the latest generation of that model.
 
-Tap or click on the model selector when you're in voice mode to switch models during a conversation. You’ll choose a model without picking a specific generation.
+Tap or click on the model selector when you're in voice mode to switch models during a conversation. You’ll choose a model without picking a specific generation. Voice mode can use a different effort level from the one you picked in text chat. If effort appears in the model selector while you're in voice mode, you can change it there.
 
 **Note:** Claude Fable is not currently available in voice mode.
 

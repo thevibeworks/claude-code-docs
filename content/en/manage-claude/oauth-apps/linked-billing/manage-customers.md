@@ -19,7 +19,7 @@ After customers link, you manage them from the Claude Console and from your back
 
 ## View customers and usage
 
-Open the [User profiles](https://platform.claude.com/user-profiles) page in the Console. Your app’s **Overview** tab also lists its linked customers. For each user profile, the User profiles page lists **Requests**, **Tokens**, and **Your spend** over the last 28 days. Click a profile to see its usage over the last 7, 28, or 90 days.
+Open the [User profiles](https://platform.claude.com/customers/user-profiles) page in the Console. Your app’s **Overview** tab also lists its linked customers. For each user profile, the User profiles page lists **Requests**, **Tokens**, and **Your spend** over the last 28 days. Click a profile to see its usage over the last 7, 28, or 90 days.
 
 * A profile with an active connection reads **Linked**, one whose connection has ended reads **Unlinked**, and one never linked reads **Not linked**. Only members with the Admin role see these statuses and **Unlink**.
 * **Your spend** is your own cost for the profile’s requests, before Anthropic applies any credits.
@@ -366,7 +366,7 @@ To bill a customer through a different Claude organization of theirs, unlink the
 
 Start when a person with the Admin or Billing role in the other organization is ready to approve. Then:
 
-1. Unless the customer has already unlinked your app on their [Linked platforms](https://platform.claude.com/linked-platforms) page, [unlink the customer](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#unlink-a-customer).
+1. Unless the customer has already unlinked your app on their [Linked platforms](https://platform.claude.com/keys/linked-platforms) page, [unlink the customer](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#unlink-a-customer).
 2. [Send them to approve](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#send-them-to-approve) again with the same user profile and scope, and have the person approve for the other organization.
 3. Store the new `connection_id` in place of the earlier one, and store the new OAuth tokens if you use them. The profile then shows as **Linked** again, through the other organization.
 
@@ -385,11 +385,11 @@ To move a customer:
 2. Instead of their key, bill their requests as your operator service account, and set `bill_to: "user_profile"` in [`billing_policy`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#bill-a-request).
 3. Delete the stored API key, and tell the customer that you did.
 
-Their requests then add to their profile’s **Requests** on your [User profiles](https://platform.claude.com/user-profiles) page. They add nothing to **Your spend**.
+Their requests then add to their profile’s **Requests** on your [User profiles](https://platform.claude.com/customers/user-profiles) page. They add nothing to **Your spend**.
 
 ## Decide how often to check whether customers are linked
 
-A customer can unlink your app at any time on their [Linked platforms](https://platform.claude.com/linked-platforms) page, and Anthropic doesn’t tell you. Decide when your product finds out:
+A customer can unlink your app at any time on their [Linked platforms](https://platform.claude.com/keys/linked-platforms) page, and Anthropic doesn’t tell you. Decide when your product finds out:
 
 * **When a request is refused:** Find [the cause of the refusal](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#while-billing), and [check whether the customer is still linked](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers#check-a-links-status).
 * **Before you bill:** Check when the customer starts something in your product that bills them.

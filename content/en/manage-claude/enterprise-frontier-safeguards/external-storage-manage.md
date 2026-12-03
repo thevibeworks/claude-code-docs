@@ -12,7 +12,7 @@ Use this page after a workspace uses [customer-owned storage](https://platform.c
 
 ## Bucket statuses
 
-Find each bucket’s status under **Storage destinations** on the [Data retention](https://platform.claude.com/settings/privacy) page in the Claude Console, with **Organization** selected at the top:
+Find each bucket’s status under **Storage destinations** on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console, with **Organization** selected at the top:
 
 | Status | Meaning |
 | ----- | ----- |
@@ -228,7 +228,7 @@ To stop using your bucket, take it off each workspace first, and remove Anthropi
 
 <Steps>
   <Step title="Take your bucket off each workspace">
-    On the workspace’s [Data retention](https://platform.claude.com/settings/privacy) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) back on. The [Glossary](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) describes each card.
+    On the workspace’s [Data retention](https://platform.claude.com/data-controls/retention) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) back on. The [Glossary](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) describes each card.
 
     To stop only Transcripts and Safety Cases, select **Not copied to your storage** under **Safety Case and Transcript storage** instead. If the bucket still receives Sealed Safety Data, don’t follow the rest of these steps.
   </Step>
@@ -611,7 +611,7 @@ Before you delete it, do the following:
 
 <Where method="console" label="Claude Console">
 
-Under **Storage destinations** on the [Data retention](https://platform.claude.com/settings/privacy) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
+Under **Storage destinations** on the [Data retention](https://platform.claude.com/data-controls/retention) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
 
 </Where>
 

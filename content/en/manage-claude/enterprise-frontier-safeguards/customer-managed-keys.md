@@ -62,7 +62,7 @@ Don’t use the same key for both. Which keys encrypt what’s in your bucket de
 
     To attach your key, follow these steps for each workspace that will use it:
 
-    1. Go to the [Data retention](https://platform.claude.com/settings/privacy) page in the Claude Console and select the workspace at the top.
+    1. Go to the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console and select the workspace at the top.
     2. Select your key under **Encryption key** and save.
 
     If the workspace uses Anthropic-managed storage, there’s nothing more to do.
