@@ -191,7 +191,7 @@ If PR Steward needs that host to build or test your code, turn on the **PR Stewa
 
 ## Turn off PR Steward
 
-When you turn off PR Steward, new starts stop. It keeps working for a time on pull requests that already have the `claude-pr-steward-watching` label. When you turn it off for one author, that time can be about a week.
+You can turn off PR Steward to stop it from starting on more pull requests. After you do, it keeps working for a time on pull requests that already have the `claude-pr-steward-watching` label. If you turn it off for one author, that time can be about a week.
 
 To stop PR Steward there as well, first remove the label from the pull requests that the change covers.
 

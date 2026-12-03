@@ -89,9 +89,9 @@ Until your tenant has a verified domain, only tenant administrators can get a li
 
 ## SCIM provisioning
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/w4cMG7kNeZrNlcGF/images/government/videos/admin-04-directory-sync-scim-and-group-mappings-v3.mp4?fit=max&auto=format&n=w4cMG7kNeZrNlcGF&q=85&s=ebe769f5280f92d9a250d503221447ca" aria-label="Video walkthrough: Directory sync (SCIM) and group mappings" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/KZO82kjgrEXbE89q/images/government/videos/admin-04-directory-sync-scim-and-group-mappings-v4.mp4?fit=max&auto=format&n=KZO82kjgrEXbE89q&q=85&s=b7d5177cbfce3d3fadd2257a4a0b5998" aria-label="Video walkthrough: Directory sync (SCIM) and group mappings" />
 
-Video: Directory sync (SCIM) and group mappings (2 min 3 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Directory sync (SCIM) and group mappings (1 min 36 s). Narrated with an AI-generated voice, with on-screen captions.
 
 [Transcript](https://claude.com/docs/government/video-walkthroughs.md#directory-sync-scim-and-group-mappings)
 

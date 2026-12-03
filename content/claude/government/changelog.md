@@ -8,6 +8,48 @@
 
 For changes to the apps themselves, see the [Claude Desktop changelog](https://claude.com/docs/cowork/changelog.md), its [configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog.md), and the [Claude Code changelog](https://code.claude.com/docs/en/changelog).
 
+**2026.12.02.1**
+
+* (breaking) Changed the **Plugins** card to refuse more files in a [skill that you add on its own](https://claude.com/docs/government/config/plugins-and-connectors.md#distribute-skills): files with more kinds of invisible text, or with a carriage return that has no line feed after it, as in old Mac line endings. Skills you already added stay as they are.
+* Changed browser sign-in for the Admin Console and account pages. After this release, anyone with an older browser session signs in again once, and tenant administrators select the organization they manage again once.
+* Added a warning on the [**Group mappings**](https://claude.com/docs/government/org-admin/provisioning.md#group-to-seat-tier) page when you map a group to a seat tier that has fewer free seats than the group has members.
+* Added warnings on the **Config** page when a [**Telemetry endpoint**](https://claude.com/docs/government/config/settings.md#telemetry-endpoint) ends in `/v1/logs`, `/v1/metrics`, or `/v1/traces`, or when an [**Allowed workspace folders**](https://claude.com/docs/government/config/settings.md#allowed-workspace-folders) entry doesn't start with `~`, `/`, a drive letter, or a folder variable such as `%OneDrive%`. The value still saves, and values saved earlier show the warning too.
+* Added an **Analytics** page to the tenant portal that shows usage for every organization in the tenant and estimated spend on self-managed seat tiers, with totals for the organizations you select and CSV downloads. To have it turned on for your tenant, contact your Anthropic representative.
+* Changed the default page size of the [Analytics API](https://claude.com/docs/government/org-admin/analytics-api.md). A request that sends no `limit` now gets up to 1,000 rows a page instead of 20.
+* Changed the **Finish** step of the tenant setup wizard to name the organizations with steps left.
+* Changed the **Tiers** and **Users** pages to show a self-managed seat tier's spend limits in full, such as \$1,250 in place of \$1.3K.
+* Changed the confirmation for revoking an API key to show the key's last four characters.
+* Changed the **Connectors** card to ask for the headers again when you change the server URL of a connector that uses **Header (shared secret)**.
+* Fixed the **Add connector** dialog turning tools you had switched off back on when it discovered tools again.
+* Fixed the tenant **Config** page saying that organizations can override time limits and product switches that they can only tighten or turn off.
+* Fixed the tenant **Config** page saying that organizations can override **Compliance API** and **Let organizations manage their own seat tiers**, which only the tenant can set.
+* Fixed the **Add connector** and **Add plugins** dialogs hiding why a button was unavailable.
+* Fixed the **Config** page cutting off group names, opening a different section when you chose a group, and refusing a **Telemetry endpoint** pasted with a space.
+* Fixed the **Products** step of the setup wizards showing a product as on after you switched it on, although your tenant kept it off. The step now says when your tenant or Anthropic locked a product or turned it off.
+* Fixed **Refresh** on the tenant **Readiness** page not updating an organization's open checklist.
+* Fixed typed single sign-on values being lost when you switched between the **OIDC** and **SAML** tabs.
+* Fixed a **Page not found** error when you switched organizations on a seat tier's page. The **Tiers** list now opens.
+* Fixed **Download** on the **Analytics** page saving the previous time window's figures while a new window was loading.
+* Fixed the **Analytics** page hiding its time windows after a failed load.
+* Fixed the **Users** page showing old rows after you cleared a search or filter.
+* Fixed a new API key missing from its list when you left the page without clicking **Done** and went back.
+* Fixed an organization's **Billing** page saying it spends from a shared billing account when it has only Anthropic-managed seat tiers.
+* Fixed several sections of the Admin Console, such as **Plugins** and **Connectors**, offering **Try again** after your session ended. They now say to reload the page.
+* Fixed a held key sending the same change more than once in the Admin Console. Holding an arrow key on a reorder handle now moves the item one place.
+* Fixed the Tab key sometimes returning to the button you pressed just after a save.
+* Fixed screen readers in Chrome and Edge reaching the page behind the confirmation dialog after a **Move** choice on the **Identity and access** page.
+* Fixed the [Analytics API](https://claude.com/docs/government/org-admin/analytics-api.md) and [Compliance API](https://claude.com/docs/government/org-admin/compliance-api.md) returning a server error for a time that falls outside the years 0001 to 9999 in UTC. They now return `400`.
+* Fixed long lists on the **User email addresses** page losing the separator you chose after you opened a list and went back.
+
+**2026.11.30.1**
+
+* Fixed many Admin Console pages showing an error page, and losing what you typed, when a save failed or got no clear answer.
+* Fixed Admin Console dialogs sending their action when a key or click landed as they closed, including just after **Cancel**.
+* Fixed the **Config** page showing some saved settings as in effect when no app receives them. They now show **Not in effect**, and what members get doesn't change.
+* Fixed Admin Console tables that scroll sideways cutting off a number at their edge. In Chrome and Edge, the number now appears once you scroll it fully into view.
+* Fixed the **Add plugins** dialog losing keyboard focus between steps and screen readers skipping its warnings.
+* Fixed one cause of occasional errors from the [Analytics API](https://claude.com/docs/government/org-admin/analytics-api.md) and [Compliance API](https://claude.com/docs/government/org-admin/compliance-api.md) that went away on a retry.
+
 **2026.11.24.1**
 
 * (breaking) Changed the old Compliance API address of Claude for Government Web to return a `410` error in place of an empty list of events. If your SIEM or log tool still calls it, move the tool to the current [Compliance API](https://claude.com/docs/government/org-admin/compliance-api.md) with a new key.

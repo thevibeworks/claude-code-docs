@@ -104,7 +104,7 @@ From the console you can set the same [configuration keys](https://claude.com/do
 | **Connection** | The inference provider ([gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md), [Amazon Bedrock](https://claude.com/docs/third-party/claude-desktop/bedrock.md), [Bedrock Mantle](https://claude.com/docs/third-party/claude-desktop/mantle.md), [Google Cloud's Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex.md), or [Microsoft Foundry](https://claude.com/docs/third-party/claude-desktop/foundry.md)), its endpoint, region, or project, how users authenticate to it, custom request headers, and, under **Models**, the model list, default model, model discovery, and cost-estimate rates. **Desktop sign-in** on this page holds the **Require this organization in Claude Desktop** switch described under [Users in more than one Claude organization](#users-in-more-than-one-claude-organization). |
 | **Capabilities** | Whether [Unified Claude](#unified-claude-in-the-admin-console) and Code are available, the folders and network hosts the app may use, permission modes and built-in tool policy, the [built-in browser](https://claude.com/docs/third-party/claude-desktop/browser.md#manage-the-built-in-browser-from-the-enterprise-admin-console) and its site permissions, whether users may add their own skills and plugins, [skill scanning](https://claude.com/docs/third-party/claude-desktop/extensions.md#skill-scanning), [Design and Slides](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md), organization instructions, and [**Claude.ai data import**](https://claude.com/docs/third-party/claude-desktop/import.md) |
 | **Connectors** | Managed MCP servers, including the [built-in connectors](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md), whether users may add their own MCP servers, and desktop extension policy |
-| **Telemetry & updates** | Which telemetry categories go to Anthropic, whether users' apps report [usage analytics](#usage-analytics) to your organization, OpenTelemetry export to your collector, update policy, the [configuration relaunch window](#configuration-updates), the configuration re-check interval, and [how much of the configuration devices keep on disk](#configuration-kept-on-devices) |
+| **Telemetry & updates** | Which telemetry categories go to Anthropic, whether users' apps report [usage analytics](#usage-analytics) to your organization, OpenTelemetry export to your collector, update policy, the [configuration relaunch window](#configuration-updates), the configuration re-check interval, and [how much of the configuration devices keep on disk](#configuration-kept-on-devices). **Compliance** on this page holds the [**Export audit logs**](#export-audit-logs) row. |
 | **Limits** | A per-user token limit and its window |
 | **Appearance** | Banner text and colors, end-user attribution, and whether the app shows feature announcements and configuration deprecation warnings |
 | **Plugins** | The [plugin marketplaces](#plugin-marketplaces) that users' apps fetch, and how each one installs |
@@ -262,6 +262,16 @@ When you turn off the **Report desktop usage to this organization** switch on th
 The Compliance API's [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) keeps an audit record of activity such as Claude sign-ins, a member's role change, and saves of the Claude Desktop configuration and permission policies. The **Compliance API** switch starts Compliance API recording in every organization under the same parent organization, so first check [what it captures](https://platform.claude.com/docs/en/manage-claude/compliance-faq#data-coverage-and-retention) in your other organizations.
 
 As the Primary Owner, switch to your deployment's organization, go to [**Organization settings > API**](https://claude.ai/admin-settings/api-access), and turn on the **Compliance API** switch. [Create a key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access) with the `read:compliance_activities` scope.
+
+#### Export audit logs
+
+A member with the Owner or Primary Owner role can export your organization's audit logs as a zipped CSV file of events, such as invitations, role changes, and group changes. You don't need to turn on the [**Compliance API**](#audit-administrator-changes) switch or create an API key.
+
+> [!NOTE]
+>
+> The file leaves out some administrator changes, such as new API keys and saves of the Claude Desktop configuration and permission policies. The [Activity Feed](#audit-administrator-changes) records these changes, starting when the Primary Owner turns on the **Compliance API** switch.
+
+Open **Organization settings**, go to the **Telemetry & updates** page under **Desktop 3P**, and click the **Export logs** button under **Compliance**. Choose dates within the past 180 days, then click **Export**. You receive an email with a download link that expires after 24 hours.
 
 ## Onboard users
 

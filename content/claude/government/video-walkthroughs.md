@@ -122,31 +122,29 @@ Video: Organizations, seats, and routing rules (1 min 37 s). Narrated with an AI
 
 Connecting SCIM provisioning, routing directory groups to organizations, and mapping groups to seat tiers and roles. Read more: [SCIM provisioning](https://claude.com/docs/government/tenant-admin/identity-and-access.md#scim-provisioning) and [Group mappings](https://claude.com/docs/government/org-admin/provisioning.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/w4cMG7kNeZrNlcGF/images/government/videos/admin-04-directory-sync-scim-and-group-mappings-v3.mp4?fit=max&auto=format&n=w4cMG7kNeZrNlcGF&q=85&s=ebe769f5280f92d9a250d503221447ca" aria-label="Video walkthrough: Directory sync (SCIM) and group mappings" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/KZO82kjgrEXbE89q/images/government/videos/admin-04-directory-sync-scim-and-group-mappings-v4.mp4?fit=max&auto=format&n=KZO82kjgrEXbE89q&q=85&s=b7d5177cbfce3d3fadd2257a4a0b5998" aria-label="Video walkthrough: Directory sync (SCIM) and group mappings" />
 
-Video: Directory sync (SCIM) and group mappings (2 min 3 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Directory sync (SCIM) and group mappings (1 min 36 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Directory sync is optional, and without it accounts are created at first sign-in. With it, your identity provider pushes users and groups, provisioning rules place them in organizations, and each organization maps groups to seat tiers and roles.
+> Directory sync, also called SCIM provisioning, is optional. It brings in users and groups from your identity provider. You route the groups to organizations, then map them to seat tiers and roles.
 >
-> On Identity and access, open SCIM provisioning. Copy the SCIM base URL, which your provider may call the Tenant URL, and select Generate token.
+> In the tenant view, on Identity and access, open SCIM provisioning. Copy the SCIM base URL, then select Generate token.
 >
-> The token is shown once. Copy it for your provider's secret token field, then select Done. You can revoke a token here at any time.
+> The token is shown only once. Copy it before you select Done.
 >
-> In your provider's provisioning settings, paste both values, assign the groups you want to sync, and turn provisioning on.
+> In your provider's provisioning settings, paste both values, choose the users and groups to sync, and turn provisioning on.
 >
-> After the first sync, your groups appear under Directory groups with member counts, and people not yet placed wait under Synced, not routed.
+> After the first sync, your groups appear under Directory groups. Synced people not yet linked to an account wait in a list on the same page.
 >
-> Under Provisioning rules, route groups to organizations. Send research-staff to Research Office, and claude-users to Operations Bureau. The first match wins, so add the narrower group first or drag it to the top.
+> Under Provisioning rules, route groups to organizations. The first match wins, so add the narrower group first.
 >
-> As people are placed in organizations, they leave the waiting list.
->
-> In the organization's admin view, People now includes Group mappings. Map claude-users to a seat tier, here Standard, and claude-owners to the Owner role.
+> In an organization's admin view, People now includes Group mappings. Map groups to seat tiers and roles there. For roles, start with a group that holds all your Owners and no one else, and map it to Owner.
 >
 > On Users, the provisioned members now hold their mapped seat tier and role.
 >
-> While sync is connected, your directory is the source of truth. To change someone's role or seat tier, change their groups in your provider.
+> While sync is connected, your directory is the source of truth. A role or seat tier that you set by hand can be overwritten, so make lasting changes in your directory or your group mappings.
 
 ### Users, seat tiers, and Readiness for organization owners
 

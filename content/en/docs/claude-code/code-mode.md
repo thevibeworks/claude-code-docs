@@ -206,6 +206,14 @@ To check the code itself, write a `PreToolUse` hook that matches `REPL`, the too
 >
 > Bash rules match command text, so Claude can run a denied command [in a form the rule doesn't match](https://code.claude.com/docs/en/permissions.md#bash-rule-limits), with or without Code Mode. For limits that don't depend on command text, see [sandboxing](https://code.claude.com/docs/en/sandboxing.md).
 
+#### Check file searches from code
+
+If you check file searches with `Bash` rules or hooks, cover the [`Grep` and `Glob` tools](https://code.claude.com/docs/en/tools-reference#glob-tool-behavior) too, because by default code can search with them without running a `Bash` command. Add the same kind of check that you use for `Bash`:
+
+* **Hook**: use the matcher `Grep|Glob` and read [those tools' input](https://code.claude.com/docs/en/hooks.md#pretooluse-input), such as `pattern` and the optional `path`
+* **Rules for the whole tool**: add `Grep` and `Glob` to your `ask` rules to require approval, or to your `deny` rules to remove both tools
+* **Rule for a path**: in place of a [`Grep` or `Glob` path rule](https://code.claude.com/docs/en/permissions#path-rules-that-never-match), write a `Read` deny rule such as `Read(./secrets/**)`, and check [what `Read` rules cover](https://code.claude.com/docs/en/permissions#what-read-and-edit-rules-cover)
+
 #### Require approval for a command
 
 To see a prompt for a specific command in auto or `bypassPermissions` mode, add an `ask` rule for it. You're prompted for the [forms of the command that the rule matches](https://code.claude.com/docs/en/permissions.md#bash-rule-limits). To be prompted for commands that start with `git push`, save this rule in `~/.claude/settings.json`:
@@ -292,7 +300,7 @@ In your `PostToolUse` hook, read the output from `tool_response`, which has fiel
 To hide part of the output, return a changed copy of `tool_response` as [`updatedToolOutput`](https://code.claude.com/docs/en/hooks#posttooluse-decision-control), and build the copy this way:
 
 * **Change the text**: redact `result`, `stdout`, `stderr`, and `error`. Handle a `result` that's missing or `null`, and expect `error` only when the code failed or was stopped
-* **Keep the shape**: return `code`, `stdout`, and `stderr` as strings, and return `error` as a string or leave it out. If you break this shape, Claude gets the original output
+* **Keep the shape**: return the `code`, `stdout`, and `stderr` fields as strings, and return the `error` field as a string or omit it. If you break this shape, Claude can get the unredacted output
 * **Remove images, PDFs, and page errors**: to hide `images`, `documents`, or `imagePagesFailed`, set that field to `[]` and return the copy each time the hook runs. The `imagePagesFailed` field lists the file path and error for each PDF page that couldn't be shown
 * **Remove the path to long output**: on v2.1.331 or later, omit `uncutOutputNote` from the copy. The field gives Claude a path to the uncut text
 

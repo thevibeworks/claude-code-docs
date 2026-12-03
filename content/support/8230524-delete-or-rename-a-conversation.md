@@ -36,7 +36,7 @@ These steps apply to Claude for iOS, listed on the App Store as Claude by Anthro
 
 **To delete or rename an individual conversation:**
 
-1. Open your chat list. If you don't see the conversation in the side menu, tap “View all.”
+1. Open your chat list. If you don't see the conversation in the side menu, tap “View all” or “Show more.”
 
 2. Touch and hold the conversation.
 
@@ -72,7 +72,7 @@ These steps apply to the Claude for Android, listed on Google Play as Claude by 
 
 **To delete multiple conversations at once:**
 
-1. Open your chat list and tap the checklist icon in the top right corner.
+1. Open your chat list and tap the checklist icon in the top right corner. If you don't see the icon, touch and hold a conversation to select it.
 
 2. Check the box next to each conversation you want to delete.
 

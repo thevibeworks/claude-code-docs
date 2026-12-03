@@ -3469,8 +3469,6 @@ Any of: `userPrompts`, `assistantResponses`, `toolDetails`, `toolContent`, `rawA
 
 > [accordion] More detail
 >
-> This data never reaches Anthropic.
->
 > * `userPrompts`: what users type, and Claude's responses
 > * `assistantResponses`: Claude's responses
 > * `toolDetails`: tool inputs, such as a web search query

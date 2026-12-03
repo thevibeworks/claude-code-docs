@@ -962,7 +962,7 @@ Before the workspace carries traffic that you need stored in your bucket, send t
 
 The change doesn’t take effect right away. While you wait, the following are expected, even when setup succeeded:
 
-* **The wait.** When a new workspace, or one on Anthropic-managed storage, starts to use your bucket, the change usually takes effect within 10 minutes, but it can take longer. <Where cloud="claude" label="Claude Platform">If Messages API requests to a new workspace return a 503 error with the code `storage_not_ready`, try again in a minute.</Where>
+* **The wait.** When a workspace with no bucket starts to use yours, the change usually takes effect within 10 minutes, but it can take longer. <Where cloud="claude" label="Claude Platform">If Messages API requests to the workspace return a 503 error with the code `storage_not_ready`, try again in a minute.</Where>
 * **No new objects.** Until the change takes effect, your Sealed Safety Data from that workspace’s requests might go to Anthropic-managed storage, and new objects might not appear under `slab/` or `safeguards-data/slab/`.
 * **An Active status with no objects.** Your bucket can show as **Active** in **Storage destinations** before the change takes effect, so **Active** doesn’t mean that objects are arriving.
 * **Anthropic Human Review.** If the change also turns off Anthropic Human Review, that can take up to 2 hours. Until then, Anthropic’s review team might still review the workspace’s data.
@@ -2130,7 +2130,7 @@ To review Safety Cases in your bucket, your team needs to list and read the file
 
 Before the workspace carries traffic that you need stored in your bucket, confirm that new objects arrive. Then, wait 10 more minutes, because Anthropic’s servers don’t all pick up the change at once. Until then, send only test requests, because the workspace’s Sealed Safety Data might go to Anthropic-managed storage. If another workspace already sends data to this bucket, new objects don’t show that this change took effect, so ask your Anthropic account team before you send real traffic.
 
-Send test requests with no sensitive data to that workspace. <Where cloud="claude" label="Claude Platform">Use a credential for that workspace. If Messages API requests to a new workspace return a 503 error with the code `storage_not_ready`, try again in a minute.</Where> Then, list `slab/` with your apply command’s `bucket_name` and `organization_id`:
+Send test requests with no sensitive data to that workspace. <Where cloud="claude" label="Claude Platform">Use a credential for that workspace. If Messages API requests to the workspace return a 503 error with the code `storage_not_ready`, try again in a minute.</Where> Then, list `slab/` with your apply command’s `bucket_name` and `organization_id`:
 
 ```bash
 gcloud storage ls gs://acme-claude-retention/8a3f2c1e-5b7d-4e9a-a1c6-2f4e8d0b7c35/safeguards-data/slab/

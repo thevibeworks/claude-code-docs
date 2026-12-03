@@ -17,7 +17,7 @@ This page is for administrators, and the settings here govern Claude Code.
 > * **Installing plugins for yourself**: start at [Install plugins](https://code.claude.com/docs/en/plugins/install.md)
 > * **Controlling which plugins members can use in claude.ai and Cowork**: see [Manage plugins for your organization](https://claude.com/docs/plugins/admin) on claude.com
 > * **Rolling one plugin out to claude.ai, Cowork, and Claude Code together**: see [Choose a rollout route](https://claude.com/docs/plugins/org-rollout#choose-a-rollout-route) on claude.com
-> * **The plugins page in claude.ai's admin settings**: [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) turns plugins on for members' claude.ai accounts, and those reach Claude Code as [synced plugins](https://code.claude.com/docs/en/plugins/loading.md#synced-plugins). It doesn't set any of the keys on this page
+> * **The plugins page in claude.ai's admin settings**: you turn plugins on for members' claude.ai accounts at [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), or the **Plugins** page in the newer layout. Those plugins reach Claude Code as [synced plugins](https://code.claude.com/docs/en/plugins/loading.md#synced-plugins)
 
 The sections follow the order most rollouts take: [require plugins](#pre-install-and-require-plugins) for everyone or per repository, [seed containers and CI](#seed-containers-and-ci), [restrict](#restrict-what-users-can-install) what users can add on their own, [set update policy](#set-update-policy), then [audit](#audit-and-review) what's installed. To review every policy key in one place, see the [control matrix](#control-matrix).
 
@@ -168,7 +168,7 @@ Both lists apply before anything downloads and again at session start:
 
 Where the two lists are enforced depends on where you set them:
 
-* **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](https://code.claude.com/docs/en/managed-settings.md#where-and-when-a-policy-applies). claude.ai also checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from **Customize** in the Desktop app outside its Code tab.
+* **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](https://code.claude.com/docs/en/managed-settings.md#where-and-when-a-policy-applies). claude.ai checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from the Desktop app's **Customize** or **Plugins** page outside the Code tab.
 
   That covers a marketplace a member adds for their own account and one added for the whole organization under [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces). claude.ai refuses a repository that the allowlist doesn't admit or that the blocklist names. It doesn't re-check a marketplace that was added in either place before you set the lists, and it doesn't check uploaded plugins.
 * **A managed settings file, OS-level policy, or other managed source**: Claude Code enforces both lists where it reads that source. claude.ai doesn't read it.
@@ -188,6 +188,7 @@ The table lists each plugin policy key, what it enforces, and what it can't do.
 | `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](https://code.claude.com/docs/en/env-vars#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with the [`addPlugins`](https://code.claude.com/docs/en/agent-sdk/typescript#load-more-plugin-folders-with-addplugins) option | Doesn't restrict `.mcp.json`, `claude mcp add`, or servers a local Agent SDK application adds with the [`setMcpServers()`](https://code.claude.com/docs/en/agent-sdk/typescript#mcpsetserversresult) method. Pair it with the [`allowedMcpServers`](https://code.claude.com/docs/en/managed-mcp) setting |
 | `disableCommandPluginSources` | Blocks plugins with a `command` source from installing, updating, or loading. A `command` source is one whose plugin directory is produced by running a command on the machine. When unset, it takes the value of `allowManagedHooksOnly` | Doesn't affect other source types |
 | `allowManagedHooksOnly` | Restricts which hooks run. See [`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedhooksonly) | Doesn't trust hooks from plugins users enable themselves |
+| [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly) | Ignores the `allowed-tools` field in a plugin's skills and commands, apart from [exempt sources](#exempt-plugins-from-managed-only-rules) | Doesn't stop a plugin from loading |
 | `strictPluginOnlyCustomization` | Blocks skills, agents, hooks, and MCP servers from user and project sources. It also stops [skills-directory plugins](#keep-skills-directory-plugins-loading) loading. Set `true` to cover all four types, or an array of `skills`, `agents`, `hooks`, and `mcp` values such as `["skills", "hooks"]` to cover some | Doesn't restrict which plugins users install, or reject the CLI flags that sideload plugins, agents, and MCP servers. Pair it with `strictKnownMarketplaces` and `disableSideloadFlags` |
 | `pluginSuggestionMarketplaces` | Marketplaces whose plugins may appear as install suggestions in the terminal. See [Recommend plugins](#recommend-plugins) | Doesn't affect the built-in tips |
 | `pluginTrustMessage` | Appends your text to the trust warning that `/plugin` shows before a plugin installs | Doesn't change the warning's own text |
@@ -218,7 +219,7 @@ Set the allowlist to a list of these source objects. Most entries match exactly,
 * **`github`**: `{ "source": "github", "repo": "your-org/approved-plugins" }`, with optional `ref` and `path`.
 * **`github` owner wildcard**: `{ "source": "github", "repo": "your-org/*" }` matches every repository under that owner. The `*` must stand for the whole repository name. Claude Code ignores entries such as `*/plugins` and `your-org/tools-*` as invalid, so they match nothing. Requires Claude Code v2.1.223 or later.
 * **`git`**: `{ "source": "git", "url": "https://gitlab.example.com/tools/plugins.git" }`, with optional `ref` and `path`.
-* **`url`**: `{ "source": "url", "url": "https://plugins.example.com/marketplace.json" }`, with optional `headers`.
+* **`url`**: `{ "source": "url", "url": "https://plugins.example.com/marketplace.json" }`.
 * **`file` and `directory`**: `{ "source": "file", "path": "/opt/marketplace/marketplace.json" }` or `{ "source": "directory", "path": "/opt/marketplace/plugins" }`, with absolute paths.
 * **`hostPattern`**: `{ "source": "hostPattern", "hostPattern": "^github\\.example\\.com$" }`, matched against the host of `github`, `git`, and `url` sources. The pattern matches anywhere in the hostname, so anchor it with `^` and `$` as shown to match the whole host. A `github` source always counts as `github.com`. Use a `hostPattern` entry for a GitHub Enterprise Server or GitLab host where developers create their own marketplaces. The [GHES page](https://code.claude.com/docs/en/github-enterprise-server.md#allowlist-ghes-marketplaces-in-managed-settings) has the worked example.
 * **`pathPattern`**: `{ "source": "pathPattern", "pathPattern": "^/opt/approved/" }`, matched against the `path` of `file` and `directory` sources. The pattern matches anywhere in the path, so start it with `^` to pin a directory prefix. `".*"` allows every local path.
@@ -311,6 +312,22 @@ Register both marketplaces with explicit `extraKnownMarketplaces` entries, as th
 * **The official marketplace registers itself only in an interactive terminal session**: even there, it registers only when the allowlist permits it. A `-p` run or a terminal attached to a cloud session never registers it.
 * **A blocked attempt is remembered**: if a machine ever ran under a policy that blocked the official marketplace, Claude Code records the blocked attempt and doesn't retry after the policy changes. An `[]` lockdown is one such policy. That machine registers it again only through an `extraKnownMarketplaces` entry such as the one in this policy, an `enabledPlugins` entry for one of its plugins, or a manual `/plugin marketplace add`.
 
+## Exempt plugin `allowed-tools` frontmatter from managed-only rules
+
+If you turn on the [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly) setting, developers can get permission prompts for tools that a plugin's skills and commands pre-approve in their [`allowed-tools`](https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill) field. To exempt that field in your own marketplace's plugins, declare that marketplace in the managed `extraKnownMarketplaces` setting, as [Allow the official marketplace and your own](#allow-the-official-marketplace-and-your-own) shows.
+
+In Claude Code v2.1.284 or later, the `allowManagedPermissionRulesOnly` setting applies to that field in plugins from every source except these:
+
+* **Marketplaces in your managed settings**: declared in `extraKnownMarketplaces`, or matched by a [`strictKnownMarketplaces`](#allowlist-with-strictknownmarketplaces) entry other than a `hostPattern` or `pathPattern` entry. Entries an embedding host supplies as [parent settings](https://code.claude.com/docs/en/managed-settings.md#let-an-embedding-host-add-policy) don't count
+* **Your organization's [claude.ai marketplaces](https://code.claude.com/docs/en/plugins/install.md#add-from-claude-ai)**: one your organization added, or a default marketplace that claude.ai hosts itself. It counts when the developer is signed in to that organization, with or without an `extraKnownMarketplaces` entry. A marketplace of a member's own uploads doesn't count
+* **Anthropic**: built-in plugins, and an [official marketplace](https://code.claude.com/docs/en/plugins/security.md#official-marketplace-names) registered from Anthropic's GitHub organization with no `ref` or `path` field. In cloud sessions, [synced plugins](https://code.claude.com/docs/en/plugins/loading.md#synced-plugins) that claude.ai marks as official count too
+* **Session-only plugins**: for example, one loaded with the `--plugin-dir` flag, apart from the [Claude Desktop and `anthropic-skills` cases](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly). To block that flag, turn on the [`disableSideloadFlags`](#control-matrix) setting
+
+If `/status` [lists a skill from your marketplace as ignored](https://code.claude.com/docs/en/skills.md#when-only-managed-permission-rules-apply), check that the marketplace's entry meets the conditions for its type, for example:
+
+* **A `github` entry in `strictKnownMarketplaces`**: check that its `path` field matches the path the marketplace was added with, or that both omit it
+* **A marketplace you define inline with the `settings` source**: omit [`command`](https://code.claude.com/docs/en/plugins/marketplace-reference#command-plugin-source) plugin entries. Give each [`npm` plugin entry](https://code.claude.com/docs/en/plugins/marketplace-reference#npm-plugin-source) a `registry` field and a bare `package` name such as `@example/formatter`, with no version, URL, or `npm:` alias in it
+
 ## Set update policy
 
 You can set update policy per marketplace, for the whole fleet, or per user group through release channels.
@@ -393,7 +410,7 @@ These requests from security reviews have no dedicated key in the current settin
 * **Restricting entries inside an allowed marketplace**: the allowlist matches marketplace sources. To block one plugin from an allowed marketplace, set it to `false` in managed `enabledPlugins`.
 * **Hiding `/plugin`**: no key disables the command. The nearest equivalent combines an allowlist naming only your marketplace, managed `enabledPlugins` entries for the plugins you supply, and `disableSideloadFlags`.
 * **Gating `--plugin-dir` through the allowlist**: the allowlist doesn't cover `--plugin-dir`. `disableSideloadFlags` does.
-* **Enforcing the claude.ai plugin toggles through these keys**: [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) doesn't set the keys on this page. What members and your organization turn on there reaches the CLI as [synced plugins](https://code.claude.com/docs/en/plugins/loading.md#synced-plugins), which have their own controls.
+* **Enforcing the claude.ai plugin toggles through these keys**: you can't set the keys on this page from [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), or the **Plugins** page in the newer layout. What members and your organization turn on in claude.ai reaches the CLI as [synced plugins](https://code.claude.com/docs/en/plugins/loading.md#synced-plugins), which have their own controls.
 
 ## Troubleshoot policy
 

@@ -6,6 +6,15 @@
 
 > Release notes for Claude Desktop
 
+**Coming soon: Code Mode in the Code tab**
+
+2026-12-02
+
+The experimental [Code Mode](https://code.claude.com/docs/en/code-mode) is coming to the Code tab. It stays off for anyone who doesn't turn it on. To keep it off for your organization, deploy the setting that fits (both, if you have both) before your computers update:
+
+* If people sign in with a Claude account, set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` to `0` in the [Claude Code managed settings](https://code.claude.com/docs/en/code-mode#block-code-mode-for-your-organization) that you already have. This also turns Code Mode off in the terminal. To cover people who use an account outside your organization or set up their own provider, use an MDM policy or a managed settings file. If you create new managed settings, also set `parentSettingsBehavior` to `"merge"` there, to keep Desktop's policy. On Windows, a new managed settings file stops [WSL sessions](https://code.claude.com/docs/en/admin-setup#wsl-sessions-in-claude-code-desktop) until you allow them.
+* If you deploy Claude Desktop with a third-party provider, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools).
+
 **v18.19841.1**
 
 2026-12-01
@@ -40,6 +49,7 @@ For administrators of SSH hosts: SSH helper version edb2ad3a106edb03d3c0ac4bde42
 * Changed deleting a local session: you may not be able to resume its conversation in a terminal afterwards, including a conversation that you continued there or opened in the app by resuming or importing it. Delete can now also offer to delete the session's closed side chats.
 * Changed `allowedWorkspaceFolders` on SSH hosts: if a listed folder is a symbolic link and stops working, check where the link leads and list the project folders there.
 * Changed split view: Claude in a local session can now open your other Code sessions beside it, not only the ones it started. In Manual, Accept edits and Plan modes it asks you first. Opening a session can start it and continue its work, as when you open it yourself.
+* Changed the SSH connection dialog to show Password saved and Forget whenever a password is saved for the connection, including a password kept after your organization turned saved SSH passwords off. Select Forget to delete it.
 * Fixed picking a branch for a new local session without a worktree losing commits, edits or an ignored file such as `.env`. The app now stops and says why. This fix doesn't apply to third-party deployments.
 * Fixed some cases of lost messages in local sessions: earlier messages when a conversation file was locked or not readable, a message when Claude Code failed to start, and queued messages held after an error when you rewound or edited a message. The app now keeps these messages.
 * Fixed unsaved file edits being lost, or saved outside the session's branch, when you closed a session's own window, or archived or deleted a session while the edits were in another window, in one of several selected sessions, or behind a minimized window. The app asks first or keeps the session.
@@ -47,6 +57,7 @@ For administrators of SSH hosts: SSH helper version edb2ad3a106edb03d3c0ac4bde42
 * Fixed SSH faults: some first messages to a host that was still connecting being refused, doing nothing or starting in Manual, sessions ending on a slow link while large messages were sent, some commands being stopped after a reconnect, and some `ProxyCommand` connections failing on Windows.
 * Fixed Rewind in a new fork of a local, SSH or WSL session overwriting or deleting files that the original session had changed. Rewind in a new fork now restores only files that Claude edited in that fork.
 * Fixed causes of lost or damaged files: a Files pane save emptying the file on a full disk, removing a plugin marketplace deleting your own folder of that name, which the app now usually moves aside, and `~/.claude.json` with a syntax error being reset when you typed in a session with no folder.
+* Fixed some cases of a local, SSH or WSL session losing its Needs input status before you answered, when a loop, CI or another session started a turn.
 
 **Cowork**
 
@@ -1442,7 +1453,7 @@ Bundled Claude Code version: 2.1.286.
 * Fixed a tool request that was restored without its details being approvable before the details arrived; its card now waits for them and offers only Deny.
 * Fixed Claude clicking the wrong item, missing an open menu, or bringing the app to the front in apps such as Slack while working in the background.
 * Fixed network requests failing on corporate networks where the proxy is set by a one-word host name, and the sandbox being left without a proxy until the app restarted when the proxy auto-config (PAC) file failed to download, such as right after a VPN switch.
-* Changed scheduled tasks that Claude creates for you to use "Automatically approve" by default where your organization allows it, so their runs use tools without asking first and pause only when something looks unsafe.
+* Changed scheduled tasks that Claude creates for you to use "Automatically approve" by default where your organization allows it, so their runs use tools without asking first and pause only when something looks unsafe. Not in third-party deployments where tasks run on your computer.
 
 **3P**
 
@@ -1560,7 +1571,7 @@ Bundled Claude Code version: 2.1.281.
 
 * Added the extended-thinking switch beside the effort control in the Cowork message box.
 * Changed `allowedPluginMarketplaces`: a `url` marketplace's `credentialHelper` can print a JSON object of HTTP headers (the form a managed MCP server's `headersHelper` prints), which are sent on every request to that marketplace, in addition to the existing token and credential-line forms.
-* Changed `autoModeEnabled`: unless it is `false`, new Code tab sessions now start in Auto mode where the selected model supports it, and when the key is not set the Code tab now offers Auto mode (previously only when it was `true`). Cowork and Chat are unchanged: only `true` offers it in Cowork, where sessions still start by asking before each action. Set the key to `false`, or `disableAutoMode` to `"disable"` in Claude Code's `managed-settings.json`, to keep Auto mode off.
+* Changed `autoModeEnabled`: unless it is `false`, new Code tab sessions now start in Auto mode where the selected model supports it, and when the key is not set the Code tab now offers Auto mode (previously only when it was `true`). Cowork and Chat are unchanged: only `true` offers it in Cowork, where sessions still start by asking before each action unless the user last picked "Automatically approve". Set the key to `false`, or `disableAutoMode` to `"disable"` in Claude Code's `managed-settings.json`, to keep Auto mode off.
 * Changed `deploymentDisplayName` to also stand in for your organization's name in dialogs and messages that otherwise show the inference provider's name.
 * Changed `inferenceIdpOidc.resource` (and `inferenceGatewayOidc.resource` in existing gateway configurations) to also accept an identifier with a scheme of its own that is not a web address, such as an AD FS relying-party identifier (`urn:…`), which is sent exactly as written; URLs and values without a scheme behave as before.
 * Changed Code and Cowork sessions on a gateway configured with `inferenceGatewayAuthScheme: "x-api-key"` to send no nonessential Claude Code traffic (usage telemetry, error reports, release-note and registry fetches) to `api.anthropic.com`, as when `disableNonessentialTelemetry` is `true`.
