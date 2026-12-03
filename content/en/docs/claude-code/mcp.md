@@ -408,7 +408,7 @@ Those retries don't apply in these cases:
 
 #### Stdio servers that exit or fail to start
 
-To start a stdio server again, read the column that matches what happened to it. Find your row by how you run Claude Code: an interactive session, a `claude -p` run, or an Agent SDK session.
+The following table shows what happens when a stdio server exits or fails to start in an interactive session, a `claude -p` run, or an Agent SDK session.
 
 | How you run Claude Code | The server's process exits mid-session | The server's first connection fails |
 | - | - | - |

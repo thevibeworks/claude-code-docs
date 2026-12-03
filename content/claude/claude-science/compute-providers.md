@@ -8,7 +8,7 @@
 
 > [!WARNING]
 >
-> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.com/docs/claude-science/migration-faq.md) about how to add your Claude Science app work to Claude.
 
 The Claude Science desktop app can run jobs on Modal using a Modal account you own and control. You connect your account, jobs run on it, and Modal bills you directly. Anthropic doesn't provide or bill compute and never sees a payment method.
 

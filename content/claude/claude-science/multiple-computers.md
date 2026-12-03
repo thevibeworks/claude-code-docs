@@ -8,7 +8,7 @@
 
 > [!WARNING]
 >
-> Claude Science is moving from the standalone Claude Science desktop app into Claude. Access to the app will be removed soon. [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.com/docs/claude-science/migration-faq.md) about how to add your Claude Science app work to Claude.
 
 The Claude Science desktop app runs on your own computer by design, and your projects, artifacts, and conversation history live there with it, under your control rather than in your Claude account. Each computer where it's installed keeps its own projects, so another computer starts fresh when you sign in, and your earlier work stays on the first computer. On one computer, Claude Science also keeps the work from each sign-in in its own folder. Signing in to a different organization or personal account starts fresh too, and you can access the earlier work (see [Access work from another sign-in on your computer](#access-work-from-another-sign-in-on-your-computer)).
 

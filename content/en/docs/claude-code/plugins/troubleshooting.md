@@ -852,7 +852,7 @@ If the block still shows `unknown` after the rerun, see [Get more help](https://
 
 ### `Couldn't load hooks from <path>` and hooks that don't fire
 
-A plugin's hooks don't run, or one blocks an action. Either the **Errors** tab shows a load failure for them, the hooks load and you see `<Event> hook error` notices or a blocking error in the transcript, or a hook loads without error and never fires.
+A plugin's hooks don't run, or one blocks an action. Either the **Errors** tab shows a load failure for them, or the hooks load and you see `<hook name> hook failed` notices or a blocking error in the transcript. A hook can also load without error and not fire.
 
 #### Hooks fail to load
 
@@ -862,14 +862,17 @@ The **Errors** tab or `claude plugin list` shows messages such as these:
 * **`hooks path not found: <path>`** or **`Path not found: <path> (hooks)`**: no file exists at `<path>`. Fix the path or add the file
 * **`hooks path escapes plugin directory: <path>`**: see [Path escapes plugin directory](https://code.claude.com/docs/en/errors.md#path-escapes-plugin-directory)
 
-#### `hook error` notices in the transcript
+#### `hook failed` notices in the transcript
 
-A notice of the form `... hook error: Failed with non-blocking status code: <stderr>` means the hook's command failed. For example, `Stop hook error: Failed with non-blocking status code: /bin/sh: node: command not found` means the shell Claude Code spawned couldn't find `node`. Install it, or make sure it's on the `PATH` of the terminal you start `claude` from.
+To see what went wrong, read the stderr under a `<hook name> hook failed` notice or after `hook error: Failed with non-blocking status code:`.
 
-If the stderr shows the plugin's path cut off at a space, the hook's shell-form command uses `${CLAUDE_PLUGIN_ROOT}` outside quotes and the install path contains a space. Wrap the variable in double quotes or use [exec form](https://code.claude.com/docs/en/hooks.md#exec-form-and-shell-form). To find the unquoted variable, run `claude plugin validate` on the plugin's directory and look for its [quoting warning](https://code.claude.com/docs/en/plugins/manifest-reference.md#quoting-and-path-separators).
+The following errors each have their own fix:
 
-* If the notice reads `Failed to run: Plugin directory does not exist: <path>`, see [`Plugin directory does not exist`](#plugin-directory-does-not-exist).
-* For any other error, capture the full stderr with [debug logging](https://code.claude.com/docs/en/hooks.md#debug-hooks).
+* **`/bin/sh: node: command not found`**: install Node.js or add it to the `PATH` of the terminal you start `claude` from
+* **The plugin's path cut off at a space**: wrap the `${CLAUDE_PLUGIN_ROOT}` variable in double quotes in the hook's shell-form command, or use [exec form](https://code.claude.com/docs/en/hooks.md#exec-form-and-shell-form). To find the unquoted variable, run `claude plugin validate` on the plugin's directory and look for its [quoting warning](https://code.claude.com/docs/en/plugins/manifest-reference.md#quoting-and-path-separators)
+* **`Failed to run: Plugin directory does not exist: <path>`**: see [`Plugin directory does not exist`](#plugin-directory-does-not-exist)
+
+For any other error, capture the full stderr with [debug logging](https://code.claude.com/docs/en/hooks.md#debug-hooks).
 
 #### A plugin hook blocks a tool call or prompt
 

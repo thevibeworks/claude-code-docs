@@ -10,7 +10,7 @@ If installation fails or you can't sign in, find your error below. For runtime i
 
 ## Find your error
 
-Match the error message or symptom you're seeing to a fix:
+The following table lists install and login error messages and symptoms, with a fix for each:
 
 | What you see | Solution |
 | :- | :- |
