@@ -20,7 +20,7 @@ Try these on a computer:
 * On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science). In the Claude desktop app, you can also go to **Settings > Capabilities > Claude Science**.
 * Check that you're signed in to the account you want.
 
-Claude Science in Claude is in beta and still rolling out to Enterprise, so Enterprise organizations may not have it yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on and whether **Artifacts** is on too.
+Claude Science in Claude is in beta, and isn't available to some Enterprise organizations yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on and whether **Artifacts** is on too.
 
 ## When adding the plugins doesn't work
 

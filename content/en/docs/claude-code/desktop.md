@@ -385,11 +385,13 @@ Computer use lets Claude open your apps, control your screen, and work directly 
 
 > [!NOTE]
 >
-> Computer use in the Code tab is available on macOS and Windows and requires a Pro, Max, or Ultra plan. It is not available on Team or Enterprise plans. The Claude Desktop app must be running. On macOS, computer use requires macOS 14 or later.
+> Computer use in the Code tab is available on macOS and Windows for Pro, Max, and Ultra plans. Computer use is in public beta for Team and Enterprise plans. The Claude Desktop app must be running. On macOS, computer use requires macOS 14 or later.
+>
+> On Team and Enterprise, you need Claude Desktop [v18.33141.0 or later](#check-your-version), and an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) must turn on computer use in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). [Some organizations can't turn on computer use](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans#h_4a9b58b109).
 
 Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions.
 
-On macOS, computer use can also run in the background: Claude works in the apps you've approved while you keep working.
+On macOS 15 or later, computer use can also run in the background: Claude works in the apps you've approved while you keep working.
 
 > [!WARNING]
 >
@@ -413,19 +415,16 @@ The [per-app access tiers](#app-permissions) reinforce this: browsers are capped
 
 Make sure you have the latest version of Claude Desktop. On macOS and Windows, download or update at [claude.com/download](https://claude.com/download); on Linux, update through your package manager ([instructions](https://code.claude.com/docs/en/desktop-linux.md)). Then restart the app.
 
+On Team or Enterprise, if [your version](#check-your-version) is still below v18.33141.0, check for updates again later. If a [device policy](#device-management-policies) turns off auto-updates, ask your administrator for v18.33141.0 or later.
+
 **2. Turn on the toggle**
 
-In the desktop app, open **Settings**, then:
-
-* **If the Settings menu lists This computer**: go to **This computer > System**
-* **Otherwise**: go to **Capabilities**
-
-Under **Computer use**, turn on **Enable computer use**:
+In the desktop app, open **Settings > Capabilities**. Under **Computer use**, turn on **Enable computer use**:
 
 * **Windows**: the toggle takes effect immediately and setup is complete
 * **macOS**: continue to the next step
 
-If you don't see the toggle, confirm you're on macOS or Windows with a Pro, Max, or Ultra plan, then update and restart the app.
+If the toggle is missing or grayed out, check that you meet the [plan and platform requirements](#let-claude-use-your-computer), then update and restart the app. If you have a custom role on Enterprise, ask an Owner to give that role access to computer use.
 
 **3. Grant macOS permissions**
 
@@ -438,7 +437,7 @@ The Settings page shows the current status of each permission. If either is deni
 
 ### App permissions
 
-The first time Claude needs to use an app, a prompt appears in your session. Click **Allow for this session** or **Deny**. Approvals last for the current session, or 30 minutes in [Dispatch-spawned sessions](#sessions-from-dispatch).
+The first time Claude needs to use an app, a prompt appears in your session. Click **Allow for this session** or **Deny**.
 
 The prompt also shows what level of control Claude gets for that app. These tiers are fixed by app category and can't be changed:
 
@@ -653,7 +652,7 @@ A task can end up as a Code session in two ways: you ask for one directly, such 
 
 The session that Dispatch starts appears in the Code tab's sidebar with your other sessions. With the sidebar's [default grouping and sorting](#organize-and-find-sessions), look for the newest session in the group for the folder it runs in. You get a push notification on your phone when it finishes or needs your approval.
 
-If you have [computer use](#let-claude-use-your-computer) enabled, Dispatch-spawned Code sessions can use it too. App approvals in those sessions expire after 30 minutes and re-prompt, rather than lasting the full session like regular Code sessions.
+Dispatch-spawned Code sessions can use [computer use](#let-claude-use-your-computer) if you have it enabled on a Pro, Max, or Ultra plan. App approvals in those sessions expire after 30 minutes and re-prompt.
 
 ## Extend Claude Code
 

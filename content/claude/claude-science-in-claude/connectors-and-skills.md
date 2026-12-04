@@ -20,7 +20,7 @@ The **Claude Science** plugin is in the **Claude Science: Research and analysis*
 | - | - |
 | Claude Science | Runs code on your data. Finds and checks papers, makes figures, reads long PDFs, and finds US federal funding opportunities on Grants.gov |
 | Biomedical literature | PubMed and bioRxiv |
-| Gene and protein lookup | Antibody Registry, Ensembl, Ensembl BioMart, Human Protein Atlas, InterPro, MyGene.info, Ontology Lookup Service, QuickGO, and UniProt |
+| Gene and protein lookup | Antibody Registry, Ensembl, Ensembl BioMart, Europe PMC, Human Protein Atlas, InterPro, MyGene.info, Ontology Lookup Service, QuickGO, and UniProt |
 | Protein structure | AlphaFold DB, EMDB, and RCSB PDB |
 | Protein design | Sequence design with ProteinMPNN, SolubleMPNN, and LigandMPNN |
 | Small molecules | BindingDB, ChEBI, ChEMBL, PubChem, Rhea, and ZINC22 |

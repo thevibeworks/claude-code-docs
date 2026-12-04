@@ -51,7 +51,7 @@ You can use the Claude Science desktop app where it's already installed, until t
 
 You don't need the app to add your work to Claude, and you may be able to use Claude Science in Claude. On the computer that has your work, go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science). Your work is in the `orgs` folder inside the folder that **Settings > Storage > Data location** shows, which is `.claude-science` in your home folder unless you changed it. If you changed it, `.claude-science` may also have an `orgs` folder, with earlier projects.
 
-* **Work on a server**: stop the app with `claude-science stop`, and copy the `orgs` folder to your computer, if your institution's data policies allow it. Then choose the copied folder.
+* **Work on a server**: stop the app with `claude-science stop`, and copy the `orgs` folder to a new, empty folder on your computer, if your institution's data policies allow it. Then choose the copied folder.
 * **Team and Enterprise plans**: your admin may need to turn on Claude Science in Claude or allow you to add your app work, or adding may not be available for your organization yet.
 * **The computer is gone**: your work isn't synced to your Claude account, so it's only in a backup of your data folder, if you have one.
 

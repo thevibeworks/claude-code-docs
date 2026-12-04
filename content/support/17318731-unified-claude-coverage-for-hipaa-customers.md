@@ -204,7 +204,7 @@ Next: **[Apply the configuration](#h_bb86e1da33)**.
 
 ## Enable HIPAA for the first time
 
-Use this section if your organization hasn't enabled HIPAA. When the Primary Owner enables HIPAA, the unified HIPAA configuration is applied in the same step. Enabling HIPAA for chat only does not confer coverage for unified Claude, please review your settings to configure the correct coverage. For eligibility and steps, see **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
+Use this section if your organization hasn’t enabled unified HIPAA. When the Primary Owner enables unified HIPAA, the unified HIPAA configuration is applied in the same step. Enabling HIPAA for chat only does not confer coverage for unified Claude, please review your settings to configure the correct coverage. For eligibility and steps, see **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
 
 Everything in **[Move from chat only](#h_8fa7e371d8)** applies, with these differences:
 
