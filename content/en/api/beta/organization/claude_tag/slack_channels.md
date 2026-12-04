@@ -521,6 +521,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
           "slack": {
             "channel_id": "C0456EFGH",
             "workspace_id": "T0123ABCD"
+          },
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
           }
         }'
 ```

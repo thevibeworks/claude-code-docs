@@ -674,7 +674,7 @@ curl https://api.anthropic.com/v1/organizations/usage_report/claude_code \
   "data": [
     {
       "actor": {
-        "email_address": "user@emaildomain.com",
+        "email_address": "user@example.com",
         "type": "user_actor"
       },
       "core_metrics": {

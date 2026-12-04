@@ -216,8 +216,10 @@ takes effect:
 
 * The add-in sends no traces or logs, to your collector or to Anthropic, and
   does not send the headers you configured.
-* Metrics and usage events are not affected. They report that an address was
-  refused, without the address.
+* The metrics and usage events that the add-in sends to Anthropic, which
+  [What leaves the device](https://claude.com/docs/office-agents/data-storage.md#what-leaves-the-device)
+  describes, are not affected. They report that an address was refused,
+  without the address.
 * The task pane shows no message. The browser console of the task pane shows
   one warning that starts with `[claude] Telemetry collector not used`.
 

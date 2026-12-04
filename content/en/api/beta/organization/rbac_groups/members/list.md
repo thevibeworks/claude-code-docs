@@ -92,7 +92,7 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID/membe
   "data": [
     {
       "created_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
       "type": "rbac_group_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"

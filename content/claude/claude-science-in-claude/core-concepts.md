@@ -24,7 +24,7 @@ Attach the files you want Claude to use. Claude sends you the files it makes, su
 
 ## How Claude runs code
 
-Claude runs code in the cloud by default to work on your data. You can also [connect your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), such as an HPC cluster, for GPU and other large jobs. On Pro, Max, and Ultra, you can also run code on your own computer through the Claude desktop app. Ask Claude how it made a number or a figure. Check any result you rely on. After Claude has run code with Claude Science, you can also run the Reviewer from the chat's activity panel to have Claude check its work.
+Claude runs code in the cloud by default to work on your data. You can also [connect your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), such as an HPC cluster, for GPU and other large jobs, or run code on your own computer through the Claude desktop app. Ask Claude how it made a number or a figure. Check any result you rely on. After Claude has run code with Claude Science, you can also run the Reviewer from the chat's activity panel to have Claude check its work.
 
 [Tools and environments](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md) covers languages, packages, and what the code keeps between steps.
 

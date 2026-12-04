@@ -6,10 +6,6 @@
 
 > Claude Tag works with your GitHub repositories from Slack: answer questions in-thread, subscribe to pull requests, and hand back chores as draft pull requests.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 ## How GitHub prompts work
 
 This page is for engineers and anyone else with questions a repository can answer. Claude works with the GitHub repositories an admin granted for the channel. It reads the code to answer questions, watches pull requests you name, and hands back changes as draft pull requests.

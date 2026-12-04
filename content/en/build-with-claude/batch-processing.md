@@ -1286,10 +1286,7 @@ Example of implementing prompt caching in a batch:
   using Anthropic.Models.Messages;
   using Anthropic.Models.Messages.Batches;
 
-  AnthropicClient client = new()
-  {
-      ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-  };
+  AnthropicClient client = new();
 
   var messageBatch = await client.Messages.Batches.Create(new BatchCreateParams
   {

@@ -1908,7 +1908,11 @@ curl https://api.anthropic.com/v1/agents \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "model": "claude-opus-5-5",
+          "model": {
+            "id": "claude-opus-5-5",
+            "effort": "high",
+            "speed": "standard"
+          },
           "name": "My First Agent",
           "description": "A general-purpose starter agent.",
           "metadata": {

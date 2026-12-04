@@ -2628,6 +2628,16 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
 
   - `error_code: "storage_attach_limit_reached"`
 
+### Beta Storage Capacity Reached Error Details
+
+- `BetaStorageCapacityReachedErrorDetails object`
+
+  - `error_code: "storage_capacity_reached"`
+
+  - `field: string`
+
+    The request field at fault.
+
 ### Beta Storage Changed Concurrently Error Details
 
 - `BetaStorageChangedConcurrentlyErrorDetails object`
@@ -2857,6 +2867,22 @@ HTTP status 400
   - `details: BetaStorageAttachLimitReachedErrorDetails`
 
     - `error_code: "storage_attach_limit_reached"`
+
+### storage_capacity_reached
+
+HTTP status 400
+
+- `"storage_capacity_reached"`
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
+  - `details: BetaStorageCapacityReachedErrorDetails`
+
+    - `error_code: "storage_capacity_reached"`
+
+    - `field: string`
+
+      The request field at fault.
 
 ### storage_not_attachable
 

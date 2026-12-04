@@ -1659,10 +1659,7 @@ The following code snippets showcase various prompt caching patterns. These exam
       ```
 
       ```csharp C#
-      AnthropicClient client = new()
-      {
-          ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-      };
+      AnthropicClient client = new();
 
       var parameters = new MessageCreateParams
       {
@@ -2679,10 +2676,7 @@ The following code snippets showcase various prompt caching patterns. These exam
       ```
 
       ```csharp C#
-      AnthropicClient client = new()
-      {
-          ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-      };
+      AnthropicClient client = new();
 
       var parameters = new MessageCreateParams
       {

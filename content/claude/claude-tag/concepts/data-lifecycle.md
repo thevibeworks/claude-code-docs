@@ -6,10 +6,6 @@
 
 > What Claude Tag stores on Anthropic's side, how long session transcripts and memory are kept, and what disconnecting a workspace, uninstalling the app, deleting a Slack channel, removing a scope, or leaving the organization does to that data.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 Claude Tag keeps a record of its work on Anthropic's side, separate from the messages in your Slack workspace. This page is for an Owner or security reviewer who needs to know what that record contains, how long Anthropic keeps it, and which actions in Slack or in your Claude admin settings delete it. For each action, the tables below say what is deleted and whether Claude keeps responding, because the two don't always go together.
 
 ## What Anthropic stores
@@ -134,7 +130,7 @@ The controls that delete Claude Tag data, from largest to smallest:
 
 There is no control in Slack or in your Claude admin settings that deletes a single thread's transcript on its own. For a deletion request these controls don't cover, contact your account team or [privacy@anthropic.com](mailto:privacy@anthropic.com).
 
-During the beta, Claude Tag session transcripts and memory aren't included in your organization's data exports. If your organization is on the Enterprise plan and has the [Compliance API](https://platform.claude.com/docs/en/api/compliance) enabled, you can list Claude Tag sessions and read their transcripts through the API. The Compliance API can't delete Claude Tag sessions or their transcripts.
+Claude Tag session transcripts and memory aren't included in your organization's data exports. If your organization is on the Enterprise plan and has the [Compliance API](https://platform.claude.com/docs/en/api/compliance) enabled, you can list Claude Tag sessions and read their transcripts through the API. The Compliance API can't delete Claude Tag sessions or their transcripts.
 
 ## Audit records for deletions
 

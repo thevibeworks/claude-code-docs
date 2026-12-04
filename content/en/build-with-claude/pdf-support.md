@@ -622,12 +622,16 @@ Send the PDF as base64-encoded data in the request itself. Most of the following
   ```
 
   ```php PHP
+  use Anthropic\Client;
+  use Anthropic\Messages\Model;
+  use GuzzleHttp\Client as GuzzleClient;
+
   $client = new Client();
 
   // First, load and encode the PDF
   $pdf_url = 'https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf';
-  $pdf_bytes = file_get_contents($pdf_url)
-      ?: throw new \RuntimeException('Could not fetch the PDF.');
+  // Needs Guzzle: composer require guzzlehttp/guzzle
+  $pdf_bytes = (new GuzzleClient())->get($pdf_url)->getBody()->getContents();
   $pdf_data = base64_encode($pdf_bytes);
 
   // Alternative: Load from a local file
@@ -668,7 +672,7 @@ Send the PDF as base64-encoded data in the request itself. Most of the following
 
   # First, load and encode the PDF
   pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
-  pdf_bytes = URI.open(pdf_url, "rb", &:read)
+  pdf_bytes = URI.parse(pdf_url).open("rb", &:read)
   pdf_data = [pdf_bytes].pack("m0") # Encode as base64 without newlines
 
   # Alternative: Load from a local file
@@ -1310,12 +1314,16 @@ Cache PDFs with [prompt caching](https://platform.claude.com/docs/en/build-with-
   ```
 
   ```php PHP
+  use Anthropic\Client;
+  use Anthropic\Messages\Model;
+  use GuzzleHttp\Client as GuzzleClient;
+
   $client = new Client();
 
   // Load and encode the PDF
   $pdf_url = 'https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf';
-  $pdf_bytes = file_get_contents($pdf_url)
-      ?: throw new \RuntimeException('Could not fetch the PDF.');
+  // Needs Guzzle: composer require guzzlehttp/guzzle
+  $pdf_bytes = (new GuzzleClient())->get($pdf_url)->getBody()->getContents();
   $pdf_data = base64_encode($pdf_bytes);
 
   $message = $client->messages->create(
@@ -1351,7 +1359,7 @@ Cache PDFs with [prompt caching](https://platform.claude.com/docs/en/build-with-
 
   # Load and encode the PDF
   pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
-  pdf_bytes = URI.open(pdf_url, "rb", &:read)
+  pdf_bytes = URI.parse(pdf_url).open("rb", &:read)
   pdf_data = [pdf_bytes].pack("m0") # Encode as base64 without newlines
 
   anthropic = Anthropic::Client.new
@@ -1832,12 +1840,16 @@ Use the [Message Batches API](https://platform.claude.com/docs/en/build-with-cla
   ```
 
   ```php PHP
+  use Anthropic\Client;
+  use Anthropic\Messages\Model;
+  use GuzzleHttp\Client as GuzzleClient;
+
   $client = new Client();
 
   // Load and encode the PDF
   $pdf_url = 'https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf';
-  $pdf_bytes = file_get_contents($pdf_url)
-      ?: throw new \RuntimeException('Could not fetch the PDF.');
+  // Needs Guzzle: composer require guzzlehttp/guzzle
+  $pdf_bytes = (new GuzzleClient())->get($pdf_url)->getBody()->getContents();
   $pdf_data = base64_encode($pdf_bytes);
 
   $batch = $client->messages->batches->create(
@@ -1905,7 +1917,7 @@ Use the [Message Batches API](https://platform.claude.com/docs/en/build-with-cla
 
   # Load and encode the PDF
   pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
-  pdf_bytes = URI.open(pdf_url, "rb", &:read)
+  pdf_bytes = URI.parse(pdf_url).open("rb", &:read)
   pdf_data = [pdf_bytes].pack("m0") # Encode as base64 without newlines
 
   anthropic = Anthropic::Client.new

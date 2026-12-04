@@ -23,7 +23,7 @@
 
 ## What you can do with Claude Science in Claude
 
-Describe a research question or an analysis in plain language. Claude can help with the hard parts of research: forming hypotheses, designing experiments, and working through complex analyses. It can also review literature and draft manuscripts. When your data needs analyzing, Claude writes and runs the code, including on [your own compute clusters and, on Pro, Max, and Ultra, your own computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). Then it sends you the files it made, such as figures and tables, in the chat.
+Describe a research question or an analysis in plain language. Claude can help with the hard parts of research: forming hypotheses, designing experiments, and working through complex analyses. It can also review literature and draft manuscripts. When your data needs analyzing, Claude writes and runs the code, including on [your own compute clusters and your own computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). Then it sends you the files it made, such as figures and tables, in the chat.
 
 To change a figure, tell Claude what you want in plain language, and keep refining it together. You can also explore your results in interactive scientific viewers for proteins, molecules, genome tracks, sequence alignments, and more.
 
@@ -34,6 +34,12 @@ You can use the **Claude Science** plugin in any field of research. The **Claude
 You need a Pro, Max, Ultra, Team, or Enterprise plan. On Team and Enterprise plans, an Owner turns it on once it's available for your organization.
 
 Claude Science in Claude is in beta and still rolling out to Enterprise, so Enterprise organizations may not have it yet. It isn't available to organizations whose data and compliance configuration isn't supported yet.
+
+## Compliance API coverage
+
+On Enterprise plans, Claude Science in Claude works with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api). With the API enabled, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls sessions from the standalone Claude Science desktop app, also pull chats.
+
+For what these endpoints leave out, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
 
 ## Check Claude's work
 

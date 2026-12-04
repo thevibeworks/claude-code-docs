@@ -44,24 +44,15 @@ Profiles and Group Policy Objects built on an earlier Claude template keep worki
 
 Many organizations deploy distinct configurations to different populations: for example, a permissive profile for an engineering pilot group and a restricted profile for the broader rollout, or per-region profiles that point at different inference endpoints.
 
-The configuration window can hold multiple named configurations. Use the picker in the top-right of the window:
+The configuration window can hold several named configurations. Use the picker in the top-right of the window to create, duplicate, and switch between them. **Apply Changes** and **Export** act on the selected configuration. To use a configuration on another device, click **Export**. Don't copy the app's own saved configuration files to another device or user account (see [Unreadable saved API keys](https://claude.com/docs/third-party/claude-desktop/data-storage.md#unreadable-saved-api-keys)).
 
-* **New configuration** creates an empty configuration.
-* **Duplicate** copies the current configuration as a starting point for a variant.
-* **Rename** and **Delete** manage the list.
-* **Reveal in Finder** (**Show in Explorer** on Windows, **Show in file manager** on Linux) opens the folder where saved configurations are stored. Don't set up another device or user account from a copy of these files (see [Unreadable saved API keys](https://claude.com/docs/third-party/claude-desktop/data-storage.md#unreadable-saved-api-keys)). To use a configuration on another device, click **Export**.
-
-Selecting a configuration in the picker loads it for editing; the **applied** badge marks the one currently active on your machine. **Apply Changes** and **Export** each act on whichever configuration is selected, so you can test each one locally and export them independently.
-
-In your MDM, scope each exported profile to the corresponding device or user group. Targeting is handled by your MDM's assignment rules; the configuration name is for your authoring workflow and is not part of the deployed profile.
+In your MDM, scope each exported profile to the corresponding device or user group.
 
 > [!NOTE]
 >
-> On macOS, check whether your assignment rules install a profile for the whole computer (a machine profile) or for one user account (a user profile). Give each Mac one machine profile with every key in it; see [Deploy the configuration](#4-deploy-the-configuration). To vary configuration between groups on macOS, scope machine profiles to device groups, or serve per-user configuration from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md).
+> On macOS, give each Mac one machine profile with every key in it. To vary configuration between groups, scope machine profiles to device groups, or serve per-user configuration from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md).
 >
-> On Windows, check which registry hive your assignment rules write to. If your assignment rules deliver a profile in user context, it lands in user policy (`HKCU`), and the app ignores user policy entirely when machine policy is present; see [Deploy the configuration](#4-deploy-the-configuration). To vary configuration per user group on Windows, deliver every profile through user policy and keep `HKLM\SOFTWARE\Policies\Claude` empty, or serve per-user configuration from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md).
->
-> Before you deliver an exported `.reg` file through user policy, make sure the registry path in the file starts with `HKEY_CURRENT_USER`, not `HKEY_LOCAL_MACHINE`.
+> On Windows, the app ignores user policy (`HKCU`) when machine policy (`HKLM`) is present. To vary configuration per user group, deliver every profile through user policy and keep `HKLM\SOFTWARE\Policies\Claude` empty, or serve per-user configuration from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). In an exported `.reg` file that you deliver through user policy, make sure the registry path starts with `HKEY_CURRENT_USER`, not `HKEY_LOCAL_MACHINE`.
 
 ## 3. Allow required network egress
 
@@ -102,7 +93,7 @@ Push the exported configuration through your MDM. On macOS and Windows, put all 
 >
 > > [!WARNING]
 > >
-> > Values must sit directly under `HKLM\SOFTWARE\Policies\Claude` or `HKCU\SOFTWARE\Policies\Claude`. The app never reads values nested in a subkey, as some ADMX-based and Policy CSP tooling writes them: they do not apply as configuration and do not count as machine policy being present. Write values as `REG_SZ` (`REG_DWORD` is also accepted for boolean and integer keys and is read as its decimal value). Avoid `REG_EXPAND_SZ`: the app counts it as machine policy being present but cannot read its contents, so a single `REG_EXPAND_SZ` value under `HKLM` disables user policy without supplying any configuration. The app cannot see `REG_QWORD`, `REG_MULTI_SZ`, or `REG_BINARY` values at all.
+> > Values must sit directly under `HKLM\SOFTWARE\Policies\Claude` or `HKCU\SOFTWARE\Policies\Claude`. The app never reads values nested in a subkey, as some ADMX-based and Policy CSP tooling writes them. Write values as `REG_SZ`, or as `REG_DWORD` for boolean and integer keys. The app can't see `REG_QWORD`, `REG_MULTI_SZ`, or `REG_BINARY` values. Avoid `REG_EXPAND_SZ`: a single value of that type under `HKLM` disables user policy without supplying any configuration. For more on value types, see [Value types in a profile or registry policy](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#value-types-in-a-profile-or-registry-policy).
 
 > [tab] Linux
 >

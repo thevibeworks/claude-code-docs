@@ -166,8 +166,9 @@ You create a workspace from the AWS Console after completing account setup (see 
 Set the `ANTHROPIC_AWS_WORKSPACE_ID` and `AWS_REGION` environment variables so the SDK clients read them automatically:
 
 ```bash CLI
+# Replace these values with your workspace ID and its AWS region
 export ANTHROPIC_AWS_WORKSPACE_ID='wrkspc_01AbCdEf23GhIj'
-export AWS_REGION='us-west-2'  # Your workspace's AWS region
+export AWS_REGION='us-west-2'
 ```
 
 Pass `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java: `.region()`; csharp: `AwsClientOptions.AwsRegion`) when you create the client, or set `AWS_REGION`. All AWS commercial regions are supported. For how the client finds a region, see [Region resolution](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#region-resolution).

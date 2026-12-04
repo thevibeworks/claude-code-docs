@@ -128,7 +128,7 @@ After you send your first message, a crossed-out memory icon appears next to the
 
 4. Send your first message.
 
-After you send your first message, the switch stays visible in the "+" menu but locked, so you can check a chat's settings at any time.
+After you send your first message, the switch stays visible in the "+" menu (under “More” in some versions) but locked, so you can check a chat's settings at any time.
 
 This works the same way in projects. A chat started with memory off in a project doesn't use your memory or the project's memory. If you want to start the chat in voice mode, turn memory off first, then tap the voice button.
 

@@ -1766,7 +1766,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   The maximum number of tokens to generate before stopping.
 
-  Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+  Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
   Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=ruby#pre-warming-the-cache) without generating a response.
 
@@ -10143,6 +10143,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.
@@ -10225,7 +10229,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `StorageNotReadyError` (HTTP status 503, error code `storage_not_ready`)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
 
 - `CompactionUnavailableError` (HTTP status 529, error code `compaction_unavailable`)
 
@@ -14506,6 +14510,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.
@@ -14572,7 +14580,7 @@ Streams a message like `stream_raw` and returns a MessageStream, which accumulat
 
   The maximum number of tokens to generate before stopping.
 
-  Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+  Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
   Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=ruby#pre-warming-the-cache) without generating a response.
 
@@ -18960,6 +18968,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.
@@ -19042,7 +19054,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `StorageNotReadyError` (HTTP status 503, error code `storage_not_ready`)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
 
 - `CompactionUnavailableError` (HTTP status 529, error code `compaction_unavailable`)
 
@@ -19104,7 +19116,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       The maximum number of tokens to generate before stopping.
 
-      Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+      Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
       Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=ruby#pre-warming-the-cache) without generating a response.
 
@@ -30723,7 +30735,7 @@ require "anthropic"
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
 beta_managed_agents_agent = anthropic.beta.agents.create(
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5},
   name: "My First Agent"
 )
 
@@ -99637,11 +99649,11 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
   - `actor: BetaComplianceReviewActor | nil`
 
-    For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
+    For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
 
     - `class BetaComplianceReviewUserActor`
 
-      A signed-in user.
+      A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
 
       - `type: :user_actor`
 
@@ -99655,7 +99667,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
     - `class BetaComplianceReviewAPIActor`
 
-      An API key.
+      An API key, when the message is attributed to no user or service account.
 
       - `type: :api_actor`
 
@@ -107052,7 +107064,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `match: BetaFederationRuleMatch`
 
-  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`.
 
   - `audience: optional String | nil`
 
@@ -109851,7 +109863,7 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_organization_invite = anthropic.beta.organization.invites.create(email: "user@emaildomain.com", role: :user)
+beta_organization_invite = anthropic.beta.organization.invites.create(email: "user@example.com", role: :user)
 
 puts(beta_organization_invite)
 ```
@@ -109862,7 +109874,7 @@ puts(beta_organization_invite)
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
   "rbac_group_ids": [
@@ -110016,7 +110028,7 @@ puts(page)
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",
       "rbac_group_ids": [
@@ -110139,7 +110151,7 @@ puts(beta_organization_invite)
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
   "rbac_group_ids": [
@@ -110221,12 +110233,11 @@ puts(invite)
 Create a service account.
 
 A service account is a named workload identity that federation rules
-target. `organization_role` is `developer` (default) or `admin`; a rule
-may only be created or retargeted to grant `org:admin` scope when the
-target's `organization_role` is `admin`. Creating an `admin`-role service
-account requires an interactive credential (a user OAuth token or a
-Console session) — a workload may only create `developer`-role service
-accounts.
+target. `organization_role` is `developer` (default) or `admin`. A token
+with `org:admin` scope can do only what the service account's roles allow.
+Creating an `admin`-role service account requires an interactive
+credential (a user OAuth token or a Console session) — a workload may only
+create `developer`-role service accounts.
 
 #### Parameters
 
@@ -110441,7 +110452,7 @@ accounts.
 
   - `organization_role: :admin | :developer`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `:admin`
 
@@ -110716,7 +110727,7 @@ archived service accounts.
 
   - `organization_role: :admin | :developer`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `:admin`
 
@@ -110974,7 +110985,7 @@ Retrieve a service account by its ID (`svac_...`).
 
   - `organization_role: :admin | :developer`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `:admin`
 
@@ -111246,7 +111257,7 @@ interactive credential (a user OAuth token or a Console session).
 
   - `organization_role: :admin | :developer`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `:admin`
 
@@ -111512,7 +111523,7 @@ those rules first or change their target to another service account.
 
   - `organization_role: :admin | :developer`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `:admin`
 
@@ -115720,7 +115731,7 @@ puts(page)
     {
       "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "added_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "name": "Jane Doe",
       "role": "admin",
       "type": "user"
@@ -115814,7 +115825,7 @@ puts(beta_organization_user)
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
@@ -115927,7 +115938,7 @@ puts(beta_organization_user)
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
@@ -116273,7 +116284,7 @@ puts(beta_organization_user)
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
@@ -117095,6 +117106,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `BetaOrganizationNotEligibleError` (HTTP status 400, error code `organization_not_eligible`)
 
   The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+- `BetaStorageCapacityReachedError` (HTTP status 400, error code `storage_capacity_reached`)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
 
 - `BetaStorageNotAttachableError` (HTTP status 400, error code `storage_not_attachable`)
 
@@ -117968,6 +117983,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `BetaStorageAttachLimitReachedError` (HTTP status 400, error code `storage_attach_limit_reached`)
 
   The Workspace has reached its limit of 100 different External Storage resources attached over its lifetime. Detached storage counts toward the limit until it is deleted.
+
+- `BetaStorageCapacityReachedError` (HTTP status 400, error code `storage_capacity_reached`)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
 
 - `BetaStorageNotAttachableError` (HTTP status 400, error code `storage_not_attachable`)
 
@@ -122341,6 +122360,211 @@ puts(page)
 }
 ```
 
+## Beta › Organization › Analytics › Projects
+
+### Get Project Usage
+
+`beta.organization.analytics.projects.list(**kwargs) -> PageCursor<BetaAnalyticsSessionProjectActivity>`
+
+**GET** `/v1/organizations/analytics/projects`
+
+Get per-project activity for a given day, with cursor-based pagination.
+
+Returns activity metrics for each project in the new projects experience,
+sorted by project ID. Classic projects are reported by
+`/apps/chat/projects` instead. Use `group_by[]` to break projects out per
+member or per RBAC group, and `filter[]` to scope results; the parameter
+descriptions list the supported dimensions. Available to organizations on
+a Claude Enterprise plan that have these projects turned on; other
+organizations get a 404. Requires an API key with the `read:analytics`
+scope.
+
+#### Parameters
+
+- `date: optional Date | nil` (query parameter)
+
+  UTC date in YYYY-MM-DD format. The day to get project activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+
+  format: date
+
+- `ending_date: optional Date | nil` (query parameter)
+
+  UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with `starting_date`. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after `starting_date`.
+
+  format: date
+
+- `filter: optional Array[String] | nil` (query parameter)
+
+  Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a tagged project id (`chan_...`); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries.
+
+  maxItems: 100
+
+- `group_by: optional Array[BetaAnalyticsSessionProjectGroupBy] | nil` (query parameter)
+
+  Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries.
+
+  maxItems: 100
+
+  - `:rbac_group_id`
+
+  - `:user_id`
+
+- `limit: optional Integer | nil` (query parameter)
+
+  Number of results per page (1-1000, default 100).
+
+  minimum: 1, maximum: 1000
+
+- `order: optional BetaAnalyticsOrder | nil` (query parameter)
+
+  Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to `order_by`, or to the endpoint's default sort field when `order_by` is omitted.
+
+  - `:asc`
+
+  - `:desc`
+
+- `order_by: optional String | nil` (query parameter)
+
+  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+
+- `page: optional String | nil` (query parameter)
+
+  Opaque cursor from a previous response's `next_page` field.
+
+- `starting_date: optional Date | nil` (query parameter)
+
+  UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+
+  format: date
+
+#### Returns
+
+- `class BetaAnalyticsSessionProjectActivity`
+
+  Per-project activity data for a given day, for projects in the new
+  projects experience.
+
+  - `attributed_list_price: String | nil`
+
+    List-price (rate-card) value of the requests sessions made in this project, as a decimal string in the minor unit of `currency`. Undiscounted, and it does not tie to billed spend. Null under the same conditions as `estimated_overage_spend`.
+
+  - `created_at: Time | nil`
+
+    Project creation timestamp in RFC 3339 format. Null if no creation was recorded.
+
+    format: date-time
+
+  - `created_by: BetaAnalyticsProjectCreatorActor | nil`
+
+    User who created the project. Null if no creation was recorded, or if the creator's account no longer exists.
+
+    - `type: :user_actor`
+
+      Actor type. Always `user_actor`.
+
+    - `email_address: String`
+
+      Email address of the user
+
+    - `user_id: String`
+
+      Tagged user identifier (e.g. `user_...`)
+
+  - `currency: String | nil`
+
+    Currency for this row's monetary fields (`estimated_overage_spend` and `attributed_list_price`), as an uppercase ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null.
+
+  - `distinct_session_count: Integer | nil`
+
+    Number of sessions (the project chat or a thread) that made at least one request to Claude. A failed or cancelled request counts only if its list price is above zero. Null on aggregated rows where a distinct count cannot be computed.
+
+  - `distinct_user_count: Integer`
+
+    Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero.
+
+  - `estimated_overage_spend: String | nil`
+
+    Estimated overage spend attributed to this project, as a decimal string in the minor unit of `currency` (cents for USD): an allocation of each member's daily post-discount, pre-credit metered overage spend on each product these sessions billed under, across that member's projects, in proportion to the list price of the requests their sessions made in each. Usage outside a project is not represented. An estimate, not a billing number. Null when spend reporting is not enabled for this organization or spend data is temporarily unavailable. Date-range rollup mode returns the window's sum.
+
+  - `message_count: Integer`
+
+    Number of messages users sent in the project on the requested day
+
+  - `project_id: String`
+
+    Tagged project identifier (e.g. `chan_...`)
+
+  - `project_name: String | nil`
+
+    Name a member gave the project. Null when there is no name to show: the project has no name, is private, is deleted, or cannot be resolved.
+
+  - `project_status: BetaAnalyticsSessionProjectStatus | nil`
+
+    State of the project now, not on the requested day. `active` or `archived`, or null when the project is deleted or cannot be resolved. More values may be added.
+
+    - `:active`
+
+    - `:archived`
+
+  - `product: optional String | nil`
+
+    Product the project's usage bills under for its whole life, set when the project is created: `claude_code` or `chat_cowork_unified` (Chat and Cowork unified). Omitted when the product is not known. More values may be added. Not a `group_by[]` or `filter[]` dimension here.
+
+  - `rbac_group_id: optional String | nil`
+
+    Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`.
+
+  - `rbac_group_name: optional String | nil`
+
+    Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key.
+
+  - `user_id: optional String | nil`
+
+    Tagged user identifier (e.g. `user_...`). Present only when the request grouped by `user_id`.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+page = anthropic.beta.organization.analytics.projects.list
+
+puts(page)
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "attributed_list_price": "attributed_list_price",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "created_by": {
+        "email_address": "email_address",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "currency": "currency",
+      "distinct_session_count": 0,
+      "distinct_user_count": 0,
+      "estimated_overage_spend": "estimated_overage_spend",
+      "message_count": 0,
+      "project_id": "project_id",
+      "project_name": "project_name",
+      "project_status": "active",
+      "product": "product",
+      "rbac_group_id": "rbac_group_id",
+      "rbac_group_name": "rbac_group_name",
+      "user_id": "user_id"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
 ## Beta › Organization › Analytics › Connectors
 
 ### Get Connector Usage
@@ -122962,6 +123186,10 @@ on a Claude Enterprise plan. Requires an API key with the
 
       Office Agent activity metrics for a single skill on a given day within one Office product.
 
+  - `plugin_id: String | nil`
+
+    ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+
   - `share_status: :organization | :private | :public | nil`
 
     Skill share status (claude.ai only): one of `private`, `organization`, or `public`. Null for skills used only in Claude Code or Office (no per-skill share-status concept) and when share-status reporting is not yet available for the organization. Filterable via `filter[]=share_status:{value}`.
@@ -123065,6 +123293,7 @@ puts(page)
           "distinct_session_skill_used_count": 0
         }
       },
+      "plugin_id": "plugin_id",
       "share_status": "organization",
       "skill_display_name": "skill_display_name",
       "skill_name": "skill_name",
@@ -123984,7 +124213,7 @@ puts(page)
       "group": {
         "actor": {
           "deleted": false,
-          "email_address": "user@emaildomain.com",
+          "email_address": "user@example.com",
           "name": "Jane Doe",
           "type": "user_actor",
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -124798,7 +125027,7 @@ puts(page)
       "group": {
         "actor": {
           "deleted": false,
-          "email_address": "user@emaildomain.com",
+          "email_address": "user@example.com",
           "name": "Jane Doe",
           "type": "user_actor",
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -129061,7 +129290,7 @@ puts(beta_rbac_group)
 
 **POST** `/v1/organizations/rbac_groups/{rbac_group_id}`
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -129161,7 +129390,7 @@ puts(beta_rbac_group)
 
 **DELETE** `/v1/organizations/rbac_groups/{rbac_group_id}`
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -129299,7 +129528,7 @@ puts(page)
   "data": [
     {
       "created_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
       "type": "rbac_group_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -129316,7 +129545,7 @@ puts(page)
 
 **POST** `/v1/organizations/rbac_groups/{rbac_group_id}/members`
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -129394,7 +129623,7 @@ puts(beta_rbac_group_member)
 ```json
 {
   "created_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
   "type": "rbac_group_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -129407,7 +129636,7 @@ puts(beta_rbac_group_member)
 
 **DELETE** `/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}`
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -141350,7 +141579,7 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `settings: Hash[Symbol, untyped] | nil`
 
-    The group's settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this.
+    The group's settings document, or `null` if it can no longer be read. Replacing it fixes this.
 
   - `updated_at: Time`
 
@@ -141429,7 +141658,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
 - `settings: Hash[Symbol, untyped]`
 
-  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB as the server stores it, which can be larger than the request body.
+  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 - `betas: optional Array[AnthropicBeta]` (header parameter)
 
@@ -141619,7 +141848,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `settings: Hash[Symbol, untyped] | nil`
 
-    The group's settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this.
+    The group's settings document, or `null` if it can no longer be read. Replacing it fixes this.
 
   - `updated_at: Time`
 
@@ -142088,7 +142317,7 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `settings: Hash[Symbol, untyped] | nil`
 
-    The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+    The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
   - `updated_at: Time | nil`
 
@@ -142150,7 +142379,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
 - `settings: Hash[Symbol, untyped] | nil`
 
-  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB as the server stores it, which can be larger than the request body.
+  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 - `betas: optional Array[AnthropicBeta]` (header parameter)
 
@@ -142308,7 +142537,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `settings: Hash[Symbol, untyped] | nil`
 
-    The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+    The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
   - `updated_at: Time | nil`
 

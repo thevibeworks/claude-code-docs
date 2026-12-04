@@ -437,7 +437,6 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
             .toolRunner(MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
                 .maxTokens(1024)
-                .addBeta("structured-outputs-2025-11-13")
                 .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
                 .addTool(getWeather)
                 .addTool(calculateSum)
@@ -601,7 +600,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
 
     runner.each_message do |message|
       message.content.each do |block|
-        puts block.text if block.type == :text
+        puts block.text if block.is_a?(Anthropic::Beta::BetaTextBlock)
       end
     end
     ```
@@ -652,8 +651,10 @@ If you don’t need intermediate messages, you can get the final message directl
     const runner = client.beta.messages.toolRunner({
       model: "claude-opus-5-5",
       max_tokens: 1024,
-      tools: [getWeatherTool],
-      messages: [{ role: "user", content: "What's the weather like in Paris?" }]
+      tools: [getWeatherTool, calculateSumTool],
+      messages: [
+        { role: "user", content: "What's the weather like in Paris? Also, what's 15 + 27?" }
+      ]
     });
 
     const finalMessage = await runner;
@@ -676,9 +677,15 @@ If you don’t need intermediate messages, you can get the final message directl
         {
             Model = Model.ClaudeOpus5_5,
             MaxTokens = 1024,
-            Messages = [new BetaUserMessageParam { Content = "What's the weather like in Paris?" }],
+            Messages =
+            [
+                new BetaUserMessageParam
+                {
+                    Content = "What's the weather like in Paris? Also, what's 15 + 27?",
+                },
+            ],
         },
-        [getWeatherTool]
+        [getWeatherTool, calculateSumTool]
     );
 
     var finalMessage = await runner.RunUntilDoneAsync();
@@ -700,14 +707,14 @@ If you don’t need intermediate messages, you can get the final message directl
     ctx := context.Background()
     // ...
     runner := client.Beta.Messages.NewToolRunner(
-    	[]anthropic.BetaTool{getWeather},
+    	[]anthropic.BetaTool{getWeather, calculateSum},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
     			Model:     anthropic.ModelClaudeOpus5_5,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
-    					"What's the weather like in Paris?",
+    					"What's the weather like in Paris? Also, what's 15 + 27?",
     				)),
     			},
     		},
@@ -737,7 +744,6 @@ If you don’t need intermediate messages, you can get the final message directl
         .toolRunner(MessageCreateParams.builder()
             .model(Model.CLAUDE_OPUS_5_5)
             .maxTokens(1024)
-            .addBeta("structured-outputs-2025-11-13")
             .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
             .addTool(getWeather)
             .addTool(calculateSum)
@@ -1017,7 +1023,6 @@ When you take over for an iteration, the runner does not append the assistant me
             .initialMessageParams(MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
                 .maxTokens(1024)
-                .addBeta("structured-outputs-2025-11-13")
                 .addUserMessage("Give me a detailed weather report for every major US city.")
                 .addTool(getWeather)
                 .build())
@@ -1495,9 +1500,9 @@ You can modify tool results before they’re sent back to Claude. This is useful
     To set `cache_control` on a tool result, build the returned `BetaToolResultBlockParam.Content` with `ofBlocks()` instead of `ofString()` and set `cacheControl` on the inner text block. The runner does not currently support setting `cache_control` on the outer `tool_result` block.
 
     ```java
-    @JsonClassDescription("Look up reference documentation for a topic")
+    @JsonClassDescription("Search documents for relevant information")
     static class SearchDocuments {
-        @JsonPropertyDescription("The search query")
+        @JsonPropertyDescription("Search query")
         public String query;
     }
 
@@ -1510,6 +1515,23 @@ You can modify tool results before they’re sent back to Claude. This is useful
                     .cacheControl(BetaCacheControlEphemeral.builder().build())
                     .build())));
     });
+
+    void main() {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaToolRunner runner = client.beta()
+            .messages()
+            .toolRunner(MessageCreateParams.builder()
+                .model(Model.CLAUDE_OPUS_5_5)
+                .maxTokens(1024)
+                .addUserMessage("Search for information about the climate of San Francisco")
+                .addTool(searchDocuments)
+                .build());
+
+        for (BetaMessage message : runner) {
+            IO.println(message);
+        }
+    }
     ```
   </Tab>
 
@@ -1644,8 +1666,8 @@ Enable streaming to process each turn’s response incrementally. Each iteration
     const runner = client.beta.messages.toolRunner({
       model: "claude-opus-5-5",
       max_tokens: 1024,
-      messages: [{ role: "user", content: "What is the weather in San Francisco?" }],
-      tools: [getWeatherTool],
+      messages: [{ role: "user", content: "What is 15 + 27?" }],
+      tools: [calculateSumTool],
       stream: true
     });
 
@@ -1750,7 +1772,6 @@ Enable streaming to process each turn’s response incrementally. Each iteration
             .toolRunner(MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
                 .maxTokens(1024)
-                .addBeta("structured-outputs-2025-11-13")
                 .addUserMessage("What is 15 + 27?")
                 .addTool(calculateSum)
                 .build());

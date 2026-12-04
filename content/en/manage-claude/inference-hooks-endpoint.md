@@ -8,7 +8,7 @@ description: Build the AI security server that receives signed Inference hooks r
   Inference hooks are available only to Claude Enterprise organizations.
 </Note>
 
-An Inference hooks integration is an AI security server: an HTTPS service that Anthropic calls. For each governed request, your server receives a signed `POST` carrying the conversation transcript and responds with an allow or deny verdict. This page documents the protocol for building that server: the request and verdict schemas, signature verification, and the operational contract.
+An Inference hooks integration is an AI security server: an HTTPS service that Anthropic calls. For each governed request, your server receives a signed `POST` carrying the conversation transcript and responds with an allow or deny verdict. With [file checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks) on, it receives a file frame in the same way. This page documents the protocol for building that server: the request and verdict schemas, signature verification, and the operational contract.
 
 To turn Inference hooks on and point them at your endpoint, see [Configure Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration). To learn what Inference hooks are and when to use them, see the [Inference hooks overview](https://platform.claude.com/docs/en/manage-claude/inference-hooks).
 
@@ -158,7 +158,7 @@ Every request carries these fixed headers, along with any [custom request header
 | `User-Agent` | `anthropic-dlp/1` |
 | `Accept-Encoding` | `identity` |
 
-There are two hook events, told apart by the top-level `type` field. The prompt frame is sent once for each governed inference request, before inference starts. The tool call frame is sent when a model response contains tool calls, before any of them runs, in organizations that have **Validate tool calls** on. Either way, Anthropic waits until your AI security server responds or the verdict timeout elapses.
+There are three hook events, told apart by the top-level `type` field. The prompt frame is sent once for each governed inference request, before inference starts. The tool call frame is sent when a model response contains tool calls, before any of them runs, in organizations that have **Validate tool calls** on. The [file frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-file-frame) is sent for a file that a file check covers, before the file is stored, in organizations that have **Check files** on. In each case, Anthropic waits until your AI security server responds or the verdict timeout elapses. An organization can receive some frames and not others, so don’t assume that you get every kind.
 
 ## The prompt frame
 
@@ -166,7 +166,7 @@ The request body is a JSON object with these fields:
 
 | Field | Type | Description |
 | ----- | ----- | ----- |
-| `type` | string | The hook event: `"prompt"` or `"tool_call"` (see [The tool call frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-tool-call-frame)). Handle an unrecognized value gracefully (see [Forward compatibility](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
+| `type` | string | The hook event: `"prompt"`, `"tool_call"` (see [The tool call frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-tool-call-frame)), or `"file"` (see [The file frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-file-frame)). Handle an unrecognized value gracefully (see [Forward compatibility](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
 | `request_id` | string | Opaque per-frame identifier for correlation. Equals the `webhook-id` header. |
 | `tenant_id` | string or null | Opaque identifier for the organization the request belongs to. |
 | `actor` | object | The principal the request is attributed to, discriminated on `type` (`"user"` is the only value sent today): `id` (a tagged identifier, stable across requests for the same account) and `email_address` (when available). Both `id` and `email_address` can be null. |
@@ -224,7 +224,7 @@ Each entry in `messages` has a `role` of `user` or `assistant` (tool results app
 | `text` | `text`: the text content. |
 | `tool_use` | `id`: the identifier the matching tool result references. `tool_name`: the tool’s name. `input`: the arguments the model passed to the tool. `tool_info`: on a tool call frame only (left out elsewhere, never `null`), an object that says who runs or provides the tool; see [The tool call frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-tool-call-frame). |
 | `tool_result` | `content`: the tool’s output as text, with parts joined by newlines; binary parts such as images are replaced by placeholder markers, and raw bytes are never sent. `is_error`: whether the tool call failed. `tool_name`: the tool’s name, so a policy can condition on tool identity without cross-referencing an earlier block. `tool_use_id`: the `id` of the matching `tool_use` block. |
-| `attachment` | `file_name`: the original file name or path. `media_type`: the attachment’s media type. `size_bytes`: the size of the original file. `text`: the text content of the attachment when available, such as extracted document text, an audio transcript, or link metadata. Raw attachment bytes are never sent. |
+| `attachment` | `file_name`: the original file name or path. `media_type`: the attachment’s media type. `size_bytes`: the size of the original file. `text`: the text content of the attachment when available, such as extracted document text, an audio transcript, or link metadata. A prompt frame never holds raw attachment bytes. |
 
 Apart from `type`, a `text` block’s `text`, and a `tool_result` block’s `content` and `is_error`, any of these fields can be `null` when the value isn’t known; for example, an image arrives as an `attachment` block with `file_name` and `text` set to `null`.
 
@@ -232,7 +232,7 @@ A block whose `type` you don’t recognize is a forward-compatible addition. The
 
 ### What the transcript contains
 
-The transcript is the conversation as the end user sees it, up to the point of inference: transcript text, tool calls and their results, extracted attachment text, and prior turns. It never includes system prompts, tool definitions, Anthropic-internal context, Claude’s hidden reasoning, or raw file bytes.
+The transcript is the conversation as the end user sees it, up to the point of inference: transcript text, tool calls and their results, extracted attachment text, and prior turns. It never includes system prompts, tool definitions, Anthropic-internal context, Claude’s hidden reasoning, or raw file bytes. Only a [file frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-file-frame) can hold a file’s bytes. If Claude gets only an attachment’s file path, the transcript holds only the text that tools return from the file.
 
 A turn whose every block is excluded is omitted entirely, so don’t assume strict user and assistant alternation.
 
@@ -258,7 +258,7 @@ The frame differs from the prompt frame in three ways:
 
 Where `session_id` is set, it is the same on both frames. The tool call frame has its own `request_id`, which is opaque like the prompt frame’s.
 
-The frame holds each call’s arguments, not its result. A result reaches your server only when it is sent back to Claude in a `tool_result` block of a later prompt frame. Some results are replaced by a placeholder.
+The frame holds each call’s arguments, not its result. A result reaches your server only when it is sent back to Claude in a later prompt frame, normally in a `tool_result` block. In Claude Code and Cowork, a result that arrives while Claude works on something else can come in a `text` block of a `user` message instead. Some results are replaced by a placeholder or left out.
 
 ### What `tool_info` tells you
 
@@ -310,6 +310,131 @@ The protocol defines the fields on this page. It doesn’t define which values a
 * **Choose a verdict for calls that match no rule.** Expect names you haven’t seen.
 * **Check your rules against your own traffic.** Log the `tool_name` and `tool_info` values you receive and review them regularly.
 
+## The file frame
+
+When a member uploads a file that a [file check](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks) covers, Anthropic sends a file frame before the file is stored or reaches Claude. The frame goes to the same endpoint as the other frames, with the same headers and signature, and one verdict decides that upload. File checks are in beta, and only organizations with **Check files** on receive file frames. **Test connection** doesn’t send one.
+
+It differs from the prompt frame in these ways:
+
+* `type` is `"file"`.
+* It has a `file` object, and no `messages` or `model`.
+* `session_id` is the conversation identifier that the app sent or `null` where there is no session. It isn’t proof that the conversation exists or belongs to that member, so don’t base a rule on it.
+
+The `file` object has these fields:
+
+| Field | Type | Description |
+| ----- | ----- | ----- |
+| `file_name` | string | The name that the caller gave, or one that the upload route set in its place. A long name can be cut, usually keeping the extension, so don’t rely on the last characters before the extension. |
+| `media_type` | string | Best effort: read from the file’s bytes where possible, otherwise the type that the caller claimed. `application/octet-stream` when neither gives a type. |
+| `size_bytes` | integer or null | The file’s size. It can be a value that the caller reported, and it’s `null` when Anthropic doesn’t know the size as it sends the frame. |
+| `sensitivity_labels` | object | What Anthropic found when it looked for labels. Always present. See [Sensitivity labels](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#file-frame-sensitivity-labels). |
+| `content` | object | The file itself, or why it isn’t sent. Always present. See [File content](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#file-frame-content). |
+
+An example request body, with **Send file content** off:
+
+```json
+{
+  "type": "file",
+  "request_id": "req_def456",
+  "tenant_id": "11111111-1111-1111-1111-111111111111",
+  "session_id": "22222222-2222-2222-2222-222222222222",
+  "actor": {
+    "type": "user",
+    "id": "user_01AbCdEfGhIjKlMnOpQrStUv",
+    "email_address": "alice@example.com"
+  },
+  "source": {
+    "application": "claude-ai"
+  },
+  "metadata": {},
+  "file": {
+    "file_name": "q2-report.docx",
+    "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size_bytes": 48213,
+    "sensitivity_labels": {
+      "type": "found",
+      "labels": [
+        {
+          "type": "mip",
+          "label_id": "33333333-3333-3333-3333-333333333333",
+          "entra_tenant_id": "44444444-4444-4444-4444-444444444444"
+        }
+      ]
+    },
+    "content": {
+      "type": "not_sent",
+      "reason": "not_enabled"
+    }
+  }
+}
+```
+
+### Microsoft Purview sensitivity labels (MIP labels)
+
+`sensitivity_labels` has a `type` of `found`, `unreadable`, `not_applicable`, or `not_checked`. `found` adds `labels`, a list of 0 to 16 labels. `unreadable` and `not_checked` add `reason`.
+
+| `type` | What it means | `reason` values |
+| ----- | ----- | ----- |
+| `found` | `labels` lists up to 16 labels, in no set order. An empty list means that Anthropic found no label. | No `reason` field |
+| `unreadable` | The file can hold a label, but Anthropic couldn’t read one, for a reason that lies in the file. | `encrypted`, `legacy_binary`, `damaged`, `too_large`, or `null` |
+| `not_applicable` | Anthropic doesn’t read labels from this kind of file, such as an image or a text file. | No `reason` field |
+| `not_checked` | Anthropic didn’t read the labels, or the read didn’t finish. | `time_limit`, `failed`, `not_supported`, or `null` |
+
+Each `reason` means the following:
+
+| Reason | What it means |
+| ----- | ----- |
+| `encrypted` | The file is encrypted or rights-protected. Not every such file gives this reason. |
+| `legacy_binary` | The file is in an older binary Office format and no label could be read. An old file with a readable label gives `found`. |
+| `damaged` | The file is damaged. |
+| `too_large` | The file’s label data, or the structure that holds it, takes more than the read allows. This has nothing to do with your file size limit. |
+| `time_limit` | The read ran out of time. Anthropic waits 1 second for labels. |
+| `failed` | The read failed, Anthropic skipped it, or Anthropic couldn’t rely on the answer. |
+| `not_supported` | The upload route doesn’t read labels. |
+| `null` | No other reason fits. |
+
+[Check Microsoft Purview sensitivity labels (MIP labels) without file content](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#check-labels-only) says what to consider in a rule.
+
+A label of `type` `mip` has these fields:
+
+| Field | Type | Description |
+| ----- | ----- | ----- |
+| `type` | string | `"mip"`, a Microsoft Purview Information Protection label. |
+| `label_id` | string | The label’s GUID, in lowercase, without braces. |
+| `entra_tenant_id` | string or null | The GUID of the tenant that the label names, in the same form. `null` when it doesn’t name exactly one as a GUID. |
+
+### File content
+
+`content` is one of these:
+
+| `type` | Fields |
+| ----- | ----- |
+| `base64` | `data`: the whole file as the upload route received it, in base64 (RFC 4648 section 4, padded). |
+| `not_sent` | `reason`: `not_supported` if the upload route doesn’t send content, `not_enabled` if your organization hasn’t turned content on, or `null` if neither fits. |
+
+`sensitivity_labels` doesn’t depend on whether `content` holds the file. With `not_sent`, decide from the rest of the frame, by your own policy. To decide from labels alone, see [Check Microsoft Purview sensitivity labels (MIP labels) without file content](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#check-labels-only).
+
+### Request size
+
+A frame of any kind never exceeds 64 MiB. Before an Owner turns on **Send file content**, your server must accept request bodies up to that limit. Otherwise, an Owner must lower **Largest file size (MB)** so that file frames stay under what your server accepts. A frame with content is about a third larger than the file, so with the default size limit of 30 MiB it can reach about 40 MiB. Lowering the limit doesn’t make prompt frames smaller. Requests aren’t compressed. A file frame without content is small.
+
+Many servers’ default limits are far lower, as [What the transcript contains](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#what-the-transcript-contains) describes. A rejected file frame is a [webhook failure](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#webhook-failures), so under **Allow the request** that file proceeds uninspected, and an HTTP `413` from your server is a failure like any other. Outside shadow mode, these failures count toward the [circuit breaker](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#circuit-breaker), and a trip stops prompt checks too.
+
+### Treat a file frame as untrusted
+
+* The caller can choose `file_name` and can influence `media_type` and `size_bytes`. None of them need match the file. Anthropic can also clean or shorten `file_name`.
+* The file in `data` is what the caller sent, unchecked. It can be malformed or built to harm a parser.
+* `sensitivity_labels` reports what the file says. A label is only text in the file, so anyone who can edit the file can change or remove one.
+* `actor`, `file_name`, and `content` can hold personal data. Keep them out of general-purpose logs.
+
+### Frames and files
+
+Don’t count frames as files. One file can reach your server more than once, in separate frames, each with its own `request_id` and its own verdict. For example, a document that a member attaches in a chat or a project can produce two frames, and nothing links them. A new upload of the same file is a new frame too. Base each verdict only on what the frame holds, so that the same file gets the same answer.
+
+When an upload replaces a stored file, `file_name` is the stored file’s name, and the rest of `file` describes the new file. Nothing in the frame tells a replacement from a new upload.
+
+Not every file reaches your server. Anthropic can refuse a file without sending a frame, for example a file over your size limit, and it can let a file proceed with no frame, for example a file that a file check doesn’t cover. If Anthropic has to send content and can’t read the file, it sends no frame, and your **Failure handling** setting decides the file.
+
 ## Return a verdict
 
 Respond with HTTP 200 and a JSON verdict body for both outcomes; the `action` field discriminates. To allow the request:
@@ -332,8 +457,8 @@ To deny it:
 
 | Field | Constraints | Semantics |
 | ----- | ----- | ----- |
-| `action` | `"allow"` or `"deny"`; required | `allow` lets inference proceed; `deny` rejects it. |
-| `deny_reason` | string or null; at most 500 characters, longer values truncated | Shown to the end user when `action` is `deny`; ignored on `allow`. |
+| `action` | `"allow"` or `"deny"`; required | `allow` lets inference or the file proceed; `deny` rejects inference or the file. |
+| `deny_reason` | string or null; at most 500 characters, longer values truncated | Shown to the end user when `action` is `deny`, though on a file frame it might not reach them; ignored on `allow`. |
 | `reference_id` | string or null; at most 50 characters from `[A-Za-z0-9._:/-]` | Your own identifier for this evaluation. It’s recorded on the denial’s `inference_hooks_request_denied` [compliance activity](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) and never shown to the end user. Keep it opaque: no request content and no personal data. |
 
 A deny is never discarded over a formatting problem: an oversize `deny_reason` is truncated, a malformed `reference_id` is silently dropped, and the `action` is still honored.
@@ -346,6 +471,8 @@ The reverse doesn’t hold. Anything other than HTTP 200 with a parseable verdic
 Anthropic reads at most 64 KiB of the response body, and the body must be uncompressed. Redirects are not followed, and cookies are ignored. Unknown fields in the verdict body are ignored, so you can return a richer object alongside the fields documented here.
 
 A tool call frame takes the same verdict body, and every rule in this section applies to it unchanged. `allow` lets the tool calls run and the response continues; `deny` stops all of them and ends the response with the same error as a denied prompt, including your `deny_reason`. Text delivered before the first tool call is not taken back.
+
+A file frame takes the same verdict body too. `allow` lets the file proceed. `deny` refuses that upload: Anthropic doesn’t store the file or pass that copy to Claude. A deny might not stop text that the app reads itself and sends with the message; see [What a file check doesn’t cover](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover). Unlike on other frames, `deny_reason` might not reach the member; see [How a file check works](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#how-a-file-check-works).
 
 ## Verify the signature
 
@@ -743,27 +870,27 @@ The following samples are server implementations, so there is no shell tab: an A
 
 ### Timeout and retry
 
-Your administrator sets a verdict timeout between 1 and 10,000ms (5,000ms by default). The budget covers the entire exchange: connection, TLS handshake, request, and response. The same timeout applies to tool call frames.
+Your administrator sets a verdict timeout between 1 and 10,000ms (5,000ms by default). The budget covers the entire exchange: connection, TLS handshake, request, and response. The same timeout applies to tool call frames. File frames have a timeout of their own, **File verdict timeout (ms)**: also 1 to 10,000ms, with a default of 10,000ms. It covers sending the frame too, so a large frame on a slow link can time out.
 
 Anthropic retries exactly once, after a 100ms delay, and only when the connection attempt fails. The retry shares the same timeout budget and carries the same `webhook-id` and the same signature. Once your AI security server has responded, the exchange is never retried.
 
 ### Webhook failures
 
-Timeouts, non-200 statuses (redirects included), unparseable or oversized response bodies, and unreachable endpoints are all webhook failures. A webhook failure never becomes a deny; instead, your organization’s [failure handling](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration) setting determines whether the affected request is blocked or proceeds without inspection.
+Timeouts, non-200 statuses (redirects included), unparseable or oversized response bodies, and unreachable endpoints are all webhook failures. A webhook failure never becomes a deny; instead, your organization’s [failure handling](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration) setting determines whether the affected request or file is blocked or proceeds without inspection.
 
 ### Circuit breaker
 
 Sustained webhook failures attributable to your AI security server trip a circuit breaker that stops enforcement: Anthropic stops contacting your server, and failure handling applies to every request.
 
-Starting 3 minutes after the trip, Anthropic checks whether your server has recovered. At most about once per minute, it sends your server the same synthetic test request that **Test connection** sends (`source.application` is `config-test`). The request is signed like any other request and carries no user content. Respond to it normally. A valid verdict, allow or deny, resets the breaker and enforcement resumes; a webhook failure leaves the breaker tripped, and the checks continue. An Owner can turn **Enforce verdicts** back on at any time. Configuration changes by an Owner stop the automatic checks; see [Circuit breaker in Configure Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#circuit-breaker).
+Starting 3 minutes after the trip, Anthropic checks whether your server has recovered. At most about once per minute, it sends your server the same synthetic test prompt that **Test connection** sends (`source.application` is `config-test`). The prompt is signed like any other request and carries no user content. Respond to it normally. A valid verdict, allow or deny, resets the breaker and enforcement resumes; a webhook failure leaves the breaker tripped, and the checks continue. Answer that prompt even if your server handles only files. An Owner can turn **Enforce verdicts** back on at any time. Configuration changes by an Owner stop the automatic checks; see [Circuit breaker in Configure Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#circuit-breaker).
 
-Prompt frames and tool call frames share one circuit breaker, and failures on either count toward it.
+Prompt, tool call, and file frames share one circuit breaker, and failures on any of them count toward it. So, failed file frames can stop all checks, including the checks on prompts and tool calls. The test prompt from **Test connection** doesn’t count.
 
 Each trip is recorded as an `inference_hooks_circuit_breaker_tripped` activity in the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed), one activity for each trip. While the breaker is tripped, no per-request Inference hooks activities are recorded, so the trip activity is the feed’s only record of the tripped window.
 
 ### Latency
 
-Enforcement adds your AI security server’s round trip to the latency of every governed request in your organization. With **Validate tool calls** on, a response that produces a tool call frame also waits for its verdict, in shadow mode as well. Keep the verdict fast, and load-test your server before rolling it out to a large organization.
+Enforcement adds your AI security server’s round trip to the latency of every governed request in your organization. With **Validate tool calls** on, a response that produces a tool call frame also waits for its verdict, in shadow mode as well. With file checks on, each checked upload waits for its verdict too, in shadow mode as well. Keep the verdict fast, and load-test your server before rolling it out to a large organization.
 
 ### Source IP addresses
 
@@ -778,11 +905,16 @@ The protocol grows without breaking correctly written servers. Your server must 
 * New `source.application` values.
 * New `actor.type` values. `actor` is a union discriminated on `type`, and `"user"` is the only kind sent today; a future kind guarantees only that `type` is present.
 * Content blocks with an unrecognized `type`.
+* A `sensitivity_labels` or `content` object with an unrecognized `type`. Treat the first as `not_checked` and the second as `not_sent`.
+* A label with an unrecognized `type`. Only `type` is sure to be there.
+* A `reason` value that you don’t recognize. Treat it as `null`.
 * Messages with a `role` other than `user` or `assistant`, which a later revision may add.
 
 Never reject a request because of an unrecognized block type or field; read the fields you know and skip the rest.
 
 A frame of a new event type is an addition your server can’t handle by skipping a field: the request still needs a verdict. When the top-level `type` is a value you don’t recognize, return an allow verdict rather than an error status; an error response is a [webhook failure](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#webhook-failures), and sustained failures trip the [circuit breaker](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#circuit-breaker).
+
+A server that allows unknown frames allows every file until you add rules for the file frame, so update it before an Owner turns on **Check files**.
 
 ## Design your integration
 

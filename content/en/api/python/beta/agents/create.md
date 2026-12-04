@@ -1905,7 +1905,11 @@ client = Anthropic(
     ),  # This is the default and can be omitted
 )
 beta_managed_agents_agent = client.beta.agents.create(
-    model="claude-opus-5-5",
+    model={
+        "id": "claude-opus-5-5",
+        "effort": "high",
+        "speed": "standard",
+    },
     name="My First Agent",
 )
 print(beta_managed_agents_agent.id)

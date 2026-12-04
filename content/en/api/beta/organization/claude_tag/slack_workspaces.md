@@ -1475,7 +1475,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces/$ID 
     -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "settings": {}
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
+          }
         }'
 ```
 

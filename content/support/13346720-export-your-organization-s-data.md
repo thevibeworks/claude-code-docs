@@ -12,11 +12,9 @@ Follow these steps to export your organization's data:
 
 1. Click on your initials in the lower left corner of your account.
 
-2. Select "Organization settings" from the menu.
+2. Go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**.
 
-3. Click "Data and privacy" to open that section.
-
-4. Click on the "Export Data" button.
+3. Click on the "Export Data" button.
 
 Once the export has been processed, you will receive a download link via email.
 

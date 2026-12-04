@@ -40,9 +40,9 @@ metadata:
   name: hello-mcp-src
 data:
   hello_server.py: |
-    from mcp.server.fastmcp import FastMCP
+    from mcp.server import MCPServer
 
-    mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+    mcp = MCPServer("hello-server")
 
 
     @mcp.tool()
@@ -52,7 +52,7 @@ data:
 
 
     if __name__ == "__main__":
-        mcp.run(transport="streamable-http")
+        mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -2,7 +2,7 @@
 
 ## How do I change my team name?
 
-Owners can update the team name on their plan by navigating to **[Organization settings > Organization](https://claude.ai/admin-settings/organization)** and clicking "Update" under the current team name. Type in a new name and click "Save."
+Owners can update the team name on their plan by navigating to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)** and clicking "Update" under the current team name. Type in a new name and click "Save."
 
 ## How can I change a Team or Enterprise plan member’s name?
 

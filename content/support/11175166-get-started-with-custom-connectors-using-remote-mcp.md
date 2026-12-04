@@ -56,21 +56,21 @@ Before members of Team and Enterprise plans can configure custom connectors, an 
 
 2. Click “Add.”
 
-3. Hover over “Custom,” then select “Web.”
+3. Hover over “Custom,” then select “Web.” Some organizations also see "Auto-connect," which lets members connect without signing in themselves. You set it up after you add the connector.
 
-4. Enter a name for the connector. This is the name users see in the connectors list.
+4. Enter your connector's remote MCP server URL exactly as the provider documents it, including any path (for example, <https://example.com/mcp>). Click "Continue."
 
-5. Add your connector's remote MCP server URL exactly as the provider documents it, including any path (for example, <https://example.com/mcp>). Click “Continue.”
+5. Check the name Claude filled in. This is the name users see in the connectors list.
 
-6. Review the authentication settings Claude detected, and change them if your server needs something different. Click “Continue.”
+6. Under **Sign-in method**, check the option Claude detected, and change it if your server needs something different: "OAuth," "API key," or "No sign-in."
 
-7. Under **Authentication**, choose how people connect to the server: “Sign in now,” “Sign in when needed,” or “No sign in.”
+7. If you chose "OAuth," choose how Claude identifies itself to the server: "Claude's OAuth client (CIMD)," "Automatic registration (DCR)," or "Your own OAuth client." Choose "Your own OAuth client" only if the server's documentation says it requires a client you register yourself. Enter the client ID, and the client secret if the server issued one, and register <https://claude.ai/api/mcp/auth_callback> as the redirect URL for that client. To let tools that don't need an account work right away, open the three-dot menu under **Other options** and turn on "Sign in when needed."
 
-8. Under **OAuth client**, choose how Claude identifies itself to the server’s authorization server: “Use Claude’s published identity (Recommended),” “Register automatically,” or “Use your own OAuth client.” **Note:** You won’t see the **OAuth client** setting if you selected "No sign in" under **Authentication**. Choose "Use your own OAuth client" only if the server's documentation says it requires a client you register yourself. Enter both the Client ID and the Client Secret if the server issued a secret, and register <https://claude.ai/api/mcp/auth_callback> as the redirect URL for that client.
+8. If you chose "API key," paste the key and choose how to send it under **Send as**. "Authorization: Bearer" adds "Bearer" for you. For another prefix, such as "Basic," choose "Authorization (no prefix)" and include the prefix. For a header that isn't listed, choose "Custom header." If the name isn't approved, you'll see an error when you click "Add," and you can contact Support to request approval.
 
-9. Under **Request headers**, add fixed credentials such as API keys that Claude sends on every request if your MCP server authenticates with an API key, bearer token, or other fixed credential instead of OAuth. Learn how to **[authenticate with request headers](https://claude.com/docs/connectors/custom/add-unlisted#authenticate-with-request-headers)**. If that's the only credential, choose "No sign in" under Authentication. Standard names in the list, such as `x-api-key` and `x-auth-token`, work with any connector. For another name, select "Custom header." If the name isn't approved, you'll see an error when you click "Add," and you can contact Support to request approval. Enter the value exactly as your server expects, including `Bearer` if it needs it.
+9. If the server needs other headers, such as a tenant ID, click "Add extra header" under **Other options**.
 
-10. Finish configuring your connector by clicking "Add."
+10. Click "Add."
 
 **Steps for members after connector is configured:**
 
@@ -90,19 +90,19 @@ If you are using an individual Pro or Max plan, follow these steps to add a cust
 
 2. Click "+ Add" then “Add custom connector.”
 
-3. Enter a name for the connector. This is the name users see in the connectors list.
+3. Enter your connector's remote MCP server URL exactly as the provider documents it, including any path (for example, <https://example.com/mcp>). Click "Continue."
 
-4. Add your connector's remote MCP server URL exactly as the provider documents it, including any path (for example, <https://example.com/mcp>). Click “Continue.”
+4. Check the name Claude filled in. This is the name users see in the connectors list.
 
-5. Review the authentication settings Claude detected, and change them if your server needs something different. Click “Continue.”
+5. Under **Sign-in method**, check the option Claude detected, and change it if your server needs something different: "OAuth," "API key," or "No sign-in."
 
-6. Under **Authentication**, choose how people connect to the server: “Sign in now,” “Sign in when needed,” or “No sign in.”
+6. If you chose "OAuth," choose how Claude identifies itself to the server: "Claude's OAuth client (CIMD)," "Automatic registration (DCR)," or "Your own OAuth client." Choose "Your own OAuth client" only if the server's documentation says it requires a client you register yourself. Enter the client ID, and the client secret if the server issued one, and register <https://claude.ai/api/mcp/auth_callback> as the redirect URL for that client. To let tools that don't need an account work right away, open the three-dot menu under **Other options** and turn on "Sign in when needed."
 
-7. Under **OAuth client**, choose how Claude identifies itself to the server’s authorization server: “Use Claude’s published identity (Recommended),” “Register automatically,” or “Use your own OAuth client.” **Note:** You won’t see the **OAuth client** setting if you selected "No sign in" under **Authentication**. Choose "Use your own OAuth client" only if the server's documentation says it requires a client you register yourself. Enter both the Client ID and the Client Secret if the server issued a secret, and register <https://claude.ai/api/mcp/auth_callback> as the redirect URL for that client.
+7. If you chose "API key," paste the key and choose how to send it under **Send as**. "Authorization: Bearer" adds "Bearer" for you. For another prefix, such as "Basic," choose "Authorization (no prefix)" and include the prefix. For a header that isn't listed, choose "Custom header." If the name isn't approved, you'll see an error when you click "Add," and you can contact Support to request approval.
 
-8. Under **Request headers**, add fixed credentials such as API keys that Claude sends on every request if your MCP server authenticates with an API key, bearer token, or other fixed credential instead of OAuth. Learn how to **[authenticate with request headers](https://claude.com/docs/connectors/custom/add-unlisted#authenticate-with-request-headers)**. If that's the only credential, choose "No sign in" under Authentication. Standard names in the list, such as `x-api-key` and `x-auth-token`, work with any connector. For another name, select "Custom header." If the name isn't approved, you'll see an error when you click "Add," and you can contact Support to request approval. Enter the value exactly as your server expects, including `Bearer` if it needs it.
+8. If the server needs other headers, such as a tenant ID, click "Add extra header" under **Other options**.
 
-9. Finish configuring your connector by clicking "Add."
+9. Click "Add."
 
 ### Enabling connectors after configuration
 
@@ -120,11 +120,13 @@ You can remove a custom connector by following these steps:
 
 2. Locate the "Connectors" section.
 
-3. Click "Remove" or select the three dots next to the connector you'd like to remove.
+3. Select the connector, then open its three-dot menu and select “Remove.” For an organization’s connector, open the three-dot menu on its row and select the option that removes it for everyone, such as “Remove from your organization” or “Remove from your team.”
 
 4. Follow the prompts to remove.
 
 If you're hoping to edit a custom connector, you'll need to remove it first, then re-add it using the updated details.
+
+**Note:** If you see “You already have a connector with this URL” or “Your organization already has a connector with this URL,” that URL has already been added. Look for it in your own connectors, or ask an Owner to check **Organization settings > Connectors**.
 
 ---
 

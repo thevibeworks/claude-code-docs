@@ -85,7 +85,7 @@ An eligible admin of any child organization can start enrollment at **admin.clau
 
 If your network uses tenant restrictions, add the parent organization ID to your list of allowed organization IDs (the anthropic-allowed-org-ids header) before anyone starts setup, and keep the IDs already there. Without the parent ID, parent owners and admins on that network can't manage the parent console.
 
-Copy the parent organization ID from **Organization settings > Organization** in Claude, or from **Settings > Organization** in Console. The child organizations you administer also need to be on the list, or setup may fail.
+Copy the parent organization ID from **Organization settings > Organization and access** in Claude, or from **Settings > Organization** in Console. The child organizations you administer also need to be on the list, or setup may fail.
 
 ### Complete setup
 

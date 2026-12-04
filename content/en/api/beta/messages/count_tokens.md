@@ -4182,6 +4182,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `organization_url_fetch_disabled` (HTTP status 400)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `request_body_encoding_invalid` (HTTP status 400)
 
   The request body is not valid for its `Content-Encoding`.

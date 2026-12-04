@@ -6,13 +6,17 @@ Computer use is in beta on Team and Enterprise plans, and it's off by default. T
 
 ## Availability
 
-Computer use works only in the new Claude experience, which is available where the **Chat and Cowork unified** capability is turned on. There, users can use it from:
+Computer use works in chats in the new Claude experience, which is available where the **Chat and Cowork unified** capability is turned on. It also works in Claude Code. Users can use it from:
 
 - **Claude Desktop**, on macOS 14 or later and Windows.
 
 - **Claude on the web and Claude Mobile**, if your organization's **Computer access** setting is on, with a computer that has Claude Desktop open.
 
-It doesn't work in tasks started with the separate "Cowork" option, or in Claude Code. Owners can learn more in the article that applies to your plan:
+- **Claude Code in Claude Desktop**, in the Code tab on Mac and Windows.
+
+- **Claude Code in the terminal**, on a Mac.
+
+It doesn't work in tasks started with the separate "Cowork" option. Owners can learn more about the new Claude experience in the article that applies to your plan:
 
 - **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization)**
 
@@ -44,7 +48,7 @@ Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364
 
 ## Screenshots and your data
 
-Claude takes screenshots to see and navigate the screen, and they're saved with the chat. They can include personal or confidential information. The automated check that reviews Claude's actions can also see the latest screenshot, and Anthropic can keep a copy of it in its record of the check. Your data is handled according to our **[Commercial Terms](https://www.anthropic.com/legal/commercial-terms)** and **[Data Processing Addendum](https://www.anthropic.com/legal/data-processing-addendum)**.
+Claude takes screenshots to see and navigate the screen, and they're saved with the chat or Claude Code session. They can include personal or confidential information. The automated check that reviews Claude's actions can also see the latest screenshot, and Anthropic can keep a copy of it in its record of the check. Your data is handled according to our **[Commercial Terms](https://www.anthropic.com/legal/commercial-terms)** and **[Data Processing Addendum](https://www.anthropic.com/legal/data-processing-addendum)**.
 
 ## Enable or disable computer use
 
@@ -54,7 +58,7 @@ To turn computer use on or off for your organization:
 
 2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
 
-3. Make sure **Chat and Cowork unified** is on. Computer use doesn't work without it.
+3. To use it in chats, make sure **Chat and Cowork unified** is on. Claude Code doesn't need it.
 
 4. Under **Claude Desktop**, find **Computer use** and turn it on or off.
 
@@ -76,7 +80,7 @@ Users whose role is User, Admin, Owner, or Primary Owner get computer use as soo
 
 ### Users with a custom role
 
-To use computer use, a user on a custom role needs a role that includes the **Chat and Cowork unified** capability.
+To use computer use in chats, a user on a custom role needs a role that includes the **Chat and Cowork unified** capability. To use it in Claude Code, they need a role that includes Claude Code.
 
 When you turn computer use on, your custom roles are listed, usually already selected. Clear every role that shouldn't have it.
 
@@ -156,7 +160,7 @@ Adding or removing an app, or switching lists, can take about an hour, sometimes
 
 ### What the block and allow lists don’t cover
 
-- **Claude's other tools:** This includes Claude in Chrome, the built-in browser, Claude Code, and desktop extensions. Denying Google Chrome stops only computer use in Chrome.
+- **Claude's other tools:** This includes Claude in Chrome, the built-in browser, Claude Code's other tools (such as terminal commands), and desktop extensions. Denying Google Chrome stops only computer use in Chrome.
 
 - **Other accounts:** If a user switches Claude Desktop to a personal account or to another organization, your block and allow lists don't apply there.
 
@@ -174,7 +178,7 @@ Adding or removing an app, or switching lists, can take about an hour, sometimes
 
 ## What your users need
 
-Users need the latest Claude Desktop, open on the computer Claude will use. Each user turns on **Enable computer use** there, on each computer and for each account, if it isn't already on.
+For chats and the Code tab, users need the latest Claude Desktop, open on the computer Claude will use. Each user turns on **Enable computer use** there, on each computer and for each account, if it isn't already on. For the terminal, see **[Computer use in Claude Code](#h_b1acfe9d7b)** below.
 
 ### Claude on the web and Claude Mobile
 
@@ -189,6 +193,37 @@ On macOS, computer use needs the Accessibility and Screen Recording permissions.
 - **Screen & System Audio Recording**
 
 Users who aren't administrators on their Mac may need an administrator's name and password to turn them on. To prepare both with your MDM tool, see **Prepare macOS permissions** below.
+
+## Computer use in Claude Code
+
+Computer use in Claude Code follows your organization's **Computer use** setting, role access, and app lists. If computer use is already on for your organization, you don't need to turn on anything else. Users can use it in:
+
+- **The terminal**, on a Mac with Claude Code 2.1.336 or later.
+
+- **The Code tab in Claude Desktop**, on Mac and Windows with Claude Desktop 18.33141.0 or later. It works in sessions that users start on their own computer.
+
+Keep the following in mind:
+
+- **Turning it on:** In the terminal, the first time Claude needs computer use, it asks the user to turn it on. They select "Turn on." The Code tab uses the same **Enable computer use** setting as chats.
+
+- **App approvals:** Users approve each app. Approvals end after 2 hours without use, or after 24 hours at most.
+
+- **App limits in the terminal:** Claude can't use the terminal app it's running in. It can see the Claude app if the user approves it, but it can't click or type in it.
+
+- **macOS permissions in the terminal:** Users give Accessibility and Screen Recording to their terminal app, not to Claude Desktop.
+
+### Keep computer use in chats only
+
+To keep computer use on in chats but off in Claude Code:
+
+1. Sign in to Claude as an Owner or Primary Owner.
+
+2. Navigate to **[Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code)** and find **Managed settings**.
+
+3. Add the following, along with any settings you already have there:
+`{"permissions": {"deny": ["mcp__computer-use"]}, "deniedMcpServers": [{"serverName": "computer-use"}]}`
+
+The change can take about an hour to reach each user.
 
 ## Manage computer use with device management (MDM)
 
@@ -286,6 +321,6 @@ Preparing these permissions doesn't turn computer use on.
 
 ## What your users see
 
-Users who can use computer use see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code."
+Users who can use computer use in chats but not yet in the Code tab see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code in the desktop app." The message goes away once they can use it in the Code tab.
 
 For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.

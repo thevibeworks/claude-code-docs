@@ -6,10 +6,6 @@
 
 > Pull channel spend per Slack user from the Usage and Cost Analytics API for showback or chargeback reporting, and see how Claude's work is attributed to people.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 You can pull Claude Tag channel spend broken out by the Slack user Claude did the work for. The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) reports your organization's spend, and grouping its [cost endpoint](https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list) by `claude_tag_user_id` returns one row per attributed Slack user. Use the rows to attribute spend to people or departments for showback and chargeback reporting.
 
 The Analytics API is available to organizations on a Claude Enterprise plan. To call it, you need an API key with the `read:analytics` scope. Only your organization's primary owner can create that key, at [`claude.ai/admin-settings/api-access`](https://claude.ai/admin-settings/api-access). See [Get access to the Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) for the steps.

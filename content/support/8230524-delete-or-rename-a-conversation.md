@@ -72,15 +72,11 @@ These steps apply to the Claude for Android, listed on Google Play as Claude by 
 
 **To delete multiple conversations at once:**
 
-1. Open your chat list and tap the checklist icon in the top right corner. If you don't see the icon, touch and hold a conversation to select it.
+1. Open the side menu and tap “Chats,” “All chats,” or “View all.” If you don't see one, tap “Search.” Touch and hold a conversation to select it.
 
-2. Check the box next to each conversation you want to delete.
+2. Tap any other conversations you want to delete.
 
 3. Tap the trash icon, then tap "Delete" in the confirmation prompt.
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2599493849/3013a0ab921337b4544f7ffeffa6/e828ec14-fb52-4205-a840-707b6f2a848d)
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2599493853/e2507f53cce8a26776a22a457b1a/bd79bb8a-b078-420f-a4e1-75590367aa80)
 
 ## What happens when you delete a conversation
 

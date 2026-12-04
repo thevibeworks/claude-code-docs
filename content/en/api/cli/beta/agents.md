@@ -1961,7 +1961,7 @@ Create Agent
 
 ```bash
 ant beta:agents create \
-  --model claude-opus-5-5 \
+  --model '{id: claude-opus-5-5}' \
   --name 'My First Agent'
 ```
 

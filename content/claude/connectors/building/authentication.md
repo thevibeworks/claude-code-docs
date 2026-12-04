@@ -49,10 +49,10 @@ If your server URL varies per customer, read [Servers with per-customer URLs](#s
 
 With a static credential, Claude sends an API key or bearer token in a request header on every call. Custom connectors can use it on Free, Pro, Max, Ultra, Team, and Enterprise plans, and the person who adds the connector enters the credential once. On Team and Enterprise plans, an Owner adds the connector and enters the credential for everyone in the organization. If your server uses it:
 
-* **Read the credential from a request header**: standard authentication header names such as `authorization`, `x-api-key`, and `x-auth-token` work for every connector. If you need a different header name, Anthropic has to approve it before Owners can save the connector, so ask `mcp-review@anthropic.com` first
+* **Read the credential from a request header**: standard authentication header names such as `authorization`, `x-api-key`, and `x-auth-token` work for every connector. If you need a different header name, Anthropic has to approve it, so ask `mcp-review@anthropic.com` first
 * **Never accept it in the URL**: don't read tokens from query parameters such as `?token=` or `?apiKey=`. URLs end up in server logs, proxies, and browser history, and the MCP authorization specification [prohibits access tokens in the query string](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#token-requirements)
-* **Treat it as the organization's credential, not a person's**: every member's requests carry the same key, so don't use it to identify which user is calling. If your tools need to act as the individual user, use OAuth instead
-* **Tell Owners what to enter**: document the header name and where they get the key. [Authenticate with request headers](https://claude.com/docs/connectors/custom/add-unlisted.md#authenticate-with-request-headers) shows what the Owner sees when adding the connector
+* **Don't use it to identify the user**: on Team and Enterprise plans, every member's requests carry the same key. If your tools need to act as the individual user, use OAuth instead
+* **Tell the people who add your connector what to enter**: document the header name and where they get the key. [Authenticate with request headers](https://claude.com/docs/connectors/custom/add-unlisted.md#authenticate-with-request-headers) shows what they see when adding the connector
 
 ### Servers with per-customer URLs
 
@@ -64,7 +64,7 @@ The submission portal's **Connection** step asks how users reach your server, an
 
 You can choose any option under **Users connect to different URLs**, such as **Multiple URLs** or a **URL pattern**, in a new submission. A listing that uses one can be published only once it has the **Verified** label, and its review takes longer.
 
-You choose the URL option and the authentication type separately, but the URL option limits which authentication types work. The table shows which combinations work. Request headers (`static_headers`) are set up by the organization Owner who adds the connector and aren't covered here.
+You choose the URL option and the authentication type separately, but the URL option limits which authentication types work. The table shows which combinations work. For request headers (`static_headers`) on a listing, including one with a URL pattern, see [Which credentials Claude uses when several are set](#which-credentials-claude-uses-when-several-are-set).
 
 | Type | Universal URL | Multiple URLs | URL pattern |
 | - | - | - | - |

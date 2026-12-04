@@ -1,8 +1,8 @@
 # Install an artifact as an app
 
-You can install an artifact that Claude makes for you as an app on your Mac or Windows computer. It gets its own window and icon, opens like any other app, and can even interact with the operating system the way any other app might. It enables users to build and share custom apps. This article explains how to build, install, open, and uninstall apps, and how their permissions work.
+You can install an artifact that Claude makes for you as an app on your Mac, Windows, or Linux computer. It gets its own window and icon, opens like any other app, and can even interact with the operating system the way any other app might. It enables users to build and share custom apps. This article explains how to build, install, open, and uninstall apps, and how their permissions work.
 
-Installing artifacts as apps is rolling out in beta on Free, Pro, Max, Ultra, Team, and Enterprise plans. You need Claude for Mac or Claude for Windows, version 6.28899.0 or later.
+Installing artifacts as apps is rolling out in beta on Free, Pro, Max, Ultra, Team, and Enterprise plans. You need Claude for Mac or Claude for Windows, version 6.28899.0 or later. On Linux, you need version 18.19841.1 or later.
 
 On Team plans, it's on by default, but the highest permission tier, full access to the computer, is off by default until an admin enables it. On Enterprise plans, the entire feature is off until an owner turns it on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans)**.
 
@@ -114,7 +114,7 @@ Building an app, and any requests an app makes to Claude, count toward your plan
 
 Installing artifacts as apps is in beta. At launch:
 
-- **Platforms:** Apps aren't available on Linux, web, or mobile.
+- **Platforms:** Apps aren't available on web or mobile.
 
 - **Templates:** Artifacts made from a template, such as Docs, Slides, or Sheets, can't be installed. Neither can legacy artifacts or live artifacts from Claude Cowork.
 

@@ -455,6 +455,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
 
+- `storage_capacity_reached` (HTTP status 400)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
 - `storage_not_attachable` (HTTP status 400)
 
   This External Storage can't be attached to the setting named in `field`. The error's `message` says why.

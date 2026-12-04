@@ -64,7 +64,7 @@ Members of Enterprise plans can find this in two different places:
 
 1. Navigate to **[Settings > Account](https://claude.ai/settings/account)** and find **Organization ID**.
 
-2. Navigate to **[Organization settings > Organization](https://claude.ai/admin-settings/organization)** and scroll down to the bottom of the page to locate **Organization ID**.
+2. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)** and scroll down to the bottom of the page to locate **Organization ID**.
 
 Members of Console organizations can find this in **[Settings > Organization](https://platform.claude.com/settings/organization)**.
 

@@ -12,9 +12,7 @@ You can use this to stop deploying `managed-settings.json`. You move most of tho
 
 ## How console settings reach Claude Code
 
-You already manage Claude Desktop from the console. You save your provider on the **Connection** page and the rest of your settings on the other **Desktop 3P** pages. When a person signs in to Claude Desktop, the app follows what you saved.
-
-Claude Code works the same way. A developer signs in to your organization from Claude Code, and Claude Code downloads your console settings. While the developer stays signed in, Claude Code does the following on that computer:
+While a developer is signed in to your organization from Claude Code, Claude Code does the following on the developer's computer:
 
 * It sends its model requests to your connection, which is the provider or gateway on your **Connection** page
 * It follows your console settings, and the developer's own settings files can't override them
