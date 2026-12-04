@@ -6,7 +6,7 @@
 
 > Run Claude Science code on your own computer, or on a server, lab machine, or cluster that you connect.
 
-Claude runs code in Anthropic's cloud by default. You can also use your own computer (Pro, Max, and Ultra), or a Linux server, lab machine, or cluster (Pro, Max, Ultra, Team, and some Enterprise organizations).
+Claude runs code in Anthropic's cloud by default. You can also use your own computer, or a Linux server, lab machine, or cluster (Pro, Max, Ultra, Team, and some Enterprise organizations).
 
 ## On your own computer
 

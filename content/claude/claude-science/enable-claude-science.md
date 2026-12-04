@@ -33,7 +33,7 @@ If your organization has HIPAA compliance enabled, Claude Science app access is 
 These steps are for the Claude Science desktop app. For the move to Claude, see the [migration FAQ for admins](https://claude.com/docs/claude-science/migration-faq-admins.md).
 
 Go to **Organization settings** > **Claude Science**.\
-Turn on the **Enable for your organization** toggle. The **Turn on Claude Science** dialog opens. If the toggle isn't on the page, look in a folded section for the Claude Science desktop app. Some organizations don't have one.\
+Turn on the **Enable for your organization** toggle. The **Turn on Claude Science** dialog opens. If the toggle isn't on the page, look in a folded section for the Claude Science desktop app. Some organizations don't have one, such as Team and Enterprise organizations created after December 2, 2026. For those, see [Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/overview.md).\
 Complete each step of the dialog, described below, then select **Turn on Claude Science**. Nothing is saved until you do.\
 Review the [organization settings](https://claude.com/docs/claude-science/admin-controls.md#organization-settings) below the toggle, which unlock once Claude Science is on.\
 Members with access who meet the [sign-in requirement](https://claude.com/docs/claude-science/overview.md#requirements) can sign in with their claude.ai account on a computer where the app is installed.

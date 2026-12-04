@@ -515,9 +515,9 @@ Each hook has a `type` that determines how it runs. Most hooks use `"type": "com
 
 ### Combine results from multiple hooks
 
-When multiple hooks match the same event, every hook's command runs to completion before Claude Code merges the results. One hook returning `deny` doesn't stop sibling hooks from executing. Don't rely on one hook's `deny` to suppress side effects in another hook.
+When multiple `PreToolUse` hooks return a permission decision for the same tool call, the most restrictive decision applies, in the order `deny`, `defer`, `ask`, `allow`.
 
-After all matching hooks finish, Claude Code combines their outputs. For `PreToolUse` permission decisions, the most restrictive answer applies, in the order `deny`, `defer`, `ask`, `allow`. Text from `additionalContext` is kept from every hook and passed to Claude together.
+Don't rely on one hook's `deny` to suppress side effects in another hook.
 
 The example below registers two `PreToolUse` hooks on `Bash`. The first appends every command to a log file and exits 0. The second runs a script that exits 2 to deny when the command contains `rm -rf`:
 

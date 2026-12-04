@@ -33,7 +33,7 @@ You can use the **Claude Science** plugin in any field of research. The **Claude
 
 You need a Pro, Max, Ultra, Team, or Enterprise plan. On Team and Enterprise plans, an Owner turns it on once it's available for your organization.
 
-Claude Science in Claude is in beta and still rolling out to Enterprise, so Enterprise organizations may not have it yet. It isn't available to organizations whose data and compliance configuration isn't supported yet.
+Claude Science in Claude is in beta. It isn't available to some Enterprise organizations yet, or to organizations whose data and compliance configuration isn't supported yet.
 
 ## Compliance API coverage
 

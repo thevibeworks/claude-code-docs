@@ -224,12 +224,14 @@ The following example marks the account as suspended and deletes a `trial_cohort
 
 [`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/en/api/user_profiles/delete) deletes a user profile and the details you supplied for it, including `name`, `external_user_details`, and `metadata`. It doesn’t remove the trust and safety records that Anthropic keeps about that user profile ID. You can delete user profiles on the Claude API and Claude Platform on AWS.
 
+A delete doesn’t remove your workspaces or the data stored in them, such as files and message batch results.
+
 Delete a user profile when an end customer closes their account or asks you to erase their data:
 
 * **The end customer leaves:** Stop sending the user profile’s ID on their requests, and then delete the user profile.
 * **The end customer stays with you after an erasure request:** Create a new user profile, switch their requests to its ID, and then delete the old user profile.
 
-If the customer stays and a workspace has the old user profile attached, that workspace rejects requests that carry the new ID. Before you switch, see [If a workspace has a user profile attached](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached).
+If the user profile is attached to a workspace, the API refuses the delete with a `400` until you archive that workspace. Archiving a workspace can’t be undone. It stops all requests through that workspace, and you can no longer reach its files or batch results. Before you switch IDs or delete, see [If the user profile is attached to a workspace](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-the-user-profile-is-attached-to-a-workspace).
 
 <Warning>
   You can’t undo a delete.
@@ -319,6 +321,19 @@ The response repeats the ID with `"type": "user_profile_deleted"`. If a delete r
 After a delete, the user profile endpoints return a `404` for that ID. For up to about 10 minutes, inference requests that carry the deleted ID can still succeed. After that, the [platforms that check the ID on every request](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400) reject them with a `400`. Claude Models on Google Cloud (Google managed) doesn’t look user profiles up, so it still accepts the ID. The same is true of Amazon Bedrock on the [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models).
 
 ## Rules and special cases
+
+### If the user profile is attached to a workspace
+
+Archive every workspace that has the user profile attached, and then delete the user profile. The following steps use the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api), which needs admin access. You can also archive a workspace in the Claude Console.
+
+If the end customer stays with you, first set up a new workspace for their new user profile and move their requests to it. You can’t change a workspace’s [attached user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached), and files and other data don’t move between workspaces. Then, follow these steps for the old user profile.
+
+1. [List your workspaces](https://platform.claude.com/docs/en/api/organization/workspaces/list), read every page, and look for the user profile’s ID in `user_profile_id`. On Claude Platform on AWS, list the workspaces in each AWS account and region that you use.
+2. Take what you still need out of each workspace, and delete anything that you have to erase. Archiving doesn’t delete a workspace’s files or message batch results, and afterward you can’t download or delete them.
+3. You can’t undo this step, and it stops all requests through the workspace. [Archive each workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#archive-a-workspace).
+4. Delete the user profile. Send the request through a workspace that isn’t archived. If the API returns a `400`, follow its message, which can give a time to wait before you retry.
+
+After the delete, each archived workspace still shows the deleted ID in its `user_profile_id` field, and you can’t clear it.
 
 ### If a field has a value that you don’t recognize
 

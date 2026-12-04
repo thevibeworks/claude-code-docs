@@ -24,7 +24,7 @@ Sign-in tokens and the shared package environment live under the default data fo
 * **A wipe of the default data folder** signs the member out, and deletes their environments and any work stored there, including work from before another data directory was set. On Windows and Linux, it also makes custom connectors' sign-ins and the keys and tokens saved under **Settings > Credentials** unreadable, wherever the data directory is.
 * **A wipe of the data directory** deletes the member's work, their custom connectors and those connectors' sign-ins, and the keys and tokens saved under **Settings > Credentials**. If that's another data directory, the member stays signed in.
 
-A wipe also removes the work a member could add to Claude, so have members add it first at [claude.ai/move-claude-science](https://claude.ai/move-claude-science). After a wipe, the member signs in again if signed out, and sets up again any connectors or keys that the wipe deleted or left unreadable.
+A wipe also removes the work a member could add to Claude, so have members add it first at [claude.ai/move-claude-science](https://claude.ai/move-claude-science) and copy any other files they need from the data folder. After a wipe, the member signs in again if signed out, and sets up again any connectors or keys that the wipe deleted or left unreadable.
 
 On Windows and macOS, the program is in these places:
 
