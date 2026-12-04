@@ -6,10 +6,6 @@
 
 > Claude Tag finds answers in connected docs and replies in the thread. See policy lookups, runbook checks, prior decisions, and answers from the Slack channel alone.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 ## How answer-finding prompts work
 
 Each prompt below is a Slack message. You paste it in the channel where the question came up, Claude searches the connected docs or the channel history and posts progress in that thread, and the answer lands there too. The result is always an answer with the source it came from, so you can open what it read.

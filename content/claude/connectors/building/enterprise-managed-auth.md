@@ -46,7 +46,7 @@ Before you add Enterprise Managed Auth, make sure that:
 
 Enterprise Managed Auth sign-ins don't use a client ID and secret that you entered in the developer portal. If Claude is registered with you that way, email `mcp-review@anthropic.com` with your listing's name and its exact server URLs, and don't put the secret in the email.
 
-Enterprise Managed Auth works with [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md), and doesn't apply to authless servers.
+Enterprise Managed Auth works with [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md). It doesn't apply to authless servers, and isn't available for servers behind an [MCP tunnel](https://claude.com/docs/connectors/mcp-tunnels/overview).
 
 ## Authorization server requirements
 

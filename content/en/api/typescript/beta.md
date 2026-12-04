@@ -811,7 +811,7 @@ console.log(betaMessage.id);
 
 ````ts
 interface MessageCreateParams {
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
   max_tokens: number; // minimum: 0
   /**
    * Input messages.
@@ -1131,6 +1131,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.
@@ -1213,7 +1217,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `StorageNotReadyError` (HTTP status 503, error code `storage_not_ready`)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
 
 - `CompactionUnavailableError` (HTTP status 529, error code `compaction_unavailable`)
 
@@ -4389,6 +4393,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.
@@ -4577,7 +4585,7 @@ interface BetaMessageBatchRequestCounts {
 }
 
 interface MessageCreateParamsNonStreaming {
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
   max_tokens: number; // minimum: 0
   /**
    * Input messages.
@@ -5227,7 +5235,11 @@ const client = new Anthropic({
 });
 
 const betaManagedAgentsAgent = await client.beta.agents.create({
-  model: "claude-opus-5-5",
+  model: {
+    id: "claude-opus-5-5",
+    effort: "high",
+    speed: "standard"
+  },
   name: "My First Agent"
 });
 
@@ -18067,7 +18079,7 @@ const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
 
-const betaTunnel = await client.beta.tunnels.create({});
+const betaTunnel = await client.beta.tunnels.create({ display_name: "Internal MCP servers" });
 
 console.log(betaTunnel.id);
 ```
@@ -19271,7 +19283,7 @@ interface BetaComplianceReviewItem {
   type: "compliance_review_item";
   /** The ID of the item. For a message, its own ID, such as `msg_...`. */
   id: string;
-  /** For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know. */
+  /** For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don't know. */
   actor: BetaComplianceReviewActor | null;
   /** Read the item, and save any copy you need, by this time. The item can stop being readable sooner. */
   content_expires_at: string; // format: date-time
@@ -19309,7 +19321,7 @@ interface BetaComplianceReviewSafeguardsReason {
   type: "safeguards_review";
 }
 
-/** A signed-in user. */
+/** A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace. */
 interface BetaComplianceReviewUserActor {
   type: "user_actor";
   /** The user's email address. Set only for a current member of an organization that the API key can read. */
@@ -19318,7 +19330,7 @@ interface BetaComplianceReviewUserActor {
   user_id: string;
 }
 
-/** An API key. */
+/** An API key, when the message is attributed to no user or service account. */
 interface BetaComplianceReviewAPIActor {
   type: "api_actor";
   /** The ID of the API key (`apikey_...`). */
@@ -20729,7 +20741,7 @@ console.log(betaFederationRule.id);
 interface RuleCreateParams {
   /** Tagged ID of the federation issuer. */
   issuer_id: string;
-  /** Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient. */
+  /** Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`. */
   match: BetaFederationRuleMatch;
   /** Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409. */
   name: string; // minLength: 1, maxLength: 255
@@ -21469,7 +21481,7 @@ const client = new Anthropic({
 });
 
 const betaOrganizationInvite = await client.beta.organization.invites.create({
-  email: "user@emaildomain.com",
+  email: "user@example.com",
   role: "user"
 });
 
@@ -21482,7 +21494,7 @@ console.log(betaOrganizationInvite.id);
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
   "rbac_group_ids": [
@@ -21604,7 +21616,7 @@ for await (const betaOrganizationInvite of client.beta.organization.invites.list
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",
       "rbac_group_ids": [
@@ -21667,7 +21679,7 @@ console.log(betaOrganizationInvite.id);
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
   "rbac_group_ids": [
@@ -21754,12 +21766,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 Create a service account.
 
 A service account is a named workload identity that federation rules
-target. `organization_role` is `developer` (default) or `admin`; a rule
-may only be created or retargeted to grant `org:admin` scope when the
-target's `organization_role` is `admin`. Creating an `admin`-role service
-account requires an interactive credential (a user OAuth token or a
-Console session) — a workload may only create `developer`-role service
-accounts.
+target. `organization_role` is `developer` (default) or `admin`. A token
+with `org:admin` scope can do only what the service account's roles allow.
+Creating an `admin`-role service account requires an interactive
+credential (a user OAuth token or a Console session) — a workload may only
+create `developer`-role service accounts.
 
 #### Example request
 
@@ -21830,7 +21841,7 @@ interface BetaServiceAccount {
   description: string | null;
   /** Admin-chosen slug identifier. */
   name: string;
-  /** Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console. */
+  /** Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console. */
   organization_role: "admin" | "developer";
   /** When this service account was last updated. */
   updated_at: string; // format: date-time
@@ -23430,7 +23441,7 @@ for await (const betaOrganizationUser of client.beta.organization.users.list()) 
     {
       "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "added_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "name": "Jane Doe",
       "role": "admin",
       "type": "user"
@@ -23505,7 +23516,7 @@ console.log(betaOrganizationUser.id);
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
@@ -23548,7 +23559,7 @@ console.log(betaOrganizationUser.id);
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
@@ -23677,7 +23688,7 @@ console.log(betaOrganizationUser.id);
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
@@ -24015,6 +24026,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
 
+- `BetaStorageCapacityReachedError` (HTTP status 400, error code `storage_capacity_reached`)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
 - `BetaStorageNotAttachableError` (HTTP status 400, error code `storage_not_attachable`)
 
   This External Storage can't be attached to the setting named in `field`. The error's `message` says why.
@@ -24289,6 +24304,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `BetaStorageAttachLimitReachedError` (HTTP status 400, error code `storage_attach_limit_reached`)
 
   The Workspace has reached its limit of 100 different External Storage resources attached over its lifetime. Detached storage counts toward the limit until it is deleted.
+
+- `BetaStorageCapacityReachedError` (HTTP status 400, error code `storage_capacity_reached`)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
 
 - `BetaStorageNotAttachableError` (HTTP status 400, error code `storage_not_attachable`)
 
@@ -26445,6 +26464,150 @@ interface BetaAnalyticsProjectActivity {
 type BetaAnalyticsProjectGroupBy = "rbac_group_id" | "user_id";
 ```
 
+## Beta › Organization › Analytics › Projects
+
+### Get Project Usage
+
+- Signature: `client.beta.organization.analytics.projects.list(query?: ProjectListParams, options?: RequestOptions): PageCursor<BetaAnalyticsSessionProjectActivity>`
+- Endpoint: `GET /v1/organizations/analytics/projects`
+
+Get per-project activity for a given day, with cursor-based pagination.
+
+Returns activity metrics for each project in the new projects experience,
+sorted by project ID. Classic projects are reported by
+`/apps/chat/projects` instead. Use `group_by[]` to break projects out per
+member or per RBAC group, and `filter[]` to scope results; the parameter
+descriptions list the supported dimensions. Available to organizations on
+a Claude Enterprise plan that have these projects turned on; other
+organizations get a 404. Requires an API key with the `read:analytics`
+scope.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const betaAnalyticsSessionProjectActivity of client.beta.organization.analytics.projects.list()) {
+  console.log(betaAnalyticsSessionProjectActivity.project_id);
+}
+```
+
+#### Example response (200)
+
+```json
+{
+  "data": [
+    {
+      "attributed_list_price": "attributed_list_price",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "created_by": {
+        "email_address": "email_address",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "currency": "currency",
+      "distinct_session_count": 0,
+      "distinct_user_count": 0,
+      "estimated_overage_spend": "estimated_overage_spend",
+      "message_count": 0,
+      "project_id": "project_id",
+      "project_name": "project_name",
+      "project_status": "active",
+      "product": "product",
+      "rbac_group_id": "rbac_group_id",
+      "rbac_group_name": "rbac_group_name",
+      "user_id": "user_id"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+#### Parameters
+
+```ts
+interface ProjectListParams {
+  /** UTC date in YYYY-MM-DD format. The day to get project activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  date?: string | null; // query parameter, format: date
+  /** UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with `starting_date`. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today — which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after `starting_date`. */
+  ending_date?: string | null; // query parameter, format: date
+  /** Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a tagged project id (`chan_...`); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. */
+  filter?: Array<string> | null; // query parameter, maxItems: 100
+  /** Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries. */
+  group_by?: Array<BetaAnalyticsSessionProjectGroupBy> | null; // query parameter, maxItems: 100
+  /** Number of results per page (1-1000, default 100). */
+  limit?: number | null; // query parameter, minimum: 1, maximum: 1000
+  /** Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to `order_by`, or to the endpoint's default sort field when `order_by` is omitted. */
+  order?: BetaAnalyticsOrder | null; // query parameter
+  /** Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set). */
+  order_by?: string | null; // query parameter
+  /** Opaque cursor from a previous response's `next_page` field. */
+  page?: string | null; // query parameter
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  starting_date?: string | null; // query parameter, format: date
+}
+```
+
+#### Returns
+
+```ts
+/** Per-project activity data for a given day, for projects in the new projects experience. */
+interface BetaAnalyticsSessionProjectActivity {
+  /** List-price (rate-card) value of the requests sessions made in this project, as a decimal string in the minor unit of `currency`. Undiscounted, and it does not tie to billed spend. Null under the same conditions as `estimated_overage_spend`. */
+  attributed_list_price: string | null;
+  /** Project creation timestamp in RFC 3339 format. Null if no creation was recorded. */
+  created_at: string | null; // format: date-time
+  /** User who created the project. Null if no creation was recorded, or if the creator's account no longer exists. */
+  created_by: BetaAnalyticsProjectCreatorActor | null;
+  /** Currency for this row's monetary fields (`estimated_overage_spend` and `attributed_list_price`), as an uppercase ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null. */
+  currency: string | null;
+  /** Number of sessions (the project chat or a thread) that made at least one request to Claude. A failed or cancelled request counts only if its list price is above zero. Null on aggregated rows where a distinct count cannot be computed. */
+  distinct_session_count: number | null;
+  /** Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero. */
+  distinct_user_count: number;
+  /** Estimated overage spend attributed to this project, as a decimal string in the minor unit of `currency` (cents for USD): an allocation of each member's daily post-discount, pre-credit metered overage spend on each product these sessions billed under, across that member's projects, in proportion to the list price of the requests their sessions made in each. Usage outside a project is not represented. An estimate, not a billing number. Null when spend reporting is not enabled for this organization or spend data is temporarily unavailable. Date-range rollup mode returns the window's sum. */
+  estimated_overage_spend: string | null;
+  /** Number of messages users sent in the project on the requested day */
+  message_count: number;
+  /** Tagged project identifier (e.g. `chan_...`) */
+  project_id: string;
+  /** Name a member gave the project. Null when there is no name to show: the project has no name, is private, is deleted, or cannot be resolved. */
+  project_name: string | null;
+  /** State of the project now, not on the requested day. `active` or `archived`, or null when the project is deleted or cannot be resolved. More values may be added. */
+  project_status: BetaAnalyticsSessionProjectStatus | null;
+  /** Product the project's usage bills under for its whole life, set when the project is created: `claude_code` or `chat_cowork_unified` (Chat and Cowork unified). Omitted when the product is not known. More values may be added. Not a `group_by[]` or `filter[]` dimension here. */
+  product?: string | null;
+  /** Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`. */
+  rbac_group_id?: string | null;
+  /** Resolved RBAC group display name, alongside `rbac_group_id` when name resolution is available. Null if the group has been deleted or its name could not be resolved; `rbac_group_id` remains the stable key. */
+  rbac_group_name?: string | null;
+  /** Tagged user identifier (e.g. `user_...`). Present only when the request grouped by `user_id`. */
+  user_id?: string | null;
+}
+```
+
+#### Types
+
+```ts
+type BetaAnalyticsSessionProjectGroupBy = "rbac_group_id" | "user_id";
+
+interface BetaAnalyticsProjectCreatorActor {
+  /** Actor type. Always `user_actor`. */
+  type: "user_actor";
+  /** Email address of the user */
+  email_address: string;
+  /** Tagged user identifier (e.g. `user_...`) */
+  user_id: string;
+}
+
+type BetaAnalyticsSessionProjectStatus = "active" | "archived";
+```
+
 ## Beta › Organization › Analytics › Connectors
 
 ### Get Connector Usage
@@ -26825,7 +26988,7 @@ const client = new Anthropic({
 
 // Automatically fetches more pages as needed.
 for await (const betaAnalyticsSkillActivity of client.beta.organization.analytics.skills.list()) {
-  console.log(betaAnalyticsSkillActivity.rbac_group_id);
+  console.log(betaAnalyticsSkillActivity.plugin_id);
 }
 ```
 
@@ -26864,6 +27027,7 @@ for await (const betaAnalyticsSkillActivity of client.beta.organization.analytic
           "distinct_session_skill_used_count": 0
         }
       },
+      "plugin_id": "plugin_id",
       "share_status": "organization",
       "skill_display_name": "skill_display_name",
       "skill_name": "skill_name",
@@ -26935,6 +27099,8 @@ interface BetaAnalyticsSkillActivity {
   invocation_count: number | null;
   /** Office Agent activity metrics for a single skill on a given day, broken out by Office product. */
   office_metrics: BetaAnalyticsSkillOfficeMetrics;
+  /** ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier. */
+  plugin_id: string | null;
   /** Skill share status (claude.ai only): one of `private`, `organization`, or `public`. Null for skills used only in Claude Code or Office (no per-skill share-status concept) and when share-status reporting is not yet available for the organization. Filterable via `filter[]=share_status:{value}`. */
   share_status: "organization" | "private" | "public" | null;
   /** Human-readable display name for rows whose `skill_name` is an opaque skill id (user/organization skill types and plugin-delivered skills, whose user-defined names usage reports generally withhold). Organization-shared skills and skills delivered by the organization's own plugins (its plugin marketplaces and its library) resolve; plugin skill names are shown without their 'plugin:' prefix. The literal 'unknown' bucket row gets a fixed 'Unknown skill' label. For a member's own skill (private or personal-plugin) it is null, except when the skill's owner used it from Claude Code or Cowork in the requested period: then it shows the name that client reported at the time. Apart from that, the names of members' own skills are not disclosed to analytics-key holders. Also null for Anthropic-provided plugin skills (not resolved), for an organization skill or plugin whose name can no longer be found (for example, one since deleted), when `skill_name` is already a display name, or when display-name resolution is not enabled for this organization. */
@@ -27161,7 +27327,7 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
       "group": {
         "actor": {
           "deleted": false,
-          "email_address": "user@emaildomain.com",
+          "email_address": "user@example.com",
           "name": "Jane Doe",
           "type": "user_actor",
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -27504,7 +27670,7 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
       "group": {
         "actor": {
           "deleted": false,
-          "email_address": "user@emaildomain.com",
+          "email_address": "user@example.com",
           "name": "Jane Doe",
           "type": "user_actor",
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -29457,7 +29623,7 @@ rbacGroupID: string; // path parameter
 - Signature: `client.beta.organization.rbacGroups.update(rbacGroupID: string, body: RBACGroupUpdateParams, options?: RequestOptions): BetaRBACGroup`
 - Endpoint: `POST /v1/organizations/rbac_groups/{rbac_group_id}`
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -29516,7 +29682,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - Signature: `client.beta.organization.rbacGroups.delete(rbacGroupID: string, options?: RequestOptions): BetaDeletedRBACGroup`
 - Endpoint: `DELETE /v1/organizations/rbac_groups/{rbac_group_id}`
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -29612,7 +29778,7 @@ for await (const betaRBACGroupMember of client.beta.organization.rbacGroups.memb
   "data": [
     {
       "created_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
       "type": "rbac_group_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -29659,7 +29825,7 @@ interface BetaRBACGroupMember {
 - Signature: `client.beta.organization.rbacGroups.members.add(rbacGroupID: string, body: MemberAddParams, options?: RequestOptions): BetaRBACGroupMember`
 - Endpoint: `POST /v1/organizations/rbac_groups/{rbac_group_id}/members`
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -29685,7 +29851,7 @@ console.log(betaRBACGroupMember.rbac_group_id);
 ```json
 {
   "created_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
   "type": "rbac_group_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
@@ -29725,7 +29891,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - Signature: `client.beta.organization.rbacGroups.members.remove(userID: string, params: MemberRemoveParams, options?: RequestOptions): BetaDeletedRBACGroupMember`
 - Endpoint: `DELETE /v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}`
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 
@@ -33660,7 +33826,7 @@ interface BetaClaudeCodeRBACGroupManagedSettings {
   rbac_group_id: string;
   /** Whether the group is still one of the organization's RBAC Groups. Its `type` is `active` if it is, `deleted` if it is not, and `unknown` if that cannot be checked right now. A deleted group's settings stay in `rbac_group_order` but match no member. */
   rbac_group_status: BetaClaudeCodeRBACGroupStatus;
-  /** The group's settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this. */
+  /** The group's settings document, or `null` if it can no longer be read. Replacing it fixes this. */
   settings: Record<string, unknown> | null;
   /** When this group's settings or its position in the order last changed, in RFC 3339 format. Its position changes whenever the number of groups ahead of it changes. */
   updated_at: string; // format: date-time
@@ -33742,7 +33908,7 @@ console.log(betaClaudeCodeRBACGroupManagedSettings.rbac_group_id);
 rbacGroupID: string; // path parameter
 
 interface RBACGroupSetParams {
-  /** The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB as the server stores it, which can be larger than the request body. */
+  /** The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes. */
   settings: Record<string, unknown>;
   /** This endpoint is in beta: requests must send `ce-claude-code-managed-settings-2026-10-06` in this header. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -33924,7 +34090,7 @@ interface RBACGroupDefaultRetrieveParams {
 interface BetaClaudeCodeRBACGroupDefaultManagedSettings {
   /** Always `claude_code_rbac_group_default_managed_settings`. */
   type: "claude_code_rbac_group_default_managed_settings";
-  /** The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this. */
+  /** The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced. */
   settings: Record<string, unknown> | null;
   /** When the default settings last changed, in RFC 3339 format, or `null` if none are set. */
   updated_at: string | null; // format: date-time
@@ -33990,7 +34156,7 @@ console.log(betaClaudeCodeRBACGroupDefaultManagedSettings.settings);
 
 ```ts
 interface RBACGroupDefaultUpdateParams {
-  /** The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB as the server stores it, which can be larger than the request body. */
+  /** The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes. */
   settings: Record<string, unknown> | null;
   /** This endpoint is in beta: requests must send `ce-claude-code-managed-settings-2026-10-06` in this header. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -34046,7 +34212,8 @@ const client = new Anthropic({
 
 const betaClaudeTagSlackChannel =
   await client.beta.organization.claudeTag.slackChannels.create({
-    slack: { channel_id: "C0456EFGH", workspace_id: "T0123ABCD" }
+    slack: { workspace_id: "T0123ABCD", channel_id: "C0456EFGH" },
+    settings: { enabled: true, instructions: "Keep replies short." }
   });
 
 console.log(betaClaudeTagSlackChannel.id);
@@ -35061,7 +35228,7 @@ const client = new Anthropic({
 const betaClaudeTagSlackWorkspace =
   await client.beta.organization.claudeTag.slackWorkspaces.update(
     "slws_01Hq8TzW5mKc2YbX7vNd4RfJ",
-    { settings: {} }
+    { settings: { enabled: true, instructions: "Keep replies short." } }
   );
 
 console.log(betaClaudeTagSlackWorkspace.id);

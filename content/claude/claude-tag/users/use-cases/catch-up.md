@@ -6,10 +6,6 @@
 
 > Claude Tag summarizes Slack threads and channels on demand. See one-off recaps, a scheduled morning rollup of open threads, and what's waiting on you.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 ## How catch-up prompts work
 
 Each prompt below is a Slack message. You paste it in any channel Claude is in, Claude reads the channel or thread history and posts progress in that thread, and the recap lands there too. The result is always a summary of what was said, returned once or every morning depending on the prompt.

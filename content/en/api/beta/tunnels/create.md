@@ -219,7 +219,9 @@ curl https://api.anthropic.com/v1/tunnels \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
-    -d '{}'
+    -d '{
+          "display_name": "Internal MCP servers"
+        }'
 ```
 
 ### Response (200)

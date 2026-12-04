@@ -6,10 +6,6 @@
 
 > Claude Tag triages a Slack request channel with two setup messages. See in-thread answers, duplicate flags, owner routing, weekly theme rollups, optional ticket filing, and runbooks of standing answers.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 ## How triage prompts work
 
 This page is for any team with an intake channel, like #ask-it, #design-requests, or #legal-help, where people post questions and someone has to route or answer each one.

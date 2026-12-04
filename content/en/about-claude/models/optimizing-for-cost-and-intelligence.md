@@ -165,10 +165,8 @@ A `max_tokens: 0` request is rejected in the following cases:
 
 <CodeGroup exclude="shell:CLI, python, typescript, csharp, go, java, php, ruby">
   ```bash cURL
-  # Within 4 minutes of the last request's start (time spent generating counts
-  # against the cache's lifetime), re-send that request with max_tokens set to
-  # 0, dropping stream (a max_tokens: 0 request cannot stream). Send the same
-  # headers as the original request, including any anthropic-beta header.
+  # Drop stream, because a max_tokens: 0 request cannot stream.
+  # Send the same headers as the original request, including any anthropic-beta header.
   jq '.max_tokens = 0 | del(.stream)' last_request.json | \
     curl https://api.anthropic.com/v1/messages \
       -H "x-api-key: $ANTHROPIC_API_KEY" \

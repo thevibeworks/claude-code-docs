@@ -11,7 +11,7 @@ Claude Desktop on third-party (3P) keeps conversations, settings, and credential
 User accounts vary by deployment:
 
 * **Your cloud provider or gateway, configured from MDM, a local file, or a bootstrap server**: users need no Claude account.
-* **[Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md)**: users sign in with a Claude account to receive their settings. [Where your data goes](https://claude.com/docs/third-party/claude-desktop/admin-console.md#where-your-data-goes) lists what Anthropic stores.
+* **[Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md)**: users sign in with a Claude account to receive their settings. [Where your data goes](https://claude.com/docs/third-party/claude-desktop/admin-console.md#where-your-data-goes) lists the main kinds of data and whether Anthropic stores each one.
 * **[Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md)**: users can sign in with Claude Console.
 * **[Claude for Government](https://claude.com/docs/government/deploy-desktop/configure.md)**: users sign in with a Claude for Government account.
 
@@ -151,6 +151,18 @@ Security reviews most often ask about the following in Chat:
 * **The advanced file analysis sandbox writes only inside the session directory.** When [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is enabled, code runs in a local sandbox. Commands in it can reach the hosts in `coworkEgressAllowedHosts`, as described under [Sandbox network access](https://claude.com/docs/third-party/claude-desktop/chat.md#sandbox-network-access). The sandbox writes only to the conversation's `outputs/` directory, and reads its `uploads/` directory, its transcript, and its saved tool results plus, for a conversation inside a project, that project's memory. For a conversation inside a project, the sandbox can also read the folders added to the project in Claude Desktop, under the conditions in [Advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis).
 
 Deleting a conversation's session state file and working directory removes all of this.
+
+## Access between Cowork sessions
+
+[Projects](https://claude.com/docs/cowork/guide/projects.md) don't keep a user's Cowork sessions apart. In a Cowork session, Claude can list the user's other Cowork sessions and read what the user and Claude wrote in them, without asking first. Claude can't list or read archived sessions or Chat conversations this way. With [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md), conversations that start from the home screen are usually Cowork sessions.
+
+To stop Claude from listing and reading other sessions, add these tool names to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) in the [configuration source that applies on the device](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#which-configuration-source-applies-on-a-device).
+
+```json theme={null}
+["mcp__session_info__list_sessions", "mcp__session_info__read_transcript"]
+```
+
+Claude can still open live artifacts, designs, and slide decks that were made in other sessions.
 
 ## Credentials
 
@@ -420,7 +432,7 @@ Before you start, check that both devices meet the [requirements](#requirements-
 
 ## Removing data
 
-To fully reset a device's Claude Desktop on 3P state, delete the [application-data directory](#where-data-lives) and the `~/Claude/` user-files folder. Code session transcripts are in Claude Code's store at `~/.claude/projects/`, which Claude Code in the terminal also uses, so delete them there separately if you need to remove them. For [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#host-requirements), transcripts are in `~/.claude/projects/` and attached files in `~/.claude/uploads/` in the SSH user's home directory on the remote host. Claude Desktop also copies those transcripts to the device, into folders in `~/.claude/projects/` whose names start with `ssh-`, so delete them in both places. Sign-ins to plugin servers made in **Code** and [secret plugin settings](#credentials) entered there stay too, in [Claude Code's own credential store](https://code.claude.com/docs/en/authentication#credential-management), which Claude Code in the terminal also uses.
+To fully reset a device's Claude Desktop on 3P state, delete the [application-data directory](#where-data-lives) and the `~/Claude/` user-files folder. On macOS, also delete `~/Library/Caches/claude-hostloop-plugins/`, which holds copies of plugins. Code session transcripts are in Claude Code's store at `~/.claude/projects/`, which Claude Code in the terminal also uses, so delete them there separately if you need to remove them. For [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#host-requirements), transcripts are in `~/.claude/projects/` and attached files in `~/.claude/uploads/` in the SSH user's home directory on the remote host. Claude Desktop also copies those transcripts to the device, into folders in `~/.claude/projects/` whose names start with `ssh-`, so delete them in both places. Sign-ins to plugin servers made in **Code** and [secret plugin settings](#credentials) entered there stay too, in [Claude Code's own credential store](https://code.claude.com/docs/en/authentication#credential-management), which Claude Code in the terminal also uses.
 
 On a device that also runs standard Claude Desktop, `~/Claude/` and `~/.claude/` hold that mode's files too, so deleting them deletes those as well. See [Data shared with standard Claude Desktop](#data-shared-with-standard-claude-desktop).
 

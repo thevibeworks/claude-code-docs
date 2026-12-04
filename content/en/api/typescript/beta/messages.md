@@ -128,7 +128,7 @@ console.log(betaMessage.id);
 // This page declares each type one time, in the first method that uses it.
 
 interface MessageCreateParams {
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
   max_tokens: number; // minimum: 0
   /**
    * Input messages.
@@ -448,6 +448,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.
@@ -530,7 +534,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `StorageNotReadyError` (HTTP status 503, error code `storage_not_ready`)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
 
 - `CompactionUnavailableError` (HTTP status 529, error code `compaction_unavailable`)
 
@@ -3866,6 +3870,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.
@@ -4054,7 +4062,7 @@ interface BetaMessageBatchRequestCounts {
 }
 
 interface MessageCreateParamsNonStreaming {
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=typescript#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter.  See [models](https://platform.claude.com/docs/en/about-claude/models/overview?sdk_languages=typescript) for details. */
   max_tokens: number; // minimum: 0
   /**
    * Input messages.

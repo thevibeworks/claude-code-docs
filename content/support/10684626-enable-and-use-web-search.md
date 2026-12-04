@@ -48,6 +48,8 @@ Once this is enabled at the workspace level, any member of the organization can 
 
 You can disable the feature at any time by clicking “Web search” again.
 
+On Claude for iOS, turn web search on or off in **Settings > Capabilities**. On Claude for Android, tap “+” (then “More” if you don't see it) and tap “Web search.”
+
 ## How web search works
 
 When you ask about topics that benefit from current information, Claude invokes a search tool to inform and ground its generated responses with content from the live web. Every response includes citations, so you can easily verify sources yourself.

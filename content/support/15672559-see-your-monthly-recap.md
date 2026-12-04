@@ -10,11 +10,11 @@ The monthly recap is available to users with Free, Pro, Max, and Ultra plans on 
 
 2. Go to **Settings > Wellbeing** and, under **Reflect**, select "View" (or go to **Settings > Reflect** in the older Settings layout).
 
-3. Your recap loads for the past month. Click the “Past month” dropdown at the top and select another option to load your recap for a different range (past 3 months, past 6 months, past year). Each range ends with the last full month. If you had no activity last month, "Past month" shows this month so far.
+3. Your recap loads for the past month. Click the month dropdown at the top (for example, "November") and select another option to load your recap for a different range (past 3 months, past 6 months, past year). Each range ends with the last full month. If you had no activity last month, it shows this month so far.
 
 4. You can click the refresh icon next to the dropdown to regenerate the recap for the current range. Your recap is saved, so you normally see the same recap for a period on all your devices.
 
-On iOS or Android: tap the menu button at the top left, tap your picture or initials at the bottom of the menu to open Settings, then tap "Reflect."
+On iOS or Android: tap the menu button at the top left, tap your picture or initials at the bottom of the menu to open Settings, then tap "Wellbeing" and "Reflect." If you don't see Wellbeing, tap "Reflect."
 
 **Note:** This feature is rolling out gradually. If you don’t see it yet, check back later.
 
@@ -68,7 +68,7 @@ On iOS and Android, and in the older Settings layout on the web: a shortcut to y
 
 ### At the bottom of the page
 
-Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflections." The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu.
+Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflections." The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu.
 
 ---
 
@@ -76,7 +76,7 @@ Two thumbs to rate the recap, the sentence on memory, and "Delete stored reflect
 
 Claude builds your recap from your recent chats, your Claude Code sessions, and Cowork tasks in the cloud. A line on the page says which of these your recap used. For example, "Based on your Claude chats, cloud Claude Code sessions, and cloud Cowork tasks, not sessions or tasks that run only on your computer."
 
-Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings. The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu.
+Your recap only appears when memory is on. If you turn memory off, the recap is hidden. Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page. The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu.
 
 Your chats on all your devices are included.
 
@@ -124,7 +124,7 @@ Your recaps are stored until you delete them, a chat or session they used is del
 ​
 A new recap can also replace or remove the one for the same months. In some cases, a recap can stay stored for longer. Recaps of earlier months can be found in your data export until we delete them. To delete them, select "Delete stored reflections," or delete an underlying chat or session, or your account.
 
-To remove them, open your recap, and select "Delete stored reflections," the last thing on the page, then select "Delete." The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu. This removes the stored recaps of the account you're using, for all periods, on all your devices, and can't be undone. In some cases, a recap can stay stored for longer. Learn more about **[our data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+To remove them, open your recap, and select "Delete stored reflections," the last thing on the page, then select "Delete." The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu. This removes the stored recaps of the account you're using, for all periods, on all your devices, and can't be undone. In some cases, a recap can stay stored for longer. Learn more about **[our data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
 Your chats aren't deleted. Ratings and notes that you sent as feedback, and the record of the time you have Claude open, stay. Your goals also stay. With memory on, a new recap may be generated the next time you open the page.
 
@@ -136,7 +136,7 @@ Your recap is available by default for eligible accounts where memory is on.
 
 You can disable it by turning **Generate memory from chats** off in **Settings > Your Claude** (or Settings > Memory in the older Settings layout). There is no dedicated toggle for the recap, so if the memory setting is on, the recap will also be enabled. Even with memory enabled, your recap is only generated when you open it (**Settings > Wellbeing**, then "View" under **Reflect**, or the **Settings > Reflect** page in the older Settings layout); if you don't open it, Claude won't create a recap for you.
 
-Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page or, if you don’t see it there, in your memory settings. The delete button may be at the top of the Reflect page, as a trash can icon or in the three-dots menu.
+Turning memory off hides your stored recaps, and doesn't delete them. To remove them, use "Delete stored reflections" on the Reflect page. The delete button may be at the top of the Reflect page, as a button, a trash can icon, or in the three-dots menu.
 
 Turning the recap off doesn't affect your chat history or any break reminders or quiet hours you've already set in **Settings > Wellbeing** (or **Settings > Time and focus** in the older Settings layout). We still record the time you have Claude open.
 
@@ -152,7 +152,7 @@ Viewing your recap doesn’t count toward your usage limits. If you start a conv
 
 Check that you're on a Free, Pro, Max, or Ultra plan. The recap isn't available on Team or Enterprise plans.
 ​
-On iOS and Android, update the app to its newest version. The monthly recap isn't on every account yet, so accounts on the same plan may not all see it. On the web and Claude Desktop, in the updated Settings layout, your recap is under **Settings > Wellbeing**.
+On iOS and Android, update the app to its newest version. The monthly recap isn't on every account yet, so accounts on the same plan may not all see it. In the updated Settings layout, your recap is under **Settings > Wellbeing**.
 
 ### Why does a percentage or stat look off?
 

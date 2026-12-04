@@ -6,17 +6,13 @@
 
 > Claude Tag terms defined in one place, including agent identity, bundle, connector, personal connector, scope, Agent Proxy, routine, and session.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 ## Agent identity
 
 The service accounts Claude acts with: the Claude app in Slack, the Claude GitHub App on code, and the credentials an admin provisions for every other tool. See [How agent identity works](https://claude.com/docs/claude-tag/concepts/agent-identity.md).
 
 ## Agent Proxy
 
-The network layer that injects credentials into Claude's outbound requests. The model and the sandbox are not given the key; Agent Proxy adds the credential at the network boundary when a request matches the rules an admin set. See [How agent identity works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
+The network layer that injects credentials into Claude's outbound requests. Agent Proxy adds the credential at the network boundary, outside the sandbox, when a request matches the rules an admin set. See [How agent identity works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
 
 ## Bundle
 

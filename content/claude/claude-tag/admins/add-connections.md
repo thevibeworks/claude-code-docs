@@ -6,10 +6,6 @@
 
 > Add connectors so Claude Tag acts in your tools with its own credentials. Covers service accounts, bundles, allowed websites, domain entries, and plugins.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 > [!TIP]
 >
 > Claude starts delivering work before you connect anything. On Slack content alone, it can [catch a team up on a channel or thread](https://claude.com/docs/claude-tag/users/use-cases/catch-up.md), [triage a request channel](https://claude.com/docs/claude-tag/users/use-cases/triage-requests.md), [turn a discussion into a doc](https://claude.com/docs/claude-tag/users/use-cases/create-artifacts.md), and [track a project from channel history](https://claude.com/docs/claude-tag/users/use-cases/track-projects.md).
@@ -57,7 +53,7 @@ A dedicated account keeps the agent's activity separately auditable in each tool
 If the person who administers a service isn't you, [send them a setup link](#send-a-setup-link-to-another-admin), or send them this:
 
 ```text wrap theme={null}
-Please create a service account in [service] for our Claude agent, scoped to [read-only / the specific project], and send me the credential through [your secrets channel]. It will be used by an org-managed agent, with the credential injected at a network proxy; the agent itself never holds the key. Details: https://claude.com/docs/claude-tag/admins/add-connections
+Please create a service account in [service] for our Claude agent, scoped to [read-only / the specific project], and send me the credential through [your secrets channel]. It will be used by an org-managed agent, with the credential injected at a network proxy outside the agent's sandbox. Details: https://claude.com/docs/claude-tag/admins/add-connections
 ```
 
 ### Limit access to specific resources
@@ -261,7 +257,7 @@ For a custom connector, choose the **Credential type** that matches how the serv
 
 For GitHub repositories, use the Claude GitHub App at [Configure GitHub access](https://claude.com/docs/claude-tag/admins/configure-github.md) rather than a credential from this table.
 
-Credentials are injected at the network boundary by Agent Proxy; the model and the sandbox are not given the key. A request to a host you haven't allowed is blocked, not sent. See [how Agent Proxy works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
+Credentials are injected at the network boundary by Agent Proxy, outside the sandbox. A request to a host you haven't allowed is blocked, not sent. See [how Agent Proxy works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
 
 You can also add connectors from a channel's [Configure page](https://claude.com/docs/claude-tag/users/good-habits.md#configure-claude-for-a-channel). The option to add one appears there only for people who can manage Claude's setup for that channel or for the whole organization. [Channel managers](https://claude.com/docs/claude-tag/admins/restrict-access.md#delegate-channel-setup-to-channel-managers) can manage setup for their assigned channels. Other channel members see the channel's connectors on the Configure page but can't add one.
 
@@ -368,4 +364,4 @@ Anthropic's **Security Guidance** [plugin](https://code.claude.com/docs/en/plugi
 
 * [Set a spend limit](https://claude.com/docs/claude-tag/admins/set-spend-limit.md): fund usage so the connectors you just added can run
 * [Configure GitHub access](https://claude.com/docs/claude-tag/admins/configure-github.md): repository access, managed through the Claude GitHub App
-* [How agent identity works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy): how the credentials you just added reach Claude without entering its sandbox
+* [How agent identity works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy): how Agent Proxy attaches the credentials you just added

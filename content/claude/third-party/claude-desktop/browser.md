@@ -79,4 +79,6 @@ Once the switch is on, **Browser site permissions** appears below it. Click the 
 
 ## Site safety check
 
-Claude in Chrome and the built-in browser both check public website addresses against Anthropic's site safety list. Anthropic retains basic Claude in Chrome safety check logs, containing the user's account ID, IP address, timestamp of the request, and their OS/Chrome version. No URL, page content, prompt content, or anything else about the request is stored. For the built-in browser, the account ID is empty unless your organization uses the Enterprise Admin Console, because only a console-managed app sends the check as a signed-in user.
+Claude in Chrome and the built-in browser both check public website addresses against Anthropic's site safety list. Anthropic retains basic Claude in Chrome safety check logs, containing the user's account ID, IP address, timestamp of the request, and their OS/Chrome version. These logs contain no URL, page content, or prompt content. For the built-in browser, the account ID is empty unless your organization uses the Enterprise Admin Console, because only a console-managed app sends the check as a signed-in user.
+
+When a checked site is on Anthropic's site safety list, Anthropic also records the site's host name, its category on the list, whether the check was sent as a signed-in user, and the time. That record contains no account ID, organization ID, or IP address.

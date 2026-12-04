@@ -30,8 +30,6 @@ Each kind of deployment stores and delivers the configuration differently.
 >
 > Most settings are easier to configure in the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md) (**Developer → Configure Third-Party Inference…**), which validates values, shows per-provider requirements, and exports directly to `.mobileconfig` or `.reg`. To write an MDM profile, registry policy, or bootstrap response yourself, start with [Where Claude Desktop reads configuration on a device](#where-claude-desktop-reads-configuration-on-a-device).
 
-On the device, Claude Desktop reads its configuration from OS-native managed preferences (a `.mobileconfig` profile on macOS, registry policy on Windows, or a root-owned JSON file on Linux) or from the local configuration file that the in-app configuration window writes. Either source can instead carry the bootstrap keys for a bootstrap server that you host.
-
 ### Where Claude Desktop reads configuration on a device
 
 Claude Desktop reads a managed location and a local location on each platform.

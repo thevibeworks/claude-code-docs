@@ -311,7 +311,7 @@ When `status` (csharp, go: `Status`) reaches `completed`, the `memory_store` ent
 
 <CodeGroup>
   ```bash cURL
-  # $output_store_id is the memory_store_id of the completed dream's memory_store output
+  # Retrieve the completed dream, then set output_store_id to the memory_store_id in its outputs
   curl -s https://api.anthropic.com/v1/sessions \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -327,7 +327,7 @@ When `status` (csharp, go: `Status`) reaches `completed`, the `memory_store` ent
   ```
 
   ```bash CLI
-  # $output_store_id is the memory_store_id of the completed dream's memory_store output
+  # Retrieve the completed dream, then set output_store_id to the memory_store_id in its outputs
   ant beta:sessions create <<YAML
   agent: $agent_id
   environment_id: $environment_id

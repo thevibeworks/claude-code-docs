@@ -1907,7 +1907,7 @@ require "anthropic"
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
 beta_managed_agents_agent = anthropic.beta.agents.create(
-  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5},
   name: "My First Agent"
 )
 

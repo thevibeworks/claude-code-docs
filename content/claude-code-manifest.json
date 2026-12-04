@@ -6,25 +6,25 @@
     "url": "https://github.com/anthropics/claude-code/issues"
   },
   "dist": {
-    "shasum": "ff9da3e6ecb2362bb35ed1f0d22ff7281c63d87b",
-    "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.336.tgz",
+    "shasum": "477a8d131198a23b3a48afb2dd0a2d976dd9e044",
+    "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.337.tgz",
     "fileCount": 7,
-    "integrity": "sha512-Rx+r3Y1yiSDoJsmskktMZux6jWI6rSpCMfy1XF6090EgGFJAR/hREG7bA3nxgxjKiWhlxrLGZ1G7/SQgjrT+6Q==",
+    "integrity": "sha512-JuH7xI6IzMtpOGblBFQMN9kAWw9WHT5HV8qkg2ITNAjV/57NdLyGASQAfm01lNDl5tnRcP1DHnB+m+sVmQ4GCw==",
     "signatures": [
       {
-        "sig": "MEUCIAjuMBEV6bVKJmqtqO5S+Gm8NS/AWpWTOKMK1HgOIMXuAiEAv33voP0Q8+YgHcYWBkE9u1NtzZ48ZNM0fBQDSJDvp9s=",
+        "sig": "MEUCIDPdXbiD8R9cUNPABDXyIH59yEwgOer+0e2P1vVkVrYyAiEA4mSajxIkSeh6McWETd/sqn/cw5Gwrn02fgRU+QCFO/A=",
         "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
       },
       {
-        "sig": "MEQCIFI/LPcvAS8Xbw9YvMA40nFid+m/J7W5r4vOwuw6h0ozAiBOIgBQajCzXVEeWcbgapvErARmKThKYIkrNiDIRqFggg==",
+        "sig": "MEUCIQCE0xSYN15/afHMx6GdxNkUFEuj5CgdfKksWiDWDJiakwIgSxQ0OLu8FqU8t+lhpMzLuwdGxwvgqkeKAnoXiPJoFIA=",
         "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
       }
     ],
-    "unpackedSize": 210916
+    "unpackedSize": 210948
   },
   "name": "@anthropic-ai/claude-code",
   "type": "module",
-  "_from": "file:staged-npm/anthropic-ai-claude-code-2.1.336.tgz",
+  "_from": "file:staged-npm/anthropic-ai-claude-code-2.1.337.tgz",
   "author": {
     "name": "Anthropic",
     "email": "support@anthropic.com"
@@ -46,8 +46,8 @@
     }
   },
   "homepage": "https://github.com/anthropics/claude-code",
-  "_resolved": "/home/runner/work/apps/apps/staged-npm/anthropic-ai-claude-code-2.1.336.tgz",
-  "_integrity": "sha512-Rx+r3Y1yiSDoJsmskktMZux6jWI6rSpCMfy1XF6090EgGFJAR/hREG7bA3nxgxjKiWhlxrLGZ1G7/SQgjrT+6Q==",
+  "_resolved": "/home/runner/work/apps/apps/staged-npm/anthropic-ai-claude-code-2.1.337.tgz",
+  "_integrity": "sha512-JuH7xI6IzMtpOGblBFQMN9kAWw9WHT5HV8qkg2ITNAjV/57NdLyGASQAfm01lNDl5tnRcP1DHnB+m+sVmQ4GCw==",
   "_npmVersion": "11.19.1",
   "description": "Use Claude, Anthropic's AI assistant, right from your terminal. Claude can understand your codebase, edit files, run terminal commands, and handle entire workflows for you.",
   "directories": {},
@@ -118,19 +118,19 @@
   "_hasShrinkwrap": false,
   "readmeFilename": "README.md",
   "optionalDependencies": {
-    "@anthropic-ai/claude-code-linux-x64": "2.1.336",
-    "@anthropic-ai/claude-code-win32-x64": "2.1.336",
-    "@anthropic-ai/claude-code-darwin-x64": "2.1.336",
-    "@anthropic-ai/claude-code-linux-arm64": "2.1.336",
-    "@anthropic-ai/claude-code-win32-arm64": "2.1.336",
-    "@anthropic-ai/claude-code-darwin-arm64": "2.1.336",
-    "@anthropic-ai/claude-code-linux-x64-musl": "2.1.336",
-    "@anthropic-ai/claude-code-linux-arm64-musl": "2.1.336"
+    "@anthropic-ai/claude-code-linux-x64": "2.1.337",
+    "@anthropic-ai/claude-code-win32-x64": "2.1.337",
+    "@anthropic-ai/claude-code-darwin-x64": "2.1.337",
+    "@anthropic-ai/claude-code-linux-arm64": "2.1.337",
+    "@anthropic-ai/claude-code-win32-arm64": "2.1.337",
+    "@anthropic-ai/claude-code-darwin-arm64": "2.1.337",
+    "@anthropic-ai/claude-code-linux-x64-musl": "2.1.337",
+    "@anthropic-ai/claude-code-linux-arm64-musl": "2.1.337"
   },
   "_npmOperationalInternal": {
-    "tmp": "tmp/claude-code_2.1.336_1796321365968_0.9082668997983288",
+    "tmp": "tmp/claude-code_2.1.337_1796404204653_0.7528088346829622",
     "host": "s3://npm-registry-packages-npm-production"
   },
-  "_id": "@anthropic-ai/claude-code@2.1.336",
-  "version": "2.1.336"
+  "_id": "@anthropic-ai/claude-code@2.1.337",
+  "version": "2.1.337"
 }

@@ -224,7 +224,9 @@ func main() {
 	client := anthropic.NewClient(
 		option.WithAPIKey("my-anthropic-api-key"),
 	)
-	betaTunnel, err := client.Beta.Tunnels.New(context.TODO(), anthropic.BetaTunnelNewParams{})
+	betaTunnel, err := client.Beta.Tunnels.New(context.TODO(), anthropic.BetaTunnelNewParams{
+		DisplayName: anthropic.String("Internal MCP servers"),
+	})
 	if err != nil {
 		panic(err.Error())
 	}

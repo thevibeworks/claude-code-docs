@@ -45,7 +45,7 @@ If you block an MCP server that the developer added and that's already running, 
 
 ## Claude Code settings as JSON
 
-The JSON on the **Claude Code** page has the same format as `managed-settings.json`, but Claude Code applies only a fixed list of its settings. Apart from `hooks` and `statusLine`, which [run commands](#settings-that-run-commands), no setting in the JSON can run a command or grant a permission. Allow rules and the default permission mode in the JSON don't apply. No setting in the JSON can sign in, choose a provider, or choose a model. To enter the JSON, see [Add Claude Code settings as JSON](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#add-claude-code-settings-as-json).
+The JSON on the **Claude Code** page has the same format as `managed-settings.json`, but Claude Code applies only a fixed list of its settings. For what the JSON can't do, and how to enter it, see [Add Claude Code settings as JSON](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#add-claude-code-settings-as-json).
 
 ### Settings that Claude Code applies
 

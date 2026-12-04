@@ -299,7 +299,7 @@ A `page` cursor is opaque and encodes the `order` of the request that produced i
 
   ```bash CLI
   # --format raw returns one page envelope with its prev_page and next_page
-  # cursors; the default output auto-paginates and emits only the sessions.
+  # cursors. The default output auto-paginates and emits only the sessions.
   ant beta:sessions list --agent-id "$AGENT_ID" --limit 1 --format raw
   # Pass next_page back as --page to fetch the next page, or prev_page to go back.
   ```

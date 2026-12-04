@@ -50,7 +50,7 @@ After you install a plugin, it's recorded on your account for the organization y
 
 * **Chat on the web, desktop, and mobile**: its skills, commands, and connectors are available in your conversations
 * **Cowork**: its skills, commands, agents, and connectors load into your tasks the next time you start one
-* **Claude Code**: it downloads as a synced plugin the next time you start a session signed in to the same account. Run `/reload-plugins` in that session to load it, or start Claude Code again. Plugins you install from the Claude Code command line stay on that machine and aren't added to your claude.ai account
+* **Claude Code**: it downloads as a synced plugin the next time you start a session signed in to the same account. Run `/reload-plugins` in that session to load it, or start Claude Code again. Plugins you install from the Claude Code command line aren't added to your claude.ai account
 
 ### Bundled connectors
 
@@ -111,7 +111,7 @@ A plugin can contain skills, commands, MCP connectors, and agents. Chat, Cowork,
 
 After you install a plugin, you can turn it off, remove it, disconnect its connectors, or update it from **Customize > Plugins**. Plugins that other people share with you are listed there too.
 
-* **Turn off a plugin**: open the plugin and turn off its toggle, which is labeled **Disable plugin**. Turn the toggle on again to enable the plugin
+* **Turn off a plugin**: open the plugin and turn off its toggle. If its page has no toggle, turn the plugin off from its menu. On a page with no toggle, a plugin you added yourself from a marketplace or the directory can't be turned off from its menu. Remove it instead, and [add it again](#find-and-add-a-plugin) when you want it back. To turn a plugin back on, open it and turn it on again
 * **Remove a plugin**: remove it from your account from its menu:
   1. Open the plugin.
   2. Open its menu.
@@ -132,7 +132,12 @@ On Team and Enterprise plans, a plugin's page shows how much your organization u
 
 Where a plugin's page has a **Skills** tab, that tab also shows runs in the last 30 days for each skill.
 
-A plugin you made or that someone shared with you shows the organization figures only when a published copy of it is live in your organization. [Publish a plugin to your organization](https://claude.com/docs/plugins/share.md#publish-a-plugin-to-your-organization) covers publishing.
+Plugins you made and plugins shared with you show the organization figures differently:
+
+* **A plugin you made**: its page shows the figures for its published copy when that copy is live in your organization
+* **A plugin someone shared with you**: its page doesn't show them
+
+[Publish a plugin to your organization](https://claude.com/docs/plugins/share.md#publish-a-plugin-to-your-organization) covers publishing.
 
 ## Create your own plugin
 

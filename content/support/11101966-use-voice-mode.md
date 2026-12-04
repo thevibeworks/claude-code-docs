@@ -74,9 +74,7 @@ To change the voice later:
 
 - **On the web and desktop:** Go to **Settings > Capabilities** and scroll down to **Voice settings**. If **Voice** isn't there, go to **Settings > General** instead. Select your preferred voice from the options. You’ll hear a preview when you click each option; click it again to stop the preview.
 
-- **On mobile:** Click the settings button in the bottom left corner while chatting with Claude in voice mode, then tap your preferred voice and pace:
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2042352063/25eca25bcfd573ecab30dd53158c/074454a6-fa5a-4c49-8b19-02d434b4ca50)
+- **On mobile:** While in voice mode, tap the gear in the top right corner (on iPhone, it's at the bottom left in some chats). Then choose your preferred voice and speed.
 
 ## Choose a model
 

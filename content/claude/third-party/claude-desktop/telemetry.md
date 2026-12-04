@@ -321,7 +321,7 @@ After a local Code session loses its connection to the model inference host, Cla
 | `api.anthropic.com` | Update feed (releases.claude.com when updateViaUpdatesHost is set) |
 | `downloads.claude.ai` | Update binaries |
 
-With [`updateViaUpdatesHost`](https://claude.com/docs/third-party/claude-desktop/configuration#updateviaupdateshost) set to `true`, the app reads the update feed from `releases.claude.com` instead of `claude.ai` and `api.anthropic.com`, so those two hosts are no longer needed for updates. Update binaries still come from `downloads.claude.ai`.
+With [`updateViaUpdatesHost`](https://claude.com/docs/third-party/claude-desktop/configuration#updateviaupdateshost) set to `true`, the app reads the update feed from `releases.claude.com` instead of `api.anthropic.com`, so updates no longer need `api.anthropic.com`. Update binaries still come from `downloads.claude.ai`.
 
 ### Essential telemetry (`disableEssentialTelemetry: false`)
 
@@ -379,6 +379,18 @@ Claude Desktop 18.19841.0 and later send the app's crash and error reports to `c
 | `releases.claude.com` | The [built-in browser](https://claude.com/docs/third-party/claude-desktop/browser.md) is turned on (`builtinBrowserEnabled` set to `true`), for its [site safety check](https://claude.com/docs/third-party/claude-desktop/browser.md#site-safety-check) |
 | `downloads.claude.ai` | [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) are enabled (`sshHostAllowlist` set). See [Host requirements](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#host-requirements) for what devices and hosts download, and for the offline installer |
 
+### Updates inside the Cowork virtual machine
+
+The virtual machine that runs Cowork's shell commands checks these hosts for security updates to its own operating system, about once a day while the virtual machine is running.
+
+| Host | Port | Used for |
+| - | - | - |
+| `archive.ubuntu.com`, `security.ubuntu.com` | HTTP, port 80 | Ubuntu updates on x64 devices |
+| `ports.ubuntu.com` | HTTP, port 80 | Ubuntu updates on Arm devices, including Macs with Apple silicon |
+| `deb.nodesource.com` | HTTPS, port 443 | The Node.js package list |
+
+These requests connect directly from the device. They don't use your [proxy](https://claude.com/docs/third-party/claude-desktop/network-proxy.md#traffic-that-bypasses-the-app-proxy), and `coworkEgressAllowedHosts` doesn't limit them. If your firewall blocks the hosts, Cowork keeps working, and the virtual machine's operating system gets updates only when a Claude Desktop update brings a new version of the virtual machine.
+
 ## Disabling all Anthropic-bound connections
 
 Each connection in the following table has a managed-configuration key that turns it off, except `apt` updates on Linux, which you turn off on the device.
@@ -410,4 +422,4 @@ See the [Locked down profile](https://claude.com/docs/third-party/claude-desktop
 
 ## Proxy support
 
-Claude Desktop and the Claude Code engine it runs follow the operating system's proxy settings by default, including PAC files, and on macOS and Windows so does the Cowork sandbox. You can also pin a specific proxy for all three from managed configuration. See [Network proxy](https://claude.com/docs/third-party/claude-desktop/network-proxy.md) for the default behavior, the pinned-proxy keys, the traffic that bypasses the proxy, and [TLS-intercepting proxies](https://claude.com/docs/third-party/claude-desktop/network-proxy.md#tls-intercepting-proxies).
+Claude Desktop and the Claude Code engine it runs follow the operating system's proxy settings by default, including PAC files, and on macOS and Windows so does Cowork's sandboxed shell. You can also pin a specific proxy from managed configuration for the app, the engine, and (on macOS and Windows) the shell. See [Network proxy](https://claude.com/docs/third-party/claude-desktop/network-proxy.md) for the default behavior, the pinned-proxy keys, the traffic that bypasses the proxy, and [TLS-intercepting proxies](https://claude.com/docs/third-party/claude-desktop/network-proxy.md#tls-intercepting-proxies).

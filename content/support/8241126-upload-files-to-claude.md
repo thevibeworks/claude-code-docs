@@ -60,6 +60,8 @@ You can upload files to Claude in several ways:
 
 On Claude for iOS, tap “+” and choose “Camera,” “Photos,” or “Files” (“Add files” in some versions).
 
+On Claude for Android, tap “+” and choose “Camera,” “Photos,” or “Files.”
+
 Files can be uploaded to individual chats or uploaded to a project's **Files** section for persistent reference across conversations.
 
 ---

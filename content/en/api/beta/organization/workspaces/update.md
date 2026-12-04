@@ -459,6 +459,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The Workspace has reached its limit of 100 different External Storage resources attached over its lifetime. Detached storage counts toward the limit until it is deleted.
 
+- `storage_capacity_reached` (HTTP status 400)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
 - `storage_not_attachable` (HTTP status 400)
 
   This External Storage can't be attached to the setting named in `field`. The error's `message` says why.

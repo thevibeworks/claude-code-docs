@@ -38,7 +38,7 @@ The check is enforced against the **resolved** path, so symlinks and `..` traver
 
 > [!NOTE]
 >
-> The allowlist controls what users can **attach**. Within an attached read/write folder, the agent can read and write every file the user's OS account can reach. Data outside the allowed roots can't be attached in Cowork. In Code sessions, Claude's file tools can't open it, apart from [plugin files](https://claude.com/docs/third-party/claude-desktop/code.md#plugin-files-under-allowedworkspacefolders) and, in a local session, Claude Code's own plan files.
+> The allowlist controls what users can **attach**. In a Cowork session, Claude can also read the listed folders without the user attaching them. In [**Auto**](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled) mode, Claude can also change files there, unless the entry's `mode` is `ro`. The allowlist doesn't limit [local MCP servers](https://claude.com/docs/third-party/claude-desktop/extensions.md#user-extensions), which run as the user. Within an attached read/write folder, the agent can read and write every file the user's OS account can reach. Data outside the allowed roots can't be attached in Cowork. In Code sessions, Claude's file tools can't open it, apart from [plugin files](https://claude.com/docs/third-party/claude-desktop/code.md#plugin-files-under-allowedworkspacefolders) and, in a local session, Claude Code's own plan files.
 >
 > A Code session's shell commands are confined only by the sandbox described under [Code](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy). Where it applies, they can change files only inside the roots and temporary locations but can still read outside them, except the locations that [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) hides if you set it. Where it does not apply (Windows devices, hosts without the sandbox dependencies), the allowlist does not confine them. There, `blockReadsOutsideWorkingDirectories` can only ask the user to approve shell commands that Claude Code recognizes as reading outside the working directories, or whose command lines it can't analyze.
 >
@@ -61,7 +61,7 @@ The sandbox can stay running between sessions. A drive the user maps while the s
 >
 > Have users work in a folder on the computer's `C:` drive and copy the results to the network folder themselves. To keep users from attaching any network folder, list only local folders in [`allowedWorkspaceFolders`](#workspace-folder-allowlist).
 >
-> If a file goes missing during a Cowork session, look in the same folder for a file whose name starts with a dot and ends in `.tmp`. That file can hold the missing file's earlier contents, and the user can rename it to the original name to restore them. Some file servers hide files whose names start with a dot, so if no such file shows, turn on **Hidden items** under **View** in File Explorer.
+> If a file goes missing during a Cowork session, look in the same folder for a new file with an unfamiliar name. If no such file shows, turn on **Hidden items** under **View** in File Explorer. The file can hold the missing file's latest contents, and the user can copy it to the original name.
 
 The agent cannot attach a network-drive path on its own; only the user can, through the folder picker. This is a security boundary.
 

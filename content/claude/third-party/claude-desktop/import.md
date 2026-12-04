@@ -37,31 +37,19 @@ Use the [import wizard](#open-the-import-wizard) for your claude.ai conversation
 
 ### If the automatic copy ran on an earlier version
 
-If the copy ran on a Claude Desktop version before 5.1231.0, set up these items yourself:
+If the copy ran on a Claude Desktop version before 5.11492.0, it left out some items or brought them differently. An update doesn't change what already arrived. Check these items:
 
-* **Project descriptions**: enter them again on each project's page
-* **Folders connected to Cowork sessions**: connect them again
-* **Project folders outside the default location**: [add the original folder again](#add-the-original-folder-to-a-copied-project)
-
-The first time the app starts on 5.1231.0 or later, it brings these items:
-
-* **Sidebar pins of your projects and custom groups of your sessions**
-* **Earlier versions of your live artifacts**, if the automatic copy is still on
-* **Your projects, scheduled tasks, and instructions**, if you had no earlier sessions and the automatic copy is still on. Before 5.1231.0, the app copies nothing for someone with no sessions. Projects and scheduled tasks that you made again under the new configuration appear twice. Archive the projects, and delete the scheduled tasks, that you don't need.
-
-Versions from 5.1231.0 bring most kinds of items in the [list above](#automatic-import-of-earlier-third-party-sessions). If the copy ran on a Claude Desktop version before 5.11492.0, these items arrived differently from that list, and an update doesn't change what already arrived:
-
-* **History of scheduled tasks**: a task's earlier runs are listed only as ordinary sessions
-* **Permission mode of scheduled tasks**: every task waits for your approvals until you set the mode again
+* **Items that never arrived**: the first time the app starts on 5.1231.0 or later, it brings the sidebar pins of your projects and custom groups of your sessions. If the automatic copy is still on, the app also brings earlier versions of your live artifacts and, if you had no earlier sessions, your projects, scheduled tasks, and instructions.
+* **Project descriptions**: if a description is missing, enter it again on the project's page
+* **Folders**: if a Cowork session's folder isn't connected, connect it again. If a project's folder is empty, [add the original folder again](#add-the-original-folder-to-a-copied-project).
+* **Projects and scheduled tasks that appear twice**: archive the projects, and delete the scheduled tasks, that you don't need
+* **Permission mode of scheduled tasks**: set the mode again. Until you do, every task waits for your approvals.
 * **Files you attached to sessions**: attach them again
-* **First message in a copied session**: the app asks you to confirm once in each session
-* **Imported data**: the copy left out what you had imported from a Claude Desktop export or a folder. After an update to 5.11492.0 or later, the app brings the projects and scheduled tasks of an export that you imported with **Import as my own**, if the automatic copy is still on. The tasks arrive turned off. Archive any project that then appears twice, and use [step 2 of the import wizard](#step-2-local-cowork-and-code-sessions) for sessions that are still missing.
+* **Data that you had imported from a Claude Desktop export or a folder**: if the automatic copy is still on, Claude Desktop 5.11492.0 or later brings the projects and scheduled tasks of an export that you imported with **Import as my own**. The tasks arrive turned off, so turn on the tasks you want. For sessions that are still missing, use [step 2 of the import wizard](#step-2-local-cowork-and-code-sessions).
 
 ### Add the original folder to a copied project
 
 If a copied project's folder shows **Empty folder** when you expand it under **Context** on the project's page, the copy didn't keep the original folder. The original folder and its files stay where they were. Add the original folder once for each of these projects.
-
-Before Claude Desktop 5.1231.0, this happens to every project whose folder isn't directly inside the **Projects** folder of your Cowork files folder. Your Cowork files folder is `~/Claude` by default. To check, go to **Settings > Cowork** and read the path under **Cowork files**.
 
 **1. Open the project**
 
@@ -349,7 +337,7 @@ If the message comes back, ask your administrator to follow [Cowork workspace or
 
 ### Import failed with a code under the message
 
-When an import fails and the wizard has no specific message for the cause, it shows a code, such as `IMPORTER_EXIT`, with **Import failed**, **Your claude.ai export didn’t import**, or **Couldn’t import this export**. If you can import only by signing in, the message asks you to sign in and fetch the export again. On Claude Desktop versions before 4.23118.0, the wizard shows no code, and if you can choose a file, it shows [That doesn’t look like a claude.ai export](#that-doesn%E2%80%99t-look-like-a-claude-ai-export) for these failures.
+When an import fails and the wizard has no specific message for the cause, it shows a code, such as `IMPORTER_EXIT`, with **Import failed**, **Your claude.ai export didn’t import**, or **Couldn’t import this export**. If you can import only by signing in, the message asks you to sign in and fetch the export again.
 
 Your claude.ai export can still be valid. If you import with **Choose file…**, use each `.zip` file as you downloaded it, not renamed or compressed again. On Windows, keep each file's full path under 260 characters, for example by moving it to your Downloads folder.
 
@@ -361,23 +349,11 @@ If the import still fails, go to **Help > Troubleshooting > Generate Diagnostic 
 
 Choose the `.zip` file of your [claude.ai export](#step-1-claude-ai-chats-and-projects) as you downloaded it. If the export came as more than one `.zip` file, choose all of them together.
 
-On Claude Desktop versions before 4.23118.0, the message can also appear after you click **Import** on the **Review** step. Your claude.ai export can still be valid. Close the wizard, send any message in a new conversation or task, and wait for the reply, so the import can run on the current version of the Claude CLI binary. Closing the wizard deletes an export that you fetched by signing in, so fetch it again. Then follow the steps in [Import failed with a code under the message](#import-failed-with-a-code-under-the-message). These versions show no code.
+On Claude Desktop versions before 4.23118.0, the message can also appear after you click **Import** on the **Review** step, and your claude.ai export can still be valid. Close the wizard, send any message in a new conversation or task, and wait for the reply, so that the app downloads the current Claude CLI binary. Then import the export again. If you got the export by signing in, fetch it again first, because closing the wizard deletes it.
 
 ### Importing a claude.ai export needs a newer version of this app
 
-On Claude Desktop versions before 4.23118.0, the wizard shows this message, under **Update Claude to import from claude.ai**, when this computer has only an earlier version of the Claude CLI binary that can't import a claude.ai export. You don't need to update or reinstall Claude Desktop. To download the current version of the binary, follow these steps:
-
-**1. Start a new conversation or task**
-
-Close the wizard. Send any message in a new conversation or task, not in an existing one.
-
-**2. Wait for Claude's reply**
-
-The reply can be slow while Claude Desktop downloads the binary.
-
-**3. Open the import wizard again**
-
-Go to **Settings > Import & export** and click **Import…** to open the wizard. The **Chats** step shows its import options in place of the message.
+Only Claude Desktop versions before 4.23118.0 show this message, and you don't need to update or reinstall the app. Close the wizard, send any message in a new conversation or task, and wait for Claude's reply. The reply can be slow while Claude Desktop downloads the current version of the Claude CLI binary. Then open the import wizard again.
 
 If the message is still there, ask your administrator to follow [Cowork workspace or Claude CLI fails to download](https://claude.com/docs/third-party/claude-desktop/installation.md#cowork-workspace-or-claude-cli-fails-to-download) and to leave the earlier version of the binary in place, because your conversations run on it until the download succeeds.
 
@@ -395,11 +371,11 @@ If a [move to another device](#move-your-data-to-another-device) goes wrong, fin
 * **That export was made in another organization. Choose an export made in this organization.** Ask your administrator to check that both devices are in the same organization.
 * **Couldn’t unpack this export**, with the code `UNPACK_FOLDER_BLOCKED` under the message. Wait a moment, then choose the file again. If the message comes back, ask your administrator to [fix the `UNPACK_FOLDER_BLOCKED` error](https://claude.com/docs/third-party/claude-desktop/data-storage#fix-the-unpack_folder_blocked-error).
 * **Only your sessions were imported**, or the import's last screen shows **Memory and project files weren’t imported** or **Memory, project files, designs, and slide decks weren’t imported**. If you imported a zip file, import the same file again. On the **Review** step, click **Import** even if it shows **Nothing new to import**. Then click **Import as my own** when Claude Desktop asks. If it doesn't ask, or you can't click **Continue** on the step before **Review**, update both devices to Claude Desktop 4.23118.0 or later and export again. If you imported a folder, this is expected. [A folder doesn't bring memory or project files](#step-2-local-cowork-and-code-sessions).
-* **Chats or Cowork tasks are missing their attached files, and the export is from a version before 4.23118.0.** An export from a version before 4.23118.0 has no attached files, and a later import doesn't add files to a session that's already there. [Get the files with a new export](#get-files-that-an-earlier-export-left-out).
-* **A chat or Cowork task is missing attached files or output files that total more than 100 MB, and the export is from a version before 6.6395.0.** An export from a version before 6.6395.0 leaves out a session's attached files if they total more than 100 MB. The same limit applies separately to the session's output files. A later import doesn't add files to a session that's already there. [Get the files with a new export](#get-files-that-an-earlier-export-left-out).
+* **A chat or Cowork task is missing attached files or output files, and the export is from a version before 6.6395.0.** Those versions can leave out these files. [Get the files with a new export](#get-files-that-an-earlier-export-left-out).
 * **Chats or Cowork tasks are missing their attached files, and the new device had little free disk space.** Claude Desktop 5.11492.0 and later don't copy an attached file if free disk space would fall below 512 MB during the import. Until the import ends, the unzipped export also takes up space on the same disk. Free up disk space, then import the same file again and click **Import as my own**. The import adds a second copy of each of those sessions, with its attached files, and the first copy stays. Keep both imports under **Import history** in **Settings > Import & export**. **Remove** next to the first import deletes every session that it brought, not only the copies without files. **Remove** next to the newer import deletes the copies that have the files.
-* **A project is missing files that total more than 100 MB, and the export is from a version before 6.6395.0.** An export from a version before 6.6395.0 leaves out a project's files if they total more than 100 MB. If you merged the project into another project, a later import doesn't bring its files. The project's folder is in `~/Claude/Projects` on the old device by default. Copy it to the new device yourself. Don't let it replace a folder with the same name. Then [add the copied folder](#if-a-project-already-exists) under **Context** in the project that you merged it into. If you didn't merge the project, update the old device and export again. If a chat or Cowork task is missing files too, [delete it before you import](#get-files-that-an-earlier-export-left-out). Then one import gets the files for both. On the new device, import the new file. On the **Review** step, click **Import** even if it shows **Nothing new to import**. Then click **Import as my own**. The import adds the missing files to the project's folder. You don't need to remove the earlier import.
-* **On Windows, a project that was in a cloud drive on the old device is missing a file or folder, and the export is from a version before 6.28899.2.** This can happen if your Cowork files folder is in a cloud drive. To check, go to **Settings > Cowork** on the old device and read the path under **Cowork files**. The export can leave out an item that you moved into a new folder if the cloud drive hadn't synced that folder when you exported. The export's last screen doesn't list the item. If you merged the project into another project, a later import doesn't bring its files. Copy the item to a folder on the new device yourself. Then [add that folder](#if-a-project-already-exists) under **Context** in the project that you merged it into. If you didn't merge the project, update the old device and export again. On the new device, import the new file. On the **Review** step, click **Import** even if it shows **Nothing new to import**. Then click **Import as my own**. The import adds the missing files to the project's folder.
+* **A project is missing files or folders, and the export is from a version before 6.28899.2.** Those versions can leave out some of a project's files. What to do depends on whether you merged the project into another project:
+  * **You didn't merge the project**: update the old device and [export again](#export-your-data-from-the-old-device). If a chat or Cowork task is missing files too, [delete it on the new device before you import](#get-files-that-an-earlier-export-left-out). Then import the new file on the new device. On the **Review** step, click **Import** even if it shows **Nothing new to import**, then click **Import as my own**. The import adds the missing files to the project's folder.
+  * **You merged the project**: a later import doesn't bring its files, so copy the project's folder from the old device yourself. To find the folder, go to **Settings > Cowork** on the old device and read the path under **Cowork files**. By default, the project's folder is in the **Projects** folder there. Don't let the copy replace a folder with the same name on the new device. Then [add the copied folder](#if-a-project-already-exists) under **Context** in the project that you merged it into.
 * **A Code session that was imported before the move is missing, and the export is from a version before 7.37095.0.** An export from a version before 7.37095.0 leaves out a Code session that the [import wizard](#open-the-import-wizard) or the [automatic copy](#automatic-import-of-earlier-third-party-sessions) added, unless you [sent a message in it](#continue-an-imported-conversation) afterward. The export's last screen doesn't list the session. Update the old device to 7.37095.0 or later and export again, with a date range that covers the session. Then [import the new file](#import-your-data-on-the-new-device).
 * **A Code session is missing.** A session that ran on an SSH host or in WSL [doesn't move](#what-a-claude-desktop-export-moves). Otherwise, first [copy and trust its folder](#import-your-data-on-the-new-device), then import the same file again and click **Import as my own**. On the last screen, Claude Desktop 5.1231.0 and later list the folders that you still need to copy and trust, under **Folders with Code sessions not imported yet**. If the last screen lists the folder under **Folders with Code sessions that can’t be imported**, or on Windows the folder is on a mapped network drive, the session doesn't move. A Code session that you started without choosing a folder doesn't move either, and the last screen doesn't list a folder for that session. Ask your administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#copy-the-data-to-the-new-device).
 * **Folders with Code sessions on an SSH host or in WSL that weren’t imported.** These sessions [don't move](#what-a-claude-desktop-export-moves). They stay on the old device, where you can still open them. An SSH session's conversation is also saved on the host. If your organization uses Amazon Bedrock, see [Resume a session that is saved on the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#resume-a-session-that-is-saved-on-the-host) to continue an SSH session on the new device.

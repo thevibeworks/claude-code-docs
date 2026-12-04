@@ -8,9 +8,11 @@
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
-**v18.35363.0**
+**v18.35363.2**
 
-2026-12-03
+2026-12-04
+
+This section also covers 18.35363.0, which many computers got first.
 
 **Changed:**
 

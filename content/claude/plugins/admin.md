@@ -16,21 +16,29 @@ This page is for Owners, and for Enterprise members whose role includes managing
 > * If you want one plugin to reach members in claude.ai and Cowork and developers in the Claude Code command line, and need to decide between this page and managed settings, or use the two together, see [Roll out a plugin to your whole organization](https://claude.com/docs/plugins/org-rollout.md)
 > * If you run Claude Desktop on your own model provider, see [MCP, plugins, skills, and hooks](https://claude.com/docs/third-party/claude-desktop/extensions.md)
 
-To start, go to [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory). From there you can [review what your organization has](#review-your-organization%E2%80%99s-inventory), [set each plugin's availability](#set-availability), or [add your organization's own plugins](#add-your-own-plugins).
+To start, go to [**Plugins & skills** or **Plugins**](https://claude.ai/admin-settings/skills?tab=inventory) in **Organization settings**. From there you can [review what your organization has](#review-your-organization%E2%80%99s-inventory), [set each plugin's availability](#set-availability), or [add your organization's own plugins](#add-your-own-plugins).
 
 ## Find your organization's plugin settings
 
-[**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) is available on Team and Enterprise plans to Owners and Primary Owners. On Enterprise, it's also available to members whose custom role includes viewing or managing the organization's libraries. That permission is the **Libraries** row in the roles editor at **Organization settings > Roles**. The role labeled **Admin** in your members list doesn't include this page. With a role that only views libraries, you see the page without the **Add** menu and without the availability settings.
+On Team and Enterprise plans, Owners and Primary Owners manage your organization's plugins in **Organization settings**. On Enterprise, members whose custom role includes viewing or managing the organization's libraries can open these settings too. That permission is the **Libraries** row in the roles editor at **Organization settings > Roles**.
 
-The **Plugins & skills** page has these tabs: **Inventory**, **Marketplaces**, **Organization skills**, **Requests**, and **Policy**.
+Tell which layout **Organization settings** has by what it lists:
+
+* **A Plugins & skills page**: tabs such as **Inventory**, **Marketplaces**, **Requests**, and **Policy**
+* **A Library group**: separate pages such as **Plugins**, **Marketplaces**, **Requests**, and **Policy**. The **Plugins** page lists what the **Inventory** tab lists on the **Plugins & skills** page
+* **A Skills page beside Plugins and Marketplaces pages**: an earlier layout, whose pages and controls can differ from the ones in the other two layouts
+
+On the **Plugins & skills** page or in the **Library** group, the links to these settings open the matching tab or page.
+
+The role labeled **Admin** in your members list doesn't include these settings. With a role that only views libraries, you see them without the **Add** menu or **Add plugins** button and without the availability settings.
 
 ### Inventory
 
-The [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab lists every plugin and skill in your organization and who can use each one. This is where you [review what you have](#review-your-organization%E2%80%99s-inventory), [set availability](#set-availability), and [add your own plugins](#add-your-own-plugins).
+The [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab, or the **Plugins** page, lists your organization's plugins and skills and who can use each one. This is where you [review what you have](#review-your-organization%E2%80%99s-inventory), [set availability](#set-availability), and [add your own plugins](#add-your-own-plugins).
 
 ### Marketplaces
 
-The [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) tab lists the repositories and catalogs your organization's plugins come from, with the sync status of each one. This is where you [re-sync a marketplace, turn on automatic sync, or remove a source](#manage-synced-marketplaces).
+The [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) tab or page lists the repositories and catalogs your organization's plugins come from, with the sync status of each one. This is where you [re-sync a marketplace, turn on automatic sync, or remove a source](#manage-synced-marketplaces).
 
 ### Organization skills
 
@@ -38,7 +46,7 @@ The **Organization skills** tab holds skills your organization uploaded that hav
 
 ### Requests
 
-The [**Requests**](https://claude.ai/admin-settings/skills?tab=requests) tab lists plugins and skills that members have asked to publish to your organization. This is where you [approve or deny them](#review-plugins-that-members-publish).
+The [**Requests**](https://claude.ai/admin-settings/skills?tab=requests) tab or page lists plugins and skills that members have asked to publish to your organization. This is where you [approve or deny them](#review-plugins-that-members-publish).
 
 ### Policy
 
@@ -46,13 +54,13 @@ The [**Policy**](https://claude.ai/admin-settings/skills?tab=policy) tab holds t
 
 ## Review your organization's inventory
 
-The [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab lists every skill and plugin your organization governs in one table. The table includes what your organization uploaded or syncs from a marketplace, plugins from Anthropic's catalogs, which are Anthropic's default marketplaces, and what members created for themselves or shared.
+The [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab, or the **Plugins** page, lists the skills and plugins your organization governs in one table. The table includes what your organization uploaded or syncs from a marketplace, plugins from Anthropic's catalogs, which are Anthropic's default marketplaces, and what members created for themselves or shared.
 
 Each row has these columns. Read across a row to see where an item came from and who has it:
 
 * **Name**: the item's name, marked **Skill** or **Plugin**
 * **Source**: the marketplace or repository the item comes from, or **Member** for an item a member created
-* **Security scan**: the result of the item's security scan. You see this column when **Skill and plugin security scanning** is on in the [**Policy**](https://claude.ai/admin-settings/skills?tab=policy) tab. Otherwise the column is **Version**.
+* **Security scan**: the result of the item's security scan. You see this column when [security scanning](#policy) is on. Otherwise the column is **Version**.
 * **Capabilities**: the connectors and tools the item uses
 * **Audience**: who can use the item, such as everyone or specific groups
 * **Users (30d)**: how many people in your organization used the item in the last 30 days
@@ -62,60 +70,61 @@ Use the controls above the table to narrow it to the items you're looking for:
 * **Search by name**: find an item by its name
 * **Source**: show items from your organization's marketplaces, from Anthropic, or from members
 * **Audience**: show items by who can use them
-* **Add filter**: filter by **Type** to show only skills or only plugins, or by **Author** to show one person's items
+* **Add filter**: filter by **Author** to show one person's items. On the **Inventory** tab, you can also filter by **Type** to show only skills or only plugins
 * **Sort**: order the table by **Newest**, **Name A–Z**, or **Most users**
 
 ### Open an item's page
 
-Select a row to open the item's page. For an item your organization uploaded or syncs, the page has these sections:
+Select a row to open the item's page. For an item your organization uploaded or syncs, the page shows:
 
-* **Distribution**: the item's availability and any group settings. These are the settings that [Set availability](#set-availability) and [Limit to user groups on Enterprise](#limit-to-user-groups-on-enterprise) describe
-* **Connectors & tools**: what the item connects to
-* **Version history**: each version with its date, who added it, and how it arrived, such as a GitHub push or an upload. To see what changed, open a version's menu and select **Compare with current**
+* The item's availability and any group settings, which [Set availability](#set-availability) and [Limit to user groups on Enterprise](#limit-to-user-groups-on-enterprise) describe
+* What the item connects to
+* The item's versions, each with its date, who added it, and how it arrived, such as a GitHub push or an upload. To see what changed, open a version's menu and select **Compare with current**. To go straight to the versions from the table, open the menu at the end of the item's row and select **Version history**
+
+The item's page shows this information in one of two forms:
+
+* **Opened from the Inventory tab**: the item's page has sections such as **Connectors & tools** and **Version history**
+* **Opened from the Plugins page**: the item's page shows the same information on tabs
 
 When the item's security scan warns, fails, or couldn't run, a notice on the page gives the result and the reason. To run the scan again, open the menu on the item's page and select **Retry scan**.
 
 To add a version of an item your organization uploaded, open the item's menu and select **Upload new version**. To remove an item your organization owns, use the delete option in the same menu.
 
-For an item a member created for themselves, the page shows who created it, who they've shared it with, any request to publish it, and its scan status. It doesn't show the item's version history.
+For an item a member created for themselves, the page shows who created it, who they've shared it with, and any request to publish it.
 
 ### Roll back to an earlier version
 
 For an item your organization uploads, you can make any earlier version the one members get:
 
-**1. Open the item's page**
+**1. Open the item's version history**
 
-On the [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab, select the item's row to open its page.
+Go to the [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab of **Plugins & skills**, or to the **Plugins** page, in **Organization settings**. Open the menu at the end of the item's row and select **Version history**. The version members get now is marked **Current**.
 
-**2. Go to Version history**
-
-Go to **Version history**. The version members get now is marked **Current**.
-
-**3. Compare the earlier version**
+**2. Compare the earlier version**
 
 To see what an earlier version changes, open that version's menu and select **Compare with current**.
 
-**4. Revert to the version**
+**3. Revert to the version**
 
 Open the menu of the version you want, select **Revert to this version**, and confirm.
 
 Members then get that version, and **Current** moves to it. Reverting deletes nothing, so every version stays in the list. To go forward again, open a newer version's menu and select **Make this the current version**.
 
-Reverting isn't available for an item synced from a repository. Fix the plugin in the repository and push to the default branch. Then select **Re-sync** on the marketplace in the [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) tab, as [Update through organization settings](https://claude.com/docs/plugins/org-rollout.md#update-through-organization-settings) describes.
+Reverting isn't available for an item synced from a repository. Fix the plugin in the repository and push to the default branch. Then open the marketplace from [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) in **Organization settings** and select **Re-sync**, or **Check for updates** if the button shows that instead. [Update through organization settings](https://claude.com/docs/plugins/org-rollout.md#update-through-organization-settings) has the steps.
 
 While the repository is being fixed, you can [set the plugin's availability](#set-availability) to **Not available**. Members stop seeing the plugin and Claude stops loading it for them, including members who had it installed. On Enterprise, a group's own **Group access…** setting replaces the organization-wide one for that group's members, as [Limit to user groups on Enterprise](#limit-to-user-groups-on-enterprise) explains. Set any group that has one for this plugin to **Not available** as well. Set the availability back when the fix has synced. Don't use **Delete source** on the marketplace for this, because it permanently deletes every plugin in that marketplace for every member.
 
 ## Control which plugins members get
 
-You set a plugin's availability, add your own plugins, manage synced marketplaces, decide what members can add, share, and publish, and set availability for user groups, all from the tabs of **Plugins & skills**.
+You set a plugin's availability, add your own plugins, manage synced marketplaces, decide what members can add, share, and publish, and set availability for user groups, all in **Organization settings**.
 
 ### Set availability
 
 A plugin's availability decides whether members can see the plugin, install it if they want it, get it installed automatically, or must keep it on. In the plugin's row menu, this setting is labeled **Default access**. To set it:
 
-**1. Open the Inventory tab**
+**1. Open Inventory or Plugins**
 
-Go to [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) and stay on the **Inventory** tab.
+Go to the [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab of **Plugins & skills**, or to the **Plugins** page, in **Organization settings**.
 
 **2. Open the plugin's menu**
 
@@ -127,18 +136,18 @@ Select **Default access**.
 
 **4. Choose a value**
 
-Choose **Not available**, **Available to install**, **Installed by default**, or **Required**.
+Choose **Not available**, **Available to install**, **Installed by default**, or **Required**. If the menu shows **Available** and **Added by default**, those are **Available to install** and **Installed by default**.
 
-The product shows the availability setting under other labels too: **Distribution** on the item's page, **Audience** in the table, and **Group access…** for a user group.
+The product shows the availability setting under other labels too: **Audience** in the table and **Group access…** for a user group.
 
 Each availability value decides what members see and whether they can remove the plugin:
 
 | Setting | What members see | Can members remove it |
 | :- | :- | :- |
-| **Not available** | Nothing; the plugin is hidden from **Customize > Plugins** and can't be installed | Not applicable |
-| **Available to install** | The plugin appears under **Discover** and members install it if they want it | Yes |
+| **Not available** | Nothing; the plugin is hidden and can't be installed, though a plugin that an admin [added in Claude Tag](https://claude.com/docs/claude-tag/admins/add-connections.md#attach-plugins) can still load when Claude works in a Slack channel | Not applicable |
+| **Available to install** | The plugin is listed for members to find, and they install it if they want it | Yes |
 | **Installed by default** | The plugin is already installed for every member | Members can turn it off |
-| **Required** | The plugin is installed and always on, marked **This plugin is required by your organization** | No; members can't turn it off or remove it |
+| **Required** | The plugin is installed and always on | No; members can't turn it off or remove it |
 
 Availability doesn't add a plugin's bundled connectors. If a plugin you install by default or require includes a connector, an Owner also adds that connector in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors), and members then connect it with their own account.
 
@@ -148,15 +157,15 @@ In Claude Code sessions that sync the member's account plugins, a required plugi
 
 ### Add your own plugins
 
-Adding a plugin or skill of your own puts it on the **Inventory** tab, private to your organization, where you then [set its availability](#set-availability) for members. To add one:
+Adding a plugin or skill of your own puts it on the **Inventory** tab or the **Plugins** page, private to your organization, where you then [set its availability](#set-availability) for members. To add one:
 
-**1. Open Plugins & skills**
+**1. Open Plugins & skills or Plugins**
 
-Go to [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory).
+Go to [**Plugins & skills** or **Plugins**](https://claude.ai/admin-settings/skills?tab=inventory) in **Organization settings**.
 
-**2. Select Add and choose the source**
+**2. Choose the source**
 
-Select **Add**, then choose where the plugin or skill comes from. The menu groups these items under **Skills** and **Plugins**:
+On the **Plugins & skills** page, select **Add**, then choose where the plugin or skill comes from:
 
 * **Upload a skill** or **Create a skill**: one skill for your organization
 * **Upload a plugin**: a plugin zip
@@ -164,17 +173,26 @@ Select **Add**, then choose where the plugin or skill comes from. The menu group
 * **Sync from GitHub** or **Sync from GitLab**: a [plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) repository that contains your plugins
 * **Add marketplace**: another source of plugins, such as one of Anthropic's catalogs
 
-A marketplace you add appears on the **Marketplaces** tab, and its plugins appear on the **Inventory** tab. Adding plugins here doesn't publish them anywhere.
+On the **Plugins** page, select **Add plugins**, then choose where the plugin or skill comes from:
+
+* **Upload a file**: a plugin zip or a skill file
+* **Create a plugin**: a plugin you write in the browser
+* **Sync from GitHub** or **Sync from GitLab**: a [plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) repository that contains your plugins
+* **Browse Anthropic sources**: one of Anthropic's catalogs
+
+Where **Organization settings** has the **Plugins** page, add another marketplace with **Add marketplace** on the **Marketplaces** page.
+
+A marketplace you add appears in [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces), and its plugins appear on the **Inventory** tab or the **Plugins** page. Adding plugins here doesn't publish them anywhere.
 
 [Sync your organization's plugins from a repository](https://claude.com/docs/plugins/org-sync.md) covers the repository requirements for syncing, the GitLab setup, and how members receive the plugins without needing access to the repository themselves.
 
 ### Manage synced marketplaces
 
-The [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) tab lists each marketplace your organization's plugins come from, with its sync status and its number of items. Select a marketplace to open its page, where these controls decide when it syncs and what availability its plugins start with:
+The [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) tab or page in **Organization settings** lists each marketplace your organization's plugins come from, with its sync status and its number of items. Select a marketplace to open its page, where these controls decide when it syncs and what availability its plugins start with:
 
-* **Re-sync**: sync the marketplace now. A marketplace syncs when you select **Re-sync** or, with **Sync automatically** on, when someone pushes to the repository's default branch. Nothing syncs on a schedule. **Re-sync** is also in the marketplace's row menu on the **Marketplaces** tab
+* **Re-sync**: sync the marketplace now. If the button shows **Check for updates** instead, select that. A marketplace syncs when you select this button or, with **Sync automatically** on, when someone pushes to the repository's default branch. Nothing syncs on a schedule. The same action is also in the marketplace's row menu on the **Marketplaces** tab or page
 * **Sync automatically**: start a sync when someone pushes to the repository's default branch. It's in the **Sync** section, and it requires a webhook on the repository
-* **Default access**: the availability for every plugin from this marketplace that doesn't have its own setting, including plugins added to it later. It's in the **Default settings** section. For Anthropic's directory, the choices are **Not available** and **Available to install** only
+* **Default access**: the availability for every plugin from this marketplace that doesn't have its own setting, including plugins added to it later. For Anthropic's directory, the choices are **Not available** and **Available to install** only
 
 If a sync fails, the marketplace's page shows the date and the reason, with a **View affected items** link.
 
@@ -182,9 +200,9 @@ If a sync fails, the marketplace's page shows the date and the reason, with a **
 
 You can remove a catalog source, such as Anthropic's directory or a partner catalog, so that members no longer see plugins from it:
 
-**1. Open the Marketplaces tab**
+**1. Open Marketplaces**
 
-Open the [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) tab.
+Go to [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) in **Organization settings**.
 
 **2. Find the catalog's row**
 
@@ -198,11 +216,14 @@ Open the menu at the end of the row and select **Remove from organization**.
 
 In **Remove source**, select **Remove**.
 
-To add the source back, select **Add**, then **Add marketplace**, then **Browse Anthropic sources**, and select **Add** next to the source.
+To add the source back, go to [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) in **Organization settings**, then:
+
+* **On the Marketplaces tab of Plugins & skills**: select **Add**, then **Add marketplace**, then **Browse Anthropic sources**, and select **Add** next to the source
+* **On the Marketplaces page**: select **Add marketplace**, then **Browse Anthropic sources**, and select **Add** next to the source
 
 ### Control what members add themselves
 
-Members can add plugins of their own from **Customize > Plugins > Add**: a marketplace by URL, an uploaded file, **Create a plugin**, or **Create with Claude**. The setting that lets members create skills also controls those options.
+Members can add plugins of their own from **Add** on [their plugins](https://claude.ai/customize/plugins/yours): a marketplace by URL, an uploaded file, **Create a plugin**, or **Create with Claude**. The setting that lets members create skills also controls those options.
 
 Go to [**Organization settings > Plugins & skills > Policy**](https://claude.ai/admin-settings/skills?tab=policy) and turn **User-created skills** on or off. When **User-created skills** is off, members can't upload or create skills, and the plugin options don't appear in their **Add** menu.
 
@@ -243,21 +264,21 @@ Members can share a plugin they made with specific people without involving you.
 
 ### Stop sharing by a member who left
 
-When someone leaves your organization, the items they shared keep working for the people they shared them with. The **Inventory** tab shows a notice with the number of former members who still share items. To end that sharing:
+When someone leaves your organization, the items they shared keep working for the people they shared them with. The **Inventory** tab or the **Plugins** page shows a notice with the number of former members who still share items. To end that sharing:
 
 **1. Open the review**
 
-On the [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab, select **Review** in the notice.
+Go to the [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab of **Plugins & skills**, or to the **Plugins** page, in **Organization settings**. Select **Review** in the notice.
 
 **2. Stop sharing**
 
-Select **Stop sharing** for an item, or stop sharing all of one former member's items at once.
+Select a person in the list of former members, then select **Stop sharing** for an item, or stop sharing all of that person's items at once.
 
 **3. Confirm**
 
 Confirm. Everyone the item is shared with loses access right away.
 
-You can also open a former member's item from the table. Its page has an **Owner has left** section with **Stop sharing** and **Delete**.
+You can also open a former member's item from the **Inventory** tab or the **Plugins** page and select **Stop sharing** or **Delete** on its page.
 
 ### Review plugins that members publish
 
@@ -265,7 +286,7 @@ Members on Team and Enterprise plans can publish a plugin they made to your orga
 
 #### Set the publishing policy
 
-The **Publishing** setting decides whether members can publish to your organization and whether each request waits for review. Set it under [**Policy** in **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). Owners and Primary Owners can change it. The same setting covers skills and plugins, and it has these values:
+The **Publishing** setting decides whether members can publish to your organization and whether each request waits for review. Set it under [**Policy** in **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). Owners and Primary Owners can change it, and on Enterprise so can members whose custom role includes managing the organization's libraries. The same setting covers skills and plugins, and it has these values:
 
 | Publishing | What members can do |
 | :- | :- |
@@ -276,13 +297,13 @@ The **Publishing** setting decides whether members can publish to your organizat
 If nobody in your organization has chosen a **Publishing** value, your plan's default applies:
 
 * **Team**: **Open**
-* **Enterprise**: **Open** if your organization has [security scanning](#policy) on, and **Requires review** otherwise. Where **Open** is the default, members whose custom role doesn't allow publishing to the whole organization still need review.
+* **Enterprise**: **Requires review**, or **Open** for some organizations
 
 #### Review a request
 
 Under **Requires review**, nothing reaches other members until a reviewer approves the request. To approve or deny a request, you need to be an Owner or Primary Owner. On Enterprise, a member whose custom role includes managing the organization's libraries can review requests too.
 
-Requests to publish wait in [**Organization settings > Plugins & skills > Requests**](https://claude.ai/admin-settings/skills?tab=requests). You can't review a request you submitted yourself. A pending request that looks similar to other items in your organization is tagged **Possible duplicate**, and its review page lists up to three similar items, each with a **Compare** link.
+Requests to publish wait under [**Requests** in **Organization settings**](https://claude.ai/admin-settings/skills?tab=requests). You can't review a request you submitted yourself. A pending request that looks similar to other items in your organization is tagged **Possible duplicate**, and its review page lists up to three similar items, each with a **Compare** link.
 
 To review a request:
 
@@ -298,7 +319,7 @@ Select **Approve** or **Deny**.
 
 If you approve, choose the plugin's availability, as [Set availability](#set-availability) describes.
 
-If you deny, enter a reason, which the member receives by email and sees on their plugin's page. A denial closes that request, and the member can revise the plugin and submit a new one.
+If you deny, enter a reason, which the member sees on their plugin's page. A denial closes that request, and the member can revise the plugin and submit a new one.
 
 A plugin that a member published appears on the **Inventory** tab with your organization's other plugins. You [set its availability](#set-availability) there, and you can delete it from its menu.
 
@@ -310,9 +331,9 @@ User groups are the ones listed at **Organization settings > Groups**. They sync
 
 To set availability for a group, you need to be an Owner or Primary Owner, or hold a custom role with **Libraries** set to **Can manage** and **Identity & Access** set to **Can view**. Then:
 
-**1. Open the Inventory tab**
+**1. Open Inventory or Plugins**
 
-Go to [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) and stay on the **Inventory** tab.
+Go to the [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab of **Plugins & skills**, or to the **Plugins** page, in **Organization settings**.
 
 **2. Open the plugin's menu**
 
@@ -331,18 +352,16 @@ When a member falls under more than one setting for a plugin, these rules decide
 * **Group over organization**: the setting you choose for a group replaces the organization-wide setting for that group's members, even when the group's setting is stricter. A member who is only in a group set to **Not available** doesn't get a plugin that's **Required** organization-wide. You can also set a group to **Installed by default** or **Required** for a plugin that's **Not available** organization-wide
 * **Several groups**: when a member is in several groups with different settings for a plugin, the most permissive setting applies, in this order: **Required**, **Installed by default**, **Available to install**, **Not available**
 
-On a Team plan, which has no group setting, you can pilot a plugin with a few people before everyone gets it: with [**User-created skills**](#control-what-members-add-themselves) on, upload the plugin to your own account from [**Customize > Plugins**](https://claude.ai/customize/plugins) with **Add > Upload plugin**, and [share it with specific people](https://claude.com/docs/plugins/share.md#share-a-plugin-with-specific-people). When the pilot is done, add it for the organization and set its availability.
+On a Team plan, which has no group setting, you can pilot a plugin with a few people before everyone gets it: with [**User-created skills** or **Members can create plugins**](#control-what-members-add-themselves) on, upload the plugin to your own account from [your plugins](https://claude.ai/customize/plugins/yours) with **Add > Upload plugin**. Then [share it with specific people](https://claude.com/docs/plugins/share.md#share-a-plugin-with-specific-people). When the pilot is done, add it for the organization and set its availability.
 
 ## Track usage in your organization
 
-Members on Team and Enterprise plans see usage figures on a plugin's or skill's own page, as [how a plugin is used in your organization](https://claude.com/docs/plugins/overview.md#track-plugin-usage-in-your-organization) describes. The [**Inventory**](https://claude.ai/admin-settings/skills?tab=inventory) tab adds one view across all of them. To find which items people use, read the **Users (30d)** column or sort by **Most users**:
+Members on Team and Enterprise plans see usage figures on a plugin's or skill's own page, as [how a plugin is used in your organization](https://claude.com/docs/plugins/overview.md#track-plugin-usage-in-your-organization) describes. The [**Inventory** tab or the **Plugins** page](https://claude.ai/admin-settings/skills?tab=inventory) in **Organization settings** adds one view across all of them. To find which items people use, read the **Users (30d)** column or sort by **Most users**:
 
 * **Users (30d)**: the number of distinct people in your organization who used the item in the last 30 days. A dash means there's no data for the item, not that nobody used it
 * **Most users**: a **Sort** option that puts the most-used items first
 
-Select an item to open its page, which shows **Users (30d)** and **Activity (30d)**, the number of times the item was used in the last 30 days. These are the same figures members see on the item's page in **Customize**.
-
-The **Inventory** tab has no export.
+From the **Inventory** tab, an item's page also shows **Users (30d)** and **Activity (30d)**, the number of times the item was used in the last 30 days. These are the same figures members see when they open the item themselves.
 
 ## Related organization controls
 

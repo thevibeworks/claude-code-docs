@@ -6,7 +6,7 @@
 
 > Distribute your organization's plugins from a GitHub or GitLab repository through organization settings, including repository requirements and GitLab setup.
 
-You can distribute your organization's own plugins by syncing a Git repository that holds them from [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory). Members then find those plugins under **Customize > Plugins** with the availability you set.
+You can distribute your organization's own plugins by syncing a Git repository that holds them to [**Plugins & skills** or **Plugins**](https://claude.ai/admin-settings/skills?tab=inventory) in **Organization settings**. Members then find those plugins, with the availability you set, under [**Customize > Plugins**](https://claude.ai/customize/plugins). Where a member's sidebar shows **Plugins** in place of **Customize**, they find them under **Plugins**.
 
 This page is for the Owner who adds the repository and for the engineer who maintains it. It covers the requirements the repository and its plugin entries must meet for the sync to accept them.
 
@@ -29,13 +29,14 @@ Members don't need access to the repository themselves, and their Git credential
 
 When you sync a marketplace from github.com, organization sync reads the repository through the Claude GitHub App, and you choose the availability its plugins start with as you add it. To sync a marketplace from a private or internal repository on github.com:
 
-**1. Open Plugins & skills**
+**1. Open Plugins & skills or Plugins**
 
-Go to [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory).
+Go to [**Plugins & skills** or **Plugins**](https://claude.ai/admin-settings/skills?tab=inventory) in **Organization settings**.
 
 **2. Select Sync from GitHub**
 
-Select **Add**, then **Sync from GitHub**.
+* **On the Plugins & skills page**: select **Add**, then **Sync from GitHub**
+* **On the Plugins page**: select **Add plugins**, then **Sync from GitHub**
 
 **3. Connect to GitHub**
 
@@ -47,7 +48,7 @@ Search for the repository or enter it as `owner/repo`. The list shows private an
 
 **5. Install the Claude GitHub App if needed**
 
-If the repository isn't in the list, select **Install the Claude GitHub App** under **Repository missing?**, grant the app access to the repository on GitHub, and return to the dialog.
+If the repository isn't in the list, select the **Install the Claude GitHub App** link at the bottom of the list, or the install button there if the list has no repositories. Grant the app access to the repository on GitHub and return to the dialog.
 
 **6. Turn on automatic sync**
 
@@ -63,7 +64,7 @@ Select **Create**.
 
 The marketplace's page opens, and **Last synced** shows **Syncing...** until the first sync finishes. If the dialog says **The Claude GitHub App is not installed on** the repository, grant the Claude GitHub App access to the repository on GitHub and try again.
 
-To turn on automatic sync later, open the marketplace from the [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) tab and turn on **Sync automatically**. If it shows **No webhook yet**, select **Configure webhook**, then **Enable webhook**.
+To turn on automatic sync later, open the marketplace from [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) in **Organization settings** and turn on **Sync automatically**. If it shows **No webhook yet**, select **Configure webhook**, then **Enable webhook**.
 
 ### Sync a GitLab-hosted marketplace
 
@@ -75,7 +76,12 @@ As an [Owner](https://code.claude.com/docs/en/server-managed-settings#access-con
 
 **2. Sync from GitLab**
 
-In [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), select **Add**, then **Sync from GitLab**, as [Add your own plugins](https://claude.com/docs/plugins/admin.md#add-your-own-plugins) describes. When you add it, enter the project's HTTPS URL, such as `https://gitlab.example.com/platform/claude-plugins`.
+Go to [**Plugins & skills** or **Plugins**](https://claude.ai/admin-settings/skills?tab=inventory) in **Organization settings**, then:
+
+* **On the Plugins & skills page**: select **Add**, then **Sync from GitLab**
+* **On the Plugins page**: select **Add plugins**, then **Sync from GitLab**
+
+When you add it, enter the project's HTTPS URL, such as `https://gitlab.example.com/platform/claude-plugins`.
 
 Organization sync reads the project's default branch. If you turn on **Sync automatically**, only pushes to the default branch start a sync.
 
@@ -102,7 +108,7 @@ To include private plugins, place the plugin folders inside the marketplace repo
 
 ### Keep executables out of the top-level bin directory
 
-Don't include a top-level `bin/` directory in any plugin you distribute through organization settings. claude.ai rejects a plugin that has one, whether the plugin arrives by marketplace sync or by direct upload in [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory). The error message starts with `Plugin contains a top-level bin/ directory`. On marketplace sync, organization sync rejects that plugin and syncs the rest of the marketplace.
+Don't include a top-level `bin/` directory in any plugin you distribute through organization settings. By default, claude.ai rejects a plugin that has one, whether the plugin arrives by marketplace sync or by direct upload to [**Plugins & skills** or **Plugins**](https://claude.ai/admin-settings/skills?tab=inventory) in **Organization settings**. The error message starts with `Plugin contains a top-level bin/ directory`. On marketplace sync, organization sync rejects that plugin and syncs the rest of the marketplace.
 
 Keep executables in another directory, such as `scripts/`, and reference them as `${CLAUDE_PLUGIN_ROOT}/scripts/<name>` from your [skills, hooks, or MCP server configs](https://code.claude.com/docs/en/plugins/manifest-reference#environment-variables).
 

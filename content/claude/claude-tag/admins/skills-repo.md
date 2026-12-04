@@ -6,10 +6,6 @@
 
 > Put your org's Claude Tag skills in a git repository with auto-sync, grant Claude write access, and Claude can open pull requests to improve its own skills from what it learns in channels.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 A **skill** is a set of instructions that teaches Claude how to use a specific tool or follow a specific process (for example, which Datadog endpoints answer which questions, or your org's incident-response runbook). Claude Tag uses the same [skills format as Claude Code](https://code.claude.com/docs/en/skills). A **plugin** bundles one or more skills together.
 
 You can upload skills one at a time in the console, but putting them in a git repository means Claude can open pull requests to improve them from what it learns working in your channels. You review the PR; once merged, every channel picks up the update.
@@ -24,7 +20,9 @@ A private or internal GitHub repository, laid out as a [Claude Code plugin marke
 
 For a github.com repository, the GitHub connector must be enabled for your organization. In [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), click **Add** and choose **Sync from GitHub**. If your organization settings list **Policy** as its own page, open **Plugins** instead, click **Add plugins**, and choose **Sync from GitHub**. Select the repository, make sure **Sync automatically** is on, and click **Create**.
 
-When you click **Create**, and on every sync after that, the whole repository is downloaded as one archive, and the archive can't be larger than 512 MiB. A repository over that size, such as a large monorepo, is rejected with `Download too large (>536.9MB)` even when the plugins in it are small. Put the plugins in a smaller dedicated repository, or [upload the plugin as a zip file](#upload-a-plugin-as-a-zip-file) instead.
+When you click **Create**, and on every sync after that, the whole repository downloads as one archive by default. The archive can't be larger than 512 MiB. A repository whose archive is over that size, such as a large monorepo, is rejected even when the plugins in it are small.
+
+If the archive is too large when you click **Create**, the dialog says the repository can't be used as a plugin marketplace, and the message below that starts with `Download too large`. Put the plugins in a smaller dedicated repository, or [upload the plugin as a zip file](#upload-a-plugin-as-a-zip-file) instead.
 
 **3. Grant Claude write access to the repository**
 
@@ -76,7 +74,7 @@ To upload instead, in [**Organization settings > Plugins & skills**](https://cla
 * The same layout inside a single top-level folder
 * For a single skill, a `SKILL.md` at the top level whose frontmatter declares the plugin's components
 
-An archive with no manifest, with more than one `plugin.json`, or with the manifest anywhere else is rejected at upload. After upload, the plugin is in your organization's catalog but not attached anywhere. To make it available in channels, add it to a bundle with **Add**, then **Plugin**, on the bundle's page, or add it for all of Slack from the **Skills and plugins** tab under **Claude's access**; see [Attach plugins](https://claude.com/docs/claude-tag/admins/add-connections.md#attach-plugins).
+An archive is rejected at upload if it has more than one `.claude-plugin/plugin.json`, or if its `.claude-plugin/plugin.json` isn't at the archive root or inside a single top-level folder. After upload, the plugin is in your organization's catalog but not attached anywhere. To make it available in channels, add it to a bundle with **Add**, then **Plugin**, on the bundle's page, or add it for all of Slack from the **Skills and plugins** tab under **Claude's access**; see [Attach plugins](https://claude.com/docs/claude-tag/admins/add-connections.md#attach-plugins).
 
 ## Repository context files and MCP servers
 

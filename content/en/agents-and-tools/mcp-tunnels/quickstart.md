@@ -115,9 +115,9 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
       <Tab title="macOS / Linux">
         ```bash
         cat > hello_server.py <<'EOF'
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server import MCPServer
 
-        mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+        mcp = MCPServer("hello-server")
 
 
         @mcp.tool()
@@ -127,7 +127,7 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
 
 
         if __name__ == "__main__":
-            mcp.run(transport="streamable-http")
+            mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
         EOF
         ```
       </Tab>
@@ -135,9 +135,9 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
       <Tab title="Windows (PowerShell)">
         ```powershell
         @'
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server import MCPServer
 
-        mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+        mcp = MCPServer("hello-server")
 
 
         @mcp.tool()
@@ -147,7 +147,7 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
 
 
         if __name__ == "__main__":
-            mcp.run(transport="streamable-http")
+            mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
         '@ | Set-Content -NoNewline -Encoding ascii -Path hello_server.py
         ```
       </Tab>

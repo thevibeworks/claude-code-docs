@@ -46,7 +46,7 @@ Describe your task, and Claude loads a skill that's turned on when the task matc
 
 Skills that come inside a plugin turn on and off with the plugin. Manage them from the plugin's page in [your plugins](https://claude.ai/customize/plugins/yours).
 
-On Team and Enterprise plans, a skill's page also shows **Adoption**, **Activity**, and **You** figures for how much your organization and you have used it. [How a plugin is used in your organization](https://claude.com/docs/plugins/overview.md#track-plugin-usage-in-your-organization) explains each one.
+On Team and Enterprise plans, a skill's page can also show **Adoption** and **Activity** figures for how much your organization has used it. On those plans, when you open the skill from your own list, the page can also show a **You** figure for your own runs. [How a plugin is used in your organization](https://claude.com/docs/plugins/overview.md#track-plugin-usage-in-your-organization) explains each one.
 
 ## Types of skills
 

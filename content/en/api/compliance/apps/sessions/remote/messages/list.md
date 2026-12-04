@@ -121,7 +121,7 @@ until those settings change.
 
       - `truncated: boolean`
 
-        True when `text` exceeded the server-defined maximum (approximately 1 MiB) and was shortened.
+        True when `text` exceeded the server-defined maximum (approximately 1 MiB) and was shortened, or is Claude Code's placeholder for content too large to store.
 
         default: false
 
@@ -185,13 +185,13 @@ until those settings change.
 
       - `truncated: boolean`
 
-        True when one or more text items in `content` were shortened. Pass `tool_result_max_bytes=-1` to request full content, subject to the server-side maximum.
+        True when one or more text items in `content` were shortened, or `content` is Claude Code's placeholder for content too large to store. Pass `tool_result_max_bytes=-1` to request the full content of shortened items, subject to the server-side maximum.
 
         default: false
 
   - `content_unavailable: boolean`
 
-    True when the stored content could not be returned — it could not be decrypted, or it exceeded the server's per-event size bound. `content` is empty in that case; this distinguishes 'no content' from 'content withheld'.
+    True when the stored content could not be returned — it could not be decrypted, or it exceeded the server's per-event size bound. `content` is empty in that case; this distinguishes 'no content' from 'content withheld'. Also true on an entry that is not a message and stands in for stored records this endpoint does not return.
 
     default: false
 
@@ -201,9 +201,141 @@ until those settings change.
 
     format: date-time
 
+  - `delivery: PollEvent or SessionNotice or QueuedNotification or Unknown or null`
+
+    Set on a message the session received outside its own turns, except as noted below; null on every other entry. This is the attribution for a delivered message: key on these fields, not on the message's first text line, which is written for people reading the transcript. An entry that holds several events has one text block per event; `delivery` describes the first event that names a sender. A delivered message whose content is withheld for size keeps its `delivery`. If its content could not be read, a `poll_event` has `delivery` null; other types carry only `type`, with every other field null, or, if stored before 2026-08-17 UTC, may have `delivery` null. Every value was recorded by the server when it delivered the message, never taken from the message text. More types may be added; treat a `type` you do not recognize as `unknown`.
+
+    - `PollEvent object`
+
+      An event delivered to the session, with or without a Poll tool call: another
+      person's Slack message, another bot's post, a wake-up, or an event from a
+      source the session subscribed to.
+
+      - `type: "poll_event"`
+
+        default: poll_event
+
+      - `authority: "human_other" or "human_principal" or "peer_agent" or "world_event" or null`
+
+        How the session treats the event, as the server classed it. It does not say who sent the event: a Claude session's Slack post is `world_event`. The values are `human_principal` (a person the server trusts to direct the session on its user's behalf), `human_other` (a person not treated as directing the session for this event), `peer_agent` (treated as another agent) and `world_event` (treated as something the session observed rather than was sent). Null when the server recorded none, or a class this version of the API does not list.
+
+        - `"human_other"`
+
+        - `"human_principal"`
+
+        - `"peer_agent"`
+
+        - `"world_event"`
+
+      - `event_kind: string or null`
+
+        What kind of event was delivered, for example `slack_message`.
+
+      - `sender: SlackUser or SlackBot or SubscribedSource or 2 more or null`
+
+        Who sent the event. Null when the server recorded no single sender: for example a wake-up, reactions from several people, or some bot posts.
+
+        - `SlackUser object`
+
+          A Slack user account: usually a person, though an app's bot user has one too.
+          On an edit or deletion, it is the message's author.
+
+          - `type: "slack_user"`
+
+            default: slack_user
+
+          - `user_id: string`
+
+            The account's Slack user ID.
+
+        - `SlackBot object`
+
+          A bot on Slack.
+
+          - `type: "slack_bot"`
+
+            default: slack_bot
+
+          - `bot_id: string`
+
+            Its Slack ID.
+
+        - `SubscribedSource object`
+
+          A source the session subscribed to.
+
+          - `type: "subscribed_source"`
+
+            default: subscribed_source
+
+          - `name: string`
+
+            The source's name.
+
+        - `Server object`
+
+          The server itself sent the event.
+
+          - `type: "server"`
+
+            default: server
+
+        - `Unknown object`
+
+          A sender this version of the API does not describe yet.
+
+          - `type: "unknown"`
+
+            default: unknown
+
+      - `sent_at: string or null`
+
+        When the event was sent (RFC 3339, as the server recorded it): when the Slack message was posted, or when an event from a subscribed source was delivered. Null when the server recorded no time.
+
+    - `SessionNotice object`
+
+      A notice from another remote session or from the server.
+
+      - `type: "session_notice"`
+
+        default: session_notice
+
+      - `notice_class: string or null`
+
+        What kind of notice it is, for example `session_message`.
+
+      - `sender_session_id: string or null`
+
+        The sending remote session's identifier, prefixed `cse_`. Null when the server recorded no sender or the recorded sender is not a session identifier.
+
+    - `QueuedNotification object`
+
+      A notification placed in the session's notification queue, such as a
+      pull-request comment, whether or not the session has read it.
+
+      - `type: "queued_notification"`
+
+        default: queued_notification
+
+      - `origin: string or null`
+
+        Where the notification came from, for example `github_webhook`.
+
+      - `queued_at: string or null`
+
+        When the notification was queued (RFC 3339, as the server recorded it). Null when the server recorded no time.
+
+    - `Unknown object`
+
+      A message delivered in a way this version of the API does not describe yet.
+
+      - `type: "unknown"`
+
+        default: unknown
+
   - `role: "assistant" or "user"`
 
-    Message sender (`user` or `assistant`)
+    Message role (`user` or `assistant`)
 
     - `"assistant"`
 
@@ -211,7 +343,7 @@ until those settings change.
 
   - `sent_by_user_id: string or null`
 
-    Identifier of the human account that sent this turn on an agent-owned session. Null on user-owned sessions, where every user-role turn was sent by the session's `user`. Can also be null on an agent-owned session, where several people may take part, when the turn cannot be attributed to one human account (for example, no sender was recorded).
+    Identifier of the human account that sent this turn on an agent-owned session. Often null on user-owned sessions, and null there does not mean that the session's `user` sent the turn. Can also be null on an agent-owned session, where several people may take part, when the turn cannot be attributed to one human account (for example, no sender was recorded).
 
 - `next_page: string or null`
 
@@ -310,6 +442,16 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/remote/$CLAUDE_REMOTE
       ],
       "content_unavailable": true,
       "created_at": "2019-12-27T18:11:19.117Z",
+      "delivery": {
+        "authority": "human_other",
+        "event_kind": "event_kind",
+        "sender": {
+          "type": "slack_user",
+          "user_id": "user_id"
+        },
+        "sent_at": "sent_at",
+        "type": "poll_event"
+      },
       "role": "assistant",
       "sent_by_user_id": "sent_by_user_id"
     }

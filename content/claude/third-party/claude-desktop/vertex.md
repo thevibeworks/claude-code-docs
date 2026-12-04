@@ -6,7 +6,7 @@
 
 > Set up Google Cloud, choose an authentication path for your organization, and configure Claude Desktop on 3P to use Claude models on Google Cloud's Agent Platform
 
-This page walks an IT administrator through a complete deployment on Google Cloud's Agent Platform (formerly Vertex AI): enabling Claude in your Google Cloud project, choosing the authentication path that fits your organization, preparing devices, and pushing the managed configuration. If you only need the list of configuration keys, skip to [Configure the app](#configure-the-app).
+This page is for IT administrators who deploy Claude Desktop on 3P with Google Cloud's Agent Platform (formerly Vertex AI). If you only need the list of configuration keys, skip to [Configure the app](#configure-the-app).
 
 ## Choose an authentication approach
 
@@ -45,16 +45,9 @@ Each authenticated principal needs permission to call the model. On the project'
 
 If your organization uses a narrower custom role, it must include at minimum `aiplatform.endpoints.predict`.
 
-**4. Create an OAuth client (in-app Google sign-in only)**
+**4. Federate to your IdP (optional)**
 
-If you chose in-app Google sign-in, create a Desktop-app OAuth client in your project. See [In-app Google sign-in](#in-app-google-sign-in) below for the full procedure, including consent-screen setup.
-
-**5. Federate to your IdP (optional)**
-
-If your users authenticate with Microsoft Entra ID, Okta, or another identity provider and do not already have Google accounts, you have two options:
-
-* **Workforce Identity Federation** (recommended). Create a workforce pool with an OIDC provider, and use the [in-app Workforce Identity sign-in](#in-app-workforce-identity-sign-in) approach. Users sign in directly with their corporate identity; no Google identity is provisioned.
-* **Cloud Identity with SAML SSO.** Provision a free Cloud Identity tenant and configure SAML single sign-on to your IdP. Users then sign in through the in-app Google sign-in approach with a Google identity that is backed by your IdP. See [Set up SSO with a third-party IdP](https://support.google.com/cloudidentity/answer/12032922) in the Cloud Identity documentation.
+If your users sign in with Microsoft Entra ID, Okta, or another identity provider and don't have Google accounts, use [in-app Workforce Identity sign-in](#in-app-workforce-identity-sign-in) (recommended). Or give them Google identities that your identity provider backs, as [Federate to a third-party identity provider](#federate-to-a-third-party-identity-provider) describes, and use in-app Google sign-in.
 
 ## Prepare devices
 
@@ -94,10 +87,6 @@ Record the generated **Client ID** (ending in `.apps.googleusercontent.com`) and
 
 You do not need to add redirect URIs. Desktop-app clients permit loopback (`http://127.0.0.1:<port>`) redirects automatically.
 
-**3. Allow network egress**
-
-The sign-in flow and subsequent token refreshes reach `accounts.google.com` and `oauth2.googleapis.com` from the user's device. These hosts are already included in the standard egress requirements for Google Cloud's Agent Platform, so if you allowed egress based on the **Egress** section of the configuration window, no additional firewall changes are needed.
-
 #### Federate to a third-party identity provider
 
 The in-app sign-in always opens Google's authorization endpoint, because Google Cloud's Agent Platform only accepts Google-issued access tokens. To have users authenticate with your organization's own identity provider (Microsoft Entra ID, Okta, Ping, or an in-house SAML IdP) instead of a Google password, configure Cloud Identity as a broker:
@@ -105,8 +94,6 @@ The in-app sign-in always opens Google's authorization endpoint, because Google 
 1. In the Google Admin console, set up [SSO with a third-party IdP](https://support.google.com/cloudidentity/answer/12032922) and assign the SSO profile to your Claude Desktop users' organizational unit.
 2. Provision those users into Cloud Identity (via SCIM from your IdP, or Google Cloud Directory Sync) so IAM grants resolve.
 3. Optionally set `inferenceVertexOAuthLoginHint` so Google skips its own account chooser and routes straight to your IdP with the user's identity pre-filled.
-
-With this in place, clicking **Sign in with Google Cloud** opens the browser, Google immediately redirects to your IdP, the user authenticates there (including smart-card or PIV authentication if your IdP supports it), and Google issues the tokens on return. Claude Desktop is unchanged; the federation is configured entirely in Google Admin and your IdP.
 
 #### Notes and limitations
 
@@ -371,7 +358,7 @@ You must also set `inferenceModels` to a list of publisher model IDs, for exampl
 
 ## What users experience
 
-For in-app Google sign-in, the browser flow runs on the host (outside the Cowork sandbox), so it can use the user's existing Google session and any security keys or passkeys configured on the device. Users can sign out by revoking the app from their Google Account's [third-party connections page](https://myaccount.google.com/connections); the app detects the revoked token and shows a **Sign in again** prompt.
+With in-app Google sign-in, users can sign out by revoking the app from their Google Account's [third-party connections page](https://myaccount.google.com/connections); the app detects the revoked token and shows a **Sign in again** prompt.
 
 ## Troubleshoot
 

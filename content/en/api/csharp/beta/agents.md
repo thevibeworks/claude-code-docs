@@ -1793,7 +1793,13 @@ using Anthropic.Models.Beta.Agents;
 
 AgentCreateParams parameters = new()
 {
-    Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+    Model = new BetaManagedAgentsModelConfigParams()
+    {
+        ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+        Effort = BetaManagedAgentsEffortLevel.High,
+        InferenceGeo = "inference_geo",
+        Speed = BetaManagedAgentsModelConfigParamsSpeed.Standard,
+    },
     Name = "My First Agent",
 };
 

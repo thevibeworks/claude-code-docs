@@ -60,11 +60,11 @@ When you stop sharing a plugin with someone, the plugin stops loading for them. 
 
 ### If you can't share a plugin
 
-**Share** appears only on a plugin you created or uploaded yourself, not on one you added from a marketplace or that your organization provides. On your own plugin, these are the cases where you can't share:
+You can share only a plugin you created or uploaded yourself, not one you added from a marketplace or that your organization provides. If **Share** appears on any other plugin, it only copies a link to the plugin's page or shows who has access. On your own plugin, these are the cases where you can't share:
 
 * **The share dialog says "Direct sharing is turned off for your organization"**: sharing between members is off for your organization or for your role. Ask an Owner to turn it on, and point them to [Let members share plugins with each other](https://claude.com/docs/plugins/admin.md#let-members-share-plugins-with-each-other). Until an Owner turns it on, you can open **Share** to remove people, but you can't add anyone
 * **Share is missing and plugins and skills are turned off for your organization**: ask an Owner to turn them on, and point them to [Turn plugins and skills off for everyone](https://claude.com/docs/plugins/admin.md#turn-plugins-and-skills-off-for-everyone)
-* **Share is missing and your organization's security scan blocked the plugin**: a blocked plugin can't be shared
+* **Share is missing or only copies a link, and the plugin hasn't passed your organization's security scan**: you can't share it while the scan runs, after the scan blocks it, or when the scan can't finish
 * **You're on a personal plan**: sharing with specific people needs a Team or Enterprise plan. **Share** either offers an upgrade to a Team plan or doesn't appear
 
 ## Publish a plugin to your organization

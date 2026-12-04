@@ -34,7 +34,7 @@ These steps apply to Claude for iOS, listed on the App Store as Claude by Anthro
 
 2. Tap the gear (or your initials or photo) at the bottom left to open Settings.
 
-3. Tap “Profile.”
+3. Tap "Profile" (or "Account," if you don't see Profile).
 
 4. Tap "Delete account."
 
@@ -48,7 +48,7 @@ These steps apply to Claude for Android, listed on Google Play as Claude by Anth
 
 2. Tap the gear (or your initials or photo) at the bottom of the menu.
 
-3. Tap “Profile.”
+3. Tap "Profile" (or "Account," if you don't see Profile).
 
 4. Tap “Delete account.”
 

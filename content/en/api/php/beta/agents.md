@@ -129,7 +129,12 @@ use Anthropic\Beta\Agents\BetaManagedAgentsModel;
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaManagedAgentsAgent = $client->beta->agents->create(
-  model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+  model: [
+    'id' => BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    'effort' => 'high',
+    'inferenceGeo' => 'inference_geo',
+    'speed' => 'standard',
+  ],
   name: 'My First Agent',
   description: 'A general-purpose starter agent.',
   executionIdentity: [

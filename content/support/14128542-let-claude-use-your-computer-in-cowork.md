@@ -4,7 +4,9 @@ Claude can now use your computer to complete tasks in Claude Cowork and Claude C
 
 ## Availability
 
-Computer use is available for Pro, Max, and Ultra plans in Cowork and Claude Code in the Claude Desktop application for both macOS and Windows. On Team and Enterprise plans, computer use is in beta and works only in the new Claude experience, once an owner turns it on for your organization. This is rolling out to organizations gradually. See **Computer use on Team and Enterprise plans** below.
+Computer use is available for Pro, Max, and Ultra plans in Cowork and Claude Code in the Claude Desktop application for both macOS and Windows. On Team and Enterprise plans, computer use is in beta and works in the new Claude experience and in Claude Code, once an owner turns it on for your organization. This is rolling out to organizations gradually. See **Computer use on Team and Enterprise plans** below.
+
+You can also use it in Claude Code in the terminal on a Mac, where you turn it on separately. Learn more in **[Let Claude use your computer from the CLI](https://code.claude.com/docs/en/computer-use)**.
 
 On some Pro, Max, and Ultra accounts, the **Enable computer use** toggle is already on. You'll still be asked to confirm the first time Claude asks to use an app. You can turn it off in **Settings**. See **Get started with computer use** below.
 
@@ -48,7 +50,9 @@ On macOS (version 15 or later), Claude works in background windows, so you can k
 
 ## Permissions and access
 
-Claude asks for your permission before accessing each application. You’ll see a prompt and must approve before Claude can interact with that app. After that, Claude can keep using the app in that session without asking again, and you can stop Claude at any time. Some apps are off-limits by default.
+Claude asks for your permission before accessing each application. You’ll see a prompt and must approve before Claude can interact with that app. After that, Claude can keep using the app in that session without asking again, until the approval ends (after 2 hours without use, or after 24 hours at most), and you can stop Claude at any time. Some apps are off-limits by default.
+
+To stop Claude, press Stop in the chat, task, or session. When Claude has full control of your screen, you can also press Esc. In Background mode, use Stop. In the terminal, press Esc or Ctrl+C.
 
 If the **Enable computer use** toggle is on, Claude can list and search the apps installed on your computer, and sometimes see which ones are open, so that it can ask you for the right app. On some Pro, Max, and Ultra accounts, the toggle is on by default. On those accounts, Claude can do this until you turn the toggle off, even if you never turned it on yourself.
 
@@ -79,6 +83,8 @@ These safeguards aren't perfect, and Claude may occasionally act outside these b
 ## Safeguarding personal data
 
 When Claude uses computer use, Claude takes screenshots of your computer to understand how to navigate the screen and the apps to which you’ve given permission. This means Claude can see any information visible on your screen or those apps, including personal data, sensitive documents, or private information belonging to you or others. The automated check that reviews Claude's actions can also see the latest screenshot, and Anthropic can keep a copy of it in its record of the check.
+
+Screenshots are saved with the chat, task, or session and may include personal or confidential information. In Background mode, Claude can still see the apps you approved while your Mac is locked, until the display sleeps, but it can't click or type.
 
 Be mindful of what's visible when using Claude, especially on apps containing confidential information. Close files or apps with sensitive information before using computer use.
 
@@ -142,7 +148,7 @@ Keep the following in mind:
 
 - Screen interaction is slower than connectors. When Claude works through your screen instead of a direct integration, tasks take longer. Where possible, connect the tools you use most.
 
-- Available for Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available only in the new Claude experience, once an owner turns it on.
+- Available for Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available in the new Claude experience and in Claude Code, once an owner turns it on.
 
 ---
 
@@ -150,9 +156,11 @@ Keep the following in mind:
 
 On Team and Enterprise plans, computer use is in beta and off until an owner of your organization turns it on. This is rolling out to organizations gradually.
 
-Computer use works only in the new Claude experience in Claude Desktop, Claude on the web, and Claude Mobile, where there's no separate "Cowork" option. It doesn't work in tasks started with the "Cowork" option, or in Claude Code. Owners can learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.
+Computer use works in the new Claude experience in Claude Desktop, Claude on the web, and Claude Mobile, where there's no separate "Cowork" option. It also works in Claude Code, in the Code tab in Claude Desktop and in the terminal on a Mac. It doesn't work in tasks started with the "Cowork" option. Owners can learn more in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**.
 
-You need to open the latest version of Claude Desktop on the computer Claude will use. Turn on **Enable computer use** there, if it isn't already on.
+For chats and the Code tab, you need to open the latest version of Claude Desktop on the computer Claude will use. Turn on **Enable computer use** there, if it isn't already on.
+
+The terminal is turned on separately. The first time Claude needs computer use there, it asks you to turn it on. Select "Turn on."
 
 Using it from Claude on the web or Claude Mobile also needs your organization's **Computer access** setting to be on, and the chat must be connected to the computer you want Claude to use. If you're asked which computer to use, choose that computer. In Claude on the web, you can also choose it under "+" > "Devices."
 
@@ -192,7 +200,7 @@ To start using computer use:
 
 3. Find the **Enable computer use** toggle and turn it on if it isn't already. To turn computer use off, turn this toggle off.
 
-4. Open chat, Cowork, or Claude Code in the desktop app and start a session. On Team and Enterprise plans, start a chat in the new Claude experience instead.
+4. Open chat, Cowork, or Claude Code in the desktop app and start a session. On Team and Enterprise plans, start a chat in the new Claude experience or a session in the Code tab instead.
 
 5. Ask Claude to do something that involves an app on your computer. Claude will ask for permission to access the app before proceeding.
 

@@ -385,7 +385,7 @@ Each run of a Cowork scheduled task in the cloud takes place in a session that h
 
 `scheduled_task_id` (prefix `trig_`) is the ID of the task whose run started the session; the task might no longer exist. It is `null` when no task is recorded, even if a task started or ran in the session. A run that continues an existing session does not change the session’s `scheduled_task_id`. No session field carries the task’s name or schedule.
 
-`claude_project_id` is the ID of the claude.ai [project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-projects-and-attachments) the session belongs to (prefix `claude_proj_` or, in the new projects experience, `chan_`), or `null` when the session is not in a project.
+`claude_project_id` is the ID of the [claude.ai project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-projects-and-attachments) the session belongs to (prefix `claude_proj_` or, in the new projects experience, `chan_`), or `null` when the session is not in a project.
 
 `status` is one of `pending`, `active`, `paused`, `archived`, or `failed`. A session is `pending` while it is being provisioned; a `pending` session has no transcript yet, and the messages endpoint returns 404 for it until provisioning completes. Sessions that have been deleted are never returned.
 
@@ -443,6 +443,8 @@ The filter returns scheduled task runs that take place in the project conversati
 ### Retrieve a remote session transcript
 
 The messages endpoint returns the session’s transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included. For a coverage summary, see the [Compliance API FAQ](https://platform.claude.com/docs/en/manage-claude/compliance-faq#data-coverage-and-retention); for a table comparing remote sessions with local sessions and Cowork’s OpenTelemetry logging, see [Endpoint families and coverage](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#endpoint-families-and-coverage).
+
+A transcript does not include every message that Claude received, and not every `user` message is from a person. See [What remote session transcripts leave out](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#remote-transcript-gaps).
 
 ```bash cURL
 curl --fail-with-body -sS \
@@ -512,6 +514,16 @@ Each message carries a `role` (`user` or `assistant`) and a `content` array of `
 Two parameters cap how many bytes of each tool block are returned: `tool_use_input_max_bytes` and `tool_result_max_bytes`, both defaulting to 10,000 bytes. Pass `-1` for the server maximum (about 1 MiB for each string); `0` returns [400 Bad Request](https://platform.claude.com/docs/en/manage-claude/compliance-errors#400-bad-request). A block cut off by either cap carries `"truncated": true`, and a truncated `tool_use` input is not valid JSON, so parse tool inputs only from untruncated blocks (or raise the cap and refetch).
 
 The messages endpoint returns [404 Not Found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#404-not-found) for `pending` sessions, sessions that do not exist or have been deleted, and sessions in organizations your key cannot read.
+
+### What remote session transcripts leave out
+
+In Claude Tag, messages from other Claude sessions and other bots’ Slack posts can reach a session outside a person’s turn. Most come back as `user` messages with a `delivery` object that says how each arrived and, where recorded, who sent it.
+
+A transcript has these limits:
+
+* Not every `user` message is from a person, even when it has no `delivery` object. Posts that an app makes through a person’s Slack account can appear as `user` messages. So can Claude’s answers from that person’s own session.
+* Some `user` messages include text that Anthropic’s servers wrote for Claude.
+* Claude doesn’t receive every Slack post, so keep your Slack history if you need every post.
 
 ## Retention and deletion
 

@@ -508,8 +508,6 @@ All [active models](https://platform.claude.com/docs/en/models/overview) support
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
-
   IMAGE_BASE64=$(curl -s "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 
   curl https://api.anthropic.com/v1/messages/count_tokens \

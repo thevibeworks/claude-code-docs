@@ -216,7 +216,9 @@ client = Anthropic(
         "ANTHROPIC_API_KEY"
     ),  # This is the default and can be omitted
 )
-beta_tunnel = client.beta.tunnels.create()
+beta_tunnel = client.beta.tunnels.create(
+    display_name="Internal MCP servers",
+)
 print(beta_tunnel.id)
 ```
 

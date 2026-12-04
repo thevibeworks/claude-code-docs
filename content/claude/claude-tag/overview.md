@@ -6,9 +6,7 @@
 
 > Claude Tag puts Claude in your Slack channels with admin-governed access. See what to hand it, how setup works, and where to start as an admin or end user.
 
-Public Beta
-Tag @Claude in. Get results back in the thread.
-Anyone in a Slack channel can tag Claude into a problem and hand it work: reproduce a bug and open a pull request, turn a decision thread into a doc, assemble the state of a project. It posts a checklist in the thread as it goes, and the whole exchange stays visible to the channel.
+Tag @Claude in. Get results back in the thread.Anyone in a Slack channel can tag Claude into a problem and hand it work: reproduce a bug and open a pull request, turn a decision thread into a doc, assemble the state of a project. It posts a checklist in the thread as it goes, and the whole exchange stays visible to the channel.
 
 [I'm setting it up →](https://claude.com/docs/claude-tag/admins/setup-overview)
 [Use it in your channel ↓](#put-claude-tag-to-work)

@@ -6,10 +6,6 @@
 
 > Claude Tag channel work bills to your organization's usage balance. Set the spend limit and see what happens when it's reached.
 
-> [!NOTE]
->
-> Claude Tag is in public beta. Features and behavior described here may change before general availability.
-
 Work Claude does in channels and group DMs bills to your **organization's usage balance**, not to individual seats. The **spend limit** is a cap you set on how much of that balance Claude Tag can use each month.
 
 ## How Claude Tag usage is billed

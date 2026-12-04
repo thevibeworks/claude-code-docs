@@ -228,6 +228,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `OrganizationURLFetchDisabledError` (HTTP status 400, error code `organization_url_fetch_disabled`)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
 - `RequestBodyEncodingInvalidError` (HTTP status 400, error code `request_body_encoding_invalid`)
 
   The request body is not valid for its `Content-Encoding`.

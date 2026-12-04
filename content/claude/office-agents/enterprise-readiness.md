@@ -57,6 +57,10 @@ Spans sent to Anthropic's own collector are always allowlist-filtered to
 strip sensitive attributes; that path is bypassed entirely when a
 custom endpoint is set.
 
+If the add-in refuses a custom collector's address, as
+[Address format](https://claude.com/docs/office-agents/opentelemetry.md#address-format) describes, it
+sends no traces or logs, to that collector or to Anthropic.
+
 The add-in exports its telemetry from each user's browser: the taskpane
 at `https://pivot.claude.ai` posts directly to the custom collector
 endpoint, so every export is a cross-origin request and the endpoint

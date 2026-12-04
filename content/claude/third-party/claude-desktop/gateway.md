@@ -65,6 +65,8 @@ A few details that matter here: use `127.0.0.1` (not `localhost`), include the `
 
 If you manage this configuration from the Enterprise Admin Console, and developers also sign in to the gateway from Claude Code in the terminal, add a second redirect URI. See [Register the redirect URI for the terminal](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#prepare-your-gateway).
 
+By default, anyone in your tenant can sign in to the application. To choose who can sign in, see Microsoft's guide to [restricting an app to a set of users](https://learn.microsoft.com/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users).
+
 **2. Configure your gateway to validate the token**
 
 Tell your gateway to accept the bearer token only if it was issued by your tenant **for this application**.
@@ -81,11 +83,12 @@ general_settings:
   enable_jwt_auth: true
   litellm_jwtauth:
     user_id_jwt_field: oid
+    enforce_rbac: true
 ```
 
 Replace `YOUR_TENANT_ID` and `YOUR_CLIENT_ID` with the values from step 1. Set `JWT_ISSUER` to the `iss` claim of the token your gateway receives. By default the app sends an ID token, and its `iss` is the **Issuer URL** you enter in the next step.
 
-LiteLLM rejects a user who has no LiteLLM user record. Create each record with the user's `oid` value as its user ID. To create records automatically at first sign-in, see [Map users at the gateway](#map-users-at-the-gateway).
+With `enforce_rbac` set to `true`, LiteLLM refuses a token that doesn't identify a user. LiteLLM also rejects a user who has no LiteLLM user record. Create each record with the user's `oid` value as its user ID. To create records automatically at first sign-in, see [Map users at the gateway](#map-users-at-the-gateway).
 
 > [!WARNING]
 >
@@ -140,7 +143,7 @@ Key the gateway's user record on the provider's immutable user ID rather than em
 | Entra ID | `oid` |
 | Okta and most other OIDC providers | `sub` |
 
-If your gateway has no existing user records to preserve, the simplest setup is to auto-provision on first sign-in. For LiteLLM, add `user_email_jwt_field` and `user_id_upsert` to the validation block from step 2. With the values from [Using Okta instead](#using-okta-instead), the block looks like this:
+If your gateway has no existing user records to preserve, the simplest setup is to auto-provision on first sign-in. For LiteLLM, add `user_id_upsert` to the validation block from step 2. With the values from [Using Okta instead](#using-okta-instead), the block looks like this:
 
 ```yaml theme={null}
 environment_variables:
@@ -152,8 +155,8 @@ general_settings:
   enable_jwt_auth: true
   litellm_jwtauth:
     user_id_jwt_field: sub          # use "oid" for Entra ID
-    user_email_jwt_field: email
     user_id_upsert: true
+    enforce_rbac: true
 ```
 
 If you need additional claims (for example, a `groups` claim for team-level budgets), add them on your identity provider's authorization server. The added claims pass through to the gateway unchanged. To request a non-default scope, set `scopes` in `inferenceGatewayOidc` (see [Single sign-on configuration keys](#single-sign-on-configuration-keys)).
@@ -769,11 +772,13 @@ Avoid phrases from the app's own error messages, such as "usage limit", "hit you
 
 With these status codes, users can see a general error or a card about a different problem, and Code's card can hide or drop your message.
 
-* **`429`**: Claude Desktop can retry for about three minutes or longer before it shows an error, unless the response carries `x-should-retry: false`. Code then shows **Server is temporarily limiting requests**. In Claude Desktop 4.23118.0 or later, when a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) blocks a user at a spend limit, local Code sessions outside WSL show **Spend limit reached** with the gateway's message instead.
+* **`429`**: Claude Desktop can retry for about three minutes or longer before it shows an error, unless the response carries `x-should-retry: false`. Code then shows **Server is temporarily limiting requests**, and Chat and Cowork show **Stopped by a limit**. In Claude Desktop 4.23118.0 or later, when a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) blocks a user at a spend limit, local Code sessions outside WSL show **Spend limit reached** with the gateway's message instead.
 * **`401` or `403`**: Code shows a card about credentials, sign-in, or permissions.
 * **`400`**: Code shows **Invalid request**.
 
 ### Warn users before the spend limit
+
+Users who sign in to a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) that sets a spend limit see their spend and the limit under **Settings > Usage**.
 
 To tell users how close they are to the limit before your gateway blocks them, show one line of text in one of these places:
 

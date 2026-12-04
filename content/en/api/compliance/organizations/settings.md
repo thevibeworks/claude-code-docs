@@ -13,7 +13,8 @@ Retrieve the effective settings for an organization.
 
 Returns the settings currently in force for the given organization — the
 enforced state after all policies are applied, which may differ from what
-is configured in the admin console. Settings an organization's
+is configured in the admin console. Limits from a member's role are not
+reflected. Settings an organization's
 administrators cannot change (for example, ones controlled by Anthropic
 policy or not available to the organization) are omitted from the list.
 Settings that report a compliance arrangement with Anthropic are the
@@ -104,7 +105,7 @@ restricted to a single organization.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 67 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 71 more`
 
       - `"access_transparency_enabled"`
 
@@ -170,6 +171,8 @@ restricted to a single organization.
 
       - `"claude_enterprise_claude_code_zero_data_retention_enabled"`
 
+      - `"claude_for_apple_watch_enabled"`
+
       - `"claude_in_slack_enabled"`
 
       - `"claude_science_auto_mode_enabled"`
@@ -218,6 +221,8 @@ restricted to a single organization.
 
       - `"location_metadata_enabled"`
 
+      - `"managed_mobile_apps_enabled"`
+
       - `"member_usage_dashboard_visible"`
 
       - `"memory_enabled"`
@@ -226,11 +231,15 @@ restricted to a single organization.
 
       - `"project_sharing_enabled"`
 
+      - `"public_mobile_apps_enabled"`
+
       - `"public_projects_enabled"`
 
       - `"skill_sharing_enabled"`
 
       - `"skills_enabled"`
+
+      - `"skills_over_mcp_enabled"`
 
       - `"sso_claude_ai_enforced"`
 
@@ -474,7 +483,8 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
   The resolved settings in force for one organization at read time.
 
   Settings appear at most once each, in a fixed relative order, and values
-  reflect the enforced state. A setting the organization's administrators
+  reflect the enforced state. Limits from a member's role are not reflected.
+  A setting the organization's administrators
   cannot change — for example, one controlled by Anthropic policy or not
   available to the organization — is omitted from the list. Settings that
   report a compliance arrangement with Anthropic are the exception: the
@@ -541,7 +551,7 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         default: boolean
 
-      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 67 more`
+      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 71 more`
 
         - `"access_transparency_enabled"`
 
@@ -607,6 +617,8 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         - `"claude_enterprise_claude_code_zero_data_retention_enabled"`
 
+        - `"claude_for_apple_watch_enabled"`
+
         - `"claude_in_slack_enabled"`
 
         - `"claude_science_auto_mode_enabled"`
@@ -655,6 +667,8 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         - `"location_metadata_enabled"`
 
+        - `"managed_mobile_apps_enabled"`
+
         - `"member_usage_dashboard_visible"`
 
         - `"memory_enabled"`
@@ -663,11 +677,15 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         - `"project_sharing_enabled"`
 
+        - `"public_mobile_apps_enabled"`
+
         - `"public_projects_enabled"`
 
         - `"skill_sharing_enabled"`
 
         - `"skills_enabled"`
+
+        - `"skills_over_mcp_enabled"`
 
         - `"sso_claude_ai_enforced"`
 

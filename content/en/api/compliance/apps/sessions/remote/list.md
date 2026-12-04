@@ -17,10 +17,12 @@ narrow it. Pass 1 to 10 `user_ids[]` values to scope the
 list to specific users: that filter matches the session's owning user,
 so agent-owned sessions are excluded whenever it is set. Bound results
 in time with the `created_at` range parameters (`created_at.gte`,
-`created_at.gt`, `created_at.lt`, `created_at.lte`; RFC 3339). There
-is no `updated_at` filter.
+`created_at.gt`, `created_at.lt`, `created_at.lte`; RFC 3339). To list
+the sessions with transcript activity since a time, use
+`order_by=updated_at` with `updated_at.gte` or `updated_at.gt`.
 
-Results are sorted newest first by `created_at`, with at most `limit`
+Results are sorted newest first by `created_at`, or, with
+`order_by=updated_at`, least recently active first, with at most `limit`
 sessions per page (default 100, maximum 500). Pagination is
 forward-only: pass the response's `next_page` value back as `page` to
 retrieve the next page, and stop when `next_page` is null.
@@ -65,6 +67,16 @@ returned, and the error does not say which organization it is.
 
   default: 100, minimum: 1, maximum: 500
 
+- `order_by: optional "created_at" or "updated_at"`
+
+  Sort key. `created_at` (default) lists the newest sessions first. `updated_at` lists the least recently active first. It requires `updated_at.gte` or `updated_at.gt` on every page, within the last 30 days on the first, and allows no other filter except `organization_ids[]`.
+
+  default: created_at
+
+  - `"created_at"`
+
+  - `"updated_at"`
+
 - `organization_ids: optional array of string`
 
   Filter to specific child organization identifiers. Omit to enumerate every child organization the key may read.
@@ -80,6 +92,20 @@ returned, and the error does not say which organization it is.
   Filter to the sessions of up to 10 projects. Takes only the ID of a project whose `is_coordinated` is true; any other project's ID is a 400. Also a 400 when the projects hold more than 5,000 sessions between them. Requires exactly one organization; cannot be combined with `user_ids[]`.
 
   maxItems: 10
+
+- `updated_at: optional object`
+
+  - `gt: optional string`
+
+    Filter to sessions with transcript activity after this time, or shortly before it (RFC 3339 format). Requires `order_by=updated_at`.
+
+    format: date-time
+
+  - `gte: optional string`
+
+    Filter to sessions with transcript activity at or after this time, or shortly before it (RFC 3339 format). Requires `order_by=updated_at`.
+
+    format: date-time
 
 - `user_ids: optional array of string`
 

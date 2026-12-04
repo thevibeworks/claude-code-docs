@@ -6,17 +6,19 @@
 
 > Release notes for Claude Desktop
 
-**v18.35363.0**
+**v18.35363.2**
 
-2026-12-03
+2026-12-04
 
 Bundled Claude Code version: 2.1.335.
 
 For administrators of SSH hosts: SSH helper version 3754268ff2b79cd48061380c856bf0e0153061f7. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
 
+These notes also cover 18.35363.0, which many computers got first, with the same Claude Code and SSH helper versions.
+
 **General**
 
-* Changed the x64 version of Claude on Windows on Arm computers: it now moves to the Arm version at the update after this one.
+* Changed the x64 version of Claude on Windows on Arm computers: from 18.35363.0 on, it moves to the Arm version at its next update.
 * Changed downloads and automatic saves that skip the save dialog: characters such as ampersands, quotes and emoji in file names are replaced with underscores.
 * Changed plugins to load no connectors from a file, such as `.mcp.json`, that starts with a byte-order mark, except plugins that your organization provisions in third-party deployments. The plugin's page names the file and says how to fix it.
 * Fixed many cases of clicks and key presses being ignored for a moment just after a button, card or menu appeared or moved, including Allow and other approval buttons.
