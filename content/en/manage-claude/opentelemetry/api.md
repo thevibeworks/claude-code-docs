@@ -223,6 +223,31 @@ You can also add a destination with the [Admin API](https://platform.claude.com/
 
   puts destination.id
   ```
+
+  <CodeGroupItem>
+    ```hcl Terraform
+    variable "observability_api_key" {
+      type      = string
+      sensitive = true
+      ephemeral = true
+    }
+
+    resource "anthropic_beta_telemetry_destination" "otel" {
+      endpoint_url = "https://gateway.example.com/otlp"
+      headers_wo = {
+        authorization = "Bearer ${var.observability_api_key}"
+      }
+      # Increase to send changed headers
+      headers_wo_version = 1
+      traces = {
+        content_mode = "metadata_only"
+      }
+      workspaces = {
+        all = {}
+      }
+    }
+    ```
+  </CodeGroupItem>
 </CodeGroup>
 
 A create request takes the Console’s settings except **Provider**, so enter your observability platform’s endpoint URL and headers yourself. Set `traces.max_content_bytes` (csharp, go: `Traces.MaxContentBytes`; java, php: `traces.maxContentBytes`), in bytes, to fit what your observability platform accepts (see [Content limits](https://platform.claude.com/docs/en/manage-claude/opentelemetry#content-limits)). To list, change, or delete destinations, or to add or remove one workspace, use the other methods of the [telemetry destinations API](https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations).

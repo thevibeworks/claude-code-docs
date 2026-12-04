@@ -518,8 +518,8 @@ The following table lists error messages and the section or step for each.
 | `Claude Code is being updated by npm on this machine (still not runnable after 2 min, ...)` | [Background session errors](#eacces-when-starting-a-background-session) |
 | `Claude Code process exited with code N` | [Wrapper and IDE errors](#claude-code-process-exited-with-code-n) |
 | `Subprocess initialization did not complete within 60000ms` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
-| `Claude Code did not finish starting` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
-| `The connection to Claude Code ended before this message completed` | [Wrapper and IDE errors](#the-connection-to-claude-code-ended-before-this-message-completed) |
+| `Claude Code didn’t finish starting in time` / `Claude Code did not finish starting` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
+| `The connection to Claude Code ended. Your message may not have been processed` / `The connection to Claude Code ended before this message completed` | [Wrapper and IDE errors](#the-connection-to-claude-code-ended-before-this-message-completed) |
 | `Dictation error: The speech service refused the connection` / `Dictation error: The connection to the speech service was lost` / `Dictation error: Couldn’t connect to the speech service`, in VS Code | Run **Claude Code: Show Logs** from the Command Palette and search for `Speech-to-text`. |
 | `The last request was refused`, on the VS Code sign-in screen | Select **Cancel**, then look up the conversation's error in this table. |
 | `Plan not copied: The new session starts without a plan file.`, in VS Code | If you need the plan, ask Claude to write it again in the new session. |
@@ -535,7 +535,7 @@ The following table lists error messages and the section or step for each.
 | `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
 | `Could not locate the Claude CLI on PATH` | [Wrapper and IDE errors](#could-not-locate-the-claude-cli-on-path) |
 | `Claude Code could not be started from <command>: it is the <system> build, and this computer needs the <build> build` | If you set [`claudeCode.claudeProcessWrapper`](https://code.claude.com/docs/en/vs-code#extension-settings), point it at a program built for `<build>`. Otherwise, install the VS Code extension package for `<build>`. |
-| `The Claude Code program for this computer, the <build> build, could not be found` | [Wrapper and IDE errors](#the-claude-code-program-for-this-computer-could-not-be-found) |
+| `The Claude Code program for this computer, the <build> build, could not be found` / `Claude Code couldn’t start. The program for this computer, the <build> build, couldn’t be found` | [Wrapper and IDE errors](#the-claude-code-program-for-this-computer-could-not-be-found) |
 | `Restored the code, but skipped N files` | [Rewind warnings and errors](#restored-the-code-but-skipped-files) |
 | `No files were restored: N files failed (backup missing, or the file could not be updated)` | [Rewind warnings and errors](#no-files-were-restored) |
 | `Couldn't restore N files: the backup is missing or the file can't be written` | Make the files that failed writable, then restore them from version control. |
@@ -5943,10 +5943,12 @@ These errors come from the program that launched Claude Code for you, such as an
 
 ### Subprocess initialization did not complete within 60000ms
 
-This error means a Claude Code process that the [VS Code extension](https://code.claude.com/docs/en/vs-code.md) or an Agent SDK application launched didn't report in time that it was ready. The extension or application then stopped it. In a VS Code conversation the error starts with `Claude Code did not finish starting`, for example:
+This error means a Claude Code process that the [VS Code extension](https://code.claude.com/docs/en/vs-code.md) or an Agent SDK application launched didn't report in time that it was ready. The extension or application then stopped it.
+
+In a VS Code conversation the error starts with `Claude Code didn’t finish starting in time`, for example:
 
 ```text theme={null}
-Claude Code did not finish starting: it did not answer in time. The output logs ("Show logs") show how far it got. Slow plugins, MCP servers, hooks, disks or network can each cause this.
+Claude Code didn’t finish starting in time. The logs show how far it got. Slow plugins, MCP servers, hooks, disks, or network can cause this.
 ```
 
 In the extension's output logs, on its sign-in screen, and in an Agent SDK application, the error reads differently. It starts with `Subprocess initialization did not complete within` and the time limit, then gives what Claude Code reported, for example:
@@ -5963,7 +5965,7 @@ Subprocess initialization did not complete within 60000ms. Claude Code did not a
 * If the message says that [SessionStart](https://code.claude.com/docs/en/hooks.md#sessionstart) or [Setup](https://code.claude.com/docs/en/hooks.md#setup) hooks hadn't finished, [check how long yours run](https://code.claude.com/docs/en/hooks.md#debug-hooks). Make a slow hook finish sooner, lower a non-async hook's [`timeout`](https://code.claude.com/docs/en/hooks#common-fields) field, or [remove the hook](https://code.claude.com/docs/en/hooks.md#disable-or-remove-hooks).
 * If your Agent SDK application calls [`startup()`](https://code.claude.com/docs/en/agent-sdk/typescript#startup), set `initializeTimeoutMs` long enough for the whole start, or leave it unset so up to 10 minutes of reported hook time doesn't count.
 
-Before VS Code extension v2.1.334, click **View output logs** under a conversation's error to open the logs.
+In VS Code extension v2.1.304 through v2.1.335, a conversation's error started with `Claude Code did not finish starting`. Before VS Code extension v2.1.334, click **View output logs** under a conversation's error to open the logs.
 
 Before VS Code extension v2.1.304 and TypeScript Agent SDK v0.3.304, all hook time counted toward the limit. With the default limit, the message contained `Subprocess initialization did not complete within 60000ms — check authentication and network connectivity`. If you see that wording, update the extension or the SDK.
 
@@ -6008,6 +6010,12 @@ The [VS Code extension](https://code.claude.com/docs/en/vs-code.md) looked for t
 The Claude Code program for this computer, the Linux (linux-x64) build, could not be found.
 ```
 
+In a conversation, the same error can read:
+
+```text theme={null}
+Claude Code couldn’t start. The program for this computer, the Linux (linux-x64) build, couldn’t be found. Try reinstalling the extension.
+```
+
 **What to do:**
 
 * If the message says which build the extension holds, you have the extension package for another platform: install the package made for the build the message names
@@ -6016,18 +6024,20 @@ The Claude Code program for this computer, the Linux (linux-x64) build, could no
 
 Before v2.1.290, this appeared as `Unsupported platform: <platform>-<arch>. No compatible Claude Code binary found.`
 
-### The connection to Claude Code ended before this message completed
+### The connection to Claude Code ended
 
 The [VS Code extension](https://code.claude.com/docs/en/vs-code.md) sent your message to the `claude` process, and the connection ended without an error before the process acknowledged or finished it. The extension can't tell whether the message was processed, so it asks you to send it again:
 
 ```text theme={null}
-The connection to Claude Code ended before this message completed — it may not have been processed, so please send it again.
+The connection to Claude Code ended. Your message may not have been processed. Send it again.
 ```
 
 **What to do:**
 
 * Send the message again. The next message starts a fresh `claude` process that resumes the conversation.
 * If it repeats, run `claude` in a terminal in the same project. A failure that keeps ending the process usually reproduces there with its real error message.
+
+Before v2.1.336, the message read `The connection to Claude Code ended before this message completed — it may not have been processed, so please send it again.`
 
 ### Claude Code needs a recent sign-in
 

@@ -85,6 +85,8 @@
 | [`chatTabEnabled`](#chattabenabled) | Allow Chat | Capabilities | Admin Console |
 | [`desktopHome`](#desktophome) | Desktop home | Capabilities | Admin Console |
 | [`chatAdvancedFileAnalysisEnabled`](#chatadvancedfileanalysisenabled) | Advanced file analysis | Capabilities | Admin Console |
+| [`disableWslSessions`](#disablewslsessions) | Block WSL sessions | Capabilities | |
+| [`claudeCodeProcessWrapperEnabled`](#claudecodeprocesswrapperenabled) | Use Claude Code’s corporate launcher | Capabilities | Admin Console |
 | [`coworkEgressAllowedHosts`](#coworkegressallowedhosts) | Allowed egress hosts | Capabilities | Admin Console |
 | [`allowedWorkspaceFolders`](#allowedworkspacefolders) | Allowed workspace folders | Capabilities | Admin Console |
 | [`blockReadsOutsideWorkingDirectories`](#blockreadsoutsideworkingdirectories) | Block reads outside working directories | Capabilities | Admin Console |
@@ -108,8 +110,6 @@
 | [`builtinToolPolicy`](#builtintoolpolicy) | Built-in tool policy | Capabilities | Admin Console |
 | [`disabledBuiltinTools`](#disabledbuiltintools) | Disabled built-in tools | Capabilities | Admin Console |
 | [`toolSearchEnabled`](#toolsearchenabled) | Enable tool search | Capabilities | Admin Console |
-| [`disableWslSessions`](#disablewslsessions) | Block WSL sessions | Capabilities | |
-| [`claudeCodeProcessWrapperEnabled`](#claudecodeprocesswrapperenabled) | Use Claude Code’s corporate launcher | Capabilities | Admin Console |
 | [`organizationInstructions`](#organizationinstructions) | Organization instructions | Capabilities | Admin Console |
 | [`requireCoworkFullVmSandbox`](#requirecoworkfullvmsandbox) | Require full VM sandbox | Capabilities | |
 | [`disableDeploymentModeChooser`](#disabledeploymentmodechooser) | Disable Claude.ai sign-in | Capabilities | |
@@ -353,7 +353,7 @@ Since 1.44121.1
 >
 > This sets a route. It is not a network access control. If the proxy is unreachable, requests fail instead of connecting directly.
 >
-> **Not sent through this proxy:** Cowork's workspace VM on Linux, credential and header helper scripts, update downloads, the OS identity broker and the system browser.
+> **Not proxied:** Cowork's VM on Linux, EDR sensors in Cowork, credential and header helper scripts, update downloads, the OS identity broker and the system browser.
 >
 > SOCKS proxies and embedded credentials (`user:pass@`) are rejected.
 >
@@ -377,11 +377,11 @@ Since 1.44121.1
 
 > [accordion] More detail
 >
-> If the PAC file can't be downloaded, the app connects directly. On macOS and Windows, the Cowork VM fetches its own copy at each start. If that fails, it connects directly until its next start, with no warning. Block direct connections on your network if that's unacceptable.
+> If the PAC file can't be downloaded, the app connects directly. On macOS and Windows, Cowork's shell gets a copy at each VM start. If that fails, the shell connects directly until the next start, with no warning. Block direct connections on your network if that's unacceptable.
 >
-> All sessions use the proxy the script returns for your inference endpoint. Return an HTTP `PROXY host:port` entry there. `DIRECT` or only `SOCKS` means no proxy. Code sessions can skip it per `DIRECT` host: `api.`, `codeload.`, `uploads.`, `gist.github.com`. `github.com` and subdomains need all five.
+> All sessions use the proxy the script returns for your inference endpoint. Return an HTTP `PROXY host:port` there. `DIRECT` or only `SOCKS` means no proxy. Code sessions can skip it per `DIRECT` host: `api.`, `codeload.`, `uploads.`, `gist.github.com`. `github.com` and subdomains need all five.
 >
-> What `egressProxyUrl` exempts from its proxy skips the PAC file too.
+> What skips `egressProxyUrl`, like EDR sensors, skips the PAC file too.
 >
 > In an MDM profile of only app-behavior keys, the app ignores user or server values that could undo this key. Set any you use in MDM. [See which](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence).
 
@@ -1455,7 +1455,7 @@ Beta (The feature that the key configures is in beta.)
 
 Since 1.40609.0
 
-**SSH host allowlist.** SSH hosts for Code sessions. Unset: off, unless the device’s Claude Code managed settings list hosts. \* allows any host.
+**SSH host allowlist.** Turns on SSH sessions for these hosts. Unset: off, unless the device’s Claude Code managed settings list hosts. \* allows any host.
 
 [Guide for this setting](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md)
 
@@ -1706,6 +1706,45 @@ booleanSince 1.14271.0
 
 ### Workspace
 
+#### `disableWslSessions`
+
+boolean
+
+MDM only (You can set the key only in an MDM profile or the local configuration file. Claude Desktop ignores it in a bootstrap server's response. Where a key's description says MDM profile only, you cannot set the key in the local configuration file either.)
+
+Since 1.19367.0
+
+**Block WSL sessions.** Block Code sessions inside WSL, where Windows endpoint policy does not reach. Unset: blocked on managed devices.
+
+[Admin Console](#the-works-with-column): Not available.
+
+> [accordion] More detail
+>
+> MDM profile only. Only a machine-wide `false` (`HKLM`) allows WSL sessions on a device with any managed configuration.
+>
+> Under `allowedWorkspaceFolders`, a WSL session needs bubblewrap and socat in the distro, and its shell commands can read the Windows drives under `/mnt`. Claude Code's server-managed settings, among others, can remove its sandbox and `blockReadsOutsideWorkingDirectories`: see the Path help of `allowedWorkspaceFolders`.
+
+***
+
+#### `claudeCodeProcessWrapperEnabled`
+
+booleanSince 2.7032.0
+
+**Use Claude Code’s corporate launcher.** Start Claude Code through the launcher named in Claude Code’s managed settings (processWrapper).
+
+[Guide for this setting](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings)
+
+> [accordion] More detail
+>
+> The launcher comes from the device's managed settings, not server-managed settings. SSH sessions to Linux or macOS use the host's managed-settings files.
+>
+> * **Credentials:** have the launcher supply an inference credential, such as `ANTHROPIC_AUTH_TOKEN`, and have it keep `ANTHROPIC_BASE_URL` or set your gateway's. Without them, replies can fail.
+> * **Not used:** for sessions on a Windows device, in WSL, in Cowork, and for the connection test and title generation.
+>
+> To stop users bypassing the launcher, set this key in your MDM profile, with `disableDeploymentModeChooser` if that profile sets more than app-behavior keys.
+
+***
+
 #### `coworkEgressAllowedHosts`
 
 string\[]Since 1.2581.0
@@ -1716,13 +1755,13 @@ string\[]Since 1.2581.0
 
 > [accordion] More detail
 >
-> Not covered: web search, model requests, and MCP servers.
+> Not covered: web search, model requests, MCP servers, and EDR sensors.
 >
 > * **Entries:** a hostname, a wildcard (`*.corp.com`, subdomains only) or `*` for all.
-> * **Ports:** all but `*` can end in `:port`, which only Code ignores. Update all devices first: older versions then block every host in Cowork's shell.
+> * **Ports:** all but `*` can end in `:port`. Only Code ignores it. Update all devices first: older versions then block every host in Cowork's shell.
 > * **Plugins:** command-line tools also reach hosts their plugin declares.
 > * **Built-in browser:** any list but `*`, even empty, limits Claude's browsing.
-> * **Code:** any list but `*` locks Claude Code's sandbox on, for shell commands only, where it runs (see `allowedWorkspaceFolders`). So does an unset list, unless a local file is the only configuration and `blockReadsOutsideWorkingDirectories` is off. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
+> * **Code:** any list but `*` locks the sandbox on, for shell commands only, where it runs (see `allowedWorkspaceFolders`). So does an unset list, unless a local file is the only configuration and `blockReadsOutsideWorkingDirectories` is off. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 ***
 
@@ -1800,7 +1839,7 @@ booleanSince 1.10628.0
 >
 > On a gateway, Auto mode's built-in check calls `claude-sonnet-5` by default. **Server-side Auto mode checks** says when it runs. Your gateway must accept that ID and the `anthropic-beta` value `context-1m-2025-08-07`. If you set `inferenceModels`, list that ID, or an Opus or older Sonnet entry tagged with its tier, there and in any group's model list. If not, Auto mode can block actions it would normally allow.
 >
-> In Cowork's Auto mode, each shell command waits for a check. If no check can be made, the command is refused. On a model that can't run Auto mode, the task switches to Manually approve and shell commands skip this check. A plugin whose start hook sends a task's first message turns this check off for that task.
+> In Cowork's Auto mode, each shell command waits for a check. If no check can be made, the command is refused. On a model that can't run Auto mode, the task switches to Manual mode and shell commands skip this check. A plugin whose start hook sends a task's first message turns this check off for that task.
 
 ***
 
@@ -1837,7 +1876,7 @@ Since 6.28899.2
 > * **`$defaults`:** start each list with it to keep the built-in rules. A list without it can replace them.
 > * **Other lists:** these rules join the app's own, the user's, and those in the device's Claude Code managed settings. An `allow` line can overrule a `soft_deny` line, but never a `hard_deny` line.
 > * **Not a boundary:** a model applies these rules. To block a tool for certain, use `disabledBuiltinTools`.
-> * **A malformed value,** such as an unknown member or an entry that is not text, turns Auto mode off until you correct it.
+> * **A malformed value,** such as an unknown member, turns Auto mode off on the user's device until you correct it.
 
 > [accordion] Child attributes (5)
 >
@@ -2100,45 +2139,6 @@ booleanDefault: falseSince 1.21459.0
 > Your gateway or provider must accept the tool search beta value, or requests fail with HTTP 400. On Foundry and the Claude API, that value is `advanced-tool-use-2025-11-20`. Everywhere else, it is `tool-search-tool-2025-10-19`. It is sent in the `anthropic-beta` header. On Bedrock, but not Bedrock Mantle, it is sent in the request body’s `anthropic_beta` field. On Foundry, and on Vertex AI, Bedrock, or Bedrock Mantle with a custom base URL, requests also carry Claude Code’s other experimental betas. A proxy with an allowlist of beta values must allow those too.
 >
 > On the Claude API, Vertex AI, Bedrock, and Bedrock Mantle with no custom base URL, tool search is normally on. This key has no effect there.
-
-***
-
-#### `disableWslSessions`
-
-boolean
-
-MDM only (You can set the key only in an MDM profile or the local configuration file. Claude Desktop ignores it in a bootstrap server's response. Where a key's description says MDM profile only, you cannot set the key in the local configuration file either.)
-
-Since 1.19367.0
-
-**Block WSL sessions.** Block Code sessions inside WSL, where Windows endpoint policy does not reach. Unset: blocked on managed devices.
-
-[Admin Console](#the-works-with-column): Not available.
-
-> [accordion] More detail
->
-> MDM profile only. Only a machine-wide `false` (`HKLM`) allows WSL sessions on a device with any managed configuration.
->
-> Under `allowedWorkspaceFolders`, a WSL session needs bubblewrap and socat in the distro, and its shell commands can read the Windows drives under `/mnt`. Claude Code's server-managed settings, among others, can remove its sandbox and `blockReadsOutsideWorkingDirectories`: see the Path help of `allowedWorkspaceFolders`.
-
-***
-
-#### `claudeCodeProcessWrapperEnabled`
-
-booleanSince 2.7032.0
-
-**Use Claude Code’s corporate launcher.** Start Claude Code through the launcher named in Claude Code’s managed settings (processWrapper).
-
-[Guide for this setting](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings)
-
-> [accordion] More detail
->
-> The launcher comes from the device's managed settings, not server-managed settings. SSH sessions to Linux or macOS use the host's managed-settings files.
->
-> * **Credentials:** the app passes no inference credential. The launcher must supply one, such as `ANTHROPIC_AUTH_TOKEN`, and keep `ANTHROPIC_BASE_URL` or set your gateway's, or every reply fails.
-> * **Not used:** for sessions on a Windows device, in WSL, in Cowork, and for the connection test and title generation.
->
-> To stop users bypassing the launcher, set this key in your MDM profile, with `disableDeploymentModeChooser` if that profile sets more than app-behavior keys.
 
 ***
 
@@ -2460,7 +2460,7 @@ object\[]Since 1.2581.0
 >
 > An entry's `toolPolicy` by tool name its server lists:
 >
-> * `allow`: pre-approves the tool, except in Code and for built-in connector tools that send or cannot be undone. In Automatically approve, the safety check still judges each call.
+> * `allow`: pre-approves the tool, except in Code and for built-in connector tools that send or cannot be undone. In Auto mode, the safety check still judges each call.
 > * `ask`: every call needs approval, with no option to always allow. A scheduled Cowork task waits at the prompt.
 > * `blocked`: removes the tool from the session.
 >
@@ -2566,7 +2566,7 @@ object\[]Since 1.2581.0
 > >
 > > **headers** `object: name → value`
 > >
-> > Static headers sent on every request: routing and tenant headers only. No credentials here: use the headers helper script for those.
+> > Static routing and tenant headers, sent only to the server’s own origin. No credentials here: use the headers helper script for those.
 > >
 > > **headersHelper** `string`
 > >
@@ -2850,7 +2850,7 @@ object\[]Since 1.2581.0
 > >
 > > **headers** `object: name → value`
 > >
-> > Static headers sent on every request: routing and tenant headers only. No credentials here: use the headers helper script for those.
+> > Static routing and tenant headers, sent only to the server’s own origin. No credentials here: use the headers helper script for those.
 > >
 > > **headersHelper** `string`
 > >
@@ -3342,7 +3342,7 @@ booleanDefault: falseSince 1.2581.0
 
 booleanDefault: falseSince 1.2581.0
 
-**Block nonessential services.** Connector icons, hosted artifact previews, MCP Apps widgets, Linux spellcheck, and GitLab and Gerrit status. Blocked widgets show an error.
+**Block nonessential services.** Connector icons, hosted previews and MCP Apps widgets, Linux spellcheck, and GitLab and Gerrit status. Blocked widgets show an error.
 
 > [accordion] More detail
 >
@@ -4016,7 +4016,7 @@ booleanDefault: falseSince 1.21459.0
 
 object\[]Since 1.17377.1
 
-**Plugin marketplaces.** Git repositories or hosted marketplace.json files shown as plugin marketplaces in the Directory’s Organization tab.
+**Plugin marketplaces.** Git repositories or hosted marketplace.json files shown as plugin marketplaces under Customize → Plugins → Discover.
 
 > [accordion] Child attributes
 >
@@ -4038,7 +4038,7 @@ object\[]Since 1.17377.1
 >
 > > [accordion] More detail
 > >
-> > * `available` (default): users install from the Directory's Organization tab.
+> > * `available` (default): users install from Customize → Plugins → Discover.
 > > * `auto_install`: installs once per pin. A plugin that a user removes stays removed until the pin changes.
 > > * `required`: reinstalls at every sync, so a plugin cannot stay removed.
 > >
@@ -4451,9 +4451,9 @@ Each [`managedMcpServers`](#managedmcpservers) entry can carry a `toolPolicy` th
 * `"ask"`: every call that Claude makes needs approval; the prompt offers no approval that lasts for the session or longer. A plugin's [hook](https://claude.com/docs/third-party/claude-desktop/extensions.md#plugin-hooks) can answer the approval prompt in the user's place. To run only the hooks that your Claude Code managed settings provide, see [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/extensions.md#turn-off-user-hooks).
 * `"blocked"`: the tool is removed from Claude's session; connector settings show it as blocked by your organization.
 
-In Cowork's [**Automatically approve**](#automodeenabled) mode, a safety classifier still reviews calls to a tool set to `"allow"`, and can block them. See [Run vetted connector tools without classifier review](https://claude.com/docs/third-party/claude-desktop/code.md#run-vetted-connector-tools-without-classifier-review). In a task or scheduled run that Cowork has switched to **Manually approve**, for example because the task's model doesn't support Auto mode (which Cowork shows as **Automatically approve**), `"allow"` still applies with no classifier review.
+In Cowork's [**Auto**](#automodeenabled) mode, a safety classifier still reviews calls to a tool set to `"allow"`, and can block them. See [Run vetted connector tools without classifier review](https://claude.com/docs/third-party/claude-desktop/code.md#run-vetted-connector-tools-without-classifier-review). In a task or scheduled run that Cowork has switched to **Manual**, for example because the task's model doesn't support Auto mode, `"allow"` still applies with no classifier review.
 
-In Cowork's [**Automatically approve**](#automodeenabled) mode on macOS and Linux, the safety classifier, not a prompt, decides whether three of Cowork's own actions go ahead. They are saving a skill, opening a folder by its path, and creating, changing, or deleting a scheduled task. A scheduled run still asks before it creates, changes, or deletes a scheduled task. Your `"ask"` and `"blocked"` policies still apply.
+In Cowork's [**Auto**](#automodeenabled) mode on macOS and Linux, the safety classifier, not a prompt, decides whether three of Cowork's own actions go ahead. They are saving a skill, opening a folder by its path, and creating, changing, or deleting a scheduled task. A scheduled run still asks before it creates, changes, or deletes a scheduled task. Your `"ask"` and `"blocked"` policies still apply.
 
 Claude's calls to a tool with no policy entry stay under the user's control, though built-in connectors apply default policies to some tools. Outside [**Auto mode**](#automodeenabled) and bypass permissions mode, the user is prompted for the call and can approve once, approve for the rest of the task (offered for tools that can modify data), or grant a standing approval unless [`mcpPersistentAlwaysAllowEnabled`](#mcppersistentalwaysallowenabled) is `false`. The app reads a `toolPolicy` value other than `"allow"`, `"ask"`, or `"blocked"`, such as `"ask-session"`, as `"blocked"` for that tool and reports a configuration error, so write `"ask"` in place of `"ask-session"`. Managed policies take precedence over user grants, and enforcement happens in the desktop host process, not only in the prompt UI. A deny-by-default posture, `"*": "blocked"` plus exact `"allow"` entries for approved tools, is supported, including in Code sessions. A deny-by-default posture doesn't work on a [marketplace plugin's own server](https://claude.com/docs/third-party/claude-desktop/extensions.md#set-tool-permissions-for-a-plugin-server), where the wildcard `"blocked"` outranks an exact `"allow"`. See the [`managedMcpServers` reference](#managedmcpservers) for wildcard matching, precedence rules, and built-in connector defaults.
 

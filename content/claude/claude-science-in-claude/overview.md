@@ -6,7 +6,7 @@
 
 > Claude Science in Claude adds tools for scientific research to Claude. See what it does, who can use it, and where to start.
 
-Claude Science in Claude adds tools for scientific research to Claude. It comes as one or more [plugins](https://claude.com/docs/plugins/overview.md) that you use in a chat on claude.ai or in the Claude desktop app. The **Claude Science** plugin runs analyses, and other plugins add tools for a field, such as **Protein structure** or **Single cell**.
+[Claude Science in Claude](https://claude.ai/science) adds tools for scientific research to Claude. It comes as one or more plugins that you use in a chat on claude.ai or in the Claude desktop app.
 
 > [!NOTE]
 >
@@ -15,6 +15,11 @@ Claude Science in Claude adds tools for scientific research to Claude. It comes 
 > * **You installed a separate app called Claude Science**: see the [Claude Science desktop app overview](https://claude.com/docs/claude-science/overview.md)
 > * **You want to add work from the Claude Science desktop app to Claude**: go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science). On Team and Enterprise plans, an admin may need to allow it first
 > * **You're not sure which one you have**: see [Find which Claude Science you have](https://claude.com/docs/claude-science-in-claude/find-your-claude-science.md)
+
+## Turn on Claude Science
+
+* **Pro, Max, and Ultra:** On a computer, go to [claude.ai/science](https://claude.ai/science), select **Turn on Claude Science**, and follow the steps.
+* **Team and Enterprise:** An Owner goes to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), selects **Set up**, and follows the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
 
 ## What you can do with Claude Science in Claude
 
@@ -26,9 +31,9 @@ You can use the **Claude Science** plugin in any field of research. The **Claude
 
 ## Who can use Claude Science in Claude
 
-You need a paid Claude plan. On a Pro, Max, or Ultra plan, you choose whether to add the Claude Science plugins to your account. On Team and Enterprise plans, an Owner turns on Claude Science in Claude in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science) once it's available for your organization.
+You need a Pro, Max, Ultra, Team, or Enterprise plan. On Team and Enterprise plans, an Owner turns it on once it's available for your organization.
 
-Claude Science in Claude is in beta and still rolling out, so you may not have it yet. It isn't available to organizations whose data and compliance configuration isn't supported yet.
+Claude Science in Claude is in beta and still rolling out to Enterprise, so Enterprise organizations may not have it yet. It isn't available to organizations whose data and compliance configuration isn't supported yet.
 
 ## Check Claude's work
 

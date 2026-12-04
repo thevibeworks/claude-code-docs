@@ -22,7 +22,7 @@ A run needs each of the following:
 
 ### Keep the device awake and the app open
 
-The user goes to **Settings > This computer > System** and turns on two toggles:
+The user goes to **Settings > Desktop app** and turns on two toggles:
 
 * **Keep computer awake**: while Claude Desktop is open, the device doesn't go to sleep when idle. Closing a laptop's lid still puts it to sleep.
 * **Run on startup**: Claude Desktop opens when the user logs in to the device
@@ -33,15 +33,15 @@ Each run is a new session, so an approval for that run alone ends with it. For a
 
 * **Connector tools**: the user chooses **Allow for all scheduled runs** in Cowork or **Always allow** in Code, or **Allow for 7 days**, for example, under your [time limit](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-approvals-on-scheduled-tasks). A tool that your [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#tool-permissions-for-managed-mcp-servers) sets to `"ask"` has no such option, so each run in which Claude calls the tool waits for the user.
 * **Built-in tools**: a lasting approval can also cover a shell command, a file path, or a website. It has no time limit.
-* **File deletion in Cowork**: the prompt that asks before Claude deletes files in a folder offers **Allow for 30 days**, or for the number of days in your time limit. The approval covers that folder and its subfolders until the date shown. It's offered only for a folder chosen on the task itself, and not when the task's permission mode is [**Automatically approve**](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled).
+* **File deletion in Cowork**: the prompt that asks before Claude deletes files in a folder offers **Allow for 30 days**, or for the number of days in your time limit. The approval covers that folder and its subfolders until the date shown. It's offered only for a folder chosen on the task itself, and not when the task's permission mode is [**Auto**](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled).
 
 The task's page lists these approvals under **Always allowed**, where the user can remove them. An **Allow for all tasks** approval for a [plugin's own server](https://claude.com/docs/third-party/claude-desktop/extensions.md#approvals-that-users-keep-for-a-plugin-server) can also answer a run. The plugin's page lists it, not the task's page.
 
 ### Permission mode of a scheduled task in Cowork
 
-By default, a new scheduled task in Cowork runs in **Manually approve**, whether Claude creates the task or the user creates it on the **Scheduled** page. The task doesn't take the mode that the user last picked for Cowork sessions.
+By default, a new scheduled task in Cowork runs in **Manual**, whether Claude creates the task or the user creates it on the **Scheduled** page. The task doesn't take the mode that the user last picked for Cowork sessions.
 
-Where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `true`, the user can choose **Automatically approve** under **Permissions** when creating or editing the task. The mode needs a [model that supports it](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode).
+Where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `true`, the user can choose **Auto** under **Permissions** when creating or editing the task. The mode needs a [model that supports it](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode).
 
 ## Where users see what ran
 

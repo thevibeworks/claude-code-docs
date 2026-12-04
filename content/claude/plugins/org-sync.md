@@ -49,9 +49,9 @@ Search for the repository or enter it as `owner/repo`. The list shows private an
 
 If the repository isn't in the list, select **Install the Claude GitHub App** under **Repository missing?**, grant the app access to the repository on GitHub, and return to the dialog.
 
-**6. Leave automatic sync on**
+**6. Turn on automatic sync**
 
-Leave **Sync automatically** on to sync each time someone pushes to the default branch. Claude creates the webhook on the repository for you.
+Make sure **Sync automatically** is on, so that the marketplace syncs each time someone pushes to the default branch. Claude creates the webhook on the repository for you.
 
 **7. Choose the default access**
 

@@ -22,7 +22,12 @@ When a current version of Claude Desktop starts, it reads an unset [`desktopHome
 
 > [!WARNING]
 >
-> Where your configuration leaves Chat or Cowork on, the default applies even where [`chatTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chattabenabled), [`chatAdvancedFileAnalysisEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chatadvancedfileanalysisenabled), or [`coworkTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#coworktabenabled) is `false`, so Cowork is on even where you turned it off. Where it leaves only Code on (`coworkTabEnabled` is `false` and `chatTabEnabled` isn't `true`), Claude Desktop 5.1231.0 or later reads an unset `desktopHome` as `off` until December 17, 2026. To keep only Code after that date, set `desktopHome` to `off`.
+> The default can turn on Cowork even if you turned it off:
+>
+> * **Your configuration leaves Chat or Cowork on**: users get Unified Claude even if [`chatTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chattabenabled), [`chatAdvancedFileAnalysisEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chatadvancedfileanalysisenabled), or [`coworkTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#coworktabenabled) is `false`.
+> * **Your configuration leaves only Code on** (`coworkTabEnabled` is `false` and `chatTabEnabled` isn't `true`): Claude Desktop 5.1231.0 or later reads an unset `desktopHome` as `off` until December 17, 2026. To keep only Code after that date or on an earlier version, set `desktopHome` to `off`.
+>   * **Enterprise Admin Console**: The [console](https://claude.com/docs/third-party/claude-desktop/admin-console.md#unified-claude-in-the-admin-console) does this for you.
+>   * **A bootstrap server**: Set `desktopHome` in your [bootstrap response](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). Once Claude Desktop gets a bootstrap response, it ignores `desktopHome` in your [MDM profile](https://claude.com/docs/third-party/claude-desktop/mdm.md), even if the response leaves the key out.
 
 If you use [`chatSessionRetentionDays`](https://claude.com/docs/third-party/claude-desktop/configuration#chatsessionretentiondays), set [`coworkSessionRetentionDays`](https://claude.com/docs/third-party/claude-desktop/configuration#coworksessionretentiondays) as well. `coworkSessionRetentionDays` covers new conversations that are Cowork sessions, along with users' other Cowork tasks, as described under [Automatic deletion of idle sessions](https://claude.com/docs/third-party/claude-desktop/data-storage.md#automatic-deletion-of-idle-sessions).
 
@@ -31,7 +36,10 @@ With Unified Claude on, a device that can run Cowork needs the VM workspace bund
 To control Unified Claude, use the setting for your deployment:
 
 * **Enterprise Admin Console**: In **Organization settings**, go to the **Capabilities** page under **Desktop 3P** and find the **Unified Claude** switch under **Allowed surfaces**, as described under [Unified Claude in the admin console](https://claude.com/docs/third-party/claude-desktop/admin-console.md#unified-claude-in-the-admin-console).
-* **MDM or a bootstrap server**: The [`desktopHome`](https://claude.com/docs/third-party/claude-desktop/configuration#desktophome) key controls Unified Claude. To turn on Unified Claude in earlier versions of Claude Desktop, set `desktopHome` to `standard` in your [MDM profile](https://claude.com/docs/third-party/claude-desktop/mdm.md) or [bootstrap response](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). Claude Desktop reads a value it doesn't recognize, such as `Standard`, as `off`.
+* **MDM or a bootstrap server**: Set [`desktopHome`](https://claude.com/docs/third-party/claude-desktop/configuration#desktophome):
+  * **`standard`**: Unified Claude is on. Use this value to turn on Unified Claude in earlier versions of Claude Desktop.
+  * **`off`**: Chat and Cowork are off.
+  * **A value that Claude Desktop doesn't recognize**, such as `Standard`: Claude Desktop reads it as `off`.
 
 ## How Unified Claude interacts with Chat and Cowork settings
 

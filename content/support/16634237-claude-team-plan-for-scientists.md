@@ -16,7 +16,7 @@ Every seat includes everything in Claude Team:
 
 - Single sign-on (SSO)
 
-This plan has Claude Science on by default. An Owner or Primary Owner can turn it off at any time in **[Organization settings > Claude Science](https://claude.ai/admin-settings/claude-science)**.
+This plan includes Claude Science. An Owner or Primary Owner needs to turn it on in **[Organization settings > Claude Science](https://claude.ai/admin-settings/claude-science)**.
 
 Premium seats add five times more usage and higher limits for long-running analyses.
 

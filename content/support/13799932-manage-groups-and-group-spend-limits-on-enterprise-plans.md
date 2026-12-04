@@ -44,7 +44,7 @@ Click any group in the list to open its edit form. You can change the group name
 
 To change settings for several groups at once, select them with the checkboxes in the groups list, then click the "Edit settings" button that appears.
 
-**Note:** While SCIM directory sync is on, groups synced from your identity provider can't be renamed or deleted in Claude, and their members are managed in your identity provider. Once none of your organizations uses SCIM, you can edit or delete these groups in Claude, unless you use Centralized Management.
+**Note:** Groups synced from your identity provider can't be renamed or deleted in Claude, and their members are managed in your identity provider, even if none of your organizations uses SCIM. If your parent organization has no directory connected, you can delete these groups, but you still can't rename them or change their members.
 
 ## Delete a group
 

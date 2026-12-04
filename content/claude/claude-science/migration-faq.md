@@ -109,7 +109,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > Your app work stays where it is. Before your access to the app ends, download anything you'll need in the meantime. After that, you can use Claude Science in Claude once it's available to you.
 >
-> * **Your plan:** Claude Science in Claude needs a Pro, Max, Ultra, Team, or Enterprise plan. It's in beta and still rolling out, so you may not have it yet. If you're on the Free plan and used the app with this account, you may be able to add some of your app projects to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), but you need a paid plan to use Claude Science in Claude.
+> * **Your plan:** Claude Science in Claude needs a Pro, Max, Ultra, Team, or Enterprise plan. It's in beta and still rolling out to Enterprise, so Enterprise organizations may not have it yet. If you're on the Free plan and used the app with this account, you may be able to add some of your app projects to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), but you need a paid plan to use Claude Science in Claude.
 > * **Your admin hasn't set it up:** If it's available for your organization, ask your admin to turn on Claude Science in Claude on the [admin settings page](https://claude.ai/admin-settings/claude-science).
 > * **Your admin doesn't allow you to add app work to Claude:** Download your files and export your chats. If your admin allows it later, you can still add your original work.
 > * **Your organization is waiting for access:** You may be able to [add your app work to Claude](https://claude.ai/move-claude-science) in the meantime, if your admin allows it. You can also download your files and export any chats you need while you have access to the app.
@@ -165,12 +165,12 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > To prevent it, turn off **Allow members to add previous Claude Science app work**. Members' work stays where it is, and they can add it later if you turn the setting on. Ask them to download what they need before their access to the app ends. See "How do I download my work from the app?"
 >
-> * **Team:** The setting is on, unless you turned off the app's setting, "Allow members to access Claude Science work previously saved on their computer."
+> * **Team:** The setting is on, unless you turned off the app's setting, "Allow members to access Claude Science work previously saved on their computer." Either way, it starts on when you first go through **Set up**, so turn it off there if you don't want it.
 > * **Enterprise:** It may start off, even if that app setting ("Allow members to access Claude Science work previously saved on their computer") is on, so check it.
 
 > [accordion] Do my organization's app settings carry over automatically?
 >
-> Mostly no. On Team, the app's setting for previously saved work sets how **Allow members to add previous Claude Science app work** starts. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. SSH, Modal, NVIDIA BioNeMo NIM, package mirror, and custom connector settings don't come over.
+> Mostly no. On Team, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. SSH, Modal, NVIDIA BioNeMo NIM, package mirror, and custom connector settings don't come over.
 
 > [accordion] Which data and reporting controls apply?
 >

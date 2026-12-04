@@ -61,7 +61,7 @@ Give each remote server's final address in `url`. Claude Desktop doesn't follow 
 
 > [!NOTE]
 >
-> If a user adds a local MCP server under **Settings → Developer** with the same or a similar name as one of your servers, Claude Desktop uses your server and doesn't start the user's server in Chat, Cowork, or Code. **Settings → Developer** shows the user's server as **Replaced by organization’s server**. To use both, the user renames their server in the file that **Edit config** opens.
+> If a user [adds a local MCP server in Settings](#user-extensions) with the same or a similar name as one of your servers, Claude Desktop uses your server and doesn't start the user's server in Chat, Cowork, or Code. The **Local MCP servers** list in Settings shows the user's server as **Replaced by organization’s server**. To use both, the user renames their server in the file that **Edit config** opens.
 
 ### OAuth sign-in
 
@@ -90,6 +90,8 @@ When the user selects **Connect** or **Reconnect**, Claude Desktop:
 3. Uses the client from `oauth.clientId`, or registers one at the authorization server's registration endpoint and stores it for later sign-ins.
 4. Opens the authorization URL in the system browser with a PKCE (`S256`) challenge and a `state` value. The authorization endpoint must use `https`. When the server publishes protected-resource metadata, Claude Desktop sends the metadata's `resource` value as the OAuth `resource` parameter on this request. With [`oauth.omitResource`](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in#omit-the-resource-parameter) set to `true`, Claude Desktop sends no `resource` parameter for that server.
 5. Waits up to 120 seconds for the browser to return to the redirect URI, exchanges the code at the token endpoint, and connects to the server with the resulting access token. The listener closes when sign-in completes or fails.
+
+With Claude Desktop 18.35363.0 or later, Claude Desktop sends an entry's `headers`, and the output of the entry's `headersHelper`, only to the origin of the entry's `url`: the same scheme, host, and port. A sign-in request to any other origin, such as an authorization server on another host, goes without those headers, even if you named that server in `oauth`. If a gateway in front of that other origin accepts only requests that carry one of your headers, sign-in fails. To fix this, move those sign-in addresses to the MCP server's origin, or have that gateway accept sign-in requests without the header. When another origin answers such a request with HTTP `401` or `403`, `main.log` names the entry, the host, and the headers that Claude Desktop left out.
 
 To name the authorization server yourself instead of discovering it, set `oauth.clientId` together with one of `oauth.tenantId` plus `oauth.scope` (Microsoft Entra ID), a single `oauth.authorizationServer` entry (the issuer URL exactly as that server's metadata states it), or `oauth.authorizationUrl` and `oauth.tokenUrl` for a provider that serves no discovery document. With several `oauth.authorizationServer` entries, discovery runs as in step 2 and the discovered authorization server must match one of them.
 
@@ -124,7 +126,11 @@ Any MCP server reachable from the user's device over HTTPS works with Claude Des
 
 > [!NOTE]
 >
-> When a remote server in `managedMcpServers` asks for a TLS client certificate (mutual TLS), Claude Desktop presents the first matching certificate from the operating system's certificate store. It presents none to a server that only a plugin declares, or to an authorization server on another host. For those, terminate the client-certificate requirement before the endpoint (for example, at a gateway or reverse proxy), and authenticate the connection with headers or OAuth.
+> When a remote server in `managedMcpServers` requires a TLS client certificate (mutual TLS), Claude Desktop presents the first matching certificate from the operating system's certificate store. It connects without a certificate first. If the server rejects the TLS handshake, resets the connection, or answers with HTTP 400, 403, 495, or 496, Claude Desktop connects again with the certificate. Claude Desktop starts without a certificate each time it connects to the server, so the server's logs show refused connections from Claude Desktop. After any other answer, such as HTTP 401, Claude Desktop doesn't retry with the certificate.
+>
+> If the server accepts the connection without a certificate, Claude Desktop uses that connection, so tool calls reach the server without a certificate. **Test this connection**, and the check that Claude Desktop runs before it connects, can still present the certificate to a server that asks for one. A server that requires a certificate should reject the TLS handshake or answer HTTP 403 when none is presented. **Test this connection** can pass either way, so also check that the server connects under **Customize > Connectors**.
+>
+> Claude Desktop presents none to a server that only a plugin declares, or to an authorization server on another host. For these two kinds of server, terminate the client-certificate requirement before the endpoint (for example, at a gateway or reverse proxy). Authenticate the connection to a plugin's server with headers or OAuth. An authorization server on another host gets none of the entry's `headers` or `headersHelper` output, as [How OAuth sign-in works](#how-oauth-sign-in-works) says.
 
 The [Claude connector directory](https://claude.com/connectors) is the canonical catalog of vetted servers. **Every connector in the directory that is not labeled "Made by Anthropic" is accessible in Claude Desktop on 3P** and can be deployed via `managedMcpServers` or installed by users. Connectors labeled "Made by Anthropic" are hosted on Anthropic infrastructure and are available only in standard Claude Desktop.
 
@@ -134,9 +140,9 @@ The [Claude connector directory](https://claude.com/connectors) is the canonical
 
 ## Plugin marketplaces (admin)
 
-A **plugin marketplace** is a catalog file (`marketplace.json`) that lists one or more Claude plugins. You host it either as a git repository or as a plain file over HTTPS. Claude Desktop fetches it on each device, lists its plugins under **Customize → Plugins → Discover → Organization** in both **Cowork** and [**Code**](https://claude.com/docs/third-party/claude-desktop/code.md), and keeps them in sync with the revision you pin. You control which plugins are available, which install automatically, and which are required.
+A **plugin marketplace** is a catalog file (`marketplace.json`) that lists one or more Claude plugins. You host it either as a git repository or as a plain file over HTTPS. Claude Desktop fetches it on each device and keeps its plugins in sync with the revision you pin. Users find the plugins under **Customize > Plugins > Discover**, in both **Cowork** and [**Code**](https://claude.com/docs/third-party/claude-desktop/code.md), in a section that has the marketplace's name and the label **Managed by your organization**. You control which plugins are available, which install automatically, and which are required.
 
-This is the recommended way to distribute organization plugins. Claude Desktop clones a git-hosted marketplace with the git already installed on each device, so include git in your device baseline: Git for Windows on Windows, the Xcode Command Line Tools on macOS, and the `git` package on Linux. Devices without git can use a [marketplace hosted over HTTPS](#host-the-marketplace-over-https-instead-of-git) instead. On macOS and Windows, use the [system-wide directory](#organization-plugins-admin) when end-user devices cannot reach a git server or an HTTPS file host.
+This is the recommended way to distribute organization plugins. Claude Desktop clones a git-hosted marketplace with the git already installed on each device, so include git in your device baseline: Git for Windows on Windows, the Xcode Command Line Tools on macOS, and the `git` package on Linux. Devices without git can use a [marketplace hosted over HTTPS](#host-the-marketplace-over-https-instead-of-git) instead. Use the [system-wide directory](#organization-plugins-admin) when end-user devices cannot reach a git server or an HTTPS file host.
 
 ### Create the marketplace repository
 
@@ -156,9 +162,9 @@ A marketplace repository contains a `.claude-plugin/marketplace.json` file at it
 }
 ```
 
-Put plugin content directly in the marketplace repository with a relative `source` path. When Claude Desktop syncs the marketplace, it doesn't fetch or auto-install a plugin whose `source` points at a different repository, and that plugin doesn't appear in the [**Organization** tab](#plugin-marketplaces-admin).
+Put plugin content directly in the marketplace repository with a relative `source` path. When Claude Desktop syncs the marketplace, it doesn't fetch or auto-install a plugin whose `source` points at a different repository, and that plugin doesn't appear in the [marketplace's section of **Discover**](#plugin-marketplaces-admin).
 
-Git submodules aren't fetched either, so Claude Desktop doesn't install a plugin whose folder is a submodule, and that plugin doesn't appear in the **Organization** tab. The tab shows the notice "Some plugin files couldn’t load", which names the plugin. If the marketplace's [`installationPreference`](#marketplace-installation-preferences) is `"auto_install"` or `"required"`, the tab also shows the banner "1 configured marketplace couldn’t load", which names the plugin, and Claude Desktop still installs the marketplace's other plugins. To clear the notice and the banner, replace the submodule with the plugin's files, and update `ref` if it pins a commit.
+Git submodules aren't fetched either, so Claude Desktop doesn't install a plugin whose folder is a submodule, and that plugin doesn't appear in the marketplace's section of **Discover**. **Discover** shows the notice "Some plugin files couldn’t load", which names the plugin. If the marketplace's [`installationPreference`](#marketplace-installation-preferences) is `"auto_install"` or `"required"`, **Discover** also shows the banner "1 configured marketplace couldn’t load", which names the plugin, and Claude Desktop still installs the marketplace's other plugins. To clear the notice and the banner, replace the submodule with the plugin's files, and update `ref` if it pins a commit.
 
 The marketplace `name` must match `^[A-Za-z0-9]([A-Za-z0-9._-]{0,126}[A-Za-z0-9_-])?$` and must not be one of the reserved values `unknown`, `org`, or `org-provisioned`.
 
@@ -188,7 +194,7 @@ Serve a `marketplace.json` file at any HTTPS path and package each plugin as a z
 
 Then add a `"source": "url"` entry to `allowedPluginMarketplaces` whose `url` points at this manifest (see the [field table](#configure-the-marketplace) below). Claude Desktop verifies each archive's `sha256` before unpacking it. The zip must contain the plugin at its root (a single wrapping folder is tolerated), including `.claude-plugin/plugin.json`.
 
-Archive URLs must share the manifest's origin. That origin is the only host you need to allow through your perimeter firewall, and the only host the [marketplace credential](#marketplace-credentials) is sent to. When Claude Desktop syncs the marketplace, it doesn't fetch a plugin with a `source` kind other than `archive`, or with an archive on a different origin. That plugin doesn't appear in the [**Organization** tab](#plugin-marketplaces-admin).
+Archive URLs must share the manifest's origin. That origin is the only host you need to allow through your perimeter firewall, and the only host the [marketplace credential](#marketplace-credentials) is sent to. When Claude Desktop syncs the marketplace, it doesn't fetch a plugin with a `source` kind other than `archive`, or with an archive on a different origin. That plugin doesn't appear in the [marketplace's section of **Discover**](#plugin-marketplaces-admin).
 
 If any archive in a fetch fails to download or fails its digest check, Claude Desktop installs nothing from that fetch and retries on the next sync.
 
@@ -217,7 +223,7 @@ On Windows, write the same string to the `allowedPluginMarketplaces` value in th
 | - | - |
 | `source` | **Required.** `"github"` (with `repo`), `"git"` (with `url`), or `"url"` (with `url` pointing at a hosted `marketplace.json`). |
 | `repo` | GitHub repository in `owner/name` format. `github` sources only. |
-| `url` | For `git` sources, the full HTTPS clone URL. For `url` sources, the HTTPS address of the `marketplace.json` file. Use a bare URL with no embedded credentials or query string, and set `credentialKind` for authentication. |
+| `url` | For `git` sources, the full HTTPS clone URL. For `url` sources, the HTTPS address of the `marketplace.json` file. Use a bare URL with no embedded credentials or query string, and set `credentialKind` for authentication. Remove any user name and `@` before the host name, such as `<org>@` in an Azure DevOps clone URL. |
 | `ref` | Branch name, tag name, or full 40-character commit SHA. Git sources only. **Required, and must be a full commit SHA,** when `installationPreference` is `"auto_install"` or `"required"`. |
 | `path` | Subdirectory containing `.claude-plugin/marketplace.json` when not at the repository root. Git sources only. |
 | `manifestSha256` | 64-character hex SHA-256 of the exact `marketplace.json` file to accept. `url` sources only. **Required** when `installationPreference` is `"auto_install"` or `"required"`; a served manifest with any other digest is refused. |
@@ -226,13 +232,13 @@ On Windows, write the same string to the `allowedPluginMarketplaces` value in th
 | `credentialHelper` | Path to an executable that prints an access token on stdout. Required, and only valid, when `credentialKind` is `"credentialHelper"`. |
 | `installationPreference` | `"available"` (default), `"auto_install"`, or `"required"`. See [Marketplace installation preferences](#marketplace-installation-preferences). |
 
-You can configure multiple marketplaces, and each appears as its own sub-tab under **Organization** in the **Directory**. If an admin-configured marketplace has the same `repo`, `url`, or manifest `name` as one the user added themselves, the admin entry replaces the user's entry.
+You can configure multiple marketplaces, and each appears as its own section under **Customize > Plugins > Discover**. If an admin-configured marketplace has the same `repo`, `url`, or manifest `name` as one the user added themselves, the admin entry replaces the user's entry.
 
 ### Marketplace installation preferences
 
 | `installationPreference` | Behavior |
 | - | - |
-| `"available"` | Plugins appear in the Organization tab for users to install manually. Nothing is installed automatically. |
+| `"available"` | Plugins appear in the marketplace's section of **Discover** for users to install manually. Nothing is installed automatically. |
 | `"auto_install"` | Every plugin is installed automatically the first time the pinned `ref` is seen. Users can uninstall individual plugins; when you later change the `ref`, each plugin is installed again at the new revision. |
 | `"required"` | Every plugin is installed automatically and re-asserted on every sync. Users cannot uninstall or disable required plugins. |
 
@@ -278,6 +284,40 @@ Claude Desktop fetches the marketplaces in `allowedPluginMarketplaces` on the ho
 | `"inferenceCredential"` | `url` sources only. Sends the credentials Claude Desktop already sends to your inference gateway or to your [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md), so a marketplace hosted on either is private to signed-in members without a separate credential. On the gateway's origin it sends the same `Authorization` bearer as inference and works for [gateway single sign-on](https://claude.com/docs/third-party/claude-desktop/gateway.md#single-sign-on-with-your-identity-provider), a [credential helper](https://claude.com/docs/third-party/claude-desktop/credential-helper.md), and bearer-scheme API keys. On the bootstrap server's origin it sends the bootstrap sign-in token or your `bootstrapHeaders` and `bootstrapHeadersHelper` headers. Claude Desktop sends a credential only when the marketplace URL is on one of those two origins. When there is nothing to send yet (no sign-in held and no bootstrap headers configured, or a gateway API key sent as `x-api-key` rather than a bearer), no request is made and the entry reports why in the diagnostic report. |
 
 Because the fetch happens on the host, the marketplace host does not need to be on the [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) allowlist. It does need to be reachable from end-user devices.
+
+### Git configuration for marketplace clones
+
+When Claude Desktop clones a git marketplace, git reads the device's system-level configuration and skips the user's own configuration, so a setting made with `git config --global` works in the user's terminal and has no effect on the clone. Claude Desktop looks up a [`"userGit"` credential](#marketplace-credentials) separately from the clone. For that lookup, git reads the user's own configuration as well as the system-level configuration, so the lookup uses the user's credential helper.
+
+Put the settings the clone needs, such as `http.sslBackend`, in the system-level file on each device. On Windows, write each setting with `git config --system <key> <value>` in a terminal opened as an administrator.
+
+* **More than one git on a Windows device**: Claude Desktop runs the first `git` on the user's `PATH`, and each git installation reads its own system-level file. In the user's terminal on the device, `git config --system --show-origin --list` lists the system-level settings of that first `git`, each with the path of the file that holds the setting.
+* **Certificate verification**: setting `http.sslVerify` to `false`, for every address or for the marketplace's address, doesn't turn off certificate verification for the clone.
+
+### Troubleshoot a git marketplace that fails to load
+
+When a marketplace fails to load, Claude Desktop shows the reason in a banner under **Customize → Plugins → Discover**. After you fix the cause on the device, click **Retry** in the banner. The marketplace's plugins then appear under **Discover** without an app restart.
+
+#### `CRYPT_E_NO_REVOCATION_CHECK (0x80092012)`
+
+On Windows, git couldn't check whether a certificate has been revoked, for example because a TLS-inspecting proxy issued the server's certificate without a certificate revocation list (CRL) address. With `http.sslBackend` unset, Git for Windows still uses Windows' own TLS (Schannel) and refuses the server's certificate. With `http.sslBackend` set to `schannel` in a file that the clone reads, Git for Windows accepts the certificate, unless `http.schannelCheckRevoke` is `true` for the server's address. If `http.sslBackend` is set only in the user's own configuration, git works in the user's terminal and fails in Claude Desktop.
+
+On each Windows device that shows the error, run these commands in a terminal opened as an administrator. For a `"source": "github"` entry, run them as shown. For a `"source": "git"` entry, replace `https://github.com/` in both commands with `https://`, the host name and any port from the entry's `url`, and a closing slash, such as `https://git.example.com:8443/`.
+
+```powershell theme={null}
+git config --system http.https://github.com/.sslBackend schannel
+git config --system http.https://github.com/.schannelCheckRevoke best-effort
+```
+
+Click **Retry** in the banner, and the marketplace's plugins appear. With these settings, git clones from that server instead of stopping at this error, and still refuses a certificate that Windows finds revoked. Git's connections to other servers don't change.
+
+If the error stays after **Retry**, check the address in both commands. Git gives no warning for an address that doesn't match the marketplace's address.
+
+To leave git's settings as they are, have the proxy issue certificates with a CRL address that the devices can reach.
+
+#### `host git credential helper returned no credential`
+
+With `credentialKind` set to `"userGit"`, Claude Desktop asks the user's git credential helper for a credential that the helper already holds for the repository's host. This message means the helper returned no credential. Have the user run `git ls-remote <repository URL>` in their own terminal and complete the sign-in, so that their credential helper stores the credential. Then have the user click **Retry** in the banner.
 
 ### Roll out marketplace updates
 
@@ -334,7 +374,7 @@ On the next sync, the plugins users installed from the marketplace's own reposit
 
 Move a marketplace this way when the new source contains the same marketplace. At a user's next session, the plugins that the user installed run what the new source lists under the same plugin names.
 
-* **If a device can't fetch the new source or rejects it**: the plugins from that marketplace stop loading on that device, and the **Directory** shows the reason in a banner on the **Organization** tab. That device also uninstalls a plugin that a Claude Desktop version before 1.44121.0 installed outside the marketplace's folder on the device. Once the device loads the new source, the plugins that stayed installed load again without a reinstall, and the user can install the uninstalled plugin again if the [**Organization** tab](#plugin-marketplaces-admin) lists it.
+* **If a device can't fetch the new source or rejects it**: the plugins from that marketplace stop loading on that device, and **Discover** shows the reason in a banner. That device also uninstalls a plugin that a Claude Desktop version before 1.44121.0 installed outside the marketplace's folder on the device. Once the device loads the new source, the plugins that stayed installed load again without a reinstall, and the user can install the uninstalled plugin again if the [marketplace's section of **Discover**](#plugin-marketplaces-admin) lists it.
 * **If Claude Desktop drops an entry in `allowedPluginMarketplaces` as invalid**: the move waits, and the plugins already installed from the old source keep loading, until you fix the entry.
 
 ## Organization plugins (admin)
@@ -351,13 +391,15 @@ Move a marketplace this way when the new source contains the same marketplace. A
 | - | - |
 | macOS | `/Library/Application Support/Claude/org-plugins/` |
 | Windows | `C:\Program Files\Claude\org-plugins\` |
+| Linux | `/etc/claude-desktop/org-plugins/` |
 
-On Linux, Claude Desktop reads no organization plugins directory, so use a [plugin marketplace](#plugin-marketplaces-admin) there.
+On Linux, Claude Desktop 18.35363.0 or later reads the directory. An earlier version reads none, so for Linux devices on an earlier version, use a [plugin marketplace](#plugin-marketplaces-admin).
 
 Claude Desktop treats this directory, when it exists, as a source that an admin provisioned, so only administrators should be able to create or modify it:
 
 * **macOS**: make `root` the owner of the directory, everything in it, and the `Claude` folder above it. Give group and others no write access to any of them.
 * **Windows**: Claude Desktop reads the directory from `Program Files` (not `ProgramData`) so that only administrators can create or modify it
+* **Linux**: make `root` the owner of the directory, everything in it, and the `/etc/claude-desktop` folder above it. Give group and others read access but no write access: mode `755` for folders and for the programs and scripts that a plugin runs, and `644` for other files. If a plugin is a link to another folder, do the same for that folder, everything in it, and the folders that hold it. To create the folders, run `sudo install -d -m 755 /etc/claude-desktop /etc/claude-desktop/org-plugins`.
 
 A plugin's local MCP server runs as the user, so have the server keep its caches and logs outside this directory, such as in the user's home folder.
 
@@ -492,14 +534,14 @@ For a plugin from a marketplace, `"allow"` removes the approval prompt only when
 
 * The marketplace is in [`allowedPluginMarketplaces`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedpluginmarketplaces).
 * The session is a Cowork session or a Chat conversation. That includes a scheduled run, with nobody at the computer.
-* The session is in **Manually approve**. In **Automatically approve**, the safety classifier still reviews each call.
+* The session is in **Manual**. In **Auto**, the safety classifier still reviews each call.
 * No `"ask"` or `"blocked"` value covers the tool. On these servers, a wildcard `"ask"` or `"blocked"` outranks an exact `"allow"`. If the server also has a `policy-only` entry, Claude Desktop ignores a value in `orgPluginSettings` for that server.
 
 An `"allow"` matches the server's name, not its address, so it covers a server of that name in every plugin from your marketplaces. To limit the addresses that plugin servers can use, set [`allowedPluginMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedpluginmcpservers). If a device's own Claude Code managed settings replace your plugin server lists, the `"allow"` doesn't remove the approval prompt on that device.
 
 ### Approvals that users keep for a plugin server
 
-In a Cowork session or a Chat conversation, the approval prompt for a tool of a plugin's remote server offers **Allow for all tasks**. Claude Desktop saves that approval on the device. Claude then uses the tool without asking in later sessions and conversations that are in **Manually approve**. In **Automatically approve**, the safety classifier still reviews each call.
+In a Cowork session or a Chat conversation, the approval prompt for a tool of a plugin's remote server offers **Allow for all tasks**. Claude Desktop saves that approval on the device. Claude then uses the tool without asking in later sessions and conversations that are in **Manual**. In **Auto**, the safety classifier still reviews each call.
 
 The approval covers that tool of that plugin's server at that address. A user can give it for any plugin, not only one from your marketplaces. Users remove their approvals under **Customize > Plugins**, on the plugin's page.
 
@@ -617,7 +659,7 @@ Unless restricted by an admin, end users can add their own extensions through th
 
 * **Plugins:** install plugins (which can bundle skills, hooks, slash commands, and sub-agents) from the Plugins settings page
 * **Skills:** create and upload their own [skills](https://claude.com/docs/skills/overview.md), including by asking Claude to save one in a conversation
-* **Local MCP servers:** add local MCP server processes from **Settings → Developer**
+* **Local MCP servers:** add local MCP server processes from **Settings > Developer**. If Settings has no **Developer** page, as happens where you set [`isDesktopExtensionEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#isdesktopextensionenabled) to `true`, users go to **Settings > Desktop app**, click **Manage** next to **Extensions**, and scroll to **Local MCP servers**
 
 End users cannot add remote MCP servers from the app's settings or install desktop extension files (`.mcpb`) themselves. Remote servers come from admin-provisioned `managedMcpServers`, from organization plugins, and from other plugins that bundle them, including plugins users install (see [Remote MCP servers in plugins](#remote-mcp-servers-in-plugins)). A Code session can also load the servers a user defines in Claude Code's own configuration (`~/.claude.json`, a project's `.mcp.json`, or `claude mcp add`). To limit plugin-bundled servers, see [Controlling user extensions](#controlling-user-extensions). To limit the servers a Code session loads, see [Applied as managed policy](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy).
 
@@ -632,7 +674,7 @@ In the app, when a user installs, uploads, or turns on a plugin that your organi
 To let users add a marketplace outside **Code** on a device that runs Cowork, add the marketplace's host, such as `github.com`, to [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts). Claude Desktop fetches that marketplace, and each plugin that the user installs or updates from it, inside the Cowork sandbox, where `coworkEgressAllowedHosts` applies.
 
 * **Plugins on other hosts**: a marketplace can name another host for a plugin's files, for example when a marketplace on your own Git server keeps a plugin in a repository on `github.com`. Also add that host to `coworkEgressAllowedHosts`.
-* **Packages that a plugin lists**: a plugin can list npm packages in a lockfile, and Claude Code downloads them when the user installs or updates the plugin. Also add the hosts in the lockfile's download links, usually `registry.npmjs.org`, to `coworkEgressAllowedHosts`. If the download fails, the plugin is still installed, without the packages. On Claude Desktop 18.19841.1 and later, the user then sees "Field notes is installed, but some packages that come with it couldn’t be installed. If Field notes needs them, parts of it may not work.", with the plugin's name in place of "Field notes".
+* **Packages that a plugin lists**: a plugin can list npm packages in a lockfile, and Claude Code downloads them when the user installs or updates the plugin. Also add the hosts in the lockfile's download links, such as `registry.npmjs.org`, to `coworkEgressAllowedHosts`. If the download fails, the plugin is still installed, without the packages. On Claude Desktop 18.19841.1 and later, the user then sees "Field notes is installed, but some packages that come with it couldn’t be installed. If Field notes needs them, parts of it may not work.", with the plugin's name in place of "Field notes".
 * **What else can reach these hosts**: Claude's [web fetch and shell commands](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) can also reach a host that you add for a marketplace or for a plugin's packages. When many organizations share that host, such as `registry.npmjs.org`, a command can send data to an account outside your organization.
 * **What users see when the marketplace's host is missing**: when `coworkEgressAllowedHosts` is unset or doesn't allow the marketplace's host, the **Add marketplace** dialog shows "Network access to “github.com” is blocked by egress settings.", with the marketplace's host in place of `github.com`.
 
@@ -666,14 +708,14 @@ Admins can restrict or disable each user-extension surface independently via man
 
 | Key | Default | Effect when `false` |
 | - | - | - |
-| `isLocalDevMcpEnabled` | `true` | Users cannot add their own local MCP servers from **Settings → Developer**. Unless [Claude Code's own managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) take precedence over the app's restrictions, local MCP servers bundled in marketplace plugins or in plugins users add themselves don't start. |
+| `isLocalDevMcpEnabled` | `true` | Users cannot add their own local MCP servers in Settings. Unless [Claude Code's own managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) take precedence over the app's restrictions, local MCP servers bundled in marketplace plugins or in plugins users add themselves don't start. |
 | `isDesktopExtensionEnabled` | `false` | Installed desktop extensions (`.mcpb`) don't load. An MCP server that a plugin bundles as a `.mcpb` file can still start. To keep such a server from starting, see [`isLocalDevMcpEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#islocaldevmcpenabled) and [`allowedPluginMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedpluginmcpservers). |
 | `isDesktopExtensionSignatureRequired` | `false` | (When `true`) Claude Desktop refuses to install an unsigned desktop extension (`.mcpb`). It doesn't check whether a `.mcpb` file that a plugin bundles is signed. |
 | `skillCreationEnabled` | `true` | Users cannot create or upload skills in the app. Claude does not offer to create or update skills in conversations. |
 | `userPluginMarketplacesEnabled` | `true` | Users cannot add plugin marketplaces of their own, and the add-marketplace options are hidden. Marketplaces your organization did not [provision](#plugin-marketplaces-admin) are hidden too, and the app neither installs nor loads their plugins. In Code sessions, plugins kept in `.claude/skills` folders don't load either, so their hooks and MCP servers don't run, and the `/plugin-authoring` command is off. Plain skills in those folders still load. The organization plugins directory, plugins users uploaded, and marketplaces you provision with `allowedPluginMarketplaces` are unaffected. Before Claude Desktop 6.28899.2, plugins in `.claude/skills` folders could load. |
 | `userPluginUploadsEnabled` | `true` | Users cannot upload plugin files or create plugins with Claude; every in-app option for adding a plugin of their own is hidden. Plugins from your marketplaces and the organization plugins directory are unaffected. |
 
-Setting `isLocalDevMcpEnabled` to `false` and leaving `isDesktopExtensionEnabled` at `false` restricts MCP servers and connectors to those delivered through `managedMcpServers` and `org-plugins/`, plus the remote servers that installed plugins bundle, whether from your marketplaces or added by users. In Code sessions, remote servers that users define in Claude Code's own configuration can also connect; see [Applied as managed policy](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy) for the keys that stop them. On macOS and Windows, to keep a plugin's local server running while `isLocalDevMcpEnabled` is `false`, deliver the plugin through the [organization plugins directory](#organization-plugins-admin). To limit plugin-bundled servers to ones you name, or to none, set [`allowedPluginMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedpluginmcpservers) to a list of URL patterns. An empty list admits no plugin-bundled server. With [`skillCreationEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#skillcreationenabled) set to `false`, skills already on the device keep working, as do skills from [organization plugins](#organization-plugins-admin). With `userPluginUploadsEnabled` set to `false`, plugins a user uploaded earlier stay in place. See the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles) for a complete example.
+Setting `isLocalDevMcpEnabled` to `false` and leaving `isDesktopExtensionEnabled` at `false` restricts MCP servers and connectors to those delivered through `managedMcpServers` and `org-plugins/`, plus the remote servers that installed plugins bundle, whether from your marketplaces or added by users. In Code sessions, remote servers that users define in Claude Code's own configuration can also connect; see [Applied as managed policy](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy) for the keys that stop them. To keep a plugin's local server running while `isLocalDevMcpEnabled` is `false`, deliver the plugin through the [organization plugins directory](#organization-plugins-admin). To limit plugin-bundled servers to ones you name, or to none, set [`allowedPluginMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedpluginmcpservers) to a list of URL patterns. An empty list admits no plugin-bundled server. With [`skillCreationEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#skillcreationenabled) set to `false`, skills already on the device keep working, as do skills from [organization plugins](#organization-plugins-admin). With `userPluginUploadsEnabled` set to `false`, plugins a user uploaded earlier stay in place. See the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles) for a complete example.
 
 Setting [`userPluginMarketplacesEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#userpluginmarketplacesenabled) to `false` also hides every marketplace already on the device that your organization didn't [provision](#plugin-marketplaces-admin), whether a user added it in the app earlier or Claude Code registered it from a terminal on the same device. By default, Claude Code adds [Anthropic's official marketplace](https://code.claude.com/docs/en/plugins/anthropic-marketplaces) the first time a user starts an interactive terminal session, so that marketplace is hidden too unless you provision it. The app doesn't install or update plugins from a hidden marketplace. Plugins already installed from a hidden marketplace stay on the device, but they don't appear in the app or load in its sessions until you remove the key or set it back to `true`.
 
@@ -717,7 +759,11 @@ Changes from the console, a bootstrap server, or MDM take effect at the app's ne
 
 The app sends the text of the skill's files to a Claude model on your organization's own inference provider, using the same credential that the user's sessions use.
 
-How well a scan detects a malicious skill depends on the model that runs it. A scan runs on one model from your organization's [model list](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model). Claude Desktop prefers an Opus model, then a Sonnet model, then a Haiku model, but only among the models it can recognize. It recognizes a model when the model ID contains "opus", "sonnet", or "haiku", or when you set `anthropicFamilyTier` on that model in [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels). If your model IDs are a gateway's route names, Claude Desktop may not recognize them, so set `anthropicFamilyTier` on the model that should run scans. `anthropicFamilyTier` also makes that model [stand in for its tier](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemodels) in Cowork and Code sessions. If Claude Desktop recognizes none of your models, it still runs the scan on another model from the list.
+How well a scan detects a malicious skill depends on the model that runs it. A scan runs on one model from your organization's [model list](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model). Claude Desktop chooses the model as follows:
+
+* **Order of preference**: Claude Desktop prefers an Opus model, then a Sonnet model, then a Haiku model, but only among the models it can recognize. If Claude Desktop recognizes none of your models, it still runs the scan on another model from the list.
+* **Recognized models**: Claude Desktop recognizes a model when the model ID contains "opus", "sonnet", or "haiku". It also recognizes a model when you set `anthropicFamilyTier` to `opus`, `sonnet`, or `haiku` on that model in [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels). If your model IDs are gateway routing aliases, Claude Desktop may not recognize them, so set `anthropicFamilyTier` on the model that should run scans. `anthropicFamilyTier` also makes that model [stand in for its tier](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemodels) in Cowork and Code sessions.
+* **Larger skills**: when a skill has a text file over 100 KB, or has more than 400 KB of text in total, Claude Desktop runs the scan on Claude Opus 5.5. If your model list doesn't have Claude Opus 5.5, Claude Desktop runs the scan on Claude Sonnet 5.5. See [Size and file type limits for skills](#size-and-file-type-limits-for-skills).
 
 Your organization pays its inference provider for scans. A scan's tokens count toward the user's [token limit](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemaxtokensperwindow).
 
@@ -736,17 +782,55 @@ The Enterprise Admin Console doesn't show scan results. To collect them, set [`o
 
 While skill scanning is on, Claude Desktop doesn't save a skill that contains any of these:
 
-* A text file larger than 100 KB (100,000 bytes)
-* More than 400 KB (400,000 bytes) of text in total. Each file also uses a small part of this limit.
+* More text than your organization's size limits allow
 * A file that isn't UTF-8 text, such as a Word, Excel, or PowerPoint file
 * A compiled program or an archive, such as an `.exe`, `.jar`, or `.tar` file
 * A version-control, build, or dependency folder, such as `.git`, `dist`, `node_modules`, or `.venv`
 
-A scan [skips some files](#what-skill-scanning-doesn%E2%80%99t-cover), such as PNG and JPEG images and PDFs, so these limits don't apply to them.
+Claude Desktop sets the size limits from your organization's [model list](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model):
 
-The app tells the user why it didn't save the skill. Claude Desktop doesn't start a scan, so the attempt uses no scan tokens and produces no [scan record](#how-a-scan-works).
+| Your model list | Largest text file | All text in the skill |
+| - | - | - |
+| Has Claude Opus 5.5 or Claude Sonnet 5.5 | 1 MB (1,000,000 bytes) | 1 MB (1,000,000 bytes) |
+| Has neither model | 100 KB (100,000 bytes) | 400 KB (400,000 bytes) |
 
-You can't change these limits. To stay within them, a user can split a large file, split one skill into two, or leave out files that the skill doesn't need when it runs, such as tests.
+Some entries for these two models don't allow the 1 MB limits, such as a gateway routing alias without `behavesAs`. See [Models that allow larger skills](#models-that-allow-larger-skills). Before Claude Desktop 18.35363.0, the limits are 100 KB and 400 KB for every model list.
+
+Each file in a skill also uses a small part of the limit for all text, so one file can't fill the whole 1 MB. A scan [skips some files](#what-skill-scanning-doesn%E2%80%99t-cover), such as PNG and JPEG images and PDFs, so these limits don't apply to them.
+
+The app tells the user why it didn't save the skill. For a skill that is too large, the message gives the limit that the skill is over. Claude Desktop doesn't start a scan, so the attempt uses no scan tokens and produces no [scan record](#how-a-scan-works). To stay within the limits, a user can shorten a large file, split one skill into two, or leave out files that the skill doesn't need when it runs, such as tests. Where the 100 KB limit applies, a user can also split a large file.
+
+#### Models that allow larger skills
+
+To allow skills of up to 1 MB, add Claude Opus 5.5 or Claude Sonnet 5.5 to your model list. An entry allows the 1 MB limits when its model ID is one that providers use for these models, such as `claude-opus-5-5` or `us.anthropic.claude-sonnet-5-5`.
+
+Any other model ID, such as the gateway routing alias `acme-claude-opus-5-5` or an Amazon Bedrock application inference profile ARN, doesn't allow the 1 MB limits on its own. If the ID routes to Claude Opus 5.5 or Claude Sonnet 5.5, set `behavesAs` to `claude-opus-5-5` or `claude-sonnet-5-5` on the `inferenceModels` entry for that ID. `behavesAs` also changes [how sessions on that ID behave](https://claude.com/docs/third-party/claude-desktop/models.md#map-an-unrecognized-model-id-to-a-claude-model). `anthropicFamilyTier` doesn't change the size limits.
+
+To check which limits apply on a device that has scanning on, go to **Help > Troubleshooting > Generate Diagnostic Report**, click **Export to file**, and open `skills.txt` in the saved `.zip` file. The line that starts with `Scan size limits in force:` gives both limits in bytes. The same line names the models that scan larger skills, or says why the 100 KB and 400 KB limits apply.
+
+#### Cost and context window for larger skills
+
+A skill over the 100 KB or 400 KB limit costs more to scan and can need a larger context window from your inference provider:
+
+* **Cost**: each save starts a new scan, and one scan of a 1 MB skill can use several hundred thousand input tokens.
+* **Context window**: a 1 MB skill can be longer than 200K tokens, so its scan relies on the model's 1M-token context window. If your provider or your gateway rejects requests of that length, the scan fails and the skill shows **Not reviewed**. **Retry** fails in the same way. If the save was an edit, the user can't use the earlier version either, because the save replaced it.
+
+#### Keep the smaller size limits
+
+To keep the 100 KB and 400 KB limits, for example because your provider rejects requests over 200K tokens, set `supports1m` to `false` on each Claude Opus 5.5 and Claude Sonnet 5.5 entry in [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels). An entry that leaves `supports1m` unset still allows the 1 MB limits. Use your own model IDs in place of the IDs in this example:
+
+```json theme={null}
+{
+  "inferenceModels": [
+    { "name": "claude-opus-5-5", "supports1m": false },
+    { "name": "claude-sonnet-5-5", "supports1m": false }
+  ]
+}
+```
+
+Claude Desktop then refuses a larger skill when the user saves it, and [`skills.txt`](#models-that-allow-larger-skills) shows the 100 KB and 400 KB limits. Users' sessions and the model picker behave as if the entry didn't set `supports1m`.
+
+When [model discovery](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model) fills the model list, `inferenceModels` has no entries to change. List every model that you offer in `inferenceModels`, and set `supports1m` to `false` on these two models. With a gateway, you can instead have the gateway return `supports_1m: false` for these two models in its [model list](https://claude.com/docs/third-party/claude-desktop/gateway.md#models).
 
 ### Changes to skill files after a scan
 

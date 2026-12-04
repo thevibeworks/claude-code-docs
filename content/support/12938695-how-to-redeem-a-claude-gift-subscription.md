@@ -22,13 +22,17 @@ Your experience depends on your current subscription status:
 
 **If you're a new or free user:** Your account is upgraded to the gifted plan immediately. You'll have full access for the duration of the gift.
 
-**If you're a Pro subscriber (web) and receive a Pro gift:** Your Pro subscription is extended by the gift duration.
+**If you're a Pro subscriber (web) and receive a Pro gift:** The gift's value is added to your account as credit and applied automatically to your next invoices. Your plan's renewal date doesn't change. If you're on annual billing, the credit is applied to your next annual renewal.
 
-**If you're a Pro subscriber (web) and receive a Max or Ultra gift:** You're upgraded to the Max or Ultra plan for the gift duration. When the gift ends, your Pro subscription resumes. Any unused time from your Pro billing cycle is added as account credit.
+**If you're a Pro subscriber (web) and receive a Max or Ultra gift:** Your gift starts right away, and your Pro subscription ends. Any unused time from your Pro billing cycle is added as account credit, usually within three days.
 
-**If you're a Max or Ultra subscriber (web) and receive a lower-tier gift:** The gift value is converted to account credit, which is automatically applied to your future invoices.
+**If you're a Max or Ultra subscriber (web) and receive a gift for the same tier or a lower one:** The gift's value is added to your account as credit and applied automatically to your next invoices. Your plan's renewal date doesn't change.
 
-**If you're a Max subscriber (web) and receive a Max or Ultra gift:** Your Max subscription is extended or upgraded to Ultra accordingly.
+**If you're a Max subscriber (web) and receive a higher-tier gift:** Your gift starts right away, and your current subscription ends. Any unused time from your billing cycle is added as account credit, usually within three days.
+
+**If your plan is already set to end:** Any gift starts a new subscription instead of adding credit.
+
+Account credit can also pay for other purchases, such as usage credits, so it may be used before your next subscription invoice. It's based on the gift's price before tax, so where tax applies, it may not cover the full length of the gift.
 
 ## Mobile subscribers
 

@@ -6,6 +6,59 @@
 
 > Release notes for Claude Desktop
 
+**v18.35363.0**
+
+2026-12-03
+
+Bundled Claude Code version: 2.1.335.
+
+For administrators of SSH hosts: SSH helper version 3754268ff2b79cd48061380c856bf0e0153061f7. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Changed the x64 version of Claude on Windows on Arm computers: it now moves to the Arm version at the update after this one.
+* Changed downloads and automatic saves that skip the save dialog: characters such as ampersands, quotes and emoji in file names are replaced with underscores.
+* Changed plugins to load no connectors from a file, such as `.mcp.json`, that starts with a byte-order mark, except plugins that your organization provisions in third-party deployments. The plugin's page names the file and says how to fix it.
+* Fixed many cases of clicks and key presses being ignored for a moment just after a button, card or menu appeared or moved, including Allow and other approval buttons.
+* Fixed a crash on macOS that could close the whole app when starting dictation.
+* Fixed a typed message being lost when the message box had to restart.
+* Fixed some cases of losing a file on a network drive: when Cowork's shell commands on Windows saved over it, or when a download replaced it as the connection dropped.
+* Fixed some cases of a Cowork task going missing from the sidebar after the app stopped while saving it.
+* Fixed scheduled Cowork tasks that you start with Run now refusing some actions instead of asking.
+
+**Code**
+
+* Added a setting, Sessions with no folder, that lets your phone or claude.ai start a Remote Control session on your computer without choosing a folder. The setting is off by default, and it isn't available in third-party deployments or where a HIPAA restriction applies.
+* Changed what SSH hosts need: Claude Code 2.1.335 and a new SSH helper version (shown above). If you install these on your SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
+* Fixed some cases of losing work in a worktree when you archived or deleted its session, removed the worktree, or at the automatic cleanup.
+* Fixed Discard, or starting a session on another branch, deleting work in a separate repository or submodule inside the folder.
+* Fixed some sessions failing to start: when skill syncing never finished, in a folder that was only briefly unreachable, and with a new worktree when a project file couldn't be read for a moment.
+* Fixed a rare case of saving an SSH connection removing the connections kept in `settings.json`.
+* Fixed test runs, builds and linters that failed behind a pipe, such as `npm test | tail`, showing as passed in the transcript.
+* Fixed new sessions with a `WorktreeCreate` hook failing with "This workspace isn't trusted" instead of asking you to trust the folder, when only a parent folder was trusted.
+* Fixed some cases of a task on an SSH host stopping when the connection dropped or was cut while reconnecting.
+
+**3P**
+
+* Added organization plugins on Linux. Claude Desktop installs the plugins that administrators place in `/etc/claude-desktop/org-plugins`. Organization plugins with read-only folders now install on macOS and Linux too.
+* Added the spend limit to Settings > Usage for people who sign in to a Claude apps gateway that reports one. Settings > Usage also has a "This month" range and, where cost estimates are on, a total.
+* Added a Keyboard shortcuts page in Settings, where the Code tab is on. You can change or turn off shortcuts and make Enter start a new line in Code. Cmd+/ on macOS, or Ctrl+/ on Windows and Linux, opens that page, and default shortcuts follow the keyboard layout.
+* Changed `managedMcpServers`: an entry's `headers` and `headersHelper` output go only to the scheme, host and port of its `url`. If a sign-in address elsewhere needs those headers, serve that address at the same scheme, host and port, or exempt it at your gateway, before computers update.
+* Changed skill scanning to accept just under 1 MB of text, in one file or several, when your model list has Claude Opus 5.5 or Claude Sonnet 5.5, unless its entry sets `supports1m` to `false`. A model under another name needs `behavesAs`.
+* Changed Settings to the layout used on claude.ai, with pages regrouped and some renamed, such as System to Desktop app. To browse plugins, open Customize > Plugins > Discover instead of the Directory dialog.
+* Changed the message box in Chat and Cowork: in an open chat or task, the model picker is now in a row under the box. In a Cowork task, the folder and permission pickers are in that row too.
+* Changed the keyboard shortcuts on most approval cards in Cowork: Ctrl+Enter (Cmd+Enter on macOS) allows once and Esc declines. Enter by itself and the number keys are no longer shortcuts there.
+* Changed Cowork where `builtinBrowserEnabled` is on: in a task you attend, Claude no longer asks at each step on a private site that you added to Allowed sites in Settings. To keep the prompts, set `mcpPersistentAlwaysAllowEnabled` to `false`, which also ends saved approvals in Chat and Cowork.
+* Changed connector calls: after a connector renames its tools, your next message usually picks up the new names.
+* Changed the version check for an SSH host's `processWrapper` launcher: it can now start a later Claude Code release (within 30 patches) if it passes the environment and every argument on.
+* Fixed Claude Desktop freezing repeatedly after launch when `managedMcpServers` lists many tools in `toolPolicy`.
+* Fixed some cases of local sessions restarting, or telemetry going to your collector with an expired token, after the sign-in token renews, where `otlpAuthMode` is `inference-credential`.
+* Fixed Teams message search in the built-in Microsoft 365 connector failing with "Unexpected resource type" for some organizations on GCC High.
+* Fixed plugin marketplaces in a git repository failing to download or update on Windows with some versions of Git for Windows, such as 2.56.0.
+* Fixed conversations imported from Claude.ai opening as read-only Cowork tasks when Chat is on and Cowork is off. Those that nobody continued or archived now open as chats.
+* Fixed shell commands in a Cowork task or chat continuing to fail after the workspace stopped unexpectedly. They work again from your next message.
+* Fixed some cases of Claude saying that no connector is set up when your organization's connector is only switched off or signed out. It now usually names the connector and points to Connectors in the + menu.
+
 **Coming soon: Code Mode in the Code tab**
 
 2026-12-02
