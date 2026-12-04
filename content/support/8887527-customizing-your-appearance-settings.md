@@ -6,20 +6,22 @@
 
 2. Navigate to **Settings > Appearance** (or **Settings > General** in the older Settings layout).
 
-3. Select from Light, Match System, and Dark under **Color mode**.
+3. Next to **Theme**, select System, Light, or Dark.
 
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/1648260417/d478c757c7115ad58a12026d4caf/AD_4nXc__Qop4X9hknWGfGj_y_DCpLutLruhxIclJIfir0ilsgNMg7X8ksIVnqk1Oce5FKlGIOYu9CKbVsu8DqD7iIY2aC0ZfXMyFTeAdNq-Cao2mXcj_WUpNF0kM2HoYR_dEx6N_cuJow)
+![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2854375243/2726290e2eda1dbc4ef92ce3810b/theme.png)
 
 ## How to change your font
 
-1. In **Settings > Appearance** (or **Settings > General** in the older Settings layout), find **Chat font**.
+1. In **Settings > Appearance** (or **Settings > General** in the older Settings layout), find **Interface font**.
 
-2. Select from Default, Match System, and Dyslexic Friendly.
+2. Select from Default, Anthropic Sans, System, OpenDyslexic, and Atkinson Hyperlegible Next. To choose whether Claude's responses use the same font, set **Response font** to Match interface or Anthropic Serif.
 
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/1648260416/7fc0803d44d8de40f8e6636b2eb6/AD_4nXf0UEDa1i2QmqlQtoB5BgpQ-FfZVzss_7wMVQdvkmEDSfoTxixnG0GSxC6qrOs21HdkXH-I2Yn_GHDAf8yjd6FJtoh9FadALozvIErFp9r8LychDGLPb7OpN1CN4PRcgVAYNCre)
+![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2854377515/06694b9c7bf6e19499a882400cc7/fonts.png)
+
+In the refreshed look on Claude for iOS, open the side menu, tap the gear (or your initials or photo) to open Settings, then tap “Response font” and choose “Anthropic Sans” or “Anthropic Serif.”
 
 ## Can I disable the sidebar?
 
-It's not currently possible to completely disable the sidebar. You can click the button on the top right of the sidebar to open or close it.
+It's not currently possible to completely disable the sidebar. You can click the button at the top left of the sidebar to open or close it.
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/1941108004/5217903737ddd9bb62fe5d7a904c/CleanShot+2026-01-14+at+09_12_58.png)

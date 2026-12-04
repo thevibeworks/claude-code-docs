@@ -88,7 +88,12 @@ Commands that Claude runs in the advanced file analysis sandbox can reach the ho
 
 ## Configuration
 
-Claude Desktop ignores `chatTabEnabled`, `chatAdvancedFileAnalysisEnabled`, and `coworkTabEnabled` while the `desktopHome` key for [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#how-unified-claude-interacts-with-chat-and-cowork-settings) has a value, including `off`. It also ignores them while Unified Claude is [on by default](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#enabling-unified-claude). With the value `off`, Chat and Cowork are off.
+[Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) decides whether users have Chat:
+
+* **Unified Claude is on** ([the default](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#enabling-unified-claude)): Chat and Cowork are combined into one experience.
+* **Unified Claude is off** ([`desktopHome`](https://claude.com/docs/third-party/claude-desktop/configuration#desktophome) is set to `off`): users don't have Chat or Cowork.
+
+In both cases, Claude Desktop [ignores](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#how-unified-claude-interacts-with-chat-and-cowork-settings) `chatTabEnabled`, `chatAdvancedFileAnalysisEnabled`, and `coworkTabEnabled`.
 
 Where `desktopHome` is unset and Unified Claude is off, for example in some earlier versions of Claude Desktop, these keys control Chat:
 
@@ -97,9 +102,7 @@ Where `desktopHome` is unset and Unified Claude is off, for example in some earl
 | [`chatTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chattabenabled) | off | Makes Chat available. Chat is opt-in: it appears in the app only when this key is explicitly `true`. |
 | [`chatAdvancedFileAnalysisEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chatadvancedfileanalysisenabled) | off | Allows code execution in the sandbox described under [Advanced file analysis](#advanced-file-analysis), on attached files and, inside a project, on files in the project's folders. Has no effect unless Chat is enabled. |
 
-While `desktopHome` is unset and Unified Claude is off, the app's main process enforces `chatTabEnabled`. When the key is unset or `false`, Chat doesn't appear in the app. The app also refuses to start or continue a Chat conversation, including conversations created before an admin turned the key off.
-
-While `desktopHome` is unset and Unified Claude is off, at least one surface must stay on, and Chat counts toward that only when `chatTabEnabled` is explicitly `true`. Under that rule, if a configuration turns off Cowork and Code without turning on Chat, Claude Desktop turns Cowork back on, with a validation warning.
+While `desktopHome` is unset and Unified Claude is off, the app's main process enforces `chatTabEnabled`. Unless the key is `true`, the app refuses to start or continue a Chat conversation, including conversations created before an admin turned the key off. If a configuration leaves Chat, Cowork, and Code all off while `desktopHome` is unset and Unified Claude is off, Claude Desktop turns Cowork back on and shows a validation warning.
 
 ## Where Chat data lives
 

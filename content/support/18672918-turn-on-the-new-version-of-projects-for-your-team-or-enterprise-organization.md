@@ -10,7 +10,7 @@ Threads share the project's instructions, cloud threads also start with its memo
 
 On Enterprise plans, Owners, Primary Owners, and users whose custom role has Owner access can turn on the new version of projects.
 
-On Team plans, Owners and Primary Owners can turn on the new version of projects. In eligible Team organizations, the new version starts turning on by default December 9, 2026, unless an Owner or Primary Owner keeps it off before then.
+On Team plans, Owners and Primary Owners can turn on the new version of projects. In eligible Team organizations, the new version starts turning on by default December 17, 2026, unless an Owner or Primary Owner keeps it off before then.
 
 ## Who can use it
 
@@ -40,11 +40,11 @@ To turn Projects on for your organization:
 
 Users then open Projects in the sidebar on the web, in Claude Desktop, or in Claude Mobile, and select “New project.”
 
-On Team plans, Projects starts turning on by default December 9, 2026. To keep Projects off:
+On Team plans, Projects starts turning on by default December 17, 2026. To keep Projects off:
 
 1. Navigate to **[Organization settings > Projects](http://claude.ai/admin-settings/projects)**.
 
-2. Click "Keep disabled" before December 9, 2026.
+2. Click "Keep disabled" before December 17, 2026.
 
 ## What happens to classic projects
 

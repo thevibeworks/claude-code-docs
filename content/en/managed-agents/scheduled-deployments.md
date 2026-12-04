@@ -245,6 +245,32 @@ The following example creates a deployment:
     }
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_deployment" "weekly_compliance_scan" {
+    name = "Weekly compliance scan"
+    agent = {
+      agent = { id = "agent_011CYm1BLqPXpQRk5khsSXrs" }
+      # or { id = anthropic_beta_agent.<name>.id, version = anthropic_beta_agent.<name>.version }
+    }
+    environment_id = "env_01595EKxaaTTGwwY3kyXdtbs" # or anthropic_beta_environment.<name>.id
+    schedule = {
+      cron = {
+        expression = "0 20 * * 5"
+        timezone   = "America/New_York"
+      }
+    }
+    initial_events = [
+      {
+        user_message = {
+          content = [
+            { text = { text = "Run the weekly compliance scan." } },
+          ]
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 The response includes a deployment object with a populated `schedule.upcoming_runs_at` with the next upcoming fire times, to confirm your schedule was set correctly.

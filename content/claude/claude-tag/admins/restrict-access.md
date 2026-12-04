@@ -113,6 +113,8 @@ To keep Claude out of channels by name ahead of time, add a [blocked channel pat
 
 Steps 1–3 do not delete any data. Removing Claude from a channel stops it responding there; the channel's memory and routines stay on record, and re-adding Claude restores them.
 
+If your organization has a [retention period for sessions](https://claude.com/docs/claude-tag/concepts/data-lifecycle.md#how-long-data-is-kept), a channel's sessions can still be deleted after these steps, once they've been inactive for longer than the period.
+
 Steps 4 through 6, and disconnecting the workspace, each delete something different:
 
 * **Remove the channel's scope (step 4):** deletes the channel's sessions, memory, routines, and published artifacts; see [what each action deletes](https://claude.com/docs/claude-tag/concepts/data-lifecycle.md#actions-in-claude).
@@ -218,7 +220,7 @@ Use **Channel only** to keep Claude available in a channel shared with contracto
 * No connections inherited from the workspace or the organization. A connection set directly on the channel still applies.
 * No repositories from the workspace or the organization.
 * No instructions set on the workspace or the organization. Instructions set on the channel itself still apply.
-* No memory, including this channel's own, and no skills.
+* No memory other than this channel's own notes. Claude can read and change the [channel's notes](https://claude.com/docs/claude-tag/users/memory.md#channel-and-workspace-memory) at the request of anyone it answers, guests included. It can't read or save workspace notes while a guest is present.
 * No [environment set on the scope](https://claude.com/docs/claude-tag/admins/customize.md#configure-the-environment-for-a-scope). The session runs on the standard environment, so the setup script, environment variables, and network access level of the environment you chose don't apply while a guest is present.
 
 Claude decides which access applies when a conversation starts. When no guest is in the channel, new conversations get the same access as under **Full access**.
@@ -231,7 +233,7 @@ While a guest is present, Claude doesn't publish [artifacts](https://claude.com/
 
 A guest can talk to Claude by mentioning `@Claude` or by replying in a thread Claude is part of, and Claude answers them. A guest can't approve a tool or permission request, and can't restart, mute, fork, or stop the session. If a guest clicks approve, nothing is granted.
 
-Treat a channel's instructions, and the instructions in any bundle attached directly to the channel, as visible to everyone in that channel, including guests. Under **Channel only**, Claude follows them in replies that guests can read and respond to.
+Treat a channel's instructions, and the instructions in any bundle attached directly to the channel, as visible to everyone in that channel, including guests. Under **Channel only**, Claude follows them in replies that guests can read and respond to. Treat the channel's notes as visible to guests as well. Claude can repeat or change what the notes say when a guest asks. A guest can also have Claude use the connectors and repositories that still apply while a guest is present.
 
 **Channel only** takes effect where the **New** [Claude Tag version](https://claude.com/docs/claude-tag/admins/workspaces.md#turn-claude-tag-on-or-off-and-set-the-version-for-a-scope) answers. Under **Channel only** on a scope still set to **Legacy (disabled)**, a channel that includes a guest is treated as **Restrict**.
 
@@ -280,17 +282,18 @@ Claude answers in a Slack Connect channel where [**How should Claude work in cha
 * **Attached directly to the channel.** The bundle applies whether it was [attached to the channel](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#attach-to-a-channel) before or after the channel was shared and whoever attached it, unless it's set to apply only in channels with guests.
 * **Inherited, or attached by a channel rule.** A bundle inherited from the workspace or the **Slack** page, or attached by a [channel rule](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#attach-a-bundle-to-channels-by-name), doesn't apply, except a bundle attached specifically for Slack Connect channels.
 
-When a bundle applies there, Claude can use the bundle's connectors for anyone it answers in the channel, including the other company's people.
+When a bundle applies there, Claude can use the bundle's connectors and repositories for anyone it answers in the channel, including the other company's people.
 
 > [!WARNING]
 >
-> Treat the channel's instructions, and the connectors in its bundles, as available to the other company. Before you turn Claude on in a Slack Connect channel, or share a channel where it's already on, open the channel's page under [**Claude's access > Channels**](https://claude.ai/admin-settings/claude-tag?access=channels), check its bundles, and [remove the channel from any bundle](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#choose-where-a-bundle-applies) you don't want used there.
+> Treat the channel's instructions, its notes, and the connectors and repositories Claude has there as available to the other company. Before you turn Claude on in a Slack Connect channel, or share a channel where it's already on, open the channel's page under [**Claude's access > Channels**](https://claude.ai/admin-settings/claude-tag?access=channels), check its bundles, and [remove the channel from any bundle](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#choose-where-a-bundle-applies) you don't want used there. Check the channel's [memory files](https://claude.com/docs/claude-tag/admins/audit.md) as well.
 
 When it answers there, Claude also has:
 
 * No connections inherited from the workspace or the **Slack** page.
 * No instructions set on the workspace or on the **Slack** page.
-* No memory, skills, or repositories.
+* No repositories inherited from the workspace or the **Slack** page.
+* No memory other than this channel's own notes. Claude can read and change the [channel's notes](https://claude.com/docs/claude-tag/users/memory.md#channel-and-workspace-memory) at the request of anyone it answers there, including the other company's people. It can't read or save workspace notes there.
 * No [environment set on the scope](https://claude.com/docs/claude-tag/admins/customize.md#configure-the-environment-for-a-scope). The session runs on the standard environment.
 
 In a Slack Connect channel, Claude also doesn't search your workspace, look up people or channels, read other channels, publish [artifacts](https://claude.com/docs/claude-tag/concepts/security-and-data.md#artifact-visibility), or set up [routines](https://claude.com/docs/claude-tag/users/proactivity.md). Routines set up in the channel before it was shared don't run there.
@@ -473,7 +476,7 @@ A member whose custom role includes the permission is a Claude Tag admin. A Clau
 
 Some actions stay outside the permission:
 
-* **Owner-only**: the **Enable Claude Tag in Slack** switch, the [**Allow direct messages**](#allow-or-disable-direct-messages) toggle, the [restriction toggle](#restrict-who-can-use-claude), pairing or disconnecting workspaces, [channel name patterns](#block-or-auto-join-channels-by-name) and the bundles on them, and the [**Channels Claude can search**](#limit-which-channels-claude-can-search) setting
+* **Owner-only**: the **Enable Claude Tag in Slack** switch; the [**Allow direct messages**](#allow-or-disable-direct-messages) toggle; the [restriction toggle](#restrict-who-can-use-claude); pairing or disconnecting workspaces; [channel name patterns](#block-or-auto-join-channels-by-name) and the bundles on them; the [**Channels Claude can search**](#limit-which-channels-claude-can-search) setting; and the [**Retention policy**](https://claude.com/docs/claude-tag/concepts/data-lifecycle.md#delete-inactive-sessions-automatically) setting
 * **The Claude GitHub App**: [installing the app](https://claude.com/docs/claude-tag/admins/configure-github.md) needs an owner of your GitHub organization
 * **Spend limits and usage analytics**: [usage analytics](#usage-analytics) is open to anyone with permission to view your organization's Analytics dashboard; [spend limits](https://claude.com/docs/claude-tag/admins/set-spend-limit.md) live on the usage page
 

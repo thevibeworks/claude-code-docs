@@ -194,6 +194,15 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
       )
       puts environment.id
       ```
+
+      ```hcl Terraform
+      resource "anthropic_beta_environment" "self_hosted" {
+        name = "self-hosted"
+        config = {
+          self_hosted = {}
+        }
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -222,7 +231,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.15.0
+        VERSION=2.16.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;

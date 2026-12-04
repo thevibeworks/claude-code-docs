@@ -293,7 +293,7 @@ On the **Connectors** tab, you set all connectors, each connector, or each tool 
 
 - **Always allow:** Every tool on the connector is available, and members can set their own approval to “Always allow” to skip the per-call confirmation.
 
-- **Needs approval:** Every tool is available, but members confirm each call. The “Always allow” option is removed from their personal approval menu for these tools.
+- **Needs approval:** Every tool is available, but members confirm each call. The “Always allow” option is removed from their personal approval menu for these tools. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval.
 
 - **Blocked:** The connector or tool is hidden. Claude can’t see it or call it.
 

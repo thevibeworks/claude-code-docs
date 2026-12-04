@@ -30,9 +30,9 @@ If your organization already allows Marketplace apps, this takes about two minut
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2707281468/abc0497defca04936c9a4b97d147/8b17d05f-3fb1-4e49-8d1f-65364ac3f496)
 
-3. The first time, Google asks you to allow two permissions. Review them and click "Allow":
+3. The first time, Google asks you to allow the permissions Claude needs. Review them and click "Allow":
 
-  ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2707282342/f583a396098ff16e3cbd156d4a2a/112c6459-79c6-4fbb-9bc0-748fda6f592f)
+  ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2854959233/47cda48ba103288448e3c34f8275/google-permissions.png)
 
 4. Sign in with your Claude account in the sidebar, and optionally enable your connectors.
 
@@ -126,9 +126,9 @@ Claude can also answer questions without editing anything: "What changed between
 
 ## How Claude works in your file
 
-### Claude reads the file you have open, and only that file
+### Claude reads the file you have open
 
-When you send a message, Claude reads the relevant parts of the open file, plus whatever you have selected. Apart from content from any connectors you turn on, it cannot see other files in your Drive, your email, or your calendar. If you need Claude to use content from somewhere else, paste it into the chat or attach a file.
+When you send a message, Claude reads the relevant parts of the open file, plus whatever you have selected. Apart from content from any connectors you turn on, it cannot see your email, your calendar, or other files in your Drive. The exception is spreadsheets: if you or your admin grants the Sheets permission for native Google charts, Claude can read, change and delete any spreadsheet you can open, from all three apps. If you need Claude to use content from somewhere else, paste it into the chat or attach a file.
 
 ### Edits happen in place, as you
 
@@ -149,7 +149,7 @@ In Google Docs, you also prompt Claude to propose text changes as cards you acce
 
 Regardless of mode, Claude stops and asks before it inserts an image from a web address, adds a link, or removes anyone's access. These show a "Security review" label and there is no "always allow" option for them.
 
-Claude cannot share the file, give anyone access, or change who owns it. It also cannot create menus or scheduled automations, or load arbitrary web pages into your file. These requests are refused even if you ask.
+Claude cannot share the file, give anyone access, or change who owns it. It is also designed not to load arbitrary web pages into your file, or to create menus or scheduled automations. Claude is designed to refuse these requests.
 
 ### What else is in the sidebar
 
@@ -173,7 +173,7 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 - Works only in Google Docs, Sheets, and Slides files. Google doesn’t support extensions in Word, Excel, or PowerPoint files, even when you open them in Docs, Sheets, or Slides. To use Claude on one, convert it first (**File > Save as Google Docs**, **Save as Google Sheets**, or **Save as Google Slides**) and open Claude in the new file.
 
-- Works only on the file it’s opened in. Claude can’t open, create, or copy other files in Drive, and can’t export the file as a PDF or download.
+- Claude is designed to work only on the file it’s opened in. If you or your admin grants the Sheets permission for native Google charts, that permission lets Claude create spreadsheets, and read, change and delete any spreadsheet you can open, from all three apps. Claude can’t open, create, or copy other kinds of files in Drive, and can’t export the file as a PDF or download.
 
 - Keep the sidebar open while Claude is working. Closing it stops the current task.
 
@@ -197,7 +197,7 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 - Connected Sheets tabs (live BigQuery data) cannot be read or edited. Use Data, Data connectors, Extract to pull the rows into a regular tab first.
 
-- Claude cannot create triggers, custom menus, or scheduled refreshes.
+- Claude is designed not to create triggers, custom menus, or scheduled refreshes.
 
 ### Google Slides
 
@@ -211,16 +211,26 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 ## Security, privacy, and admin controls
 
-Claude sees only the file you have open, plus any connectors you turn on, your content is handled under your existing Claude terms and is not used for training, and Google Workspace admins control who has the extension.
+Claude is designed to see only the file you have open, plus any connectors you turn on. If you or your admin grants the Sheets permission for native Google charts, Claude can read, change and delete any spreadsheet you can open, from all three apps. Your content is handled under your existing Claude terms and is not used for training, and Google Workspace admins control who has the extension.
 
 ### Permissions Claude asks Google for
 
-Claude requests two Google permissions, the minimum needed to show a sidebar and edit the file it is opened in. It does not request access to Drive, Gmail, Calendar, your contacts, or the ability to make network requests from your file.
+Claude needs two Google permissions to show a sidebar and edit the file it is opened in. Google may also ask for permissions for two features, even if you don’t have them:
 
-| **Permission Google shows you**                                                                       | **Why Claude needs it**                                                                                                  |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Display and run third-party web content in prompts and sidebars inside Google applications            | Shows the Claude sidebar inside Docs, Sheets, and Slides                                                                 |
-| View and manage documents, spreadsheets, or presentations that this application has been installed in | Lets Claude read and edit the one file you opened it in. Google enforces this: the extension cannot open any other file. |
+- Native Google charts in Slides: read, change and delete any spreadsheet you can open, and create new ones.
+
+- Auto-open in Docs and Sheets: create triggers, which run code without you starting it.
+
+Treat a permission granted in one app as granted in all three. Google may ask you to review these permissions before Claude opens. If you cancel that screen, Claude doesn’t open. If your admin installed Claude for you and has already granted these permissions, you shouldn’t see it.
+
+Claude does not request access to Gmail, Calendar, your contacts, other kinds of files in Drive, or the ability to make network requests from your file. The table below lists the two permissions Claude needs.
+
+To see what each permission covers, and how admins can grant them, read **[Data storage for Claude in Google Docs, Google Sheets, and Google Slides](https://claude.com/docs/office-agents/google-workspace-data-storage)**.
+
+| **Permission Google shows you**                                                                       | **Why Claude needs it**                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Display and run third-party web content in prompts and sidebars inside Google applications            | Shows the Claude sidebar inside Docs, Sheets, and Slides                                                                                                                                                                                                   |
+| View and manage documents, spreadsheets, or presentations that this application has been installed in | Lets Claude read and edit the one file you opened it in. Google enforces this unless you or your admin grants the Sheets permission for native Google charts, which lets Claude read, change and delete any spreadsheet you can open, from all three apps. |
 
 ### How your data is handled
 
@@ -314,7 +324,7 @@ No. One install from the Marketplace adds Claude to all three.
 
 ### Can Claude see my other files in Google Drive
 
-Not by default. Google restricts the extension to the single file it is opened in. However, if you have the Google Drive MCP connected, Claude can use that to see other files. This is off by default.
+Only spreadsheets, and only if you or your admin grants the Sheets permission for native Google charts, which lets Claude read, change and delete any spreadsheet you can open, from all three apps. Otherwise, Google restricts the extension to the single file it is opened in. The exception is the Google Drive MCP: if you have it connected, Claude can use it to see other files. It is off by default.
 
 ### Can other people in the file see my conversation with Claude?
 

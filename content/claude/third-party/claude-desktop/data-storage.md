@@ -44,7 +44,7 @@ Within the application-data directory:
 | `local-agent-mode-sessions/` | Cowork and Chat conversation history. One `local_<uuid>.json` file plus a working directory per session, scoped by the `ant-did` device identifier and the organization ID, not by who is signed in to the app. The working directory includes an `uploads/` subdirectory with copies of files attached to the conversation and an `outputs/` subdirectory for files Claude creates. |
 | `local-agent-mode-sessions/.../memory/` | Cowork memory: a `CLAUDE.md` instructions file plus a `memory/` subdirectory of Markdown notes Claude writes about the user's preferences, projects, and feedback. See [Memory](#memory). |
 | `local-agent-mode-sessions/.../spaces/<projectId>/memory/` | Markdown memory notes for one project, used by Cowork sessions and Chat conversations inside that project. See [Memory](#memory). |
-| `local-agent-mode-sessions/.../<sessionId>/audit.jsonl` | Log of one Cowork session or Chat conversation. It holds the full text of prompts, Claude's responses, and tool inputs and results. See [Session audit log](#session-audit-log). |
+| `local-agent-mode-sessions/.../<working-directory>/audit.jsonl` | Log of one Cowork session or Chat conversation, in its [working directory](#session-working-directory-names). The log holds the full text of prompts, Claude's responses, and tool inputs and results. See [Session audit log](#session-audit-log). |
 | `typed-artifacts/` | [Designs and slide decks](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md), with the comments on them, and the design systems that users added on the computer. The files of up to 20 of the newest saves of each design or deck stay here, so those files can include content that users have since removed. |
 | `claude-code-sessions/` | Code session records holding each session's working folder, settings, title, and sometimes a short summary. The conversation transcripts themselves are in Claude Code's own store at `~/.claude/projects/`, outside this directory. |
 | `scratch-workspaces/` | The private working folders of Code sessions that users start without choosing a folder. When a user deletes such a session, the app deletes its folder, with its files, about a week later. [Automatic deletion of idle sessions](#automatic-deletion-of-idle-sessions) deletes the folder when it deletes the session. A folder that another session still uses stays. A folder that a [scheduled task](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md) runs in also stays, unless automatic deletion deletes the session. |
@@ -68,6 +68,15 @@ Separately from the application-data directory, Claude Desktop writes live artif
 On Windows virtual desktops that reset when users sign out, keep each user's whole Windows profile, including `%LOCALAPPDATA%`, from one sign-in to the next, for example with a profile container. Roaming profiles alone aren't enough, because by default they leave out `%LOCALAPPDATA%`.
 
 FSLogix profile containers aren't enough where the data is at the `Packages` path above, because FSLogix doesn't keep the package's `LocalCache` folder. In Claude Desktop 7.37095.0 or later, on Windows 10 version 21H2 or later and on Windows Server 2022, except with the Microsoft Store package, a user with no data at that path gets a directory at `%LOCALAPPDATA%\Claude-3p\`, which FSLogix keeps. If [endpoint security software blocks the program that creates that directory](https://claude.com/docs/third-party/claude-desktop/installation.md#endpoint-security-software), the data goes to the `Packages` path. Users lose data that isn't kept, such as chats, Cowork tasks, memory, designs, and slide decks.
+
+### Session working directory names
+
+Each Cowork session or Chat conversation that runs on the device has a working directory beside its `local_<uuid>.json` file, under `local-agent-mode-sessions/` in the [application-data directory](#where-data-lives). If your backup, collection, or endpoint tooling finds working directories by name, match both of these names:
+
+* **The first eight characters of the UUID**: the name that a new session gets. For example, the session in `local_9f8e7d6c-5b4a-4c3d-9e1f-0a1b2c3d4e5f.json` uses the directory `9f8e7d6c/`.
+* **`local_<uuid>/`**: the name that a new session gets when the eight-character name is already in use. Working directories that an earlier version of Claude Desktop created also keep this name.
+
+The parent directories can also have eight-character names, so look for working directories only in the directory that holds the `local_<uuid>.json` files.
 
 ### Data shared with standard Claude Desktop
 
@@ -112,9 +121,9 @@ During Cowork sessions, Claude writes short Markdown files recording what it has
 
 Where sessions run on the device, users find the memory controls in these places:
 
-* **Pause memory**: users go to **Settings > General** and turn off the **Use memory in sessions** toggle to pause memory for new sessions and conversations (existing files are kept but not read or updated). In Claude Desktop 7.37095.0 or later, the app then asks how to turn off memory, and users select **Pause memory**
+* **Pause memory**: users go to **Settings > Appearance** and turn off the **Use memory in sessions** toggle to pause memory for new sessions and conversations (existing files are kept but not read or updated). In Claude Desktop 7.37095.0 or later, the app then asks how to turn off memory, and users select **Pause memory**
 * **Reset memory**: in Claude Desktop 7.37095.0 or later, users turn off the same toggle and select **Reset memory**. The app then turns off memory and deletes the notes that Claude uses in Cowork and projects on that device. The `CLAUDE.md` instructions file stays, and so do notes that Claude saved on that device for a different organization. After a pause, sessions that users started while memory was on can still read and save notes when users continue those sessions. After a reset, those sessions keep what Claude already read from the deleted notes, and Claude can still save new notes when users continue those sessions
-* **Review and delete notes**: where your configuration allows Cowork and the device can run it, users go to **Settings > General** and scroll to the **Memory** heading. Users can review and delete individual notes there.
+* **Review and delete notes**: where your configuration allows Cowork and the device can run it, users go to **Settings > Appearance** and scroll to the **Memory** heading. Users can review and delete individual notes there.
 * **Edit global instructions**: where your configuration allows Cowork, users go to **Settings > Cowork** and click **Edit** next to **Global instructions** to change the `CLAUDE.md` file that is included in every session
 
 ### Project memory
@@ -244,7 +253,7 @@ Other deletions continue, such as these:
 
 ## How users free up disk space
 
-The **Storage** window shows how much disk space Claude uses on the device. To open it, users go to **Settings > This computer > System** and click **Manage** next to **Storage**. They can also enter `/storage` in the message box in Chat, Cowork, or Code. The window requires Claude Desktop 3.6556.1 or later.
+The **Storage** window shows how much disk space Claude uses on the device. To open it, users go to **Settings > Desktop app** and click **Manage** next to **Storage**. They can also enter `/storage` in the message box in Chat, Cowork, or Code. The window requires Claude Desktop 3.6556.1 or later.
 
 In the window, users can free up disk space that their own sessions use on the device, except for pinned sessions:
 

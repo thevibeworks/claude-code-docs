@@ -32,6 +32,22 @@ The built-in browser is separate from your own browser. Claude doesn't see your 
 
 **Note:** Anything you sign in to inside the built-in browser is available to Claude in future Cowork sessions on that computer. Be deliberate about which sites you sign in to, especially sites that handle money or personal information.
 
+### Sensitive information you enter
+
+When you type into a page in the built-in browser, Claude is designed not to see:
+
+- Passwords in password fields
+
+- Credit card information
+
+- One-time codes
+
+- Other information we detect as sensitive, such as Social Security numbers
+
+Detection won't catch everything. Other sensitive information you enter might enter Claude's context.
+
+**Important:** Don't enter information in the browser that you don't want Claude to see.
+
 ## Built-in browser or Claude in Chrome
 
 Cowork can use the web in two ways:

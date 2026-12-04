@@ -546,7 +546,7 @@ A connector you use on claude.ai is missing when you work with Claude in Slack, 
 
 Where you message Claude determines which connectors apply. A channel session uses the connections an admin attached to it. Claude can also [use your personal connectors there](https://claude.com/docs/claude-tag/concepts/personal-connectors.md) for your own tasks, after you allow it. A one-to-one DM runs on your own claude.ai account and uses that account's connectors.
 
-You set up and authenticate connectors on claude.ai under **Customize > Connectors**; Slack has no connector settings of its own. The [settings map](https://claude.com/docs/claude-tag/concepts/settings-map.md) covers every settings surface.
+You set up and authenticate connectors on claude.ai; Slack has no connector settings of its own. The [settings map](https://claude.com/docs/claude-tag/concepts/settings-map.md) covers every settings surface.
 
 **How to resolve**
 
@@ -555,7 +555,7 @@ For a channel, ask your admin to [add a connection](https://claude.com/docs/clau
 For a DM, work through these in order:
 
 1. Check that your Claude account is connected. DM `@Claude` and it prompts you to connect if it isn't.
-2. Check that the connector shows as connected under **Customize > Connectors** on claude.ai.
+2. Check that the connector is in [your connectors](https://claude.ai/customize/connectors/yours) on claude.ai and doesn't ask you to connect it.
 3. For a custom connector on a Team or Enterprise plan, an Owner adds it to the organization before you can connect it; see [add a connector by URL](https://claude.com/docs/connectors/custom/add-unlisted.md#add-a-connector-by-url).
 4. After connecting or reconnecting the connector on claude.ai, send Claude a new top-level direct message. A session loads its connectors when it starts, so your existing DM threads keep the set they started with and don't pick up the change.
 

@@ -210,19 +210,32 @@ For the Claude Code command line, the counterpart is managed settings. [Restrict
 
 ### Turn plugins and skills off for everyone
 
-You can turn plugins and skills off for your whole organization. This also stops Claude Code from loading the plugins it syncs from members' claude.ai accounts.
+You can turn plugins and skills off for your whole organization. Turning them off changes what members get:
 
-**1. Open the Policy tab**
+* **claude.ai**: members can't add or use plugins, and your organization's own skills are off as well. On **Customize > Plugins**, or **Plugins** if the sidebar shows that instead, members see a notice that Skills is turned off, such as **Skills must be enabled in order to use plugins.**
+* **Cowork**: tasks on members' computers start without plugins, including plugins members added to Cowork themselves, and without the skills that sync from claude.ai
+* **Code tab**: sessions in Claude Desktop start without the plugins and skills that sync from your organization and members' accounts. Plugins a member installed with Claude Code on their own computer still load.
+* **Claude Code**: the command line stops loading the plugins it syncs from members' claude.ai accounts
+* **Claude Science**: the app stops getting your organization's plugins and the skills from claude.ai, as [Organization skills](https://claude.com/docs/claude-science/admin-controls.md#organization-skills) in the Claude Science docs describes
+* **Hooks**: when a plugin stops loading, its [hooks](https://code.claude.com/docs/en/hooks) stop running too, even for a plugin you set to **Required**
 
-Go to [**Organization settings > Plugins & skills > Policy**](https://claude.ai/admin-settings/skills?tab=policy).
+To stop only the sync into Claude Code, set `syncClaudeAiPlugins` to `false` in Claude Code managed settings instead. That stops the sync into the Claude Code command line and the **Code** tab of Claude Desktop, and leaves plugins on in claude.ai and Cowork. [Control which synced plugins load](https://code.claude.com/docs/en/plugins/loading#control-which-synced-plugins-load) in the Claude Code docs covers that setting.
 
-**2. Turn off Skills**
+> [!WARNING]
+>
+> When you turn plugins and skills off, Claude Desktop may remove the synced plugins and skills it saved on members' computers, along with any changes members made to them. Removal can include plugins your organization installs by default or requires, and plugins members installed or uploaded to their own accounts. When you turn plugins and skills back on, those plugins and skills download again, but the changes don't come back.
 
-Turn off **Skills**.
+To turn plugins and skills off:
 
-Members then see **Skills must be enabled in order to use plugins.** on **Customize > Plugins**, and they can't add or use plugins there. The organization's own skills are off as well.
+**1. Open Policy**
 
-To stop the sync into Claude Code and leave plugins on in claude.ai and Cowork, set `syncClaudeAiPlugins` to `false` in Claude Code managed settings instead. [Control which synced plugins load](https://code.claude.com/docs/en/plugins/loading#control-which-synced-plugins-load) in the Claude Code docs covers that setting.
+Go to [**Policy** in **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). If **Organization settings** lists **Plugins & skills** or **Skills**, **Policy** is a tab on that page. Otherwise, **Policy** is a page under **Library**.
+
+**2. Turn off plugins and skills**
+
+Turn off the switch for plugins and skills.
+
+To turn plugins and skills back on, turn the switch back on in [**Policy** in **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy).
 
 ### Let members share plugins with each other
 

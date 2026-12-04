@@ -20,7 +20,7 @@ Try these on a computer:
 * On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science). In the Claude desktop app, you can also go to **Settings > Capabilities > Claude Science**.
 * Check that you're signed in to the account you want.
 
-Claude Science in Claude is in beta and still rolling out, so you may not have it yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on.
+Claude Science in Claude is in beta and still rolling out to Enterprise, so Enterprise organizations may not have it yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on and whether **Artifacts** is on too.
 
 ## When adding the plugins doesn't work
 
@@ -55,6 +55,10 @@ On Team and Enterprise plans, an Owner controls these settings.
 To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan look for allowed websites or allowed domains in **Settings > Capabilities**. On Team and Enterprise plans, ask an Owner.
 
 Then ask again. If Claude still can't reach the site, wait a few minutes and start a new chat. Network settings in the Claude Science desktop app don't apply in Claude by themselves.
+
+## When a figure or table doesn't open
+
+If a figure, table, or other preview stays blank or won't open, your network, VPN, or security software may be blocking `www.claudeusercontent.com`, which Claude uses to show previews. Ask your IT team to allow it, or try another network.
 
 ## When Claude asks for approval often
 

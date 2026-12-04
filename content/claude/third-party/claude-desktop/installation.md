@@ -17,6 +17,14 @@ Cowork, the agent workspace at the center of Claude Desktop on 3P, has the follo
 | Operating system | macOS 14 (Sonoma) or later | Windows 10 build 19041 (version 2004) or later, including Windows 11 | Ubuntu 22.04 or later, or Debian 12 or later |
 | CPU architecture | Apple silicon or Intel (x64) | x64 or Arm64 | x64 or Arm64 |
 | Installer | `.dmg` | `.msix` | `.deb` |
+| Memory | 8 GB minimum, 16 GB recommended | 8 GB minimum, 16 GB recommended | 8 GB minimum, 16 GB recommended |
+| Recommended free disk space | 20 GB or more | 20 GB or more | 25 GB or more |
+
+Cowork runs a virtual machine on the device, so leave room for it:
+
+* **Memory**: the virtual machine uses up to 4 GB while it runs. On a device with 8 GB or less, Cowork can start, but tasks can run slowly.
+* **Disk space**: leave the space free on the drive that holds the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives). With less than about 16 GB free, the app can refuse to download the virtual machine.
+* **Page file (Windows)**: make sure that memory and the page file together have at least 4 GB free when Cowork starts. The [readiness check](#check-device-readiness) warns when less is free. To free more, close other apps or increase the size of the page file.
 
 On Windows, Cowork requires the `.msix` package: fleets provisioned with the legacy `.exe` installer get Claude Desktop without Cowork, and migrating them to `.msix` enables it. Cowork also requires working hardware virtualization and, on Windows, the Virtual Machine Platform optional feature. The [readiness check](#check-device-readiness) verifies both along with the macOS and Windows requirements above.
 

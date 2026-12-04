@@ -184,22 +184,20 @@ For example, if the Traders policy (ranked first) turns Code off and selects the
 
 ### Unified Claude in the admin console
 
-[Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) combines Chat and Cowork into one experience, and is [on by default](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#enabling-unified-claude) in current versions of Claude Desktop. The **Unified Claude** switch controls it for your organization.
+[Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) combines Chat and Cowork into one experience. It is [on by default](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#enabling-unified-claude) in current versions of Claude Desktop.
 
-To find the switch, open **Organization settings**, go to the **Capabilities** page under **Desktop 3P**, and look under **Allowed surfaces**. Turn on the **Unified Claude** switch to give users Unified Claude. Turn it off to turn Chat and Cowork off entirely. Code is not affected. Click **Save changes**.
+To turn it on or off for your organization, open **Organization settings**, go to the **Capabilities** page under **Desktop 3P**, and use the **Unified Claude** switch under **Allowed surfaces**. Then click **Save changes**. Turning the switch off turns off Chat and Cowork. Code is not affected.
 
 A group's policy has its own **Unified Claude** switch in its **Capabilities** section.
 
 > [!WARNING]
 >
-> The **Unified Claude** switch takes the place of the earlier **Chat**, [**Advanced file analysis**](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis), and **Cowork** switches, which the console no longer shows. Where the **Unified Claude** switch has no saved value, the values saved for those three decide what members get in current versions of Claude Desktop:
+> The **Unified Claude** switch replaces the **Chat**, [**Advanced file analysis**](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis), and **Cowork** switches, which the console no longer shows. If you haven't saved the **Unified Claude** switch, your earlier settings decide what members get in current versions of Claude Desktop:
 >
-> * **Chat or Cowork was on**: members get Unified Claude, with Cowork, even where you turned Cowork off.
-> * **Only Code was on, with Cowork turned off and Chat not on**: members stay on Code only.
->
-> For a member of several groups, Unified Claude comes from the highest-ranked of their policies that sets it.
+> * **Chat or Cowork was on**: members get Unified Claude, with Cowork, even if you turned Cowork off.
+> * **Only Code was on, with Cowork and Chat turned off**: members keep only Code. The console keeps Unified Claude off for them, with no end date. You don't need to do anything.
 
-The **Unified Claude** switch sets the [`desktopHome`](https://claude.com/docs/third-party/claude-desktop/configuration#desktophome) key. Turning the switch on saves the value `standard`, and turning it off saves the value `off`. Users' apps pick up the change as described under [Configuration updates](#configuration-updates).
+Turning the switch on saves [`desktopHome`](https://claude.com/docs/third-party/claude-desktop/configuration#desktophome) as `standard`. Turning it off saves it as `off`. Users' apps pick up the change as described under [Configuration updates](#configuration-updates).
 
 ### Plugin marketplaces
 
@@ -433,7 +431,7 @@ With a bootstrap server, each telemetry category is off unless the server's resp
 >
 > The app migrates users' work once on each device, the next time it starts after the user signs in to your organization. The app skips uploaded plugins, saved skills, or scheduled tasks if the console has turned off the feature that they belong to. The app also skips optional plugins that your organization doesn't offer yet. Changing those settings later doesn't migrate the skipped items.
 >
-> A migrated task that was turned on and [arrives on **Automatically approve**](#what-is-not-migrated) starts in that mode at its next scheduled time, and the user isn't asked first. To prevent this, turn off **Allow Auto mode** ([`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled)) on the **Capabilities** page, and in any [permission policy](#per-group-permission-policies) that turns it on, before users sign in. This turns Auto mode off for every session and task.
+> A migrated task that was turned on and [arrives on **Auto**](#what-is-not-migrated) starts in that mode at its next scheduled time, and the user isn't asked first. To prevent this, turn off **Allow Auto mode** ([`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled)) on the **Capabilities** page, and in any [permission policy](#per-group-permission-policies) that turns it on, before users sign in. This turns Auto mode off for every session and task.
 >
 > If a device already migrated into another admin console organization, such as a test organization, it doesn't migrate into your organization. To let its user bring earlier sessions over with the [import wizard](https://claude.com/docs/third-party/claude-desktop/import.md#open-the-import-wizard), turn on the **Enable import** switch under **Claude.ai data import** on the **Capabilities** page.
 
@@ -481,9 +479,9 @@ With Claude Desktop 5.11492.0 or later, users set up these items again. [Earlier
 * **Project links**: add them again on each project's page
 * **Design systems that users added on the computer**: [add them again](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#add-a-design-system-on-one-computer)
 * **Project folders in Chat**: Claude can't read a migrated project's folder in Chat until the user [adds the folder to the project again](https://claude.com/docs/third-party/claude-desktop/import.md#make-an-imported-project-folder-readable-in-chat)
-* **Model of scheduled tasks, and the approval mode of some**: each task arrives with **Default model**. A task that ran on **Automatically approve** or in bypass permissions mode arrives on **Automatically approve** if its tab offers that mode when the device migrates. Cowork offers it only if [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `true`. Code offers it unless `autoModeEnabled` is `false` or a managed Claude Code setting turns Auto mode off. Any other task arrives without its approval mode. Until the user sets the mode again, a run that needs an approval waits for them.
+* **Model of scheduled tasks, and the permission mode of some**: each task arrives with **Default model**. A task that ran on **Auto** or in bypass permissions mode arrives on **Auto** if its tab offers that mode when the device migrates. Cowork offers it only if [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `true`. Code offers it unless `autoModeEnabled` is `false` or a managed Claude Code setting turns Auto mode off. Any other task arrives without its permission mode. Until the user sets the mode again, a run that needs an approval waits for them.
 * **Sidebar pins of sessions and scheduled tasks**: pin them again
-* **Optional organization plugins that the migration skipped**: install them again from **Customize → Plugins → Discover → Organization**
+* **Optional organization plugins that the migration skipped**: install them again from **Customize > Plugins > Discover**
 * **Plugins from marketplaces the user added**: add the marketplace and install the plugins again
 * **One-time scheduled tasks that the migration skipped**: create them again
 * **App preferences**: set the model, per-tool permissions, and notifications again
@@ -497,7 +495,7 @@ To let users import their claude.ai conversations, and any local sessions that t
 
 A device that migrated on a release before Claude Desktop 5.11492.0 brought over less than [What is migrated](#what-is-migrated) lists. Send its user to [If the automatic copy ran on an earlier version](https://claude.com/docs/third-party/claude-desktop/import.md#if-the-automatic-copy-ran-on-an-earlier-version), which lists, for each release, the items to set up again and the items that an update brings while the **Automatically import earlier third-party sessions** switch is still on.
 
-Releases before 5.1231.0 migrate nothing for a user who had projects, scheduled tasks, or instructions but no sessions. The first time a device that migrated before 5.1231.0 starts 5.1231.0 or later, it gets that user's work, if the **Automatically import earlier third-party sessions** switch is still on. Projects and scheduled tasks that the user made again in your organization appear twice. A migrated task that was turned on runs as well as the task that the user made again, and the migrated task can arrive on [**Automatically approve**](#what-is-not-migrated) unless [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false` when the device updates.
+Releases before 5.1231.0 migrate nothing for a user who had projects, scheduled tasks, or instructions but no sessions. The first time a device that migrated before 5.1231.0 starts 5.1231.0 or later, it gets that user's work, if the **Automatically import earlier third-party sessions** switch is still on. Projects and scheduled tasks that the user made again in your organization appear twice. A migrated task that was turned on runs as well as the task that the user made again, and the migrated task can arrive on [**Auto**](#what-is-not-migrated) unless [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false` when the device updates.
 
 ## Devices with a managed profile
 

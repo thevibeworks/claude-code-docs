@@ -32,11 +32,11 @@ You can get the plugin to specific people, to your organization's library, to so
 
 ### Share the plugin
 
-Sharing gives the people you name your plugin in their **Customize > Plugins** list, turned off until they turn it on. To share with specific people:
+When you share a plugin, each person you name gets it in their list of plugins, where it's turned off until they turn it on. To share with specific people:
 
 **1. Open the plugin and select Share**
 
-Go to [**Customize > Plugins**](https://claude.ai/customize/plugins) in claude.ai or the desktop app and open the plugin. Select **Share** at the top of its page. The plugin's menu in your **Your plugins** list has the same **Share** item.
+Open the plugin from [your plugins](https://claude.ai/customize/plugins/yours) in claude.ai or the desktop app, and select **Share** at the top of its page. The plugin's menu in your plugins list has the same **Share** item.
 
 **2. Add people**
 
@@ -47,12 +47,12 @@ Add each person by name or email address, then confirm the share.
 **Share** reaches only members of your organization, and the people you share with can use the plugin but not change it:
 
 * **Who you can share with**: members of the organization you're in. If you enter the email address of someone who isn't a member yet, they're invited to join your organization first, where your organization lets members send invitations. On Enterprise, where an Owner has turned on **Share with groups**, you can also add a user group. To reach someone in another organization or on a personal plan, send them the plugin file instead. **Share** has no option for the whole organization. To reach everyone, [publish the plugin to your organization](#publish-a-plugin-to-your-organization)
-* **What they see**: a notice in claude.ai that you shared the plugin, and the plugin listed under **Shared with you** on the **Your plugins** tab of **Customize > Plugins**. It's turned off until they turn it on
-* **What they do**: open the plugin and turn on its toggle. When the plugin includes something that runs on their computer, such as a local MCP server or a hook, Claude asks them to confirm first
+* **What they see**: a notice in claude.ai that you shared the plugin, and the plugin listed among their plugins. It's turned off until they turn it on
+* **What they do**: open the plugin and turn it on. When the plugin includes something that runs on their computer, such as a local MCP server or a hook, Claude asks them to confirm first
 * **What they can change**: nothing in the plugin. They can view it, turn it on or off, and use it. It stays in their list for as long as you share it
 * **Your later edits**: people who turned the plugin on get your new version wherever they use Claude, including chat on the web
 * **Connectors**: your connector sign-ins aren't shared. Each person adds or connects the plugin's connectors with their own account, as [Bundled connectors](https://claude.com/docs/plugins/overview.md#bundled-connectors) describes
-* **The link**: **Copy link** in the share dialog copies a link to the plugin's page. Only people you've shared the plugin with can open it
+* **The link**: **Copy link** in the share dialog copies a link to the plugin's page, which only people you've shared the plugin with can open. When a published copy is available to everyone in your organization, **Copy link** copies a link to that copy instead, which anyone in your organization can open
 
 ### Stop sharing a plugin
 
@@ -62,8 +62,8 @@ When you stop sharing a plugin with someone, the plugin stops loading for them. 
 
 **Share** appears only on a plugin you created or uploaded yourself, not on one you added from a marketplace or that your organization provides. On your own plugin, these are the cases where you can't share:
 
-* **The share dialog says "Direct sharing is turned off for your organization"**: an Owner turned off **Skill sharing**, the setting that covers both skills and plugins. Ask an Owner to turn it on in [**Organization settings > Plugins & skills > Policy**](https://claude.ai/admin-settings/skills?tab=policy). Until then you can open **Share** to remove people, but you can't add anyone
-* **Share is missing and Skills is turned off for your organization**: ask an Owner to turn on **Skills** on the same **Policy** tab
+* **The share dialog says "Direct sharing is turned off for your organization"**: sharing between members is off for your organization or for your role. Ask an Owner to turn it on, and point them to [Let members share plugins with each other](https://claude.com/docs/plugins/admin.md#let-members-share-plugins-with-each-other). Until an Owner turns it on, you can open **Share** to remove people, but you can't add anyone
+* **Share is missing and plugins and skills are turned off for your organization**: ask an Owner to turn them on, and point them to [Turn plugins and skills off for everyone](https://claude.com/docs/plugins/admin.md#turn-plugins-and-skills-off-for-everyone)
 * **Share is missing and your organization's security scan blocked the plugin**: a blocked plugin can't be shared
 * **You're on a personal plan**: sharing with specific people needs a Team or Enterprise plan. **Share** either offers an upgrade to a Team plan or doesn't appear
 
@@ -71,11 +71,11 @@ When you stop sharing a plugin with someone, the plugin stops loading for them. 
 
 Publishing puts your plugin in your organization's library, where an Owner decides who can find and install it. It's available on Team and Enterprise plans, and whether you can do it depends on the **Publishing** setting an Owner has chosen for your organization.
 
-Sharing reaches only the people you name and needs no approval. Publishing can reach the whole organization, and under the **Requires review** setting it waits for an Owner to approve it.
+Sharing reaches only the people you name and needs no approval. Publishing can reach the whole organization, and under the **Requires review** setting it waits for an Owner to approve it. If you can approve what members publish, your own plugin can skip that review.
 
-To publish, open the plugin from **Customize > Plugins** and select **Publish to org** at the top of its page. This is what happens next under each **Publishing** setting:
+To publish, open the plugin from [your plugins](https://claude.ai/customize/plugins/yours) and select **Publish to org** at the top of its page. This is what happens next under each **Publishing** setting:
 
-* **Requires review**: you submit the plugin for review and propose how it installs for members: **Available to install**, **Installed by default**, or **Required**. The version you submit is frozen, so edits you make afterward aren't part of the request. The reviewer sees your proposal and can change it before approving. An Owner approves or denies it in [**Organization settings > Plugins & skills > Requests**](https://claude.ai/admin-settings/skills?tab=requests), and you can't approve your own submission. You get the decision by email, with the reviewer's reason if it's denied
+* **Requires review**: you submit the plugin for review and propose how it installs for members: **Available to install**, **Installed by default**, or **Required**. The version you submit is frozen, so edits you make afterward aren't part of the request. The reviewer sees your proposal and can change it before approving. An Owner approves or denies it, and you can't approve your own submission. You get the decision by email
 * **Open**: the plugin is published without review. Where your organization scans what members publish, it goes live after the security scan passes
 * **Off**: your organization doesn't accept plugins from members, and **Publish to org** doesn't appear on your plugin
 

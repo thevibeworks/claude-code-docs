@@ -1,13 +1,7 @@
 # Get started with Claude Science
 
-Claude Science is Anthropic's desktop app for scientific research, currently in beta.
+Claude Science (beta) adds tools for scientific research to Claude, like writing and running analysis code, searching scientific databases, and connecting to remote compute. Results are saved with a record of how each was made. Access is moving from the standalone desktop app into Claude, so you can use it at **[claude.ai/science](https://claude.ai/science)**.
 
-Claude Science is available in beta for Pro, Max, Ultra, Team, and Enterprise plans; on Team and Enterprise plans, an Owner or Primary Owner must first turn it on in **[Organization settings > Claude Science](https://claude.ai/admin-settings/claude-science)**, except on the **[Claude Team plan for scientists](https://support.claude.com/en/articles/16634237)**, where it's on by default.
+It's rolling out on Pro, Max, Ultra, Team, and Enterprise plans. On Team and Enterprise, an Owner or Primary Owner needs to turn it on in **[Organization settings > Claude Science](https://claude.ai/admin-settings/claude-science)**.
 
-The Claude Science app runs on macOS 13 or later, Windows 11 (x64), and Linux x64.
-
-Claude Science pairs Claude with a research and analysis environment on your computer: you describe a research task in plain language, and Claude writes and runs code in a sandbox, reads the folders you give it, pulls data from scientific databases through connectors, connects to your own compute clusters, performs long data analyses, and saves results as versioned artifacts with a full provenance record.
-
-For installation, sign-in help, admin controls, what's not available yet, and the changelog, refer to our documentation on Claude Docs: **[Claude Science](https://claude.com/docs/claude-science)**.
-
-To download the app, visit our **[Claude Science product page](https://claude.com/product/claude-science)**.
+If you used the standalone Claude Science app before, see the **[migration FAQs](https://claude.com/docs/claude-science/migration-faq)** to bring your work over. For everything else, see the **[Claude Science documentation](https://claude.com/docs/claude-science-in-claude/overview)**.

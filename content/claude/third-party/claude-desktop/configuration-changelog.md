@@ -8,6 +8,16 @@
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v18.35363.0**
+
+2026-12-03
+
+**Changed:**
+
+* `managedMcpServers`: an entry's `headers` and `headersHelper` output go only to the scheme, host and port of its `url`. If a sign-in address elsewhere needs those headers, serve that address at the same scheme, host and port, or exempt it at your gateway, before computers update.
+* `skillScanningEnabled`: skill scanning accepts just under 1 MB of text, in one file or several, when `inferenceModels` has Claude Opus 5.5 or Claude Sonnet 5.5, unless its entry sets `supports1m` to `false`. A model under another name needs `behavesAs`.
+* `builtinBrowserEnabled`: in a Cowork task that a person attends, Claude no longer asks at each step on a private site that the person added to Allowed sites. To keep the prompts, set `mcpPersistentAlwaysAllowEnabled` to `false`, which also ends saved approvals in Chat and Cowork.
+
 **v18.19841.1**
 
 2026-12-01

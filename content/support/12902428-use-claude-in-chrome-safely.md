@@ -20,7 +20,23 @@ Claude in Chrome has safety classifiers that screen for prompt injection attacks
 
 ### Sensitive information on your screen
 
-To see a page and decide what to do next, Claude takes screenshots of the tabs it's working in. Whatever is visible in one of those tabs is captured in the screenshots and becomes part of the conversation. We recommend that you don’t use Claude in Chrome on sensitive sites, and consider using a separate browser profile without access to sensitive accounts. In addition, admins can restrict where Claude works using an allowlist. For organizations handling sensitive data, we recommend a restrictive allowlist so Claude can only work on approved tools.
+To see a page and decide what to do next, Claude takes screenshots of the tabs it's working in. Apart from some information you enter (see **Sensitive information you enter** below), whatever is visible in one of those tabs can be captured in the screenshots and become part of the conversation. We recommend that you don’t use Claude in Chrome on sensitive sites, and consider using a separate browser profile without access to sensitive accounts. In addition, admins can restrict where Claude works using an allowlist. For organizations handling sensitive data, we recommend a restrictive allowlist so Claude can only work on approved tools.
+
+### Sensitive information you enter
+
+When you type into a page that Claude has access to, Claude is designed not to see:
+
+- Passwords in password fields
+
+- Credit card information
+
+- One-time codes
+
+- Other information we detect as sensitive, such as Social Security numbers
+
+Detection won't catch everything. Other sensitive information you enter might enter Claude's context.
+
+**Important:** Don't enter information in the browser that you don't want Claude to see.
 
 ### Regulated data
 
@@ -76,7 +92,7 @@ It’s unlikely that we’ve captured all sites in these categories, so please r
 
 ## Safeguard personal data
 
-When you open the Claude side panel, Claude takes screenshots of your active browser tab to understand webpage content. This means Claude can see information visible on your screen, including personal data, sensitive documents, or private information belonging to you or others.
+When you open the Claude side panel, Claude takes screenshots of your active browser tab to understand webpage content. This means Claude can see information visible on your screen, including personal data, sensitive documents, or private information belonging to you or others. Some information you enter is hidden from Claude. See **Sensitive information you enter** in this article.
 
 **Be mindful of what's visible** when using Claude, especially on sites containing confidential information. Avoid opening the extension while viewing sensitive information or documents.
 

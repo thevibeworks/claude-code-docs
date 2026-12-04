@@ -114,29 +114,29 @@ Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice,
 
 Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Customize** in the sidebar. Read more: [Plugins in Claude Desktop](https://claude.com/docs/government/desktop/plugins.md) and [Skills in Claude Desktop](https://claude.com/docs/government/desktop/skills.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/z_GoItRVM-_PvPPB/images/government/videos/user-04-connectors-plugins-and-skills-v2.mp4?fit=max&auto=format&n=z_GoItRVM-_PvPPB&q=85&s=eaffd949e3db69655dc5f51403a9978b" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/cb9HrsHM0fQW4-E6/images/government/videos/user-04-connectors-plugins-and-skills-v3.mp4?fit=max&auto=format&n=cb9HrsHM0fQW4-E6&q=85&s=e719a5787f545afa1d289dbbf0e472b8" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
-Video: Connectors, plugins, and skills from your agency (2 min). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors, plugins, and skills from your agency (1 min 32 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Open Customize in the sidebar for your skills, connectors, and plugins. A connector lets Claude reach another service. The ones you can use come from your organization: here, Microsoft 365 and Web Search.
+> Open Customize in the sidebar for your skills, connectors, and plugins. A connector lets Claude reach another service.
 >
 > If your organization has set up Microsoft 365, select Connect and sign in with your Microsoft work account. Claude can then search your mail, calendar, and files, and can read your chats in Teams, reaching only what you can already open.
 >
-> In a chat, ask about your mail, and Claude asks before it searches. You can allow it once, always allow it, or deny it.
+> Ask about your mail, and by default Claude asks before it searches. You can allow it once, always allow it, or turn it down.
 >
-> A plugin packages skills and commands from your organization. Plugins lists the ones already installed. Some install automatically. Open one to see its skills and switch it on or off.
+> A plugin packages skills and commands. The Plugins page lists the ones already installed. Open one to see its skills and switch it on or off.
 >
-> To find the rest, select Discover and open the Organization tab, which lists everything your organization offers you. Select a plugin's plus sign to install it, and it then appears under Plugins.
+> From the same page, look through what your organization offers, and install the plugins you want.
 >
-> A skill teaches Claude one task your way, set up once and reused. If your organization allows it, select Add under Skills. Upload skill takes a skill file you have, and Create a skill lets you write one.
+> A skill teaches Claude one task your way, set up once and reused. If your organization allows it, select Add under Skills to write or upload one.
 >
-> The skill appears in your list, switched on. Skills you add stay on this computer. To give one to colleagues, your administrators package it in a plugin.
+> The skill appears in your list. Skills you add stay on this computer.
 >
-> Back in Chat, ask for something the skill covers and Claude loads it on its own. Here it rewrites a sentence in plain language.
+> Ask for something the skill covers, and Claude can load it on its own.
 >
-> If Microsoft 365, web search, or a plugin you expect is missing, ask your organization's owner, who decides what is turned on for you.
+> If something you expect is missing, ask your organization's owner.
 
 ### Your account, usage limits, and getting help
 

@@ -227,7 +227,7 @@ A thread is durable, but the sandbox behind it is not. Durable means the thread 
 
 | | Survives idle periods |
 | :- | :- |
-| The conversation and its context | Yes |
+| The conversation and its context | Yes, for [as long as the session is kept](https://claude.com/docs/claude-tag/concepts/data-lifecycle.md#how-long-data-is-kept) |
 | Channel memory | Yes |
 | Work pushed, posted, or opened as a PR | Yes, in the external system |
 | Files that exist only in the sandbox | No. Claude recreates them if asked. |
