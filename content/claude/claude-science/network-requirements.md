@@ -18,13 +18,13 @@ The domains fall into three groups: the app's own connections every member needs
 
 ## App connections
 
-Every Claude Science install makes these connections, which travel through the member's outbound proxy and TLS inspection, so they need the proxy and corporate-certificate settings from the corporate networks page. All are outbound HTTPS on TCP 443.
+Every Claude Science install makes these connections, which travel through the member's outbound proxy (all but dictation's) and TLS inspection, so they need the proxy and corporate-certificate settings from the corporate networks page. All are outbound HTTPS on TCP 443.
 
 | Domain | Required when | Purpose |
 | - | - | - |
 | `claude.ai` | Always | Browser-based sign-in, usage analytics, feature configuration, and the catalog of available connectors |
 | `platform.claude.com` | Always | Completing sign-in (the OAuth token exchange) |
-| `api.anthropic.com` | Always | The Claude API for every request Claude makes, plus account and usage information |
+| `api.anthropic.com` | Always | The Claude API for every request Claude makes, plus account and usage information. Dictation also connects here, directly rather than through the proxy (see [What the certificate settings do not cover](https://claude.com/docs/claude-science/corporate-networks.md#what-the-certificate-settings-do-not-cover)). |
 | `o1158394.ingest.us.sentry.io` | When telemetry is on (the default) | Crash and error reporting (the error type and where it happened in Claude Science's own code, never error messages, conversation content, or research data); blocking it degrades diagnostics only |
 | `*.mcp.claude.com` | When members use the Anthropic-hosted connectors | PubMed, ClinicalTrials.gov, ChEMBL, and bioRxiv connectors |
 | `storage.googleapis.com` | For updates | Update manifests and installers |

@@ -189,6 +189,20 @@ For the steps, see the help for [Chrome](https://support.google.com/chrome/answe
 
 If holding the pointer over the microphone button shows "No microphone was found." instead, check that a microphone is connected and that your system's privacy settings allow access to it.
 
+If dictation still can't start, see [Dictation couldn't start](#dictation-couldn%E2%80%99t-start).
+
+### Dictation couldn't start
+
+The microphone button in the composer shows a slash, and holding the pointer over it shows "Dictation couldn't start. Check your Claude sign-in, microphone, and network, then try again." You can see this in a browser tab and in Claude Science's own window. Claude Science doesn't switch to your browser's speech recognition when Claude's dictation can't start. Versions before 0.1.75 switched to it in a browser tab.
+
+Check each of these, then select the microphone button again:
+
+* **Claude sign-in**: dictation uses your Claude sign-in. If Claude Science asks you to sign in, sign in again.
+* **Microphone**: check that a microphone is connected and that your system's privacy settings allow access to it. If Claude Science is open in a browser tab, also allow the microphone in the browser's site settings. For the steps, see the help for [Chrome](https://support.google.com/chrome/answer/2693767), [Safari](https://support.apple.com/guide/safari/customize-settings-per-website-ibrw7f78f7fe/mac), [macOS](https://support.apple.com/guide/mac-help/control-access-to-the-microphone-on-mac-mchla1b1e1fe/mac), and [Windows and Microsoft Edge](https://support.microsoft.com/en-us/windows/privacy/windows-camera-microphone-and-privacy).
+* **Network**: check your internet connection. Dictation connects directly to `api.anthropic.com`, not through a proxy. On a corporate network, ask your IT team to allow that connection.
+
+If dictation still can't start, contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+
 ## Updates
 
 If Claude Science asks you to update, see [Update Claude Science](https://claude.com/docs/claude-science/update-claude-science.md).

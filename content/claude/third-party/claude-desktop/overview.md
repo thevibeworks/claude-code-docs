@@ -24,7 +24,7 @@ If your organization can use Anthropic's first-party products directly, standard
 | - | - | - |
 | Model inference | Anthropic API | Your configured provider endpoint (Google Cloud's Agent Platform, Amazon Bedrock, Microsoft Foundry, or gateway), or the Anthropic API |
 | Web application | Loaded from claude.ai | Bundled inside the desktop app |
-| User identity | Anthropic account | Local device identity only (Anthropic account when managed from the claude.ai admin console) |
+| User identity | Anthropic account | A random device identifier, plus an account where the deployment uses one (see [User identity and local data](https://claude.com/docs/third-party/claude-desktop/data-storage.md)) |
 | Conversation storage | Anthropic backend | Local disk on the user's machine, and the remote host for [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) |
 | Code execution sandbox | Local VM | Local VM (identical) |
 | Configuration | Admin console at claude.ai | OS-native configuration (MDM-managed or per-user), a bootstrap server, or the claude.ai admin console |

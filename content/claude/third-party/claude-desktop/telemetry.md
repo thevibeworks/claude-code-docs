@@ -20,7 +20,7 @@ On a deployment that runs every session on a server and none on the device, `dis
 
 ### Essential telemetry
 
-Crash reports, error stack traces, and performance timings. Contains diagnostic metadata (app version, OS, error type, redacted stack frames) but **never prompt or response content**. Attributed to your organization via `deploymentOrganizationUuid` so Anthropic support can find issues you report.
+Crash reports, error stack traces, and performance timings. Contains diagnostic metadata (app version, OS, error type, redacted stack frames) but **never prompt or response content**. Tagged with an organization ID. Set [`deploymentOrganizationUuid`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentorganizationuuid) so Anthropic support can find issues you report.
 
 | Setting | Default | Effect when `true` |
 | - | - | - |
