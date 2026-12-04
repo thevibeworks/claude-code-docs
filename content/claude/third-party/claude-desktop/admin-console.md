@@ -315,8 +315,6 @@ These controls still apply when a user stops using your settings:
 * **Network**: at your firewall or secure web gateway, block inference endpoints other than your provider's. The app needs `api.anthropic.com` and `claude.ai`, so limit those hosts to your Claude organizations, including your admin console organization, with [tenant restrictions](https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions).
 * **Inference provider**: in your provider's access policies, set who can send model requests to your provider, whichever app or configuration the requests come from.
 
-Without device management, you can [block other accounts in Claude Desktop](#block-other-accounts-in-claude-desktop) with a switch in the console. The person at the device can remove the block, so the switch doesn't enforce sign-in.
-
 ### Users in more than one Claude organization
 
 A user's Claude account can belong to your deployment's organization and to other Claude organizations, and the user can move between them in Claude Desktop. If a user also belongs to an organization that doesn't use the admin console, the app opens in that organization when they sign in. The app asks whether to switch to your organization, with **Switch and restart** and **Not now** buttons. A user who chooses **Not now** or presses Esc isn't asked again on that device and can switch later by choosing your organization from the account menu. Switching from that organization to your organization doesn't ask the user to sign in to Claude again.
@@ -335,11 +333,15 @@ On a device whose managed profile sets an inference provider or bootstrap keys, 
 >
 > Another Claude Enterprise organization can [block other accounts in Claude Desktop](#block-other-accounts-in-claude-desktop), even if it doesn't use the admin console. If it has the block on and your organization doesn't, a user who uses Claude Desktop signed in to that organization can't then switch to your organization on the same computer login. The block applies from the app's next start at the latest. Devices already on your configuration stay on it until their user signs out or switches away.
 >
-> To keep your organization available, ask that organization's administrators to add your organization's ID to their **Allowed organizations** list. Copy the ID from **Value** under **Desktop sign-in** on the **Connection** page.
+> To keep your organization available, ask that organization's administrators to add your organization's ID to their **Allowed organizations** list. Copy the ID from **Value** under **Desktop sign-in** on the **Connection** page. If that organization doesn't use the admin console, the list is under **Security** in **Organization settings > Organization and access**.
 
 ### Block other accounts in Claude Desktop
 
-To keep personal accounts and other organizations' accounts out of Claude Desktop without device management, turn on the **Block other accounts after a member signs in** switch. After a user uses Claude Desktop signed in to your organization, the app blocks other accounts for that computer login from its next start. The block also applies on personal devices. A blocked person can only log out, as described under [What people see when other accounts are blocked](#what-people-see-when-other-accounts-are-blocked).
+> [!NOTE]
+>
+> Under **Desktop sign-in** on the **Connection** page, the admin console shows the **Block other accounts after a member signs in** switch and the **Allowed organizations** row only if your organization has ever turned on the switch or already has a saved list. If the console doesn't show the switch, use device management (`forceLoginOrgUUID`) or tenant restrictions, as described under [Limit Claude Desktop to your organization](#limit-claude-desktop-to-your-organization).
+
+The **Block other accounts after a member signs in** switch keeps personal accounts and other organizations' accounts out of Claude Desktop without device management. After a user uses Claude Desktop signed in to your organization, the app blocks other accounts for that computer login from its next start. The block also applies on personal devices. A blocked person can only log out, as described under [What people see when other accounts are blocked](#what-people-see-when-other-accounts-are-blocked).
 
 > [!WARNING]
 >
@@ -350,18 +352,6 @@ Check what the block covers:
 * **Accounts that stay allowed**: accounts in your organization and in the organizations on your **Allowed organizations** list. An account in your organization can also be in another organization that has this switch on. Where that account uses Claude Desktop, the other organization and the organizations on the other organization's list stay allowed too.
 * **In-app inference providers**: from standard Claude Desktop or your configuration, people can't switch to an inference provider [set up in the app](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md) or to the [Claude API account sign-in](https://claude.com/docs/third-party/claude-desktop/claude-api.md#which-devices-offer-the-claude-api-account-sign-in). Your members can't switch either. An app that already uses either one continues to use it. Configurations from a [managed profile](#devices-with-a-managed-profile) or a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md) stay available. Before Claude Desktop 4.23118.0, this limit doesn't apply.
 * **Outside the block**: sign-ins outside Claude Desktop, such as claude.ai in a browser and the mobile apps, and other computer logins on the same device. For device, network, and provider controls, see [Limit Claude Desktop to your organization](#limit-claude-desktop-to-your-organization).
-
-To turn on the block:
-
-1. Check that devices run Claude Desktop 4.29.0 or later. Devices on the [`staggered` release channel](https://claude.com/docs/third-party/claude-desktop/installation#updates) get releases later.
-   * **Releases 3.6556.1 and 3.6556.2**: the app applies the block but ignores the list, so the app also blocks the organizations on the list. After an update to 4.29.0 or later, the device allows those organizations after it [gets the list](#when-devices-get-a-change-to-the-block).
-   * **Releases before 3.6556.1**: the app ignores the **Block other accounts after a member signs in** switch.
-2. In the admin console, go to **Desktop sign-in** on the **Connection** page. Turn on the [**Require this organization in Claude Desktop**](#users-in-more-than-one-claude-organization) switch. While that switch is off, the **Block other accounts after a member signs in** switch is unavailable.
-3. If people at your company use other Claude organizations, save the list before you turn on the block. Otherwise, a device can block those organizations until it [gets the list](#when-devices-get-a-change-to-the-block). Click **Edit list** in the **Allowed organizations** row. Add each organization's ID on its own line, below your own organization's ID. Click **Copy list**. Then click **Save**.
-4. Turn on the **Block other accounts after a member signs in** switch. Then click **Block other accounts**.
-5. Set up the block in each Claude Enterprise organization on the list too. Without this step, on devices where only that organization's users use Claude Desktop, the block ends about 30 days after your users last used Claude Desktop there.
-   * **With a Connection page**: follow the same steps and paste the same list.
-   * **Without a Connection page**: go to **Organization settings > Organization and access**. Under **Security**, click **Edit list** in the **Allowed organizations** row, paste the same list, and click **Save**. Then turn on the switch above that row and confirm.
 
 #### What people see when other accounts are blocked
 
@@ -374,7 +364,9 @@ With the [block](#block-other-accounts-in-claude-desktop) on, people can see the
 
 While Claude Desktop runs on your configuration, people don't see these messages. Instead, the account menu leaves out their other organizations that aren't allowed. With your block on, the menu lists an allowed organization only if that organization has the [**Require this organization in Claude Desktop**](#users-in-more-than-one-claude-organization) switch on in its admin console.
 
-To allow an organization, add its ID to the **Allowed organizations** list under **Desktop sign-in** on the **Connection** page. Devices get the new list as described under [When devices get a change to the block](#when-devices-get-a-change-to-the-block).
+To allow an organization, click **Edit list** in the **Allowed organizations** row under **Desktop sign-in** on the **Connection** page. Add the organization's ID on its own line, below your own organization's ID. Then click **Save**. Devices get the new list as described under [When devices get a change to the block](#when-devices-get-a-change-to-the-block).
+
+If the **Block other accounts after a member signs in** switch is off, save the list before you turn on that switch. Otherwise, a device can block the organizations on the list until it [gets the list](#when-devices-get-a-change-to-the-block).
 
 #### Unblock other accounts in Claude Desktop
 
