@@ -141,7 +141,7 @@ curl https://api.anthropic.com/v1/organizations/me \
 
 HTTP status 400
 
-- `"org_member_limit_exceeded"`
+- `error_code: "org_member_limit_exceeded"`
 
   The organization has reached the member limit that Anthropic set for it. Pending invites count toward the limit.
 
@@ -153,7 +153,7 @@ HTTP status 400
 
 HTTP status 403
 
-- `"api_key_requester_unconfirmed"`
+- `error_code: "api_key_requester_unconfirmed"`
 
   The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
@@ -165,7 +165,7 @@ HTTP status 403
 
 HTTP status 404
 
-- `"rbac_role_not_found"`
+- `error_code: "rbac_role_not_found"`
 
   No RBAC Role with this ID was found.
 
@@ -177,7 +177,7 @@ HTTP status 404
 
 HTTP status 409
 
-- `"concurrent_membership_change"`
+- `error_code: "concurrent_membership_change"`
 
   Another change to the organization's members is in progress. Retry the request once it completes.
 
@@ -189,7 +189,7 @@ HTTP status 409
 
 HTTP status 503
 
-- `"change_outcome_unknown"`
+- `error_code: "change_outcome_unknown"`
 
   Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
 

@@ -661,7 +661,7 @@ url: https://platform.claude.com/docs/en/api/beta
 
 HTTP status 400
 
-- `"cmek_not_approved"`
+- `error_code: "cmek_not_approved"`
 
   Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
@@ -673,7 +673,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_key_not_found"`
+- `error_code: "external_key_not_found"`
 
   The organization has no active External Key with this ID. The message names the field.
 
@@ -685,7 +685,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_key_provider_mismatch"`
+- `error_code: "external_key_provider_mismatch"`
 
   The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
 
@@ -697,7 +697,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"gcp_project_not_verified"`
+- `error_code: "gcp_project_not_verified"`
 
   The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
 
@@ -709,7 +709,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"organization_not_enrolled_in_beta"`
+- `error_code: "organization_not_enrolled_in_beta"`
 
   The beta that the endpoint requires is not enabled for the organization. The message names the beta value.
 
@@ -721,7 +721,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"region_not_supported"`
+- `error_code: "region_not_supported"`
 
   The request names a region code that the control does not take from this organization. The message names the field.
 
@@ -733,7 +733,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"request_body_timeout"`
+- `error_code: "request_body_timeout"`
 
   The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
 
@@ -745,7 +745,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"storage_not_approved"`
+- `error_code: "storage_not_approved"`
 
   Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
@@ -757,7 +757,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"unsupported_charset"`
+- `error_code: "unsupported_charset"`
 
   The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
 
@@ -769,7 +769,7 @@ HTTP status 400
 
 HTTP status 409
 
-- `"gcp_project_controlled_by_another_organization"`
+- `error_code: "gcp_project_controlled_by_another_organization"`
 
   Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
 
@@ -781,7 +781,7 @@ HTTP status 409
 
 HTTP status 409
 
-- `"storage_in_use"`
+- `error_code: "storage_in_use"`
 
   The bucket is already in use, or was in use recently. Name a different bucket.
 

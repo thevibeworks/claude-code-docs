@@ -121,6 +121,41 @@ also need a one-time approval to read your mailbox, which in some
 organizations only an administrator can give. See
 [Troubleshoot installation and setup](#troubleshoot-installation-and-setup).
 
+### Keep Claude open when you switch emails
+
+Pin the Claude pane before you send a request: select the pin icon at the top
+of the pane. Pinning keeps the pane open as you move between emails, so Claude
+can keep working. If the pane is not pinned, Outlook can close or reload it
+when you select another email, and Claude stops.
+
+The Pin command under More apps is different: it only keeps the Claude button
+on the ribbon and the action bar.
+
+[Microsoft states](https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/pinnable-taskpane)
+that pinning is available in Outlook on the web, new and classic Outlook on
+Windows, and Outlook on Mac, but not in Outlook.com or for appointments and
+meetings. If there is no pin, stay on the same email or event until Claude
+finishes.
+
+Even when the pane is pinned, Claude may act on the email you switch to while
+it works. If your request is about one email, stay on that email until Claude
+finishes, or check that the result is about the email you meant.
+
+Some actions can still stop Claude:
+
+* Pinning the pane while Claude is working.
+* Opening a draft, such as a reply, forward, or new email. If Claude is not
+  open beside the draft, select the Claude button there and pin the pane again.
+* Switching folders.
+* Selecting an email whose sensitivity label is
+  [blocked or cannot be checked](https://claude.com/docs/office-agents/sensitivity-labels.md#outlook),
+  if your organization blocks labels.
+
+If Claude stops, it does not continue by itself. Your most recent chat usually
+comes back when the pane opens again, but its last part may be missing. Check
+what Claude already did, such as moving or flagging emails, then send your
+request again.
+
 ### Remove the add-in
 
 Where you remove Claude for Outlook depends on your Outlook client.
@@ -183,8 +218,9 @@ step below so users are not prompted individually.
 After installation, team members open Outlook, open any email, select the
 Claude button, and sign in with their Claude credentials. See
 [Install for yourself](#install-for-yourself) for where each Outlook client
-puts the button. Pinning the task pane keeps it open as you move between
-messages.
+puts the button, and
+[Keep Claude open when you switch emails](#keep-claude-open-when-you-switch-emails)
+for how to pin the pane.
 
 You do not need to turn on the setting that lets users access the Office
 Store, which Microsoft now calls Microsoft Marketplace, to deploy Claude for
@@ -369,6 +405,11 @@ If the pane stays blank, check that your Outlook is one of the
 or volume-licensed editions can run add-ins in an older browser engine, and
 the Claude pane may stay blank there. Update to a current Microsoft 365
 subscription version of Outlook, or use Outlook on the web.
+
+#### Claude stops when you select another email
+
+Pin the Claude pane before you send a request. See
+[Keep Claude open when you switch emails](#keep-claude-open-when-you-switch-emails).
 
 #### Claude cannot search, read attachments, or change an open draft
 

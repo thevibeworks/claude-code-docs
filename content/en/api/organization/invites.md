@@ -679,7 +679,7 @@ curl https://api.anthropic.com/v1/organizations/invites/$INVITE_ID \
 
 HTTP status 400
 
-- `"already_member"`
+- `error_code: "already_member"`
 
   The email address already belongs to a user in the organization. The message names the user.
 
@@ -691,7 +691,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"cannot_invite_emails_with_unverified_domains"`
+- `error_code: "cannot_invite_emails_with_unverified_domains"`
 
   The email address's domain is not one of the verified domains of the organization's parent organization.
 
@@ -703,7 +703,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"email_domain_not_allowed"`
+- `error_code: "email_domain_not_allowed"`
 
   The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
 
@@ -715,7 +715,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"invite_already_exists"`
+- `error_code: "invite_already_exists"`
 
   A pending invite already exists for the email address. The message names the invite.
 

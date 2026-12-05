@@ -10,7 +10,7 @@ Your billing address is automatically set to match your payment method's billing
 
 ### Sales-assisted Team plans and sales-assisted Enterprise plans
 
-You can update your billing address directly in Settings → Billing → Billing Addresses. Changes take effect immediately for future invoices.
+You can't change your billing address in settings. Contact your Anthropic account team to update it. The new address applies to future invoices.
 
 ### API (usage tiers / self-serve)
 

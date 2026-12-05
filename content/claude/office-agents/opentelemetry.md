@@ -524,7 +524,7 @@ primary record of what the model did to the document.
 | `tool.output` *content* | Serialized tool output, truncated per the attribute cap |
 | `tool.output_chars` | Full output length in characters |
 | `tool.error_type` | Error classification, on failure |
-| `tool.office_error_code` | Error code from Microsoft's Office.js API, set mainly on failed `execute_office_js` calls, for example `PropertyNotLoaded` or `InvalidArgument`. The add-in records a code it does not recognize as `other`. Absent when the error has no such code, such as a JavaScript error in the script |
+| `tool.office_error_code` | Error code from Microsoft's Office.js API, set mainly on failed `execute_office_js` calls, for example `PropertyNotLoaded` or `InvalidArgument`. The add-in records a code it does not recognize as `other`. Absent when the error has no such code, such as a JavaScript error in the script. `blob_not_found` is the add-in's own code, for a script that tried to attach an image but had none |
 | `tool.office_error_location` | `chart` if Office.js reports that a failed call's error came from a chart object, otherwise `other`. Absent when Office.js reports no location |
 | `sandbox.function_freeze` | `on` or `off`: whether an extra protection for the scripts Claude runs was active in this task pane. `off` needs no action. Not set until the task pane has run its first script. Temporary: the add-in stops sending it when the rollout ends |
 | `tool.script_mentions_charts` | Boolean. Whether the script of an `execute_office_js` call contains `.charts`, the Office.js property that holds a worksheet's charts. Set when the span starts, so some calls that the user declines carry it too. Sheet surface only |

@@ -38,8 +38,6 @@ If you’re on a Team or Enterprise plan, you can export your own chats by follo
 
 ## Artifacts in your export
 
-**Note:** This change is rolling out. Until it reaches you, your export may still include artifacts’ contents.
-
 Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
 
 The export doesn’t include artifacts’ text, files, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.

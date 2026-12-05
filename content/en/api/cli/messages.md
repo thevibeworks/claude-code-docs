@@ -37543,7 +37543,7 @@ ant messages count-tokens \
 
 HTTP status 400
 
-- `"available_tools_limit_exceeded"`
+- `error_code: "available_tools_limit_exceeded"`
 
   The tools available after a message exceed a limit on their number or their size.
 
@@ -37555,7 +37555,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_block_ambiguous"`
+- `error_code: "compaction_block_ambiguous"`
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
 
@@ -37567,7 +37567,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_block_misplaced"`
+- `error_code: "compaction_block_misplaced"`
 
   The `compaction` block is not the first block of the conversation, or is in a `system` message.
 
@@ -37579,7 +37579,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_content_mismatch"`
+- `error_code: "compaction_content_mismatch"`
 
   The `compaction` block's `content` differs from the text its `signature` recorded.
 
@@ -37591,7 +37591,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_incomplete_turn"`
+- `error_code: "compaction_incomplete_turn"`
 
   The compaction request ends on an `assistant` turn that is not finished.
 
@@ -37603,7 +37603,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_nothing_to_summarize"`
+- `error_code: "compaction_nothing_to_summarize"`
 
   `messages` holds no `user` or `assistant` content to summarize or adopt.
 
@@ -37615,7 +37615,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_signature_invalid"`
+- `error_code: "compaction_signature_invalid"`
 
   The `compaction` block's `signature` does not verify.
 
@@ -37627,7 +37627,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_too_many_tool_references"`
+- `error_code: "compaction_too_many_tool_references"`
 
   The conversation references more distinct tools than a `compaction` block can record.
 
@@ -37639,7 +37639,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"compaction_tool_changes_mismatch"`
+- `error_code: "compaction_tool_changes_mismatch"`
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
@@ -37651,7 +37651,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"image_dimensions_too_large"`
+- `error_code: "image_dimensions_too_large"`
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 
@@ -37671,7 +37671,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"thread_already_continued"`
+- `error_code: "thread_already_continued"`
 
   The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
 
@@ -37683,7 +37683,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"thread_continue_in_flight"`
+- `error_code: "thread_continue_in_flight"`
 
   Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
 
@@ -37695,7 +37695,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"thread_fingerprint_mismatch"`
+- `error_code: "thread_fingerprint_mismatch"`
 
   A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
 
@@ -37707,7 +37707,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"thread_unsupported_request"`
+- `error_code: "thread_unsupported_request"`
 
   The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
 
@@ -37735,7 +37735,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"tool_name_conflict"`
+- `error_code: "tool_name_conflict"`
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
 
@@ -37747,7 +37747,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"tool_reference_unresolved"`
+- `error_code: "tool_reference_unresolved"`
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
@@ -37759,7 +37759,7 @@ HTTP status 400
 
 HTTP status 404
 
-- `"thread_not_found"`
+- `error_code: "thread_not_found"`
 
   No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
 
@@ -37771,7 +37771,7 @@ HTTP status 404
 
 HTTP status 529
 
-- `"compaction_unavailable"`
+- `error_code: "compaction_unavailable"`
 
   The compaction could not be completed for a transient server reason. Retry the request.
 

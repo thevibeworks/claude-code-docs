@@ -2537,7 +2537,7 @@ ant beta:environments:work stats \
 
 HTTP status 412
 
-- `"heartbeat_precondition_failed"`
+- `error_code: "heartbeat_precondition_failed"`
 
   `expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
 

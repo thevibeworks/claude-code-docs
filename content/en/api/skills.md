@@ -666,7 +666,7 @@ curl https://api.anthropic.com/v1/skills/$SKILL_ID \
 
 HTTP status 409
 
-- `"skill_read_blocked_undecryptable"`
+- `error_code: "skill_read_blocked_undecryptable"`
 
   A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
 

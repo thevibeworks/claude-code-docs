@@ -2788,7 +2788,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
 
 HTTP status 400
 
-- `"external_storage_in_use"`
+- `error_code: "external_storage_in_use"`
 
   The External Storage is `active` or `draining`, so this delete didn't erase it. The message says what to do next. On `draining` storage this delete may have started a removal that can't be undone: get the storage and read `status.removal_started`.
 
@@ -2800,7 +2800,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_storage_in_workspace_policy"`
+- `error_code: "external_storage_in_workspace_policy"`
 
   The External Storage can't be deleted while an Enterprise Frontier Safeguards workspace policy lists it as allowed storage.
 
@@ -2812,7 +2812,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_storage_not_available"`
+- `error_code: "external_storage_not_available"`
 
   External Storage isn't available for this Workspace, so only `internal` storage is accepted. The error's `message` says why.
 
@@ -2824,7 +2824,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"grant_required"`
+- `error_code: "grant_required"`
 
   Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
 
@@ -2836,7 +2836,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"invalid_storage_arn"`
+- `error_code: "invalid_storage_arn"`
 
   On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
 
@@ -2848,7 +2848,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"provider_not_allowed"`
+- `error_code: "provider_not_allowed"`
 
   The request can't use External Storage on this cloud provider. The error's message says why.
 
@@ -2860,7 +2860,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"storage_attach_limit_reached"`
+- `error_code: "storage_attach_limit_reached"`
 
   The Workspace has reached its limit of 100 different External Storage resources attached over its lifetime. Detached storage counts toward the limit until it is deleted.
 
@@ -2872,7 +2872,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"storage_capacity_reached"`
+- `error_code: "storage_capacity_reached"`
 
   Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
 
@@ -2888,7 +2888,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"storage_not_attachable"`
+- `error_code: "storage_not_attachable"`
 
   This External Storage can't be attached to the setting named in `field`. The error's `message` says why.
 
@@ -2904,7 +2904,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"storage_profile_still_required"`
+- `error_code: "storage_profile_still_required"`
 
   This storage is bound to a different user profile from storage the Workspace has attached, or from active or draining storage it once had for safeguards data. Detaching storage the Workspace uses only for transcripts clears this. Detaching safeguards storage doesn't, so use a new Workspace instead.
 
@@ -2916,7 +2916,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"storage_verification_failed"`
+- `error_code: "storage_verification_failed"`
 
   The External Storage failed verification, so the request changed nothing. `failed_checks` lists what to fix.
 
@@ -3034,7 +3034,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"unsupported_region"`
+- `error_code: "unsupported_region"`
 
   `provider_config.region` is not a region where External Storage is available.
 
@@ -3046,7 +3046,7 @@ HTTP status 400
 
 HTTP status 409
 
-- `"storage_already_registered"`
+- `error_code: "storage_already_registered"`
 
   The organization already has External Storage for this bucket that it has not deleted. List the organization's External Storage to find it.
 
@@ -3058,7 +3058,7 @@ HTTP status 409
 
 HTTP status 409
 
-- `"storage_changed_concurrently"`
+- `error_code: "storage_changed_concurrently"`
 
   Another request changed this storage setting while this one was running, so this request left it as it is. Read the Workspace and send the request again if you still want the change.
 

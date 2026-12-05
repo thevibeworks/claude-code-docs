@@ -555,6 +555,8 @@ HTTP status 400, error code `cmek_not_approved`
 
   Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
+  - `Optional<String> errorCode = "cmek_not_approved"`
+
   - `BetaCmekNotApprovedErrorDetails details`
 
     - `JsonValue errorCode = "cmek_not_approved"`
@@ -566,6 +568,8 @@ HTTP status 400, error code `external_key_not_found`
 - `class BetaExternalKeyNotFoundException extends BadRequestException`
 
   The organization has no active External Key with this ID. The message names the field.
+
+  - `Optional<String> errorCode = "external_key_not_found"`
 
   - `BetaExternalKeyNotFoundErrorDetails details`
 
@@ -579,6 +583,8 @@ HTTP status 400, error code `external_key_provider_mismatch`
 
   The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
 
+  - `Optional<String> errorCode = "external_key_provider_mismatch"`
+
   - `BetaExternalKeyProviderMismatchErrorDetails details`
 
     - `JsonValue errorCode = "external_key_provider_mismatch"`
@@ -590,6 +596,8 @@ HTTP status 400, error code `gcp_project_not_verified`
 - `class BetaGcpProjectNotVerifiedException extends BadRequestException`
 
   The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+  - `Optional<String> errorCode = "gcp_project_not_verified"`
 
   - `BetaGcpProjectNotVerifiedErrorDetails details`
 
@@ -603,6 +611,8 @@ HTTP status 400, error code `organization_not_enrolled_in_beta`
 
   The beta that the endpoint requires is not enabled for the organization. The message names the beta value.
 
+  - `Optional<String> errorCode = "organization_not_enrolled_in_beta"`
+
   - `BetaOrganizationNotEnrolledInBetaErrorDetails details`
 
     - `JsonValue errorCode = "organization_not_enrolled_in_beta"`
@@ -614,6 +624,8 @@ HTTP status 400, error code `region_not_supported`
 - `class BetaRegionNotSupportedException extends BadRequestException`
 
   The request names a region code that the control does not take from this organization. The message names the field.
+
+  - `Optional<String> errorCode = "region_not_supported"`
 
   - `BetaRegionNotSupportedErrorDetails details`
 
@@ -627,6 +639,8 @@ HTTP status 400, error code `request_body_timeout`
 
   The request body did not finish arriving in time, so nothing was done. Send a smaller body, or send it over a faster connection.
 
+  - `Optional<String> errorCode = "request_body_timeout"`
+
   - `BetaRequestBodyTimeoutErrorDetails details`
 
     - `JsonValue errorCode = "request_body_timeout"`
@@ -638,6 +652,8 @@ HTTP status 400, error code `storage_not_approved`
 - `class BetaStorageNotApprovedException extends BadRequestException`
 
   Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
+  - `Optional<String> errorCode = "storage_not_approved"`
 
   - `BetaStorageNotApprovedErrorDetails details`
 
@@ -651,6 +667,8 @@ HTTP status 400, error code `unsupported_charset`
 
   The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
 
+  - `Optional<String> errorCode = "unsupported_charset"`
+
   - `BetaUnsupportedCharsetErrorDetails details`
 
     - `JsonValue errorCode = "unsupported_charset"`
@@ -663,6 +681,8 @@ HTTP status 409, error code `gcp_project_controlled_by_another_organization`
 
   Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
 
+  - `Optional<String> errorCode = "gcp_project_controlled_by_another_organization"`
+
   - `BetaGcpProjectControlledByAnotherOrganizationErrorDetails details`
 
     - `JsonValue errorCode = "gcp_project_controlled_by_another_organization"`
@@ -674,6 +694,8 @@ HTTP status 409, error code `storage_in_use`
 - `class BetaStorageInUseException extends ConflictException`
 
   The bucket is already in use, or was in use recently. Name a different bucket.
+
+  - `Optional<String> errorCode = "storage_in_use"`
 
   - `BetaStorageInUseErrorDetails details`
 

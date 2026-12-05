@@ -151,7 +151,7 @@ curl https://api.anthropic.com/v1/organizations/me \
 
 HTTP status 400
 
-- `"approval_required"`
+- `error_code: "approval_required"`
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
 
@@ -167,7 +167,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"human_review_not_available"`
+- `error_code: "human_review_not_available"`
 
   Human review can't be set as requested on this Workspace, so the request changed nothing. The error's `message` says what to do instead.
 
@@ -179,7 +179,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"organization_not_eligible"`
+- `error_code: "organization_not_eligible"`
 
   The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
 
@@ -191,7 +191,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"report_page_too_large"`
+- `error_code: "report_page_too_large"`
 
   The requested page of the report has more usage than one page can hold. Send a lower `limit` and page through the rest.
 
@@ -203,7 +203,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"too_many_report_groups"`
+- `error_code: "too_many_report_groups"`
 
   A day in the report has usage in more groups than the report can return. The error message names the endpoint to use instead.
 
@@ -215,7 +215,7 @@ HTTP status 400
 
 HTTP status 503
 
-- `"authorization_check_unavailable"`
+- `error_code: "authorization_check_unavailable"`
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
 

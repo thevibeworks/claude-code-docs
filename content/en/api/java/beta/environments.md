@@ -2812,6 +2812,8 @@ HTTP status 400, error code `environment_archived`
 
   The environment is archived, so it cannot be updated.
 
+  - `Optional<String> errorCode = "environment_archived"`
+
   - `BetaEnvironmentArchivedErrorDetails details`
 
     - `JsonValue errorCode = "environment_archived"`
@@ -2823,6 +2825,8 @@ HTTP status 400, error code `invalid_config_type_change`
 - `class BetaInvalidConfigTypeChangeException extends BadRequestException`
 
   `config.type` differs from the environment's stored type, which cannot change after creation.
+
+  - `Optional<String> errorCode = "invalid_config_type_change"`
 
   - `BetaInvalidConfigTypeChangeErrorDetails details`
 
@@ -2836,6 +2840,8 @@ HTTP status 400, error code `invalid_metadata`
 
   `metadata` has too many keys, a key or value that is too long, or a reserved key. The message names each problem.
 
+  - `Optional<String> errorCode = "invalid_metadata"`
+
   - `BetaInvalidMetadataErrorDetails details`
 
     - `JsonValue errorCode = "invalid_metadata"`
@@ -2847,6 +2853,8 @@ HTTP status 403, error code `environment_create_disabled`
 - `class BetaEnvironmentCreateDisabledException extends PermissionDeniedException`
 
   Anthropic has turned off creating environments for this organization. Existing environments still work.
+
+  - `Optional<String> errorCode = "environment_create_disabled"`
 
   - `BetaEnvironmentCreateDisabledErrorDetails details`
 
@@ -2860,6 +2868,8 @@ HTTP status 403, error code `environment_update_disabled`
 
   Anthropic has turned off updating environments for this organization. Existing environments still work as they are.
 
+  - `Optional<String> errorCode = "environment_update_disabled"`
+
   - `BetaEnvironmentUpdateDisabledErrorDetails details`
 
     - `JsonValue errorCode = "environment_update_disabled"`
@@ -2871,6 +2881,8 @@ HTTP status 404, error code `environment_not_found`
 - `class BetaEnvironmentNotFoundException extends NotFoundException`
 
   `settings.environment_id` names no Environment within the organization's reach.
+
+  - `Optional<String> errorCode = "environment_not_found"`
 
   - `BetaEnvironmentNotFoundErrorDetails details`
 

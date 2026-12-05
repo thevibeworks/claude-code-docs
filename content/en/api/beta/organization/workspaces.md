@@ -2810,7 +2810,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive
 
 HTTP status 400
 
-- `"human_review_on_with_external_storage"`
+- `error_code: "human_review_on_with_external_storage"`
 
   The request would leave the Workspace with `inference_data_privacy.safeguards_storage` set to External Storage and `inference_data_privacy.human_review` enabled. Anthropic doesn't offer human review of data in a customer's own storage. Set `human_review` to `disabled`, or `safeguards_storage` to `internal`.
 
@@ -2822,7 +2822,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"transcripts_storage_required"`
+- `error_code: "transcripts_storage_required"`
 
   In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
@@ -2834,7 +2834,7 @@ HTTP status 400
 
 HTTP status 409
 
-- `"workspace_changed_concurrently"`
+- `error_code: "workspace_changed_concurrently"`
 
   Another request changed the Workspace, so this request left the setting named in `field` as it is. The error's `message` says which of this request's other changes are in place. Read the Workspace and send the request again if you still want the change.
 
