@@ -232,6 +232,12 @@ When you select a Compliance API scope in claude.ai, the key form can show **Key
   </Step>
 </Steps>
 
+## Create a key for a parent organization
+
+A `read:analytics` key at the parent organization level is only available with Centralized Management, which is in beta. The parent organization also needs at least one organization on the Claude Enterprise plan.
+
+A parent organization owner or admin creates the key under **Identity and access** on the [API keys](https://admin.claude.com/api-keys) page of admin.claude.com. Click **Create key**, name the key, and select the `read:analytics` scope to [report usage and cost across the parent organization](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
+
 ## Use the key or access token
 
 Send a key or a token in the `Authorization` header as `Bearer <credential>`. A key also works in the `x-api-key` header. Each API’s page has complete request examples.

@@ -46,9 +46,9 @@ When you move a design system, the original stays in the standalone version. You
 
 ### Start the move
 
-1. Open the **Artifacts** page in Claude.
+1. Open the **Artifacts** page in Claude. If you see **Library** instead, open it.
 
-2. Click "Move team design systems" in the "Claude Design lives here now" banner. If you've closed the banner, choose it from the Claude Design menu. To open the menu, click the "…" button on the Design tile under "Make something new." If there's no Design tile, click the "…" button at the top right of the page.
+2. Click "Move team design systems" in the "Claude Design lives here now" banner. If you've closed the banner, choose it from the Claude Design menu. To open the menu, click the "…" button on the Design tile under "Make something new." If there's no Design tile, click the "…" button at the top right of the page. In **Library**, if there's no Design tile, click the filter icon and select "Claude Design."
 
 3. Click "Move" to confirm. On individual plans, there's no confirmation step, and the move starts right away.
 

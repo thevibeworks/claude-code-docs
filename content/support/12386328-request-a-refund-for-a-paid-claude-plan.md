@@ -6,17 +6,19 @@ To request a refund for a payment defined as refundable in our Terms of Service,
 
 1. Log in to your account and click on your initials or name in the lower left corner.
 
-2. Select "Get help" from the menu to open a messenger on the right side of the window.
+2. Select "Help" from the menu, and then select "Get help."
 
-3. Click the "Send us a message" button.
+3. Open the messenger on the right side of the window.
 
-4. Click "Accept," then "Claude Refund Request" from the available options.
+4. Click the "Send us a message" button.
 
-5. Select your refund reason from the available options.
+5. Click "Accept," then "Claude Refund Request" from the available options.
 
-6. Follow the prompts to check your refund eligibility.
+6. Select your refund reason from the available options.
 
-7. If eligible, continue in the support messenger to cancel and refund your plan.
+7. Follow the prompts to check your refund eligibility.
+
+8. If eligible, continue in the support messenger to cancel and refund your plan.
 
 **Note:** If you’ve claimed monthly API credits on a Max, Ultra, or Team plan, new credits stop when your plan is refunded. Credits you already have stay usable until they expire and can’t be refunded.
 

@@ -723,7 +723,7 @@ To provide input files for Skills to work on, [upload them with the Files API](h
 <CodeGroup>
   ```bash cURL
   # Get file metadata
-  curl "https://api.anthropic.com/v1/files/$FILE_ID" \
+  curl "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
 
@@ -733,7 +733,7 @@ To provide input files for Skills to work on, [upload them with the Files API](h
     -H "anthropic-version: 2026-10-21"
 
   # Delete a file
-  curl -X DELETE "https://api.anthropic.com/v1/files/$FILE_ID" \
+  curl -X DELETE "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
   ```

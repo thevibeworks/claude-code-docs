@@ -34,7 +34,7 @@ To set up [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/m
   </Accordion>
 
   <Accordion title="Do I have to turn on EFS for my whole organization?">
-    No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception: once it’s on, it’s on for your whole organization, and you can’t turn it off. See [Check Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there. To use EFS, create a new workspace and use it instead of your Legacy ZDR workspace.
+    No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception: once it’s on, it’s on for your whole organization, and you can’t turn it off. See [Check Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there until you move them, as [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) describes. On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace instead, and select **Enterprise Frontier Safeguards** as you create it.
 
     A request from a workspace on **Legacy ZDR** to a model that [requires 30-day data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) fails with a 400 error unless Anthropic has authorized your organization to use it under Legacy ZDR. Send those requests from a workspace that uses EFS or Anthropic-managed storage instead.
   </Accordion>
@@ -144,7 +144,7 @@ Plan your checks and your move to production around these times:
 
 | Change | How long it takes |
 | ----- | ----- |
-| A new workspace, or one that uses Anthropic-managed storage, [starts using customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take) | Usually within 10 minutes, but it can take longer. Once the first new object arrives in your bucket, wait 10 more minutes. |
+| A new workspace, or one with no bucket, [starts using customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take) | Usually within 10 minutes, but it can take longer. Once the first new object arrives in your bucket, wait 10 more minutes. |
 | [Access Transparency starts recording](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) after it turns on | Within 2 hours |
 | An Access Transparency event arrives in your Activity Feed | Within 2 business days of the access it records |
 | A [customer-managed key](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) takes effect on a workspace that already serves traffic | Up to a day |

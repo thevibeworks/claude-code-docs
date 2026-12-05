@@ -30,6 +30,8 @@ The credential you send depends on your organization type. Claude Console organi
 
 Claude Enterprise organizations use a key with the `read:analytics` scope. The primary owner turns on the Analytics API in claude.ai, then creates the key there. See the Analytics APIs page’s [Get access to the Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) section.
 
+To report across a parent organization’s child organizations, use a `read:analytics` key created at the parent organization level. See the [Report across a parent organization](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization) section.
+
 On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, requests use the platform’s own credentials instead. See [On a cloud platform](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#on-a-cloud-platform).
 
 The examples on this page read a key from the `ANTHROPIC_API_KEY` environment variable, so set it to your key before you run them. With an OAuth token, set `ANTHROPIC_AUTH_TOKEN` instead and unset `ANTHROPIC_API_KEY`, because the SDK and the `ant` CLI use the key when both are set. A direct HTTP request sends the token in an `authorization: Bearer` header in place of the `x-api-key` header.
@@ -264,7 +266,7 @@ If you call these endpoints with an Admin API key, give the service that collect
 * **Ranked by default:** The `order_by` metric ranks rows across the whole range, largest first by default. `order=asc` reverses the order. To build a time series, set `time_bucket_width` and `order_by=time`. Rows then come back one time bucket after another, newest bucket first by default. `order=asc` puts the oldest first. Within each bucket, the largest rows come first. A recent bucket might also have no rows because its data hasn’t arrived (see [Data freshness](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness)).
 * **Filters work alongside grouping:** Most dimensions you can group by have a matching list filter in bracket notation, such as `models[]=claude-opus-5-5`. Repeat the parameter to pass several values, up to 100. Multiple values for the same filter are combined with OR, and different filters are combined with AND. Filters and `group_by[]` are independent; you can filter by any dimension with or without grouping by it, or the reverse.
 
-Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing; the exception is `rbac_group_id`, which returns an error instead when teams aren’t available to your organization. The [usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list) and [cost](https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list) API reference lists every dimension, filter, and value.
+Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing; the exception is `rbac_group_id`, which returns an error instead when teams aren’t available to your organization. `organization_id` and its `organization_ids[]` filter also return an error instead, for any caller except a parent organization’s key; see [Report across a parent organization](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization). The [usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list) and [cost](https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list) API reference lists every dimension, filter, and value.
 
 ### Actors
 
@@ -799,6 +801,161 @@ On Claude Platform on AWS, these dimensions are `null` on every row:
 * The Claude Managed Agents dimensions: `agent_id`, `environment_id`, `deployment_id`, and `session_id`
 
 **Claude Models on Google Cloud (Anthropic managed):** Both endpoints are available. Call them through the [organization-level base URL](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) with Google Cloud credentials instead of an Admin API key. The `/usage` endpoint needs the `usageAnalytics.list` [IAM permission](https://platform.claude.com/docs/en/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#usage-reports), and the `/cost` endpoint needs `costAnalytics.list`.
+
+## Report across a parent organization
+
+Both endpoints can report across a parent organization’s child organizations (the organizations linked under it). Use a `read:analytics` [key created at the parent organization level](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-parent-organization).
+
+By default, each row sums usage or cost across the child organizations. Two parameters, which only a parent organization’s key can use, change that:
+
+* **Split by organization:** `group_by[]=organization_id` gives each child organization its own rows.
+* **Choose organizations:** `organization_ids[]` limits the report to the child organizations whose IDs you list. An ID that isn’t one of the parent’s child organizations matches nothing.
+
+This request gets October’s cost for each child organization:
+
+<CodeGroup>
+  ```bash cURL
+  curl --globoff "https://api.anthropic.com/v1/organizations/analytics/cost?\
+  starting_at=2026-10-01T00:00:00Z&\
+  ending_at=2026-11-01T00:00:00Z&\
+  group_by[]=organization_id&\
+  limit=100" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: analytics-usage-cost-2026-08-24" \
+    -H "x-api-key: $ANTHROPIC_API_KEY"
+  ```
+
+  ```bash CLI
+  ant beta:organization:analytics:cost list \
+    --starting-at 2026-10-01T00:00:00Z \
+    --ending-at 2026-11-01T00:00:00Z \
+    --group-by organization_id \
+    --limit 100
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  rows = client.beta.organization.analytics.cost.list(
+      starting_at="2026-10-01T00:00:00Z",
+      ending_at="2026-11-01T00:00:00Z",
+      group_by=["organization_id"],
+      limit=100,
+  )
+
+  for row in rows:
+      print(f"{row.group.organization_id}: {row.cost.amount} cents")
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const rows = await client.beta.organization.analytics.cost.list({
+    starting_at: "2026-10-01T00:00:00Z",
+    ending_at: "2026-11-01T00:00:00Z",
+    group_by: ["organization_id"],
+    limit: 100
+  });
+
+  for await (const row of rows) {
+    console.log(`${row.group.organization_id}: ${row.cost.amount} cents`);
+  }
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta.Organization.Analytics.Cost;
+
+  AnthropicClient client = new();
+
+  var page = await client.Beta.Organization.Analytics.Cost.List(
+      new()
+      {
+          StartingAt = DateTimeOffset.Parse("2026-10-01T00:00:00Z"),
+          EndingAt = DateTimeOffset.Parse("2026-11-01T00:00:00Z"),
+          GroupBy = [BetaAnalyticsCostGroupBy.OrganizationID],
+          Limit = 100,
+      }
+  );
+
+  await foreach (var row in page.Paginate())
+  {
+      Console.WriteLine($"{row.Group.OrganizationID}: {row.Cost.Amount} cents");
+  }
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  rows := client.Beta.Organization.Analytics.Cost.ListAutoPaging(context.Background(), anthropic.BetaOrganizationAnalyticsCostListParams{
+  	StartingAt: time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC),
+  	EndingAt:   anthropic.Time(time.Date(2026, time.November, 1, 0, 0, 0, 0, time.UTC)),
+  	GroupBy:    []anthropic.BetaAnalyticsCostGroupBy{anthropic.BetaAnalyticsCostGroupByOrganizationID},
+  	Limit:      anthropic.Int(100),
+  })
+
+  for rows.Next() {
+  	row := rows.Current()
+  	fmt.Printf("%s: %s cents\n", row.Group.OrganizationID, row.Cost.Amount)
+  }
+  if err := rows.Err(); err != nil {
+  	log.Fatal(err)
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.models.beta.organization.analytics.cost.BetaAnalyticsCostGroupBy;
+  import com.anthropic.models.beta.organization.analytics.cost.CostListParams;
+  import java.time.OffsetDateTime;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      var params = CostListParams.builder()
+          .startingAt(OffsetDateTime.parse("2026-10-01T00:00:00Z"))
+          .endingAt(OffsetDateTime.parse("2026-11-01T00:00:00Z"))
+          .addGroupBy(BetaAnalyticsCostGroupBy.ORGANIZATION_ID)
+          .limit(100)
+          .build();
+      var rows = client.beta().organization().analytics().cost().list(params);
+
+      for (var row : rows.autoPager()) {
+          IO.println(row.group().organizationId().orElse(null) + ": " + row.cost().amount() + " cents");
+      }
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $rows = $client->beta->organization->analytics->cost->list(
+      startingAt: new \DateTimeImmutable('2026-10-01T00:00:00Z'),
+      endingAt: new \DateTimeImmutable('2026-11-01T00:00:00Z'),
+      groupBy: ['organization_id'],
+      limit: 100,
+  );
+
+  foreach ($rows->pagingEachItem() as $row) {
+      echo "{$row->group->organizationID}: {$row->cost->amount} cents\n";
+  }
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  page = client.beta.organization.analytics.cost.list(
+    starting_at: Time.utc(2026, 10, 1),
+    ending_at: Time.utc(2026, 11, 1),
+    group_by: [:organization_id],
+    limit: 100
+  )
+
+  page.auto_paging_each do |row|
+    puts "#{row.group.organization_id}: #{row.cost.amount} cents"
+  end
+  ```
+</CodeGroup>
+
+A report covers the child organizations at the time of the request. It includes their usage from before they joined and leaves out all usage of organizations that have left. It also leaves out child organizations with [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) enabled, and nothing in the response says so.
 
 ## Migrate from the Usage and Cost API
 

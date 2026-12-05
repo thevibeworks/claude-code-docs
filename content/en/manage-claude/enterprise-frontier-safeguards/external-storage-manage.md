@@ -778,7 +778,7 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
   <Accordion title="Only some of a workspace request’s changes were saved">
     If the response says some of the request’s changes might have been saved and others not, send the same request again. Changes already saved aren’t repeated.
 
-    Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again.
+    Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again in the Claude Console.
   </Accordion>
 </AccordionGroup>
 
