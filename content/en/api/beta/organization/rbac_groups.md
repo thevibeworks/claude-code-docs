@@ -573,7 +573,7 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID \
 
 HTTP status 404
 
-- `"rbac_group_not_found"`
+- `error_code: "rbac_group_not_found"`
 
   The RBAC Group is not one of the organization's groups.
 

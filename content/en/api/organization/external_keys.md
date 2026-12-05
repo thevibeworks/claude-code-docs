@@ -1230,7 +1230,7 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
 
 HTTP status 400
 
-- `"external_key_in_workspace_policy"`
+- `error_code: "external_key_in_workspace_policy"`
 
   The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
 
@@ -1242,7 +1242,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_key_validation_failed"`
+- `error_code: "external_key_validation_failed"`
 
   The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
 
@@ -1254,7 +1254,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_key_validation_timed_out"`
+- `error_code: "external_key_validation_timed_out"`
 
   Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
@@ -1266,7 +1266,7 @@ HTTP status 400
 
 HTTP status 409
 
-- `"external_key_changed"`
+- `error_code: "external_key_changed"`
 
   The external key changed while the request was validating it. Send the request again.
 

@@ -38266,6 +38266,8 @@ HTTP status 400, error code `available_tools_limit_exceeded`
 
   The tools available after a message exceed a limit on their number or their size.
 
+  - `Optional<String> errorCode = "available_tools_limit_exceeded"`
+
   - `AvailableToolsLimitExceededErrorDetails details`
 
     - `JsonValue errorCode = "available_tools_limit_exceeded"`
@@ -38277,6 +38279,8 @@ HTTP status 400, error code `compaction_block_ambiguous`
 - `class CompactionBlockAmbiguousException extends BadRequestException`
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
+
+  - `Optional<String> errorCode = "compaction_block_ambiguous"`
 
   - `CompactionBlockAmbiguousErrorDetails details`
 
@@ -38290,6 +38294,8 @@ HTTP status 400, error code `compaction_block_misplaced`
 
   The `compaction` block is not the first block of the conversation, or is in a `system` message.
 
+  - `Optional<String> errorCode = "compaction_block_misplaced"`
+
   - `CompactionBlockMisplacedErrorDetails details`
 
     - `JsonValue errorCode = "compaction_block_misplaced"`
@@ -38301,6 +38307,8 @@ HTTP status 400, error code `compaction_content_mismatch`
 - `class CompactionContentMismatchException extends BadRequestException`
 
   The `compaction` block's `content` differs from the text its `signature` recorded.
+
+  - `Optional<String> errorCode = "compaction_content_mismatch"`
 
   - `CompactionContentMismatchErrorDetails details`
 
@@ -38314,6 +38322,8 @@ HTTP status 400, error code `compaction_incomplete_turn`
 
   The compaction request ends on an `assistant` turn that is not finished.
 
+  - `Optional<String> errorCode = "compaction_incomplete_turn"`
+
   - `CompactionIncompleteTurnErrorDetails details`
 
     - `JsonValue errorCode = "compaction_incomplete_turn"`
@@ -38325,6 +38335,8 @@ HTTP status 400, error code `compaction_nothing_to_summarize`
 - `class CompactionNothingToSummarizeException extends BadRequestException`
 
   `messages` holds no `user` or `assistant` content to summarize or adopt.
+
+  - `Optional<String> errorCode = "compaction_nothing_to_summarize"`
 
   - `CompactionNothingToSummarizeErrorDetails details`
 
@@ -38338,6 +38350,8 @@ HTTP status 400, error code `compaction_signature_invalid`
 
   The `compaction` block's `signature` does not verify.
 
+  - `Optional<String> errorCode = "compaction_signature_invalid"`
+
   - `CompactionSignatureInvalidErrorDetails details`
 
     - `JsonValue errorCode = "compaction_signature_invalid"`
@@ -38349,6 +38363,8 @@ HTTP status 400, error code `compaction_too_many_tool_references`
 - `class CompactionTooManyToolReferencesException extends BadRequestException`
 
   The conversation references more distinct tools than a `compaction` block can record.
+
+  - `Optional<String> errorCode = "compaction_too_many_tool_references"`
 
   - `CompactionTooManyToolReferencesErrorDetails details`
 
@@ -38362,6 +38378,8 @@ HTTP status 400, error code `compaction_tool_changes_mismatch`
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+  - `Optional<String> errorCode = "compaction_tool_changes_mismatch"`
+
   - `CompactionToolChangesMismatchErrorDetails details`
 
     - `JsonValue errorCode = "compaction_tool_changes_mismatch"`
@@ -38373,6 +38391,8 @@ HTTP status 400, error code `image_dimensions_too_large`
 - `class ImageDimensionsTooLargeException extends BadRequestException`
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
+
+  - `Optional<String> errorCode = "image_dimensions_too_large"`
 
   - `ImageDimensionsTooLargeErrorDetails details`
 
@@ -38394,6 +38414,8 @@ HTTP status 400, error code `thread_already_continued`
 
   The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
 
+  - `Optional<String> errorCode = "thread_already_continued"`
+
   - `ThreadAlreadyContinuedErrorDetails details`
 
     - `JsonValue errorCode = "thread_already_continued"`
@@ -38405,6 +38427,8 @@ HTTP status 400, error code `thread_continue_in_flight`
 - `class ThreadContinueInFlightException extends BadRequestException`
 
   Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
+
+  - `Optional<String> errorCode = "thread_continue_in_flight"`
 
   - `ThreadContinueInFlightErrorDetails details`
 
@@ -38418,6 +38442,8 @@ HTTP status 400, error code `thread_fingerprint_mismatch`
 
   A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
 
+  - `Optional<String> errorCode = "thread_fingerprint_mismatch"`
+
   - `ThreadFingerprintMismatchErrorDetails details`
 
     - `JsonValue errorCode = "thread_fingerprint_mismatch"`
@@ -38429,6 +38455,8 @@ HTTP status 400, error code `thread_unsupported_request`
 - `class ThreadUnsupportedRequestException extends BadRequestException`
 
   The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
+
+  - `Optional<String> errorCode = "thread_unsupported_request"`
 
   - `ThreadUnsupportedRequestErrorDetails details`
 
@@ -38458,6 +38486,8 @@ HTTP status 400, error code `tool_name_conflict`
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
 
+  - `Optional<String> errorCode = "tool_name_conflict"`
+
   - `ToolNameConflictErrorDetails details`
 
     - `JsonValue errorCode = "tool_name_conflict"`
@@ -38469,6 +38499,8 @@ HTTP status 400, error code `tool_reference_unresolved`
 - `class ToolReferenceUnresolvedException extends BadRequestException`
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+  - `Optional<String> errorCode = "tool_reference_unresolved"`
 
   - `ToolReferenceUnresolvedErrorDetails details`
 
@@ -38482,6 +38514,8 @@ HTTP status 404, error code `thread_not_found`
 
   No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
 
+  - `Optional<String> errorCode = "thread_not_found"`
+
   - `ThreadNotFoundErrorDetails details`
 
     - `JsonValue errorCode = "thread_not_found"`
@@ -38493,6 +38527,8 @@ HTTP status 529, error code `compaction_unavailable`
 - `class CompactionUnavailableException extends OverloadedException`
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+  - `Optional<String> errorCode = "compaction_unavailable"`
 
   - `CompactionUnavailableErrorDetails details`
 

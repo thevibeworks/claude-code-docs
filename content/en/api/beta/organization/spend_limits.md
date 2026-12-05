@@ -1485,7 +1485,7 @@ curl https://api.anthropic.com/v1/organizations/spend_limits \
 
 HTTP status 403
 
-- `"spend_limits_admin_api_writes_not_enabled"`
+- `error_code: "spend_limits_admin_api_writes_not_enabled"`
 
   The organization cannot retrieve, set or delete spend limits with an Admin API credential.
 

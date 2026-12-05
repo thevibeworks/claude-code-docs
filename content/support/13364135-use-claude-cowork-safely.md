@@ -70,7 +70,7 @@ We've implemented multiple layers of protection:
 
 - **Action screening in auto mode:** In "Automatically approve" mode, Claude reviews each action for safety before it runs and blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" aren't screened, unless the connector marks the tool as destructive. If an action is blocked, Claude looks for a safer approach or asks you directly. Learn more in **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_e1353133dd)**.
 
-- **Deletion protection:** Cowork requires your explicit permission before permanently deleting any files. You'll see a permission prompt and must select "Allow" before Claude can perform deletion tasks.
+- **Deletion protection:** By default, Claude asks for your permission before permanently deleting files in folders you've connected from your computer. You'll see a permission prompt and must select "Allow." Claude doesn't ask before deleting the files a task keeps for itself, in the cloud or on your computer.
 
 - **Computer use safeguards:** When Claude uses your computer, it asks for your permission before accessing each application. For full details, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
@@ -106,7 +106,7 @@ Scheduled tasks run on their own even when your computer is off. Review past run
 
 **4. Match your oversight to the stakes**
 
-Cowork can work through the steps of a task without pausing for your approval, which keeps well-defined work moving. In "Automatically approve" mode, Claude still reviews actions for safety before they run, except connector tools you've set to "Always allow"; in "Skip all approvals," nothing checks its actions. Either way, if Claude reads malicious content mid-task (a prompt injection), it could act on those instructions before you notice. By default, Claude asks before permanently deleting files, but that protection doesn't cover computer use.
+Cowork can work through the steps of a task without pausing for your approval, which keeps well-defined work moving. In "Automatically approve" mode, Claude still reviews actions for safety before they run, except connector tools you've set to "Always allow"; in "Skip all approvals," nothing checks its actions. Either way, if Claude reads malicious content mid-task (a prompt injection), it could act on those instructions before you notice. By default, Claude asks before permanently deleting files in folders you've connected, but that protection doesn't cover computer use.
 
 Switch to "Manually approve" when:
 

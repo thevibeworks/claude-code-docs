@@ -271,7 +271,7 @@ Not necessarily. The plugin uses whichever models are available in your Claude C
 
 **What you get:** Up to $25,000 in promotional credits for Claude Security usage in each of two consecutive months. Each month runs from your organization's start date to the same date the following month. Unused credits from a month don't carry over.
 
-**How to get it:** No sign-up is needed. Credits apply automatically to usage in the new Claude Security. Usage in projects from the earlier version isn't covered until they're migrated.
+**How to get it:** No sign-up is needed. Credits apply automatically to usage in the new Claude Security. Usage in the earlier version wasn't covered. Projects that were moved to the new experience are covered.
 
 **When it starts:** Organizations that already have Claude Enterprise start on October 21, 2026. Organizations that sign up for Claude Enterprise after that date start on the day they sign up. The two months run whether or not your organization uses Claude Security.
 

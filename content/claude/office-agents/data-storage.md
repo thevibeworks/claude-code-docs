@@ -91,14 +91,14 @@ arrangement already shares the browser profile, saved sessions, and local files
 between them, so the guidance is the same as for any browser-based tool: give
 each person their own operating system account.
 
-Apart from the edits a user asks Claude to make, Claude for M365 writes two
-values into the Office document itself, as add-in settings, when its task pane
-opens in Excel, PowerPoint, or Word. The first, `claude.fileId`, is a random
-identifier that lets the add-in recognize the file after a rename or a Save As,
-and reopen the user's most recent conversation in that file when the pane next
-opens in it. A copy made with Save As keeps the same identifier, so in a copy,
-or in the same file under another name or folder, the pane offers the earlier
-conversation rather than reopening it. The second,
+Apart from the edits a user asks Claude to make, Claude for M365 writes up to
+two values into the Office document itself, as add-in settings, when it is used
+in Excel, PowerPoint, or Word. The first, `claude.fileId`, written when the
+task pane opens, is a random identifier that lets the add-in recognize the file
+after a rename or a Save As, and reopen the user's most recent conversation in
+that file when the pane next opens in it. A copy made with Save As keeps the
+same identifier, so in a copy, or in the same file under another name or folder,
+the pane offers the earlier conversation rather than reopening it. The second,
 `Office.AutoShowTaskpaneWithDocument`, asks Office to open the Claude task pane
 when the document opens. [Microsoft supports automatic opening](https://learn.microsoft.com/office/dev/add-ins/develop/automatically-open-a-task-pane-with-a-document)
 only for add-ins that are centrally deployed or sideloaded, and only for people
@@ -123,6 +123,43 @@ None of these values holds user information or conversation content. Office
 stores them in the file together with a reference to the add-in, so they travel
 with the document if it is shared, and the file shows that the add-in was used
 with it.
+
+Once the user has signed in or connected and the chat has opened, the
+**Auto-open Claude** checkbox at the top of the task pane shows the value of
+`Office.AutoShowTaskpaneWithDocument` in the open file. Clearing the checkbox
+stores `false` in the file, which is Microsoft's documented way to turn
+automatic opening off, and it stays off until someone selects the checkbox
+again, which stores `true`. Any change to this setting takes effect once the
+file is saved. The setting applies to anyone who opens the file with an add-in
+that has the same add-in ID; add-ins with different IDs each keep their own
+value. The add-in writes the value and shows the checkbox on every install,
+including those where Office does not support automatic opening. In a file that
+is open read-only, the add-in shows no checkbox and leaves this setting
+unchanged.
+
+In a file where `Office.AutoShowTaskpaneWithDocument` has no value yet, the
+user's **Auto-open Claude in files you use** setting decides what the add-in
+does when the chat first opens in that file. While that setting is on, the
+add-in stores `true` and the checkbox starts selected. While it is off, the
+add-in leaves this value unset and the checkbox starts cleared; the add-in still
+writes `claude.fileId`. A file that already holds a value keeps it whatever this
+setting says.
+
+The add-in saves the **Auto-open Claude in files you use** setting in local
+storage with its other settings, so it applies only in the storage the add-in is
+using. It does not follow the user to another device or browser, and it can
+differ between Office apps on one device: on macOS each Office app has its own
+storage, and on Windows two Office apps can have separate storage, as
+[Sign-in and credentials](#sign-in-and-credentials) describes.
+
+That setting is on until the user changes it. It starts off instead in two cases:
+when an administrator has turned the default off with the
+`auto_open.default_on` feature control described under
+[Admin feature controls](https://claude.com/docs/office-agents/third-party-platforms.md#admin-feature-controls),
+and when the add-in cannot confirm the administrator's settings for the
+connection in use, such as a connection the user chose to keep when the
+deployment named another. In both cases the user can still turn it on. A choice
+the user has made stays in force if an administrator changes the default later.
 
 Session logging is a setting in Claude for Excel that writes conversation
 summaries into the workbook. It is off by default. A user turns it on in the

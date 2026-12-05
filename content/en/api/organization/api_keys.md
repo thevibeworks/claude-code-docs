@@ -820,7 +820,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
 HTTP status 400
 
-- `"org_api_key_limit_exceeded"`
+- `error_code: "org_api_key_limit_exceeded"`
 
   The organization has reached its limit of active API keys.
 
@@ -832,7 +832,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"workspace_api_key_limit_exceeded"`
+- `error_code: "workspace_api_key_limit_exceeded"`
 
   The workspace has reached its limit of active API keys.
 

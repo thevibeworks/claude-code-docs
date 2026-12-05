@@ -38164,7 +38164,7 @@ HTTP status 400, error code `available_tools_limit_exceeded`
 
   The tools available after a message exceed a limit on their number or their size.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "available_tools_limit_exceeded"`
 
   - `AvailableToolsLimitExceededErrorDetails Details`
 
@@ -38178,7 +38178,7 @@ HTTP status 400, error code `compaction_block_ambiguous`
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_block_ambiguous"`
 
   - `CompactionBlockAmbiguousErrorDetails Details`
 
@@ -38192,7 +38192,7 @@ HTTP status 400, error code `compaction_block_misplaced`
 
   The `compaction` block is not the first block of the conversation, or is in a `system` message.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_block_misplaced"`
 
   - `CompactionBlockMisplacedErrorDetails Details`
 
@@ -38206,7 +38206,7 @@ HTTP status 400, error code `compaction_content_mismatch`
 
   The `compaction` block's `content` differs from the text its `signature` recorded.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_content_mismatch"`
 
   - `CompactionContentMismatchErrorDetails Details`
 
@@ -38220,7 +38220,7 @@ HTTP status 400, error code `compaction_incomplete_turn`
 
   The compaction request ends on an `assistant` turn that is not finished.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_incomplete_turn"`
 
   - `CompactionIncompleteTurnErrorDetails Details`
 
@@ -38234,7 +38234,7 @@ HTTP status 400, error code `compaction_nothing_to_summarize`
 
   `messages` holds no `user` or `assistant` content to summarize or adopt.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_nothing_to_summarize"`
 
   - `CompactionNothingToSummarizeErrorDetails Details`
 
@@ -38248,7 +38248,7 @@ HTTP status 400, error code `compaction_signature_invalid`
 
   The `compaction` block's `signature` does not verify.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_signature_invalid"`
 
   - `CompactionSignatureInvalidErrorDetails Details`
 
@@ -38262,7 +38262,7 @@ HTTP status 400, error code `compaction_too_many_tool_references`
 
   The conversation references more distinct tools than a `compaction` block can record.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_too_many_tool_references"`
 
   - `CompactionTooManyToolReferencesErrorDetails Details`
 
@@ -38276,7 +38276,7 @@ HTTP status 400, error code `compaction_tool_changes_mismatch`
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_tool_changes_mismatch"`
 
   - `CompactionToolChangesMismatchErrorDetails Details`
 
@@ -38290,7 +38290,7 @@ HTTP status 400, error code `image_dimensions_too_large`
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "image_dimensions_too_large"`
 
   - `ImageDimensionsTooLargeErrorDetails Details`
 
@@ -38312,7 +38312,7 @@ HTTP status 400, error code `thread_already_continued`
 
   The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "thread_already_continued"`
 
   - `ThreadAlreadyContinuedErrorDetails Details`
 
@@ -38326,7 +38326,7 @@ HTTP status 400, error code `thread_continue_in_flight`
 
   Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "thread_continue_in_flight"`
 
   - `ThreadContinueInFlightErrorDetails Details`
 
@@ -38340,7 +38340,7 @@ HTTP status 400, error code `thread_fingerprint_mismatch`
 
   A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "thread_fingerprint_mismatch"`
 
   - `ThreadFingerprintMismatchErrorDetails Details`
 
@@ -38354,7 +38354,7 @@ HTTP status 400, error code `thread_unsupported_request`
 
   The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "thread_unsupported_request"`
 
   - `ThreadUnsupportedRequestErrorDetails Details`
 
@@ -38384,7 +38384,7 @@ HTTP status 400, error code `tool_name_conflict`
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "tool_name_conflict"`
 
   - `ToolNameConflictErrorDetails Details`
 
@@ -38398,7 +38398,7 @@ HTTP status 400, error code `tool_reference_unresolved`
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "tool_reference_unresolved"`
 
   - `ToolReferenceUnresolvedErrorDetails Details`
 
@@ -38412,7 +38412,7 @@ HTTP status 404, error code `thread_not_found`
 
   No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "thread_not_found"`
 
   - `ThreadNotFoundErrorDetails Details`
 
@@ -38426,7 +38426,7 @@ HTTP status 529, error code `compaction_unavailable`
 
   The compaction could not be completed for a transient server reason. Retry the request.
 
-  - `string ErrorCode`
+  - `string ErrorCode = "compaction_unavailable"`
 
   - `CompactionUnavailableErrorDetails Details`
 
