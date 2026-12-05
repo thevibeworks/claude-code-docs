@@ -87,7 +87,6 @@ Pass the rubric as inline text on `user.define_outcome` (see [Create a session w
   curl -fsSL https://api.anthropic.com/v1/files \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -F file=@/tmp/rubric.md
   ```
 
@@ -730,7 +729,6 @@ The agent writes output files to `/mnt/session/outputs/` inside the sandbox. To 
   curl -fsSL "https://api.anthropic.com/v1/files/$FILE_ID/content" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -o /tmp/output.txt
   ```
 

@@ -123,11 +123,25 @@ Findings come with their status, and dismissed or fixed findings keep their note
 
 **Why does a moved project have an owner or sharing I didn't expect?**
 
-A move normally keeps both. If the owner has left your organization, the project goes to someone it was shared with, or to an organization owner or admin. To change it, the owner or someone with "Manage all projects" clicks "Share", opens the role menu next to the new owner's name, and clicks "Transfer ownership". Members with "View all projects" can see moved projects that were private before, and their findings, even for repositories they can't access on GitHub.
+A move normally keeps both. If the owner had already left your organization, the project went to someone it was shared with, or to an organization owner. To change it, the owner or someone with "Manage all projects" clicks "Share", opens the role menu next to the new owner's name, and clicks "Transfer ownership". Members with "View all projects" can see moved projects that were private before, and their findings, even for repositories they can't access on GitHub.
 
 **What changes for my webhooks?**
 
-A project's webhooks are copied where possible. Slack webhooks need no change. Others get a new signing secret and Standard Webhooks signatures. A receiver that checks signatures refuses messages until you update it, and they're dropped after a few retries. Open Webhooks, click "Rotate signing secret", and copy the secret, which is shown once. Add it to your receiver with a Standard Webhooks check. Turn the webhook on if it's off, and click "Send test event". Scan completed events are no longer sent, and finding IDs are now strings. Organization-wide webhooks aren't copied: an organization owner can create them again on the Webhooks page, choosing "All shared projects".
+A project's webhooks are copied where possible. Slack webhooks need no change. Others get a new signing secret and Standard Webhooks signatures. A receiver that checks signatures refuses messages until you update it, and they're dropped after a few retries.
+
+To update a receiver:
+
+1. Open Webhooks and click "Rotate signing secret."
+
+2. Copy the secret, which is shown once.
+
+3. Add it to your receiver with a Standard Webhooks check.
+
+4. Turn the webhook on if it's off, then click "Send test event."
+
+Scan completed events are no longer sent, and finding IDs are now strings.
+
+Organization-wide webhooks aren't copied. An organization owner can create them again on the Webhooks page by choosing "All shared projects."
 
 ### Continuous monitoring
 
@@ -216,6 +230,10 @@ A member on a custom role needs both the **Claude Security** and the **Claude Co
 **How do I share a project, and what can each role do?**
 
 In a project, click “Share” to give members a role: Full (manage findings, settings, and who has access), Triage (view findings, update their status, and start fixes), or View. You can also share a project with your whole organization.
+
+**What happens to a project when its owner leaves?**
+
+If a project's owner is removed from your organization, the project goes to someone with the Full role on it. If nobody has that role, it goes to your organization's Primary Owner or an Owner, even if the project was private. The new owner can see the project's findings, even for repositories they can't access on GitHub. A paused project keeps its old owner until scanning resumes or someone with the "Manage all projects" permission transfers it.
 
 ### Pricing
 

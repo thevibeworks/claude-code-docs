@@ -48,7 +48,6 @@ First, upload a file using the [Files API](https://platform.claude.com/docs/en/b
   curl --fail-with-body -sS https://api.anthropic.com/v1/files \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -F file=@data.csv
   ```
 

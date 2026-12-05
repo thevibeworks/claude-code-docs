@@ -176,7 +176,17 @@ When your Identity Provider’s X.509 signing certificate (SAML) or client secre
 
 You can toggle **Require SSO for Claude** or **Require SSO for Console** off at any time. This will make SSO optional for all users.
 
-To fully disconnect SSO, first turn off **Require SSO for Claude** and **Require SSO for Console** if they’re on. Otherwise, people can be blocked from signing in until the change takes effect. Then click “Manage SSO,” select “Delete connection” under **Danger zone**, and type DELETE CONNECTION to confirm. This can’t be undone. It signs out everyone with an email address on your verified domains, and they sign back in with an email login link.
+**Warning:** Deleting the SSO connection can’t be undone. It signs out everyone with an email address on your verified domains, and they sign back in with an email login link.
+
+To fully disconnect SSO:
+
+1. Turn off **Require SSO for Claude** and **Require SSO for Console** if they’re on. Otherwise, people can be blocked from signing in until the change takes effect.
+
+2. Click “Manage SSO.”
+
+3. Under **Danger zone**, select “Delete connection.”
+
+4. Type `DELETE CONNECTION` to confirm.
 
 ## Locked out of admin access?
 

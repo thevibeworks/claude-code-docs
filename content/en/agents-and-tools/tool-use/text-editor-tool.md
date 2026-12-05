@@ -730,6 +730,8 @@ Your application should then read the file and return its contents to Claude:
   ```
 
   ```python Python
+  client = anthropic.Anthropic()
+
   response = client.messages.create(
       model="claude-opus-5-5",
       max_tokens=1024,
@@ -1160,6 +1162,8 @@ Your application should then make the edit and return the result:
   ```
 
   ```python Python
+  client = anthropic.Anthropic()
+
   response = client.messages.create(
       model="claude-opus-5-5",
       max_tokens=1024,
@@ -1203,6 +1207,8 @@ Your application should then make the edit and return the result:
   ```
 
   ```typescript TypeScript
+  const client = new Anthropic();
+
   const response = await client.messages.create({
     model: "claude-opus-5-5",
     max_tokens: 1024,
@@ -1901,75 +1907,93 @@ When using the text editor tool, various errors might occur. Here is guidance on
 
     <CodeGroup exclude="shell">
       ```python Python
-      def backup_file(file_path):
+      def backup_file(file_path, backup_dir):
           """Create a backup of a file before editing."""
-          backup_path = f"{file_path}.backup"
+          # Keep backup_dir outside the directories that Claude can edit
+          backup_name = f"{uuid.uuid4()}-{os.path.basename(file_path)}"
           if os.path.exists(file_path):
-              with open(file_path, "r") as src, open(backup_path, "w") as dst:
-                  dst.write(src.read())
+              return shutil.copy(file_path, os.path.join(backup_dir, backup_name))
+          return None
       ```
 
       ```typescript TypeScript
-      async function backupFile(filePath: string): Promise<void> {
-        const backupPath = `${filePath}.backup`;
+      async function backupFile(filePath: string, backupDir: string): Promise<string | null> {
+        // Keep backupDir outside the directories that Claude can edit
+        const backupPath = join(backupDir, `${crypto.randomUUID()}-${basename(filePath)}`);
         try {
           await access(filePath);
-          await copyFile(filePath, backupPath);
         } catch {
-          // File does not exist; nothing to back up
+          return null; // File does not exist; nothing to back up
         }
+        await copyFile(filePath, backupPath);
+        return backupPath;
       }
       ```
 
       ```csharp C#
-      static void BackupFile(string filePath)
+      static string? BackupFile(string filePath, string backupDir)
       {
-          var backupPath = $"{filePath}.backup";
+          // Keep backupDir outside the directories that Claude can edit
+          var backupPath = Path.Combine(backupDir, $"{Guid.NewGuid()}-{Path.GetFileName(filePath)}");
           if (File.Exists(filePath))
           {
-              File.Copy(filePath, backupPath, overwrite: true);
+              File.Copy(filePath, backupPath);
+              return backupPath;
           }
+          return null;
       }
       ```
 
       ```go Go
-      func backupFile(filePath string) error {
-      	backupPath := filePath + ".backup"
+      func backupFile(filePath, backupDir string) (string, error) {
+      	// Keep backupDir outside the directories that Claude can edit
+      	backupPath := filepath.Join(backupDir, rand.Text()+"-"+filepath.Base(filePath))
       	data, err := os.ReadFile(filePath)
       	if err != nil {
       		if os.IsNotExist(err) {
-      			return nil
+      			return "", nil
       		}
-      		return err
+      		return "", err
       	}
-      	return os.WriteFile(backupPath, data, 0o644)
+      	return backupPath, os.WriteFile(backupPath, data, 0o600)
       }
       ```
 
       ```java Java
-      static void backupFile(String filePath) throws IOException {
+      static Optional<Path> backupFile(String filePath, String backupDir) throws IOException {
           Path source = Path.of(filePath);
-          Path backupPath = Path.of(filePath + ".backup");
+          // Keep backupDir outside the directories that Claude can edit
+          Path backupPath = Path.of(backupDir, UUID.randomUUID() + "-" + source.getFileName());
           if (Files.exists(source)) {
-              Files.copy(source, backupPath, StandardCopyOption.REPLACE_EXISTING);
+              return Optional.of(Files.copy(source, backupPath));
           }
+          return Optional.empty();
       }
       ```
 
       ```php PHP
-      function backup_file(string $filePath): void
+      function backup_file(string $filePath, string $backupDir): ?string
       {
-          $backupPath = $filePath . '.backup';
-          if (file_exists($filePath)) {
-              copy($filePath, $backupPath);
+          // Keep $backupDir outside the directories that Claude can edit
+          $backupPath = $backupDir . '/' . bin2hex(random_bytes(16)) . '-' . basename($filePath);
+          if (!file_exists($filePath)) {
+              return null;
           }
+          if (!copy($filePath, $backupPath) || !chmod($backupPath, 0600)) {
+              throw new \RuntimeException('Could not back up ' . $filePath);
+          }
+          return $backupPath;
       }
       ```
 
       ```ruby Ruby
-      def backup_file(file_path)
-        backup_path = "#{file_path}.backup"
-        FileUtils.cp(file_path, backup_path) if File.exist?(file_path)
+      def backup_file(file_path, backup_dir)
+        # Keep backup_dir outside the directories that Claude can edit
+        backup_path = File.join(backup_dir, "#{SecureRandom.uuid}-#{File.basename(file_path)}")
+        return unless File.exist?(file_path)
+
+        FileUtils.cp(file_path, backup_path)
+        backup_path
       end
       ```
     </CodeGroup>
@@ -2128,21 +2152,21 @@ When using the text editor tool, various errors might occur. Here is guidance on
           try:
               # For Python files, check for syntax errors
               if file_path.endswith(".py"):
-                  import ast
-
-                  with open(file_path, "r") as f:
-                      ast.parse(f.read())
+                  with open(file_path, "rb") as f:
+                      ast.parse(f.read(), file_path)
                   return "Syntax check passed"
-          except Exception as e:
-              return f"Verification failed: {str(e)}"
+              return "No checks defined for this file type"
+          except (OSError, SyntaxError, ValueError) as e:
+              return f"Verification failed: {e}"
       ```
 
       ```typescript TypeScript
-      function verifyChanges(filePath: string): string {
+      async function verifyChanges(filePath: string): Promise<string> {
         try {
           // For Python files, check for syntax errors
           if (filePath.endsWith(".py")) {
-            execFileSync("python3", ["-m", "py_compile", filePath]);
+            // -I stops Python from importing files in the working directory
+            await promisify(execFile)("python3", ["-I", "-m", "py_compile", filePath]);
             return "Syntax check passed";
           }
           return "No checks defined for this file type";
@@ -2160,18 +2184,17 @@ When using the text editor tool, various errors might occur. Here is guidance on
               // For Python files, check for syntax errors
               if (filePath.EndsWith(".py"))
               {
-                  var psi = new ProcessStartInfo("python3")
+                  // -I stops Python from importing files in the working directory
+                  var psi = new ProcessStartInfo("python3", ["-I", "-m", "py_compile", filePath])
                   {
                       RedirectStandardError = true,
                   };
-                  psi.ArgumentList.Add("-m");
-                  psi.ArgumentList.Add("py_compile");
-                  psi.ArgumentList.Add(filePath);
                   using var proc = Process.Start(psi)!;
+                  var output = proc.StandardError.ReadToEnd();
                   proc.WaitForExit();
                   if (proc.ExitCode != 0)
                   {
-                      return $"Verification failed: {proc.StandardError.ReadToEnd()}";
+                      return $"Verification failed: {output}";
                   }
                   return "Syntax check passed";
               }
@@ -2188,7 +2211,8 @@ When using the text editor tool, various errors might occur. Here is guidance on
       func verifyChanges(filePath string) string {
       	// For Python files, check for syntax errors
       	if strings.HasSuffix(filePath, ".py") {
-      		cmd := exec.Command("python3", "-m", "py_compile", filePath)
+      		// -I stops Python from importing files in the working directory
+      		cmd := exec.Command("python3", "-I", "-m", "py_compile", filePath)
       		if out, err := cmd.CombinedOutput(); err != nil {
       			return fmt.Sprintf("Verification failed: %v: %s", err, out)
       		}
@@ -2203,11 +2227,13 @@ When using the text editor tool, various errors might occur. Here is guidance on
           try {
               // For Python files, check for syntax errors
               if (filePath.endsWith(".py")) {
-                  Process proc = new ProcessBuilder("python3", "-m", "py_compile", filePath)
+                  // -I stops Python from importing files in the working directory
+                  Process proc = new ProcessBuilder("python3", "-I", "-m", "py_compile", filePath)
                       .redirectErrorStream(true)
                       .start();
+                  String output = new String(proc.getInputStream().readAllBytes());
                   if (proc.waitFor() != 0) {
-                      return "Verification failed: " + new String(proc.getInputStream().readAllBytes());
+                      return "Verification failed: " + output;
                   }
                   return "Syntax check passed";
               }
@@ -2223,7 +2249,8 @@ When using the text editor tool, various errors might occur. Here is guidance on
       {
           // For Python files, check for syntax errors
           if (str_ends_with($filePath, '.py')) {
-              exec('python3 -m py_compile ' . escapeshellarg($filePath) . ' 2>&1', $output, $exitCode);
+              // -I stops Python from importing files in the working directory
+              exec('python3 -I -m py_compile ' . escapeshellarg($filePath) . ' 2>&1', $output, $exitCode);
               if ($exitCode !== 0) {
                   return 'Verification failed: ' . implode("\n", $output);
               }
@@ -2237,14 +2264,18 @@ When using the text editor tool, various errors might occur. Here is guidance on
       def verify_changes(file_path)
         # For Python files, check for syntax errors
         if file_path.end_with?(".py")
-          if system("python3", "-m", "py_compile", file_path)
+          # -I stops Python from importing files in the working directory
+          output, status = Open3.capture2e("python3", "-I", "-m", "py_compile", file_path)
+          if status.success?
             "Syntax check passed"
           else
-            "Verification failed: syntax error in #{file_path}"
+            "Verification failed: #{output}"
           end
         else
           "No checks defined for this file type"
         end
+      rescue SystemCallError => e
+        "Verification failed: #{e.message}"
       end
       ```
     </CodeGroup>

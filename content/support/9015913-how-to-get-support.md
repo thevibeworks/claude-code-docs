@@ -20,7 +20,7 @@ While we don't offer phone or live chat support, our Product Support team will g
 
 1. Log in to your Claude account.
 
-2. Click your initials or name in the lower left corner and select “Get help” from the menu.
+2. Click your initials or name in the lower left corner, select "Help," and then select "Get help."
 
 3. In the support messenger:
 

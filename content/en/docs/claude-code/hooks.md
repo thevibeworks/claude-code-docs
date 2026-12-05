@@ -1049,7 +1049,7 @@ If your hook exits 2 and also sets `continue: false`, check [Exit code 2](#exit-
 | `TeammateIdle` | Yes | Prevents the teammate from going idle, so it continues working |
 | `TaskCreated` | Yes | Rolls back the task creation |
 | `TaskCompleted` | Yes | Prevents the task from being marked as completed |
-| `ConfigChange` | Yes | Blocks the configuration change from taking effect (except `policy_settings`) |
+| `ConfigChange` | Yes | Blocks the reload that follows the change (except `policy_settings`) |
 | `StopFailure` | No | Output and exit code are ignored, except `terminalSequence` |
 | `PostToolUse` | No | Shows stderr to Claude; the tool already ran |
 | `PostToolUseFailure` | No | Shows stderr to Claude; the tool already failed |
@@ -3118,7 +3118,7 @@ exit 0
 
 ### ConfigChange
 
-Runs when a configuration file changes during a session. Use this to audit settings changes, enforce security policies, or block unauthorized modifications to configuration files.
+Runs when a configuration file changes during a session. Use this to audit settings changes or [block the reload that follows](#configchange-decision-control).
 
 Claude Code runs ConfigChange hooks when a settings file, a managed policy file, or a skill file changes. For managed policy, it runs them only when `managed-settings.json` or a file in `managed-settings.d/` changes.
 
@@ -3175,11 +3175,13 @@ In addition to the [common input fields](#common-input-fields), ConfigChange hoo
 
 #### ConfigChange decision control
 
-ConfigChange hooks can block configuration changes from taking effect. Use exit code 2 or a JSON `decision` to prevent the change. When blocked, the new settings are not applied to the running session.
+To block the [settings](https://code.claude.com/docs/en/settings.md#when-edits-take-effect) or [skill](https://code.claude.com/docs/en/skills.md#live-change-detection) reload that follows a change, have your `ConfigChange` hook exit with code 2 or return `"decision": "block"`. To discard a settings change, undo it on disk and restart each running session.
+
+The following table describes the top-level JSON output fields for blocking a reload:
 
 | Field | Description |
 | :- | :- |
-| `decision` | `"block"` prevents the configuration change from being applied. Omit to allow the change |
+| `decision` | `"block"` skips the reload. Omit to allow it |
 | `reason` | Accepted but never shown |
 
 ```json theme={null}

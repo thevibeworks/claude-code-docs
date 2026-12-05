@@ -45,7 +45,7 @@ When the **Retention policy** setting deletes a session that ran in a [self-host
 
 Your organization's custom data retention setting for chats, projects, and artifacts doesn't apply to Claude Tag transcripts or memory. It does apply to artifacts a Claude Tag session published, which follow the same retention rules as your organization's other shared artifacts. If your organization has another retention period that covers cloud sessions, that period can also delete Claude Tag sessions.
 
-Sessions Claude stops using are archived, not deleted. That includes a thread's session after someone sends [`@Claude !restart`](https://claude.com/docs/claude-tag/users/commands#restart-a-stuck-or-wrong-context-session), a session that closed because the thread's first message was deleted, and the channel-level sessions Claude replaces after about an hour of quiet or about a day of age. An archived session keeps its full transcript until the channel's or workspace's data is deleted, or until a retention period for sessions deletes the session.
+Sessions Claude stops using are archived, not deleted. That includes a thread's session after someone sends [`@Claude !restart`](https://claude.com/docs/claude-tag/users/commands#restart-a-stuck-or-wrong-context-session), a session that closed because the thread's first message was deleted, and the channel-level sessions Claude replaces after about an hour of quiet or about a day of age. An archived session keeps its full transcript until the channel's or workspace's data is deleted, until a retention period for sessions deletes the session, or until the session is [deleted through the Compliance API](#delete-a-session-through-the-compliance-api).
 
 Apart from a retention period for sessions, letting a plan lapse, turning Claude Tag off, or no longer using it doesn't delete anything on its own. To delete a workspace's data when you stop using Claude Tag, [disconnect the workspace](https://claude.com/docs/claude-tag/admins/workspaces.md#revoke-a-pairing) or uninstall the app.
 
@@ -128,13 +128,49 @@ The controls that delete Claude Tag data, from largest to smallest:
 * **Delete memory files**: open the workspace's page from the **Channels** tab (or a channel's page, when that channel has memory of its own), choose **View memory files** from its **⋯** menu if the menu lists it, pick a file, then select **Delete**. Deleting requires the Owner role. You can also tell Claude in the channel to forget an entry. See [Check and correct what Claude Tag remembers](https://claude.com/docs/claude-tag/users/memory.md#check-and-correct-what-claude-tag-remembers)
 * **Delete a routine**: an Owner deletes a channel's routine from the **Scheduled work** tab. You can also ask Claude to delete a routine in the channel or direct message where it was set up. See [Audit Claude Tag activity](https://claude.com/docs/claude-tag/admins/audit.md)
 
-There is no control in Slack or in your Claude admin settings that deletes a single thread's transcript on its own. For a deletion request these controls don't cover, contact your account team or [privacy@anthropic.com](mailto:privacy@anthropic.com).
+There is no control in Slack or in your Claude admin settings that deletes a single thread's transcript on its own. On the Enterprise plan with the Compliance API enabled, you can [delete a session through the API](#delete-a-session-through-the-compliance-api). For a deletion request these controls don't cover, contact your account team or [privacy@anthropic.com](mailto:privacy@anthropic.com).
 
-Claude Tag session transcripts and memory aren't included in your organization's data exports. If your organization is on the Enterprise plan and has the [Compliance API](https://platform.claude.com/docs/en/api/compliance) enabled, you can list Claude Tag sessions and read their transcripts through the API. The Compliance API can't delete Claude Tag sessions or their transcripts.
+Claude Tag session transcripts and memory aren't included in your organization's data exports. If your organization is on the Enterprise plan and has the [Compliance API](https://platform.claude.com/docs/en/api/compliance) enabled, you can list Claude Tag sessions and read their transcripts through the API.
+
+### Delete a session through the Compliance API
+
+On the Enterprise plan with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access) enabled, you can delete a Claude Tag session, with its transcript, by its ID. The endpoint that deletes sessions is in beta. The call needs a Compliance Access Key with the `delete:compliance_user_data` scope, which a primary owner or organization owner selects when [creating the key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access). The same scope lets a key delete chats, files, projects, and code artifacts, so a key that already has it can delete Claude Tag sessions too.
+
+A thread can have more than one session, for example after someone sends [`@Claude !restart`](https://claude.com/docs/claude-tag/users/commands#restart-a-stuck-or-wrong-context-session).
+
+1. In the [list of remote sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions), find the `id` of each session whose `slack` field has the thread's `channel_id` and `thread_id`, archived sessions included. For example, the thread that starts at `https://example.slack.com/archives/C0456EFGH/p1700000000000100` has the `channel_id` `C0456EFGH` and the `thread_id` `1700000000.000100`, which is the number after `p` with a period before its last six digits. A link to a reply has the `thread_id` as its `thread_ts` parameter.
+2. In your terminal, send this request for each `id`, with the key in `ANTHROPIC_COMPLIANCE_ACCESS_KEY`:
+
+   ```bash theme={null}
+   curl --request DELETE "https://api.anthropic.com/v1/compliance/apps/sessions/remote/cse_01SdWvXyZaBcDeFgHjKmNp9Q" \
+     --header "anthropic-version: 2026-10-21" \
+     --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
+   ```
+
+   A `200` response confirms that the session is deleted, which can't be undone.
+
+A session whose `slack` field doesn't name the thread can have worked there too. If `thread_id` is `null`, the session belongs to a whole channel or direct message. It can hold messages from the threads there and answer in them. To delete a thread's messages from it, delete that session too, which deletes its work in every thread.
+
+Deleting a session has these effects:
+
+* **Transcript**: the API stops returning the session and its transcript. Some data about the session stays.
+* **Work in progress**: Claude stops the work it's doing in the session, and output that isn't saved yet is lost.
+* **Slack**: messages and files in Slack stay. When someone mentions Claude in the thread, Claude starts a new session that reads the thread again, including Claude's earlier replies. To keep a message out of the new transcript, delete the message in Slack first.
+* **Memory and artifacts**: the notes Claude saved and the artifacts the session published stay.
+* **Routines**: a routine that runs in the session isn't deleted. It can continue in a new session, or be paused or turned off. Check a channel's routines in the [**Scheduled work** tab](https://claude.com/docs/claude-tag/admins/audit.md#what-the-activity-page-lists).
+* **Self-hosted runners**: files that the session left on your runners stay, so delete those yourself. Work that the session hasn't pushed can be lost.
+
+These responses don't confirm a deletion:
+
+* **`404`**: the call deleted nothing, and the session can still exist. Check the ID, and that the key covers the session's organization.
+* **`409`** with the error code `remote_session_not_deletable`: the API doesn't delete that session, such as one that isn't a Claude Tag session, and left it as it was. If the session was still starting, try again later. If your organization has [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) enabled, use a key that's restricted to that organization.
+* **`503`**: the session might not be deleted. If the response's `x-should-retry` header is `true`, send the request again.
 
 ## Audit records for deletions
 
 Disconnecting a workspace or an Enterprise Grid, and removing a channel's scope, are recorded in your organization's audit log, which you read through the [Compliance API](https://platform.claude.com/docs/en/api/compliance). Deletions that start in Slack, such as deleting a channel or uninstalling the app, aren't recorded there, and neither is a member's **Disconnect** in the **Home** tab. Sessions that the [**Retention policy** setting](#delete-inactive-sessions-automatically) deletes aren't recorded there either.
+
+A deletion through the Compliance API can appear in the same audit log as a [`ccr_session_deleted` activity](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). If you don't find one, the session can still have been deleted.
 
 ## Related resources
 

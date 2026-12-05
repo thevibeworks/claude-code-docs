@@ -79,7 +79,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > **Doesn't come over automatically, but you can set it up again in Claude:**
 >
 > * Connector sign-ins, custom connectors, and cloud storage connections, where Claude supports them.
-> * Remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and some Enterprise organizations once your admin turns it on). It now connects over HTTPS instead of SSH.
+> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and some Enterprise organizations once your admin turns it on). It now connects over HTTPS instead of SSH.
 > * Permissions you gave the app. Add folders from the + menu in the Claude desktop app, choose Auto or Manual in the chat box, and choose "Always allow" for connector actions when Claude asks. You can also choose it in Plugins or Customize > Connectors, whichever your sidebar shows. On Team and Enterprise, your admin may limit these options.
 > * Websites you allowed (Team and Enterprise). Copy your list, or find it in the full report you can download after adding, and ask your admin to add them.
 > * Modal connections. New plugin coming soon from Modal. Check the Claude Directory for updates. You keep your Modal account, images, and data.

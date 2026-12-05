@@ -338,9 +338,9 @@ You can replace the `echo` with any command that produces dynamic output, like `
 
 ### Audit configuration changes
 
-Track when settings or skills files change during a session. The `ConfigChange` event fires when an external process or editor modifies a configuration file, so you can log changes for compliance or block unauthorized modifications.
+To track when settings or skills files change during a session, use a [`ConfigChange` hook](https://code.claude.com/docs/en/hooks#configchange).
 
-This example appends each event to an audit log. Add this to `~/.claude/settings.json`:
+This example appends each `ConfigChange` event to an audit log. Add this to `~/.claude/settings.json`:
 
 ```json theme={null}
 {
@@ -360,7 +360,7 @@ This example appends each event to an audit log. Add this to `~/.claude/settings
 }
 ```
 
-The matcher filters by configuration type: `user_settings`, `project_settings`, `local_settings`, `policy_settings`, or `skills`. To block a change from taking effect, exit with code 2 or return `{"decision": "block"}`. See the [ConfigChange reference](https://code.claude.com/docs/en/hooks.md#configchange) for the full input schema.
+The matcher filters by configuration type: `user_settings`, `project_settings`, `local_settings`, `policy_settings`, or `skills`. For the input schema and the changes that skip the hook, see the [ConfigChange reference](https://code.claude.com/docs/en/hooks.md#configchange).
 
 To confirm the hook records changes, edit a settings file in another editor while a session is running, then open `~/claude-config-audit.log`: the hook appends one JSON line per change with the timestamp, source, and file path.
 

@@ -689,7 +689,7 @@ If Anthropic refuses your bucket’s AWS account ID, bucket name, or region, the
 
 <Where method="console" label="Claude Console">
 
-Once your bucket passes its test, select it for each workspace that should use it. Do this before the workspace carries traffic that you need stored in your bucket, because [the change doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). If your organization has a Legacy Zero Data Retention (ZDR) arrangement, select the **Enterprise Frontier Safeguards** card and your bucket as you create the workspace. <Where cloud="aws" label="Claude Platform on AWS">Follow the Legacy ZDR steps in [Set up Enterprise Frontier Safeguards on Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws).</Where>
+Once your bucket passes its test, select it for each workspace that should use it. Do this before the workspace carries traffic that you need stored in your bucket, because [the change doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). <Where cloud="aws" label="Claude Platform on AWS">If your organization has a Legacy Zero Data Retention (ZDR) arrangement, use a new workspace, and select the **Enterprise Frontier Safeguards** card and your bucket as you create it. Follow the Legacy ZDR steps in [Set up Enterprise Frontier Safeguards on Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#before-you-begin).</Where>
 
 </Where>
 
@@ -715,7 +715,7 @@ Saving turns Anthropic Human Review off, which [can take up to 2 hours](https://
 
 Attach your bucket to each workspace that should use it. Attaching tells Anthropic to store that workspace’s Sealed Safety Data in your bucket.
 
-In an organization with a Legacy Zero Data Retention (ZDR) arrangement, don’t attach your bucket to a workspace that has data retention off. [Create a workspace with your bucket already attached](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-create-workspace-attached) instead.
+If the workspace is on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) describes.
 
 <Warning>
   Before you send this request, check that your key or token belongs to the organization whose workspaces will use this bucket. The first attach request that succeeds [ties your bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin), its name, its KMS key, and its IAM roles to that organization. Treat this as permanent.
@@ -934,11 +934,11 @@ To send Transcripts and Safety Cases to your bucket, set `inference_data_privacy
 
 #### Create a workspace with your bucket already attached
 
-To create a workspace with your bucket already attached, send the same `inference_data_privacy` settings to `POST /v1/organizations/workspaces`. The attach still [doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). In an organization with a Legacy ZDR arrangement, data retention can be off for the new workspace. If it’s off, nothing goes to your bucket until you turn it on. To turn it on, open the workspace’s [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console, click **Finish switching**, and then click **Accept**. The workspace starts to keep Sealed Safety Data at **Accept**, so allow time for the attach to take effect first. Send only test requests until 10 minutes after the first new object arrives.
+To create a workspace with your bucket already attached, send the same `inference_data_privacy` settings to `POST /v1/organizations/workspaces`. The attach still [doesn’t take effect right away](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). In an organization with a Legacy ZDR arrangement, create the workspace in the Claude Console instead, as [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) describes.
 
 If the create request returns `approval_required`, `grant_required`, `authorization_check_unavailable`, `human_review_on_with_external_storage`, or `transcripts_storage_required`, the workspace isn’t created.
 
-Approval for chosen workspaces can’t cover a workspace that doesn’t exist yet. If the create request returns `grant_required` in an organization with a Legacy ZDR arrangement, don’t create the workspace without your bucket. Contact your Anthropic account team. In any other organization, create the workspace without `inference_data_privacy`, ask your Anthropic account team to have the workspace approved, and then attach your bucket as [Attach your bucket to a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach) describes.
+Approval for chosen workspaces can’t cover a workspace that doesn’t exist yet. If the create request returns `grant_required`, create the workspace without `inference_data_privacy`, ask your Anthropic account team to have the workspace approved, and then attach your bucket as [Attach your bucket to a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach) describes.
 
 </Where>
 
@@ -963,7 +963,7 @@ Before the workspace carries traffic that you need stored in your bucket, send t
 The change doesn’t take effect right away. While you wait, the following are expected, even when setup succeeded:
 
 * **The wait.** When a workspace with no bucket starts to use yours, the change usually takes effect within 10 minutes, but it can take longer. <Where cloud="claude" label="Claude Platform">If Messages API requests to the workspace return a 503 error with the code `storage_not_ready`, try again in a minute.</Where>
-* **No new objects.** Until the change takes effect, your Sealed Safety Data from that workspace’s requests might go to Anthropic-managed storage, and new objects might not appear under `slab/` or `safeguards-data/slab/`.
+* **No new objects.** Until the change takes effect, new objects might not appear under `slab/` or `safeguards-data/slab/`, and your Sealed Safety Data from that workspace’s requests might go to Anthropic-managed storage. <Where cloud="claude" label="Claude Platform">One exception is an existing workspace on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) that gets its first bucket. Until the change takes effect, Anthropic retains no more of that workspace’s data than on Legacy ZDR.</Where>
 * **An Active status with no objects.** Your bucket can show as **Active** in **Storage destinations** before the change takes effect, so **Active** doesn’t mean that objects are arriving.
 * **Anthropic Human Review.** If the change also turns off Anthropic Human Review, that can take up to 2 hours. Until then, Anthropic’s review team might still review the workspace’s data.
 
@@ -1856,13 +1856,13 @@ If the delete fails, check `error.details.error_code`:
 
 <Where method="console" label="Claude Console">
 
-Once your bucket passes its test, select it for each workspace that should use it. If your organization has a Legacy Zero Data Retention (ZDR) arrangement, select the **Enterprise Frontier Safeguards** card and your bucket as you create the workspace.
+Once your bucket passes its test, select it for each workspace that should use it. <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">If your organization has a Legacy Zero Data Retention (ZDR) arrangement, use a new workspace, and select the **Enterprise Frontier Safeguards** card and your bucket as you create it.</Where>
 
 </Where>
 
 <Where method="api" label="Admin API">
 
-Once your bucket is activated, attach it to each workspace that should use it. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, don’t attach your bucket to a workspace that has data retention off. Create the workspace with your bucket already attached: send `POST /v1/organizations/workspaces` with the `inference_data_privacy` settings from [Attach your bucket to a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-attach). If data retention is off for the new workspace, nothing goes to your bucket until you turn it on. To turn it on, open the workspace’s [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console, click **Finish switching**, and then click **Accept**. The workspace starts to keep Sealed Safety Data at **Accept**, so allow time for the attach to take effect first. Send only test requests until 10 minutes after the first new object arrives. If the create request returns `grant_required`, don’t create the workspace without your bucket. Contact your Anthropic account team.
+Once your bucket is activated, attach it to each workspace that should use it. If a workspace is on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) describes.
 
 </Where>
 
@@ -1883,7 +1883,12 @@ Before you send the attach request, check that your key or token belongs to the 
 <Warning>
   Talk to your Anthropic account team before you <Where method="console" label="Claude Console">select</Where> <Where method="api" label="Admin API">attach</Where> the bucket if:
 
+  <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
+
   * **Your organization uses Legacy Zero Data Retention.** Sealed Safety Data [might go to Anthropic-managed storage at first](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#confirm-that-objects-arrive).
+
+  </Where>
+
   * **You want more than one bucket or many workspaces.** Anthropic limits the number of each. If you go over a limit, data doesn’t arrive in your bucket, and the Claude Console shows no error.
 </Warning>
 
@@ -2128,7 +2133,7 @@ To review Safety Cases in your bucket, your team needs to list and read the file
 
 ### Confirm that objects arrive
 
-Before the workspace carries traffic that you need stored in your bucket, confirm that new objects arrive. Then, wait 10 more minutes, because Anthropic’s servers don’t all pick up the change at once. Until then, send only test requests, because the workspace’s Sealed Safety Data might go to Anthropic-managed storage. If another workspace already sends data to this bucket, new objects don’t show that this change took effect, so ask your Anthropic account team before you send real traffic.
+Before the workspace carries traffic that you need stored in your bucket, confirm that new objects arrive. Then, wait 10 more minutes, because Anthropic’s servers don’t all pick up the change at once. Until then, send only test requests, because the workspace’s Sealed Safety Data might go to Anthropic-managed storage. <Where cloud="claude" label="Claude Platform">One exception is an existing workspace on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) that gets its first bucket. Until the change takes effect, Anthropic retains no more of that workspace’s data than on Legacy ZDR.</Where> If another workspace already sends data to this bucket, new objects don’t show that this change took effect, so ask your Anthropic account team before you send real traffic.
 
 Send test requests with no sensitive data to that workspace. <Where cloud="claude" label="Claude Platform">Use a credential for that workspace. If Messages API requests to the workspace return a 503 error with the code `storage_not_ready`, try again in a minute.</Where> Then, list `slab/` with your apply command’s `bucket_name` and `organization_id`:
 
@@ -2273,7 +2278,7 @@ Before you change or remove a workspace’s bucket, [respond to its open Safety 
 1. Take every workspace off the bucket. On each workspace’s [Data retention](https://platform.claude.com/data-controls/retention) page, select another bucket under **Sealed Safety Data storage**. Or, select the **Anthropic managed** card or, if listed, the **Legacy ZDR** card. Talk to your Anthropic account team before you select another bucket. If **Safety Case and Transcript storage** still shows this bucket, change that setting too. Then, save.
 
    * **If you can’t select the Anthropic managed card,** first change your organization’s [policy for new workspaces](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults).
-   * Either card takes the workspace off EFS, and the **Anthropic managed** card can [turn Anthropic Human Review back on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). To use EFS again after **Legacy ZDR**, create a new workspace on the **Enterprise Frontier Safeguards** card.
+   * The FAQ’s [Glossary](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) describes each card. Either card takes the workspace off EFS, and the **Anthropic managed** card can [turn Anthropic Human Review back on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). <Where cloud="claude" label="Claude Platform">To use EFS again after **Legacy ZDR**, see [Turn on EFS for a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).</Where> <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">To use EFS again after **Legacy ZDR**, create a new workspace on the **Enterprise Frontier Safeguards** card.</Where>
 
 </Where>
 
@@ -2283,7 +2288,7 @@ Before you change or remove a workspace’s bucket, [respond to its open Safety 
 
    If [your organization’s policy](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) requires customer-owned storage or requires Anthropic Human Review to be off, change the policy first. Otherwise, the detach can return `workspace_policy_violation`.
 
-   Set each storage field that names your bucket to type `internal`: `safeguards_storage`, `transcripts_storage`, or both in one request. The example sets only `safeguards_storage`, so if `transcripts_storage` also names your bucket, add it to the request. With `safeguards_storage` on `internal`, the workspace uses Anthropic-managed storage and leaves Enterprise Frontier Safeguards. With both fields on `internal`, your bucket receives no more Transcripts or Safety Case files from that workspace.
+   Set each storage field that names your bucket to type `internal`: `safeguards_storage`, `transcripts_storage`, or both in one request. The example sets only `safeguards_storage`, so if `transcripts_storage` also names your bucket, add it to the request. With `safeguards_storage` on `internal`, the workspace leaves Enterprise Frontier Safeguards. Once the change takes effect, its new Sealed Safety Data goes to Anthropic-managed storage, unless the workspace returns to Legacy ZDR. With both fields on `internal`, your bucket receives no more Transcripts or Safety Case files from that workspace.
 
    The example also sets `human_review` to type `enabled`, because Anthropic can refuse a detach that leaves [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) off:
 
