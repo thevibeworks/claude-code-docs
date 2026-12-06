@@ -134,6 +134,8 @@ If you're hoping to edit a custom connector, you'll need to remove it first, the
 
 To learn about building connectors to use with Claude, see **[Building custom connectors](https://claude.com/docs/connectors/building)** in Claude Docs.
 
+To keep people signed in, your authorization server needs to issue refresh tokens. Claude requests `offline_access` when your authorization server’s metadata lists it in `scopes_supported`.
+
 ---
 
 ## Security and privacy considerations
@@ -152,7 +154,7 @@ Remote MCP servers act as intermediaries between Claude and external application
 
 - **Only connect to trusted servers:** Only connect Claude to servers built and hosted by organizations and applications you trust.
 
-- **Review requested permissions carefully:** During auth, review what permissions the MCP server is requesting to the application. Limit these scopes when possible and deny access if requested permissions seem unnecessary.
+- **Review requested permissions carefully:** During auth, review what permissions the MCP server is requesting to the application. Limit these scopes when possible and deny access if requested permissions seem unnecessary. Claude requests the permissions the server advertises, so the list can be broader than the tools you plan to use. A server can narrow it.
 
 - **Be aware of prompt injections:** Malicious MCP servers may include hidden instructions that try to make Claude perform unintended actions. Claude has built-in protections that attempt to block these attacks, but it's important to pay attention to tool inputs & outputs and connect only to trusted servers.
 
