@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-06T18:58:20.160919Z",
+    "fetch_date": "2026-12-06T22:41:57.276475Z",
     "section": "all"
   },
   "items": [
@@ -11587,8 +11587,8 @@
       "url": "https://support.claude.com/en/articles/9450526-export-your-claude-data",
       "status": "success",
       "path": "support/9450526-export-your-claude-data.md",
-      "sha256": "821d470be7117060114ce3c44934670bb41bdd21bf7723ea4dad2f67352ccb78",
-      "size": 5014
+      "sha256": "fbe5029f76189c6156314150649da7ad5ee46aa4b908221d5d6be49aac7f9aaf",
+      "size": 5157
     },
     {
       "url": "https://support.claude.com/en/articles/9517075-what-are-projects",
@@ -12637,8 +12637,8 @@
       "url": "https://support.claude.com/en/articles/13346720-export-your-organization-s-data",
       "status": "success",
       "path": "support/13346720-export-your-organization-s-data.md",
-      "sha256": "8ac124fb895d8fed88a3427980aa7e12239543a41d7490477eea0aaca1ae4b91",
-      "size": 4736
+      "sha256": "4c9ff91c5ac087a6f32f4616eeee7efc17328e795adf05aa5797548700058af4",
+      "size": 4879
     },
     {
       "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
