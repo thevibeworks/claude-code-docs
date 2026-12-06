@@ -98,6 +98,8 @@ For controlling desktop extensions through system policies, please refer to our 
 
 Click the "+" button on bottom the chat box within Claude Desktop, then select "Connectors." This will show you connected MCP servers and their tools. Alternatively, go to the **Local MCP servers** section of the Extensions page (**Settings > Desktop app**, then "Manage" next to **Extensions**), or to **Settings > Developer**, under **This computer**, in the older Settings layout, to see connection status and look at the logs for any MCP servers.
 
+Log files are in `~/Library/Logs/Claude` on macOS and `%LOCALAPPDATA%\Claude\logs` on Windows. `mcp.log` covers connections, and `mcp-server-NAME.log` holds each server’s errors.
+
 ### How do I convert my existing MCP server to a desktop extension?
 
 1. Add a manifest.json file to your MCP server directory with the required metadata.

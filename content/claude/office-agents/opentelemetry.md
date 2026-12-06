@@ -396,8 +396,9 @@ to attribute activity to a user.
 Each user turn produces up to five span types. `agent.query` is the
 root, and `agent.stream` and `agent.compaction` are its children.
 `agent.tool_execution` is a child of `agent.stream`, or of `agent.query`
-when the tool starts after its model call has ended. `file.upload`
-arrives as a separate root span.
+when the tool starts after its model call has ended. A PowerPoint slide
+worker's tool call is a child of the `agent.tool_execution` span of its
+`delegate_slides` call. `file.upload` arrives as a separate root span.
 
 The four `agent.*` spans each carry `agent.surface`, `agent.vendor`, and
 `session.id`, so each can be filtered on its own. With a Claude account
@@ -508,8 +509,32 @@ not return them.
 
 At most one span per tool call. Its parent is the `agent.stream` span of
 the model call that requested the tool, or `agent.query` when the tool
-starts after that model call has ended. SpanKind `INTERNAL`. This is the
+starts after that model call has ended. A PowerPoint slide worker's call
+has another parent, described below. SpanKind `INTERNAL`. This is the
 primary record of what the model did to the document.
+
+In Claude for PowerPoint, with a Claude account sign-in, Claude can build
+several slides at once with `delegate_slides`. Each tool call that the
+add-in runs or refuses for a slide worker has a span of this type too.
+Its parent is the span of the `delegate_slides` call. It carries no
+`tool.accept_decision`: a worker's call never asks for approval, and the
+one decision that covers the workers' edits is recorded on the
+`delegate_slides` span. When the call succeeds, its `tool.output` holds
+the text that the worker received, without pictures. Its duration
+includes any wait behind the worker's earlier edits and checks of the
+same slide, and it has no `tool_run` event.
+
+A call that the add-in refuses because it names another slide carries
+`tool.error_type` `blocked`, and one that names a tool outside the
+worker's set carries `unknown_tool`. A call that the add-in drops without
+running has no span: one in a reply that is cut off at its length limit,
+that arrives after the worker's last look at its slide, after Stop, or
+after the worker's time limit, or that also holds a tool that the model
+provider runs.
+
+A slide worker that starts a web search, a web fetch, a tool search, or
+code execution is stopped when the reply that holds that call arrives.
+That call has no span.
 
 | Attribute | Description |
 | - | - |
@@ -518,7 +543,7 @@ primary record of what the model did to the document.
 | `tool.caller` | `direct` for tools the add-in runs, or `server_tool` for tools the model provider runs |
 | `tool.owner` | `first_party` for built-in tools, or `third_party` for MCP connector tools |
 | `tool.read_write` | `read` or `write`. For `execute_office_js` and the other tools listed under `deferred` below, the value follows the permission mode and not what the tool does: `write` in "Ask before edits" and "Accept all edits" mode, `read` in "Skip all permissions" mode |
-| `tool.accept_decision` | Whether the add-in required the user's approval before it started the tool: `manual`, `auto_accept`, or `deferred`. Not set when `tool.caller` is `server_tool` |
+| `tool.accept_decision` | Whether the add-in required the user's approval before it started the tool: `manual`, `auto_accept`, or `deferred`. Not set when `tool.caller` is `server_tool`, or on a PowerPoint slide worker's call |
 | `tool.input` *content* | Serialized tool input, truncated per the attribute cap |
 | `tool.success` | Boolean |
 | `tool.output` *content* | Serialized tool output, truncated per the attribute cap |

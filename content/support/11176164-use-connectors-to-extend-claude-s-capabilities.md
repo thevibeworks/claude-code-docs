@@ -104,6 +104,8 @@ Requests appear on the **Requests** tab in **[Organization settings > Notificati
 
 - Decline it and block the connector, so no one else can request it until an owner adds it
 
+A member usually can’t request a connector your organization has already added. They see a message saying it’s been added and that they can connect it themselves. If such a request does reach you, decline it: approving fails with “That connector is already installed.”
+
 ### Restrict actions within connected services
 
 Owners on Team and Enterprise plans can limit which actions a connected service can take across your organization. For example, you can allow a connector to read data from a service while preventing it from writing any changes back. This applies org-wide to everyone using the connector—individual users can't override it.
@@ -178,7 +180,7 @@ To manage your connected services:
 
 2. View all your connected services in the **Connectors** section.
 
-3. For each service, you can disconnect it, modify connection settings, or review permissions and access levels.
+3. Select a service to review its permissions or disconnect it. “Disconnect” is on the connector’s page or in its three-dot menu.
 
 To have Claude ask before each use of a specific connector tool in chat and Cowork, see **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
@@ -242,9 +244,11 @@ If you're having trouble connecting to a service, try these steps:
 
 3. Review any permissions or account type requirements for the service.
 
-4. If authentication fails, try disconnecting and reconnecting from **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+4. If a connector is connected but one of its tools fails, there’s no reference ID. Send Support the connector, the tool name, and the time it failed.
 
-5. For connector-specific requirements and known issues (Slack, GitHub, Google Drive, Gmail, Google Calendar, Microsoft 365), see the connector's page in **[Claude Docs: Connectors](https://claude.com/docs/connectors/overview)**.
+5. If authentication fails, disconnect the connector and connect it again, in a private window with other Claude tabs closed. If it still fails, remove Claude’s access in the service’s own settings and connect again. The service’s admin may also need to turn on access. If you contact Support, include the newest `ofid_` reference from the error, the connector name, and the time and timezone.
+
+6. For connector-specific requirements and known issues (Slack, GitHub, Google Drive, Gmail, Google Calendar, Microsoft 365), see the connector's page in **[Claude Docs: Connectors](https://claude.com/docs/connectors/overview)**.
 
 ### See a message that says, "This corporate identity belongs to an Enterprise that manages access through their own Claude account"?
 

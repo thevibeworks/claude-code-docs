@@ -60,6 +60,8 @@ If you're a member of multiple Console organizations tied to the same email addr
 
 3. Look for the check mark indicating the active account.
 
+This menu lists Console organizations. If you’re looking for a Team or Enterprise organization, go to claude.ai.
+
 ### I don't want to use "Continue with Google" to log in anymore; how can I revoke access to my Google account?
 
 If you've previously authenticated using Google, you can follow these steps to unlink your Google account from the Console and use only the emailed login link moving forward:

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-05T22:39:07.918105Z",
+    "fetch_date": "2026-12-06T08:33:06.597641Z",
     "section": "all"
   },
   "items": [
@@ -11671,8 +11671,8 @@
       "url": "https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console",
       "status": "success",
       "path": "support/9796807-create-and-manage-workspaces-in-the-claude-console.md",
-      "sha256": "833631be0babd065cb90fe08d02da0f80f0ee332d5e259e5a132a43de69c5198",
-      "size": 7353
+      "sha256": "d1e8dbd4a92b143f5ae95def3f79b67a9aac35cb991021d39d4a4e6ba6eeb68a",
+      "size": 7563
     },
     {
       "url": "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan",
@@ -11776,8 +11776,8 @@
       "url": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
       "status": "success",
       "path": "support/10166901-use-google-workspace-connectors.md",
-      "sha256": "1ab2cf0c25fc4454e1817a4cee83c2137108ca9a3d3f46c09e782473d1d59f33",
-      "size": 15156
+      "sha256": "29db3e410e2e8d2d930735da50201ea059be956746f553b59e61f80371d9dcb2",
+      "size": 15555
     },
     {
       "url": "https://support.claude.com/en/articles/10167454-use-the-github-integration",
@@ -11951,8 +11951,8 @@
       "url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
       "status": "success",
       "path": "support/10949351-getting-started-with-local-mcp-servers-on-claude-desktop.md",
-      "sha256": "5f1acde3adb991e8c14702b1cb10537a9e89a02d9ea7d32c8634557a3cbd45b6",
-      "size": 8760
+      "sha256": "fee01036e88be3fe8c23f16edfcc5e8293f8386a6584a32a027748930f0a70c8",
+      "size": 8942
     },
     {
       "url": "https://support.claude.com/en/articles/11049741-what-is-the-max-plan",
@@ -12042,15 +12042,15 @@
       "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
       "status": "success",
       "path": "support/11175166-get-started-with-custom-connectors-using-remote-mcp.md",
-      "sha256": "9c38c553d0cde35a27ee6f3390b36fb14d257130ae44f5e2594b2fc41f38b68a",
-      "size": 15555
+      "sha256": "1eb32241eefb263c60a62d3c650cb57e98b62f71fed46b9e3bcacc1c24df8399",
+      "size": 15886
     },
     {
       "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
       "status": "success",
       "path": "support/11176164-use-connectors-to-extend-claude-s-capabilities.md",
-      "sha256": "d0509fd1d37f4dd2de71a5fa9d5d9fec713dabbc97da5f13b04869f151cb9cd1",
-      "size": 16491
+      "sha256": "2440b12f6fd0c199f6c109eef267ee9dd2631e8dcabb61cc8176d4df28ad54c9",
+      "size": 17208
     },
     {
       "url": "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program",
@@ -12651,8 +12651,8 @@
       "url": "https://support.claude.com/en/articles/13371040-log-in-to-your-console-account",
       "status": "success",
       "path": "support/13371040-log-in-to-your-console-account.md",
-      "sha256": "f00017c145f0094a83e2066268359e266edf539eaa1b41b2ab7b912b8e833c42",
-      "size": 4410
+      "sha256": "10bb2452eadc95c08e2106e2adf2a5f165cd3054dafe9e59d083eab6afb4d3d9",
+      "size": 4526
     },
     {
       "url": "https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans",
@@ -15451,8 +15451,8 @@
       "url": "https://claude.com/docs/office-agents/data-storage",
       "status": "success",
       "path": "claude/office-agents/data-storage.md",
-      "sha256": "70109c2a5a245f1088b1ef715c4e7f11d6397b2aac6487cb168580b05252264a",
-      "size": 67870
+      "sha256": "e242d216bf7eaf3d6e1f484992020c62753b14996fd3f3ed8d81c7ae6591d793",
+      "size": 69041
     },
     {
       "url": "https://claude.com/docs/office-agents/dictation",
@@ -15486,8 +15486,8 @@
       "url": "https://claude.com/docs/office-agents/opentelemetry",
       "status": "success",
       "path": "claude/office-agents/opentelemetry.md",
-      "sha256": "cf09b408c9da92f74296ee77680c0e36e0de55cfbbdcbcec9fae7bfe1c85c2fc",
-      "size": 37757
+      "sha256": "79ff84f4d2fbefb94d462bdb100d152b703765f161dac171dfd7ca460918e39a",
+      "size": 39265
     },
     {
       "url": "https://claude.com/docs/office-agents/outlook",
@@ -27841,7 +27841,7 @@
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/.claude-plugin/plugin.json",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-code-setup/.claude-plugin/plugin.json",
-      "sha256": "f5cc68a308d6a781596325a635272639e823dfaad6aa66494338715306d53fe6",
+      "sha256": "3418aba8cbdc1aea95b7f16ac015e36c46a450110ef449d864c19945f3009145",
       "size": 273
     },
     {
@@ -27855,8 +27855,8 @@
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
-      "sha256": "441c57e26f0931b64dd085deaad9213c4e3efea27d916dd7443cd33c7e338227",
-      "size": 10995
+      "sha256": "38cf9bb33049aaaf543dc996851e5c3f0b4e7f3e297a88dad3501b180bbde57f",
+      "size": 11171
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/references/hooks-patterns.md",
@@ -27869,8 +27869,8 @@
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/references/mcp-servers.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender/references/mcp-servers.md",
-      "sha256": "0f62bf84869d7e982e5dc15ebc789bb4734175b7d7b824051548c615ba79aa97",
-      "size": 8292
+      "sha256": "aeec144d88c208adb095be5d78d3fe336175595d6a98b05acab944c4c289c312",
+      "size": 9219
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/references/plugins-reference.md",
@@ -30277,8 +30277,8 @@
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/project-artifact/skills/project-artifact/SKILL.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/project-artifact/skills/project-artifact/SKILL.md",
-      "sha256": "34e13249dba8a066f33c5f723dbb7b9cb6174b80cc490dd866fbfd1736f0577f",
-      "size": 20425
+      "sha256": "d8e8b5837c5b8cb69d005a5946e1364b017a5aac5e78ae6c7c9bfe052ee57fd6",
+      "size": 20430
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/project-artifact/skills/project-artifact/swe.md",

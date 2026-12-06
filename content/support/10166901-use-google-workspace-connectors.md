@@ -42,7 +42,7 @@ For Team and Enterprise plans, an Owner or Primary Owner must enable these conne
 
 - **Search and retrieve Google Docs** from your Drive.
 
-- **Share, move, and trash files** in Google Drive. By default, outside Auto mode, Claude asks for your approval before each of these actions. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
+- **Share, move, and trash files** in Google Drive. Claude can change only files it created. Sharing, moving, or trashing any other file fails, including files of your own, so make those changes in Google Drive. By default, outside Auto mode, Claude asks for your approval before each of these actions. On Team and Enterprise plans, owners decide whether members can allow these actions to run without asking each time.
 
 - **Look up file metadata** and preview directly without searching first.
 
@@ -198,11 +198,11 @@ If you see the error "*Please try again. You may need to reconnect with your Goo
 
 5. The next time you use a Google Workspace feature in your chat, you'll be redirected to Google to re-authenticate.
 
-If you're still having trouble, disconnect from your Google account settings at[**myaccount.google.com/connections**](https://myaccount.google.com/connections). Search for the Claude connection, click into the settings, and choose "Delete all connections."
+If you're still having trouble, disconnect from your Google account settings at[**myaccount.google.com/connections**](https://myaccount.google.com/connections). Search for the Claude connection, click into the settings, and choose “Delete all connections.” Don’t remove the separate entry you use to sign in to Claude with Google.
 
 ### Google Workspace admin configuration
 
-If your organization uses Google Workspace and the connectors aren't working (you may see the message *"Access blocked: your institution's admin needs to review Claude for Google Drive"*), your Google Workspace admin may need to allow Claude as a trusted application:
+If your organization uses Google Workspace and the connectors aren’t working (you may see *“Claude couldn’t finish connecting Google Drive. Try again.”*, an older *“Authorization with Google Drive failed”* message, *“Access blocked: your institution’s admin needs to review Claude for Google Drive,”* or `access_not_configured`), your Google Workspace admin may need to allow Claude as a trusted application:
 
 1. Go to **[admin.google.com](https://admin.google.com)**
 
