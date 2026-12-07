@@ -38,7 +38,7 @@ Claude decides when to use the plugins. If it answers without them, try these:
 * Name Claude Science in your message, such as "Use Claude Science to compare these two groups."
 * If you added the **Claude Science** plugin, ask for it in a new chat. If you see **Science** when you select **+** in the message box, select it before you send your first message.
 * Start a new chat that isn't Incognito. In an Incognito chat, Claude can't create files or run code. Do the same if Claude says that some of Claude Science isn't available in the chat.
-* In a project that has threads, Claude can't currently run analyses with Claude Science. Start a new chat outside the project. To see which kind of project you have, see [What are projects?](https://support.claude.com/en/articles/9517075)
+* Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it. For now, start a new chat outside the project.
 * On a Pro, Max, or Ultra plan, check that **Create and edit files** is on in **Settings > Capabilities**. In some accounts, it's called **Code execution and file creation**. On Team and Enterprise plans, an Owner controls this setting.
 
 ## When Claude can't reach a website or database
@@ -55,6 +55,16 @@ On Team and Enterprise plans, an Owner controls these settings.
 To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan look for allowed websites or allowed domains in **Settings > Capabilities**. On Team and Enterprise plans, ask an Owner.
 
 Then ask again. If Claude still can't reach the site, wait a few minutes and start a new chat. Network settings in the Claude Science desktop app don't apply in Claude by themselves.
+
+## When your server, lab machine, or cluster doesn't connect
+
+Try these fixes for [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster):
+
+* **The machine isn't in the list, or stops responding**: run the **Add compute** command on it again.
+* **Claude says the chat can't use the machine**: start a new chat on [claude.ai](https://claude.ai) in your browser.
+* **You need `sudo` and don't have it**: ask the machine's admin to run the line shown in the terminal. It installs bubblewrap, which sandboxes Claude's code. Then run the **Add compute** command again.
+* **The machine is behind a firewall**: allow outbound HTTPS to `api.anthropic.com`, `platform.claude.com`, `claude.ai`, and `downloads.claude.ai`. To install packages, also allow `pypi.org`, `files.pythonhosted.org`, `conda.anaconda.org`, `github.com`, and `*.githubusercontent.com`.
+* **Your cluster doesn't let programs keep running on the login node**: start a job with `srun --pty bash -l`, and run the command there. The compute node needs internet access, and the connection ends when the job does.
 
 ## When a figure or table doesn't open
 

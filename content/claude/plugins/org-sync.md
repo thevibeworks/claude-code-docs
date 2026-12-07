@@ -92,7 +92,7 @@ The repository you sync is a [plugin marketplace](https://code.claude.com/docs/e
 * **Marketplace repository**: on github.com and gitlab.com, the marketplace repository must be private or internal
 * **Plugin source types**: each plugin source must be of type `github`, `url`, or `git-subdir`, or a [relative path](https://code.claude.com/docs/en/plugins/marketplace-reference#relative-path-plugin-source) that starts with `./`. If you list a plugin by bare name under `metadata.pluginRoot`, organization sync rejects it as an unsupported source. Write the path out instead, such as `./plugins/deploy-tools`
 * **Private plugin sources**: a plugin source can be private when it's one of the following:
-  * A github.com source that shares the marketplace repository's owner
+  * A github.com source that shares the marketplace repository's owner. If that owner is a personal GitHub account and you add the marketplace on or after December 10, 2026, the source must also be in the marketplace repository itself
   * A source on your organization's GitHub Enterprise host with the GitHub Enterprise App installed on the repository
   * A `url` or `git-subdir` source on the same GitLab host as the marketplace repository. On gitlab.com, the source must also be under the same top-level group or user namespace as the marketplace repository
 * **Public plugin sources**: any other plugin source must be a public repository on github.com, gitlab.com, or bitbucket.org, which organization sync fetches without credentials. Organization sync rejects plugin sources on hosts these rules don't cover

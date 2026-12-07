@@ -29,6 +29,8 @@ To change a figure, tell Claude what you want in plain language, and keep refini
 
 You can use the **Claude Science** plugin in any field of research. The **Claude Science: Life sciences** plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
 
+Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it. For now, use it in a chat outside a project. You can also use it in projects you add from the Claude Science desktop app, since those are classic projects.
+
 ## Who can use Claude Science in Claude
 
 You need a Pro, Max, Ultra, Team, or Enterprise plan. On Team and Enterprise plans, an Owner turns it on once it's available for your organization.

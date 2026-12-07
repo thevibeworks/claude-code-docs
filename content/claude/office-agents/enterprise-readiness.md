@@ -50,12 +50,19 @@ Connector tool names are recorded as `mcp_tool` on spans and on the
 `office_agent.*` log records. The text of Claude's chat replies is not
 included, unless a settings document selects it.
 The `tool.input` attribute on a tool span records what Claude passed to
-that tool, such as a drafted email or a script, up to the attribute size
-cap.
+that tool, such as a drafted email, a script, or the words of a web
+search, up to the attribute size cap. A few kinds of tool call have no
+tool span, as the
+[span reference](https://claude.com/docs/office-agents/opentelemetry.md#span-reference) describes.
 
 Spans sent to Anthropic's own collector are always allowlist-filtered to
-strip sensitive attributes; that path is bypassed entirely when a
-custom endpoint is set.
+strip sensitive attributes. Once the add-in has loaded a custom
+collector's settings, it sends spans only to that collector. For a
+collector set in the Claude admin console, traces and diagnostic logs
+sent before its settings have loaded, and after a read of them fails
+until a later read succeeds, take Anthropic's filtered path, as
+[Claude Enterprise organizations](https://claude.com/docs/office-agents/opentelemetry.md#claude-enterprise-organizations)
+describes.
 
 If the add-in refuses a custom collector's address, as
 [Address format](https://claude.com/docs/office-agents/opentelemetry.md#address-format) describes, it
