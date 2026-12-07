@@ -32,7 +32,7 @@ To install an artifact as an app:
 
 2. Open the artifact's title menu, or right-click the artifact.
 
-3. Select "Install as app."
+3. Select "Install as app." If you don't see it, look under **Details**.
 
 4. Select "Install" to confirm.
 

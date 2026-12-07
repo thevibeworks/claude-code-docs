@@ -22,6 +22,16 @@ every user turn. Each turn produces a tree of spans covering the prompt,
 model calls, tool executions, and context compaction. Each uploaded file
 has a span of its own, outside that tree.
 
+Each span is sent when it ends. The prompt is on the turn's root span,
+`agent.query`, which ends when the turn ends: when Claude finishes, the
+user presses Stop, an error ends the turn, or the user starts a new chat.
+A prompt therefore reaches the collector at the end of its turn. If the
+task pane is closed or reloaded before then, the prompt is not sent, and
+neither is a tool call that is still running. Any button in the pane that
+reloads or closes it has the same effect, such as Reload and Close
+Claude on Outlook's notice about a switched email, and Refresh, even
+when Refresh first asks to stop the current chat.
+
 For the setups described under [Set up the collector](#set-up-the-collector),
 all span attributes are included. They carry user-generated content:
 prompt text, tool inputs and outputs, and document URLs. The allowlist
@@ -54,7 +64,7 @@ The add-in sends these log records to such a collector:
 
 | Log record | Sent for |
 | - | - |
-| `office_agent.user_prompt` | Each prompt |
+| `office_agent.user_prompt` | Each prompt, when its turn ends |
 | `office_agent.api_request` | Each model call that completes |
 | `office_agent.api_error` | Each model call that is refused, fails, is cut off, or that the user stops |
 | `office_agent.assistant_response` | Each completed model call whose reply contains text, when the Claude's responses category is selected |
@@ -95,9 +105,10 @@ Tool inputs can include:
   user's device for later conversations. These notes can name other
   people and give their email addresses.
 
-A tool input is recorded when the tool starts, so it reaches the
-collector even if the user then declines a change the tool asks to
-make, or never sends the draft.
+A tool input is recorded when the tool starts and sent when the tool's
+span ends, so it reaches the collector even if the user then declines a
+change the tool asks to make, or never sends the draft. It does not
+reach the collector if the pane closes while the tool is still running.
 
 Without Microsoft Graph consent, the add-in's own tools read the email
 or event the user has open. With
@@ -110,6 +121,35 @@ receives tool inputs only if the administrator selected the content
 category for tool inputs. It receives tool outputs only if the
 administrator selected the category for tool outputs and turned traces
 on.
+
+In every add-in, tool inputs include the words of a web search and the
+full address of a web page that Claude fetches, when that call has a
+tool span. The address includes any query string, and leaves out a user
+name, a password, and the part after `#`. The values of the query
+parameters `AWSAccessKeyId`, `Signature`, `sig`, `X-Goog-Signature`,
+`X-Amz-Signature`, `X-Amz-Credential`, and `X-Amz-Security-Token`, in any
+mix of upper and lower case, are replaced by `REDACTED`. The first four
+are the ones that OpenTelemetry's URL convention lists. An address
+carried as a parameter's value, as in a link that a mail filter has
+rewritten, is treated the same way, one level deep. Every other
+parameter, other tokens and keys included, is recorded as written. Text
+that is not an `http` or `https` address is not recorded. The
+[span reference](#span-reference) lists the calls that have no tool
+span. Web search runs with a Claude account sign-in and on the
+third-party platform connections that
+[Differences from signing in with a Claude account](https://claude.com/docs/office-agents/third-party-platforms.md#differences-from-signing-in-with-a-claude-account)
+lists. Web fetch runs only with a Claude account sign-in.
+
+The tool output of a web search holds the number of results and the
+API's error code, or `ok`. The tool output of a web fetch holds that
+code, the host of the address, and the length of the page's data in
+characters, which for a PDF is the length of its base64 text. Neither
+holds the search results or the page's text.
+
+Code that Claude runs with the code execution tool is recorded as that
+tool's input, and what the code prints as that tool's output, each up to
+the attribute size cap. An address that the code fetches can appear in
+either, and the fetch can have a tool span of its own.
 
 Metrics are not sent to custom collectors. The `office_agent.*` counter
 namespace routes to Anthropic only. Token usage is the only counter that
@@ -129,8 +169,8 @@ The add-in sends a record when it logs a warning or an error.
 
 The body of a record is a fixed message from the add-in's code. It is
 not text from the conversation, the document, or an error message. For
-example, a failed tool call sends a record whose body is
-`tool_execution_failed`.
+example, a tool call that fails in the main conversation sends a record
+whose body is `tool_execution_failed`.
 
 The records are not a count of failures:
 
@@ -143,6 +183,8 @@ The records are not a count of failures:
   for about one in a hundred of those failures.
 * A script that times out or that the add-in refuses to run sends a
   record each time.
+* A PowerPoint slide worker's failed tool call sends no
+  `tool_execution_failed` record.
 
 A record can carry these attributes, in addition to the
 [resource attributes](#resource-attributes).
@@ -199,6 +241,15 @@ Browsers block requests from the add-in to most `http://` addresses. Some
 browsers allow the user's own machine, such as `localhost`, and others do
 not.
 
+Browsers can also refuse requests from the add-in, which is served from
+the public internet, to a host whose address is in a private IP range,
+such as `10.0.0.0/8`. A collector there may receive nothing, and the
+add-in shows no message in the task pane. Confirm in the browser's
+developer tools that exports arrive. If they do not, put the collector,
+or a relay to it, at a public IP address. A firewall can still limit who
+reaches it, and it should require the authentication header that you set
+with `otlp_headers`.
+
 The add-in refuses an address that has any of these faults:
 
 * It is not a valid URL. A space in or just after the host name makes it
@@ -246,6 +297,15 @@ settings are available:
 | - | - |
 | `otlp_endpoint` | Base URL of your OTLP collector. The add-in appends `/v1/traces` |
 | `otlp_headers` | Optional authentication headers in OpenTelemetry `key1=value1,key2=value2` format |
+
+The add-in reads these settings when it loads and when a user signs in,
+and waits up to five seconds for the answer. Traces and diagnostic logs
+sent before the answer arrives go to Anthropic's collector through the
+allowlist filter, which strips prompt and tool content, and not to
+yours. After a read fails, traces and diagnostic logs go the same way,
+and none to your collector, until a later read succeeds, which is
+usually when the add-in next loads. Only a collector set in the Claude
+admin console is read this way.
 
 ### Direct-provider deployments
 
@@ -393,17 +453,23 @@ to attribute activity to a user.
 
 ## Span reference
 
-Each user turn produces up to five span types. `agent.query` is the
+Each user turn produces up to six span types. `agent.query` is the
 root, and `agent.stream` and `agent.compaction` are its children.
 `agent.tool_execution` is a child of `agent.stream`, or of `agent.query`
 when the tool starts after its model call has ended. A PowerPoint slide
 worker's tool call is a child of the `agent.tool_execution` span of its
-`delegate_slides` call. `file.upload` arrives as a separate root span.
+`delegate_slides` call.
+`agent.subagent_stream` is usually a child of the `agent.tool_execution`
+span of the tool that made the request, which for a PowerPoint slide
+worker is the `delegate_slides` span. `file.upload` arrives as a
+separate root span.
 
-The four `agent.*` spans each carry `agent.surface`, `agent.vendor`, and
+`agent.query`, `agent.stream`, `agent.tool_execution`, and
+`agent.compaction` each carry `agent.surface`, `agent.vendor`, and
 `session.id`, so each can be filtered on its own. With a Claude account
 or Claude for Government sign-in, they also carry `user.email`,
-`user.bucket`, `user.account_uuid`, and `organization.id`. `file.upload`
+`user.bucket`, `user.account_uuid`, and `organization.id`.
+`agent.subagent_stream` carries none of these. `file.upload`
 carries `session.id` and, with one of those sign-ins, `user.email`;
 correlate it to a turn by `session.id` and timestamp, since it has its
 own trace ID.
@@ -437,7 +503,7 @@ own with the
 
 ### agent.query
 
-Root span, one per user turn. SpanKind `INTERNAL`.
+Root span, one per user turn, sent when the turn ends. SpanKind `INTERNAL`.
 
 | Attribute | Description |
 | - | - |
@@ -469,7 +535,7 @@ Root span, one per user turn. SpanKind `INTERNAL`.
 | `file.upload.total_bytes` | Total uploaded bytes |
 | `error.name` | Exception class name, on failure |
 | `agent.query_phase` | Phase at failure, on failure |
-| `sandbox.function_freeze` | As on `agent.tool_execution` below |
+| `sandbox.function_freeze` | `on` or `off`: whether an extra protection for the scripts Claude runs was active in this task pane. `off` needs no action. Not set until the task pane has run its first script |
 
 `mcp.fetch_status` takes one of five values:
 
@@ -484,7 +550,11 @@ Root span, one per user turn. SpanKind `INTERNAL`.
 
 ### agent.stream
 
-One span per model API call, child of `agent.query`. SpanKind `CLIENT`.
+One span per model API call of the main conversation, child of
+`agent.query`. SpanKind `CLIENT`. The model requests that tools make by
+themselves, which the `agent.subagent_stream` section below lists, have
+that span instead. Some others, such as the check of a memory before it
+is saved, have no span.
 
 | Attribute | Description |
 | - | - |
@@ -532,9 +602,12 @@ that arrives after the worker's last look at its slide, after Stop, or
 after the worker's time limit, or that also holds a tool that the model
 provider runs.
 
-A slide worker that starts a web search, a web fetch, a tool search, or
-code execution is stopped when the reply that holds that call arrives.
-That call has no span.
+Other tool calls have no span of this type either. They show only as the
+`agent.subagent_stream` spans of the model requests that made them. A
+slide worker that starts a web search, a web fetch, a tool search, or
+code execution is stopped when the reply that holds that call arrives,
+and the call has no span. A web search that the check behind Word's
+`explain_edits` tool runs has no span either.
 
 | Attribute | Description |
 | - | - |
@@ -544,14 +617,14 @@ That call has no span.
 | `tool.owner` | `first_party` for built-in tools, or `third_party` for MCP connector tools |
 | `tool.read_write` | `read` or `write`. For `execute_office_js` and the other tools listed under `deferred` below, the value follows the permission mode and not what the tool does: `write` in "Ask before edits" and "Accept all edits" mode, `read` in "Skip all permissions" mode |
 | `tool.accept_decision` | Whether the add-in required the user's approval before it started the tool: `manual`, `auto_accept`, or `deferred`. Not set when `tool.caller` is `server_tool`, or on a PowerPoint slide worker's call |
-| `tool.input` *content* | Serialized tool input, truncated per the attribute cap |
+| `tool.input` *content* | Serialized tool input, truncated per the attribute cap. For `web_search` and `tool_search_tool_bm25`, the `query`. For `web_fetch`, the `url_host` and the full `url`, including any query string, without a user name, a password, or the part after `#`, and with the values of the seven query parameters that [What the collector receives](#what-the-collector-receives) names replaced by `REDACTED`. For text that is not an `http` or `https` address, no `url` and the `url_host` `unknown`. Web fetch and tool search run only with a Claude account sign-in |
 | `tool.success` | Boolean |
-| `tool.output` *content* | Serialized tool output, truncated per the attribute cap |
+| `tool.output` *content* | Serialized tool output, truncated per the attribute cap. For `web_search`, the number of results and the API's error code, or `ok`. For `web_fetch`, that code, the host, and the length of the page's data in characters, which for a PDF is the length of its base64 text. For `tool_search_tool_bm25`, the number of results |
 | `tool.output_chars` | Full output length in characters |
 | `tool.error_type` | Error classification, on failure |
 | `tool.office_error_code` | Error code from Microsoft's Office.js API, set mainly on failed `execute_office_js` calls, for example `PropertyNotLoaded` or `InvalidArgument`. The add-in records a code it does not recognize as `other`. Absent when the error has no such code, such as a JavaScript error in the script. `blob_not_found` is the add-in's own code, for a script that tried to attach an image but had none |
 | `tool.office_error_location` | `chart` if Office.js reports that a failed call's error came from a chart object, otherwise `other`. Absent when Office.js reports no location |
-| `sandbox.function_freeze` | `on` or `off`: whether an extra protection for the scripts Claude runs was active in this task pane. `off` needs no action. Not set until the task pane has run its first script. Temporary: the add-in stops sending it when the rollout ends |
+| `sandbox.function_freeze` | `on` or `off`: whether an extra protection for the scripts Claude runs was active in this task pane. `off` needs no action. Not set until the task pane has run its first script |
 | `tool.script_mentions_charts` | Boolean. Whether the script of an `execute_office_js` call contains `.charts`, the Office.js property that holds a worksheet's charts. Set when the span starts, so some calls that the user declines carry it too. Sheet surface only |
 
 The add-in sets `tool.accept_decision` when the tool starts. The value
@@ -602,6 +675,35 @@ on `auto_accept` alone misses every script in the first two modes.
 user declines one of those changes, the span still carries
 `tool.success` `true`, and `tool.output` holds the outcome.
 
+### agent.subagent\_stream
+
+One span per model request that one of these makes by itself:
+
+* the visual check of a slide or a document
+* each request of a PowerPoint slide worker
+* the check behind Word's `explain_edits` tool
+
+Its parent is the `agent.tool_execution` span of the tool call that
+started it. For a slide worker's requests and visual checks, that is the
+`delegate_slides` span, not the span of the worker's own call. When
+several tools are running and the add-in cannot tell which one made the
+request, it is a root span with a trace ID of its own. SpanKind
+`CLIENT`.
+
+| Attribute | Description |
+| - | - |
+| `model` | Model ID used |
+| `max_tokens` | Maximum output tokens requested |
+| `input_tokens` | Input tokens billed |
+| `output_tokens` | Output tokens billed |
+| `cache_read_tokens` | Tokens served from prompt cache |
+| `stop_reason` | As on `agent.stream` |
+| `error.name` | Exception class name, on failure |
+
+A request that completes carries `model`, `input_tokens`, and
+`output_tokens`. Which of the other attributes it carries depends on the
+tool.
+
 ### agent.compaction
 
 One span per automatic conversation summarization when context nears
@@ -639,6 +741,7 @@ Spans carry timestamped events for lifecycle transitions:
 * `agent.query`: `exception`, `file_upload`
 * `agent.stream`: `first_token`, `stream_complete`, `stream_error`
 * `agent.tool_execution`: `tool_init`, `tool_run`, `tool_result`, `tool_error`
+* `agent.subagent_stream`: `exception`, when a slide's visual check or a slide worker's request fails. A failed request of another kind shows only as `error.name` and an error status
 * `agent.compaction`: `compaction_start`, `compaction_complete`, `compaction_error`
 * `file.upload`: `exception`
 
@@ -672,7 +775,9 @@ not appear on spans.
 
 The span tree produces an ordered record of each turn's prompt and of
 the tool calls that have `agent.tool_execution` spans, in both
-deployment modes. For the setups described under
+deployment modes. When closing or reloading the pane cuts a turn off,
+the turn has no `agent.query` span, so its prompt is missing and its
+other spans name a parent that never arrives. For the setups described under
 [Set up the collector](#set-up-the-collector), it does not include the
 text of Claude's replies. It also leaves out the clarifying questions
 that Claude asks the user with answer choices, and the user's answers.

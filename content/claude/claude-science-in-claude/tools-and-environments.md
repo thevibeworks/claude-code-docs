@@ -6,7 +6,7 @@
 
 > See which languages and packages Claude Science in Claude has, and what happens to data Claude has loaded.
 
-In Claude Science in Claude, Claude runs code in the cloud by default to analyze data and make files. It can also run code on your own compute, such as an HPC cluster, when you connect it, or on your own computer through the Claude desktop app. See [Your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). For how this works in any chat, see [Create and edit files with Claude](https://support.claude.com/en/articles/12111783).
+In Claude Science in Claude, Claude runs code in the cloud by default, or on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), such as an HPC cluster or your computer. For how this works in any chat, see [Create and edit files with Claude](https://support.claude.com/en/articles/12111783).
 
 > [!NOTE]
 >

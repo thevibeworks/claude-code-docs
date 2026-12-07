@@ -31,6 +31,7 @@ These notes also cover 18.35363.0, which many computers got first, with the same
 **Code**
 
 * Added a setting, Sessions with no folder, that lets your phone or claude.ai start a Remote Control session on your computer without choosing a folder. The setting is off by default, and it isn't available in third-party deployments or where a HIPAA restriction applies.
+* Added a list of saved SSH connections to the `settings.json` page in Settings, so you can view a host's Claude Code settings. This feature isn't available in third-party deployments, where `allowedWorkspaceFolders` is set, or where a HIPAA restriction applies.
 * Changed what SSH hosts need: Claude Code 2.1.335 and a new SSH helper version (shown above). If you install these on your SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
 * Fixed some cases of losing work in a worktree when you archived or deleted its session, removed the worktree, or at the automatic cleanup.
 * Fixed Discard, or starting a session on another branch, deleting work in a separate repository or submodule inside the folder.
@@ -96,6 +97,7 @@ For administrators of SSH hosts: SSH helper version edb2ad3a106edb03d3c0ac4bde42
 
 **Code**
 
+* Added editing Claude Code's `settings.json` on this computer in Settings, under Claude Code. This feature isn't available in third-party deployments, where `allowedWorkspaceFolders` is set, or where a HIPAA restriction applies.
 * Changed the Claude Code version that SSH hosts need to 2.1.334. If you install Claude Code on your SSH hosts yourself, or serve it from your own mirror, add 2.1.334 before computers update. Until you do, updated computers might not start or reach SSH sessions on those hosts.
 * Changed the OpenTelemetry `service.name` from `claude-code` to `claude-code-desktop` when no service name is set, as is often the case on SSH hosts and in WSL. Update dashboards, alerts and filters that match `claude-code` to also match `claude-code-desktop`.
 * Changed `allowedWorkspaceFolders`: where Claude Code managed settings apply, on the computer or on a Linux or macOS SSH host, the app refuses changes by Claude's file tools to a folder whose `mode` is `ro`. To let Claude edit such a folder, set its `mode` to `rw`.
