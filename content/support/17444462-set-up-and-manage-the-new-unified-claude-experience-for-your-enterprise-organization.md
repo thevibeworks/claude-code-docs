@@ -68,7 +68,7 @@ Scheduled tasks in the cloud may wait for approval or finish without tools on Al
 
 ### If you haven't changed this setting
 
-On November 16, 2026, **Chat and Cowork unified** turned on by default if no admin had turned it on or off for your organization. Owners and Primary Owners can turn it off in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** until your organization's deprecation date, February 1, 2027 for most organizations. If the setting was already turned on or off, that choice stayed.
+On November 16, 2026, **Chat and Cowork unified** turned on by default if no admin had turned it on or off for your organization. Owners and Primary Owners can turn it off in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** until your organization's deprecation date. If the setting was already turned on or off, that choice stayed.
 
 If **Chat** or **Cloud code execution and file creation** was off, nothing turned on. The new experience turns on as soon as both are on.
 

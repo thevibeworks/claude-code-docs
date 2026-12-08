@@ -32,6 +32,10 @@ Other workspaces stay separate. One-to-one direct messages stay separate too. Cl
 
 If a channel switches between public and private, its channel notes stay with the channel, and Claude keeps reading and adding to them there. Workspace notes Claude saved from the channel while it was public stay in the workspace notes. If those shouldn't stay shared, ask an Owner to delete them from the workspace's memory files in [Claude Tag admin settings](https://claude.ai/admin-settings/claude-tag).
 
+> [!WARNING]
+>
+> In a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), sessions run on your organization's own runners. Shared containers leave behind session transcripts and Claude Tag memory, including memory from private channels and group chats. A later session on the same container or disk can read and change them. To prevent this risk, Anthropic strongly recommends one fresh container or VM per session, as described in [Harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy#harden-your-deployment).
+
 ## Manage what Claude Tag remembers
 
 Anyone in the channel can save, read, and correct memory by talking to Claude directly in the channel.

@@ -1,36 +1,36 @@
 # How Claude marks AI-generated content
 
-Anthropic has signed the EU AI Act's Article 50(2) Code of Practice on Transparency of AI-Generated Content, as a provider of both generative AI models and generative AI systems. This article describes how we’re putting those commitments into practice, how marking works, and its limitations. We’ll update this article and publish more detailed technical guidance as it becomes available.
+Anthropic has signed the EU AI Act's Article 50(2) Code of Practice on Transparency of AI-Generated Content, as a provider of both generative AI models and generative AI systems. This article describes how we’ve put those commitments into practice, how marking works, and its limitations. We’ll update this article and publish more detailed technical guidance as it becomes available.
 
 **Anthropic’s commitments under the EU AI Act’s Code of Practice on Transparency of AI-Generated Content**
 
 What our marking commitments mean for Claude:
 
-- **New models will mark AI-generated content from day one.** Claude models launched in the EU on or after August 2, 2026 will support machine-readable marking at launch. Generated text will carry embedded watermarks, and generated files will include Content Credentials (C2PA) where supported.
+- **New models mark AI-generated content from day one.** Claude models launched in the EU on or after August 2, 2026 support machine-readable marking at launch. Generated text carries embedded watermarks, and generated files include Content Credentials (C2PA) where supported.
 
-- **Marking works everywhere you use Claude.** Marks will apply to output from supported Claude models across Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag, and wherever Claude is offered, worldwide. Some platforms or features may not support certain marking types.
+- **Marking works everywhere you use Claude.** Marks apply to output from supported Claude models across Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag, and wherever Claude is offered, worldwide. Some platforms or features may not support certain marking types.
 
-- **Existing models are in progress.** The law includes a transition period for AI systems launched before August 2, 2026, and we’re working to add marking support for earlier Claude models. See **[Which Claude models support watermarking](#h_569d936489)** below.
+- **Marking support for models launched before August 2, 2026.** The law includes a transition period for AI systems launched before August 2, 2026, and we’ve added marking support for earlier Claude models. See **[Which Claude models support watermarking](#h_569d936489)** below.
 
 - **Watermark detection is in private preview.** Watermark detection is currently available to eligible organizations consistent with our commitments under the EU Code of Practice (such as regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil society groups). It’s also available to select enterprises that need to check marks on their own Claude outputs to meet their obligations under the Act. We plan to expand access to the detection API over time. You can register interest in access here: **[Claude Watermark Detector Access Request Form](https://forms.gle/9tGA33hPJJwtHsMk9)**.
 
-More details about our marking plans are below.
+More details about how marking works are below.
 
 ---
 
 ## Machine-readable marks in Claude-generated content
 
-As AI-generated content becomes commonplace, greater transparency and signals about where content comes from can give people useful context about the information they consume. To support transparency and comply with our legal obligations, Anthropic is working to include machine-readable marks in content that Claude generates.
+As AI-generated content becomes commonplace, greater transparency and signals about where content comes from can give people useful context about the information they consume. To support transparency and comply with our legal obligations, Anthropic includes machine-readable marks in content that supported Claude models generate.
 
 ### What’s covered
 
-- **Models.** Claude models launched on or after August 2, 2026 support marking at launch, and we’re working to add marking support to other Claude models released before that date. See **[Which Claude models support watermarking](#h_569d936489)** below for the current list.
+- **Models.** Claude models launched on or after August 2, 2026 support marking at launch, and we've added marking support to other Claude models released before that date. See **[Which Claude models support watermarking](#h_569d936489)** below for the current list.
 
-- **Products.** Claude markings cover output from supported models everywhere you use Claude, including Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag. Embedded watermarks will apply to all generated text by supported models. Content Credentials (C2PA) will apply where Claude supports processing files.
+- **Products.** Claude markings cover output from supported models everywhere you use Claude, including Claude Platform (API), Claude, Claude Code, Claude Cowork, and Claude Tag. Embedded watermarks apply to all generated text by supported models. Content Credentials (C2PA) apply where Claude supports processing files.
 
-- **Cloud partners.** When supported Claude models are accessed through AWS, Google Cloud, or Microsoft Foundry they will carry watermarks. Content Credentials (C2PA) are added when Claude creates a file, so it applies only where a platform offers Claude's file generation features: in the Claude apps and the Claude Platform (API), including Claude Platform on AWS and Claude in Microsoft Foundry.
+- **Cloud partners.** When supported Claude models are accessed through AWS, Google Cloud, or Microsoft Foundry they carry watermarks. Content Credentials (C2PA) are added when Claude creates a file, so it applies only where a platform offers Claude's file generation features: in the Claude apps and the Claude Platform (API), including Claude Platform on AWS and Claude in Microsoft Foundry.
 
-- **Regions.** Marking will apply to output from supported models wherever Claude is offered, worldwide.
+- **Regions.** Marking applies to output from supported models wherever Claude is offered, worldwide.
 
 ### Which Claude models support watermarking
 
@@ -58,8 +58,6 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 
 † *For Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5, and Haiku 4.5, outputs may not reliably carry the text watermark when `temperature`, `top_p`, or `top_k` is set to a non-default value.*
 
-Consistent with our commitments under the Code, Anthropic is adding watermarks to outputs from models released before August 2, 2026.
-
 ## How Claude marks content
 
 Claude uses two complementary techniques to mark content generated and processed by Claude: (1) watermarks embedded in text, and (2) Content Credentials (C2PA) attached to files.
@@ -68,11 +66,11 @@ Claude uses two complementary techniques to mark content generated and processed
 
 When a supported Claude model generates text, it weaves an imperceptible watermark directly into the text itself. You won’t see it, and it doesn’t change the meaning, quality, or readability of Claude’s response.
 
-Because the watermark is part of the text, it will travel with the text when it’s copied and pasted elsewhere, and may persist through some editing. Watermarking will be applied at the model level, which means it will be present no matter which Claude product or surface the text comes from.
+Because the watermark is part of the text, it travels with the text when it’s copied and pasted elsewhere, and may persist through some editing. Watermarking is applied at the model level, which means it's present no matter which Claude product or surface the text comes from.
 
 ### 2. Content Credentials (C2PA)
 
-When Claude generates a supported file type such as a PNG or JPEG, it will attach signed provenance metadata. This metadata is called a Content Credential and follows the Coalition for Content Provenance and Authenticity (C2PA) open standard, which is used across the industry to record information about content provenance. If a signed metadata label is present, it signals that a file was processed by Claude.
+When Claude generates a supported file type such as a PNG or JPEG, it attaches signed provenance metadata. This metadata is called a Content Credential and follows the Coalition for Content Provenance and Authenticity (C2PA) open standard, which is used across the industry to record information about content provenance. If a signed metadata label is present, it signals that a file was processed by Claude.
 
 ## Detect Claude’s marks
 

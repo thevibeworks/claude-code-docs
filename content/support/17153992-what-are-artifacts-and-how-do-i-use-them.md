@@ -89,6 +89,32 @@ An artifact opens in its own window beside your conversation. Artifacts made fro
 
 **Note:** When Claude drafts content across multiple Markdown files, such as a skill or plugin, you can leave edit requests in several files before submitting. Each request is added to your next message, and the file list shows how many are waiting in each file. Send the message and Claude applies the whole batch in one pass.
 
+## Ask Claude from inside an artifact (beta)
+
+This beta is rolling out to some Pro, Max, and Ultra accounts on Claude on the web, Claude Desktop, and mobile browsers. It isn't available in Claude for iOS or Claude for Android yet.
+
+You can ask Claude for a change without leaving the artifact:
+
+1. Open an artifact you can edit and select the Claude icon in the corner.
+
+2. If you want to change a specific part of the page, point at it.
+
+3. Type what you want changed.
+
+Claude makes the edit and saves a new version. To reverse it, select "Undo." Bigger jobs, such as ones that need files, search, or connectors, continue in your chat.
+
+Keep in mind:
+
+- Claude can use what you said in the chat beside the artifact.
+
+- Requests count toward your plan's usage limits, starting when you begin typing.
+
+- Your recent requests show only in the browser tab where you asked, until you close it or for up to a day. Select "Clear requests" to clear them sooner. Usual data retention still applies, and anything passed to your chat stays there. Edits Claude saved stay in the artifact.
+
+- Your recent requests aren't included in data exports.
+
+- It isn't available in incognito chats, or on public artifacts, artifacts shared by email invitation, Docs, Sheets, Whiteboards, Motion, Data, or artifacts that use your computer's permissions.
+
 ## View and export
 
 - **Artifacts made from a template:** Click "Export." Docs export to Word, PDF, Markdown, and Google Docs. Decks export to PowerPoint and PDF, or go straight to Google Slides as editable files. Designs export as a .zip, PDF, PowerPoint, or standalone HTML, or go straight to another tool. Animations export as MP4 video.
