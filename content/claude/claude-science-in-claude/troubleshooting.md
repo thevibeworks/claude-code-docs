@@ -20,7 +20,7 @@ Try these on a computer:
 * On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science). In the Claude desktop app, you can also go to **Settings > Capabilities > Claude Science**.
 * Check that you're signed in to the account you want.
 
-Claude Science in Claude is in beta, and isn't available to some Enterprise organizations yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on and whether **Artifacts** is on too.
+Claude Science in Claude is in beta, and isn't available to some Team and Enterprise organizations yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on and whether **Artifacts** is on too.
 
 ## When adding the plugins doesn't work
 
@@ -50,7 +50,7 @@ On a Pro, Max, or Ultra plan, also check both of these in **Settings > Capabilit
 * **Use the internet while making files** (in some accounts, **Allow network egress**) is on.
 * **Allow plugin-listed web requests** is on.
 
-On Team and Enterprise plans, an Owner controls these settings.
+On Team and Enterprise plans, ask an Owner to check that the **Allow network egress** and **Allow plugin-listed web requests** toggles are on in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities).
 
 To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan look for allowed websites or allowed domains in **Settings > Capabilities**. On Team and Enterprise plans, ask an Owner.
 
@@ -72,11 +72,13 @@ Try these fixes for [your own compute](https://claude.com/docs/claude-science-in
 
 ## When a figure or table doesn't open
 
-If a figure, table, or other preview stays blank or won't open, your network, VPN, or security software may be blocking `www.claudeusercontent.com`, which Claude uses to show previews. Ask your IT team to allow it, or try another network.
+If a figure, table, or other preview stays blank or won't open, your network, VPN, or security software may be blocking `*.claudeusercontent.com`, which Claude uses to show previews. Ask your IT team to allow it, or try another network.
 
 ## When Claude asks for approval often
 
 Use the permission setting in the message box to change how independently Claude works. With **Auto**, Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. **Manual** asks before Claude uses new tools or opens new sites. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
+
+If you have a custom role on an Enterprise plan and a connector's approval prompt doesn't offer **Always allow**, ask an Owner to set that connector to **Always allow** for your role in [**Organization settings > Roles**](https://claude.ai/admin-settings/roles).
 
 ## When a message is flagged
 

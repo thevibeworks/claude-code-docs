@@ -162,7 +162,7 @@ Docs start private to you. Share a doc the way you share any artifact: open it a
 
 A few things are different for docs:
 
-- **Access levels:** People you share a doc with can view, comment on, or edit it. Viewers can read the doc. Commenters can read and comment on it. Editors can read, edit, comment on, and export it.
+- **Access levels:** People you share a doc with can view, comment on, or edit it. Viewers can read the doc. Commenters can read and comment on it. Editors can read, edit, and comment on it. People can export most docs you share with them, at any access level. That includes people you invite from outside your organization.
 
 - **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude with the address you invited. People who use the link sign in to Claude and can only view the doc. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
 
@@ -184,7 +184,9 @@ Opening a shared doc requires a Claude account.
 
 - **Commenters** can read and comment on the doc.
 
-- **Editors** can read, edit, comment on, and export the doc.
+- **Editors** can read, edit, and comment on the doc.
+
+People can export most docs you share with them, at any access level. That includes people you invite from outside your organization. Viewers, Commenters, and people from outside your organization are asked to confirm each export.
 
 Only the owner can rename or delete a doc.
 
@@ -199,6 +201,10 @@ To export a doc, click "Export" and choose a format:
 - PDF (.pdf)
 
 - Markdown (.md)
+
+- HTML (under "More formats")
+
+- Plain text (under "More formats")
 
 - Google Docs
 

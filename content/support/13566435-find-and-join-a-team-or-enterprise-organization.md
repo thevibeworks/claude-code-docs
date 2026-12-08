@@ -34,7 +34,7 @@ To enable discoverability:
 
 ### Configure allowed domains
 
-Admins can specify which email domains are allowed to discover and join the organization by clicking “+ Add domain” under **Domains** on the organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but admins can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and .edu domains can't be added to the allowed list.
+Admins can specify which email domains are allowed to discover and join the organization by clicking “+ Add domain” under **Domains** on the organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but admins can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and domains ending in .edu can't be made discoverable, but owners can still add them as allowed domains so people who use them can be invited by email. Learn more about **[adding allowed email domains](https://support.claude.com/en/articles/13325567-account-management-faqs#h_b54c41c86c)**.
 
 ### Choose an approval mode
 

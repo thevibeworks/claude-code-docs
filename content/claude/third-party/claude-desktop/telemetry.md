@@ -118,6 +118,33 @@ Every record sent to your collector carries the user's identity as two resource 
 
 These attributes are attached only to the OpenTelemetry export; the Anthropic-bound telemetry does not carry them.
 
+### Project tags (beta)
+
+To see what each project's work costs, define tags for Cowork projects. For example, an organization that bills its work to clients can define a `client` tag. Users fill in the tag on each project, and your collector receives the value with the usage of that project's work.
+
+Define the tags in the [`usageTags`](https://claude.com/docs/third-party/claude-desktop/configuration#usagetags) setting:
+
+```json theme={null}
+{
+  "usageTags": [
+    { "name": "client", "required": true },
+    { "name": "team", "values": ["Audit", "Tax"] }
+  ]
+}
+```
+
+| Field | Description |
+| - | - |
+| `name` | The tag's name: up to 64 letters, digits, dots, hyphens, and underscores. |
+| `values` | Optional. The values that users can choose from. Without this field, users type any text. |
+| `required` | Optional. When `true`, users must fill in the tag to create a project. |
+
+Users fill in tags when they create a project, and in the **Tags** section of [the project's page](https://claude.com/docs/third-party/claude-desktop/import.md#open-the-page-of-a-project).
+
+Your collector receives each value as an attribute named `claude.project.` followed by the tag's name, for example `claude.project.client`. The attribute is on the telemetry of Cowork tasks in the project, and of Code sessions in a folder that belongs to the project. To see the cost by client, sum the `claude_code.cost.usage` metric by `claude.project.client`.
+
+Project tags require Claude Desktop 18.57950.1 or later.
+
 ### Exporter protocol
 
 The `otlpProtocol` key selects the transport for the telemetry export to your collector: `http/protobuf` (the default), `http/json`, or `grpc`. The protocol applies per session type:

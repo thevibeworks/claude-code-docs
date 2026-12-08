@@ -127,7 +127,7 @@ If you manage configuration through JSON or a plist directly instead of the in-a
 
 ### Sign in as a user
 
-After the configuration is deployed, each user opens **Customize → Connectors** in Claude Desktop and selects **Connect** next to Microsoft 365. Their browser opens to your tenant's sign-in page; once they consent, the connector is ready to use in conversations.
+After the configuration is deployed, each user opens **Plugins > Connectors** in Claude Desktop and selects **Connect** next to Microsoft 365. Their browser opens to your tenant's sign-in page; once they consent, the connector is ready to use in conversations.
 
 ### Allow the required network hosts
 
@@ -376,7 +376,14 @@ With only read scopes granted, the connector is read-only. To let Claude take ac
 
 Sending drafts and forwarding mail also require a mail read scope (one of `Mail.Read`, `Mail.ReadWrite`, or `Mail.Read.Shared`) for the pre-send checks; the standard read set already includes one.
 
-By default, each call that Claude makes to a write tool needs approval. Administrators can change a tool's approval state with [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers), except for the send tools (`outlook_send_mail`, `outlook_send_draft`, `outlook_forward_mail`, `outlook_create_event`, `outlook_update_event`, `teams_send_chat_message`, `teams_send_channel_message`, `teams_reply_channel_message`): an `allow` setting for them resolves to `ask`, so they always require approval on each call.
+By default, each call that Claude makes to a write tool needs approval. Administrators can change a tool's approval state with [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers).
+
+The send tools are `outlook_send_mail`, `outlook_send_draft`, `outlook_forward_mail`, `outlook_create_event`, `outlook_update_event`, `teams_send_chat_message`, `teams_send_channel_message`, `teams_reply_channel_message`. In Claude Desktop 18.57950.1 or later, these rules decide whether an `allow` for a send tool takes effect:
+
+* **An `allow` that names the tool exactly**: in Chat and Cowork, Claude calls the tool without asking the user. In Code, Claude's calls to the tool then go by the user's permission mode and approvals, as for a tool with no `toolPolicy` entry. The `allow` counts only if it comes from device management (on Windows, machine policy under `HKLM` and not user policy under `HKCU`), from a bootstrap server that device management names, or from the Enterprise Admin Console
+* **An `allow` for `"*"` or for a wildcard such as `outlook_*`**: resolves to `ask` for the send tools, so each call needs approval
+
+An `allow` that you set earlier takes effect when a device updates. To keep the approval on each call, set the tool to `ask` before devices update.
 
 ### Block content by sensitivity label
 
@@ -453,7 +460,7 @@ When enabled, Claude is restricted from reaching files with specific Purview lab
 
 ### How users sign in
 
-After the configuration is deployed, the connector appears in **Customize → Connectors** in Claude Desktop. Sign-in starts when the user selects **Connect**.
+After the configuration is deployed, the connector appears in **Plugins > Connectors** in Claude Desktop. Sign-in starts when the user selects **Connect**.
 
 On both Windows and macOS, sign-in goes through the device's native authentication broker when the device is set up for it: a system account-picker dialog appears instead of the browser, and the issued tokens carry the device identity claim that device-based Conditional Access policies (such as *Require compliant device*) evaluate. When the broker is unavailable, sign-in opens the system browser instead.
 

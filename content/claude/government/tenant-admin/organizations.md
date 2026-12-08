@@ -37,6 +37,7 @@ The new organization appears in the list immediately and you can click through t
 * Add a routing rule on the [Identity and access](https://claude.com/docs/government/tenant-admin/identity-and-access.md) page so that the right people are placed in the new organization when they sign in or are provisioned. A rule can also [move people](https://claude.com/docs/government/tenant-admin/identity-and-access.md#when-rules-move-people) who are already in another organization.
 * Give it seats on the [Seats](https://claude.com/docs/government/tenant-admin/seats.md) page. If its billing account has no pool of seats, it needs [a seat tier of its own](https://claude.com/docs/government/org-admin/seat-tiers.md#creating-a-self-managed-tier) instead.
 * If you want to limit how much the new organization can spend from its billing account, set a spend cap on it on the [Billing](https://claude.com/docs/government/tenant-admin/credits.md) page. With no cap, the account's balance is the only limit.
+* If its people still need to import from Claude for Government Web, [check that the import is enabled](https://claude.com/docs/government/moving-from-web.md#the-claude-for-government-web-import) in the new organization.
 
 ## Deactivating an organization
 

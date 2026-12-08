@@ -1128,6 +1128,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 
+- `InferenceGeoRequiredError` (HTTP status 400, error code `inference_geo_required`)
+
+  The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
 - `OrganizationOnHoldError` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -1262,11 +1266,6 @@ type Model =
   | "claude-sonnet-4-6"
   | "claude-haiku-4-5"
   | "claude-haiku-4-5-20251001"
-  /**
-   * New class of intelligence, strongest in coding and cybersecurity
-   * @deprecated Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-   */
-  | "claude-mythos-preview"
   /**
    * Powerful intelligence for long-running agents and coding
    * @deprecated Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -1660,7 +1659,7 @@ interface BetaRedactedThinkingBlockParam {
 interface BetaToolUseBlockParam {
   type: "tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string; // minLength: 1, maxLength: 200
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null;
@@ -1683,7 +1682,7 @@ interface BetaToolResultBlockParam {
 interface BetaServerToolUseBlockParam {
   type: "server_tool_use";
   id: string; // pattern: ^srvtoolu_[a-zA-Z0-9_]+$
-  input: Record<string, unknown>;
+  input: unknown;
   /** - `"advisor"`: beta header: advisor-tool-2026-03-01 */
   name: "advisor" | "web_search" | "web_fetch" | "code_execution" | "bash_code_execution" | "text_editor_code_execution" | "tool_search_tool_regex" | "tool_search_tool_bm25";
   /** Create a cache control breakpoint at this content block. */
@@ -1752,7 +1751,7 @@ interface BetaToolSearchToolResultBlockParam {
 interface BetaMCPToolUseBlockParam {
   type: "mcp_tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string;
   /** The name of the MCP server */
   server_name: string;
@@ -2433,7 +2432,7 @@ interface BetaRedactedThinkingBlock {
 interface BetaToolUseBlock {
   type: "tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string; // minLength: 1
   caller?: BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120;
   /** For a toolset member tool_use, the toolset family. */
@@ -2443,7 +2442,7 @@ interface BetaToolUseBlock {
 interface BetaServerToolUseBlock {
   type: "server_tool_use";
   id: string; // pattern: ^srvtoolu_[a-zA-Z0-9_]+$
-  input: Record<string, unknown>;
+  input: unknown;
   /** - `"advisor"`: beta header: advisor-tool-2026-03-01 */
   name: "advisor" | "web_search" | "web_fetch" | "code_execution" | "bash_code_execution" | "text_editor_code_execution" | "tool_search_tool_regex" | "tool_search_tool_bm25";
   caller?: BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120;
@@ -2496,7 +2495,7 @@ interface BetaToolSearchToolResultBlock {
 interface BetaMCPToolUseBlock {
   type: "mcp_tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   /** The name of the MCP tool */
   name: string;
   /** The name of the MCP server */
@@ -19181,7 +19180,7 @@ type BetaComplianceReviewCaseStatusFilter =
   | "closed";
 
 interface BetaComplianceReviewEnforcementAction {
-  /** The kind of action. New values can appear, so accept a value that you don't know. */
+  /** The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know. */
   type: string;
 }
 
@@ -25957,13 +25956,12 @@ activity feed returns them once it is enabled again. `state` reflects
 whether the Compliance API is enabled.
 
 A request that sets `state` to its current value succeeds and leaves the
-resource unchanged. A `disabled` request stays in effect until a later
-`enabled` request or the organization's next provisioning action that
-enables Access Transparency: enabling Access Transparency also enables
-the Compliance API, which serves its activity events, so such
-provisioning (including re-runs) re-enables the Compliance API even
-after a `disabled` request. Automated provisioning never disables
-compliance settings.
+resource unchanged. Automated provisioning never disables compliance
+settings.
+
+A `disabled` request that would turn the Compliance API off can be refused
+with a 400 error (`error_code` `compliance_api_in_use`) if the organization
+has a feature that requires it. The error message says which feature.
 
 #### Example request
 
@@ -26009,6 +26007,10 @@ interface ComplianceSettingUpdateParams {
 #### Errors
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `ComplianceAPIInUseError` (HTTP status 400, error code `compliance_api_in_use`)
+
+  The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
 
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
@@ -30817,7 +30819,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `BetaRegistrationPendingError` (HTTP status 503, error code `registration_pending`)
 
@@ -30981,8 +30983,8 @@ with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outco
 cannot be read at that moment, the request fails with a retryable 503 instead.
 When the Plugin is in the organization's
 library marketplace, a version other than the one served is also refused with a 409
-when an organization skill that this API does not list has since taken the name of
-one of its skills: `error_code` `skill_name_taken`, with that name in
+when it would add a skill with the name of an organization skill that this API does
+not list: `error_code` `skill_name_taken`, with that name in
 `details.skill_name`. A member-owned Plugin cannot be updated here (403).
 
 This endpoint does not write installation settings; they are written at
@@ -31090,7 +31092,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 ### List Plugins
 
@@ -31436,7 +31438,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `BetaRegistrationPendingError` (HTTP status 503, error code `registration_pending`)
 
@@ -32575,7 +32577,7 @@ Register an OpenTelemetry destination for the organization.
 
 The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#add-a-destination) to learn more about adding a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#add-a-destination) to learn more about adding a destination.
 
 #### Example request
 
@@ -32685,14 +32687,14 @@ interface BetaTelemetryDestinationTracesParams {
   content_mode?: BetaTelemetryDestinationContentMode | null;
   /** Whether the destination receives traces. Defaults to true on create. It cannot be null. */
   enabled?: boolean;
-  /** The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing. The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters. On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers. */
+  /** The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing. The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters. On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers. */
   endpoint_url?: string | null; // maxLength: 2048
   /** The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies. On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum. */
   max_content_bytes?: number | null; // format: int32
 }
 
 interface BetaTelemetryDestinationDeliveryHealth {
-  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
+  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
   last_error: string | null;
   /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
   last_error_at: string | null; // format: date-time
@@ -32707,7 +32709,7 @@ interface BetaTelemetryDestinationTraces {
   content_mode: BetaTelemetryDestinationContentMode;
   /** Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings. */
   enabled: boolean;
-  /** The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one. When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended. */
+  /** The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one. When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended. */
   endpoint_url: string | null;
   /** The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies. Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`. */
   max_content_bytes: number | null; // format: int32
@@ -32798,7 +32800,7 @@ interface BetaTelemetryDestinationDisabledReasonRedirect {
 
 List the organization's destinations, newest first, optionally only those that cover given workspaces.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#set-up-api-tracing) to learn more about destinations.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript) to learn more about destinations.
 
 #### Example request
 
@@ -32876,7 +32878,7 @@ interface TelemetryDestinationListParams {
 
 Read a destination's configuration, state, and most recent delivery results.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
 
 #### Example request
 
@@ -32951,7 +32953,7 @@ Send at least one field. Omitted fields keep their stored values, except the reg
 
 If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-and-health) to learn more about changing a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-and-health) to learn more about changing a destination.
 
 #### Example request
 
@@ -33053,7 +33055,7 @@ Delete a destination and its workspace list.
 
 The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can't be read, listed, or restored.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-and-health) to learn more about managing a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-and-health) to learn more about managing a destination.
 
 #### Example request
 
@@ -33189,7 +33191,7 @@ List the workspaces on a destination's workspace list, newest entry first.
 
 A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Example request
 
@@ -33267,7 +33269,7 @@ Under `include` the workspace's spans start going to the destination. Under `exc
 
 Adding a workspace that is already on the list changes nothing and returns the existing entry. An archived workspace that isn't on the list yet can't be added. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400. To change which workspaces such a destination covers, update its `workspaces`.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Example request
 
@@ -33323,7 +33325,7 @@ Under `include` the workspace's spans stop going to the destination. Under `excl
 
 The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Example request
 

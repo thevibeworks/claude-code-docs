@@ -20,7 +20,7 @@ In Claude for Government, your skills come from these places:
 
 ## Create and manage skills
 
-Go to **Customize > Skills** to see your skills and turn them on or off. If your administrators let you create skills, **Add** on that page lets you write one or upload a skill file you have, and you can ask Claude to save a workflow as a skill while you work on a task. If those options are missing, your administrators haven't allowed them. The [skill authoring guide](https://claude.com/docs/skills/how-to.md) describes the file format for skills you write yourself.
+Go to **Plugins > Skills** (**Customize > Skills** on [earlier versions](https://claude.com/docs/government/desktop/plugins.md#find-and-install-plugins) of Claude Desktop) to see your skills and turn them on or off. If your administrators let you create skills, **Add** on that page lets you write one or upload a skill file you have, and you can ask Claude to save a workflow as a skill while you work on a task. If those options are missing, your administrators haven't allowed them. The [skill authoring guide](https://claude.com/docs/skills/how-to.md) describes the file format for skills you write yourself.
 
 Open a skill you created to delete it. Skills you create are stored on your device, so they are available only there.
 

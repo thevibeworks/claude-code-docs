@@ -81,7 +81,7 @@ An `http` or `sse` entry with no `oauth`, no `headersHelper`, and no `Authorizat
 
 Claude Desktop starts sign-in when the MCP server answers an unauthenticated request with HTTP `401`. A redirect to a web sign-in page does not start sign-in, so a gateway in front of the server must answer an unauthenticated MCP request with `401` rather than `302`.
 
-At launch, Claude Desktop connects to every managed server without user interaction. A server with a stored token connects silently, and Claude Desktop refreshes the token first when it is near expiry. A server with no usable token appears under **Customize → Connectors** with a button that starts sign-in, and no browser window opens until the user selects it.
+At launch, Claude Desktop connects to every managed server without user interaction. A server with a stored token connects silently, and Claude Desktop refreshes the token first when it is near expiry. A server with no usable token appears under **Plugins > Connectors** with a button that starts sign-in, and no browser window opens until the user selects it.
 
 When the user selects **Connect** or **Reconnect**, Claude Desktop:
 
@@ -95,11 +95,11 @@ With Claude Desktop 18.35363.0 or later, Claude Desktop sends an entry's `header
 
 To name the authorization server yourself instead of discovering it, set `oauth.clientId` together with one of `oauth.tenantId` plus `oauth.scope` (Microsoft Entra ID), a single `oauth.authorizationServer` entry (the issuer URL exactly as that server's metadata states it), or `oauth.authorizationUrl` and `oauth.tokenUrl` for a provider that serves no discovery document. With several `oauth.authorizationServer` entries, discovery runs as in step 2 and the discovered authorization server must match one of them.
 
-Tokens are stored on the device, encrypted with the operating system's secure storage (see [Credentials](https://claude.com/docs/third-party/claude-desktop/data-storage.md#credentials)), and refreshed in the background before they expire. When the authorization request carries a scope and the authorization server's metadata lists `offline_access`, Claude Desktop adds `offline_access` so that a refresh token is issued; see `oauth.scope` and `oauth.appendOfflineAccess` in the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#managedmcpservers) to change the requested scopes. If the authorization server rejects the refresh token or the client, for example with `invalid_grant` or `invalid_client`, the MCP server's row under **Customize → Connectors** shows a **Reconnect** button. The row also shows **Reconnect** when a sign-in through the system browser returned no refresh token and the access token expires. The user selects **Reconnect** to sign in again. For a refresh that the authorization server refuses with another error while the MCP server is connected, see [Troubleshoot sign-in](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#troubleshoot-sign-in). A stored sign-in belongs to the server's `url` and to the scopes in `oauth.scope`, so after you change either, each user signs in again.
+Tokens are stored on the device, encrypted with the operating system's secure storage (see [Credentials](https://claude.com/docs/third-party/claude-desktop/data-storage.md#credentials)), and refreshed in the background before they expire. When the authorization request carries a scope and the authorization server's metadata lists `offline_access`, Claude Desktop adds `offline_access` so that a refresh token is issued; see `oauth.scope` and `oauth.appendOfflineAccess` in the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#managedmcpservers) to change the requested scopes. If the authorization server rejects the refresh token or the client, for example with `invalid_grant` or `invalid_client`, the MCP server's row under **Plugins > Connectors** shows a **Reconnect** button. The row also shows **Reconnect** when a sign-in through the system browser returned no refresh token and the access token expires. The user selects **Reconnect** to sign in again. For a refresh that the authorization server refuses with another error while the MCP server is connected, see [Troubleshoot sign-in](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#troubleshoot-sign-in). A stored sign-in belongs to the server's `url` and to the scopes in `oauth.scope`, so after you change either, each user signs in again.
 
 > [!NOTE]
 >
-> If your authorization server rotates refresh tokens, have it keep accepting the previous refresh token for a grace period of at least 30 seconds. Without a grace period, a refresh request that gets no reply in time can end the user's sign-in, and the user has to select **Reconnect** under **Customize → Connectors** to sign in again.
+> If your authorization server rotates refresh tokens, have it keep accepting the previous refresh token for a grace period of at least 30 seconds. Without a grace period, a refresh request that gets no reply in time can end the user's sign-in, and the user has to select **Reconnect** under **Plugins > Connectors** to sign in again.
 
 If sign-in fails (the callback does not arrive within 120 seconds, the authorization server rejects the registration, or the identity provider completes sign-in from a host other than the authorization endpoint's), the user sees a connection error, the server keeps its **Connect** or **Reconnect** button, and `main.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) records the reason. When the authorization server rejects the redirect URI at its authorization endpoint, `main.log` records the callback timeout. For an identity provider that completes sign-in from a different host than its authorization endpoint, list that host in `oauth.additionalRedirectReferrerHosts`. The log names the rejected host.
 
@@ -128,7 +128,7 @@ Any MCP server reachable from the user's device over HTTPS works with Claude Des
 >
 > When a remote server in `managedMcpServers` requires a TLS client certificate (mutual TLS), Claude Desktop presents the first matching certificate from the operating system's certificate store. Claude Desktop first connects without a certificate each time, so the server's logs show refused connections. It connects again with the certificate if the server rejects the TLS handshake, resets the connection, or answers with HTTP 400, 403, 495, or 496. After any other answer, such as HTTP 401, Claude Desktop doesn't present the certificate.
 >
-> If the server accepts the connection without a certificate, tool calls reach the server without one. So have the server reject the TLS handshake or answer HTTP 403 when no certificate is presented. **Test this connection** can pass whether or not the server rejects connections without a certificate, so also check that the server connects under **Customize > Connectors**.
+> If the server accepts the connection without a certificate, tool calls reach the server without one. So have the server reject the TLS handshake or answer HTTP 403 when no certificate is presented. **Test this connection** can pass whether or not the server rejects connections without a certificate, so also check that the server connects under **Plugins > Connectors**.
 >
 > Claude Desktop presents no certificate to a server that only a plugin declares, or to an authorization server on another host. For these two kinds of server, put a gateway or reverse proxy that asks for no client certificate in front of the endpoint. Authenticate the connection to a plugin's server with headers or OAuth. An authorization server on another host gets none of the entry's `headers` or `headersHelper` output, as [How OAuth sign-in works](#how-oauth-sign-in-works) says.
 
@@ -140,7 +140,7 @@ The [Claude connector directory](https://claude.com/connectors) is the canonical
 
 ## Plugin marketplaces (admin)
 
-A **plugin marketplace** is a catalog file (`marketplace.json`) that lists one or more Claude plugins. You host it either as a git repository or as a plain file over HTTPS. Claude Desktop fetches it on each device and keeps its plugins in sync with the revision you pin. Users find the plugins under **Customize > Plugins > Discover**, in both **Cowork** and [**Code**](https://claude.com/docs/third-party/claude-desktop/code.md), in a section that has the marketplace's name and the label **Managed by your organization**. You control which plugins are available, which install automatically, and which are required.
+A **plugin marketplace** is a catalog file (`marketplace.json`) that lists one or more Claude plugins. You host it either as a git repository or as a plain file over HTTPS. Claude Desktop fetches it on each device and keeps its plugins in sync with the revision you pin. Users find the plugins under **Plugins > Discover**, in both **Cowork** and [**Code**](https://claude.com/docs/third-party/claude-desktop/code.md), in a section that has the marketplace's name and the label **Managed by your organization**. You control which plugins are available, which install automatically, and which are required.
 
 This is the recommended way to distribute organization plugins. Claude Desktop clones a git-hosted marketplace with the git already installed on each device, so include git in your device baseline: Git for Windows on Windows, the Xcode Command Line Tools on macOS, and the `git` package on Linux. Devices without git can use a [marketplace hosted over HTTPS](#host-the-marketplace-over-https-instead-of-git) instead. Use the [system-wide directory](#organization-plugins-admin) when end-user devices cannot reach a git server or an HTTPS file host.
 
@@ -162,9 +162,13 @@ A marketplace repository contains a `.claude-plugin/marketplace.json` file at it
 }
 ```
 
-Put plugin content directly in the marketplace repository with a relative `source` path. When Claude Desktop syncs the marketplace, it doesn't fetch or auto-install a plugin whose `source` points at a different repository, and that plugin doesn't appear in the [marketplace's section of **Discover**](#plugin-marketplaces-admin).
+Put plugin content in the marketplace repository with a relative `source` path, or point the plugin's `source` at another git repository. That repository can be on your marketplace's git host, `github.com`, `gitlab.com`, or `bitbucket.org`. Claude Desktop clones it when a user installs the plugin, or when your [`installationPreference`](#marketplace-installation-preferences) installs the plugin:
 
-Git submodules aren't fetched either, so Claude Desktop doesn't install a plugin whose folder is a submodule, and that plugin doesn't appear in the marketplace's section of **Discover**. **Discover** shows the notice "Some plugin files couldn’t load", which names the plugin. If the marketplace's [`installationPreference`](#marketplace-installation-preferences) is `"auto_install"` or `"required"`, **Discover** also shows the banner "1 configured marketplace couldn’t load", which names the plugin, and Claude Desktop still installs the marketplace's other plugins. To clear the notice and the banner, replace the submodule with the plugin's files, and update `ref` if it pins a commit.
+* **Credential**: Claude Desktop uses your [marketplace credential](#marketplace-credentials) for the clone only if the plugin's repository is on the same git host as your marketplace. On a host that many organizations share, such as `github.com`, both repositories must also have the same owner.
+* **Pinned marketplace**: if you pin the marketplace to a commit, a plugin from another repository installs automatically only when its `source` has a full commit SHA in `sha`. Users can still install the plugin themselves.
+* **`"auto_install"` or `"required"` marketplace with no pin**: a plugin from another repository installs automatically at the commit in `sha`, or at the newest commit if its `source` has no `sha`. Give the `source` a `sha` if your organization doesn't control that repository.
+
+Claude Desktop doesn't fetch git submodules, so Claude Desktop doesn't install a plugin whose folder is a submodule, and that plugin doesn't appear in the marketplace's section of **Discover**. **Discover** shows the notice "Some plugin files couldn’t load", which names the plugin. If the marketplace's [`installationPreference`](#marketplace-installation-preferences) is `"auto_install"` or `"required"`, **Discover** also shows the banner "1 configured marketplace couldn’t load", which names the plugin, and Claude Desktop still installs the marketplace's other plugins. To clear the notice and the banner, replace the submodule with the plugin's files, and update `ref` if it pins a commit.
 
 The marketplace `name` must match `^[A-Za-z0-9]([A-Za-z0-9._-]{0,126}[A-Za-z0-9_-])?$` and must not be one of the reserved values `unknown`, `org`, or `org-provisioned`.
 
@@ -194,7 +198,12 @@ Serve a `marketplace.json` file at any HTTPS path and package each plugin as a z
 
 Then add a `"source": "url"` entry to `allowedPluginMarketplaces` whose `url` points at this manifest (see the [field table](#configure-the-marketplace) below). Claude Desktop verifies each archive's `sha256` before unpacking it. The zip must contain the plugin at its root (a single wrapping folder is tolerated), including `.claude-plugin/plugin.json`.
 
-Archive URLs must share the manifest's origin. That origin is the only host you need to allow through your perimeter firewall, and the only host the [marketplace credential](#marketplace-credentials) is sent to. When Claude Desktop syncs the marketplace, it doesn't fetch a plugin with a `source` kind other than `archive`, or with an archive on a different origin. That plugin doesn't appear in the [marketplace's section of **Discover**](#plugin-marketplaces-admin).
+Archive URLs must share the manifest's origin. Claude Desktop sends the [marketplace credential](#marketplace-credentials) only to that origin. A plugin whose archive is on a different origin doesn't appear in the [marketplace's section of **Discover**](#plugin-marketplaces-admin).
+
+A plugin's `source` can also point at a git repository, as in a [marketplace repository](#create-the-marketplace-repository):
+
+* **Access**: Claude Desktop clones that repository without a credential, so the device needs git and your perimeter firewall must allow the repository's host.
+* **Automatic installation**: the plugin installs automatically only when its `source` has a full commit SHA in `sha`.
 
 If any archive in a fetch fails to download or fails its digest check, Claude Desktop installs nothing from that fetch and retries on the next sync.
 
@@ -224,7 +233,7 @@ On Windows, write the same string to the `allowedPluginMarketplaces` value in th
 | `source` | **Required.** `"github"` (with `repo`), `"git"` (with `url`), or `"url"` (with `url` pointing at a hosted `marketplace.json`). |
 | `repo` | GitHub repository in `owner/name` format. `github` sources only. |
 | `url` | For `git` sources, the full HTTPS clone URL. For `url` sources, the HTTPS address of the `marketplace.json` file. Use a bare URL with no embedded credentials or query string, and set `credentialKind` for authentication. Remove any user name and `@` before the host name, such as `<org>@` in an Azure DevOps clone URL. |
-| `ref` | Branch name, tag name, or full 40-character commit SHA. Git sources only. **Required, and must be a full commit SHA,** when `installationPreference` is `"auto_install"` or `"required"`. |
+| `ref` | Branch name, tag name, or full 40-character commit SHA. Git sources only. When `installationPreference` is `"auto_install"` or `"required"`, `ref` **must be a full commit SHA**, unless the repository is private and the entry has a credential. See [Marketplace installation preferences](#marketplace-installation-preferences). |
 | `path` | Subdirectory containing `.claude-plugin/marketplace.json` when not at the repository root. Git sources only. |
 | `manifestSha256` | 64-character hex SHA-256 of the exact `marketplace.json` file to accept. `url` sources only. **Required** when `installationPreference` is `"auto_install"` or `"required"`; a served manifest with any other digest is refused. |
 | `expectedName` | If set, the fetch is rejected unless the `name` in `marketplace.json` matches this value exactly, so a change to the manifest name can't silently replace another configured marketplace. Set it on the new entry when you [move a marketplace to a new source](#move-a-marketplace-to-a-new-source) to keep users' installed plugins. |
@@ -232,19 +241,27 @@ On Windows, write the same string to the `allowedPluginMarketplaces` value in th
 | `credentialHelper` | Path to an executable that prints an access token on stdout. Required, and only valid, when `credentialKind` is `"credentialHelper"`. |
 | `installationPreference` | `"available"` (default), `"auto_install"`, or `"required"`. See [Marketplace installation preferences](#marketplace-installation-preferences). |
 
-You can configure multiple marketplaces, and each appears as its own section under **Customize > Plugins > Discover**. If an admin-configured marketplace has the same `repo`, `url`, or manifest `name` as one the user added themselves, the admin entry replaces the user's entry.
+You can configure multiple marketplaces, and each appears as its own section under **Plugins > Discover** in Claude Desktop. If an admin-configured marketplace has the same `repo`, `url`, or manifest `name` as one the user added themselves, the admin entry replaces the user's entry.
 
 ### Marketplace installation preferences
 
 | `installationPreference` | Behavior |
 | - | - |
 | `"available"` | Plugins appear in the marketplace's section of **Discover** for users to install manually. Nothing is installed automatically. |
-| `"auto_install"` | Every plugin is installed automatically the first time the pinned `ref` is seen. Users can uninstall individual plugins; when you later change the `ref`, each plugin is installed again at the new revision. |
+| `"auto_install"` | Every plugin is installed automatically, including a plugin that you add to the marketplace later. Users can uninstall individual plugins, and a plugin that a user uninstalls stays uninstalled, even when you change `ref`. |
 | `"required"` | Every plugin is installed automatically and re-asserted on every sync. Users cannot uninstall or disable required plugins. |
 
 > [!WARNING]
 >
-> `"auto_install"` and `"required"` marketplaces need a content pin, so that you decide exactly which plugin content reaches each device. For a Git source, set `ref` to a full commit SHA. For a `url` source, set `manifestSha256`, and give every archive a `sha256`, because Claude Desktop skips an archive without one.
+> `"auto_install"` and `"required"` marketplaces need a content pin, so that you decide exactly which plugin content reaches each device. The one exception is a private Git repository that Claude Desktop fetches with a credential. Set the pin that fits the entry:
+>
+> * **Git source with no credential, or a public repository**: set `ref` to a full commit SHA.
+> * **Private Git repository with `credentialKind` set to `"userGit"` or `"credentialHelper"`**: the pin is optional. Without a pin, every device installs whatever is pushed to the branch or tag in `ref`, or to the default branch if you leave `ref` out, with no further action from you. To approve each version before devices get it, set `ref` to a full commit SHA.
+> * **`url` source**: set `manifestSha256`, and give every archive a `sha256`, because Claude Desktop skips an archive without one.
+>
+> Without its pin, a Git entry with no credential or a `url` entry behaves as `"available"`.
+
+For an `"auto_install"` or `"required"` entry that has a credential and no pin, Claude Desktop checks at each fetch that nobody can read the repository without a credential, if the repository is on `github.com`, `gitlab.com`, `bitbucket.org`, `dev.azure.com`, `visualstudio.com`, `codeberg.org`, `gitea.com`, or `sr.ht`. If the repository is public, or the host gives no clear answer, Claude Desktop installs and updates nothing from that marketplace by itself, and `main.log` says "anyone can read its repository" or "couldn't check that its repository is private". Users keep the plugins that they have, and can still install and update plugins themselves. On any other host, such as your own GitLab or GitHub Enterprise server, Claude Desktop doesn't check, so such an entry installs and updates by itself even if anyone can read the repository.
 
 #### Per-plugin auto-install from a trusted origin
 
@@ -270,7 +287,7 @@ A `url` marketplace served from your deployment's own [inference gateway](https:
 
 Each plugin marked this way still needs a `sha256` on its archive. Claude Desktop picks up a newly published version without a configuration change or an app relaunch, as described in [Roll out marketplace updates](#roll-out-marketplace-updates). A plugin the user removes stays removed.
 
-Claude Desktop honors these per-plugin marks only when the manifest is served from your inference gateway's or bootstrap server's own origin, because those hosts already carry your deployment's configuration and credentials. On any other origin the marks are ignored, and the marketplace behaves as `"available"`. Entry-level `"auto_install"` and `"required"` continue to require the [admin-side content pin](#marketplace-installation-preferences) on every origin.
+Claude Desktop honors these per-plugin marks only when the manifest is served from your inference gateway's or bootstrap server's own origin, because those hosts already carry your deployment's configuration and credentials. On any other origin the marks are ignored, and the marketplace behaves as `"available"`. For a `url` marketplace, entry-level `"auto_install"` and `"required"` continue to require the [`manifestSha256` pin](#marketplace-installation-preferences) on every origin.
 
 ### Marketplace credentials
 
@@ -296,7 +313,7 @@ Put the settings the clone needs, such as `http.sslBackend`, in the system-level
 
 ### Troubleshoot a git marketplace that fails to load
 
-When a marketplace fails to load, Claude Desktop shows the reason in a banner under **Customize → Plugins → Discover**. After you fix the cause on the device, click **Retry** in the banner. The marketplace's plugins then appear under **Discover** without an app restart.
+When a marketplace fails to load, Claude Desktop shows the reason in a banner under **Plugins > Discover**. After you fix the cause on the device, click **Retry** in the banner. The marketplace's plugins then appear under **Discover** without an app restart.
 
 #### `CRYPT_E_NO_REVOCATION_CHECK (0x80092012)`
 
@@ -330,13 +347,15 @@ Publish a new version in the way that matches the marketplace's entry in `allowe
 
 Devices sync to the new revision on the next app launch or periodic re-fetch, about every 10 minutes. A pinned marketplace syncs when the device receives the new pin.
 
-Claude Desktop also checks a git marketplace that isn't pinned to a commit, and a `url` marketplace with no `manifestSha256` pin, when a user opens a new Chat, Cowork, or Code session, returns to the app with that new session still open, opens Customize or Settings, or sends the session's first message:
+When you push a change to a plugin's own repository, devices don't get it until the marketplace changes, or until a user refreshes the marketplace or updates the plugin.
+
+Claude Desktop also checks a git marketplace that isn't pinned to a commit, and a `url` marketplace with no `manifestSha256` pin, when a user opens a new Chat, Cowork, or Code session, returns to the app with that new session still open, opens Plugins or Settings, or sends the session's first message:
 
 * **What users see**: a new skill in a plugin the user has installed, or in a plugin marked for automatic installation, shows when the user types `/` in the message box, and Claude can use it in that session
 * **What counts as a change**: for a git marketplace, the branch or tag it follows points to a different commit. For a `url` marketplace, Claude Desktop compares the bytes of `marketplace.json` with the copy it installed, so a new zip at the same URL goes unseen until that file changes. When you replace a zip, update its `sha256` in `marketplace.json`, or the plugin's `version` if the archive lists no `sha256`. When nothing has changed, serve the same bytes of `marketplace.json`, with no timestamp or other value that differs between requests
 * **What your server gets**: each device asks a git server for the latest commit, or requests `marketplace.json`, at most once every 10 seconds per marketplace. After any change, each device clones the repository again, or downloads every archive that `marketplace.json` lists
 * **If the server is slow or an update fails**: a session waits up to 5 seconds for the marketplace's answer and up to 30 seconds in all, then starts with the copy it has. After a check that fails or gets no answer, or a new version that doesn't install, new sessions don't ask that marketplace again for five minutes
-* **With `userGit` or `credentialHelper`**: when a user opens or returns to a new session, or opens Customize or Settings, Claude Desktop checks at most once every five minutes. A new skill can be missing from the `/` list until the user sends the first message
+* **With `userGit` or `credentialHelper`**: when a user opens or returns to a new session, or opens Plugins or Settings, Claude Desktop checks at most once every five minutes. A new skill can be missing from the `/` list until the user sends the first message
 
 To remove a marketplace, delete its entry; Claude Desktop unregisters it and uninstalls its plugins on the next sync.
 
@@ -358,7 +377,7 @@ To keep users' installed plugins, first make sure that every device is running C
 
 **1. Keep the marketplace and plugin names**
 
-In the new source's `marketplace.json`, keep the marketplace `name` and the plugin names the same as in the old source. Point each plugin's `source` at content in the new marketplace's [own repository](#create-the-marketplace-repository) or [archives](#host-the-marketplace-over-https-instead-of-git). Claude Desktop doesn't carry over any other plugin, such as one whose code comes from another repository.
+In the new source's `marketplace.json`, keep the marketplace `name` and the plugin names the same as in the old source. Point each plugin's `source` at content in the new marketplace's [own repository](#create-the-marketplace-repository) or [archives](#host-the-marketplace-over-https-instead-of-git), or at the plugin's own git repository.
 
 **2. Swap the entries in one configuration change**
 
@@ -368,7 +387,7 @@ In `allowedPluginMarketplaces`, delete the old entry and add the new entry with 
 
 Without `expectedName`, a device that hasn't yet loaded the new source removes the old marketplace and uninstalls its plugins.
 
-On the next sync, the plugins users installed from the marketplace's own repository or archives stay installed and load from the new source. Under `"available"`, each one stays on or off as the user left it. The new entry's `installationPreference` applies as it does for a new marketplace.
+On the next sync, the plugins that users installed from the marketplace stay installed and load from the new source. Under `"available"`, each one stays on or off as the user left it. The new entry's `installationPreference` applies as it does for a new marketplace.
 
 Move a marketplace this way when the new source contains the same marketplace. At a user's next session, the plugins that the user installed run what the new source lists under the same plugin names.
 
@@ -492,14 +511,14 @@ Claude Code reads this `.mcp.json` file and skips a server whose entry it can't 
 
 Users sign in to a server of a marketplace plugin or a user-added plugin separately for **Code** and for the rest of Claude Desktop:
 
-* **Outside Code**: anywhere in Claude Desktop other than **Code**, the user goes to **Customize > Connectors**, selects the server's row, clicks **Connect** in the panel that opens, and completes the sign-in in the browser. One sign-in covers the user's Cowork sessions, Chat conversations, and scheduled Cowork tasks on the device, and it works where [Code is turned off](https://claude.com/docs/third-party/claude-desktop/code.md#disabling-code). A scheduled task's run asks for approval of the server's tools as it does for other MCP tools that have no `toolPolicy` entry, as described under [Tool approvals on scheduled tasks](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-approvals-on-scheduled-tasks). This sign-in has [requirements](#requirements-for-plugin-server-sign-in-outside-code).
-* **In Code**: with **Code** open, the user goes to **Customize > Plugins**, selects the plugin, selects the server on the plugin's **Connectors** tab, clicks **Connect**, and completes the sign-in in the browser. The sign-in covers local Code sessions. While no local Code session that loads the plugin is running, the **Connect** button in **Code** is unavailable, and its tooltip reads "Open a Code session that loads this connector, then try again".
+* **Outside Code**: anywhere in Claude Desktop other than **Code**, the user goes to **Plugins > Connectors**, selects the server's row, clicks **Connect** in the panel that opens, and completes the sign-in in the browser. One sign-in covers the user's Cowork sessions, Chat conversations, and scheduled Cowork tasks on the device, and it works where [Code is turned off](https://claude.com/docs/third-party/claude-desktop/code.md#disabling-code). A scheduled task's run asks for approval of the server's tools as it does for other MCP tools that have no `toolPolicy` entry, as described under [Tool approvals on scheduled tasks](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-approvals-on-scheduled-tasks). This sign-in has [requirements](#requirements-for-plugin-server-sign-in-outside-code).
+* **In Code**: with **Code** open, the user goes to **Plugins**, selects the plugin, selects the server on the plugin's **Connectors** tab, clicks **Connect**, and completes the sign-in in the browser. The sign-in covers local Code sessions. While no local Code session that loads the plugin is running, the **Connect** button in **Code** is unavailable, and its tooltip reads "Open a Code session that loads this connector, then try again".
 
 Outside **Code**, the server's row reads "Check status" until Claude Desktop knows whether the user is signed in, and then "Connected" or "Not connected". Claude Desktop checks the sign-in when the user selects the row and the panel opens.
 
 In a Cowork session or Chat conversation that needs the sign-in, a banner that reads "Claude can't access `<server-name>`." can also offer **Connect**.
 
-To end a sign-in made outside **Code**, the user goes to **Customize > Connectors**, selects the server's row, and clicks **Disconnect**. Claude Desktop removes the sign-in from the device and revokes it at the authorization server, if that server supports revocation.
+To end a sign-in made outside **Code**, the user goes to **Plugins > Connectors**, selects the server's row, and clicks **Disconnect**. Claude Desktop removes the sign-in from the device and revokes it at the authorization server, if that server supports revocation.
 
 ### Requirements for plugin server sign-in outside Code
 
@@ -541,7 +560,7 @@ An `"allow"` matches the server's name, not its address, so it covers a server o
 
 In a Cowork session or a Chat conversation, the approval prompt for a tool of a plugin's remote server offers **Allow for all tasks**. Claude Desktop saves that approval on the device. Claude then uses the tool without asking in later sessions and conversations that are in **Manual**. In **Auto**, the safety classifier still reviews each call.
 
-The approval covers that tool of that plugin's server at that address. A user can give it for any plugin, not only one from your marketplaces. Users remove their approvals under **Customize > Plugins**, on the plugin's page.
+The approval covers that tool of that plugin's server at that address. A user can give it for any plugin, not only one from your marketplaces. Users remove their approvals under **Plugins**, on the plugin's page.
 
 Your settings take precedence:
 
@@ -555,7 +574,7 @@ A change that Claude Desktop downloads from the [Enterprise Admin Console](https
 
 ### Replace a plugin server with a managed MCP server
 
-If a [`managedMcpServers`](#managed-mcp-servers-admin) entry has the same `url` or the same name as a plugin's remote server, Claude Desktop uses your entry in place of the plugin server. Give the entry a `transport`, the plugin server's `url`, and `oauth`, as described under [OAuth sign-in](#oauth-sign-in). If the server takes a token from a script instead of an OAuth sign-in, give the entry `headersHelper` in place of `oauth`, as described under [Short-lived credentials with a headers helper](#short-lived-credentials-with-a-headers-helper). With `oauth`, each user clicks **Connect** next to your entry's name under **Customize > Connectors** and signs in once for Cowork sessions, Chat conversations, and Code sessions.
+If a [`managedMcpServers`](#managed-mcp-servers-admin) entry has the same `url` or the same name as a plugin's remote server, Claude Desktop uses your entry in place of the plugin server. Give the entry a `transport`, the plugin server's `url`, and `oauth`, as described under [OAuth sign-in](#oauth-sign-in). If the server takes a token from a script instead of an OAuth sign-in, give the entry `headersHelper` in place of `oauth`, as described under [Short-lived credentials with a headers helper](#short-lived-credentials-with-a-headers-helper). With `oauth`, each user clicks **Connect** next to your entry's name under **Plugins > Connectors** and signs in once for Cowork sessions, Chat conversations, and Code sessions.
 
 ### Limit plugin servers and end sign-ins
 

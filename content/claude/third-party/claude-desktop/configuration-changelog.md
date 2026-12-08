@@ -8,6 +8,51 @@
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v18.57950.1**
+
+2026-12-08
+
+This section also covers 18.57950.0, which some computers got first. `projectCoordinatorEnabled` is new in 18.57950.1.
+
+| MDM key | Type | Description |
+| - | - | - |
+| [`usageTags`](https://claude.com/docs/third-party/claude-desktop/configuration#usagetags) · Beta | `object[]` | Usage tags |
+| [`autoUpdaterIdleRestartHours`](https://claude.com/docs/third-party/claude-desktop/configuration#autoupdateridlerestarthours) | `integer` | Auto-update hold while Claude is in front |
+| [`liveArtifactsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#liveartifactsenabled) | `boolean` | Allow Live Artifacts |
+| [`projectCoordinatorEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#projectcoordinatorenabled) | `boolean` | Project coordinator |
+
+**JSON (e.g. for non-MDM users or Bootstrap):**
+
+```json theme={null}
+{
+  "otlp": {
+    "usageTags": [
+      {
+        "name": "<string>",
+        "values": ["<string>"],
+        "required": "<boolean>"
+      }
+    ]
+  },
+  "autoUpdate": {
+    "idleRestartHours": "<integer>"
+  },
+  "artifacts": {
+    "liveEnabled": "<boolean>"
+  },
+  "workspace": {
+    "projectCoordinatorEnabled": "<boolean>"
+  }
+}
+```
+
+**Changed:**
+
+* `toolSearchEnabled`: if the key is unset, tool search is now on for most gateways. Set it to `false` to keep it off.
+* `claudeAiImport.bannerBehavior`: if it is unset and import is on, Claude now shows the import prompt when it finds earlier sessions on the device. Set it to `off` to keep the prompt off.
+* `toolPolicy` in `managedMcpServers`: in Chat and Cowork, `allow` for a tool's exact name takes priority over a wildcard `ask`, such as `"*"`. For the built-in Microsoft 365 connector, an `allow` that names a tool for sending mail, changing events or posting in Teams counts if it comes from device management or the Admin Console.
+* `allowedPluginMarketplaces`: a marketplace in a private repository that has a credential and installs automatically no longer needs a commit SHA, and follows the newest version.
+
 **v18.35363.2**
 
 2026-12-04
@@ -366,7 +411,7 @@ Earlier versions already read these four keys. They are new in the configuration
 **Deprecated:**
 
 * `coworkTabEnabled`, `chatTabEnabled` and `chatAdvancedFileAnalysisEnabled`: use `desktopHome`. This release and later ignore them from 12:00 PM PT on December 17, 2026, and earlier releases go on reading them. Users see an in-app warning from November 17, 2026 while one is still set. They are no longer in the policy templates.
-* `sessionRetentionHold`: this release and later ignore it from 12:00 PM PT on December 17, 2026, and retention periods then permanently delete the idle sessions it kept. To keep those sessions, first set all three retention periods to 3650 days in the configuration that sets them (with a configuration server or the Enterprise Admin Console, set them there, not in the device profile), wait until devices have the new periods, then remove the key. Users see no warning in the app. The key is no longer in the configuration reference or the policy templates, so a device profile rebuilt from the new templates drops it: set the periods first.
+* `sessionRetentionHold`: this release and later ignore it from 12:00 PM PT on December 17, 2026, and retention periods then permanently delete the idle sessions it kept. To keep those sessions, first set all three retention periods to 3650 days in the configuration that sets them (with a configuration server or the Enterprise Admin Console, set them there, not in the device profile), and in each per-group policy that sets one of them, wait until devices have the new periods, then remove the key. Users see no warning in the app. The key is no longer in the configuration reference or the policy templates, so a device profile rebuilt from the new templates drops it: set the periods first.
 
 **v4.4212.0**
 

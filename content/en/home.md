@@ -13,8 +13,8 @@ description: Build with Claude models through the Messages API or Claude Managed
     Quickstart
   </HomeQuickChip>
 
-  <HomeQuickChip icon="CodeBrackets" href="https://platform.claude.com/docs/en/api/overview">
-    API reference
+  <HomeQuickChip icon="Key" href="https://platform.claude.com/keys/api-keys">
+    Get API key
   </HomeQuickChip>
 
   <HomePrompt icon="Agent" title="Automate work" short="Automate" project="/claude-api in this project, add an agent that triages our support queue nightly. Ask me what you need to know first." fresh="/claude-api build an agent that triages our support queue nightly. Start a new project for it." explain="Explain how I’d use the Claude API to build an agent that triages our support queue nightly" />
@@ -295,7 +295,7 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## Use Claude on your cloud
 
-  Use Claude through the cloud account and billing you already have.
+  Keep the account and billing you already have.
 
   * [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock): Operated by AWS, inside the AWS security boundary.
   * [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws): Operated by Anthropic and billed through AWS Marketplace.
@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 8, 2026: [Centralized Management](https://platform.claude.com/docs/en/release-notes/overview#centralized-management) — Centralized Management is out of beta.
+  * December 8, 2026: [Compliance API sign-in and security setting activities for each organization](https://platform.claude.com/docs/en/release-notes/overview#compliance-organization-activity-copies) — Compliance API keys restricted to one organization can read more of the Activity Feed.
+  * December 8, 2026: [Workload authorization grants in Claude Managed Agents](https://platform.claude.com/docs/en/release-notes/overview#managed-agents-workload-authorization-grants) — We’ve launched workload authorization grants in beta for Claude Managed Agents on the Claude API, as part of agent identity.
   * December 4, 2026: [File checks for Inference hooks](https://platform.claude.com/docs/en/release-notes/overview#inference-hooks-file-checks) — File checks for Inference hooks are in beta for Claude Enterprise organizations.
   * December 3, 2026: [Terraform provider](https://platform.claude.com/docs/en/release-notes/overview#terraform-provider) — We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.
-  * December 1, 2026: [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/release-notes/overview#claude-managed-agents-for-amazon-bedrock) — We’ve launched Claude Managed Agents in beta on Amazon Bedrock.
-  * November 30, 2026: [The new projects experience in the Claude Enterprise Analytics API](https://platform.claude.com/docs/en/release-notes/overview#analytics-api-new-projects-experience) — The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at GET /v1/organizations/analytics/projects.
-  * November 30, 2026: [Claude Sonnet 4.5 retirement](https://platform.claude.com/docs/en/release-notes/overview#claude-sonnet-4-5-retirement) — We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

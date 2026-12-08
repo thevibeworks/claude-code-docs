@@ -6,6 +6,71 @@
 
 > Release notes for Claude Desktop
 
+**Coming soon: Code Mode on third-party installs that you manage**
+
+2026-12-08
+
+From the next release, people can also turn on the experimental [Code Mode](https://code.claude.com/docs/en/code-mode) where you configure Claude Desktop by a device profile, a policy or a configuration server. This applies if `coworkEgressAllowedHosts` is `*` and you don't limit folders or built-in tools. It covers SSH hosts too. To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) before your computers update.
+
+**v18.57950.1**
+
+2026-12-08
+
+Bundled Claude Code version: 2.1.337.
+
+For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+These notes also cover 18.57950.0, which some computers got first, with the same Claude Code and SSH helper versions.
+
+**General**
+
+* Added a notification one minute before the app restarts itself to install an overdue update.
+* Fixed apps crashing or losing saved data when Claude read their SQLite database in Cowork.
+* Fixed Claude emptying an attached file in Cowork when it copied the file back into a connected folder.
+* Fixed Claude sometimes overwriting an edit that you made to a file in your folder after Claude had read or saved the file.
+* Fixed Claude Setup on Windows deleting Cowork tasks and settings when it replaced an installed Claude with the version that needs no administrator rights.
+* Fixed many more cases of clicks and key presses being ignored just after a button, menu, dialog or approval card appeared, moved or changed.
+* Fixed many cases of typed words or messages being lost, or Send being ignored, while a chat or Cowork task was loading or a file was still attaching.
+* Fixed commands in Cowork failing for good once the workspace's disk was full. To free space, use Help > Troubleshooting > Free Up Cowork Disk Space, which can now also delete old sessions' working files.
+* Fixed many cases of Claude on Windows opening signed out when you reopened it right after closing it.
+
+**Code**
+
+* Changed plugins in Code sessions: where your organization turns off local MCP servers, most plugins' local servers don't start, and the session says so. Before you update, change any hook that checks actions through such a server.
+* Changed what SSH hosts need: Claude Code 2.1.337 and the SSH helper version that begins with b64ef881a84f. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
+* Changed Discard, when you switch branches, to move new files to the Trash instead of deleting them.
+* Fixed Allow doing nothing on long permission requests until you had scrolled to the end.
+* Fixed archiving or deleting a worktree session deleting a separate repository inside the worktree, and the automatic cleanup of unused worktrees deleting new files.
+* Fixed deleting a session, or Discard, Stash and Commit as WIP, deleting the files of a disk, bucket or server folder mounted inside the session's or project's folder on macOS and Linux.
+* Fixed Claude Code updates deleting other folders in the app's `claude-code` data folder, including conversations kept there.
+
+**3P**
+
+* Added `autoUpdaterIdleRestartHours`: how many hours a Claude window in front can hold back a downloaded update on an idle device. Claude shows a notification one minute before it restarts. If the key is unset, the hold lasts until the update force-installs.
+* Added `liveArtifactsEnabled`. Set it to `false` to turn off live artifacts, the interactive pages that Claude saves on people's computers. Existing ones then show only as a saved picture. If the key is unset, live artifacts are on.
+* Added `usageTags` (beta): tags, such as client, that people fill in on Cowork projects. Your telemetry collector receives each project's tags with its usage, so you can see what a project costs.
+* Added `projectCoordinatorEnabled`, off by default. Set it to `true` to give Cowork projects a main chat: people ask for what they need, and Claude starts threads that work at the same time and reports back. With it off, main chats from 18.57950.0 can still be read, but take no new messages.
+* Added Code Mode (experimental) to local Code sessions and Linux and Mac SSH hosts on Bedrock, Vertex AI or Foundry, for people who turn it on in `settings.json`. Installs configured by a device profile or a server don't get it. To keep it off elsewhere, add `REPL` to `disabledBuiltinTools`.
+* Added support for `WorktreeCreate` hooks on Linux SSH hosts: with Worktree on, a new session works in the hook's folder. It's on for Bedrock, Vertex AI, Foundry and most gateways without the Admin Console, so check your hosts' hooks. To turn it off, add `EnterWorktree` to `disabledBuiltinTools`.
+* (breaking) Changed Auto mode in Code where Anthropic has ended its built-in check: if `inferenceGatewayAutoModeServerChecks` is `false` or the provider's check can't pass your gateway, Code asks people to approve risky actions or refuses them. To avoid this, let it pass, then remove the `false`.
+* Changed tool search to be on by default on most gateways: Claude loads connector tools only when it needs them. If your gateway refuses the new beta value with an error other than 400 or 422, requests fail. Set `toolSearchEnabled` to `false` to keep it off.
+* Changed the import prompt to show by default where `claudeAiImport.enabled` is on and Claude finds earlier sessions on the device. To keep it off, set `claudeAiImport.bannerBehavior` to `off`.
+* Changed `toolPolicy` in `managedMcpServers`: in Chat and Cowork, a tool set to `allow` by its exact name no longer asks at every call when a wildcard, such as `"*"`, is set to `ask`. In Code, Claude Code's usual approval still applies.
+* Changed `toolPolicy` for the built-in Microsoft 365 connector: an `allow` naming a tool that sends mail, changes events or posts in Teams counts if set by device management or the Admin Console. Chat and Cowork on people's computers then don't ask, even if set earlier. To keep approval, use `ask`.
+* Changed `allowedPluginMarketplaces`: a marketplace in a private repository that has a credential and installs automatically no longer needs a commit SHA, and follows the newest version. Such entries that you had already marked automatic start to install after the update.
+* Changed automatic marketplaces in `allowedPluginMarketplaces` to also install plugins that they list from other repositories on github.com, gitlab.com, bitbucket.org or the marketplace's own host. For pinned and `url` marketplaces, this covers only plugins with a full commit SHA in `sha`.
+* Changed the Setup window's firewall allowlist for the built-in Microsoft 365 connector to include `*.svc.ms` and your cloud's SharePoint domains, where file content comes from. Export the list again and add the new rows to your firewall or proxy.
+* Changed scheduled Cowork tasks so that a permission request with no answer is declined after two hours. Claude then finishes the task without that step and without later steps that need your approval. Before, the task waited until you answered.
+* Changed the default model with a Claude API key or Console sign-in to match Claude Code in the terminal, instead of the newest model. A model you picked and an administrator's model list are unchanged.
+* Changed Customize to one Plugins page that lists plugins, connectors and skills together.
+* Deprecated `coworkTabEnabled`, `chatTabEnabled` and `chatAdvancedFileAnalysisEnabled`: the app stops reading them at 12:00 PM PT on December 17, 2026. Where they keep both Chat and Cowork off, both turn on then, or when you remove the settings, unless `desktopHome` is `off`.
+* Fixed the exported Group Policy template starting each session retention period at 1 day, which deleted people's idle sessions when an administrator enabled the policy without changing the number. Policies that you have already set keep their number, so check them.
+* Fixed the app on Windows opening claude.ai instead of your provider when PowerShell had written the saved configuration file.
+* Fixed Cowork's workspace failing to start when the app can't download the workspace's copy of Claude Code. Shell commands and file previews work, and plugin commands fail until a download succeeds.
+* Fixed chats in a project failing to save to memory when `allowedWorkspaceFolders` covers the whole home folder. Claude can now save notes in these chats, unless Claude Code's `allowManagedPermissionRulesOnly` is on.
+* Fixed the built-in GitHub connector asking people to sign in again every eight hours when the organization's GitHub app issues tokens that expire. People who are signed in now sign in once more after the update.
+* Fixed skill folders that were renamed, copied or added by hand being deleted at the next sync. They now go to the Trash.
+
 **v18.35363.2**
 
 2026-12-04
@@ -790,7 +855,7 @@ Bundled Claude Code version: 2.1.317.
 * Changed Chat and Cowork on macOS and Linux to ignore cross-certificates between old and renewed private root CAs. If a gateway's or proxy's issuing CA names one by serial number, requests can fail with a certificate error. Put both roots and that CA in the certificate store, then restart Claude.
 * Changed Cowork and Chat so the line that shows what Claude is doing reads "Needs your input" while a task waits for you, and "Nothing new from Claude for 2 minutes", counting up, once Claude has sent nothing for two minutes while no tool is running.
 * Changed Cowork and Chat to stay at your sent message while a long reply appears. To follow the reply, scroll to the end or press the round button above the message box.
-* Changed downloaded updates on macOS and Windows to install sooner: Claude restarts by itself after ten minutes with no Claude window in use and no task running. `disableAutoUpdates` still turns updates off.
+* Changed downloaded updates on macOS and Windows to install sooner: Claude restarts by itself after ten minutes with no Claude window in use and no task running. `disableAutoUpdates` stops new downloads, but an update that is already downloaded still installs.
 * Changed HTML previews in SSH and WSL sessions to run the page's inline scripts. To keep them off, set `disableBrowserExternalNavigation` in Claude Code's managed settings (it also limits the Browser pane to localhost). In a new file, add `parentSettingsBehavior: "merge"` to keep Desktop's policy.
 * Changed local Code sessions on macOS and Linux: where an organization's configuration sets `allowedWorkspaceFolders`, or leaves `coworkEgressAllowedHosts` unset or without `*`, Claude can still read Terminal panel tabs but no longer opens or types in them. Your own use of the panel is unchanged.
 * Changed profiles exported from Setup with Deployment mode set to Third-party only to also set `disableDeploymentModeChooser`, so that earlier versions hide Claude.ai sign-in too.
@@ -847,7 +912,7 @@ Bundled Claude Code version: 2.1.317.
 
 **3P**
 
-* Added `deploymentMode` (not read from a bootstrap server): the app runs only on your third-party setup (`3p`), only signed in to Claude.ai (`1p`), or as each person chooses (`any`). Older versions read only `disableDeploymentModeChooser`, which Setup no longer offers: for `3p`, set it to `true` too.
+* Added `deploymentMode` (not read from a bootstrap server): the app runs only on your third-party setup (`3p`), only signed in to Claude.ai (`1p`), or as each person chooses (`any`). `3p` needs your provider or `bootstrapUrl` in the same profile, or Claude.ai's sign-in opens. Older versions read only `disableDeploymentModeChooser`, which Setup no longer offers: for `3p`, set it to `true` too.
 * Added `inferenceGatewayAutoModeServerChecks`, a temporary setting, off unless you turn it on, that has the provider behind your gateway check risky Auto mode actions by sending it session details such as folder paths and a user name.
 * Added `platformOverrides` to `sessionStatusLine`, to run a different status line program on Windows, macOS or Linux. An older version rejects the whole setting when this is present and shows no status line, so add it only after all devices are updated.
 * Added a warning to the app's log and diagnostic report when a Claude Console sign-in's organization is missing from a device profile's `forceLoginOrgUUID` list. A coming release will allow only listed organizations, so add your Console organization's ID to the list now.
@@ -863,8 +928,8 @@ Bundled Claude Code version: 2.1.317.
 * Changed SSH from Windows over OpenSSH: each connection signs in at least twice and keeps the sign-ins open, so a per-user login limit must leave room and a one-time code or push is asked at each. The sign-in dialog offers Remember password, and the SSH sessions docs page says how to turn it off.
 * Changed the Code tab on devices whose only configuration is a local file, even one copied by a script: with `coworkEgressAllowedHosts` unset and `blockReadsOutsideWorkingDirectories` off, shell commands can reach the network. An empty list still blocks them where Claude Code's sandbox runs.
 * Changed which program opens SSH connections from Windows over OpenSSH, now the default: `ssh.exe`, not `Claude.exe`. Where a firewall or endpoint rule allows SSH by program, allow `ssh.exe` too. If it starts but can't reach the network, the connection fails and the built-in library does not step in.
-* Deprecated `coworkTabEnabled`, `chatTabEnabled` and `chatAdvancedFileAnalysisEnabled`: `desktopHome` replaces them. Remove them before 12:00 PM PT on December 17, 2026. Users see a warning from November 17 while one is still set.
-* Deprecated `sessionRetentionHold` (Suspend session deletion): ignored from 12:00 PM PT on December 17, 2026, when retention periods permanently delete idle sessions it kept. To keep them, first set all three periods to 3650 days where they are set. Once devices have the new periods, remove the key.
+* Deprecated `coworkTabEnabled`, `chatTabEnabled` and `chatAdvancedFileAnalysisEnabled`: `desktopHome` replaces them, and the app stops reading them at 12:00 PM PT on December 17, 2026. Where they keep both Chat and Cowork off, removing them turns both on unless `desktopHome` is `off`.
+* Deprecated `sessionRetentionHold` (Suspend session deletion): ignored from 12:00 PM PT on December 17, 2026, when retention periods permanently delete idle sessions it kept. To keep them, first set all three periods to 3650 days where they are set, and in each per-group policy that sets one of them. Once devices have the new periods, remove the key.
 * Removed the Chat and Cowork switch from a project's page under Unified Claude. A message sent there now starts a Cowork task, or a chat on a computer that can't run Cowork.
 * Removed the Send to Anthropic button from the diagnostic report. To share a report, export it to a file from Help > Troubleshooting > Generate Diagnostic Report.
 * Updated the app to the new Claude look: new colors, icons and type. In Cowork and Chat, Claude's steps and progress notes now sit behind one status row, which opens with a click.

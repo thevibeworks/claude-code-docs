@@ -214,7 +214,7 @@ Don't put API keys, passwords, or other credentials in a script or anywhere else
 
 ## Package your skill
 
-You upload a skill to Claude as a ZIP file. The ZIP must contain the skill directory itself as its top level, because Claude looks for `<skill-name>/SKILL.md` inside the archive; a `SKILL.md` sitting at the root of the ZIP isn't recognized as a skill. The packaged file looks like this:
+You [upload a skill](#upload-the-skill) to Claude as a ZIP file. Put the skill directory itself at the top level of the ZIP, so the packaged file looks like this:
 
 ```
 my-skill.zip
@@ -239,19 +239,19 @@ If you use another tool to create the ZIP, compress the skill folder itself rath
 
 **3. Confirm the structure**
 
-List the archive and check that every entry starts with `my-skill/`:
+List the archive to see how it's laid out:
 
 ```bash theme={null}
 unzip -l my-skill.zip
 ```
 
-If `SKILL.md` appears without the `my-skill/` prefix, you zipped the contents instead of the folder; zip again from the parent folder.
+If `SKILL.md` appears without the `my-skill/` prefix, you zipped the contents instead of the folder. To put the folder at the top level, zip again from the parent folder.
 
 To check the skill's contents rather than the archive shape, [validate it before uploading](#before-uploading) with `skills-ref validate` or `claude plugin validate`, or ask Claude to review the folder against the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Test your skill
 
-Test the skill's files before you upload it, try it in Claude Code if you have it, confirm that Claude loads it after you upload, and then measure whether it improves Claude's output.
+Test the skill's files before you upload it, try it in Claude Code if you have it, upload it, confirm that Claude loads it, and then measure whether it improves Claude's output.
 
 ### Before uploading
 
@@ -285,13 +285,40 @@ If the skill is inside a plugin folder, running `claude plugin validate ./my-plu
 
 If you use [Claude Code](https://code.claude.com/docs/en/overview), you can try the skill from your terminal without uploading it. Copy the skill folder into `~/.claude/skills/`, so the file sits at `~/.claude/skills/my-skill/SKILL.md`, then start `claude` in any project. Describe a task the skill's `description` covers and check that Claude uses it, or type `/my-skill` to run it directly. If Claude doesn't pick the skill up on its own, revise the description. [Extend Claude with skills](https://code.claude.com/docs/en/skills) covers the other places Claude Code loads skills from, including a project's `.claude/skills/` folder and plugins.
 
+### Upload the skill
+
+You can upload a skill to your own account in [claude.ai](https://claude.ai) or the [desktop app](https://claude.com/download). On [Team and Enterprise plans](https://claude.com/pricing), you need [skills turned on](https://claude.com/docs/skills/overview.md), and these settings must allow uploads:
+
+* **The User-created skills or Members can create plugins toggle**: it must be on for the organization. To find the toggle, see [Control what members add themselves](https://claude.com/docs/plugins/admin.md#control-what-members-add-themselves)
+* **Your custom role, on Enterprise**: if you have [custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans), at least one of them must include **Create skills**
+
+If either one stops you, the upload choice is missing. Ask an Owner to change the setting.
+
+To upload a skill, follow these steps:
+
+**1. Open your skills**
+
+In claude.ai, go to [your skills](https://claude.ai/customize/skills/yours). In the desktop app, select [**Customize**](https://claude.ai/customize) in the sidebar, then **Skills**, or select **Plugins** if the sidebar shows that instead.
+
+**2. Choose to upload**
+
+Select **Add**, then **Upload skill**. If the menu doesn't show **Upload skill**, select **Upload plugin**.
+
+**3. Add the file**
+
+Drop in your ZIP file or browse for it. You can also add a `.skill` file, or a single `.md` file whose frontmatter has the `name` and `description` fields. On the **Plugins** page, **Upload skill** starts the upload as soon as you add the file.
+
+**4. Finish the upload**
+
+If the page shows an **Upload** button, select it. The skill is then listed with your skills.
+
 ### After uploading
 
 After you upload, confirm that Claude loads the skill when it should:
 
 **1. Turn the skill on**
 
-In claude.ai, go to [your skills](https://claude.ai/customize/skills/yours). In the desktop app, select **Customize** in the sidebar, then **Skills**, or select **Plugins** if the sidebar shows that instead. Then turn the skill on.
+In claude.ai, go to [your skills](https://claude.ai/customize/skills/yours). In the desktop app, select [**Customize**](https://claude.ai/customize) in the sidebar, then **Skills**, or select **Plugins** if the sidebar shows that instead. Then turn the skill on.
 
 **2. Try prompts that should trigger it**
 
@@ -317,7 +344,7 @@ If the skill is part of a plugin, you can also test the whole plugin from the Cl
 Follow these practices when you write a skill:
 
 * **Keep it focused**: create separate skills for different workflows. Several focused skills combine better than one large skill, and Claude can use more than one in a conversation
-* **Write a specific description**: say when the skill applies and include the words a request for that task would use. The description is the only part Claude reads before deciding to load the skill
+* **Write a specific description**: say when the skill applies and include the words a request for that task would use. Claude reads the description before deciding to load the skill
 * **Start with instructions**: begin with Markdown instructions and add scripts only when a step needs code
 * **Show the output you expect**: include example inputs and outputs so Claude can match them
 * **Test after each change**: run the skill on a real request after each significant edit, as [Test your skill](#test-your-skill) describes

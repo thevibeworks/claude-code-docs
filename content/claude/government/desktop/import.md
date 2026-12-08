@@ -8,7 +8,7 @@
 
 > **Who this is for:** Anyone who used Claude for Government Web (the web app) and now uses Claude Desktop connected to Claude for Government, and anyone [moving Claude Desktop to another computer](#move-your-data-to-another-computer).
 
-The import copies your conversations, their attached files, and the projects you created, with their instructions and the files you added to them.
+The import copies your conversations, their attached files, and the projects you created, with their instructions and the files you added to them. Files that other people added to your projects stay behind, and so do files you added to someone else's project.
 
 ## Before you begin
 
@@ -41,7 +41,7 @@ Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated
 * **Claude Desktop is up to date.** Update Claude Desktop to 4.29.0 or later and restart it, or ask your IT administrator to update it.
 * **You had an account on the web app.** Its work email address must match the one on your account in Claude Desktop.
 
-> **For administrators:** Anthropic enables the import for each organization. If a member's **Import & export** page says import is not enabled and their app is up to date, contact your Anthropic representative. The import needs Claude Desktop to download a component, so on a network that blocks `downloads.claude.ai`, deploy the offline installer described under [Installer and packaging](https://claude.com/docs/government/deploy-desktop/windows-checklist.md#installer-and-packaging) in the Windows fleet checklist.
+> **For administrators:** If a member's **Import & export** page says import is not enabled and their app is up to date, contact your Anthropic representative. The import needs Claude Desktop to download a component, so on a network that blocks `downloads.claude.ai`, deploy the offline installer described under [Installer and packaging](https://claude.com/docs/government/deploy-desktop/windows-checklist.md#installer-and-packaging) in the Windows fleet checklist.
 
 ## Run the import
 

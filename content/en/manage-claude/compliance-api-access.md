@@ -9,10 +9,10 @@ description: Enable the Compliance API for your organization, then create a Comp
 </Note>
 
 <Check>
-  **Required role:** organization admin (Claude Console), or primary owner or organization owner (claude.ai).
+  **Required role:** organization admin (Claude Console), or primary owner or organization owner (claude.ai), or parent organization owner (admin.claude.com).
 </Check>
 
-The Compliance API uses two key types, and which one you create depends on which Claude product your organization uses. Primary owners and organization owners create Compliance Access Keys in claude.ai; these keys unlock the full Compliance API, apart from parts of the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). A primary owner’s key can cover every organization under the parent organization; an organization owner’s key covers their own organization only. Organization admins create Admin API keys in Claude Console; these keys unlock the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) only. The exception is the Safety Cases API: an Admin API key that you create while that API is available to your organization also reaches it. Through that API, the key can read flagged messages and respond to Safety Cases.
+The Compliance API uses two key types, and which one you create depends on which Claude product your organization uses. Primary owners and organization owners create Compliance Access Keys in claude.ai; these keys unlock the full Compliance API, apart from parts of the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). A new key covers one organization, unless it’s created at admin.claude.com. Organization admins create Admin API keys in Claude Console; these keys unlock the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) only. The exception is the Safety Cases API: an Admin API key that you create while that API is available to your organization also reaches it. Through that API, the key can read flagged messages and respond to Safety Cases.
 
 ## Which key do you need?
 
@@ -40,14 +40,14 @@ Setup starts with enabling the Compliance API. What comes next depends on your o
 Accepting the EFS and Enterprise Data Controls terms turns on the Compliance API for your organization.
 
 <Warning>
-  A Compliance Access Key with `read:compliance_user_data` can read every chat, file, project, and session transcript in every linked organization, including content the primary owner has not seen. A key with `delete:compliance_user_data` can permanently delete chats, files, projects, and code artifacts. Treat Compliance Access Keys like production database credentials: store them in a secrets manager, never in source control or SIEM forwarder configuration. Treat Admin API keys the same way: one that you create while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization can read the prompts and responses of flagged messages.
+  A Compliance Access Key with `read:compliance_user_data` can read every chat, file, project, and session transcript in every organization that the key covers, including content the primary owner has not seen. A key with `delete:compliance_user_data` can permanently delete chats, files, projects, and code artifacts. Treat Compliance Access Keys like production database credentials: store them in a secrets manager, never in source control or SIEM forwarder configuration. Treat Admin API keys the same way: one that you create while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization can read the prompts and responses of flagged messages.
 </Warning>
 
 <Steps>
   <Step title="Enable the Compliance API">
     Where you enable the Compliance API depends on how your organization is set up:
 
-    * **Claude Enterprise organizations:** The primary owner enables the Compliance API at [claude.ai > Organization settings > API](https://claude.ai/admin-settings/api-access). Enablement occurs at the parent organization level and cascades to every linked organization, both claude.ai and Claude Console.
+    * **Claude Enterprise organizations:** The primary owner enables the Compliance API at [claude.ai > Organization settings > API](https://claude.ai/admin-settings/api-access). If your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), a parent organization owner enables it on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys) instead. Enablement occurs at the parent organization level and cascades to every linked organization, both claude.ai and Claude Console.
     * **Standalone Claude Console organizations:** An organization admin turns on the **Compliance API** toggle on the [Compliance](https://platform.claude.com/data-controls/compliance) page (`platform.claude.com/data-controls/compliance`) in the Claude Console. Enablement is self-service for eligible organizations, and the change takes effect immediately. If the page shows a page-not-found error, or doesn’t show the **Compliance API** section, three causes are possible. You might not have the admin role. Your organization might be linked to a parent organization. Or your organization might not be eligible for self-service enablement. For a linked organization, the Compliance API is enabled from the parent organization instead. Contact your account team or [Anthropic support](https://support.claude.com) if you are not sure which cause applies.
     * **Claude Console organizations linked to a parent organization:** There is nothing to turn on in Claude Console. Ask whoever manages your parent organization to enable the Compliance API, or contact your account team.
     * **Claude Platform on AWS organizations:** With the Admin role, [open the Claude Console](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#using-the-claude-console). Then, turn on the **Compliance API** toggle on the [Compliance](https://platform.claude.com/data-controls/compliance) page. You can also call [Update Compliance Settings](https://platform.claude.com/docs/en/api/organization/compliance_settings/update) with AWS credentials. Either way, your IAM principal needs the `UpdateComplianceSettings` action on `Resource: "*"`.
@@ -67,12 +67,12 @@ Accepting the EFS and Enterprise Data Controls terms turns on the Compliance API
   <Step title="Decide the key’s scope">
     A key’s access is set when it is created. Decide which organizations the key covers:
 
-    * A key for the **parent organization** can access every organization under the parent organization.
+    * A key for the **parent organization** can access every organization under the parent organization. To create one, follow [Keys under Centralized Management](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management) instead of the next steps.
     * A key for a **single organization** can access that organization only.
   </Step>
 
   <Step title="Sign in with the matching role">
-    Sign in to claude.ai. The organization’s primary owner can create a key with either scope. An organization owner can create a key restricted to their own organization only.
+    Sign in to claude.ai. The organization’s primary owner or an organization owner can create the key.
 
     If the **API** page in the next step is not visible, or compliance scopes are unavailable when you create a key, two causes are possible. Either your role cannot create Compliance Access Keys, or the Compliance API has not been enabled for your organization (return to the first step).
   </Step>
@@ -158,7 +158,7 @@ Deleting a key takes effect on the next request: there is no grace period. Compl
 
 To rotate a key without an outage:
 
-1. Create a new key with the same scopes. A new Admin API key also gets the Safety Cases API’s scopes while that API is available to your organization.
+1. Create a new key with the same scopes. To replace a key that reads other organizations too, see [Keys under Centralized Management](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management). A new Admin API key also gets the Safety Cases API’s scopes while that API is available to your organization.
 2. Update your integration to use the new key.
 3. Verify the integration succeeds with the new key.
 4. Delete the old key.

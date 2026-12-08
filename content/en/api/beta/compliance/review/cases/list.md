@@ -297,7 +297,7 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `type: string`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `organization_id: string`
 

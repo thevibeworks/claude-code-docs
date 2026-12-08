@@ -4,20 +4,21 @@ This article explains how large the context window is on paid Claude plans (Pro,
 
 ## Chatting with Claude
 
-| **Model**         | **Context window** |
-| ----------------- | ------------------ |
-| Claude Fable 5.2  | 1M tokens          |
-| Claude Fable 5.1  | 1M tokens          |
-| Claude Fable 5    | 500K tokens        |
-| Claude Opus 5.5   | 1M tokens          |
-| Claude Opus 5     | 1M tokens          |
-| Claude Opus 4.8   | 500K tokens        |
-| Claude Opus 4.7   | 500K tokens        |
-| Claude Opus 4.6   | 500K tokens        |
-| Claude Sonnet 5.5 | 1M tokens          |
-| Claude Sonnet 5   | 1M tokens          |
-| Claude Sonnet 4.6 | 500K tokens        |
-| Claude Haiku 5.5  | 1M tokens          |
+| **Model**         | **Context window**                                                   |
+| ----------------- | -------------------------------------------------------------------- |
+| Claude Fable 5.2  | 1M tokens                                                            |
+| Claude Fable 5.1  | 1M tokens                                                            |
+| Claude Fable 5    | 500K tokens                                                          |
+| Claude Opus 5.5   | 1M tokens                                                            |
+| Claude Opus 5     | 1M tokens                                                            |
+| Claude Opus 4.8   | 500K tokens                                                          |
+| Claude Opus 4.7   | 500K tokens                                                          |
+| Claude Opus 4.6   | 500K tokens                                                          |
+| Claude Sonnet 5.5 | 1M tokens                                                            |
+| Claude Sonnet 5   | 1M tokens                                                            |
+| Claude Sonnet 4.6 | 500K tokens
+**Note:** Available on Team and Enterprise plans only. |
+| Claude Haiku 5.5  | 1M tokens                                                            |
 
 Outside of these models, Claude’s context window size is 200K, meaning it can ingest 200K+ tokens (about 500 pages of text or more) when using a paid Claude plan to chat with Claude.
 
@@ -52,7 +53,8 @@ Outside of these models, Claude’s context window size is 200K, meaning it can 
 | Claude Opus 4.6   | 200K tokens                                                                            |
 | Claude Sonnet 5.5 | 1M tokens                                                                              |
 | Claude Sonnet 5   | 1M tokens<br>**Note:** Sonnet 5 automatically compacts the conversation at 500K tokens |
-| Claude Sonnet 4.6 | 200K tokens                                                                            |
+| Claude Sonnet 4.6 | 200K tokens
+**Note:** Available on Team and Enterprise plans only.                   |
 | Claude Haiku 5.5  | 500K tokens                                                                            |
 | Haiku 4.5         | 200K tokens                                                                            |
 

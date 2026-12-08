@@ -68,7 +68,16 @@ To turn on automatic sync later, open the marketplace from [**Marketplaces**](ht
 
 ### Sync a GitLab-hosted marketplace
 
-Syncing a marketplace from GitLab needs a GitLab configuration for the host first, which holds the access token that organization sync reads the repository with. To sync a marketplace from gitlab.com or a self-managed GitLab instance:
+Syncing a marketplace from GitLab needs a GitLab configuration for the host first, which holds the access token that organization sync reads the repository with.
+
+Before you add the configuration, create the access token in GitLab. A personal, group, or project access token works if it can read the marketplace project and any plugin source projects on the same host. Give it the permissions for what you want Claude to do:
+
+* **Sync the marketplace**: the `read_api` scope on a legacy token, or **Project: Read**, **Branch: Read**, and **Repository: Read** on a fine-grained token, with at least the Reporter role for either
+* **Create the webhook for automatic sync as well**: the `api` scope on a legacy token, or **Webhook: Create and Delete** added to a fine-grained token, with the Maintainer role for either
+
+With a token that can't create webhooks, you can still use automatic sync. It starts after the marketplace's webhook is added in GitLab. For the steps, see [Finish the webhook in GitLab](#finish-the-webhook-in-gitlab).
+
+To sync a marketplace from gitlab.com or a self-managed GitLab instance, follow these steps:
 
 **1. Add a GitLab configuration**
 
@@ -85,9 +94,42 @@ When you add it, enter the project's HTTPS URL, such as `https://gitlab.example.
 
 Organization sync reads the project's default branch. If you turn on **Sync automatically**, only pushes to the default branch start a sync.
 
+#### Finish the webhook in GitLab
+
+If the access token can't create the webhook, Claude shows **Finish webhook setup in GitLab** with a webhook URL and a token to add in your GitLab project under **Settings > Webhooks**.
+
+> [!NOTE]
+>
+> Claude shows the token once. Copy it into GitLab before you close the dialog.
+
+The dialog names the GitLab field the token goes in:
+
+* **Secret token**: paste the token into **Secret token** in GitLab
+* **Signing token**: select **Generate signing token** in GitLab, then replace the generated value with the token from Claude
+
+Turn on **Push events** for the webhook and save it. The marketplace then syncs when someone pushes to the default branch.
+
+If you lose the token, replace the webhook to get a new one. The old token stops working. To replace the webhook, follow these steps:
+
+**1. Open the webhook settings**
+
+Open the marketplace from [**Marketplaces**](https://claude.ai/admin-settings/skills?tab=marketplaces) in **Organization settings** and select **Configure webhook** beside **Sync automatically**.
+
+**2. Remove the webhook**
+
+Select **Remove webhook**. The dialog closes.
+
+**3. Turn the webhook on again**
+
+Select **Configure webhook** again, then **Enable webhook**. The dialog shows a new token.
+
+**4. Replace the webhook in GitLab**
+
+In your GitLab project, go to **Settings > Webhooks**, delete the old webhook, and add a new one with the URL and token from the dialog.
+
 ## Plugin sources that organization sync accepts
 
-The repository you sync is a [plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace): it has a `.claude-plugin/marketplace.json` file that lists your plugins and the location of each one. On a Team or Enterprise plan, organization sync applies these rules to the marketplace repository and to each plugin source the marketplace lists:
+The repository you sync is a [plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace): it has a `.claude-plugin/marketplace.json` file that lists your plugins and the location of each one. On a [Team or Enterprise plan](https://claude.com/pricing), organization sync applies these rules to the marketplace repository and to each plugin source the marketplace lists:
 
 * **Marketplace repository**: on github.com and gitlab.com, the marketplace repository must be private or internal
 * **Plugin source types**: each plugin source must be of type `github`, `url`, or `git-subdir`, or a [relative path](https://code.claude.com/docs/en/plugins/marketplace-reference#relative-path-plugin-source) that starts with `./`. If you list a plugin by bare name under `metadata.pluginRoot`, organization sync rejects it as an unsupported source. Write the path out instead, such as `./plugins/deploy-tools`

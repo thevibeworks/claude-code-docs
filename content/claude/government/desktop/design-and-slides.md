@@ -22,7 +22,7 @@ Start from one of these places:
 
 * **The Artifacts page**: click **Artifacts** in the sidebar. Under **Make something new**, click the **Design** or **Slides** card. A blank design or deck opens beside a message box, where you tell Claude what to make.
 * **The home screen**: in the message box, type `/design` or `/slides`, then what you want, and send the message.
-* **An open chat or task, or a project's page**: in Claude Desktop 7.37095.0 or later, type `/design` or `/slides` in the message box of that chat, task, or page, then what you want, and send the message.
+* **An open chat or task, or a project's page**: in Claude Desktop 7.37095.0 or later, type `/design` or `/slides` in the message box of that chat, task, or page, then what you want, and send the message. To get to a project's page, go to **Projects** and click **Folders and tasks** under the project's card, or the card itself if that link isn't there.
 
 You see the card and the command for each one your administrators turned on.
 

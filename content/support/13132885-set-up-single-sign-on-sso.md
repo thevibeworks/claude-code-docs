@@ -2,6 +2,8 @@
 
 Single sign-on is available for Team plans, Enterprise plans, and Console organizations.
 
+If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
+
 This guide covers the steps to configure SSO for Team and Enterprise plans, and Claude Console organizations.
 
 ## Step 1: Review prerequisites and important considerations
@@ -32,7 +34,7 @@ Please contact your organization's IT Administrator if you do not have permissio
 
 Domain verification proves that you own your company's domain. Once verified, you can configure SSO for accounts with your company's domain.
 
-You can verify multiple domains for a single organization, but all domains must be managed through a single IdP. We don't support verifying domains from separate IdPs within the same organization.
+You can verify multiple domains for a single organization, but all domains must be managed through a single IdP, unless your parent organization is enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization.
 
 **Note:** Verifying your domain by itself will not impact existing users' ability to access our products. End users’ access is only affected once SSO is set up and explicitly enforced.
 

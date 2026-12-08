@@ -1,8 +1,8 @@
 # Set up multiple identity providers and split domains
 
-If your parent organization is enrolled in centralized management, you can connect more than one identity provider and route one domain through several of them. This article explains when to use each option, how to set them up, and what happens when you remove an identity provider.
+If your parent organization is enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization, you can connect more than one identity provider and route one domain through several of them. This article explains when to use each option, how to set them up, and what happens when you remove an identity provider.
 
-Multiple identity providers and split domains are available in beta for parent organizations enrolled in centralized management, on Enterprise plans and Claude Platform. Learn more about **[getting started with centralized management](https://support.claude.com/en/articles/18232924)**.
+Multiple identity providers and split domains are available for parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
 
 ---
 
@@ -12,7 +12,7 @@ You can connect more than one identity provider to the parent organization, each
 
 Each identity provider has at most one directory, which is the users and groups it syncs through SCIM. Users sign in through their email domain’s identity provider, and users who can use more than one choose when they sign in.
 
-Parent owners and admins manage identity providers and domains. Child organization admins keep the group-to-role mappings for their own organization, choose which identity provider each mapping applies to, and see which identity provider each synced group came from.
+Parent Owners and Admins manage identity providers and domains. Child organization admins keep the group-to-role mappings for their own organization, choose which identity provider each mapping applies to, and see which identity provider each synced group came from.
 
 ### When to use multiple identity providers
 
@@ -32,15 +32,17 @@ For example, Northwind Traders, a fictional parent organization, might connect a
 
 3. If you use directory sync, select “Set up directory sync” and connect SCIM in the setup portal.
 
-4. On the **Domains** page, verify the domain if needed, then select the pencil icon in the **SSO sign-in at** column.
+4. If a child organization uses JIT provisioning with group mappings, first map the new identity provider's groups to roles there (step 8). Type each group exactly as the provider sends it. Otherwise, people on the domain are removed from that organization the next time they sign in with SSO, including Owners and Admins. In Claude Platform organizations, their personal API keys are archived and can't be restored. On the **Domains** page, verify the domain if needed, then select the pencil icon in the **SSO sign-in at** column.
 
-5. Clear the identity provider the domain uses now, if any, select the new one, and select “Save”. Sign-in changes for everyone on that domain as soon as you save.
+5. Clear the identity provider the domain uses now, if any, select the new one, and select “Save.” Sign-in changes for everyone on that domain as soon as you save. If you clear an identity provider that has SSO set up, “Sign out everyone at [domain]” appears, already checked. It signs out everyone with an email address on that domain, including you if your address is on it. If you uncheck it, users stay signed in, and deleting the old identity provider later doesn’t sign them out unless it’s the last one with SSO connected.
+
+If your email address is on the domain and the domain requires SSO, test the new identity provider before you sign everyone out. Uncheck “Sign out everyone at [domain]” and save. Stay signed in here, and in a private browser window, sign in to admin.claude.com. If child organizations use JIT provisioning with group mappings, also confirm that you're still a member of each one. This check only works in an organization where you're a member and not the primary owner. If the sign-in fails or you're no longer a member, move the domain back with the box unchecked. Then sign out, and sign in again through the old identity provider to get your membership back. If the test passes and you want to sign everyone out, move the domain back with the box unchecked, then move it to the new identity provider again with the box checked.
 
 6. For each domain, turn on **Require SSO for Claude** and **Require SSO for Console** as needed. A domain that requires SSO but has no identity provider blocks its users from signing in.
 
 7. In each child organization’s admin settings, under **User provisioning**, choose SCIM directory sync or just-in-time (JIT) provisioning, and turn on **Enable group mappings**.
 
-8. Select + on a role, then assign a group and choose its identity provider. Seat-tier mappings, available for Claude Enterprise organizations only, work the same way.
+8. Select + on a role, then assign a group and choose its identity provider. Seat-tier mappings, available for Claude Enterprise organizations only, work the same way. Before you save, map the groups of every identity provider that people still use. People who aren't in a group mapped to a role, other than the primary owner, are removed from the organization: with JIT provisioning at their next SSO sign-in, and with SCIM directory sync in the sync that starts when you save. In Claude Platform organizations, their personal API keys are archived and can't be restored.
 
 ### How identity providers affect users and groups
 
@@ -54,13 +56,15 @@ For example, Northwind Traders, a fictional parent organization, might connect a
 
 ### Remove or turn off an identity provider
 
+When you delete an identity provider that has SSO connected, or turn off or delete its SSO in the setup portal, everyone with an email address on a domain that routes to it is signed out and needs to sign in again. On a split domain, this includes users who sign in through the domain's other identity providers. Users on your other domains stay signed in, unless it was the last identity provider with SSO connected.
+
 When you delete an identity provider:
 
 - Its domain routing and group-to-role mappings are removed, and its directory is disconnected.
 
-- Its domains keep their Require SSO settings, unless it was the last identity provider with SSO connected. Users on a domain that requires SSO and has no other identity provider with SSO set up can’t sign in until you route that domain to another one.
+- Its domains keep their Require SSO settings, unless it was the last identity provider with SSO connected. Users on a domain that requires SSO and has no other identity provider with SSO set up can’t sign in until you route that domain to another one. This includes you, if your email address is on that domain, so route the domain to another identity provider with SSO set up first.
 
-- Users who were members only through its directory are removed at the next sync of a remaining directory.
+- If it had a SCIM directory and another SCIM directory remains, a sync starts right away. In organizations that use SCIM directory sync, the sync removes users that no remaining directory lists. With group mappings on, it also removes users whose groups aren't mapped to roles. Before you delete, check that a remaining directory lists everyone who should stay and, with group mappings on, that its groups are mapped to roles. In Claude Platform organizations, removed users' personal API keys are archived and can't be restored.
 
 When you turn off SSO for an identity provider in the setup portal, Require SSO turns off on the domains that route to it and to no other identity provider with SSO set up. Users on those domains can then sign in without SSO.
 
@@ -98,7 +102,7 @@ Before you start, make sure every organization under the parent uses SCIM direct
 
 3. On the **Domains** page, select the pencil icon in the **SSO sign-in at** column.
 
-4. Select each identity provider the domain should sign in through, clear any it should stop using, and select “Save”.
+4. Select each identity provider the domain should sign in through, clear any it should stop using, and select “Save.” If you clear one that has SSO set up, “Sign out everyone at [domain]” appears, already checked. It also signs out users who sign in through the domain’s other identity providers.
 
 5. Map its groups to roles in each child organization, using steps 7 and 8 of **Set up an identity provider**.
 

@@ -430,11 +430,6 @@ type Model =
   | "claude-haiku-4-5"
   | "claude-haiku-4-5-20251001"
   /**
-   * New class of intelligence, strongest in coding and cybersecurity
-   * @deprecated Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-   */
-  | "claude-mythos-preview"
-  /**
    * Powerful intelligence for long-running agents and coding
    * @deprecated Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
    */
@@ -679,7 +674,7 @@ interface BetaRedactedThinkingBlockParam {
 interface BetaToolUseBlockParam {
   type: "tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string; // minLength: 1, maxLength: 200
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null;
@@ -702,7 +697,7 @@ interface BetaToolResultBlockParam {
 interface BetaServerToolUseBlockParam {
   type: "server_tool_use";
   id: string; // pattern: ^srvtoolu_[a-zA-Z0-9_]+$
-  input: Record<string, unknown>;
+  input: unknown;
   /** - `"advisor"`: beta header: advisor-tool-2026-03-01 */
   name: "advisor" | "web_search" | "web_fetch" | "code_execution" | "bash_code_execution" | "text_editor_code_execution" | "tool_search_tool_regex" | "tool_search_tool_bm25";
   /** Create a cache control breakpoint at this content block. */
@@ -771,7 +766,7 @@ interface BetaToolSearchToolResultBlockParam {
 interface BetaMCPToolUseBlockParam {
   type: "mcp_tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string;
   /** The name of the MCP server */
   server_name: string;

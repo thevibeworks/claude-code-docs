@@ -73,6 +73,8 @@ Designs and decks can use a design system, so new work picks up your colors, fon
 
 Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
 
+On Pro, Max, and Ultra plans, this includes interactive animations (beta) that Claude shows in your chats. Learn more about **[interactive animations](https://support.claude.com/en/articles/18938497)**.
+
 ## Work with artifacts
 
 An artifact opens in its own window beside your conversation. Artifacts made from a template open on a canvas or page you can work in directly.

@@ -30,7 +30,7 @@ The **Auto mode on for new sessions** toggle also turns auto mode on and off in 
 Auto mode in Claude Science is available only when all of these requirements are met:
 
 * **Sandbox**: the [sandbox](https://claude.com/docs/claude-science/core-concepts.md#sandbox) is on. With the sandbox off, auto mode approves nothing.
-* **Organization**: on Team and Enterprise plans, your organization's admin allows it (see [Auto mode in Admin controls](https://claude.com/docs/claude-science/admin-controls.md#auto-mode)). If your role is set to **Custom**, one of your custom roles must also include it.
+* **Organization**: on Team and Enterprise plans, your organization's admin allows it (see [Auto mode in Admin controls](https://claude.com/docs/claude-science/admin-controls.md#auto-mode)). If your role is set to **Custom**, ask your admin whether auto mode is limited by role.
 * **Availability**: Anthropic has made auto mode available to you in Claude Science.
 
 If the toggle is missing or grayed out, one of these requirements is unmet.
