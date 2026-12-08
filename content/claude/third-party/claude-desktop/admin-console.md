@@ -488,12 +488,12 @@ Claude Desktop 5.11492.0 or later migrates these items in the background. [Earli
 
 With Claude Desktop 5.11492.0 or later, users set up these items again. [Earlier releases leave out more](#devices-that-migrated-on-an-earlier-release):
 
-* **Project links**: add them again on each project's page
+* **Project links**: add them again on each [project's page](https://claude.com/docs/third-party/claude-desktop/import.md#open-the-page-of-a-project)
 * **Design systems that users added on the computer**: [add them again](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#add-a-design-system-on-one-computer)
 * **Project folders in Chat**: Claude can't read a migrated project's folder in Chat until the user [adds the folder to the project again](https://claude.com/docs/third-party/claude-desktop/import.md#make-an-imported-project-folder-readable-in-chat)
 * **Model of scheduled tasks, and the permission mode of some**: each task arrives with **Default model**. A task that ran on **Auto** or in bypass permissions mode arrives on **Auto** if its tab offers that mode when the device migrates. Cowork offers it only if [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `true`. Code offers it unless `autoModeEnabled` is `false` or a managed Claude Code setting turns Auto mode off. Any other task arrives without its permission mode. Until the user sets the mode again, a run that needs an approval waits for them.
 * **Sidebar pins of sessions and scheduled tasks**: pin them again
-* **Optional organization plugins that the migration skipped**: install them again from **Customize > Plugins > Discover**
+* **Optional organization plugins that the migration skipped**: install them again from **Plugins > Discover** in Claude Desktop
 * **Plugins from marketplaces the user added**: add the marketplace and install the plugins again
 * **One-time scheduled tasks that the migration skipped**: create them again
 * **App preferences**: set the model, per-tool permissions, and notifications again
@@ -681,6 +681,6 @@ A write goes through the same server checks as a save in the admin console, but 
 ## Limitations
 
 * The [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md) is not available as the inference provider with the admin console.
-* If a device can't reach `api.anthropic.com` at launch, the app opens with a **Can’t reach api.anthropic.com** warning and can't connect to your inference provider until it downloads the configuration. It keeps retrying in the background and loads the configuration when a retry succeeds, without a relaunch. Quitting and reopening the app retries immediately. An app that is already running keeps working if the connection to Anthropic drops. When a proxy or web filter answers in place of `api.anthropic.com`, for example with a 403 block page, the warning's title is **Configuration sync issue**.
+* If a device can't reach `api.anthropic.com` at launch, the app opens with a **Can’t reach api.anthropic.com** warning and can't connect to your inference provider until it downloads the configuration. It keeps retrying in the background and loads the configuration when a retry succeeds, without a relaunch. Quitting and reopening the app retries immediately. An app that is already running keeps working if the connection to Anthropic drops. When a proxy or web filter answers in place of `api.anthropic.com`, for example with a 403 block page, the warning's title is **Couldn’t load your organization’s configuration**.
 * Bootstrap keys and settings that only make sense on the device, such as disabling claude.ai sign-in, are not available in the console.
 * The console can't hold [`modelCatalogEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogenabled), [`modelCatalogUrl`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogurl), [`deploymentDisplaySubtitle`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentdisplaysubtitle), or [`deploymentLogo`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentlogo). An app managed from the console never fetches the model catalog, so it doesn't need the two catalog keys.

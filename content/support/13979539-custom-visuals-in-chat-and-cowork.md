@@ -46,6 +46,8 @@ This is the main practical difference from artifacts: artifacts are persistent a
 
 Custom visuals aren’t photos or illustrations. Claude builds them using HTML—the same building blocks as web pages—so they’re interactive and specific to your question rather than static images.
 
+Interactive animations are a separate beta feature on Pro, Max, and Ultra plans. They're made ahead of time, so Claude doesn't build them for your question. Learn more about **[interactive animations](https://support.claude.com/en/articles/18938497)**.
+
 ---
 
 ## Limitations

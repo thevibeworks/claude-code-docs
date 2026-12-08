@@ -61,7 +61,7 @@ If you manage configuration through MDM or a bootstrap server instead, the equiv
 
 **4. Have users connect**
 
-Each user opens **Customize → Connectors** in Claude Desktop, clicks **Connect** next to **BigQuery**, and approves Google's consent screen in the browser. Claude Desktop asks Google for offline access automatically, so the token refreshes in the background without another sign-in.
+Each user opens **Plugins > Connectors** in Claude Desktop, clicks **Connect** next to **BigQuery**, and approves Google's consent screen in the browser. Claude Desktop asks Google for offline access automatically, so the token refreshes in the background without another sign-in.
 
 ## Other Google servers
 
@@ -74,4 +74,4 @@ These messages appear in `main.log` in the [logs directory](https://claude.com/d
 | Message | Cause | Fix |
 | - | - | - |
 | `client_secret is missing` after the browser sign-in succeeds | The entry has no **Client secret** | Enter the secret of the client named in **Client ID**, with **Authorization server** set to `["https://accounts.google.com"]` |
-| `invalid_client` | The secret doesn't belong to the client named in **Client ID**, or was deleted in Google Cloud | In **APIs & Services → Credentials**, add a new secret to that client and update **Client secret** in the server's entry. Users then open **Customize → Connectors** and sign in to the server again |
+| `invalid_client` | The secret doesn't belong to the client named in **Client ID**, or was deleted in Google Cloud | In **APIs & Services → Credentials**, add a new secret to that client and update **Client secret** in the server's entry. Users then open **Plugins > Connectors** and sign in to the server again |

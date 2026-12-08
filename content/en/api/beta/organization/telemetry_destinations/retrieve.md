@@ -9,7 +9,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destina
 
 Read a destination's configuration, state, and most recent delivery results.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
 
 ## Path parameters
 
@@ -203,7 +203,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
 
     - `last_error_at: string or null`
 
@@ -303,7 +303,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `max_content_bytes: number or null`
 

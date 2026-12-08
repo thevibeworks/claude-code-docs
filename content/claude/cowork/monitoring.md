@@ -100,7 +100,7 @@ On third-party deployments, you can additionally enable OpenTelemetry trace expo
 
 ### Standard attributes
 
-All events include these attributes:
+Events include these attributes:
 
 | Attribute | Description |
 | - | - |
@@ -108,14 +108,20 @@ All events include these attributes:
 | `organization.id` | Organization UUID |
 | `user.account_uuid` | User's account UUID |
 | `user.account_id` | Account ID in tagged format matching Anthropic admin APIs (for example, `user_01BWBeN28...`) |
-| `user.id` | Anonymous device/installation identifier |
-| `user.email` | User email |
+| `user.id` | Anonymous device/installation identifier. The value [can change during a cloud session](#user-attributes-in-cloud-sessions). |
+| `user.email` | User email. The attribute [can be absent in a cloud session](#user-attributes-in-cloud-sessions). |
 | `workspace.host_paths` | Paths of the folders the user connected to the task (string array) |
 | `terminal.type` | Terminal type (`non-interactive` for Cowork) |
 
 > [!NOTE]
 >
 > The account attributes (`organization.id`, `user.account_uuid`, `user.account_id`, and `user.email`) appear on first-party deployments only. On [third-party deployments](https://claude.com/docs/third-party/claude-desktop/overview.md) these attributes are absent; instead, the export carries the signed-in user's identity as the `enduser.id` resource attribute, described under [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry.md#user-attribution). The `process.owner` resource attribute (the operating-system login name) is standard OpenTelemetry process metadata and is present on all deployments.
+
+### User attributes in cloud sessions
+
+In a session that runs in the cloud, `user.id` is a random value that isn't derived from the user's account or device. The value can change each time the session [stops running and resumes](#event-correlation), so one session's events can carry several `user.id` values.
+
+`user.email` can be absent in a cloud session, for example when a scheduled task runs in the cloud. To group events from cloud sessions by user, use the [`user.account_uuid`](#standard-attributes) attribute.
 
 ### User prompt event
 
@@ -312,5 +318,5 @@ All events are exported with the following resource attributes:
 * On Claude Desktop version 1.17377 or later, events that carry user prompt text also carry model response text by default, even when the key doesn't list `assistantResponses`
 * When `otlpContentCapture` isn't set, current versions of Claude Desktop send metadata only. To make sure a device sends metadata only, set the key to `[]`
 * Metadata includes `workspace.host_paths`, the paths of the folders a user connects to a task. `otlpContentCapture` doesn't control this attribute, so events carry the paths even when the key is `[]`. If folder names can be sensitive, configure your telemetry backend to filter or redact it
-* On first-party deployments, `user.email` is always included in event attributes, so configure your telemetry backend to filter or redact it if this is a concern
+* On first-party deployments, `user.email` is included in event attributes, so configure your telemetry backend to filter or redact it if this is a concern
 * On third-party deployments, `user.email` is absent; the export identifies users with the `enduser.id` resource attribute, controlled by the [`endUserAttribution`](https://claude.com/docs/third-party/claude-desktop/configuration#enduserattribution) setting

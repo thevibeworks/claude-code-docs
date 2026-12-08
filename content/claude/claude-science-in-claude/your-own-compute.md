@@ -36,8 +36,8 @@ In a new chat, Claude asks to use the machine you used last. Select **Allow**, o
 
 An Owner turns these on in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science):
 
-* Your own computer: **Local code execution for Claude Science sessions** (on by default for Team)
-* Server, lab machine, or cluster: **Code execution on remote machines** (not available to every Enterprise organization yet)
+* Your own computer: **Members' computers** (on by default for Team)
+* Server, lab machine, or cluster: **Remote compute** (not available to every Enterprise organization yet)
 
 If your Enterprise organization uses [custom roles](https://claude.ai/admin-settings/roles), also turn on these permissions for the roles that need them:
 

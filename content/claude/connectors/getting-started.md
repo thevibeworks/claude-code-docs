@@ -83,6 +83,19 @@ Claude can ask for your approval before it uses one of the connector's tools. Se
 
 To stop Claude from using a connector in a conversation, turn its toggle off in the same **+** menu. The connector stays connected: Claude is still signed in to the service on your account, and you can turn the toggle back on in any conversation. To sign Claude out of the service entirely, [disconnect the connector](#manage-or-disconnect-a-connector).
 
+## Choose when Claude loads connector tools
+
+The more connectors you turn on, the more room in the chat their tools can take up. To set when you'd like Claude to load those tools, go to [**Settings > Capabilities**](https://claude.ai/settings/capabilities) on claude.ai or in the Claude desktop app, and select an option from the **Connectors in new chats** menu. You can leave **Connectors in new chats** on the default.
+
+A connector gives Claude tools, which are the actions Claude can take in the service, such as searching your calendar. Choose the option that fits how you use your connectors:
+
+* **Only when a chat needs them**: Claude searches for a tool when your request calls for it. This leaves more room in the chat for your messages and files, but Claude may take an extra step first
+* **At the start of every chat**: In some chats, Claude can use a tool without searching for it first. In other chats, Claude still searches for a connector's tools. Loaded tools leave less room in the chat for your messages and files
+
+To change the option in a chat you've already started, select **+** in the message box, find **Tool access** under **Connectors** or under **Plugins > Connectors**, and select an option. There, **Only when a chat needs them** is named **Load tools when needed**, and **At the start of every chat** is named **Tools already loaded**.
+
+The option you select under **Tool access** applies to that chat. Outside a project, it also becomes your **Connectors in new chats** setting. In a project, it can too.
+
 ## Manage or disconnect a connector
 
 Everything about a connector you've added is on its own page. Go to [your connectors](https://claude.ai/customize/connectors/yours) and select the connector. From that page you can:

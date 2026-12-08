@@ -3000,7 +3000,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         - `type: "advisor_20260301"`
 
-                        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
+                        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
 
                           The model that will complete your prompt.
 
@@ -3069,12 +3069,6 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                           - `"claude-haiku-4-5"`
 
                           - `"claude-haiku-4-5-20251001"`
-
-                          - `"claude-mythos-preview"`
-
-                            **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            New class of intelligence, strongest in coding and cybersecurity
 
                           - `"claude-opus-4-5"`
 
@@ -3375,7 +3369,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Identifies one hop of a fallback transition.
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
+              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
 
                 The model that will complete your prompt.
 
@@ -3457,7 +3451,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `"max"`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
+    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
 
       The model that will complete your prompt.
 
@@ -3708,7 +3702,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       - `union_member_0: array of BetaFallbackParam`
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string`
+        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
 
           The model that will complete your prompt.
 

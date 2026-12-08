@@ -18,18 +18,22 @@ Video: Connectors, plugins, and skills from your agency (1 min 32 s). Narrated w
 
 ## Find and install plugins
 
-Claude for Government does not include a public plugin marketplace; your administrators add your organization's plugins. Go to **Customize > Plugins** to see the plugins you have installed. To find the rest, select **Discover** (**Browse** on Claude Desktop versions earlier than 2.2553.0) and open the **Organization** tab, which lists every plugin your administrators have made available to you.
+Claude for Government does not include a public plugin marketplace; your administrators add your organization's plugins. Go to **Plugins** in the sidebar to see the plugins you have installed. To find the rest, select **Discover**, which lists the plugins your administrators have made available to you.
+
+> [!NOTE]
+>
+> On Claude Desktop versions earlier than 18.57950.0, the sidebar item is **Customize**, and your plugins are on its **Plugins** tab. On versions earlier than 18.35363.0, select the **Organization** tab in **Discover** to see your administrators' plugins. On versions earlier than 2.2553.0, **Discover** is called **Browse**.
 
 A plugin your administrators set to install automatically is already installed. A plugin they offer for you to choose stays available until you install it. If a plugin you expect is missing, ask your organization's owner.
 
 If your administrators let you add your own plugins, **Add** on the same page lets you install a plugin from its `.zip` file or have Claude build one. If those options are missing, your administrators haven't allowed them. A plugin you upload or create is added only on the device you are using. Claude Desktop shows a notice reminding you to install only plugins you trust, since uploaded plugins are not controlled by Anthropic.
 
-If your administrators let you add plugin marketplaces, you can add a marketplace of your own from **Discover**. Whether a marketplace you add can be downloaded depends on your agency's network and on the settings your administrators choose.
+If your administrators let you add plugin marketplaces, which are catalogs of plugins from other sources, go to **Plugins** and select **Add > Add marketplace** to add one. Whether a marketplace you add can be downloaded depends on your agency's network and on the settings your administrators choose.
 
 ## Manage installed plugins
 
-Go to **Customize > Plugins** and open an installed plugin to see what it provides, turn it on or off, or remove it. Plugins you remove stay removed on this device, including ones your administrators set to install automatically.
+Go to **Plugins** and open an installed plugin to see what it provides, turn it on or off, or remove it. Plugins you remove stay removed on this device, including ones your administrators set to install automatically.
 
 ## What plugins add in Claude for Government
 
-A plugin's hooks run on your machine at defined points during a session. The connectors your administrators provide appear under **Customize > Connectors**. A plugin can also declare connectors of its own. Whether they connect depends on the settings your administrators choose.
+A plugin's hooks run on your machine at defined points during a session. The connectors your administrators provide appear under **Plugins > Connectors**. A plugin can also declare connectors of its own. Whether they connect depends on the settings your administrators choose.

@@ -37,7 +37,7 @@ Set these keys in your [MDM configuration](https://claude.com/docs/third-party/c
 }
 ```
 
-The other two keys work only while `artifactsEnabled` is `true`. `artifactsEnabled` controls only Design and Slides artifacts, so live artifacts (interactive pages) don't depend on it.
+The other two keys work only while `artifactsEnabled` is `true`. `artifactsEnabled` controls only Design and Slides artifacts. To turn off live artifacts (interactive pages), set [`liveArtifactsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#liveartifactsenabled) to `false`.
 
 ## Use Design and Slides
 

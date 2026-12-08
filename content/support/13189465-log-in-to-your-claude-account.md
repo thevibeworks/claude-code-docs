@@ -1,16 +1,22 @@
 # Log in to your Claude account
 
-When you open Claude on a web browser ([claude.ai](https://claude.ai)), the desktop app, or a mobile app, you will see two different options for logging in to your Claude account.
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/1893216804/f2209c3ec6cf4fc2e803d13bbc9d/40520c9e-ff82-4a7c-adca-5a064fe18d8c)
+You can log in to your Claude account with Google, Apple, or your email address. The options you see depend on whether you're using a web browser (claude.ai), Claude Desktop, or Claude Mobile.
 
 ## Continue with Google
 
 Click “Continue with Google” if you want to use your Google account credentials to log in to Claude. This opens a modal where you can enter your Google email address and password. After entering your credentials and clicking “Next,” you will be authenticated into your Claude account.
 
+## Continue with Apple
+
+If you created your Claude account with Apple, click "Continue with Apple" and follow the prompts to log in. This option is available in web browsers and Claude for iOS. It isn't available in Claude Desktop or Claude for Android.
+
+If you don't see "Continue with Apple" in your web browser, go to claude.ai/login and look for it before entering your email address. If you're asked to choose an account, click "Use another account" first.
+
+**Important:** Only use this option if you created your account with Apple. Otherwise, you may end up in a new, empty account.
+
 ## Continue with email
 
-If you’d prefer to use your email address to log in, enter it in the field pictured above, and click “Continue with email.” This will send you an email with the subject line *“Secure link to log in to Claude.ai”* and a login link.
+If you’d prefer to use your email address to log in, enter it in the field, and click “Continue with email.” This will send you an email with the subject line *“Secure link to log in to Claude.ai”* and a login link.
 
 ### Clicking the link on the same device
 
@@ -94,7 +100,9 @@ You should also follow these steps if you're experiencing issues with Google log
 
 ### I used Apple’s Hide My Email feature to create my Claude account – how can I log in on another device?
 
-If you signed up for your Claude account using Apple's Hide My Email feature, follow these steps to log in:
+If you signed up for your Claude account using Apple's Hide My Email feature, the easiest way to log in on a web browser or Claude for iOS is to click "Continue with Apple."
+
+If you're using Claude Desktop or Claude for Android, or you'd rather log in by email, follow these steps:
 
 1. Use your @privaterelay.appleid.com email address.
 

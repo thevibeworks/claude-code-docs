@@ -32,15 +32,25 @@ If your design system already exists as React components, run /design-sync in Cl
 
 ### Bring over a design system from claude.ai/design
 
-1. Open the "Design" tab at the bottom of the sidebar. If you have the new look, open "Design" from **Explore**.
+To move a design system you own:
 
-2. Click "Move team design systems" in the banner.
+1. Open the Artifacts page (called Library for some accounts) in Claude on the web.
 
-Each design system becomes an artifact Claude can use in any chat, including in Claude Code. Design systems may need some cleanup after you move them, so each one shows a banner where you can click "Let Claude clean it up," and Claude tidies its guide, tokens, and components. If your organization has a retention period that covers artifacts, a design system you moved can be permanently deleted if nobody opens it for that period. Opening a design or deck that uses the design system doesn't count as opening it.
+2. Open the "…" menu on the design system's row.
+
+3. Choose "Move to Claude," and follow the review.
+
+The design system becomes an artifact Claude can use in any chat, including in Claude Code. To preview and edit its sections, click "Finish setting up" on its page. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+
+If your organization has a retention period that covers artifacts, a design system you moved can be permanently deleted if nobody opens it for that period. Opening a design or deck that uses the design system doesn't count as opening it.
 
 ## Manage your design systems
 
-Manage your design systems in Settings > Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings > Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Manage your design systems in **Settings > Capabilities** by selecting "Manage" next to **Design systems**. If **Design systems** isn't there, go to **Settings > Design systems**.
+
+On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. This applies only to the standalone version of Claude Design, which closes on December 14, 2026. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 ---
 

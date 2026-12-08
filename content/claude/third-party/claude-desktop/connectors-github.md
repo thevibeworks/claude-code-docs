@@ -55,7 +55,7 @@ In your GitHub organization, open **Settings → Developer settings → OAuth Ap
 3. After registering, select **Enable Device Flow** on the app's settings page and save. Sign-in fails without it.
 4. Note the app's **Client ID**. Do not create a client secret; the device flow does not use one, and Claude Desktop never asks for it.
 
-A GitHub App works in place of an OAuth app: put its client ID in the entry's `clientId` field. Its permissions come from the app registration itself (the entry's `scope` field is ignored), it must be installed where users need access, and its user tokens expire after about eight hours, so users sign in again more often than with an OAuth app.
+A GitHub App works in place of an OAuth app: put its client ID in the entry's `clientId` field. Its permissions come from the app registration itself (the entry's `scope` field is ignored), and it must be installed where users need access.
 
 **2. Add the managed entry**
 
@@ -97,7 +97,7 @@ GitHub Enterprise Server deployments need access to the instance's own host inst
 
 ### How users sign in
 
-The first time a user opens the GitHub connector, Claude Desktop shows a short code and opens GitHub's device-authorization page in the system browser. The user enters the code, reviews the requested access, and approves it. The resulting token is stored encrypted on the device and reused until it is revoked, it expires, or you change the entry's `name`, `host`, `clientId`, or `scope`; **Disconnect** in connector settings deletes it.
+The first time a user opens the GitHub connector, Claude Desktop shows a short code and opens GitHub's device-authorization page in the system browser. The user enters the code, reviews the requested access, and approves it. The resulting token is stored encrypted on the device and reused until it is revoked or you change the entry's `name`, `host`, `clientId`, or `scope`; **Disconnect** in connector settings deletes it. If GitHub issues your app tokens that expire, Claude Desktop renews the token without a new sign-in.
 
 ### Control what Claude can do
 

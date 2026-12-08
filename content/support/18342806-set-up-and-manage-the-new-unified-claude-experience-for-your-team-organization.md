@@ -46,7 +46,7 @@ Scheduled tasks in the cloud may wait for approval or finish without tools on Al
 
 ### Default-on and deprecation dates
 
-- **December 1, 2026:** The new unified Claude experience turns on by default for your organization. To keep it off, select "Keep disabled" in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** before then. If **Cloud code execution and file creation** is off, there's no notice and nothing turns on. After December 1, the new experience turns on as soon as you turn that setting on. If you already turned **Chat and Cowork unified** on or off, that choice stays. New Team organizations already start with it on.
+- **December 1, 2026:** The new unified Claude experience turned on by default for your organization if no owner had turned it on or off. To turn it off, go to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** and turn off **Chat and Cowork unified**. If **Cloud code execution and file creation** was off, nothing turned on. Before your organization's deprecation date, if no owner has turned off **Chat and Cowork unified**, the new experience turns on as soon as you turn that setting on. If you had already turned **Chat and Cowork unified** on or off, that choice stayed.
 
 - **February 1, 2027:** The separate chat and Cowork experience ends. Your organization moves to unified Claude and **Cloud code execution and file creation** is on, even if it was saved off. Before then, ask users to type "/export" in each Cowork task on their computer they want to keep. Owners can still limit network access, connectors, scheduled tasks, and Computer access.
 

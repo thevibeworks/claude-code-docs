@@ -18,7 +18,7 @@ This guide assumes your organization’s design system has already been set up, 
 
 - **In the Claude app for iOS and Android:** Ask for a design in any conversation and check back later for the result, then view it full screen in the **Artifacts** tab. You can also edit a design. To change sharing settings, use Claude on web or desktop.
 
-- **At claude.ai/design:** The standalone version keeps working until it closes on December 14, 2026. Your existing projects stay there until then, and moving them to Claude is rolling out gradually to paid plans. Move your design systems to Claude before it closes. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+- **At claude.ai/design:** The standalone version keeps working until it closes on December 14, 2026. Your existing projects stay there until then. You can move them to Claude on any plan, including the Free plan. Move your design systems to Claude before it closes. On paid plans, you can move design systems you own. When an Owner or Primary Owner moves everything for your organization, its design systems move too. The Free plan doesn't include design systems in Claude, but you can download any design system you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ---
 
@@ -62,7 +62,7 @@ On Enterprise plans, admins can reserve publishing, setting the default, and del
 
 ### Bring over a design system from claude.ai/design
 
-Design systems you made in the standalone version at claude.ai/design can move over, so Claude can use them in any chat, including in Claude Code. Move them before the standalone version closes on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+On paid plans, design systems you made in the standalone version at claude.ai/design can move over. Claude can then use them in any chat, including in Claude Code. Move them before the standalone version closes on December 14, 2026. The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ### Add context to your project
 

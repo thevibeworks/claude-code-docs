@@ -6,7 +6,7 @@
 
 > What scheduled tasks in Claude Desktop on 3P need in order to run, what users are told when a run is late or fails, and the keys that control them
 
-A scheduled task is a prompt that a user saves with a schedule, such as every weekday at 8:00 AM, on the **Scheduled** page in Cowork or the **Routines** page in Code. Claude Desktop on third-party (3P) runs the prompt in a new session at each scheduled time, even when the user is away. A recurring task starts up to ten minutes after its scheduled time, unless the user turns on **Run at exact time** for the task on Cowork's **Scheduled** page.
+A scheduled task is a prompt that a user saves with a schedule, such as every weekday at 8:00 AM, on the **Scheduled** page in Cowork or in Code. Claude Desktop on third-party (3P) runs the prompt in a new session at each scheduled time, even when the user is away. A recurring task starts up to ten minutes after its scheduled time, unless the user turns on **Run at the exact time** for the task on Cowork's **Scheduled** page.
 
 Scheduled tasks run locally, in Claude Desktop on the user's device, which must be awake with the app open. The exception is a deployment that runs every session on a server and none on the device: that server keeps and runs the tasks, and this page doesn't describe them.
 
@@ -18,7 +18,7 @@ A run needs each of the following:
 * **The device can reach your inference provider**: while the device has no network connection, the run waits. If your provider or gateway doesn't answer, or returns a server error such as 500, 503, or 529, before Claude starts to respond, Claude Desktop starts the run again up to eight times over three to four hours, stopping at the task's next scheduled time. The user is notified of the first failure and of the final outcome. Claude Desktop doesn't retry a 401, 403, or 429 response, or a failure after Claude starts to respond.
 * **The user is signed in**: where users sign in to your gateway, inference provider, or bootstrap server, runs wait while the sign-in has expired. Claude Desktop notifies the user to sign in again, and the runs start after that.
 * **The task's connectors are signed in**: otherwise the run continues without the connector, and its notification reads **Reconnect** or **Couldn’t use**, followed by the connector's name
-* **Each step that asks for approval gets an answer**: otherwise the run waits at the prompt, and the user is notified. In Cowork, an unanswered prompt delays the task's next scheduled run by up to two hours. When a new run starts, Claude Desktop declines the prompt, and the earlier run goes on without that step and reports **Scheduled task skipped a step**. In Code, Claude Desktop denies a prompt that goes unanswered for about 48 minutes, and the run stops.
+* **Each step that asks for approval gets an answer**: otherwise the run waits at the prompt, and the user is notified. In Cowork, Claude Desktop declines a prompt that goes unanswered for two hours, and then declines every later prompt in that run at once. The run goes on without those steps and reports **Scheduled task skipped a step**. Until then, the prompt delays the task's next scheduled run. In Code, Claude Desktop denies a prompt that goes unanswered for about 48 minutes, and the run stops.
 
 ### Keep the device awake and the app open
 
@@ -48,7 +48,7 @@ Where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/con
 Users can see how each task's latest run went without opening the run:
 
 * **Sidebar**: each Cowork task that is turned on has its own row, marked when its latest run failed, is waiting for the user, is unread, or is running
-* **Scheduled and Routines pages, and each task's page**: the status of the latest run, such as **Last run failed, will try again**, **Needs input**, **Waiting for you to sign in**, or **Didn’t run**
+* **Scheduled pages in Cowork and Code, and each task's page**: the status of the latest run, such as **Last run failed, will try again**, **Needs input**, **Waiting for you to sign in**, or **Didn’t run**
 * **Notifications**: unless the user has turned them off, Claude Desktop sends a desktop notification when a run finishes, fails, waits for the user, or can't start
 
 For a support request, the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation.md#troubleshooting) has a **Scheduled tasks** section.

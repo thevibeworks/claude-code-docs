@@ -37,8 +37,18 @@ This page answers the questions that only come up during the move and links each
 
 * **How do users bring over their conversations and projects?** Each user runs the import themselves, once their Claude Desktop is [up to date](https://claude.com/docs/government/desktop/import.md#before-you-begin). See [Import your data from Claude for Government Web](https://claude.com/docs/government/desktop/import.md).
 * **Can administrators remind users to run the import?** Yes. Turn on the [**Show the Claude for Government Web import banner**](https://claude.com/docs/government/config/settings.md#show-the-claude-for-government-web-import-banner) switch on the **Config** page.
+* **Is the import enabled in an organization that you add?** Not always. Move one person into the [new organization](https://claude.com/docs/government/tenant-admin/organizations.md#after-you-add-an-organization) first, and have them [start an import](https://claude.com/docs/government/desktop/import.md#run-the-import). If Claude Desktop doesn't offer it, ask your Anthropic representative to enable the import before you move in everyone else. When Anthropic enables it, Claude Desktop asks anyone already in that organization to restart within your [restart deadline](https://claude.com/docs/government/config/settings.md#restart-deadline-for-configuration-changes).
 * **The Import & export page in Claude Desktop says import isn't enabled.** See [Troubleshooting](https://claude.com/docs/government/desktop/import.md#troubleshooting) on the import page.
 * **What comes across, and how does a user redo an import?** See [Things to know](https://claude.com/docs/government/desktop/import.md#things-to-know) and [Remove an import](https://claude.com/docs/government/desktop/import.md#remove-an-import).
+
+## Records from the web app
+
+For a legal hold or records request that covers the web app, or to ask how long your agency's data is kept, contact your Anthropic representative.
+
+* **Does Anthropic still have conversations from the web app?** Yes. Anthropic keeps conversations, projects, and files from the web app so that users can [import them](https://claude.com/docs/government/desktop/import.md).
+* **Can administrators export users' conversations from the web app?** No. Each user imports their own after signing in with their work account, so have people import before they leave your agency.
+* **Is an import a complete record?** No. It leaves out data such as files that a user added to a colleague's project. See [what the import copies](https://claude.com/docs/government/desktop/import.md) and [Things to know](https://claude.com/docs/government/desktop/import.md#things-to-know).
+* **Can administrators download the web app's audit events or usage figures?** No. The [Compliance API](https://claude.com/docs/government/org-admin/compliance-api.md) and the [Analytics](https://claude.com/docs/government/org-admin/analytics.md) page don't include activity in the web app.
 
 ## Other questions
 

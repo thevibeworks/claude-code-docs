@@ -20,7 +20,7 @@ To get started, [find and add a plugin](#find-and-add-a-plugin), then see [how t
 
 ## Install a plugin
 
-Every way of adding a plugin to your account starts from [the plugins page](https://claude.ai/customize/plugins) in claude.ai. In the desktop app, if the sidebar shows **Plugins**, select it. If it shows **Customize**, select **Customize**, then **Plugins**. The plugins you've added are listed in [your plugins](https://claude.ai/customize/plugins/yours).
+Every way of adding a plugin to your account starts from [the plugins page](https://claude.ai/customize/plugins) in claude.ai. In the desktop app, if the sidebar shows **Plugins**, select it. If it shows **Customize**, select [**Customize**](https://claude.ai/customize), then **Plugins**. The plugins you've added are listed in [your plugins](https://claude.ai/customize/plugins/yours).
 
 ### Before you add a plugin
 
@@ -32,7 +32,7 @@ A plugin's skills and commands are instructions Claude follows, and its connecto
 
 Anthropic reviews plugins listed in the directory: every version gets automated validation and a security scan, and a person reviews a new listing before it goes live, as [Prepare for review](https://claude.com/docs/directory/publish.md#prepare-for-review) describes. That review doesn't cover a plugin you add from a marketplace URL or upload yourself, so add those only from sources you trust.
 
-On Team and Enterprise plans, an Owner controls which sources members see and whether they can add their own, as [Manage plugins for your organization](https://claude.com/docs/plugins/admin.md) covers.
+On [Team and Enterprise plans](https://claude.com/pricing), an Owner controls which sources members see and whether they can add their own, as [Manage plugins for your organization](https://claude.com/docs/plugins/admin.md) covers.
 
 ### Find and add a plugin
 
@@ -109,14 +109,19 @@ A plugin can contain skills, commands, MCP connectors, and agents. Chat, Cowork,
 
 ## Manage installed plugins
 
-After you install a plugin, you can turn it off, remove it, disconnect its connectors, or update it from **Customize > Plugins**. Plugins that other people share with you are listed there too.
+After you install a plugin, you can turn it off, remove it, disconnect its connectors, or update it from [**Customize > Plugins**](https://claude.ai/customize/plugins/yours). Plugins that other people share with you are listed there too.
 
 * **Turn off a plugin**: open the plugin and turn off its toggle. If its page has no toggle, turn the plugin off from its menu. On a page with no toggle, a plugin you added yourself from a marketplace or the directory can't be turned off from its menu. Remove it instead, and [add it again](#find-and-add-a-plugin) when you want it back. To turn a plugin back on, open it and turn it on again
 * **Remove a plugin**: remove it from your account from its menu:
   1. Open the plugin.
   2. Open its menu.
   3. Select **Remove**.
-* **Disconnect a bundled connector**: open the plugin's **Connectors** tab, or **Customize > Connectors**, and disconnect it. The plugin stays installed
+* **Ask Claude to change a plugin**: open the plugin and its menu, and select **Edit with Claude** if the menu shows it. A conversation opens with a prompt about changing that plugin. **Edit with Claude** doesn't appear for plugins from your organization's own marketplaces
+* **Remove a marketplace**: removing a marketplace you added also uninstalls the plugins you installed from it. You can't remove a marketplace whose menu says **Managed by your administrator**. To remove one of the others, follow these steps:
+  1. Go to [the plugins page](https://claude.ai/customize/plugins) and select **Add**, then **Manage marketplaces**.
+  2. Open the menu beside the marketplace and select **Remove**.
+  3. In the **Remove marketplace?** dialog, which lists any plugins that go with the marketplace, select **Remove**. To get the marketplace back, [add it again](#find-and-add-a-plugin), then add the plugins you want.
+* **Disconnect a bundled connector**: open the plugin's **Connectors** tab, or [**Customize > Connectors**](https://claude.ai/customize/connectors/yours), and disconnect it. The plugin stays installed
 * **Use a plugin someone shared with you**: a plugin that another member of your organization shares with you appears in your list of plugins. If it's turned off, open it and turn it on. [What the people you share with get](https://claude.com/docs/plugins/share.md#what-the-people-you-share-with-get) covers which shares stay off until you turn them on and which can arrive turned on. The plugin stays in your list for as long as that person shares it. To share one of your own, see [Share a plugin with specific people](https://claude.com/docs/plugins/share.md#share-a-plugin-with-specific-people)
 * **Get updates**: plugins from a marketplace or the directory update from their source. After a new version syncs from the source, you get it on your account automatically, with nothing to accept. Claude Code's own marketplaces have a separate auto-update setting. To pull the latest from a marketplace you added, select **Check for updates**. For a marketplace you added yourself from github.com, you can also turn on **Sync automatically**. Marketplaces your organization syncs have their own setting, which [Sync your organization's plugins from a repository](https://claude.com/docs/plugins/org-sync.md) covers
 

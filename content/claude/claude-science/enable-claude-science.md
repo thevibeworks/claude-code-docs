@@ -64,13 +64,19 @@ A custom role whose **Capability access** setting is **All capabilities** alread
 
 This is the same pattern as other Claude apps you enable per organization.
 
-In a custom role, the **Claude Science** capability has eight capabilities under it, one for each feature you can limit by role, such as SSH hosts, Modal, and memory. Turning on the **Claude Science** capability turns these on too, and you can then turn off the ones that role shouldn't have (see [Capabilities in custom roles](https://claude.com/docs/claude-science/admin-controls.md#capabilities-in-custom-roles)). Any that goes with an organization setting you can't turn on stays off.
+In a custom role, the **Claude Science** capability has other capabilities under it, one for each feature you can limit by role, such as SSH hosts, Modal, and memory. Turning on the **Claude Science** capability turns these on too, and you can then turn off the ones that role shouldn't have (see [Capabilities in custom roles](https://claude.com/docs/claude-science/admin-controls.md#capabilities-in-custom-roles)). Any that goes with an organization setting you can't turn on stays off.
 
 ## What members see
 
 Once Claude Science is enabled and a member's role includes the entitlement, a member who meets the [sign-in requirement](https://claude.com/docs/claude-science/overview.md#requirements) can sign in with their claude.ai account on a computer where the app is installed. Other members may not be able to sign in to the app; they may be able to use Claude Science in Claude instead.
 
-If the **Enable for your organization** toggle is off, members are stopped at sign-in with a message such as "Your organization hasn't turned on Claude Science yet. Ask your admins for access." They can select **Request access** to send that request to the organization's admins, then sign in again once Claude Science is on. On Enterprise plans, members whose custom role doesn't include the capability are stopped the same way, with a message that Claude Science isn't available for their account yet, and can also request access. These requests appear under **Requests** in **Organization settings** > **Notifications**. Turning Claude Science on resolves them, and for a member whose custom role lacks the capability, you give the role access on the **Roles** page. A member who doesn't meet the sign-in requirement may be stopped before these checks, and then isn't offered **Request access**. The message is headed "Claude Science is moving into Claude" and says "The standalone Claude Science app is closing to new users, so this account can't sign in." It suggests switching to an account that has used the app, and has a **Learn more** button about Claude Science in Claude.
+A member who is stopped at sign-in sees "Claude Science is moving into Claude" and a link to [claude.ai/science](https://claude.ai/science). If they still need the app, check these causes:
+
+* **The app is off:** Turn on the **Enable for your organization** toggle.
+* **Their custom role lacks the capability (Enterprise plans):** Give the role access on the **Roles** page.
+* **Their account hasn't used the app before:** They may need to switch to an account that has.
+
+Requests for the app that members sent earlier stay under **Requests** in **Organization settings** > **Notifications**.
 
 Members who belong to more than one organization on claude.ai, such as a personal account alongside yours, need to choose your organization when claude.ai asks which one to connect. Before they select **Authorize**, they can also select **Switch organization** on the authorization screen to change that choice. A member who connects a Free personal account instead can't sign in with it. The message says "Claude Science isn't available on the Free plan, so this account can't sign in." They can select **Switch account** to sign in again and choose your organization.
 

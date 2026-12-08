@@ -133,6 +133,7 @@ The first column lists the app-behavior keys that the [configuration reference](
 | [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) | `releaseChannel`, `updateViaUpdatesHost`, `egressProxyUrl`, `egressProxyPacUrl`, and `relaunchEnforcementHours` |
 | [`releaseChannel`](https://claude.com/docs/third-party/claude-desktop/configuration#releasechannel) | `disableAutoUpdates`, `updateViaUpdatesHost`, `egressProxyUrl`, `egressProxyPacUrl`, and `relaunchEnforcementHours` |
 | [`autoUpdaterEnforcementHours`](https://claude.com/docs/third-party/claude-desktop/configuration#autoupdaterenforcementhours) | `disableAutoUpdates`, `releaseChannel`, `updateViaUpdatesHost`, `egressProxyUrl`, `egressProxyPacUrl`, and `relaunchEnforcementHours` |
+| [`autoUpdaterIdleRestartHours`](https://claude.com/docs/third-party/claude-desktop/configuration#autoupdateridlerestarthours) | `disableAutoUpdates`, `releaseChannel`, `updateViaUpdatesHost`, `egressProxyUrl`, `egressProxyPacUrl`, and `relaunchEnforcementHours` |
 | [`installedUpdateEnforcementHours`](https://claude.com/docs/third-party/claude-desktop/configuration#installedupdateenforcementhours) | `installedUpdateEnforcementEnabled` |
 | [`relaunchEnforcementHours`](https://claude.com/docs/third-party/claude-desktop/configuration#relaunchenforcementhours) | `configRecheckIntervalMinutes` |
 | [`configRecheckIntervalMinutes`](https://claude.com/docs/third-party/claude-desktop/configuration#configrecheckintervalminutes) | `relaunchEnforcementHours` |

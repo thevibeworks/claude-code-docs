@@ -12,6 +12,8 @@
 
 The Claude Science desktop app uses the same seat as the rest of claude.ai, and its usage counts the same way as Claude Code and Cowork usage (see [Plans and usage](https://claude.com/docs/claude-science/overview.md#plans-and-usage)). You can track adoption in Analytics and through the Admin API.
 
+Use of the [Claude Science plugin](https://claude.com/docs/claude-science-in-claude/overview.md) in Claude adds to counts of active members, sessions, and skills, while other counts, such as messages, cover only the standalone app. Spend from the plugin appears under the product where members use it, not under Claude Science.
+
 ## Analytics
 
 Open Analytics from the user menu and select the Claude Science tab to see adoption and session metrics for this product. To see spend, or to compare active members across products, select Claude Science in the product filter on the Overview tab.

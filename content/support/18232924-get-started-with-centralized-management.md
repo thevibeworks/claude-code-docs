@@ -1,12 +1,12 @@
-# Get started with centralized management
+# Get started with Centralized Management
 
-Centralized management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
+Centralized Management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
 
-Centralized management is available in beta on Enterprise plans.
+Centralized Management is available on Enterprise and Team plans and Claude Platform. Enrolling doesn't change what each plan includes.
 
 ## How parent and child organizations work
 
-Centralized management uses two terms throughout:
+Centralized Management uses two terms throughout:
 
 - **Parent organization:** Represents your company and your commercial relationship with Anthropic. Company-wide settings live here, including identity providers, domain verification, and, where applicable, your Business Associate Agreement (BAA).
 
@@ -21,14 +21,25 @@ Your parent organization gets two new roles to run the console. These roles are 
 | **Role**                        | **What they can do**                                                                                                                        |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Parent organization owner (new) | Everything at the parent level, including choosing who holds the owner and admin roles. Every parent organization needs at least one owner. |
-| Parent organization admin (new) | Everything at the parent level except choosing owners and admins.                                                                           |
+| Parent organization admin (new) | Manage SSO, directory sync, verified domains, groups, and other parent settings.                                                            |
 | Child organization admin        | Everything inside their own organization. They can't see or change parent-level settings, such as SSO enforcement.                          |
 
-A parent role doesn't add someone to a child organization or let them sign in to it. A parent owner or admin who needs to work in a child organization needs to be added like any other user. Parent owners and admins can audit configuration and view compliance data across child organizations through the API. Learn more in the API keys section below.
+A parent role doesn't add someone to a child organization or let them sign in to it. A parent Owner or Admin who needs to work in a child organization needs to be added like any other user. Parent Owners can audit configuration and view compliance data across child organizations through the API. Learn more in the API keys section below.
+
+| **Control**                                    | **Owner** | **Admin** |
+| ---------------------------------------------- | --------- | --------- |
+| Choose who holds a parent role                 | Yes       | View only |
+| Compliance API keys: create, change, or delete | Yes       | View only |
+| Compliance API switch                          | Yes       | View only |
+| SSO and directory sync                         | Yes       | Yes       |
+| Verified domains                               | Yes       | Yes       |
+| Groups                                         | Yes       | Yes       |
+| API keys for groups and analytics              | Yes       | Yes       |
+| Other parent settings                          | Yes       | Yes       |
 
 ## Controls that move to the parent organization
 
-These controls already applied at the parent level, but you managed them from child organization admin settings. After you enroll, parent owners and admins manage them once for every organization, in the parent organization console.
+These controls already applied at the parent level, but you managed them from child organization admin settings. After you enroll, parent Owners and Admins manage them once for every organization, in the parent organization console.
 
 | **Control**                        | **Now managed in**               | **What it does**                                                                                                                                  |
 | ---------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,7 +48,7 @@ These controls already applied at the parent level, but you managed them from ch
 | Domain verification                | Domains                          | Verifies the email domains your users sign in with.                                                                                               |
 | Connector domain restriction       | Domains                          | Limits connectors on your domains to accounts in your enterprise.                                                                                 |
 | Restrict organization creation     | Organizations (Security section) | Blocks new organizations, including personal accounts, on your verified domains.                                                                  |
-| Compliance API keys                | API keys                         | See, disable, and delete parent-level keys created from any child organization.                                                                   |
+| Compliance API keys                | API keys                         | See parent-level keys created from any child organization. Parent Owners can also disable and delete them.                                        |
 | Groups                             | Groups                           | Directory groups synced from your identity provider, plus groups created by hand.                                                                 |
 | Invite organizations to the parent | Organizations                    | Self-serve for Claude Platform organizations and Team plans on a verified domain. For Claude Enterprise organizations, contact your account team. |
 
@@ -45,15 +56,15 @@ Child organization admins keep everything inside their own organization: users, 
 
 ## New parent-level controls
 
-Centralized management also adds controls that didn't exist before:
+Centralized Management also adds controls that didn't exist before:
 
-| **Control**                      | **Where**                      | **What it does**                                                                                                                 |
-| -------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Organizations overview           | Organizations                  | Shows every child organization in one place, with its type and ID                                                                |
-| Parent organization roles        | Admin roles                    | Assigns the parent owners and admins who manage company-wide settings                                                            |
-| Multiple identity providers      | Identity providers             | Connects more than one SSO and SCIM configuration under one parent, with each domain routed to one or more of them               |
-| Split domains                    | Domains and Identity providers | Routes one domain to more than one identity provider for sign-in, and lets you choose who sees each identity provider at sign-in |
-| Parent-level Compliance API keys | API keys                       | Creates parent-level keys from admin.claude.com. Child organizations can still create keys for their own organization            |
+| **Control**                      | **Where**                      | **What it does**                                                                                                                                                                               |
+| -------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Organizations overview           | Organizations                  | Shows every child organization in one place, with its type and ID                                                                                                                              |
+| Parent organization roles        | Admin roles                    | Assigns the parent Owners and Admins who manage company-wide settings                                                                                                                          |
+| Multiple identity providers      | Identity providers             | Connects more than one SSO and SCIM configuration under one parent, with each domain routed to one or more of them                                                                             |
+| Split domains                    | Domains and Identity providers | Routes one domain to more than one identity provider for sign-in, and lets you choose who sees each identity provider at sign-in                                                               |
+| Parent-level Compliance API keys | API keys                       | Lets parent Owners create parent-level keys with compliance scopes from admin.claude.com. Claude Enterprise and Claude Platform organizations can still create keys for their own organization |
 
 Learn more about **[setting up multiple identity providers and split domains](https://support.claude.com/en/articles/18246779)**.
 
@@ -61,19 +72,31 @@ Group availability, which will let you choose which child organizations can see 
 
 ## Current limitations
 
-These limits apply during the beta:
+These limits apply:
 
 - **Child organization creation:** New child organizations go through your account team. There’s no self-serve option.
 
 - **Billing:** Invoicing doesn't change when you enroll.
 
-- **Cloud marketplace organizations:** Claude Platform organizations bought through the AWS or Azure marketplace can't join a parent organization.
+- **Cloud marketplace organizations:** Claude Platform organizations bought through the AWS, Google Cloud, or Azure marketplace can't join a parent organization.
 
-Two kinds of parent organization can't enroll:
+- **Data restrictions:** Organizations with zero data retention, customer-managed encryption keys (CMEK), FERPA settings, or Access Transparency can be part of an enrolled parent organization. If one uses Access Transparency, you may not be able to turn off the Compliance API.
 
-- Parent organizations with a HIPAA-enabled child organization
+These features need a Claude Enterprise organization or an eligible Claude Platform organization under your parent organization:
 
-- Parent organizations whose only child organizations are Team plans
+- Directory sync (SCIM)
+
+- Multiple identity providers and split domains
+
+These features need a Claude Enterprise organization under your parent organization:
+
+- Groups
+
+- The Compliance API and creating parent-level keys
+
+- Connector domain restriction
+
+- Domain claims
 
 ## Enroll your parent organization
 
@@ -83,9 +106,11 @@ An eligible admin of any child organization can start enrollment at **admin.clau
 
 ### Before you start
 
-If your network uses tenant restrictions, add the parent organization ID to your list of allowed organization IDs (the anthropic-allowed-org-ids header) before anyone starts setup, and keep the IDs already there. Without the parent ID, parent owners and admins on that network can't manage the parent console.
+If your network uses tenant restrictions, add the parent organization ID to your list of allowed organization IDs (the anthropic-allowed-org-ids header) before anyone starts setup, and keep the IDs already there. Without the parent ID, parent Owners and Admins on that network can't manage the parent console.
 
 Copy the parent organization ID from **Organization settings > Organization and access** in Claude, or from **Settings > Organization** in Console. The child organizations you administer also need to be on the list, or setup may fail.
+
+If your network allows only listed sites, allow *.claude.com, *.workos.com, hcaptcha.com, *.hcaptcha.com, and your identity provider's site.
 
 ### Complete setup
 
@@ -97,13 +122,13 @@ Copy the parent organization ID from **Organization settings > Organization and 
 
 4. When setup finishes, select "Done". The console opens on the **Organizations** page.
 
-If you administer every organization under the parent, your parent organization is enrolled immediately. Otherwise, the last approval enrolls it. SSO, SCIM, verified domains, and security settings move to the parent, and each child organization keeps its own users, roles, and projects.
+If you administer every organization under the parent, your parent organization is enrolled immediately. Otherwise, the last approval enrolls it. Identity provider, SSO, verified domains, and security settings move to the parent, and each child organization keeps its own users, roles, and projects.
 
-Changing the proposed admins asks every child organization to approve again. If an organization still hasn't approved after seven days, an eligible admin of another organization may be able to approve on its behalf.
+Changing the proposed admins asks every child organization to approve again. If an organization still hasn't approved after seven days, an eligible admin of another organization may be able to approve on its behalf. A HIPAA-enabled organization has to approve for itself, through its Primary Owner or, for a Console organization, its Admins. Until it does, no one can approve on behalf of any organization.
 
 ## Manage your parent organization
 
-The console has a page for each area of your parent organization. Parent owners and admins can use all of them.
+The console has a page for each area of your parent organization. Parent Owners and Admins can use all of them, though only Owners can change the Compliance API, compliance keys, and who holds a parent role. Some features need a Claude Enterprise organization under the parent.
 
 ### General
 
@@ -147,7 +172,7 @@ To add, route, or remove an identity provider, learn more about **[setting up mu
 
 This page shows parent-level keys, with each key's scopes, organization, creator, and creation date. Keys belong to the parent organization and stay active after the person who created them is removed from it. Keys scoped to a single child organization don't appear here. They stay in that organization's admin settings.
 
-The **Compliance API** switch above the keys turns the Compliance API on or off for every organization under the parent. While it's off, existing API keys can't use compliance scopes.
+The **Compliance API** switch above the keys turns the Compliance API on or off for every organization under the parent. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
 
 **Create a key**
 
@@ -155,7 +180,7 @@ Creating keys requires at least one Claude Enterprise organization under the par
 
 1. Select "Create key.”
 
-2. Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. If you don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
+2. Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
 
 3. Select "Create.” A key with delete:compliance_user_data can permanently delete data in any organization under the parent, so you confirm it first.
 
@@ -163,11 +188,11 @@ Creating keys requires at least one Claude Enterprise organization under the par
 
 **Manage keys**
 
-Select a key's actions menu to disable, re-enable, or delete it. A key you create here shows the parent organization's name in the **Organization** column. A key created from a child organization that works across every organization shows that organization's name with a warning icon. Those keys keep working, and you manage them here too.
+Select a key's actions menu to disable, re-enable, or delete it. On this page, only parent Owners can change a key with compliance scopes or read:org_audit. A key you create here shows the parent organization's name in the **Organization** column. A key created from a child organization that works across every organization shows that organization's name with a warning icon. Those keys keep working, and you manage them here too.
 
 **Keys in child organizations**
 
-- Child organization admins can still create keys scoped to their own organization.
+- Admins of Claude Enterprise and Claude Platform organizations can still create keys scoped to their own organization.
 
 - They can't create a key that works across every organization, or turn one back on once it's disabled.
 
@@ -179,9 +204,11 @@ Select a key's actions menu to disable, re-enable, or delete it. A key you creat
 
 On the **Organizations** page, under **Security**, turn on **Restrict organization creation** to stop anyone on your verified domains from creating a new organization, including a personal account. The **Security** page in the side menu lists each organization's HIPAA status.
 
-Parent owners and admins also start a domain claim here, instead of from a child organization's settings. You choose one child organization for accounts to migrate to, and the claim covers every Free, Pro, Max, and Ultra account on the domains verified at that point. Each person chooses **Bring what you can** or **Start fresh**. Their personal account closes either way, and not everything can move (see **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**). They need a seat in that organization to bring their data. Learn more about **[responding to an enterprise domain claim](https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account)**.
+Parent Owners and Admins also start a domain claim here, instead of from a child organization's settings. You choose one child organization for accounts to migrate to, and the claim covers every Free, Pro, Max, and Ultra account on the domains verified at that point. Each person chooses **Bring what you can** or **Start fresh**. Their personal account closes either way, and not everything can move (see **[What moves when you migrate](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_4e63ef6e87)**). They need a seat in that organization to bring their data. Learn more about **[responding to an enterprise domain claim](https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account)**.
 
-Session duration stays with each child organization during the beta, and each child organization keeps its own IP allowlist.
+Session duration stays with each child organization, and each child organization keeps its own IP allowlist.
+
+You can also set an IP allowlist for the parent organization, in the **IP allowlist** section of the **Organizations** page. It limits the addresses parent Owners and Admins can use the console from, and the addresses keys created at the parent can be used from. It doesn't change child organizations' allowlists, and a key created in a child organization follows that organization's allowlist. Leave "Allow parent organization owners and admins to access this allowlist from any IP address" checked, so you can still fix the list from an address that isn't on it.
 
 Tenant restrictions already apply to the parent console. If your network uses them, keep the parent organization ID from the **General** page on your list of allowed organization IDs, along with your child organization IDs, because the parent's ID doesn't cover them.
 
@@ -201,4 +228,6 @@ Groups are collections of users who share the same roles. They live at the paren
 
 ### Admin roles
 
-This page lists the people who administer the parent organization. Select "Add admin" to give someone a parent role.
+This page lists the people who administer the parent organization. Parent Owners can select "Add admin" to give someone a parent role.
+
+When an Owner or Admin leaves your company, remove them here too. Removing them from your organizations or directory doesn't remove their parent role.

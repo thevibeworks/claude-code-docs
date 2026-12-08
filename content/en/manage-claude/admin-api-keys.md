@@ -199,10 +199,7 @@ Before you start:
 
 ### Key access
 
-When you select a Compliance API scope in claude.ai, the key form can show **Key access** options:
-
-* **Only this organization:** The key is for your organization. This option is selected by default.
-* **All organizations:** The key’s Compliance API scopes reach all linked organizations. Only the primary owner can select this option. The key can then hold only Compliance API, group, and audit scopes.
+A key that you create in claude.ai is for your organization only. For a key that works across all organizations under your parent organization, see [Keys under Centralized Management](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management).
 
 ### Create the key in claude.ai
 
@@ -216,11 +213,7 @@ When you select a Compliance API scope in claude.ai, the key form can show **Key
   </Step>
 
   <Step title="Name the key and select its scopes">
-    Click **Create key** and name the key. If the key needs Compliance API scopes, select them first.
-
-    If **Key access** appears, choose which organizations the key reaches. See [Key access](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#key-access).
-
-    Then, select any other scopes.
+    Click **Create key**, name the key, and select its scopes.
   </Step>
 
   <Step title="Create the key">
@@ -232,9 +225,20 @@ When you select a Compliance API scope in claude.ai, the key form can show **Key
   </Step>
 </Steps>
 
+## Keys under Centralized Management
+
+To create a key that works across all organizations under your parent organization, your parent organization must be enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) and include a Claude Enterprise organization. Otherwise, create a key in each organization. Existing keys from claude.ai or the Claude Console that work across all organizations keep that access.
+
+Create and delete these keys on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys), under **Identity and access**. The role you need depends on the key’s scopes:
+
+* **Compliance API scopes:** parent organization owner
+* **Group scopes only:** parent organization owner or admin
+
+If the key replaces one with the `read:org_audit` scope, select `read:compliance_activities`, `read:compliance_user_data`, `read:compliance_org_data`, and `read:rbac_groups` instead. To read members, invites, or custom roles, also create a `read:members` key in each organization.
+
 ## Create a key for a parent organization
 
-A `read:analytics` key at the parent organization level is only available with Centralized Management, which is in beta. The parent organization also needs at least one organization on the Claude Enterprise plan.
+A `read:analytics` key at the parent organization level is only available with Centralized Management. The parent organization also needs at least one organization on the Claude Enterprise plan.
 
 A parent organization owner or admin creates the key under **Identity and access** on the [API keys](https://admin.claude.com/api-keys) page of admin.claude.com. Click **Create key**, name the key, and select the `read:analytics` scope to [report usage and cost across the parent organization](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
 
@@ -248,7 +252,7 @@ If a key lacks a scope that an endpoint needs, the call fails with `403 Forbidde
 
 An Enterprise Admin API key doesn’t expire. To replace a key of either kind, follow these steps:
 
-1. **Create a new key.** Follow this page’s steps for your kind of organization.
+1. **Create a new key.** Follow this page’s steps for your kind of organization. To replace a key that reads other organizations too, see [Keys under Centralized Management](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management).
 
 2. **Switch your program to the new key.** Check that its calls succeed.
 

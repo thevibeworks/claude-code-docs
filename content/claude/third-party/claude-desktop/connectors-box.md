@@ -71,4 +71,4 @@ If you manage configuration through MDM or a bootstrap server instead, the equiv
 
 **4. Have users connect**
 
-Each user opens **Customize → Connectors** in Claude Desktop, clicks **Connect** next to **Box**, and signs in to Box in the browser.
+Each user opens **Plugins > Connectors** in Claude Desktop, clicks **Connect** next to **Box**, and signs in to Box in the browser.

@@ -10134,11 +10134,13 @@ so keep paging until `has_more` is `false`.
 
       The artifact's identifier.
 
-    - `comment_action: "activate_thread" or "create_thread" or "deactivate_thread" or 10 more`
+    - `comment_action: "activate_thread" or "asked_resolve" or "create_thread" or 11 more`
 
       The action recorded: for example a new comment thread, a reply to an existing thread, a thread resolved, reopened, or deleted, a thread's Claude activation granted or revoked, a comment's text rewritten by its author, an existing comment sent to Claude or withdrawn from Claude, or a thread resolved by a Claude session.
 
       - `"activate_thread"`
+
+      - `"asked_resolve"`
 
       - `"create_thread"`
 
@@ -89556,7 +89558,7 @@ so keep paging until `has_more` is `false`.
 
     - `new_otlp_resource_attributes: optional string or null`
 
-      The OpenTelemetry resource attributes after the change. Null if the attributes are unset or were not themselves modified by this update.
+      The OpenTelemetry resource attributes after the change. `<redacted>` means the attributes were set and their value is not recorded. An empty string means the attributes were cleared. The previous and new values can both be `<redacted>` even though the attributes changed. Null if the attributes are unset or were not themselves modified by this update.
 
     - `organization_id: optional string or null`
 
@@ -89582,7 +89584,7 @@ so keep paging until `has_more` is `false`.
 
     - `previous_otlp_endpoint: optional string or null`
 
-      The OpenTelemetry export endpoint before the change, recorded as its scheme, host and port only (for example, `https://collector.example.com:4318`); the path, query string, user name and password are not recorded. An endpoint entered as only a host and port, without a scheme, is recorded as entered. An empty string means the endpoint had been cleared. `<unparseable-url>` means the endpoint was entered in some other form, such as text that is not a URL or a URL whose port is not a number. The previous and new values can be the same even though the endpoint changed, for example when only its path changed. Null if the endpoint was previously unset or was not itself modified by this update.
+      The OpenTelemetry export endpoint before the change, recorded as its scheme, host and port only (for example, `https://collector.example.com:4318`); the path, query string, user name and password are not recorded. An endpoint entered as only a host and port, without a scheme, is recorded as entered. An empty string means the endpoint had been cleared. `<unparseable-url>` means the endpoint was entered in some other form, such as text that is not a URL or a URL whose port is not a number. `<redacted>` means the endpoint was set and its value is not recorded. `<unavailable>` means that whether the endpoint was set is not recorded. The previous and new values can be the same even though the endpoint changed, for example when only its path changed. Null if the endpoint was previously unset or was not itself modified by this update.
 
     - `previous_otlp_protocol: optional string or null`
 
@@ -89590,7 +89592,7 @@ so keep paging until `has_more` is `false`.
 
     - `previous_otlp_resource_attributes: optional string or null`
 
-      The OpenTelemetry resource attributes before the change. Null if the attributes were previously unset or were not themselves modified by this update.
+      The OpenTelemetry resource attributes before the change. `<redacted>` means the attributes were set and their value is not recorded. An empty string means the attributes had been cleared. `<unavailable>` means that whether the attributes were set is not recorded. The previous and new values can both be `<redacted>` even though the attributes changed. Null if the attributes were previously unset or were not themselves modified by this update.
 
   - `OrgCoworkRemoteDisabled object`
 

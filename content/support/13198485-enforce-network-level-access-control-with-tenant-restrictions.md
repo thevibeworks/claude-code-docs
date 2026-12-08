@@ -68,6 +68,8 @@ Members of Enterprise plans can find this in two different places:
 
 Members of Console organizations can find this in **[Settings > Organization](https://platform.claude.com/settings/organization)**.
 
+If you use or are setting up Centralized Management, also add your parent organization ID to the header. You can find it under **Organization settings > Organization and access** in Claude, or **Settings > Organization** in Console.
+
 ### 2. Configure your network proxy
 
 Configure your proxy to inject the header for Claude traffic:
