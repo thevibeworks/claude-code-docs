@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-08T04:53:00.210506Z",
+    "fetch_date": "2026-12-08T11:39:46.896103Z",
     "section": "all"
   },
   "items": [
@@ -13869,8 +13869,8 @@
       "url": "https://claude.com/docs/build/overview",
       "status": "success",
       "path": "claude/build/overview.md",
-      "sha256": "3c86db4dc8803a3a5724c760609048b19465dfe97b7bbfa27088d02d8de77d5f",
-      "size": 9840
+      "sha256": "53b645c7a9fa07bef202f7816cfbe3ba8d3d8e6c40db7564037ac7226147265f",
+      "size": 9891
     },
     {
       "url": "https://claude.com/docs/claude-science-in-claude/artifacts",
@@ -15556,8 +15556,8 @@
       "url": "https://claude.com/docs/plugins/build",
       "status": "success",
       "path": "claude/plugins/build.md",
-      "sha256": "c0af32e283761ddc940a79d237f3f133fb66cddbaf71da95b77abfa8072d4400",
-      "size": 18538
+      "sha256": "021bb7a4e225b03559437cfb2b71abdddd75efd9a62a59d3dccea6f73db57163",
+      "size": 18576
     },
     {
       "url": "https://claude.com/docs/plugins/create-with-claude",
@@ -15584,15 +15584,15 @@
       "url": "https://claude.com/docs/plugins/overview",
       "status": "success",
       "path": "claude/plugins/overview.md",
-      "sha256": "b9682b462a57936b3501bb4749d8f457d77fd1539bb645ad983b10d207b4eebe",
-      "size": 16527
+      "sha256": "bdcb89b8d6ca8b3b465cc49a0258c911c7d781b2e5ebf108bcd486eb9f19ebe9",
+      "size": 16539
     },
     {
       "url": "https://claude.com/docs/plugins/platform-support",
       "status": "success",
       "path": "claude/plugins/platform-support.md",
-      "sha256": "16f74b686bc4d43940eed80f6abf5620edd22cf32396cf0bf4c10ba96647ddeb",
-      "size": 7413
+      "sha256": "734e9d4259f0f1c9b79b6eea2c10b038cb377dad60d0b276271e10f7601e1791",
+      "size": 7456
     },
     {
       "url": "https://claude.com/docs/plugins/pre-submission-checklist",
