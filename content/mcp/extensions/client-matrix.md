@@ -43,6 +43,9 @@ Apps where people use MCP servers directly, such as chat assistants, IDEs and co
 | [OpenCode](https://opencode.ai/) | | | | | | [Push](https://github.com/anomalyco/opencode/pull/65271) |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | | | | | | [Webhook](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) |
 | [OpenClaw](https://github.com/openclaw/openclaw) | | | | | | [Webhook](https://docs.openclaw.ai/automation/mcp-events) |
+| [Paperclip](https://paperclip.ing) | | | | | | |
+| [Cherry Studio](https://cherryai.com) | [Partial](https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.5) | | | [Partial](https://github.com/CherryHQ/cherry-studio/pull/22382) | | |
+| [Docker Agent](https://github.com/docker/docker-agent) | | | | | | [Push](https://github.com/docker/docker-agent/blob/main/docs/configuration/tools/index.md#experimental-mcp-events) |
 
 ### Developer tools
 
@@ -64,6 +67,9 @@ Libraries for building your own MCP client or agent.
 | [fast-agent](https://github.com/evalstate/fast-agent) | | | | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) | | [Poll, push](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/events.md) |
 | [mcp-use](https://github.com/mcp-use/mcp-use) | | | | | | |
 | [Eve](https://github.com/vercel/eve) | | | | | | [Webhook](https://github.com/vercel/eve/blob/main/docs/connections/mcp.mdx) |
+| [Mastra](https://mastra.ai/) | | | | | | |
+| [FastMCP](https://gofastmcp.com/) | | | | | | |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | | | | [Partial](https://github.com/microsoft/agent-framework/pull/10275) | [Partial](https://github.com/microsoft/agent-framework/tree/main/dotnet/samples/02-agents/ModelContextProtocol/Agent_MCP_LongRunningTask_Client) | |
 
 ### Platforms and gateways
 
@@ -73,6 +79,7 @@ Platforms that manage or route connections between MCP clients and servers.
 | - | :-: | :-: | :-: | :-: | :-: | :-: |
 | [Archestra.AI](https://www.archestra.ai/) | | | | | | |
 | [agentgateway](https://agentgateway.dev/) | | | | | | |
+| [ToolHive](https://github.com/stacklok/toolhive) | | | | | | |
 
 > [!NOTE]
 >

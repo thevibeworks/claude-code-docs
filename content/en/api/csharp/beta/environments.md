@@ -233,6 +233,8 @@ Create a new environment with the specified configuration.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -607,6 +609,8 @@ List environments with pagination support.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -971,6 +975,8 @@ Retrieve a specific environment by ID.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -1447,6 +1453,8 @@ Update an existing environment's configuration.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -1820,6 +1828,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -2034,6 +2044,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -2973,6 +2985,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -3285,6 +3299,8 @@ Long poll for work items in the queue.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -3571,6 +3587,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -3864,6 +3882,8 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -4100,6 +4120,8 @@ Stop a work item, initiating graceful or forced shutdown.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -4411,6 +4433,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MessageBatches2024_09_24("message-batches-2024-09-24")`
@@ -4704,6 +4728,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -5008,6 +5034,8 @@ Get statistics about the work queue for an environment.
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 

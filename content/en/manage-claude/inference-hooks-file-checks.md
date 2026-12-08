@@ -15,7 +15,7 @@ Security teams can check MIP labels without inspecting the full file. See [Check
 With **Check files** and **Enforce verdicts** on, outside shadow mode and inside the rollout percentage, a covered upload goes through these steps:
 
 1. A member attaches a file on claude.ai.
-2. If the file is over your organization’s [size limit](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover), Anthropic refuses it. No frame is sent.
+2. If the file is over your organization’s [size limit](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#choose-what-to-check), Anthropic refuses it by default. No file frame is sent.
 3. Anthropic reads the file’s [sensitivity labels](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#check-labels-only).
 4. Anthropic sends a [file frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-file-frame) to your AI security server. The frame holds the whole file only if **Send file content** is on. The upload waits.
 5. Your server returns a verdict within the **File verdict timeout (ms)** that you set.
@@ -32,13 +32,13 @@ config:
 ---
 flowchart LR
   accTitle: How a file check works
-  accDescr: A member attaches a file. A file over the size limit is refused. Otherwise Anthropic reads its labels and sends a file frame to your server, which returns a verdict that allows or denies the upload.
+  accDescr: A member attaches a file. A file over the size limit gets no check and is refused by default. Otherwise, Anthropic reads its labels and sends a file frame to your server, which returns a verdict that allows or denies the upload.
   s1["1. A member attaches a file"] --> s2["2. Anthropic checks the size limit"]
   s2 --> s3["3. Anthropic reads the labels"]
   s3 --> s4["4. Anthropic sends a file frame, with content only if configured"]
   s4 --> s5["5. Your server returns a verdict"]
   s5 --> s6["6. Allow: proceeds. Deny: refused"]
-  s2 --> refused["Over the limit: refused, no frame sent"]
+  s2 --> refused["Over the limit: refused by default, no file frame sent"]
 ```
 
 These steps show what happens when your server answers. If it doesn’t, **Failure handling** determines what happens; see [Set up Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#set-up-inference-hooks). File checks use the same endpoint, signing secret, and **Failure handling** setting as prompt checks. [Shadow mode](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#shadow-mode), the rollout percentage, and **Limit by role** apply to them too.
@@ -63,7 +63,7 @@ An upload that this page doesn’t list might not be checked. Zero data retentio
 A file check covers some uploads on claude.ai, and it’s not a hard boundary. It doesn’t cover every Claude product or every way that content reaches Claude. These aren’t checked, or aren’t always checked:
 
 * **Products and screens other than chats and projects.** Claude Code, Cowork, cloud sessions (including a chat that continues as one), [the new version of projects](https://support.claude.com/en/articles/9517075), the Files API, Claude Tag, and Claude in Chrome.
-* **Large files.** In shadow mode or outside the rollout percentage, a covered file over your size limit isn’t refused, and your server gets no frame for it.
+* **Large files.** A covered file over your size limit gets no file frame, and Anthropic doesn’t refuse it in shadow mode, outside the rollout percentage, or under [**Allow with no check**](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#choose-what-to-check).
 * **Content that a member doesn’t upload on claude.ai.** Files that Claude fetches or sends through a connector, or moves from a linked computer. Text that syncs from a connected source, such as Google Drive. Files from Slack, Microsoft Teams, Discord, or email, and meeting content.
 * **Files that the app sends as text.** The app can read a plain text or code file itself and send its text with the message, as it usually does in the unified Claude experience. Pasted text and voice text go the same way. This text gets no file check, and it can be stored before your server answers. Only a prompt check can see it, and of a long text it might see only part, or nothing, so keep **Check prompts and tool calls** on. If the app also uploads a copy, a deny of the copy might not stop the text.
 

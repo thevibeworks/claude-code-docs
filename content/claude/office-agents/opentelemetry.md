@@ -328,7 +328,10 @@ response overrides the manifest parameter. If `entra_sso=1` is set and
 the add-in signs in through your own Entra app registration, you can also
 deliver these keys as ID token claims, as
 [Per-user configuration](https://claude.com/docs/office-agents/third-party-platforms.md#per-user-configuration)
-describes.
+describes. Leave `otlp_headers` out of the claims when it holds a credential,
+because
+[other users can likely read extension attributes](https://claude.com/docs/office-agents/third-party-platforms.md#keep-credentials-out-of-extension-attributes).
+Deliver it through a bootstrap endpoint instead.
 
 **Manifest URL parameter.** Append the keys to the taskpane URL in your
 custom manifest, with `otlp_headers` after `#` so the credential stays out of [server request logs](https://claude.com/docs/office-agents/third-party-platforms.md#keep-credentials-out-of-the-manifest-url-query-string).

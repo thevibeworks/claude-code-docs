@@ -58,6 +58,8 @@ Your server can expose these to Claude:
 * [Text](https://modelcontextprotocol.io/specification/latest/schema#textcontent) and [image-based](https://modelcontextprotocol.io/specification/latest/server/tools#image-content) tool results
 * [Text](https://modelcontextprotocol.io/specification/latest/schema#textresourcecontents) and [binary](https://modelcontextprotocol.io/specification/latest/schema#blobresourcecontents) resources
 
+On specification version 2026-07-28, your server can also ask the person for input during a tool call, with a form or a link. See [Ask the user for input with MCP elicitation](https://claude.com/docs/connectors/building/elicitation.md) for where Claude shows these requests, the specification version to target, and the limits.
+
 Claude doesn't yet support these MCP features, so don't build a feature that depends on them:
 
 * Resource subscriptions

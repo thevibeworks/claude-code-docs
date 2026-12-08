@@ -111,6 +111,8 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -19354,7 +19356,7 @@ Register the end customers that your platform serves, so each request can name w
 
 ### Create User Profile
 
-`$client->beta->userProfiles->create(?AccessType accessType, ?string externalID, ?BetaUserProfileExternalUserDetailsParams externalUserDetails, ?\Datetime externalUserOnboardedAt, ?array<string,string> metadata, ?string name, ?list<AnthropicBeta> betas, ?string workspaceID): BetaUserProfile`
+`$client->beta->userProfiles->create(?AccessType accessType, ?BetaUserProfileExternalUserDetailsParams externalUserDetails, ?array<string,string> metadata, ?string name, ?array<string,BetaUserProfilePolicyAttestationParams> policyAttestations, ?list<AnthropicBeta> betas, ?string workspaceID): BetaUserProfile`
 
 **POST** `/v1/user_profiles`
 
@@ -19368,17 +19370,9 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   How the platform uses the API for this entity. `application` (default): the profile represents an individual end-user of the platform's product. `passthrough`: the profile identifies a company the platform resells Claude access to.
 
-- `externalID?: optional string`
-
-  Platform's own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-
 - `externalUserDetails?: optional BetaUserProfileExternalUserDetailsParams`
 
   Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead.
-
-- `externalUserOnboardedAt?: optional \Datetime`
-
-  When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
 
 - `metadata?: optional array<string,string>`
 
@@ -19387,6 +19381,10 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 - `name?: optional string`
 
   Optional for all profiles. Real-world name of the entity this profile represents (company or individual); for a company the platform resells Claude access to (`access_type` `passthrough`), that company's name where known. Maximum 255 characters.
+
+- `policyAttestations?: optional array<string,BetaUserProfilePolicyAttestationParams>`
+
+  Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
 
 - `betas?: optional list<AnthropicBeta>` (header parameter)
 
@@ -19410,9 +19408,25 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
+  - `AccessType accessType`
+
+    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
+
   - `\Datetime createdAt`
 
     When this user profile was created, in RFC 3339 format.
+
+  - `list<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
+
+    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
   - `array<string,string> metadata`
 
@@ -19422,29 +19436,17 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
 
-  - `array<string,BetaUserProfileTrustGrant> trustGrants`
+  - `array<string,BetaUserProfilePolicyAttestation> policyAttestations`
 
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
 
   - `\Datetime updatedAt`
 
     When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-  - `?AccessType accessType`
-
-    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
-
-  - `?string externalID`
-
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
-
-  - `?BetaUserProfileExternalUserDetails externalUserDetails`
-
-    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
-
-  - `?\Datetime externalUserOnboardedAt`
-
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
 
 #### Example
 
@@ -19460,7 +19462,6 @@ $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaUserProfile = $client->beta->userProfiles->create(
   accessType: 'application',
-  externalID: 'x',
   externalUserDetails: [
     'accountStatus' => 'active',
     'country' => 'US',
@@ -19470,9 +19471,11 @@ $betaUserProfile = $client->beta->userProfiles->create(
     'onboardedAt' => new \DateTimeImmutable('2024-11-02T08:15:00Z'),
     'referenceID' => 'user_12345',
   ],
-  externalUserOnboardedAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
   metadata: [],
   name: 'Example User',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+  ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
 );
@@ -19485,18 +19488,10 @@ var_dump($betaUserProfile);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -19506,13 +19501,35 @@ var_dump($betaUserProfile);
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
 ### List User Profiles
 
-`$client->beta->userProfiles->list(?int limit, ?Order order, ?OrderBy orderBy, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<BetaUserProfile>`
+`$client->beta->userProfiles->list(?list<BetaUserProfileEnforcementStatus> enforcementStatus, ?int limit, ?Order order, ?OrderBy orderBy, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<BetaUserProfile>`
 
 **GET** `/v1/user_profiles`
 
@@ -19521,6 +19538,10 @@ List the user profiles in your organization, newest first by default.
 See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/user-profiles?sdk_languages=php) for how to set up and manage profiles.
 
 #### Parameters
+
+- `enforcementStatus?: optional list<BetaUserProfileEnforcementStatus>` (query parameter)
+
+  Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment.
 
 - `limit?: optional int` (query parameter)
 
@@ -19562,9 +19583,25 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
+  - `AccessType accessType`
+
+    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
+
   - `\Datetime createdAt`
 
     When this user profile was created, in RFC 3339 format.
+
+  - `list<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
+
+    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
   - `array<string,string> metadata`
 
@@ -19574,29 +19611,17 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
 
-  - `array<string,BetaUserProfileTrustGrant> trustGrants`
+  - `array<string,BetaUserProfilePolicyAttestation> policyAttestations`
 
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
 
   - `\Datetime updatedAt`
 
     When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-  - `?AccessType accessType`
-
-    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
-
-  - `?string externalID`
-
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
-
-  - `?BetaUserProfileExternalUserDetails externalUserDetails`
-
-    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
-
-  - `?\Datetime externalUserOnboardedAt`
-
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
 
 #### Example
 
@@ -19607,10 +19632,12 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\UserProfiles\BetaUserProfileEnforcementStatus;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->userProfiles->list(
+  enforcementStatus: [BetaUserProfileEnforcementStatus::UNRESTRICTED],
   limit: 0,
   order: 'asc',
   orderBy: 'created_at',
@@ -19629,18 +19656,10 @@ var_dump($page);
   "data": [
     {
       "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-      "created_at": "2026-03-15T10:00:00Z",
-      "metadata": {},
-      "name": "Example User",
-      "trust_grants": {
-        "cyber": {
-          "status": "active"
-        }
-      },
-      "type": "user_profile",
-      "updated_at": "2026-03-15T10:00:00Z",
       "access_type": "application",
-      "external_id": "user_12345",
+      "created_at": "2026-03-15T10:00:00Z",
+      "enforcement_actions": [],
+      "enforcement_status": "unrestricted",
       "external_user_details": {
         "account_status": "active",
         "country": "US",
@@ -19650,7 +19669,19 @@ var_dump($page);
         "onboarded_at": "2024-11-02T08:15:00Z",
         "reference_id": "user_12345"
       },
-      "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+      "metadata": {},
+      "name": "Example User",
+      "policy_attestations": {},
+      "programs": {
+        "cyber": {
+          "requirements": null,
+          "status": "active",
+          "tiers": {}
+        },
+        "efs": null
+      },
+      "type": "user_profile",
+      "updated_at": "2026-03-15T10:00:00Z"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
@@ -19695,9 +19726,25 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
+  - `AccessType accessType`
+
+    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
+
   - `\Datetime createdAt`
 
     When this user profile was created, in RFC 3339 format.
+
+  - `list<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
+
+    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
   - `array<string,string> metadata`
 
@@ -19707,29 +19754,17 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
 
-  - `array<string,BetaUserProfileTrustGrant> trustGrants`
+  - `array<string,BetaUserProfilePolicyAttestation> policyAttestations`
 
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
 
   - `\Datetime updatedAt`
 
     When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-  - `?AccessType accessType`
-
-    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
-
-  - `?string externalID`
-
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
-
-  - `?BetaUserProfileExternalUserDetails externalUserDetails`
-
-    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
-
-  - `?\Datetime externalUserOnboardedAt`
-
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
 
 #### Example
 
@@ -19757,18 +19792,10 @@ var_dump($betaUserProfile);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -19778,13 +19805,35 @@ var_dump($betaUserProfile);
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
 ### Update User Profile
 
-`$client->beta->userProfiles->update(string userProfileID, ?AccessType accessType, ?string externalID, ?BetaUserProfileExternalUserDetailsParams externalUserDetails, ?\Datetime externalUserOnboardedAt, ?array<string,string> metadata, ?string name, ?list<AnthropicBeta> betas, ?string workspaceID): BetaUserProfile`
+`$client->beta->userProfiles->update(string userProfileID, ?AccessType accessType, ?BetaUserProfileExternalUserDetailsParams externalUserDetails, ?array<string,string> metadata, ?string name, ?array<string,BetaUserProfilePolicyAttestationParams> policyAttestations, ?list<AnthropicBeta> betas, ?string workspaceID): BetaUserProfile`
 
 **POST** `/v1/user_profiles/{user_profile_id}`
 
@@ -19802,17 +19851,9 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   If present, replaces the stored access type. Omit to leave unchanged.
 
-- `externalID?: optional string`
-
-  If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-
 - `externalUserDetails?: optional BetaUserProfileExternalUserDetailsParams`
 
   Details about the entity this profile represents, as the platform states them. Each field sent replaces the stored value; omit a field to leave it unchanged. Once set, a value cannot be cleared and `null` is rejected. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers.
-
-- `externalUserOnboardedAt?: optional \Datetime`
-
-  If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
 
 - `metadata?: optional array<string,string>`
 
@@ -19821,6 +19862,10 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 - `name?: optional string`
 
   If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters.
+
+- `policyAttestations?: optional array<string,BetaUserProfilePolicyAttestationParams>`
+
+  Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
 
 - `betas?: optional list<AnthropicBeta>` (header parameter)
 
@@ -19844,9 +19889,25 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
+  - `AccessType accessType`
+
+    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
+
   - `\Datetime createdAt`
 
     When this user profile was created, in RFC 3339 format.
+
+  - `list<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
+
+    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
   - `array<string,string> metadata`
 
@@ -19856,29 +19917,17 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
 
-  - `array<string,BetaUserProfileTrustGrant> trustGrants`
+  - `array<string,BetaUserProfilePolicyAttestation> policyAttestations`
 
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
 
   - `\Datetime updatedAt`
 
     When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-  - `?AccessType accessType`
-
-    How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
-
-  - `?string externalID`
-
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
-
-  - `?BetaUserProfileExternalUserDetails externalUserDetails`
-
-    Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
-
-  - `?\Datetime externalUserOnboardedAt`
-
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
 
 #### Example
 
@@ -19895,7 +19944,6 @@ $client = new Client(apiKey: 'my-anthropic-api-key');
 $betaUserProfile = $client->beta->userProfiles->update(
   'uprof_011CZkZCu8hGbp5mYRQgUmz9',
   accessType: 'application',
-  externalID: 'x',
   externalUserDetails: [
     'accountStatus' => 'suspended',
     'country' => 'SE',
@@ -19905,9 +19953,11 @@ $betaUserProfile = $client->beta->userProfiles->update(
     'onboardedAt' => new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
     'referenceID' => 'x',
   ],
-  externalUserOnboardedAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
   metadata: ['foo' => 'string'],
   name: 'x',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+  ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
 );
@@ -19920,18 +19970,10 @@ var_dump($betaUserProfile);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -19941,7 +19983,29 @@ var_dump($betaUserProfile);
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -20167,6 +20231,278 @@ var_dump($betaUserProfileActionURL);
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+## Beta › User Profiles › Eligibility Lists
+
+### List Eligibility Lists
+
+`$client->beta->userProfiles->eligibilityLists->list(string policy, ?int limit, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<EligibilityList>`
+
+**GET** `/v1/user_profiles/eligibility_lists`
+
+List the versions of the eligibility list that `policy` names, newest first. To learn whether the newest version has changed from the one you hold, send `limit=1` and compare the `id`. Only platforms that Anthropic has approved for this can call it.
+
+#### Parameters
+
+- `policy: string` (query parameter)
+
+  The policy attestation key that names the list. A value that names no list returns no versions.
+
+- `limit?: optional int` (query parameter)
+
+  The maximum number of versions to return, from 1 to 1000. Defaults to 20.
+
+- `page?: optional string` (query parameter)
+
+  The cursor for the page to return, taken from `next_page` in a previous response.
+
+  Leave it out to get the first page.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header.
+
+- `workspaceID?: optional string` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class EligibilityList`
+
+  - `"eligibility_list" type`
+
+    Object type. Always `eligibility_list`.
+
+  - `string id`
+
+    Unique identifier for this version, prefixed `elst_`. Each version of a list has a new one.
+
+  - `\Datetime createdAt`
+
+    When Anthropic published this version, in RFC 3339 format.
+
+  - `EligibilityListFile file`
+
+    The length and hash of this version's file, for checking a downloaded copy.
+
+  - `string policy`
+
+    The policy attestation key that names this version's list.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->userProfiles->eligibilityLists->list(
+  policy: 'policy',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "elst_011CZkZEw1jJdr7oATSiWoB2",
+      "created_at": "2026-11-20T17:00:00Z",
+      "file": {
+        "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "size_bytes": 5641440
+      },
+      "policy": "efs_edc_20261119",
+      "type": "eligibility_list"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Eligibility List
+
+`$client->beta->userProfiles->eligibilityLists->retrieve(string eligibilityListID, ?list<AnthropicBeta> betas, ?string workspaceID): EligibilityList`
+
+**GET** `/v1/user_profiles/eligibility_lists/{eligibility_list_id}`
+
+Read one version of an eligibility list. Only platforms that Anthropic has approved for this can call it.
+
+#### Parameters
+
+- `eligibilityListID: string` (path parameter)
+
+  The ID of the version to read (`elst_...`).
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header.
+
+- `workspaceID?: optional string` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `class EligibilityList`
+
+  - `"eligibility_list" type`
+
+    Object type. Always `eligibility_list`.
+
+  - `string id`
+
+    Unique identifier for this version, prefixed `elst_`. Each version of a list has a new one.
+
+  - `\Datetime createdAt`
+
+    When Anthropic published this version, in RFC 3339 format.
+
+  - `EligibilityListFile file`
+
+    The length and hash of this version's file, for checking a downloaded copy.
+
+  - `string policy`
+
+    The policy attestation key that names this version's list.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `EligibilityListNotFoundException` (HTTP status 404, error code `eligibility_list_not_found`)
+
+  No version of an eligibility list that the organization can read has this ID.
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaEligibilityList = $client->beta->userProfiles->eligibilityLists->retrieve(
+  'elst_011CZkZEw1jJdr7oATSiWoB2',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEligibilityList);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "elst_011CZkZEw1jJdr7oATSiWoB2",
+  "created_at": "2026-11-20T17:00:00Z",
+  "file": {
+    "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "size_bytes": 5641440
+  },
+  "policy": "efs_edc_20261119",
+  "type": "eligibility_list"
+}
+```
+
+### Download Eligibility List
+
+`$client->beta->userProfiles->eligibilityLists->download(string eligibilityListID, ?list<AnthropicBeta> betas, ?string workspaceID): download`
+
+**GET** `/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content`
+
+Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's `file.size_bytes` and `file.sha256`, and download again if either differs. Only platforms that Anthropic has approved for this can call it.
+
+#### Parameters
+
+- `eligibilityListID: string` (path parameter)
+
+  The ID of the version whose file to download (`elst_...`).
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header.
+
+- `workspaceID?: optional string` (header parameter)
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+#### Returns
+
+- `mixed`
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `EligibilityListFileRetiredException` (HTTP status 404, error code `eligibility_list_file_retired`)
+
+  The version's file has been retired. List the versions again and download the newest.
+
+- `EligibilityListNotFoundException` (HTTP status 404, error code `eligibility_list_not_found`)
+
+  No version of an eligibility list that the organization can read has this ID.
+
+- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$response = $client->beta->userProfiles->eligibilityLists->download(
+  'elst_011CZkZEw1jJdr7oATSiWoB2',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($response);
 ```
 
 ## Beta › User Profiles › Providers › Google › Data Controls
@@ -27549,7 +27885,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Example
 
@@ -28083,7 +28419,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Example
 
@@ -28332,7 +28668,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Example
 
@@ -29267,7 +29603,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 - `WorkspaceCreatedIncompleteException` (HTTP status 503, error code `workspace_created_incomplete`)
 
@@ -29723,7 +30059,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 - `ChangeOutcomeUnknownException` (HTTP status 503, error code `change_outcome_unknown`)
 
@@ -32135,8 +32471,7 @@ sorted by project ID. Classic projects are reported by
 `/apps/chat/projects` instead. Use `group_by[]` to break projects out per
 member or per RBAC group, and `filter[]` to scope results; the parameter
 descriptions list the supported dimensions. Available to organizations on
-a Claude Enterprise plan that have these projects turned on; other
-organizations get a 404. Requires an API key with the `read:analytics`
+a Claude Enterprise plan. Requires an API key with the `read:analytics`
 scope.
 
 #### Parameters

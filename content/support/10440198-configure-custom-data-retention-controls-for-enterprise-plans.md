@@ -40,6 +40,8 @@ Data retention is based on the last observed activity:
 
 - **For artifacts:** Retention period starts from the last time someone opened or edited the artifact.
 
+- **For most scheduled task runs:** Your chat retention period or your period for all data applies, whichever is shorter, measured from the most recent activity in the run. Opening a run may not count as activity.
+
 The minimum retention period is 30 days, and each month is counted as 30 days. For example, a three-month retention period equals 90 days.
 
 ## What gets deleted
@@ -52,7 +54,9 @@ When data reaches the end of its retention period:
 
 - **For artifacts:** Artifacts are deleted under a retention period that covers artifacts, not with the chat or project they were made in. This includes artifacts Claude creates in chats, with some exceptions. For example, Research reports and artifacts in some older chats are deleted with their chat, along with any link published from them. A retention period that covers artifacts doesn't delete artifacts published with a public link.
 
-- If your organization has the new unified Claude experience, see “Data retention and deletion” in **Set up and manage the new unified Claude experience for your Enterprise organization** for what custom data retention covers there.
+- **For scheduled task runs:** Most inactive runs are deleted with their transcripts and the files in their workspace. Almost all files that a run sent you on or after October 21, 2026 are deleted with it. Older files may remain. Deleting a run doesn't usually delete its scheduled task. Runs in a project that isn't on the new version of projects follow your chat retention period or your period for all data, not your project retention period. Anything a run saved to the project stays with the project.
+
+- If your organization has the new unified Claude experience, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)** for what custom data retention covers there.
 
 ## Important considerations
 
@@ -78,7 +82,7 @@ To set custom retention periods:
 
 4. Save your changes.
 
-**Important:** Custom retention periods apply to content in chats, projects, and artifacts. They don't apply to standalone **[Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)** at claude.ai/design,[**Claude Tag**](https://support.claude.com/en/articles/15594475-what-is-claude-tag), **[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
+**Important:** Custom retention periods apply to content in chats, projects, artifacts, and most Cowork scheduled task runs. They don't apply to standalone **[Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)** at claude.ai/design, **[Claude Tag](https://support.claude.com/en/articles/15594475-what-is-claude-tag)**, **[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**, Claude Code routines, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
 
 ## Example retention calculation
 
@@ -86,4 +90,4 @@ If a conversation’s last message is at 3PM UTC on March 1, nobody opens it aft
 
 ## Monitor retention-related activities
 
-All retention-related actions and changes are automatically tracked in **[audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**. You can access these logs to monitor changes to retention settings and data deletion events.
+Most retention-related actions and changes are automatically tracked in **[audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**. You can access these logs to monitor changes to retention settings and data deletion events. Deletions of scheduled task runs under a retention period don't appear in these logs or in the Compliance API's activity feed. A deleted run also leaves the Compliance API's list of sessions.

@@ -123,6 +123,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
     - `MESSAGE_BATCHES_2024_09_24("message-batches-2024-09-24")`
@@ -187,41 +189,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     Unique identifier for this user profile, prefixed `uprof_`.
 
-  - `OffsetDateTime createdAt`
-
-    When this user profile was created, in RFC 3339 format.
-
-    format: date-time
-
-  - `Metadata metadata`
-
-    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-
-  - `Optional<String> name`
-
-    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
-
-  - `TrustGrants trustGrants`
-
-    Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
-
-    - `Status status`
-
-      Status of the trust grant.
-
-      - `ACTIVE("active")`
-
-      - `PENDING("pending")`
-
-      - `REJECTED("rejected")`
-
-  - `OffsetDateTime updatedAt`
-
-    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-    format: date-time
-
-  - `Optional<AccessType> accessType`
+  - `AccessType accessType`
 
     How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
 
@@ -233,11 +201,101 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
       The user profile represents a company that the platform resells Claude access to.
 
-  - `Optional<String> externalId`
+  - `OffsetDateTime createdAt`
 
-    Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
+    When this user profile was created, in RFC 3339 format.
 
-  - `Optional<BetaUserProfileExternalUserDetails> externalUserDetails`
+    format: date-time
+
+  - `List<BetaUserProfileEnforcementAction> enforcementActions`
+
+    The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `class BetaUserProfileEnforcementActionRestriction`
+
+      Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+      - `JsonValue type = "restriction"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        The next step on the action: `verify` or `null`. `verify`: the end user can clear it now by passing an identity check. `null`: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+        - `UNSUPPORTED_REGION("unsupported_region")`
+
+        - `FRAUD_OR_ABUSE("fraud_or_abuse")`
+
+        - `HIGH_HARM("high_harm")`
+
+        - `USAGE_POLICY_VIOLATION("usage_policy_violation")`
+
+        - `ACCOUNT_COMPROMISE("account_compromise")`
+
+        - `UNSPECIFIED("unspecified")`
+
+    - `class BetaUserProfileEnforcementActionBan`
+
+      Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+      - `JsonValue type = "ban"`
+
+      - `String id`
+
+        The action's ID (`enac_...`), stable while the action is open.
+
+      - `Optional<BetaUserProfileEnforcementActionNextStep> action`
+
+        Always `null`: the end user cannot clear a ban.
+
+      - `Optional<OffsetDateTime> expiresAt`
+
+        Always `null`: a ban has no end date.
+
+        format: date-time
+
+      - `OffsetDateTime openedAt`
+
+        When Anthropic opened the action, in RFC 3339 format.
+
+        format: date-time
+
+      - `BetaUserProfileEnforcementActionReason reason`
+
+        Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+  - `BetaUserProfileEnforcementStatus enforcementStatus`
+
+    Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+    - `UNRESTRICTED("unrestricted")`
+
+    - `PENDING("pending")`
+
+    - `RESTRICTED("restricted")`
+
+    - `BANNED("banned")`
+
+  - `BetaUserProfileExternalUserDetails externalUserDetails`
 
     Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
@@ -291,9 +349,111 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
       The platform's own reference for the entity. `null` until the platform supplies one.
 
-  - `Optional<OffsetDateTime> externalUserOnboardedAt`
+  - `Metadata metadata`
 
-    When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
+    Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+  - `Optional<String> name`
+
+    Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
+
+  - `PolicyAttestations policyAttestations`
+
+    Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+    - `class BetaUserProfilePolicyAttestationListMatch`
+
+      The platform found the end customer in a version of the attestation key's eligibility list.
+
+      - `JsonValue type = "list"`
+
+      - `String eligibilityListId`
+
+        ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+    - `class BetaUserProfilePolicyAttestationDefinition`
+
+      The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+      - `JsonValue type = "policy"`
+
+    - `class BetaUserProfilePolicyAttestationUnspecified`
+
+      The attestation was recorded without saying how it was established.
+
+      - `JsonValue type = "unspecified"`
+
+  - `BetaUserProfilePrograms programs`
+
+    The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
+
+    - `Optional<BetaUserProfileCyberProgram> cyber`
+
+      The profile's standing in the Cyber Verification Program. `null` when the profile has no status in it. Only retrieving the profile gives the full answer: a list or update response can show `null`, or a status other than `active`, for a profile that reads `active` when retrieved.
+
+      - `Optional<BetaUserProfileCyberRequirements> requirements`
+
+        What a request that names the profile must allow to get the relaxed safeguards of every `active` tier. `null` when no tier is `active`, and wherever `tiers` is `{}`.
+
+        - `boolean dataRetention`
+
+          Whether Anthropic must be able to retain the request's inference data.
+
+        - `boolean humanReview`
+
+          Whether Anthropic personnel must be allowed to review the data retained from the request.
+
+      - `BetaUserProfileProgramStatus status`
+
+        `active` when at least one tier is `active`, or when the profile has the program's access to earlier models. That access is not a tier: a profile that has it alone reads `active` with every tier `inactive`, or with `tiers` `{}` on a response that does not report tiers. When nothing is `active`, `pending` means that an application or enrollment is under review, or that what Anthropic approved does not yet apply to this profile, and `rejected` means that the application or enrollment was declined.
+
+        - `ACTIVE("active")`
+
+          The profile is in the program.
+
+        - `PENDING("pending")`
+
+          The profile is not in the program yet, and something is still awaited.
+
+        - `REJECTED("rejected")`
+
+          The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+
+      - `Tiers tiers`
+
+        The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+    - `Optional<BetaUserProfileEfsProgram> efs`
+
+      The profile's standing in Enterprise Frontier Safeguards. `null` unless the platform's attestation for the program is in place on this profile, or the entity it represents has applied to the program. A list of user profiles does not report this program: there it reads `null` for every profile, so retrieve the profile to read it.
+
+      - `Features features`
+
+        The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize.
+
+        - `Status status`
+
+          `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step.
+
+          - `ACTIVE("active")`
+
+          - `INACTIVE("inactive")`
+
+      - `BetaUserProfileProgramStatus status`
+
+        Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`.
+
+  - `OffsetDateTime updatedAt`
+
+    When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
 
     format: date-time
 
@@ -323,18 +483,10 @@ public final class Main {
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -344,6 +496,28 @@ public final class Main {
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```

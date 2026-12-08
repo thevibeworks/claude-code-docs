@@ -199,7 +199,7 @@ The `kubectl` commands in this section use the `$server` variable from [Upgrade 
 
 * **After a patch upgrade:** [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Both releases use the same schema.
 
-* **After a minor or major upgrade:** Open `CHANGELOG.md` in the new archive. Read the section of every release that came after the one that you’re going back to.
+* **After a minor or major upgrade:** Open `CHANGELOG.md` in the new archive. Read the section of every release that came after the one that you’re going back to. Before your first command, also read the steps that those sections give or point to for going back or restoring. Follow this page’s steps, plus each step that the page lacks, such as stopping dispatchers or setting privileges again on the restored database.
 
   * If a section says that the old release can’t start on the migrated database, restore the backup.
   * Otherwise, deploy the old release again. If that fails with `cannot downgrade`, restore the backup.

@@ -167,7 +167,9 @@ The `actor` field is a discriminated union. The `type` discriminator tells you w
 | `system_actor` | Automated background processing performed by Anthropic systems, acting without a user or customer credential. | `service` (nullable; the name of the automated process that performed the action, when known) |
 | `scim_directory_sync_actor` | An identity provider (such as Okta, Microsoft Entra ID, or JumpCloud) pushed a change through SCIM directory sync. | `workos_event_id`, `directory_id`, `idp_connection_type` (nullable; for example `OktaSCIMV2`, `AzureSCIMV2`) |
 
-A `user_actor` activity does not always mean the user took the action. Processes that Anthropic runs on a user’s behalf, such as a memory migration, can currently appear as `user_actor` for that user rather than as `system_actor`. An `ip_address` of `0.0.0.0` does not tell these apart: `platform_memory_store_created`, `platform_memory_created`, `platform_memory_updated`, and `platform_memory_deleted` currently show that value whoever performed them.
+A `user_actor` activity does not always mean the user took the action. Processes that Anthropic runs on a user’s behalf can appear as `user_actor` for that user rather than as `system_actor`.
+
+On the memory activities `platform_memory_store_created`, `platform_memory_created`, `platform_memory_updated`, and `platform_memory_deleted`, an `ip_address` of `0.0.0.0` means that no client address was recorded. That value does not show whether the user or Anthropic acted.
 
 A `claude_*_viewed` activity means a Claude app loaded content, not that a person viewed it. Types such as `claude_chat_viewed`, `claude_file_viewed`, and `claude_project_viewed` are recorded each time a Claude app loads the chat, file, or project from Anthropic’s servers. Repeated loads are not deduplicated. The web, desktop, and mobile apps load content at different moments, sometimes in the background, and can display a cached copy without loading it. Counts of these activities vary by platform as a result, and they do not correspond to messages sent or screens viewed.
 

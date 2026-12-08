@@ -138,7 +138,7 @@ Start a fresh thread in the channel and ask Claude to use what you added, such a
 >
 > If you choose a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), give each session its own container. Run each runner process in a fresh container or VM that's destroyed when the process exits, with `--capacity 1` and the default `--drain-grace-sec 0`, and don't reuse a filesystem between runner restarts.
 >
-> Shared containers leave behind session transcripts and Claude Tag memory, including memory from private channels and group chats. A later session on the same container or disk can read and change them. To prevent this risk, Anthropic strongly recommends one fresh container or VM per session, as described in [Harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy#harden-your-deployment).
+> Shared containers leave behind session transcripts and Claude Tag memory, including memory from private channels and [group DMs](https://claude.com/docs/claude-tag/users/group-dms.md). A later session on the same container or disk can read and change them. To prevent this risk, Anthropic strongly recommends one fresh container or VM per session, as described in [Harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy#harden-your-deployment).
 
 ### Which environment a channel's sessions use
 

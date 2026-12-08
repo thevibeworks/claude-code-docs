@@ -135,6 +135,11 @@ You can set these values under **Check files**, even while that switch is off:
 
 To save a change to either one, click **Save changes** or press Enter. **Discard** drops your edit.
 
+Also under **Check files**, **Files over the limit** saves your choice right away and sets what happens to a covered file over your size limit:
+
+* **Block (default):** refuses the file, except in shadow mode or outside the rollout percentage.
+* **Allow with no check:** passes the file with no file frame, so a member can skip the check by making a file larger than the limit.
+
 Turning **Check files** off also turns **Send file content** off, and your file size limit no longer applies. If you turn it back on, **Send file content** stays off until you turn it on again.
 
 A change to a switch or value here takes about a minute to reach every Anthropic server.

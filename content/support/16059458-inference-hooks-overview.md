@@ -10,6 +10,12 @@ Because this check happens inside Claude’s infrastructure rather than on someo
 
 Common uses include data loss prevention, real-time transcript archival, and enforcing your own organization’s policies.
 
+## Check files when they're uploaded (beta)
+
+On Enterprise plans, your server can also check files that users upload to Claude before the files are stored. File checks are in beta and off by default.
+
+For setup steps and limits, see the **[File checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)** docs.
+
 ## Technical documentation
 
 For the full technical documentation, including configuring and monitoring the hook, implementing an endpoint, verifying request signatures, and the API reference, see **[Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks)**.

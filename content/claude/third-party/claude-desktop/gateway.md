@@ -659,6 +659,8 @@ Have your gateway accept unknown keys anywhere in the `safeguards` field and pas
 
 The provider behind your gateway also needs to run the review for the model that a session uses. To check that the provider does, [test each model](#test-auto-mode-checks-on-one-device).
 
+If your gateway forwards requests to Amazon Bedrock, have your gateway send them in the [InvokeModel format](https://code.claude.com/docs/en/llm-gateway-protocol#api-formats), or to an endpoint that implements the Anthropic Messages API, such as [Amazon Bedrock Mantle](https://claude.com/docs/third-party/claude-desktop/mantle.md). The Converse API doesn't pass the review through. In the InvokeModel format, Amazon Bedrock reads beta values from the `anthropic_beta` body field, not from the `anthropic-beta` header. For each request whose `anthropic-beta` header carries the `dangerous-tool-use-2026-09-03` value, have your gateway put the value in the `anthropic_beta` field.
+
 > [!WARNING]
 >
 > The `safeguards` field describes the session so that the provider can judge each action. A gateway that logs request bodies logs this field too. The field includes details such as the following:
@@ -693,11 +695,15 @@ Otherwise, turn the setting on for one test device alone. Pick a device that isn
 
 **1. Run one task in Auto mode**
 
-Note the time in UTC. Start a Code session on the device itself, not on an SSH host, and select **Auto mode**. Ask Claude for an action that Auto mode reviews, such as creating a file outside the project folder or fetching a web page. If the card appears, select **Continue**, because the session may write its result only after you answer.
+Note the time in UTC. Start a Code session on the device itself, not on an SSH host. Under the message box, select a [model that supports Auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode), and then select **Auto** in the permission mode menu.
+
+If the **Auto** row is missing or shows `Disabled by your organization`, check that [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) isn't `false`, and that [Claude Code managed settings](https://code.claude.com/docs/en/managed-settings) on the device don't set `disableAutoMode`.
+
+Ask Claude for an action that Auto mode reviews, such as creating a file outside the project folder or fetching a web page. If the card appears, select **Continue**, because the session may write its result only after you answer. Go to the next step even if the action or the turn fails.
 
 **2. Read the result in the diagnostic report**
 
-Right after the task, go to **Help > Troubleshooting > Generate Diagnostic Report** and select **Export to file**. In the exported report, open `cli-diagnostics-log.txt` and find the lines whose `event` is `cli_api_auto_mode_server_check`. Every session on the device writes to this log, so read only the lines whose `timestamp` is later than the time you noted. Each line's `data` holds a `state`, a `switch`, and sometimes a `reason`. Look them up under [Auto mode check results in the diagnostic report](#auto-mode-check-results-in-the-diagnostic-report).
+Right after the task, go to **Help > Troubleshooting > Generate Diagnostic Report** and select **Export to file**. In the saved `.zip` file, open `cli-diagnostics-log.txt` and find the lines whose `event` is `cli_api_auto_mode_server_check`. Every session on the device writes to this log, so read only the lines whose `timestamp` is later than the time you noted. Each line's `data` holds a `state`, a `switch`, and sometimes a `reason`. Look them up under [Auto mode check results in the diagnostic report](#auto-mode-check-results-in-the-diagnostic-report).
 
 #### Auto mode check results in the diagnostic report
 
@@ -716,7 +722,7 @@ A `requested` line means that the session asked for the review. The lines after 
 | Only `requested`, and Claude's actions show as `Blocked` | The session couldn't read the verdicts, or the response ended before they arrived. | If the log also holds `cli_stream_failed` lines, see the streaming requirement in [Context window and compaction](#context-window-and-compaction). Otherwise, follow the `server_unrecognized_result` row. |
 | Only `requested`, and the turn failed with an error that doesn't name Auto mode | The request that asked for the review got an error. | See [Troubleshoot](#troubleshoot). |
 | Only `requested`, and the turn finished | No action in the turn got a verdict. | Check your gateway's logs for errors on the requests that asked for the review. If you find a `500` or `502`, follow the `beta_rejected` row. If there are no errors, start a new session, and ask for an action that Auto mode reviews. |
-| No `cli_api_auto_mode_server_check` line | The session recorded nothing about the review. | Check that the session ran in **Auto mode**, then update Claude Desktop. |
+| No `cli_api_auto_mode_server_check` line | The session recorded nothing about the review. | Check that the session ran in **Auto** mode, then update Claude Desktop. |
 
 For any other line, or if these steps don't help, share the report with your Anthropic representative.
 
@@ -734,7 +740,7 @@ Set the key in whichever of these holds the device's gateway settings:
 
 Set the key even if [Claude Code managed settings](https://code.claude.com/docs/en/managed-settings) or a user's `~/.claude/settings.json` already set Claude Code's [`CLAUDE_CODE_AUTO_MODE_SERVER`](https://code.claude.com/docs/en/permission-modes#server-side-classifier-review) variable to `0`. Claude Desktop's setting takes priority over that variable.
 
-The change takes effect once each user [quits and reopens Claude Desktop](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#when-a-configuration-change-on-a-device-takes-effect). To confirm the key on a device after the user reopens Claude Desktop, go to **Help > Troubleshooting > Generate Diagnostic Report** and select **Export to file**. In the exported report, `managed-config.txt` lists `inferenceGatewayAutoModeServerChecks = false`.
+The change takes effect once each user [quits and reopens Claude Desktop](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#when-a-configuration-change-on-a-device-takes-effect). To confirm the key on a device after the user reopens Claude Desktop, go to **Help > Troubleshooting > Generate Diagnostic Report** and select **Export to file**. In the saved `.zip` file, `managed-config.txt` lists `inferenceGatewayAutoModeServerChecks = false`.
 
 ## Block requests at a spend limit
 

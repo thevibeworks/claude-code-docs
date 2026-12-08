@@ -171,7 +171,7 @@ The request body is a JSON object with these fields:
 | `tenant_id` | string or null | Opaque identifier for the organization the request belongs to. |
 | `actor` | object | The principal the request is attributed to, discriminated on `type` (`"user"` is the only value sent today): `id` (a tagged identifier, stable across requests for the same account) and `email_address` (when available). Both `id` and `email_address` can be null. |
 | `source` | object | The originating application: `application` (see [Source values](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#source-values)). |
-| `messages` | array | The conversation transcript up to the point of inference. See [Content blocks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#content-blocks). |
+| `messages` | array | The conversation transcript up to the current model call. See [Content blocks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#content-blocks). |
 | `session_id` | string or null | Opaque conversation identifier, when one exists. Don’t parse it. For Claude Code it is a best-effort, client-asserted session identifier. |
 | `model` | string or null | Public model identifier for this request, when available. |
 | `metadata` | object | Reserved extension map of string keys to string values, sent empty today. Require nothing from it, and tolerate its absence, its presence, and any keys that appear. |
@@ -203,9 +203,9 @@ An example request body:
         },
         {
           "type": "attachment",
-          "file_name": "q2-report.pdf",
-          "media_type": "application/pdf",
-          "size_bytes": 48213,
+          "file_name": "q2-report.txt",
+          "media_type": "text/plain",
+          "size_bytes": null,
           "text": "Q2 revenue grew 14% quarter over quarter..."
         }
       ]
@@ -232,7 +232,9 @@ A block whose `type` you don’t recognize is a forward-compatible addition. The
 
 ### What the transcript contains
 
-The transcript is the conversation as the end user sees it, up to the point of inference: transcript text, tool calls and their results, extracted attachment text, and prior turns. It never includes system prompts, tool definitions, Anthropic-internal context, Claude’s hidden reasoning, or raw file bytes. Only a [file frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-file-frame) can hold a file’s bytes. If Claude gets only an attachment’s file path, the transcript holds only the text that tools return from the file.
+The transcript is the conversation up to the current model call: message text, tool calls and their results, extracted attachment text, and prior turns. It never includes system prompts, tool definitions, Claude’s hidden reasoning, or raw file bytes. Only a [file frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-file-frame) can hold a file’s bytes. If Claude gets only an attachment’s file path, the transcript holds only the text that tools return from the file.
+
+Document text can arrive in an `attachment`, `text`, or `tool_result` block, so check all three. For content that isn’t sent, see [Current limitations of Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks#current-limitations).
 
 A turn whose every block is excluded is omitted entirely, so don’t assume strict user and assistant alternation.
 
@@ -900,7 +902,7 @@ Requests to your AI security server originate from `160.79.106.0/24`, part of An
 
 The protocol grows without breaking correctly written servers. Your server must ignore:
 
-* Unknown fields anywhere in a frame.
+* Unknown fields anywhere in a frame. A tool’s arguments in `input` aren’t protocol fields, so don’t skip them when you scan.
 * Unknown keys in `metadata`.
 * New `source.application` values.
 * New `actor.type` values. `actor` is a union discriminated on `type`, and `"user"` is the only kind sent today; a future kind guarantees only that `type` is present.

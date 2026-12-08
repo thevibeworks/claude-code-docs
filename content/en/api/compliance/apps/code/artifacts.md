@@ -114,6 +114,10 @@ returned.
 
     - `"other"`
 
+  - `name: string or null`
+
+    The Artifact's current title, or null if none is recorded. Unlike `versions[].name`, it never falls back to a version identifier. It holds the title even when `versions` is empty, which is the case for a Claude Doc or a Claude Sheet. If nobody has named the Artifact, it can be a default title. It can differ from the title of the version that `published_version_id` names, and a Doc's title can differ from the first heading in its export.
+
   - `organization_uuid: string`
 
     Organization UUID this Artifact belongs to
@@ -198,6 +202,7 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts \
     {
       "id": "cart_01Tu9VwXyZaBcDeFgHiJkLmN",
       "artifact_type": "code",
+      "name": "Team dashboard",
       "organization_uuid": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
       "owner_user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "published_version_id": "1741803761-9f3a",
@@ -455,6 +460,10 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID \
     - `"code"`
 
     - `"other"`
+
+  - `name: string or null`
+
+    The Artifact's current title, or null if none is recorded. Unlike `versions[].name`, it never falls back to a version identifier. It holds the title even when `versions` is empty, which is the case for a Claude Doc or a Claude Sheet. If nobody has named the Artifact, it can be a default title. It can differ from the title of the version that `published_version_id` names, and a Doc's title can differ from the first heading in its export.
 
   - `organization_uuid: string`
 

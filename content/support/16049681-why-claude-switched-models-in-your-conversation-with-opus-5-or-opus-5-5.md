@@ -24,6 +24,8 @@ Opus 5 or Opus 5.5 may fall back to Opus 4.8 when our cyber classifiers flag pot
 
 - Penetration testing
 
+- Research aimed at breaking widely used cryptography (Opus 5.5 only, applies to **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)** members)
+
 You can still use Opus 5 and Opus 5.5 for secure coding, including scanning source code for vulnerabilities, triaging security issues, and building secure code.
 
 ### Biology
