@@ -40,8 +40,7 @@ In either case, tell your organization owner. A spent balance is resolved by Ant
 The text beneath each window's label shows its state:
 
 * **Resets …** means the window is running.
-* **Starts when a message is sent** means you have not used anything in this window yet.
-* **Resets on next request** means the window's time has already passed but you have not sent anything since. You are not actually limited in this state even if the bar looks full.
+* **Starts when a message is sent** means no window is running.
 
 The page does not refresh on its own while you have it open. Select the refresh icon next to **Last updated** to pull the latest figures.
 

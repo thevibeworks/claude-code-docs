@@ -6,7 +6,7 @@ Sharing with specific people is available on all plans (Free, Pro, Max, Ultra, T
 
 ## Invite people to a chat
 
-1. Open the chat and click "Share" in the upper right corner. If you don't see it, click the arrow next to the chat's title and select "Share session" or "Share chat."
+1. Open the chat and click "Share" in the upper right corner. If you don't see it, click the three-dot menu "···" next to the chat's title and select "Share session" or "Share chat."
 
 2. Under **People with access**, enter one or more email addresses.
 
@@ -50,7 +50,7 @@ A few things to know:
 
 To remove someone:
 
-1. Click "Share" on the chat. If you don't see it, click the arrow next to the chat's title and select "Share session" or "Share chat."
+1. Click "Share" on the chat. If you don't see it, click the three-dot menu "···" next to the chat's title and select "Share session" or "Share chat."
 
 2. Under **People with access**, find the person and remove them.
 

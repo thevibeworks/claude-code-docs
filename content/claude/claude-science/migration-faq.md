@@ -31,6 +31,8 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > Your app work won't be deleted. After your access to the app ends, your app work stays where it is, but you won't be able to use the app to access it. You can still add it to Claude later (on Team and Enterprise, if your admin allows it and it's available for your organization) by visiting [claude.ai/move-claude-science](https://claude.ai/move-claude-science).
 >
+> The app [clears](https://claude.com/docs/claude-science/troubleshooting.md#a-file-that-claude-made-is-gone) files that Claude made but didn't save as artifacts or into your folders, like some results of remote jobs, and they don't come over. Have Claude save the ones you need soon after it makes them. Before you quit the app, or your access ends, wait for jobs on [your servers and clusters](https://claude.com/docs/claude-science/remote-compute-clusters.md#running-jobs) or [Modal](https://claude.com/docs/claude-science/compute-providers.md#running-cloud-jobs) to finish.
+>
 > To limit interruptions, we recommend adding your work and using Claude Science in Claude before your access to the app ends. Work you do in the app after adding your projects to Claude won't be added automatically.
 
 > [accordion] How do I move my app work to Claude?

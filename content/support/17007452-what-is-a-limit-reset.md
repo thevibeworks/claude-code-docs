@@ -6,11 +6,11 @@ Limit resets are given occasionally to eligible plans. When you use one, it rest
 
 - Depending on the limit reset shown:
 
-  - **Five-hour reset:** your five-hour session limit goes back to full right away.
+  - **Five-hour reset.** Your five-hour session limit goes back to full right away.
 
-  - **Weekly reset:** your weekly usage limit goes back to full right away.
+  - **Weekly reset.** Your weekly usage limit goes back to full right away.
 
-  - **Fable limit reset:** you get back the weekly usage you’ve spent on Fable models. Usage you’ve spent on other models stays where it is. If your account has a five-hour limit, it’s fully refilled, including usage spent on other models. Learn more in **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
+  - **Fable limit reset.** You get back the weekly usage you’ve spent on Fable models. Usage you’ve spent on other models stays where it is. If your account has a five-hour limit, it’s fully refilled, including usage spent on other models. Learn more in **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
 
 - Your weekly limits still reset on their usual day and time.
 
@@ -20,7 +20,7 @@ Limit resets are given occasionally to eligible plans. When you use one, it rest
 
 - If your limit reset has an expiry, the expiry date will be shown in **[Settings > Usage](https://claude.ai/settings/usage)**.
 
-A reset doesn't refund extra usage you've already been billed for or change your usage credit balance. If you downgrade or cancel before using your reset, it's no longer available.
+A reset doesn't refund extra usage you've already been billed for or change your usage credit balance. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. If you return to the same plan or a higher one before the reset expires, we can't guarantee you'll get it back. Check **[Settings > Usage](https://claude.ai/settings/usage)**. If the reset is listed there, you can use it.
 
 ## Use your limit reset
 

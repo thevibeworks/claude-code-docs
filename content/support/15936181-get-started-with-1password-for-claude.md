@@ -46,13 +46,13 @@ Once the requirements are in place, you can set up 1Password from a few places i
 
 1. Sign in to Claude with your Owner or Primary Owner account.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
 
-3. Toggle on **Enable for your team** if it isn't already on.
+3. Turn on **Claude in Chrome** if it isn't already on.
 
-4. Toggle on **Password managers**:
+4. Under **Claude in Chrome**, turn on **Password managers**.
 
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2546126596/ba71ca47e2df21cec62c243831f8/5b1c67e1-607d-4c73-8f61-d1ceb081082a)
+**Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
 Once enabled, eligible users will see the discovery options above. Users still need to install and set up the required apps and extensions themselves.
 

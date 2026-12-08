@@ -6,7 +6,7 @@ Claude can use the web in Claude Cowork in two ways: a browser built into the Cl
 
 Browser controls for Cowork are available on Team and Enterprise plans. The built-in browser works in the Claude Desktop app on macOS, Windows, and Linux (beta). When the desktop app is online, it's also available in Cowork on web or mobile.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that don't have it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
 
 - **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
 
@@ -58,7 +58,11 @@ If your organization has the Compliance API turned on, changes to this setting a
 
 ## Enable or disable Claude in Chrome
 
-Claude in Chrome is managed separately, in **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**. It's on by default on Team plans. On Enterprise plans, it turns on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner turns it on in **Organization settings > Claude in Chrome**. Site allowlists and blocklists you configure there apply to both the extension and the built-in browser. The same list governs both, so there's no separate list to maintain. For setup, deployment, and pilot guidance, see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
+Claude in Chrome has its own toggle, next to the one for the built-in browser. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and find **Claude in Chrome** under **Browser access**. It's on by default on Team plans. On Enterprise plans, it turns on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
+
+The site allowlist and blocklist apply to both the extension and the built-in browser, including the browser in Claude Code. To edit them, select "Manage site permissions" under **Browser access**. The same list governs both, so there's no separate list to maintain. For setup, deployment, and pilot guidance, see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
+
+**Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
 ## When both are enabled
 

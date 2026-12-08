@@ -96,7 +96,7 @@ On Team plans, connector requests are on by default. On Enterprise plans, they�
 
 Only Owners and Primary Owners can change this setting. Other admins can see it but can’t change it.
 
-Requests appear on the **Requests** tab in **[Organization settings > Notifications](https://claude.ai/admin-settings/notifications)**. For each request, an Owner or Primary Owner can:
+Requests appear on the **Requests** tab of **[Notifications](https://claude.ai/admin-settings/notifications?tab=requests)** in Organization settings. If there's a bell at the top of the page, select it, then **Requests**. If your organization has a **Home** page, they appear on its **Requests** tab instead. For each request, an Owner or Primary Owner can:
 
 - Approve it, which adds the connector for your organization
 
@@ -126,11 +126,11 @@ To configure action restrictions:
 
 3. The permissions will be categorized by type (for example, read-only tools, write/delete tools).
 
-4. For each permission category or individual permission, select Always allow, Needs approval, or Blocked.
+4. For each permission category or individual permission, select Always allow, Always ask (previously Needs approval), or Blocked.
 
 **Note:** Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
 
-**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Needs approval. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
+**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Always ask. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 ### Turn on file transfers
 

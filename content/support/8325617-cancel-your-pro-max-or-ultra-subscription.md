@@ -10,6 +10,8 @@ You may cancel your Pro, Max, or Ultra plan subscription at any time by followin
 
 - Monthly API credits included with Max, Ultra, and Team plans aren’t purchased, so they can’t be refunded. They expire at the end of each billing cycle. If you cancel or get a refund for your plan, new monthly credits stop, and credits you already have stay usable until they expire.
 
+- If you have unused limit resets, use them before your plan ends. We can't guarantee they'll be available if you resubscribe. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452)**.
+
 - If you use Personal Finance, you can’t open it after your paid plan ends, and your banks stay linked until you unlink them. If you don’t plan to come back, unlink your banks before your plan ends. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 ## Cancel your Pro, Max, or Ultra subscription on Claude and Claude Desktop

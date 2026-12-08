@@ -46,7 +46,7 @@ Ask Claude in any chat. For example:
 
 ### From the Artifacts tab
 
-1. Go to the "Artifacts" tab.
+1. Go to the "Artifacts" tab. If you have the new look, open "Library," click "New," and select "More."
 
 2. Select "Data."
 

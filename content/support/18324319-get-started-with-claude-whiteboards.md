@@ -28,7 +28,7 @@ Ask Claude for a whiteboard in any chat. For example:
 
 ### From the Artifacts tab
 
-1. Go to the **Artifacts** tab.
+1. Go to the **Artifacts** tab. If you have the new look, open "Library," click "New," and select "More."
 
 2. Select the Whiteboards tile. The tile is labeled “Whiteboard.”
 

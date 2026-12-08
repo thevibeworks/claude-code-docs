@@ -29,7 +29,7 @@ For example, say you’ve used 80% of your weekly limit: 50% on Fable models and
 
 A reset doesn’t raise your limits. It restores usage so you can keep working within your existing limits.
 
-Once you use a reset, you can't undo it. If you cancel or downgrade before using a reset, it's no longer available. For more information, see **[What is a limit reset?](https://support.claude.com/en/articles/17007452)**
+Once you use a reset, you can't undo it. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. For more information, see **[What is a limit reset?](https://support.claude.com/en/articles/17007452)**
 
 **Note:** You can use a reset at any time before it expires. You don’t have to wait until you hit a limit.
 
@@ -92,6 +92,10 @@ The number of resets is based on how long you've been a paying Claude subscriber
 ### I canceled and resubscribed. How is my subscription length counted?
 
 From your first paid bill, not from when you came back. A gap in your subscription doesn’t reset the clock.
+
+### Will I get unused resets back if I resubscribe or upgrade again?
+
+We can't guarantee it. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. If you return to the same plan or a higher one before the reset's expiry date, check **[Settings > Usage](https://claude.ai/settings/usage)**. If the reset is listed there, you can use it.
 
 ### Does this apply to Team and Enterprise plans?
 

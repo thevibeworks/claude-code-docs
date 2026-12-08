@@ -16,9 +16,11 @@ This page shows how to let the systems outside your server trust an agent, and w
 
 ## Agent identity
 
-Your server can sign a short-lived JSON Web Token (JWT) that names an agent, and send it with that agent’s MCP calls. The receiver, an MCP server or gateway, checks the token against public keys that you publish, and can then give each agent its own access.
+Your server can sign a short-lived JSON Web Token (JWT) that names an agent, and send it with that agent’s MCP calls. The receiver, an MCP server or gateway, checks the token against public keys that you publish, and can then give each agent its own access. Have the receiver [accept an agent’s tokens](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#what-the-receiver-checks) before the agent [starts to send them](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#send-the-token-to-an-mcp-server), or the agent’s calls can fail.
 
 ### Set up the issuer
+
+Repeating steps 2 and 3 can overwrite your key and publish another, and receivers then refuse your servers’ tokens.
 
 1. **Choose the issuer URL.** You publish your public keys at this URL in step 3, and receivers fetch them from it. A static web host works. Don’t use your server’s address, because the server doesn’t serve the keys at the paths that receivers fetch. Use an `https://` URL with no path or trailing slash, on a hostname that you can keep.
 
@@ -67,6 +69,15 @@ Your server can sign a short-lived JSON Web Token (JWT) that names an agent, and
    Each `audience` names one receiver, as an `https://` URL. Its `urls` are the URL prefixes of the MCP servers that can receive a token for it.
 
 6. **Restart the server.** In the Compose stack, run `docker compose up -d` from the Compose file’s directory instead of a restart.
+
+   On Kubernetes, or after a change to the settings or key files alone, follow [Apply a change to the settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file) instead.
+
+To change the key later, keep to these rules:
+
+* **A planned change:** Publish the new key, and wait until every receiver has it before your servers sign with it. Keep the old one published until its tokens expire (see [`published_key_files`](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity)).
+* **A leak:** Right away, publish a key set that holds only a new key, clear your web host’s cache, and restart every server with the new key. Keep the leaked key out of `published_key_files`, and check that each server logs the new key’s ID as `signing_key_id`.
+* **Receivers after a leak:** They accept the leaked key until they get the new set, so have each owner fetch or paste that set now. Have the owner confirm that every instance dropped the leaked key and then revoke each session or credential issued for your tokens.
+* **A rollback after a change or leak:** When you [roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#roll-back), the old release starts from its old values files or Compose directory. If they hold or name an earlier key, first replace it with the key in use and its files. In that case, also match `published_key_files` to the settings in use, because the old list can return a leaked key to your key set.
 
 To keep the private key out of files, use `key_secret` (your [secret manager](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#secret-manager)) or `kms_key` (AWS KMS or Google Cloud KMS). [Configuration reference](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity) describes both settings.
 
@@ -117,6 +128,9 @@ Have the receiver accept a request only if all of these hold:
 * `iss` equals your issuer URL, and `aud` equals the receiver’s audience.
 * `exp` is in the future, and `iat` is not in the future.
 * `typ` in the token’s header is `agent+jwt`, and `token_use` is `agent`.
+* An access rule allows `agent_id`, because any agent’s author can ask for a token for the receiver’s audience. Subagents need rules for their own IDs.
+
+If your server sets [`jwks_uri`](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity), the key set is at that URL instead.
 
 Then apply these rules:
 
@@ -124,9 +138,9 @@ Then apply these rules:
 * Accept a repeated `jti`, because one listing or call can take several requests with the same token.
 * Have a gateway call each tool with its own credential, and never pass the token on.
 
-With [single sign-on](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#single-sign-on), the token of a tool call also names the caller that created the session, in the `actor_sub` and `actor_iss` claims. `actor_sub` doesn’t mean that the caller approved the call. The model chooses each call.
+With [single sign-on](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#single-sign-on), the token of a tool call can also name the caller that created the session, in the `actor_sub` and `actor_iss` claims. `actor_sub` doesn’t mean that the caller approved the call. The model chooses each call.
 
-These tokens have no `actor_sub`:
+Tokens such as these can lack `actor_sub`:
 
 * The token of a tool listing
 * The token of a subagent’s call

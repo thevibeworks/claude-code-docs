@@ -1,8 +1,8 @@
 ---
 title: "Cookie Policy"
 source: https://www.anthropic.com/legal/cookies
-archive: https://www.anthropic.com/legal/archive/5c7ecf37-e2e1-4788-b718-a0d914fead48
-version: 5c7ecf37-e2e1-4788-b718-a0d914fead48
+archive: https://www.anthropic.com/legal/archive/af0057f3-5514-45c8-8883-0dc377ac9ba3
+version: af0057f3-5514-45c8-8883-0dc377ac9ba3
 effective: 2024-03-19T07:00:00.000Z
 latest: true
 previous: 2348a4cb-44b5-4882-bddf-8068b9151769
@@ -21,7 +21,7 @@ This policy provides information about how and when we, our service providers, a
 
 We use cookies to manage the Services and to collect information about you and your use of the Services. Cookies help us to recognize you, customize or personalize your experience, market additional products or services to you, and analyze the use of our Services to make it more useful to you. Cookies may also allow us to collect demographic and statistical data and provide this information to our service providers to help deliver their services.
 
-We use cookies for the following purposes. You can also visit our [cookies table](https://support.anthropic.com/en/articles/9020432) to learn more.
+We use cookies for the following purposes. You can also visit our [cookies table](https://privacy.claude.com/en/articles/10023541-what-cookies-does-anthropic-use) to learn more.
 
 Table: Cookie Purpose and Description
 

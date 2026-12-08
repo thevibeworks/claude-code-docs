@@ -43,6 +43,8 @@ x-api-key: <your-compliance-api-key>
 | `limit` | Maximum events per page, from 1 to 5000. Defaults to 100. |
 | `order` | `desc` returns events newest first, and `asc` returns them oldest first. Defaults to `desc`. Send the same value with every page: `after_id` continues in that order, and `before_id` goes back the other way. |
 
+If you send `actor_ids` or `activity_types` without `[]`, the API ignores the parameter.
+
 The exclusive bounds `created_at.gt` and `created_at.lt` are also accepted if your collector needs them.
 
 The API serves the most recent 30 days of activity. A lower bound earlier than that is treated as 30 days ago.
@@ -76,6 +78,10 @@ The response is a JSON envelope containing a page of events and the cursors for 
   "last_id": "<opaque cursor>"
 }
 ```
+
+`created_at` has up to six decimal places of seconds, or none.
+
+A key that returns every organization's events also returns events that belong to no single organization, such as changes to tenant-wide settings, with `organization_id` and `organization_uuid` set to `null`.
 
 The `actor` object identifies who performed the action. Its `type` is one of:
 

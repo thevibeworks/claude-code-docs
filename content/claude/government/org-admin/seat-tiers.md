@@ -37,6 +37,7 @@ You can create, edit, and delete self-managed tiers only if your tenant has [all
 * **Default model** sets the model that new chats, tasks, and Code sessions in Claude Desktop start on, chosen from the tier's allowed models. It applies to users who haven't picked a model or effort level in the model picker.
 * Select **Always start with the default model** to start every new chat, task, and Code session on the default model. Requires a **Default model** and Claude Desktop 2.110.0 or later.
 * **New members start here** makes this the tier that people start on when they join your organization, as described under [How seats are assigned automatically](https://claude.com/docs/government/org-admin/seats.md#how-seats-are-assigned-automatically). Turning it on here turns it off for any other tier. On a tier with a seat limit and a mapped group, turning it off can move provisioned users who are in no mapped group [to another tier](https://claude.com/docs/government/org-admin/provisioning.md#group-to-seat-tier).
+* **Sort order** sets this tier's place in the order that tiers with a seat limit take new members, lowest number first. See [How seats are assigned automatically](https://claude.com/docs/government/org-admin/seats.md#how-seats-are-assigned-automatically).
 
 ## Viewing and editing a tier
 

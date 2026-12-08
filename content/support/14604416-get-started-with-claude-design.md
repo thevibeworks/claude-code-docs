@@ -12,7 +12,7 @@ This guide assumes your organization’s design system has already been set up, 
 
 - **In a conversation:** Ask Claude for a design, like "Make a one-pager from this proposal" or "Mock up the onboarding flow we just discussed." Claude builds it beside your conversation, and you refine it there. You can also select **Output** > **Design** in the message box.
 
-- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template.
+- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template. If you have the new look, open "Library" and click "New" instead.
 
 - **In Claude Code:** Ask Claude to turn your idea into a design, or use /design to create, edit, and sync designs, on desktop or in the terminal.
 

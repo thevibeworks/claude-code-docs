@@ -8,10 +8,26 @@
 
 For changes to the apps themselves, see the [Claude Desktop changelog](https://claude.com/docs/cowork/changelog.md), its [configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog.md), and the [Claude Code changelog](https://code.claude.com/docs/en/changelog).
 
+**2026.12.07.1**
+
+* Added **Ask Claude** to the Admin Console, where administrators can ask Claude about settings, members, usage, and credits, and have it draft a support case.
+* Added each member's **Joined** date and a **Newest** sort to an organization's **Users** page, and a **New members** count and daily chart to its **Analytics** page.
+* Changed the **Add plugins** dialog to ask before an upload removes plugins, and to say why it can't upload a dropped folder or a file that changed after you chose it.
+* Changed the **Plugins** card to show when an organization has its own copy of a tenant's plugin, or its own settings for it.
+* Changed the Admin Console's message for an expired session to offer **Sign in again**, which opens sign-in in a new tab, so the page keeps what you typed.
+* Changed open Admin Console tabs to reload after a different account signs in on the same browser.
+
+**2026.12.04.1**
+
+* Added the **Keep awake**, **Sharing files open in other apps**, and **Screenshots of the screen and other apps** settings under [**Config > Product availability**](https://claude.com/docs/government/config/settings.md#product-availability), on by default. Turn them off to stop Claude Desktop from keeping computers awake (2.7032.0 or later), or from offering other apps' files and screenshots in Quick Entry, the message box that opens over other apps on Mac (3.6556.1 or later).
+* Changed new organizations to start with the [Claude for Government Web import](https://claude.com/docs/government/desktop/import.md) turned on in tenants that already use it, unless the tenant's members came from more than one organization in the web app. If members aren't offered the import, ask Anthropic to turn it on.
+* Changed the tenant portal's **Analytics** page to show the last 30 days of usage when you open it from the menu.
+* Fixed connector widgets (the interactive pages that some connectors show) failing to use tools made only for them. The Admin Console now marks these tools **Widget tool** under [**Tool policy**](https://claude.com/docs/government/connectors/overview.md#tool-policy) when it discovers them. While a marked tool is switched on, widgets can use it without asking members. Tools you saved earlier aren't marked, so widgets still can't use them. To let a widget use one, remove its row from **Tool policy**, since widgets can use any tool that isn't listed there.
+
 **2026.12.02.1**
 
 * (breaking) Changed the **Plugins** card to refuse more files in a [skill that you add on its own](https://claude.com/docs/government/config/plugins-and-connectors.md#distribute-skills): files with more kinds of invisible text, or with a carriage return that has no line feed after it, as in old Mac line endings. Skills you already added stay as they are.
-* Changed browser sign-in for the Admin Console and account pages. After this release, anyone with an older browser session signs in again once, and tenant administrators select the organization they manage again once.
+* Changed browser sign-in for the Admin Console and account pages. After this release, anyone with an older browser session signs in again once, and a tenant administrator who had switched to another organization selects it again once.
 * Added a warning on the [**Group mappings**](https://claude.com/docs/government/org-admin/provisioning.md#group-to-seat-tier) page when you map a group to a seat tier that has fewer free seats than the group has members.
 * Added warnings on the **Config** page when a [**Telemetry endpoint**](https://claude.com/docs/government/config/settings.md#telemetry-endpoint) ends in `/v1/logs`, `/v1/metrics`, or `/v1/traces`, or when an [**Allowed workspace folders**](https://claude.com/docs/government/config/settings.md#allowed-workspace-folders) entry doesn't start with `~`, `/`, a drive letter, or a folder variable such as `%OneDrive%`. The value still saves, and values saved earlier show the warning too.
 * Added an **Analytics** page to the tenant portal that shows usage for every organization in the tenant and estimated spend on self-managed seat tiers, with totals for the organizations you select and CSV downloads. To have it turned on for your tenant, contact your Anthropic representative.

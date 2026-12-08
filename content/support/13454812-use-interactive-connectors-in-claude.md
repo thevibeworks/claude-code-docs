@@ -46,7 +46,7 @@ If you need to ask Claude to modify something, refine a result, or navigate to a
 
 ## Open and pin interactive connectors
 
-You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
+You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. If you have the new look, hover over "Library," click "+," and select "Pin to sidebar." Some Free accounts don't have the "+," and health and banking apps can't be pinned yet. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
 
 **Note:** Pins are saved per browser, so a pin you add on the web doesn’t appear in Claude Desktop.
 

@@ -12,17 +12,19 @@ To manage Claude in Chrome settings for your organization:
 
 1. Sign in to Claude with your Owner or Primary Owner account.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
+
+**Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
 ## Enable or disable the extension
 
 **Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
 
-Use the **Enable for your team** toggle to enable or disable Claude in Chrome for your entire organization.
+Under **Browser access**, use the **Claude in Chrome** toggle to turn it on or off for your entire organization.
 
 - **Team plans:** The extension is enabled by default. Disable it if you prefer users not to have access.
 
-- **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner turns it on in **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+- **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on.
 
 Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans)**.
 
@@ -30,13 +32,15 @@ Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Ch
 
 ## Configure site access
 
-Use allowlists and blocklists to control which websites Claude can access when it's working in Claude in Chrome or the Cowork built-in browser. The same list governs both, so there's no separate list to maintain for the built-in browser.
+To open your allowlist and blocklist, navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, select "Manage site permissions." The **Site permissions** page opens. Use allowlists and blocklists to control which websites Claude can access when it's working in Claude in Chrome or the built-in browser in Claude Desktop, including the browser in Claude Code. The same list governs both, so there's no separate list to maintain for the built-in browser.
 
 **Allowlist:** Specify which sites Claude is permitted to access by adding them to the allowlist.
 
-**Blocklist:** Specify sites Claude should never access, regardless of other settings, by adding them to the blocklist. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**.
+**Blocklist:** Specify sites you don't want Claude to open or act on. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**. Set **Default for all sites** to "Allow all sites" (Claude can use any site except those on your blocklist) or "Block all sites" (in the browser, Claude can use only the sites on your allowlist, though localhost and private IP addresses may still work). Anthropic's own safety rules can still block a site either way. A link, button, form, or script on an allowed page can still reach a site you've blocked.
 
 **Recommendation:** Start with a more restrictive allowlist for the security of your organization's data, then expand access over time as you become comfortable with the extension's behavior.
+
+The list applies to your whole organization, and it also limits which sites Claude can use in the built-in browser. A change can take several minutes to apply. If you allow a site that was blocked, reload any page already open on it.
 
 **Note:** The allowlist and blocklist govern what URLs Claude can navigate to and act on. If a user manually types a blocked URL into the built-in browser, the page still loads with a "This site is blocked by your organization's policy" banner and Claude's tools are disabled on that page.
 
@@ -50,7 +54,7 @@ With the HIPAA configuration applied to Claude Code (local mode) and Cowork (loc
 
 1. Enable Cowork in the cloud for your organization in **[Organization settings > Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)** and toggle **Enable for your team** on.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, turn **Claude in Chrome** on.
 
 3. Deploy the extension through your Chrome management tools, or have users install it from the **Chrome Web Store**.
 
@@ -66,17 +70,15 @@ Once enabled, eligible users will see the integration surfaced in Claude Desktop
 
 Users with both Claude in Chrome and Claude Desktop installed will now have the option to start a task on the desktop app and let it handle work in the browser without switching windows.
 
-If you want to disable this for members of your organization, you can toggle the extension off entirely, or edit your Enterprise configuration.
+If you want to disable this for members of your organization, you can toggle the extension off entirely.
 
 **Disable the Chrome extension in organization settings:**
 
 1. Sign in to Claude with your Owner account.
 
-2. Navigate to **[Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
 
-3. Toggle the extension off.
-
-Alternatively, disable `isLocalDevMcpEnabled` in **[your Enterprise configuration](https://support.claude.com/en/articles/12622667-enterprise-configuration)**.
+3. Turn **Claude in Chrome** off.
 
 ## Deployment options
 
@@ -94,7 +96,7 @@ To test Claude in Chrome with a subset of users before broader rollout:
 
 1. Enable the extension at the organization level.
 
-2. Configure a restrictive allowlist limiting Claude to specific, trusted sites.
+2. Configure a restrictive allowlist limiting Claude to specific, trusted sites. The list applies to your whole organization, and it also limits which sites Claude can use in the built-in browser. A change can take several minutes to apply. If you allow a site that was blocked, reload any page already open on it.
 
 3. Use your IT controls to limit which employees can install the extension.
 

@@ -81,6 +81,17 @@ Under **What's in it**, click **Add** and choose **Repository**. In the dialog t
 
 Under **Where it applies**, turn on the switch in the **Slack** row to apply the bundle in every workspace and channel, or in a workspace's row to apply it in that workspace. For a channel, click **Add place**, choose the channel under **Where**, and click **Add**. Then click **Save changes**.
 
+### Grant a repository read-only
+
+Set a repository to **Read-only** when Claude should read it but not change it. In a channel, the Claude GitHub App can then clone the repository and read its issues and pull requests, but it can't push, open pull requests, or comment. The level doesn't apply in one-to-one DMs from members who have connected a Claude account, because those run on [the member's own account](https://claude.com/docs/claude-tag/concepts/agent-identity.md#direct-message-channels).
+
+A repository starts at **Read and write** the first time you grant it. The **Every repository in** option and repositories on a registered [GitHub Enterprise host](#github-enterprise) are always **Read and write**. For any other repository, an Owner or a Claude Tag admin sets the level in [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag), under **Claude's access**:
+
+* **In a bundle**: open the bundle from the **Bundles** tab. To add a repository, click **Add** under **What's in it**, choose **Repository**, and select the repository. Select **Read-only** in the menu beside it, then click **Add**. To change a repository the bundle already holds, open the **⋮** menu on its row and select **Read-only**.
+* **For a place on the GitHub page**: select the **Claude's connectors** tab and open **GitHub**. In the place's **Access** column, select the repository, select **Read-only** in the menu beside it, and click **Save changes**. To change a repository already picked there, clear it and click **Save changes**. Then select it again, select **Read-only** in the menu beside it, and click **Save changes**.
+
+A **Read-only** level applies only where no other grant gives Claude write access to the repository. If another grant that applies to the channel gives the repository at **Read and write**, or covers it through **Every repository in**, the repository stays writable in that channel. To check which level applies in a channel, go to [**Claude's access > Channels**](https://claude.ai/admin-settings/claude-tag?access=channels) and open the channel's page. Its **Claude's access** table marks a repository **Read-only** when nothing that applies to the channel gives Claude write access to it.
+
 ## Verify GitHub access
 
 * The GitHub organization shows as **Connected** in the **GitHub** section at [`claude.ai/admin-settings/source-control`](https://claude.ai/admin-settings/source-control).
@@ -89,12 +100,13 @@ Under **Where it applies**, turn on the switch in the **Slack** row to apply the
 
 ### If Claude can't reach a repository
 
-When Claude replies "That environment or repo isn't configured for Claude Code", or reports that GitHub returned a 403, check the two levels in order.
+When Claude replies "That environment or repo isn't configured for Claude Code", or reports that GitHub returned a 403, check these in order.
 
 | Check | Where |
 | :- | :- |
 | The GitHub organization that owns the repository shows **Connected** in the **GitHub** section | [`claude.ai/admin-settings/source-control`](https://claude.ai/admin-settings/source-control). An installation still waiting on a GitHub organization owner shows **Needs permissions**; **Review permissions** opens the approval on github.com. |
 | The repository reaches the channel | In [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag), open the channel's page from the **Channels** tab under **Claude's access**, and look for the repository in its **Claude's access** table. A repository granted in a bundle that doesn't apply to the channel isn't reachable there. |
+| If the 403 is on a push, pull request, or comment, the repository isn't marked **Read-only** | The **Claude's access** table on the channel's page. To let Claude write to the repository, select **Read and write** where you [set its level](#grant-a-repository-read-only). |
 
 After granting a repository, start a fresh thread in the channel and name the repository in the first message.
 
@@ -128,9 +140,9 @@ Prefer the standard package manager and its default registry over a vendor insta
 
 ## What Claude can do with GitHub Actions
 
-In a channel, Claude acts on GitHub as the Claude GitHub App, and that identity carries a fixed set of GitHub Actions permissions. No admin setting changes it, and adding `api.github.com` as a [custom connector](https://claude.com/docs/claude-tag/admins/connections/custom.md) with your own token doesn't change it either; Claude's GitHub requests always act as the Claude GitHub App.
+In a channel, Claude acts on GitHub as the Claude GitHub App, and that identity carries a fixed set of GitHub Actions permissions. In a repository granted [**Read-only**](#grant-a-repository-read-only), Claude can read workflow runs but not change them. Adding `api.github.com` as a [custom connector](https://claude.com/docs/claude-tag/admins/connections/custom.md) with your own token doesn't change these permissions; Claude's GitHub requests always act as the Claude GitHub App.
 
-Claude can:
+In a repository granted **Read and write**, Claude can:
 
 * Read workflow runs, jobs, logs, and artifacts, so it follows a pull request's CI and reports the result
 * Re-run a workflow run or its failed jobs, cancel a run in progress, and dispatch a `workflow_dispatch` workflow

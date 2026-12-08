@@ -32,7 +32,7 @@ You can get the plugin to specific people, to your organization's library, to so
 
 ### Share the plugin
 
-When you share a plugin, each person you name gets it in their list of plugins, where it's turned off until they turn it on. To share with specific people:
+When you share a plugin, each person you name gets it in their list of plugins. To share with specific people:
 
 **1. Open the plugin and select Share**
 
@@ -47,10 +47,15 @@ Add each person by name or email address, then confirm the share.
 **Share** reaches only members of your organization, and the people you share with can use the plugin but not change it:
 
 * **Who you can share with**: members of the organization you're in. If you enter the email address of someone who isn't a member yet, they're invited to join your organization first, where your organization lets members send invitations. On Enterprise, where an Owner has turned on **Share with groups**, you can also add a user group. To reach someone in another organization or on a personal plan, send them the plugin file instead. **Share** has no option for the whole organization. To reach everyone, [publish the plugin to your organization](#publish-a-plugin-to-your-organization)
-* **What they see**: a notice in claude.ai that you shared the plugin, and the plugin listed among their plugins. It's turned off until they turn it on
-* **What they do**: open the plugin and turn it on. When the plugin includes something that runs on their computer, such as a local MCP server or a hook, Claude asks them to confirm first
+* **What they see**: a notice in claude.ai that you shared the plugin, and the plugin listed among their plugins
+* **What stays off**: these shares stay turned off until the person turns them on:
+  * **On a Team plan**: anything you share
+  * **On an Enterprise plan**: a plugin with more than one skill, or with commands, agents, hooks, or connectors
+  * **Through a user group**: anything that reaches the person only through a user group
+* **What can arrive turned on**: on an Enterprise plan, [a skill you share on its own](https://claude.com/docs/skills/how-to.md#share-or-package-your-skill) can arrive turned on for a person you name, even where your list shows the skill as a plugin. This requires [security scanning](https://claude.com/docs/plugins/admin.md#policy) to be on for your organization, and the skill's scan to pass with no warning. Their notice then says that the skill is on, and they can turn it off
+* **What they do**: if the plugin is turned off, open it and turn it on. When the plugin includes something that runs on their computer, such as a local MCP server or a hook, Claude asks them to confirm first
 * **What they can change**: nothing in the plugin. They can view it, turn it on or off, and use it. It stays in their list for as long as you share it
-* **Your later edits**: people who turned the plugin on get your new version wherever they use Claude, including chat on the web
+* **Your later edits**: people who have the plugin turned on get your new version wherever they use Claude, including chat on the web. A new version can turn the plugin off for them, for example when it adds a hook. They can turn it back on
 * **Connectors**: your connector sign-ins aren't shared. Each person adds or connects the plugin's connectors with their own account, as [Bundled connectors](https://claude.com/docs/plugins/overview.md#bundled-connectors) describes
 * **The link**: **Copy link** in the share dialog copies a link to the plugin's page, which only people you've shared the plugin with can open. When a published copy is available to everyone in your organization, **Copy link** copies a link to that copy instead, which anyone in your organization can open
 

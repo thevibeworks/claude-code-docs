@@ -56,6 +56,10 @@ To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan l
 
 Then ask again. If Claude still can't reach the site, wait a few minutes and start a new chat. Network settings in the Claude Science desktop app don't apply in Claude by themselves.
 
+## When a service needs an API key
+
+Saved credentials, like API keys and passwords, aren't available in Claude Science in Claude yet. Some services let you sign in through a connector instead.
+
 ## When your server, lab machine, or cluster doesn't connect
 
 Try these fixes for [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster):
