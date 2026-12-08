@@ -77,6 +77,8 @@ If the second line prints `cma-server`, go on. If it prints another name, read [
 
     Use `pg_dump` from the same major version of PostgreSQL as your database server. For `<role>` and `<database>`, use the `user` and `dbname` values of `database.url` in `cma-server-values.yaml`. `pg_dump` prompts for the role’s password.
 
+    If an earlier backup has the name after `-o`, choose another name, because `age` overwrites it.
+
     ```bash
     set -o pipefail
     PGSSLMODE=require pg_dump -h <database-host> -U <role> -d <database> -Fc \
@@ -112,7 +114,7 @@ The steps are the same for every kind of upgrade. Run each `docker compose` comm
 
 <Steps>
   <Step title="Back up the database">
-    Do this before a minor or major upgrade, from the old release’s Compose directory:
+    Do this before every upgrade except a patch. If an earlier backup has the name after `-o`, choose another name, because `age` overwrites it. Run these commands from the old release’s Compose directory:
 
     ```bash
     set -o pipefail

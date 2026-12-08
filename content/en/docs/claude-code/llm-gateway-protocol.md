@@ -299,6 +299,12 @@ On v2.1.305 or later, Claude Code resends a request without [`defer_loading` fie
 
 The developer's requests keep working without any change on the gateway, with their MCP tools loaded upfront. When Claude Code tries tool search again, the gateway can see another rejected request followed by its retry. For tool search itself, Claude Code expects the gateway to forward the `defer_loading` fields and `tool_reference` blocks with their `anthropic-beta` value.
 
+### `fallback_check` in `metadata.user_id`
+
+Claude Code adds `"fallback_check":1` to the JSON string in `metadata.user_id` on some of its own classifier requests, when [auto mode's server-side checks](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) don't reach an interactive terminal session. If your gateway forwards `metadata.user_id` and the API's responses unchanged, it needs no change for this key. Don't reject a request that has the key: after some rejections, Claude Code denies the action the request was checking.
+
+Where [the API has stopped accepting these requests from an organization](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), it returns a `400` whose `error.details.error_code` is `auto_mode_gateway_check_retired`. Claude Code then asks the developer to approve the action. If your gateway rewrites errors, keep the `400` status and keep `auto_mode_gateway_check_retired` in `error.details.error_code` or the error message.
+
 ### Disable pre-release capabilities
 
 When your gateway or its upstream rejects pre-release `anthropic-beta` values or the body fields that pair with them, and you can't forward both halves, have developers set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. With the variable set, Claude Code stops sending pre-release capabilities and the `anthropic-beta` values that pair with them, including:

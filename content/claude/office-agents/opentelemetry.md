@@ -299,13 +299,15 @@ settings are available:
 | `otlp_headers` | Optional authentication headers in OpenTelemetry `key1=value1,key2=value2` format |
 
 The add-in reads these settings when it loads and when a user signs in,
-and waits up to five seconds for the answer. Traces and diagnostic logs
-sent before the answer arrives go to Anthropic's collector through the
-allowlist filter, which strips prompt and tool content, and not to
-yours. After a read fails, traces and diagnostic logs go the same way,
-and none to your collector, until a later read succeeds, which is
-usually when the add-in next loads. Only a collector set in the Claude
-admin console is read this way.
+and waits up to 15 seconds for the answer. If a read fails, the add-in
+tries up to three more times over the next two minutes. Only a collector
+set in the Claude admin console is read this way.
+
+Traces and diagnostic logs sent before an answer arrives go to
+Anthropic's collector through the allowlist filter, which strips prompt
+and tool content, and not to yours. If all four reads fail, traces and
+diagnostic logs go the same way, and none to your collector, until a
+later read succeeds, which is usually when the add-in next loads.
 
 ### Direct-provider deployments
 

@@ -60,7 +60,7 @@ Escape moves you outward one step at a time.
 
 The last step works when focus is on the panel itself. On one of the header's buttons, Escape acts on that button instead.
 
-**Note:** Legacy artifacts, the ones with controls at the top of the panel to view the code, copy the content, or download it, don't have the Escape route out of the artifact's content. An artifact opened on its own page, from the Artifacts tab, has no panel to close.
+**Note:** Legacy artifacts, the ones with controls at the top of the panel to view the code, copy the content, or download it, don't have the Escape route out of the artifact's content. An artifact opened on its own page, from the Artifacts tab or Library tab, has no panel to close.
 
 ---
 

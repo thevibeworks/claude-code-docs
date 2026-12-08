@@ -32,7 +32,7 @@ If your design system already exists as React components, run /design-sync in Cl
 
 ### Bring over a design system from claude.ai/design
 
-1. Open the "Design" tab at the bottom of the sidebar.
+1. Open the "Design" tab at the bottom of the sidebar. If you have the new look, open "Design" from **Explore**.
 
 2. Click "Move team design systems" in the banner.
 

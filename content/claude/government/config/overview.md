@@ -39,7 +39,7 @@ Each setting has a fixed kind, which decides how its values combine across the c
 
 ### Locks
 
-A **lock** prevents levels below from changing a setting. To lock a setting on the tenant Config page or at either group level, expand it, choose **Must use this value**, and save. Levels below then see it marked **Locked by** your level and can't change it. Any value a lower level had previously set is ignored while your lock is in place, and it comes back into effect if you later remove the lock.
+A **lock** prevents levels below from changing a setting. To lock a setting on the tenant Config page or at either group level, expand it, choose **Must use this value**, and save. Levels below then see it marked **Locked by** your level and can't change it. Any value a lower level had previously set is ignored while your lock is in place, and it comes back into effect if you later remove the lock. Settings that [only a tenant administrator can set](#what-differs-between-the-tenant-and-organization-levels) don't need a lock.
 
 How far a lock reaches depends on where you set it:
 

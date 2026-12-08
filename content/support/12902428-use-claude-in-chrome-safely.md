@@ -40,7 +40,7 @@ Detection won't catch everything. Other sensitive information you enter might en
 
 ### Regulated data
 
-In organizations that have enabled HIPAA, Claude in Chrome is off by default. An Owner can turn it on in **Organization settings > Claude in Chrome**. Claude in Chrome then can't open any site until an Owner allows specific sites or changes the default site policy. Claude in Chrome is available but not covered under your Business Associate Agreement (BAA), including after an Owner turns it on. We recommend against using Claude in Chrome on pages with regulated data generally.
+In organizations that have enabled HIPAA, Claude in Chrome is off by default. An Owner or Primary Owner can turn it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**. Claude in Chrome then can't open any site until an Owner allows specific sites or changes the default site policy. Claude in Chrome is available but not covered under your Business Associate Agreement (BAA), including after an Owner turns it on. We recommend against using Claude in Chrome on pages with regulated data generally.
 
 ---
 

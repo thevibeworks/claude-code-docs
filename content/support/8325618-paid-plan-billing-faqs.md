@@ -62,7 +62,7 @@ Once an invoice is paid, there isn't a way to edit the information on the finali
 
 ## Can I change the date I'm charged for my Pro, Max, or Ultra subscription?
 
-No, there isn't a direct way to change your subscription billing date. However, you can unsubscribe from your current plan, then resubscribe on your preferred billing date to establish your new monthly billing cycle on a different date.
+No, there isn't a direct way to change your subscription billing date. However, you can unsubscribe from your current plan, then resubscribe on your preferred billing date to establish your new monthly billing cycle on a different date. If you have unused limit resets, use them before your plan ends, because we can't guarantee they'll be available when you resubscribe.
 
 ## What alternate payment methods are available?
 

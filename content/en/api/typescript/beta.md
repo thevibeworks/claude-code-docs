@@ -23824,6 +23824,8 @@ interface WorkspaceListParams {
   include_default?: boolean; // query parameter
   /** Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`. */
   limit?: number; // query parameter, minimum: 1, maximum: 1000
+  /** Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`. */
+  user_profile_ids?: Array<string>; // query parameter, maxItems: 10
   /** Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta features: additional parameters, accepted values and response fields. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
@@ -23975,7 +23977,7 @@ interface WorkspaceCreateParams {
   inference_data_privacy?: BetaInferenceDataPrivacyCreateParam | null; // beta header: efs-2026-10-01
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags?: Record<string, string> | null;
-  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it. */
+  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived. */
   user_profile_id?: string | null;
   /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -24250,7 +24252,7 @@ interface WorkspaceUpdateParams {
   name?: string; // minLength: 1, maxLength: 255
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags?: Record<string, string | null> | null;
-  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing); only deleting the user profile clears it. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile. */
+  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing), and the user profile can't be deleted until every Workspace that has it is archived. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile. */
   user_profile_id?: string;
   /** Optional. Send `efs-2026-10-01` in this header to use this endpoint's beta features: additional parameters, accepted values and response fields. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -24331,7 +24333,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `UserProfileClearedError` (HTTP status 400, error code `user_profile_cleared`)
 
-  Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+  An earlier delete of a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
 
 - `UserProfileNotFoundError` (HTTP status 400, error code `user_profile_not_found`)
 

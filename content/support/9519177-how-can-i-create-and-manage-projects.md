@@ -106,9 +106,7 @@ Pinning a project allows for quick access from your projects and chats list, vis
 
 ## How to move chats into projects
 
-You can move a standalone chat into a project by clicking on the dropdown arrow next to the chat name, then “Add to project”:
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/1784190248/0f19c8de18b494a27be252fdfaff/d4e7a5c5-25f5-4623-862b-c593d2dc0b39)
+You can move a standalone chat into a project by clicking on the three-dot menu "···" next to the chat name, then "Add to project."
 
 Browse or search for the correct project in the **Move chat** modal that appears, then click on it to move the chat.
 

@@ -56,8 +56,6 @@ Sonnet 5 has its own safety systems. If your request is also blocked on Sonnet 5
 
 For biology, if your organization does legitimate life sciences research and is affected by these safeguards, you can apply for the Life Sciences Verification Program (LSVP) for expanded capabilities. On Sonnet 5.5, LSVP relaxes biology safeguards only through the High-risk Use add-on. Learn more in our blog: **[Introducing the Life Sciences Verification Program](https://support.claude.com/en/articles/16975617)**.
 
-Sonnet 5.5 isn't available in the Cyber Verification Program at launch. Soon, cyberdefenders will be able to apply to our expanded Cyber Verification Program for tiered access to more advanced capabilities on Sonnet 5.5.
-
 **Note:** Claude Sonnet 5.5 is compatible with Zero Data Retention (ZDR).
 
 ## Manage automatic model switching

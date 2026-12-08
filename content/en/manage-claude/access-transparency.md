@@ -60,7 +60,7 @@ To enable Access Transparency:
   </Step>
 </Steps>
 
-Access Transparency is enabled at the organization level and covers all workspaces. Per-workspace enrollment is not currently available.
+When Anthropic enables Access Transparency for your organization, it covers all workspaces.
 
 ### Access Transparency with customer-managed keys
 
@@ -255,10 +255,6 @@ For organizations that also enable CMEK, your cloud KMS audit log (CloudTrail, C
 
   <Accordion title="How do I know which request an anthropic_access event refers to?">
     Use the `resource_details.id` field. It contains the same message ID (`msg_...`) that the [Messages API](https://platform.claude.com/docs/en/api/messages/create) returns in the `id` field of every response body. To make this useful, log `id` in your own systems alongside your internal metadata, such as the application, end user, or conversation that produced the request. When an event arrives, join its `resource_details.id` against your logs to identify exactly which request was viewed.
-  </Accordion>
-
-  <Accordion title="Can I enable Access Transparency for a single workspace?">
-    Access Transparency is enabled at the organization level and covers all workspaces.
   </Accordion>
 
   <Accordion title="How does Access Transparency relate to CMEK?">

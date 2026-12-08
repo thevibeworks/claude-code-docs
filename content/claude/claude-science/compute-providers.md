@@ -24,11 +24,15 @@ If your organization manages the network allowlist, set **Network restrictions**
 
 ## Running cloud jobs
 
-Input files are limited to 1 GiB per submit. For larger inputs, Claude can stage data to a Modal Volume and mount it into the job. Outputs written to `./out/` (up to 5 GiB) are returned with logs.
+Input files are limited to 1 GiB per submit. For larger inputs that are online, Claude can download them to a Modal Volume and mount it into the job. Outputs written to `./out/` (up to 5 GiB) are returned with logs.
 
 > [!NOTE]
 >
 > Closing the app doesn't cancel a running Modal job; it continues billing until it finishes or times out. Let running Modal jobs finish before you update. The first start after an update can rebuild the environment Claude Science uses for Modal, and a job ending meanwhile can lose its results if you close the app then or the rebuild exceeds about 10 minutes. Keep the app open until "Setting up environments…" disappears.
+
+Keep the app open, and your computer awake and online, until Modal jobs finish and Claude has saved the results you need as artifacts. If you pasted your Modal token in **Settings > Credentials**, don't restart the app while a job runs, because that can lose its results. A job's container shuts down within about 15 minutes after the job ends, and results the app hasn't copied by then are lost unless they're in a Modal Volume. The app's copy is temporary (see [A file that Claude made is gone](https://claude.com/docs/claude-science/troubleshooting.md#a-file-that-claude-made-is-gone)).
+
+Let jobs finish before your access to the app ends. If a job might still be running then, or its results are more than about 100 MB, have Claude write them to a Modal Volume when starting it. You can get them from your Modal account afterward.
 
 Cost controls: there's no spend ceiling. When Claude proposes a Modal job, a **Start a Modal job?** card asks you to approve it. With **Once**, a card asks about each job. After you approve a job with a wider scope (**This conversation**, **This project**, or **Global**), later Modal jobs in that scope can start without a card, on any machine and with any time limit. **Concurrent jobs** (default 10, set on the Modal page under Settings > Compute) caps simultaneous containers that Claude Science on this machine can run. **Default container timeout** is 12 hours (maximum 23), enforced by Modal. Track spend on Modal's dashboard.
 

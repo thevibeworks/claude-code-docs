@@ -132,7 +132,7 @@ You can toggle the skill off again at any time, or delete it from your list enti
 
 ### Install a skill from your organization's directory
 
-1. In Cowork, click **Customize** in the left sidebar, then click the "+" button to open the directory.
+1. In Cowork, click "Customize" (or "Explore" if you have the new look) in the left sidebar, then click the "+" button to open the directory.
 
 2. Click the **Skills** tab.
 

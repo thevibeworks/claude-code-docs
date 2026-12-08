@@ -12,7 +12,7 @@ Claude can run code in three places:
 | - | - | - | - |
 | **Best for** | Most work | Keeping data loaded longer | Large jobs |
 | **What you need** | Nothing to set up | Apple silicon Mac, or Windows PC with an Intel or AMD processor | Linux machine |
-| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat | Files in folders you name |
+| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat | Files you attach to the chat, and files in folders you name |
 | **GPUs** | No | No | NVIDIA GPUs |
 
 ## On your own computer
@@ -30,7 +30,7 @@ To help protect your computer, code runs in a virtual machine, separate from you
 
 On a Slurm cluster, ask Claude to submit a Slurm job for large jobs or GPUs.
 
-In each new chat, connect the machine again from **Add compute**. If the machine restarts, run the command again. If it doesn't connect, see [Troubleshooting](https://claude.com/docs/claude-science-in-claude/troubleshooting.md#when-your-server-lab-machine-or-cluster-doesn%E2%80%99t-connect).
+In a new chat, Claude asks to use the machine you used last. Select **Allow**, or connect a different one from **Add compute**. If the machine doesn't connect, see [Troubleshooting](https://claude.com/docs/claude-science-in-claude/troubleshooting.md#when-your-server-lab-machine-or-cluster-doesn%E2%80%99t-connect).
 
 ## Team and Enterprise plans
 

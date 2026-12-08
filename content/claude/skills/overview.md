@@ -38,7 +38,9 @@ In claude.ai, go to [your skills](https://claude.ai/customize/skills/yours). In 
 
 **2. Turn a skill on**
 
-Skills someone shares with you, and skills you upload yourself, aren't reviewed by Anthropic. A skill's instructions and any scripts it carries run as part of your conversation, so open the skill and read its `SKILL.md` and files before you turn it on. To turn it on, select **Turn on** or **Enable** on the skill's row or in its three-dot menu, whichever your list shows. You can also open the skill and turn it on with the switch or the **Enable** button at the top of its page, whichever it shows.
+Skills someone shares with you, and skills you upload yourself, aren't reviewed by Anthropic. A skill's instructions and any scripts it carries run as part of your conversation, so open the skill and read its `SKILL.md` and files before you use it. To turn it on, select **Turn on** or **Enable** on the skill's row or in its three-dot menu, whichever your list shows. You can also open the skill and turn it on with the switch or the **Enable** button at the top of its page, whichever it shows.
+
+On an Enterprise plan, a skill that someone shares with you can arrive turned on, and a notice in claude.ai tells you so. [What the people you share with get](https://claude.com/docs/plugins/share.md#what-the-people-you-share-with-get) covers when. If you don't want Claude to use the skill, turn off the switch at the top of its page, or turn the skill off from its menu if the page has no switch.
 
 **3. Use it in a conversation**
 

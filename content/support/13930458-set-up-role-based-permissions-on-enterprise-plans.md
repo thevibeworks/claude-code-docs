@@ -138,7 +138,7 @@ Set connector permissions on each role to control which connectors, and which to
 
 **Important:** When Anthropic enables connector permissions for your organization, every existing custom role is seeded with the “All connectors” grant at “Always allow.” Because “Always allow” is the most permissive grant, your organization-wide tool policy alone determines each member’s effective ceiling at enablement. Members neither gain nor lose access at enablement. Your first configuration pass narrows from that baseline.
 
-**Note:** A newly created role defaults to “Needs approval” on every connector. The create-role flow steps through the Connectors tab so you see this default before saving. Raise a connector to “Always allow” or lower it to “Blocked” as needed.
+**Note:** A newly created role defaults to “Always ask” (previously “Needs approval”) on every connector. The create-role flow steps through the Connectors tab so you see this default before saving. Raise a connector to “Always allow” or lower it to “Blocked” as needed.
 
 ### Locate the Connectors tab
 
@@ -156,13 +156,13 @@ The **Connectors** tab lists an **All connectors** row at the top, followed by e
 
 - **Always allow:** Every tool on the connector is available, and members can set their own approval to “Always allow.”
 
-- **Needs approval:** Every tool is available, but members confirm each call.
+- **Always ask:** Every tool is available, but members confirm each call. Scheduled tasks in the cloud may wait for approval or finish without tools on Always ask. Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date.
 
 - **Blocked:** The connector is hidden from members with this role.
 
 - **Custom:** Set each tool on the connector individually. See “Set per-tool permissions” below.
 
-Choosing “Always allow,” “Needs approval,” or “Blocked” applies that level to every tool on the connector. The **All connectors** row works the same way one level up: it sets a baseline for every connector at once, including any connector you add later. Use it to set a role’s default, then override individual connectors.
+Choosing “Always allow,” “Always ask,” or “Blocked” applies that level to every tool on the connector. The **All connectors** row works the same way one level up: it sets a baseline for every connector at once, including any connector you add later. Use it to set a role’s default, then override individual connectors.
 
 ### Set how members connect
 
@@ -180,9 +180,9 @@ Choosing **Individually** or **Auto-connect** in the **All connectors** row sets
 
 ### Set per-tool permissions
 
-Set a connector to **Custom** to reveal its tools as individual rows. You can choose "Always allow," "Needs approval," or "Blocked" for each tool.
+Set a connector to **Custom** to reveal its tools as individual rows. You can choose "Always allow," "Always ask," or "Blocked" for each tool.
 
-Per-tool permissions let a role reach part of a connector. For example, with Jira set to **Custom**, its `search_issues` tool set to “Needs approval,” and every other Jira tool set to “Blocked,” members with the role can search Jira but nothing else. Claude only sees the tools you’ve granted, so asking it to create a ticket returns “I don’t have a tool for that” rather than an error.
+Per-tool permissions let a role reach part of a connector. For example, with Jira set to **Custom**, its `search_issues` tool set to “Always ask,” and every other Jira tool set to “Blocked,” members with the role can search Jira but nothing else. Claude only sees the tools you’ve granted, so asking it to create a ticket returns “I don’t have a tool for that” rather than an error.
 
 ### Review cross-role conflicts
 
@@ -380,9 +380,9 @@ Membership changes take effect automatically—users inherit or lose limits as s
 
 - **Connector menu:** blocked connectors don’t appear, and connectors with at least one granted tool do.
 
-- **Connector settings:** blocked tools are grayed out with “This tool is not enabled for your role. Contact your administrator.” Tools capped at “Needs approval” show a personal approval menu limited to “Ask” and “Never.”
+- **Connector settings:** blocked tools are grayed out with “This tool is not enabled for your role. Contact your administrator.” Tools capped at “Always ask” show as “Needs approval” with a lock icon, and members can still choose “Blocked.”
 
-- **In a conversation:** ask Claude to use a blocked tool, and it reports it has no tool for the task. Ask it to use a “Needs approval” tool, and the approval prompt appears without an “Always allow” option.
+- **In a conversation:** ask Claude to use a blocked tool, and it reports it has no tool for the task. Ask it to use an “Always ask” tool, and the approval prompt appears without an “Always allow” option.
 
 **If you configured model access, also check:**
 
@@ -508,11 +508,11 @@ Each existing role is seeded with the “All connectors” grant at “Always al
 
 ### What’s the default connector permission on a new role?
 
-“Needs approval” on every connector. The create-role flow steps through the Connectors tab so you see this before saving.
+“Always ask” on every connector. The create-role flow steps through the Connectors tab so you see this before saving.
 
 ### What happens when I add a new connector after my roles exist?
 
-A role whose “All connectors” row is set to “Always allow,” “Needs approval,” or “Blocked” covers the new connector at that level automatically. A role whose “All connectors” row is set to “Custom” treats the new connector as “Blocked” until you set it.
+A role whose “All connectors” row is set to “Always allow,” “Always ask,” or “Blocked” covers the new connector at that level automatically. A role whose “All connectors” row is set to “Custom” treats the new connector as “Blocked” until you set it.
 
 ### I blocked a connector in a role, but a member with that role can still use it. Why?
 
@@ -526,13 +526,13 @@ No. The organization-wide policy is the ceiling. A tool blocked there is blocked
 
 Cowork has a separate organization setting, **Allow "Always allow" for connector tools**, that gates write-capable connector tools. It's off by default. Until it's turned on, "Allow for all tasks" stays grayed out regardless of role grants and tool policies, and previously saved always-allow preferences aren't honored. Read-only tools are exempt only when the connector annotates them as read-only, which most custom connectors don't. For more information, see **[Connector tool approvals](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans#h_1bd1fa754d).**
 
-### Can a role grant a tool that the organization-wide policy sets to “Needs approval”?
+### Can a role grant a tool that the organization-wide policy sets to “Always ask”?
 
-The role can grant it, but the stricter setting wins, so members see it capped at “Needs approval.” To let members set “Always allow,” raise the organization-wide policy to “Always allow” first.
+The role can grant it, but the stricter setting wins, so the tool is capped at “Always ask.” Members see it as “Needs approval” with a lock icon. To let members set “Always allow,” raise the organization-wide policy to “Always allow” first.
 
 ### Can I grant one tool on a connector without granting the whole connector?
 
-Yes. Set the connector to “Custom,” set the one tool to “Always allow” or “Needs approval,” and leave the rest “Blocked.”
+Yes. Set the connector to “Custom,” set the one tool to “Always allow” or “Always ask,” and leave the rest “Blocked.”
 
 ### Do connector permissions apply to built-in tools like web search or code execution?
 

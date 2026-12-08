@@ -26,4 +26,6 @@ When Claude proposes a remote job, a **Run this job on `<host>`?** card shows th
 >
 > Remote jobs run outside the sandbox, as your user on the host, with access to everything your account can read and write there.
 
-Default job timeout is 30 minutes; tell Claude before submitting longer work. When a job finishes, outputs are pulled back into the session. Before you stop using the app, let jobs finish and copy the results you need from the host. Files over the size threshold (about 100 MB by default) stay on the host, and Claude records their paths.
+Default job timeout is 30 minutes; tell Claude before submitting longer work. When a job finishes, outputs are pulled back into the session's [temporary](https://claude.com/docs/claude-science/troubleshooting.md#a-file-that-claude-made-is-gone) workspace folder. Files over the size threshold (about 100 MB by default) stay on the host, and Claude records their paths.
+
+Soon after a job finishes, have Claude save the results you need as artifacts. Before your access to the app ends, let jobs finish and note the host's **Scratch directory** (and the earlier one, if it has changed). Copy files left on the host, and the results of any job still running when your access ends, from the job's folder in `<scratch directory>/.claude-science/jobs/`.

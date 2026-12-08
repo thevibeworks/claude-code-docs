@@ -745,9 +745,7 @@ toward the 25.
 To stop being asked on this device, select "Always allow mailbox search" on
 the approval card, or turn on the "Always allow mailbox search" switch in
 Settings. Selecting the button on the card turns on the same switch, so you
-can check it or turn it off in Settings later. When the add-in detects that a
-different Claude account or Microsoft 365 account has signed in on the device,
-it turns the switch off, and Claude asks before mailbox searches again.
+can check it or turn it off in Settings later.
 
 While that switch is on, Claude also reads the subject, sender, date, and a
 short preview of up to five emails in your mailbox that involve or mention
@@ -761,19 +759,12 @@ can send mail, messages, or invites. Claude asks for your approval before
 each connector action, unless you selected the "Always allow" button for that
 connector, such as "Always allow Microsoft 365 tools", on its approval card.
 
-When the add-in detects that a different Claude account or Microsoft 365
-account has signed in on the device, it also makes these changes:
-
-* It clears every connector's "Always allow" choice.
-* It clears the "Always allow on this device" choice for
-  [working across your Office apps](#work-across-m365-apps).
-* It sets the permission mode back to "Ask before edits".
-
-The add-in cannot detect every change of person, for example when Office does
-not report who is signed in. The switch, the "Always allow" choices, and the
-permission mode then stay for the next person. Do not rely on signing out to
-clear them. To keep these approvals from applying to the next person, take
-these steps before someone else uses the device:
+The add-in saves the "Always allow mailbox search" switch, the "Always allow"
+choices, and the permission mode on the device, not with your account. They
+stay for the next person who uses the add-in there, even under a different
+Claude account or Microsoft 365 account. Signing out does not clear them. To
+keep these approvals from applying to the next person, take these steps before
+someone else uses the device:
 
 * Turn off the "Always allow mailbox search" switch in Settings. That clears
   mailbox search only.
@@ -791,9 +782,8 @@ these steps before someone else uses the device:
   files" in Settings. Claude asks again after someone turns the setting back
   on.
 
-No setting in the add-in clears a connector's "Always allow" choice. Apart
-from a change of person that the add-in detects, the choice is removed when
-the add-in's data on the device is deleted, for example when you or an
+No setting in the add-in clears a connector's "Always allow" choice. Deleting
+the add-in's data on the device removes the choice, for example when you or an
 administrator clear the Office add-in cache on Windows. That also deletes chat
 history, memory notes, uploaded skills, connector registrations, and settings,
 for every Claude for M365 add-in that uses the same storage. See

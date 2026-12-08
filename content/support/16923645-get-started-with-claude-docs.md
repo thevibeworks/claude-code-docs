@@ -36,7 +36,7 @@ Claude asks a few questions before it starts, then drafts the doc on screen. You
 
 ### From the Artifacts tab
 
-1. Go to the **[Artifacts](https://claude.ai/artifacts)** tab.
+1. Go to the **[Artifacts](https://claude.ai/artifacts)** tab. If you have the new look, open "Library" and click "New" instead.
 
 2. Select a Docs template from the gallery.
 
