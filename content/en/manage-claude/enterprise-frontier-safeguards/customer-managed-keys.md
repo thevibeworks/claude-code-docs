@@ -20,6 +20,8 @@ Your organization also needs access to customer-managed keys. To get access with
 
 Attaching your first key turns on [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) for your whole organization, unless it’s already on. You can’t turn it off. With Access Transparency on, your organization can’t [call the Claude API directly from a browser](https://platform.claude.com/docs/en/manage-claude/authentication#browser-based-applications).
 
+On Claude Platform on AWS, attaching a key to a workspace turns on Access Transparency for that workspace only.
+
 A key turns off some features, and [attaching a key is permanent](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key), so Anthropic recommends reading these parts of the customer-managed encryption keys guide first:
 
 * [What changes with a key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed): the features a key turns off.

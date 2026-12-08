@@ -1130,13 +1130,13 @@ are sorted chronologically (time ascending) by created_at.
 
   - `gt: optional string`
 
-    Filter projects created after this time (RFC 3339 format)
+    Filter projects created after this time (RFC 3339 format). See `created_at.gte` for polling advice.
 
     format: date-time
 
   - `gte: optional string`
 
-    Filter projects created at or after this time (RFC 3339 format)
+    Filter projects created at or after this time (RFC 3339 format). A newly created project can appear behind projects already returned, so when polling, start each window well before the previous poll began and deduplicate by `id`. A project can also join the list with earlier timestamps; omit the time filters to list those too.
 
     format: date-time
 
@@ -2864,13 +2864,13 @@ returned, and the error does not say which organization it is.
 
   - `gt: optional string`
 
-    Filter remote sessions created after this time (RFC 3339 format)
+    Filter remote sessions created after this time (RFC 3339 format). See `created_at.gte` for polling advice.
 
     format: date-time
 
   - `gte: optional string`
 
-    Filter remote sessions created at or after this time (RFC 3339 format)
+    Filter remote sessions created at or after this time (RFC 3339 format). A session can join the list some time after its `created_at`, behind sessions already returned, so when polling, start each window well before the previous poll began and deduplicate by `id`. An overlap does not cover every such session; omit the time filters to list those too.
 
     format: date-time
 
@@ -3641,6 +3641,10 @@ returned.
 
     - `"other"`
 
+  - `name: string or null`
+
+    The Artifact's current title, or null if none is recorded. Unlike `versions[].name`, it never falls back to a version identifier. It holds the title even when `versions` is empty, which is the case for a Claude Doc or a Claude Sheet. If nobody has named the Artifact, it can be a default title. It can differ from the title of the version that `published_version_id` names, and a Doc's title can differ from the first heading in its export.
+
   - `organization_uuid: string`
 
     Organization UUID this Artifact belongs to
@@ -3725,6 +3729,7 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts \
     {
       "id": "cart_01Tu9VwXyZaBcDeFgHiJkLmN",
       "artifact_type": "code",
+      "name": "Team dashboard",
       "organization_uuid": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
       "owner_user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "published_version_id": "1741803761-9f3a",

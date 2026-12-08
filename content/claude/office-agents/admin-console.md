@@ -170,6 +170,7 @@ one set to "allow".
 | Setting | What the add-in needs |
 | - | - |
 | "Transport" | "Streamable HTTP", or "SSE (legacy)" if the server also accepts Streamable HTTP |
+| "URL" and "Headers" | No placeholder in double braces, such as `{{name}}` |
 | "Tool policy" | No rules |
 | "Headers helper script" | Empty |
 | "OAuth" | "None" or "Auto-register (dynamic client registration)" |
@@ -178,8 +179,9 @@ The add-in also doesn't use the built-in "Microsoft 365", "Web search", and
 "GitHub" servers.
 
 Members don't see a server that the add-in doesn't use, and neither the add-in
-nor the console says why. If the add-in can use no server, it shows no
-["Connectors" menu](https://claude.com/docs/office-agents/connectors-and-skills.md#connectors).
+nor the console says why. If the add-in can use no server, the
+["Connectors" menu](https://claude.com/docs/office-agents/connectors-and-skills.md#connectors) is missing
+or says "No connectors available".
 
 Where you set a tool rule decides who loses the server in the add-in:
 

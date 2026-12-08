@@ -769,8 +769,12 @@ someone else uses the device:
 * Turn off the "Always allow mailbox search" switch in Settings. That clears
   mailbox search only.
 * Select "Ask before edits" in the permission mode menu, in the row with the +
-  button at the message box. If the menu is hidden, Claude already asks before
-  edits.
+  button at the message box. If the menu is hidden, your
+  [administrator's settings](https://claude.com/docs/office-agents/third-party-platforms.md#admin-feature-controls)
+  keep Claude asking before edits, but a mode chosen earlier on the device
+  stays saved. It applies again for anyone those settings don't cover, or
+  after your administrator removes them. Deleting the add-in's data on the
+  device clears it.
 * Switch off each connector that you allowed. Select the + button at the
   message box, then "Connectors". The add-in then stops offering that
   connector's tools to Claude on this device, but it keeps the connector's
@@ -778,15 +782,16 @@ someone else uses the device:
   to that connector. The choice applies again when someone switches the
   connector back on.
 * If you selected "Always allow on this device" on the card that asks to let
-  Claude work across your open Office apps, turn off "Let Claude work across
-  files" in Settings. Claude asks again after someone turns the setting back
-  on.
+  Claude [work across your open Office apps](#work-across-m365-apps), turn off
+  "Let Claude work across files" in Settings. Claude asks again after someone
+  turns the setting back on.
 
 No setting in the add-in clears a connector's "Always allow" choice. Deleting
-the add-in's data on the device removes the choice, for example when you or an
-administrator clear the Office add-in cache on Windows. That also deletes chat
-history, memory notes, uploaded skills, connector registrations, and settings,
-for every Claude for M365 add-in that uses the same storage. See
+the add-in's data on the device removes the choice, and a saved permission mode
+with it, for example when you or an administrator clear the Office add-in cache
+on Windows. That also deletes chat history, memory notes, uploaded skills,
+connector registrations, and settings, for every Claude for M365 add-in that
+uses the same storage. See
 [Data retention](https://claude.com/docs/office-agents/data-storage.md#data-retention).
 
 Some approval cards have no "Always allow" button, and Claude asks every

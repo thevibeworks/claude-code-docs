@@ -238,14 +238,129 @@ connection path you choose.
 | Path | Provisioned resources |
 | - | - |
 | LLM gateway | None. Collects your gateway URL and token, then generates the manifest. |
-| Bedrock direct | IAM OIDC identity provider trusting Microsoft Entra ID tokens, role with `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` permissions, trust policy scoped to the Claude add-in's application ID. |
+| Bedrock direct | IAM OIDC identity provider trusting Microsoft Entra ID tokens, role with `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` permissions, trust policy scoped to the Claude add-in's application ID. See [Limit who can assume the Bedrock role](#limit-who-can-assume-the-bedrock-role). |
 | Vertex AI direct | Walks through creating a Google OAuth client in the GCP Console (not automatable via CLI), enables the Vertex AI API, captures client ID and secret for the manifest. |
 | Foundry direct | None. Collects resource name and API key for the manifest. |
+
+### Limit who can assume the Bedrock role
+
+The Bedrock role's trust policy accepts any ID token that Microsoft Entra ID
+issues in your tenant for the add-in's application ID. By default,
+Microsoft Entra ID makes an application
+[available to all users of the tenant](https://learn.microsoft.com/en-us/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users).
+
+The users and groups you choose in
+[Deploy to Microsoft 365](#deploy-to-microsoft-365) decide who receives your
+manifest. They do not decide who can assume the role. By Microsoft's and AWS's
+documentation, any user in the tenant who has the role ARN, which is not a
+secret, can invoke Claude models at your AWS account's expense.
+
+The role that the wizard creates grants only the two Bedrock invoke
+permissions, so the exposure is model spend, not access to your data.
+
+For an OIDC identity provider, AWS has
+[no condition key for group membership](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-wif).
+Narrow access in Microsoft Entra ID instead: require assignment on the
+enterprise application whose ID the trust policy names. Microsoft Entra ID
+then issues tokens for that application only to the users you assign.
+
+Requiring assignment covers every sign-in through the application, not only
+Bedrock. With
+[Anthropic's Microsoft Entra application](#identify-anthropic%E2%80%99s-microsoft-entra-application),
+that includes [per-user configuration](#per-user-configuration), a bootstrap
+endpoint, and Claude for Outlook's mailbox features. In Outlook, a user who is
+not assigned sees
+["Your admin needs to grant you access"](https://claude.com/docs/office-agents/outlook.md#mailbox-features-are-unavailable).
+Assign all of those users before you turn the setting on.
+
+**1. Open the enterprise application**
+
+In the Microsoft Entra admin center, go to Enterprise applications and
+search for the application ID in the role's trust policy. For Anthropic's
+application, that is `c2995f31-11e7-4882-b7a7-ef9def0a0266`. The
+application is listed only after consent.
+
+**2. Confirm admin consent**
+
+Under Permissions, confirm that admin consent is granted for everything
+your users need, including
+[Microsoft Graph consent](https://claude.com/docs/office-agents/outlook.md#grant-microsoft-graph-consent)
+for Outlook. Once an application requires assignment, Microsoft Entra ID
+no longer lets users consent for themselves.
+
+**3. Assign your users**
+
+Under Users and groups, add everyone who uses the add-in. Assigning a
+group requires Microsoft Entra ID P1 or P2, and
+[members of nested groups are not included](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal).
+
+**4. Require assignment**
+
+Under Properties, set "Assignment required?" to Yes and save.
+
+Assignment limits who can get a token, not which roles that user can assume.
+If you create several roles for different teams, every assigned user passes
+the trust policy of each role that names the application.
+
+#### Limit the role with your own Entra application
+
+If some users of Anthropic's application should not have the role, move
+Bedrock to an application that you own. The role is limited only when every
+application ID in its trust policy requires assignment, so the last step
+matters.
+
+**1. Register the application**
+
+Follow the first three steps of
+[Use your own Entra app instead](https://claude.com/docs/office-agents/outlook.md#use-your-own-entra-app-instead).
+The mail and calendar permissions are for Outlook only. Every Office app
+needs `User.Read` with admin consent. For Excel, PowerPoint, and Word on
+the web, also add the single-page application redirect URI
+`https://pivot.claude.ai/msal-redirect.html`.
+
+**2. Add the application in AWS**
+
+Add its application ID to the identity provider's client ID list and to
+the trust policy, beside Anthropic's.
+
+**3. Assign users and require assignment**
+
+In Enterprise applications, open your application. Under Users and groups,
+add everyone who should have the role. Then, under Properties, set
+"Assignment required?" to Yes.
+[Limit who can assume the Bedrock role](#limit-who-can-assume-the-bedrock-role)
+has each step in full.
+
+**4. Regenerate every manifest that uses Bedrock**
+
+Run the [setup wizard](#run-the-setup-wizard) with `graph_client_id` set
+to your application ID, for the Outlook manifest too. Raise the number in
+each `<Version>` element and redeploy.
+
+**5. Remove Anthropic's application ID**
+
+After the new manifests reach your users, remove Anthropic's application
+ID from the client ID list and from the trust policy.
+
+The add-in logs out any user whose connection still renews through
+Anthropic's application, at its next renewal. That user then signs in
+again through your application. See
+[Change or update your gateway connection](#change-or-update-your-gateway-connection)
+for what a log-out deletes.
+
+On a manifest with `graph_client_id`, every Microsoft Entra sign-in moves to
+your application:
+
+* **extension attributes**: the ones written for Anthropic's application no
+  longer reach the add-in. Configure them on your application, as
+  [Per-user configuration](#per-user-configuration) describes.
+* **bootstrap endpoint**: the token's audience becomes your application ID,
+  or the API that `entra_scope` names if you set it.
 
 ### Per-user configuration
 
 If gateway, Bedrock, or Vertex AI connection values vary per user, such
-as different gateway tokens or AWS roles for different teams, run
+as different gateway URLs, regions, or AWS roles for different teams, run
 `/claude-for-msft-365-install:update-user-attrs` after initial setup to
 write them as Microsoft Graph extension attributes. Set `entra_sso=1` in
 the manifest so that the add-in reads them at sign-in, where they arrive
@@ -259,6 +374,11 @@ which passes only these eight keys to the add-in:
 * **Bedrock direct**: `aws_role_arn` and `aws_region`
 * **Vertex AI direct**: `gcp_project_id`, `gcp_region`,
   `google_client_id`, and `google_client_secret`
+
+Two of the eight, `gateway_token` and `google_client_secret`, are
+credentials. Read
+[Keep credentials out of extension attributes](#keep-credentials-out-of-extension-attributes)
+before you write either one.
 
 Deliver every other key, such as the Foundry direct keys or
 `disabled_features`, through the manifest. To vary one per user, return
@@ -288,6 +408,67 @@ different settings.
 ![The add-in resolves configuration from a bootstrap endpoint, then Entra ID extension attributes, then manifest parameters.](https://mintcdn.com/claude-ai/ipa6YoLZhjD3jbxx/images/office-agents/architecture/config-discovery.png?fit=max\&auto=format\&n=ipa6YoLZhjD3jbxx\&q=85\&s=aad22fe0515b2a378d20474b03084b60)
 
 Configuration resolution at add-in load: bootstrap, Entra ID attributes, then manifest parameters. With Anthropic's Microsoft Entra application, Entra ID attributes carry only eight connection keys, not every configuration key.
+
+### Keep credentials out of extension attributes
+
+Extension attributes are directory data, not a secret store. Microsoft
+states that
+[anyone with permissions to read the object can read the extension data](https://learn.microsoft.com/en-us/entra/fundamentals/custom-security-attributes-overview),
+and warns against using extensions to store
+[account credentials](https://learn.microsoft.com/en-us/graph/extensibility-overview).
+
+By default, member users of a Microsoft Entra tenant can
+[read all directory information, with a few exceptions](https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions).
+A credential that you store on one user is therefore likely readable by that
+user's colleagues, and by any application with permission to read the user's
+full profile. Whoever reads a gateway token can use your gateway as that user.
+
+Use attributes for values that are not secret, such as URLs, regions, project
+IDs, and role ARNs. This applies to your own Entra app registration too: leave
+out any key whose value holds a credential, such as `azure_api_key` or an
+`otlp_headers` value with a token.
+
+To give each user or team their own credential, choose one of these:
+
+* **Bootstrap endpoint**: set `bootstrap_url` and `entra_sso=1` in the
+  manifest, and return `gateway_token`, `google_client_secret`, or another
+  credential in the response. Your endpoint validates the Microsoft Entra
+  token's signature, issuer, and audience before it answers, so each user
+  receives only their own values. This works with Anthropic's
+  Microsoft Entra application. Run `/claude-for-msft-365-install:bootstrap`
+  to build one.
+* **Microsoft Entra token as the gateway credential**: the add-in sends the
+  user's own Microsoft Entra access token to your gateway, so there is no
+  separate gateway token to store. Run
+  `/claude-for-msft-365-install:manifest` for the steps. This option requires:
+  * a gateway that validates Microsoft Entra tokens
+  * your own Entra app registration
+  * the manifest keys `gateway_auth_source=entra`, `entra_sso=1`,
+    `graph_client_id`, and `entra_scope`
+
+If an attribute already holds a credential, retire it in this order.
+
+**1. Move to one of the two options**
+
+Set up the bootstrap endpoint or the Microsoft Entra token, and confirm
+that users connect through it.
+
+**2. Clear the attribute**
+
+Write a JSON `null` to it.
+
+**3. Replace the credential where it was issued**
+
+A copy that someone read from the attribute then no longer works. A
+bootstrap endpoint passes a new `gateway_token` to connected users.
+
+A bootstrap endpoint does not update a Vertex AI connection. Keep the old
+`google_client_secret` enabled and return the new one from the endpoint.
+Then ask Vertex AI users to
+[log out and sign in again](#change-or-update-your-gateway-connection).
+Logging out deletes saved Claude for Outlook conversations and writing
+style, so tell them that first. Then disable the old secret. The add-in
+logs out any user who still holds it when Google refuses it.
 
 ### Keep credentials out of the manifest URL query string
 
@@ -330,7 +511,7 @@ array to vary it per user.
 | `file.upload` | Blocks attaching files to the conversation. |
 | `web_search` | Removes the built-in web search and web fetch tools, whose queries are served by Anthropic's search provider, along with the user-facing web search toggle. Code execution is unaffected. |
 | `code_execution` | Removes server-side code execution, where Claude runs Python in a sandbox outside the user's device. Attached files stay in the add-in, which reads them there. Web search, and the code Claude runs in the add-in to read and edit the open document, are unaffected. |
-| `permission_mode.accept_all_edits` | Keeps users in "Ask before edits": "Accept all edits" and "Skip all permissions" can't be turned on, and users already in either mode go back to "Ask before edits". Connector "Always allow" choices and Outlook's "Always allow mailbox search" are unaffected. |
+| `permission_mode.accept_all_edits` | Keeps users in "Ask before edits": "Accept all edits" and "Skip all permissions" can't be turned on, and users already in either mode go back to "Ask before edits". The add-in keeps the mode saved on the device, and that mode applies again wherever this slug does not: for a user or a file that your setting does not cover, or after you remove the slug. Connector "Always allow" choices and Outlook's "Always allow mailbox search" are unaffected. |
 | `permission_mode.dangerously_always_allow` | Removes the "Dangerously always allow" button from approval cards. It switches users to the mode shown as "Skip all permissions"; users already in that mode are moved to "Accept all edits". |
 | `auto_open.default_on` | Changes a default and removes no feature. When a user opens Claude in a file, Claude for Excel, PowerPoint, and Word no longer mark that file to reopen Claude automatically. The mark is the `Office.AutoShowTaskpaneWithDocument` setting described under [data storage](https://claude.com/docs/office-agents/data-storage.md#what-claude-for-m365-stores). A user can turn this back on for their own files with **Auto-open Claude in files you use** in the add-in's settings, or for one file with the **Auto-open Claude** checkbox at the top of the pane, and a choice a user has already made in that setting stays in force on their device. Files already marked keep reopening Claude until someone clears that checkbox in the file and saves it. If a bootstrap endpoint or your own Entra claims also return `disabled_features`, list the slug in every source that does, since each such list replaces the manifest's. You can't set this slug in the [Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md). If you turn off any other feature there, the console's list of turned-off features replaces the manifest's `disabled_features` for members who sign in to your organization, so this slug no longer applies to them. |
 
@@ -573,7 +754,9 @@ repeat this step with `manifest-outlook.xml` as a second custom app.
 If all users share the same configuration, select "Entire
 organization". If you wrote per-user attributes, assign to "Specific
 users/groups" matching exactly who was configured. Others would open
-the add-in with no configuration.
+the add-in with no configuration. For Bedrock direct, this choice does
+not limit who can use the AWS role. See
+[Limit who can assume the Bedrock role](#limit-who-can-assume-the-bedrock-role).
 
 **3. Finish deployment**
 
@@ -593,7 +776,9 @@ sideload and validate a manifest locally before a tenant-wide upload.
 > [!NOTE]
 >
 > Start with a pilot group to confirm functionality, then widen
-> assignment. You can change assignment later without redeploying.
+> assignment. You can change assignment later without redeploying. If the
+> [enterprise application requires assignment](#limit-who-can-assume-the-bedrock-role),
+> assign the new users there too.
 
 ## Manage the add-in from the Enterprise Admin Console
 
@@ -673,7 +858,9 @@ The add-in reads the configuration your admin provisioned and
 connects to Bedrock, Vertex AI, or Foundry directly.
 
 If you see an error at sign-in, confirm with your IT team that your
-account is in the group assigned to the add-in.
+account is in the group assigned to the add-in and, if your organization
+requires it, assigned to the add-in's enterprise application in
+Microsoft Entra ID.
 
 In a direct connection, the add-in authenticates with your identity
 provider and calls the model provider without an intermediary gateway.
@@ -700,8 +887,8 @@ Foundry resource with their own Microsoft Entra ID token. The add-in
 acquires the token through Nested App Authentication inside Office,
 sends it to `<resource>.services.ai.azure.com` as `Authorization: Bearer`,
 renews it silently before it expires, and re-authenticates once if Azure
-rejects a token early. No key is stored on the device and no key is
-embedded in the manifest.
+rejects a token early. No key is embedded in the manifest, and for a user who
+connects this way, no key is stored on the device.
 
 This uses the same Entra app registration that Claude Desktop's
 in-app Foundry sign-in uses (`inferenceFoundryClientId`), with the add-in's
@@ -712,7 +899,14 @@ redirect URI added. Set up:
    Register the add-in's redirect URI as described in
    [Use your own Entra app instead](https://claude.com/docs/office-agents/outlook.md#use-your-own-entra-app-instead).
 2. Grant the users or groups who will sign in the **Cognitive Services
-   User** role on the Foundry resource.
+   User** role on the Foundry resource. The add-in uses this role only to
+   send requests to your Claude deployments, but the role gives these users
+   more than that in Azure: they can also list the resource's API keys and
+   use every other data action on the resource, such as reading agent
+   threads and messages or reading connection credentials. An API key gives
+   full access to the resource. Review
+   [the Cognitive Services User entry in Microsoft's list of built-in AI roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/ai-machine-learning)
+   before you assign it.
 3. Put these parameters in the manifest URL (no `azure_api_key`):
 
 | Parameter | Value |
@@ -727,6 +921,24 @@ When `gateway_auth_source=entra` is set, the add-in ignores any
 `azure_api_key` it receives: the administrator chose keyless sign-in.
 Each user sees a Microsoft sign-in prompt if silent sign-in is not
 available. On a first sign-in, the add-in then connects automatically.
+
+A user who connected with the API key before you made this change keeps that
+connection, and the add-in keeps sending the stored key, until the user logs
+out. Move those users to keyless sign-in in this order.
+
+**1. Deploy the updated manifest**
+
+Wait until it reaches those users.
+
+**2. Ask them to log out and sign in again**
+
+Logging out deletes saved Claude for Outlook conversations and writing
+style, so tell them that first. See
+[Change or update your gateway connection](#change-or-update-your-gateway-connection).
+
+**3. Regenerate the key**
+
+Use Azure Portal, Keys and Endpoint, so that a stored copy no longer works.
 
 ### Route Foundry direct through your own gateway
 
@@ -894,6 +1106,22 @@ Native Vertex pass-through. `gateway_url` must include the API-version
 segment, for example `https://litellm.example.com/vertex_ai/v1`. Also
 requires `gcp_project_id` and `gcp_region` so the add-in can build the
 path.
+
+The add-in calls only the endpoints listed for your format. If your gateway
+also forwards other paths, such as the Anthropic API's file and batch
+endpoints, a user's gateway token can call them with the gateway's provider
+credential.
+
+To limit what a user's token can reach, give the gateway a provider
+credential from a workspace, account, or project that you use only for this
+gateway. Also expose only the listed endpoints to users' tokens. Match each
+endpoint's full path, including the part of `gateway_url` before it, such
+as `/bedrock`. Only the parts in braces vary. A route that matches only
+the start of a path, such as `/v1/messages`, also forwards the paths
+beneath it, such as `/v1/messages/batches`. Keep answering the browser's
+`OPTIONS` preflight request on each of those paths, as the
+[CORS requirements](#cors-requirements) describe. The browser sends it
+without the token.
 
 ### Required header
 
@@ -1175,10 +1403,17 @@ the MCP server can't name Entra ID itself as its authorization server.
 
 > [!WARNING]
 >
-> LiteLLM PyPI versions 1.82.7 and 1.82.8 contained credential-stealing
-> malware. Do not install those versions. If already installed, remove the
-> package, rotate all credentials on affected systems, and follow
-> remediation steps in [BerriAI/litellm#24518](https://github.com/BerriAI/litellm/issues/24518).
+> LiteLLM PyPI versions 1.82.7, 1.82.8, and 1.107.0 contained
+> credential-stealing malware. Don't install these versions. For part of
+> October 21, 2026, LiteLLM's Docker images tagged `v1.107.0`, `latest`,
+> `main-latest`, and `main-stable` also pointed to a compromised image. If
+> you installed one of these versions, or pulled or started one of those
+> images that day, treat that system as compromised.
+> Before you run anything else on it, follow LiteLLM's steps for the
+> [March 2026 incident](https://docs.litellm.ai/blog/security-update-march-2026)
+> or the
+> [October 2026 incident](https://docs.litellm.ai/blog/security-incident-oct-21-2026),
+> which include rotating every credential the system could reach.
 
 LiteLLM is a third-party proxy service. Anthropic does not endorse,
 maintain, or audit LiteLLM's security or functionality. This section is
@@ -1186,6 +1421,32 @@ informational and may become outdated. Use at your own discretion.
 
 The example configurations below route Office add-in requests through
 LiteLLM to Anthropic, Bedrock, Vertex AI, or Azure.
+
+Each configuration reads a master key from the `LITELLM_MASTER_KEY`
+environment variable, so set it before you start the proxy. A LiteLLM proxy
+with no master key accepts every request without authentication.
+
+Before users connect, secure the gateway:
+
+* **Version**: run a current stable LiteLLM release, pinned to an exact
+  version or image digest instead of `latest`, and upgrade when LiteLLM
+  publishes a security fix. Older releases have known flaws, including ones
+  that let callers run commands on the gateway host.
+* **Master key**: generate a long random value that starts with `sk-`,
+  keep it in your secret manager, and give it to administrators only.
+  Anyone who holds it has full admin access to the proxy.
+* **User tokens**: create a
+  [virtual key](https://docs.litellm.ai/docs/proxy/virtual_keys) for each
+  user or team, and give users that key as the add-in's gateway token.
+  Virtual keys need a database connected to the proxy. Don't assign these
+  keys to a proxy admin user, because a key owned by a proxy admin can call
+  LiteLLM's admin endpoints.
+* **Other paths**: LiteLLM's
+  [pass-through routes](https://docs.litellm.ai/docs/pass_through/anthropic_completion)
+  can forward any provider path with the gateway's provider credential, and
+  they need no entry in `config.yaml`. Give the gateway a provider
+  credential that you use only for this gateway, as
+  [Required endpoints](#required-endpoints) describes.
 
 ### Route to Anthropic directly
 
@@ -1195,11 +1456,14 @@ Use this `config.yaml` to point the gateway at the Anthropic API.
 model_list:
   - model_name: claude-opus-4-7
     litellm_params:
-      model: claude-opus-4-7
+      model: anthropic/claude-opus-4-7
       api_key: os.environ/ANTHROPIC_API_KEY
 
 litellm_settings:
   drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 ### Route to Amazon Bedrock
@@ -1215,6 +1479,9 @@ model_list:
 
 litellm_settings:
   drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 ### Route to Google Cloud Vertex AI
@@ -1231,6 +1498,9 @@ model_list:
 
 litellm_settings:
   drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 ### Route to Azure
@@ -1249,6 +1519,9 @@ model_list:
 
 litellm_settings:
   drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 For detailed setup instructions, see
@@ -1499,9 +1772,16 @@ error, see
 ### 401 Unauthorized, "Authentication failed", or "Invalid authentication token"
 
 The auth token is invalid or expired. For gateway connections, confirm
-the token with your IT team. For direct-cloud connections, verify the
-user's Entra ID account is in the assigned group and that the OIDC trust
-or OAuth client is configured correctly. For Foundry with an API key,
+the token with your IT team. For direct-cloud connections, verify each of
+these:
+
+* the user's Entra ID account is in the assigned group
+* the account is assigned to the
+  [enterprise application](#limit-who-can-assume-the-bedrock-role), if that
+  requires assignment
+* the OIDC trust or OAuth client is configured correctly
+
+For Foundry with an API key,
 regenerate the key in Azure Portal, Keys and Endpoint. For keyless
 Foundry sign-in, confirm the Entra app has the Azure Cognitive Services
 `user_impersonation` permission with admin consent and that

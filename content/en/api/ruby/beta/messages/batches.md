@@ -4321,6 +4321,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -4657,6 +4659,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -4982,6 +4986,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -5304,6 +5310,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -5619,6 +5627,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -5835,6 +5845,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
 

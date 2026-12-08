@@ -35,7 +35,7 @@ When a thread goes quiet, its sandbox is released; replying in the thread builds
 
 > [!WARNING]
 >
-> In a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), give each session its own container. Sessions that share a container or a disk can read and change each other's local copies of transcripts and memory. See [Create the environment and choose it on a scope](https://claude.com/docs/claude-tag/admins/customize.md#create-the-environment-and-choose-it-on-a-scope) for the runner settings.
+> In a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), give each session its own container. Sessions that share a container or a disk can read and change each other's local copies of transcripts and memory, including memory from private channels and [group DMs](https://claude.com/docs/claude-tag/users/group-dms.md). See [Create the environment and choose it on a scope](https://claude.com/docs/claude-tag/admins/customize.md#create-the-environment-and-choose-it-on-a-scope) for the runner settings.
 
 Claude Tag retains channel memory and session transcripts. Because of that retention, Claude Tag isn't available to organizations with Zero Data Retention (ZDR) enabled. Claude Tag also isn't available to organizations with a customer-managed encryption (CMEK) policy, or to organizations that have the [HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://claude.com/docs/claude-tag/admins/healthcare.md#plan-and-organization-requirements).
 

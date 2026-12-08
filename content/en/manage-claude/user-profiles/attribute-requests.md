@@ -73,7 +73,6 @@ This example creates a user profile for a company that buys API access from you,
       -H "anthropic-version: 2026-10-21" \
       -H "content-type: application/json" \
       -d '{
-        "name": "Acme Analytics, Inc.",
         "access_type": "passthrough",
         "external_user_details": {
           "reference_id": "cust-8f2a1c",
@@ -85,7 +84,6 @@ This example creates a user profile for a company that buys API access from you,
 
   ```bash CLI
   ant user-profiles create \
-    --name "Acme Analytics, Inc." \
     --access-type passthrough \
     --external-user-details '{reference_id: cust-8f2a1c, country: US}'
   ```
@@ -94,7 +92,6 @@ This example creates a user profile for a company that buys API access from you,
   client = anthropic.Anthropic()
 
   profile = client.user_profiles.create(
-      name="Acme Analytics, Inc.",
       access_type="passthrough",
       external_user_details={"reference_id": "cust-8f2a1c", "country": "US"},
   )
@@ -106,7 +103,6 @@ This example creates a user profile for a company that buys API access from you,
   const client = new Anthropic();
 
   const profile = await client.userProfiles.create({
-    name: "Acme Analytics, Inc.",
     access_type: "passthrough",
     external_user_details: { reference_id: "cust-8f2a1c", country: "US" }
   });
@@ -119,7 +115,6 @@ This example creates a user profile for a company that buys API access from you,
 
   var profile = await client.UserProfiles.Create(new()
   {
-      Name = "Acme Analytics, Inc.",
       AccessType = UserProfileAccessType.Passthrough,
       ExternalUserDetails = new()
       {
@@ -135,7 +130,6 @@ This example creates a user profile for a company that buys API access from you,
   client := anthropic.NewClient()
 
   profile, err := client.UserProfiles.New(context.Background(), anthropic.UserProfileNewParams{
-  	Name:       anthropic.String("Acme Analytics, Inc."),
   	AccessType: anthropic.UserProfileAccessTypePassthrough,
   	ExternalUserDetails: anthropic.UserProfileExternalUserDetailsParams{
   		ReferenceID: anthropic.String("cust-8f2a1c"),
@@ -158,7 +152,6 @@ This example creates a user profile for a company that buys API access from you,
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = UserProfileCreateParams.builder()
-          .name("Acme Analytics, Inc.")
           .accessType(UserProfileAccessType.PASSTHROUGH)
           .externalUserDetails(UserProfileExternalUserDetailsParams.builder()
               .referenceId("cust-8f2a1c")
@@ -176,7 +169,6 @@ This example creates a user profile for a company that buys API access from you,
   $client = new Client();
 
   $profile = $client->userProfiles->create(
-      name: 'Acme Analytics, Inc.',
       accessType: 'passthrough',
       externalUserDetails: ['referenceID' => 'cust-8f2a1c', 'country' => 'US'],
   );
@@ -188,7 +180,6 @@ This example creates a user profile for a company that buys API access from you,
   client = Anthropic::Client.new
 
   profile = client.user_profiles.create(
-    name: "Acme Analytics, Inc.",
     access_type: :passthrough,
     external_user_details: { reference_id: "cust-8f2a1c", country: "US" }
   )
@@ -203,7 +194,7 @@ You get the new user profile back, abridged here:
 {
   "type": "user_profile",
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "name": "Acme Analytics, Inc.",
+  "name": null,
   "access_type": "passthrough",
   "external_user_details": {
     "reference_id": "cust-8f2a1c",
@@ -382,7 +373,7 @@ To bill a user profile’s requests to that customer’s own Claude organization
 
 ### Identify one person within a company
 
-A company’s user profile identifies the company, not the person a request comes from. If a request comes from one person you can identify, also set [`metadata.user_id`](https://platform.claude.com/docs/en/api/messages/create) on the Messages request to an identifier for them. That field sits in the request’s own `metadata` object, not in the user profile’s `metadata` field. The identifier is optional.
+A company’s user profile stands for the company, not the person a request comes from. If a request comes from one person you can identify, also set [`metadata.user_id`](https://platform.claude.com/docs/en/api/messages/create) on the Messages request to an identifier for them. That field sits in the request’s own `metadata` object, not in the user profile’s `metadata` field. The identifier is optional.
 
 ## Rules and special cases
 

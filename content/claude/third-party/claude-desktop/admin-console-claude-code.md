@@ -52,7 +52,7 @@ Ensure that:
 * If you use a **Helper script** on the **Connection** page or an **OTLP headers helper script** on the **Telemetry & updates** page, you [installed it for Claude Code in the terminal](https://claude.com/docs/third-party/claude-desktop/credential-helper.md#install-the-helper-for-claude-code-in-the-terminal). A script that works in Claude Desktop can fail in the terminal.
 * The developer's terminal can reach `api.anthropic.com`, `platform.claude.com`, and your OpenTelemetry collector, if you set one
 * If you use Amazon Bedrock in AWS GovCloud with no **Bedrock base URL**, the developer's terminal can reach the FIPS endpoints, `bedrock-runtime-fips.<region>.amazonaws.com` and `bedrock-fips.<region>.amazonaws.com`. Claude Desktop uses the same endpoints. Versions before 2.1.336 use `bedrock-runtime.<region>.amazonaws.com` and `bedrock.<region>.amazonaws.com`, so allow both sets of hosts while developers update.
-* The developer's browser can reach `claude.com`, `claude.ai`, `platform.claude.com`, `hcaptcha.com`, `*.hcaptcha.com`, and, if your organization uses single sign-on, `sso.claude.com`
+* The developer's browser can reach `claude.com`, `claude.ai`, `assets-proxy.anthropic.com`, `platform.claude.com`, `hcaptcha.com`, `*.hcaptcha.com`, `challenges.cloudflare.com`, and, if your organization uses single sign-on, `api.workos.com` and `sso.claude.com`. The `claude.ai` sign-in and approval pages load their scripts from `assets-proxy.anthropic.com`. Cloudflare can check the browser before a `claude.ai` page loads, and the check loads from `challenges.cloudflare.com`.
 
 Then follow these steps in order:
 
@@ -173,10 +173,7 @@ If developers sign in through your identity provider, add the terminal's redirec
 
 **2. Check the sign-in flow**
 
-If your sign-in flow is `broker`:
-
-* **With a gateway**: Claude Code in the terminal can't use your gateway until you [allow browser sign-in](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker). Follow those steps now, but leave the last one, **Turn on both switches**, until you [turn on sign-in from Claude Code](#turn-on-sign-in-from-claude-code).
-* **With an Amazon Bedrock proxy**: Claude Code in the terminal can't use the proxy. It uses the provider set on the computer, so each developer needs a provider and credentials there.
+If your sign-in flow is `broker`, Claude Code in the terminal can't use your gateway or Amazon Bedrock proxy until you [allow browser sign-in](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker). Follow those steps now, but leave the last one, **Turn on both switches**, until you [turn on sign-in from Claude Code](#turn-on-sign-in-from-claude-code).
 
 ## Move your managed settings into the console
 
@@ -194,7 +191,7 @@ Go through your `managed-settings.json`, MDM profile, or registry policy, and pu
 * **Restrictions**: copy them into the [JSON on the **Claude Code** page](#add-claude-code-settings-as-json). Examples are `permissions.deny`, `permissions.ask`, `deniedModels`, `deniedMcpServers`, and `sandbox.filesystem.denyRead`. For the rest, see [Settings that Claude Code applies](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#settings-that-claude-code-applies). The JSON applies to every developer. For settings that differ by team, use a group's policy.
 * **Hooks and `statusLine`**: copy them into the JSON too. See [Add hooks and a status line as JSON](#add-hooks-and-a-status-line-as-json).
 * **`apiKeyHelper`**: use the **Helper script** on the **Connection** page. It takes the path to a program, not a shell command. You still need to [install that program on each computer](https://claude.com/docs/third-party/claude-desktop/credential-helper.md#install-the-helper-for-claude-code-in-the-terminal).
-* **OpenTelemetry export (`CLAUDE_CODE_ENABLE_TELEMETRY` and the `OTEL_` variables)**: use **OTLP endpoint** and the other OTLP fields on the **Telemetry & updates** page. If you [keep managed settings beside the console](#keep-managed-settings-beside-the-console), leave these variables in them until each computer has Claude Code 2.1.331, or 2.1.336 if the computer uses `allowedAdminConsoleOrgUUIDs`. Earlier versions export only where these variables say.
+* **OpenTelemetry export (`CLAUDE_CODE_ENABLE_TELEMETRY` and the `OTEL_` variables)**: use **OTLP endpoint** and the other OTLP fields on the **Telemetry & updates** page. If you [keep managed settings beside the console](#keep-managed-settings-beside-the-console), leave these variables in them until each computer has Claude Code 2.1.331, or 2.1.336 if the computer uses `allowedAdminConsoleOrgUUIDs`. Earlier versions export only where these variables say. If your collector requires a token and some sessions don't use your connection, set an **OTLP headers helper script** before you remove these variables. See [Where data goes](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#where-data-goes).
 
 The fields on the **Desktop 3P** pages also apply to Claude Desktop, so check that each value also works in Claude Desktop.
 
@@ -208,12 +205,13 @@ Developers set these themselves from now on:
 
 * **Proxy and certificate variables**: ask developers to set `HTTPS_PROXY` or `NODE_EXTRA_CA_CERTS` in their shell or in their own settings file
 * **Cloud credentials in `env`**: each developer needs their own, unless they sign in to an Amazon Bedrock proxy through your identity provider. The **Connection** page can name an AWS profile, a credentials file, or a helper script, but these must already be on the computer.
-* **Allow rules (`permissions.allow`), the default permission mode, added directories, `skillOverrides`, `claudeMdExcludes`, and `autoMemoryEnabled`**: the developer's own settings decide these, even if you keep managed settings
+* **Added directories, `claudeMdExcludes`, and `autoMemoryEnabled`**: the developer's own settings decide these, even if you keep managed settings
 
 These need managed settings on the computer. If you can't do without one, [keep managed settings beside the console](#keep-managed-settings-beside-the-console):
 
 * **Requiring the sign-in**: a managed settings file applies to every session on the computer. Console settings apply only while the developer is signed in, and a sign-in lasts up to about a month. Without a file, a developer can sign in to another organization, or not sign in at all. See [Require the sign-in with managed settings](#require-the-sign-in-with-managed-settings).
 * **The plugins and MCP servers that you install for developers**: the console can't install them in the terminal
+* **Allow rules (`permissions.allow`), the default permission mode, `agent`, and `skillOverrides`**: the console can't set these. The computer's values stay in force after the sign-in. This requires Claude Code 2.1.337 or later.
 * **`requiredMinimumVersion`, `cleanupPeriodDays`, `allowedProviders`, and the managed `CLAUDE.md` text**: the console has no place for these. Claude Code also ignores anything else that isn't on [the JSON's list](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#settings-that-claude-code-applies).
 * **`strictKnownMarketplaces`, `allowManagedPermissionRulesOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, and Auto mode's deny rules (`autoMode`)**: Claude Code ignores these in the JSON
 
@@ -225,7 +223,7 @@ Turn on the **Allow sign-in from Claude Code in terminals and IDEs** switch, for
 
 * **For a pilot group, if your organization has a parent organization**: go to **Organization settings > People > Permission policies**, and open the group's policy. In the **Claude Code** section, turn on the switch, and click **Save changes**.
 * **For everyone**: go to **Organization settings > Products > Claude Code**, turn on the switch, and click **Save changes**
-* **If your gateway's sign-in flow is `broker`**: take the last step of [Allow browser sign-in where your gateway uses the Entra broker](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker) instead. It turns on both switches, for a group or for everyone.
+* **If the sign-in flow of your gateway or Amazon Bedrock proxy is `broker`**: take the last step of [Allow browser sign-in where your gateway uses the Entra broker](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker) instead. It turns on both switches, for a group or for everyone.
 
 The switch is off by default, and it doesn't affect Claude Desktop. While it's off, a developer who tries to sign in sees a message: `You chose an organization that is managed in Anthropic's Enterprise Admin Console`, and Claude Code doesn't save the sign-in. If you turn the switch off later, Claude Code won't start for signed-in developers, and it shows why.
 
@@ -246,6 +244,7 @@ Send each developer a message with these items.
 * How to get credentials for your provider, or how to sign in to your gateway or Amazon Bedrock proxy
 * How to set a proxy or a certificate, if your managed settings used to set one
 * What your OpenTelemetry collector gets from their sessions, if you set one
+* What your administrators can see when Claude Code downloads your settings, if [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console.md#claude-code-settings-downloads) is on
 * The sign-in steps, and what the sign-in changes
 
 You can start from this text:
@@ -264,6 +263,8 @@ We now manage Claude Code from our admin console. Please sign in on each compute
 While you're signed in, every Claude Code session on this computer uses our provider and settings, in any project, in the terminal and in VS Code. Remote Control, cloud sessions, voice mode, and connectors from your claude.ai account aren't available.
 
 <If we set an OpenTelemetry collector:> Claude Code also sends telemetry about your sessions to us. It includes your computer user name and usage figures such as token counts. <If End-user attribution is on:> It also includes your sign-in name or email. <If we collect computer names:> It also includes your computer's name and ID. <If we capture content:> It also includes your prompts, Claude's responses, and tool inputs and outputs. We choose what it includes. To see where it goes and what it includes, run /status in Claude Code and read the Telemetry row.
+
+<If usage analytics is on:> Claude Code downloads our settings when you sign in, at each start, and every hour while a session is open. Anthropic records these downloads. A record includes your Claude account ID, the time, and your Claude Code version. Our administrators can see these records next to your name and email.
 
 The sign-in lasts up to about a month. When Claude Code says that your organization sign-in has ended, run claude auth login again.
 ```
@@ -291,7 +292,12 @@ Ask one developer to start `claude` and run `/status` in Claude Code. Check thes
 * **Telemetry**, if you filled in **OTLP endpoint**: the row shows your collector's host with `(set by your organization)` and the content that Claude Code sends
 * **Managed settings (remote)**: this row appears only if Claude Code has something to tell you. It gives the cause of any problem, and it names the settings in your JSON that Claude Code ignored. It also names which [settings that run commands](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#settings-that-run-commands) Claude Code took from your JSON. If it says that your connection `isn't used`, it names the cause. See [A gateway or base URL that Claude Code can't use](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#credentials-and-gateways), [Managed settings that conflict with the console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-that-conflict-with-the-console), or, if it names `hooks`, [Settings that run commands](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#settings-that-run-commands).
 
-The console doesn't list the developers who signed in from Claude Code, and the **Desktop usage** page doesn't show sessions in the terminal or in VS Code.
+To see which developers have downloaded your settings, turn on the **Report desktop usage to this organization** switch on the **Telemetry & updates** page under **Desktop 3P** in **Organization settings**. The switch also makes users' Claude Desktop apps report session, token, and estimated-cost counts to Anthropic, as described under [Usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console.md#usage-analytics). While the switch is on, the console shows [Claude Code settings downloads](https://claude.com/docs/third-party/claude-desktop/admin-console.md#claude-code-settings-downloads) in these places:
+
+* **The Claude Code page**: how many members have downloaded your settings since the last saved change to your console settings, including a change to any group's policy
+* **The Team table on the Desktop usage page**: the Claude Code version and time of each member's last download that month. While your saved JSON or any group's JSON has hooks, a **Hooks ignored** badge marks a download by a version before 2.1.336. The table shows a member's latest such download if it's the member's last download, or if it came in the 24 hours before the last download.
+
+A download shows only that Claude Code received your settings. A download doesn't show that the settings apply on the developer's computer, that a hook ran, or which computer downloaded the settings. To check your hooks, see [Check your hooks on every computer](#check-your-hooks-on-every-computer). The session and token counts on the **Desktop usage** page don't include Claude Code outside Claude Desktop.
 
 ### Check your hooks on every computer
 
@@ -338,7 +344,7 @@ While a developer is signed in, Claude Code doesn't start if it can't reach Anth
 
 ## When a sign-in ends
 
-A sign-in lasts up to about a month. After the sign-in ends, Claude Code doesn't start. It prints a message that says that the organization sign-in has ended, and exits. The same thing happens at each later start until the developer takes one of these steps:
+A sign-in lasts up to about a month. After the sign-in ends, Claude Code doesn't start. It prints a message that begins `Claude Code didn't start because your organization sign-in has ended`, and exits. The same thing happens at each later start until the developer takes one of these steps:
 
 * **Sign in to your organization again**: the developer runs `claude auth login` in their terminal and selects your organization. In VS Code, the developer clicks **Sign in again** in the chat tab and selects your organization. If VS Code doesn't show **Sign in again**, the developer uses the terminal.
 * **Use their own account**: the developer runs `claude auth login` in their terminal and selects their own account, if the computer's managed settings allow that account
@@ -351,7 +357,7 @@ Plan for these cases:
 * **Computers with another provider**: after the sign-in ends, Claude Code doesn't switch to the developer's own cloud provider account, or to a provider or key in managed settings that name your organization. Claude Code doesn't start on these computers either.
 * **Scheduled jobs and CI jobs**: a job that runs under a developer's sign-in can't start Claude Code after the sign-in ends. The job gets the same message and exit code 1. To keep such a job running, run `claude auth login` again in the job's account about every three weeks. Or run `claude auth logout` in that account, and run the job without the sign-in, with a provider and managed settings on its computer.
 
-Versions before 2.1.336 refuse at most one start, and can then start without your connection.
+Versions before 2.1.336 refuse at most one start, and can then start without your connection. In Claude Code 2.1.336, the message begins `Claude Code did not start because your sign-in to your organization has ended`.
 
 ## Remove a developer
 
@@ -375,7 +381,7 @@ Keep the computer's managed settings only if you need something that the console
 
 **1. Check what changes**
 
-While a developer is signed in, your connection replaces the computer's connection, the computer's restrictions apply together with your console's restrictions, and some managed settings stop applying. Read [Managed settings beside the console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-beside-the-console). Fix the conflicts that it lists, and move the settings that stop applying [into the console](#where-each-setting-goes).
+While a developer is signed in, your connection replaces the computer's connection, and some managed settings stop applying. The computer's restrictions and allow rules apply together with your console settings, and the computer's default permission mode stays in effect. Read [Managed settings beside the console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-beside-the-console). Fix the conflicts that it lists, and move the settings that stop applying [into the console](#where-each-setting-goes).
 
 **2. Ask developers to remove their Anthropic API keys**
 
@@ -405,6 +411,8 @@ After you [turn on sign-in from Claude Code](#turn-on-sign-in-from-claude-code),
 }
 ```
 
+Claude Code 2.1.337 and later limit the [server-managed settings](https://code.claude.com/docs/en/server-managed-settings) of an organization that isn't in the list. If your company also has a claude.ai or Claude Console organization with server-managed settings, add that organization's ID to the list before developers update to that version.
+
 Then change these settings beside it:
 
 * **`forceLoginOrgUUID`**: remove it. While it's set, Claude Code ignores `allowedAdminConsoleOrgUUIDs`.
@@ -416,7 +424,11 @@ Claude Code then handles API keys and sign-ins this way:
 * **While a developer has never signed in, or has run `claude auth logout`**: Claude Code uses `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper`, unless the managed settings also set `enforceAnthropicSignIn`
 * **After a sign-in ends**: Claude Code doesn't start, even with a key, until the developer takes one of the steps in [When a sign-in ends](#when-a-sign-in-ends)
 * **While a developer is signed in**: the computer follows your console. While Claude Code uses your connection, requests go there, and Claude Code doesn't use the key. If Claude Code doesn't use your connection, a key for the Anthropic API stays unused, but a key beside an address that's set on the computer still works. Your hooks and MCP servers still get `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`.
-* **Other organizations**: Claude Code refuses a sign-in to another organization that's managed in the console. `allowedAdminConsoleOrgUUIDs` doesn't limit claude.ai or Claude Console logins. While a developer isn't signed in to your organization, such a login to a Team or Enterprise organization can apply that organization's managed settings in place of the computer's hooks and deny rules.
+* **Other organizations**: Claude Code refuses a sign-in to another organization that's managed in the console. `allowedAdminConsoleOrgUUIDs` doesn't refuse claude.ai or Claude Console logins, or API keys. While a developer isn't signed in to your organization, a login to a Team or Enterprise organization, or a login or API key of a Claude Console organization, can get that organization's [server-managed settings](https://code.claude.com/docs/en/server-managed-settings). If that organization isn't in `allowedAdminConsoleOrgUUIDs`, Claude Code limits those settings:
+  * **In `claude -p`, the Agent SDK, and the VS Code extension**: Claude Code applies only the restrictions in those settings. Their hooks, environment variables, helpers, plugins, and allow rules don't apply.
+  * **In an interactive terminal session**: those settings apply in place of the computer's managed settings, for example its hooks and deny rules. Claude Code asks the developer first only if those settings hold something that needs approval, such as hooks or environment variables, that the developer hasn't accepted before.
+  * **MCP servers**: no session loads the MCP servers that those settings define
+  * **Earlier versions**: in Claude Code versions before 2.1.337, those settings apply without these limits
 
 The computer's managed settings and your console settings combine as described in [Managed settings beside the console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-beside-the-console). To confirm the setup, ask a developer on one of these computers to sign in and run `/status` in Claude Code. The **Setting sources** row includes `Enterprise managed settings (remote)`.
 

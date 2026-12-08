@@ -391,7 +391,7 @@ Yes. Link the new account to the same Anthropic organization in the Verification
 
 ### Does CVP change safeguards outside of cybersecurity?
 
-No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology and cryptanalysis still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
 
 ### Can I change or cancel my application after I submit it?
 

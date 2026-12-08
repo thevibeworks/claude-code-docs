@@ -195,6 +195,8 @@ List Memory Versions
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -560,6 +562,8 @@ Retrieve a Memory Version
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -908,6 +912,8 @@ Redact a Memory Version
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
 

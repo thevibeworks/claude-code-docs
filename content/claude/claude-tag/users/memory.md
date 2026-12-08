@@ -34,7 +34,7 @@ If a channel switches between public and private, its channel notes stay with th
 
 > [!WARNING]
 >
-> In a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), sessions run on your organization's own runners. Shared containers leave behind session transcripts and Claude Tag memory, including memory from private channels and group chats. A later session on the same container or disk can read and change them. To prevent this risk, Anthropic strongly recommends one fresh container or VM per session, as described in [Harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy#harden-your-deployment).
+> In a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), sessions run on your organization's own runners. Shared containers leave behind session transcripts and Claude Tag memory, including memory from private channels and group DMs. A later session on the same container or disk can read and change them. To prevent this risk, Anthropic strongly recommends one fresh container or VM per session, as described in [Harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy#harden-your-deployment).
 
 ## Manage what Claude Tag remembers
 

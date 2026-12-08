@@ -13,6 +13,18 @@ The tenant is the caller's parent organization, or — for an organization
 with no parent — the organization itself. Returns a paginated list of
 compliance activities that can be filtered by various criteria.
 
+Some sign-in, failed sign-in, and sign-out activities, and some changes to
+the parent organization's security settings, apply to several
+organizations. The feed records a copy of such an activity for each
+organization it applies to. A key restricted to one organization returns
+that organization's copies. A copy has its own `id`, and its
+`organization_id` and `organization_uuid` identify the organization it was
+copied to. A key for the parent organization never returns copies, even
+when the request filters by `organization_ids[]`.
+
+A page can hold fewer than `limit` activities while `has_more` is `true`,
+so keep paging until `has_more` is `false`.
+
 ## Query parameters
 
 - `activity_types: optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 667 more`
@@ -15942,7 +15954,7 @@ compliance activities that can be filtered by various criteria.
 
       - `access_mode: string`
 
-        How repository access is granted: "none" (no access), "list" (exactly the repositories in repos), or "all" — a legacy value for policies created before per-repository grants were required; it can no longer be assigned.
+        How repository access is granted: "none" (no access), "list" (exactly the repositories in repos, plus those in read_only_repo_ids for reading only), or "all" — a legacy value for policies created before per-repository grants were required; it can no longer be assigned.
 
       - `github_installation_id: number`
 
@@ -15950,7 +15962,7 @@ compliance activities that can be filtered by various criteria.
 
       - `repo_count: number`
 
-        The total number of repositories granted, including any omitted from repos.
+        The total number of repositories the profile can read and write to, including any omitted from repos.
 
       - `repos_truncated: boolean`
 
@@ -15960,13 +15972,21 @@ compliance activities that can be filtered by various criteria.
 
         The GitHub host configuration this installation belongs to. Distinguishes installations with the same numeric installation ID across github.com and GitHub Enterprise Server hosts. Absent for github.com installations.
 
+      - `read_only_repo_count: optional number or null`
+
+        The total number of repositories the profile can read but not write to. Not included when there are none.
+
+      - `read_only_repo_ids: optional array of number`
+
+        The numeric GitHub repository IDs the profile can read but not write to. They are not in repos, repo_ids or repo_count. At most 100 IDs are included; read_only_repo_count is the full number.
+
       - `repo_ids: optional array of number`
 
-        The numeric GitHub repository IDs the profile grants access to, in the same order as repos (and subject to the same 100-entry cap). These IDs are the authoritative identity of the granted repositories — access is enforced against them, not against the display names in repos.
+        The numeric GitHub repository IDs the profile can read and write to, in the same order as repos (and subject to the same 100-entry cap). These IDs are the authoritative identity of the granted repositories — access is enforced against them, not against the display names in repos.
 
       - `repos: optional array of string`
 
-        Repository names (owner/name) the profile grants access to, populated when access_mode is "list". Names are display-only labels resolved when the event was recorded and may lag a repository rename; the entries in repo_ids are the authoritative identity of the granted repositories. A repository whose name is unavailable is listed as its numeric GitHub repository ID instead. At most 100 entries are included; repos_truncated indicates when the granted set is larger.
+        Repository names (owner/name) the profile can read and write to, populated when access_mode is "list". Names are display-only labels resolved when the event was recorded and may lag a repository rename; the entries in repo_ids are the authoritative identity of the granted repositories. A repository whose name is unavailable is listed as its numeric GitHub repository ID instead. At most 100 entries are included; repos_truncated indicates when the granted set is larger.
 
     - `organization_id: optional string or null`
 
@@ -16722,7 +16742,7 @@ compliance activities that can be filtered by various criteria.
 
       - `repo_count: number`
 
-        The total number of repositories granted after the change.
+        The total number of repositories the profile can read and write to after the change.
 
       - `repos_truncated: boolean`
 
@@ -16736,21 +16756,37 @@ compliance activities that can be filtered by various criteria.
 
         How repository access was granted before the change. Present only when the access mode changed.
 
+      - `read_only_repo_count: optional number or null`
+
+        The total number of repositories the profile can read but not write to after the change. Not included when there were none before or after the change, or when the number is not known.
+
+      - `read_only_repo_ids_added: optional array of number`
+
+        The numeric GitHub repository IDs that became read-only: the profile can now read them but not write to them. A repository it could write to before is also in repo_ids_removed, unless the access mode was "all". At most 100 IDs are included; read_only_repo_ids_truncated indicates when more changed.
+
+      - `read_only_repo_ids_removed: optional array of number`
+
+        The numeric GitHub repository IDs that are no longer read-only: the profile can now write to them, or can no longer read them. At most 100 IDs are included. Empty when read_only_repo_count is not included.
+
+      - `read_only_repo_ids_truncated: optional boolean or null`
+
+        Whether read_only_repo_ids_added or read_only_repo_ids_removed was capped and omits some of the changed repositories. Not included when read_only_repo_count is not.
+
       - `repo_ids_added: optional array of number`
 
-        The numeric GitHub repository IDs added to the granted set, in the same order as repos_added (and subject to the same 100-entry cap). These IDs are the authoritative identity of the added repositories — access is enforced against them, not against the display names in repos_added.
+        The numeric GitHub repository IDs of the added repositories, in the same order as repos_added (and subject to the same 100-entry cap). These IDs are the authoritative identity of the added repositories — access is enforced against them, not against the display names in repos_added.
 
       - `repo_ids_removed: optional array of number`
 
-        The numeric GitHub repository IDs removed from the granted set, in the same order as repos_removed (and subject to the same 100-entry cap). These IDs are the authoritative identity of the removed repositories.
+        The numeric GitHub repository IDs of the removed repositories, in the same order as repos_removed (and subject to the same 100-entry cap). These IDs are the authoritative identity of the removed repositories.
 
       - `repos_added: optional array of string`
 
-        Repository names (owner/name) added to the granted set. Names are display-only labels resolved when the event was recorded and may lag a repository rename; the entries in repo_ids_added are the authoritative identity of the added repositories. A repository whose name is unavailable is listed as its numeric GitHub repository ID instead. At most 100 entries are included; repos_truncated indicates when more were added. Empty when the change involves "all" access, which grants every repository regardless of any explicit list.
+        Repository names (owner/name) the profile can now read and write to. Names are display-only labels resolved when the event was recorded and may lag a repository rename; the entries in repo_ids_added are the authoritative identity of the added repositories. A repository whose name is unavailable is listed as its numeric GitHub repository ID instead. At most 100 entries are included; repos_truncated indicates when more were added. Empty when the change involves "all" access, which grants every repository regardless of any explicit list.
 
       - `repos_removed: optional array of string`
 
-        Repository names (owner/name) removed from the granted set. Same rendering, cap, and "all" handling as repos_added; repo_ids_removed carries the authoritative identity of the removed repositories.
+        Repository names (owner/name) the profile can no longer write to. Same rendering, cap, and "all" handling as repos_added; repo_ids_removed carries the authoritative identity of the removed repositories.
 
     - `organization_id: optional string or null`
 

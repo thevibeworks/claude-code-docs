@@ -83,6 +83,8 @@ To keep the private key out of files, use `key_secret` (your [secret manager](ht
 
 ### Send the token to an MCP server
 
+Whoever holds a token can act as the agent at its audience until the token expires. So send tokens only to MCP servers whose operator you trust. The `urls` in step 5 of [Set up the issuer](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#set-up-the-issuer) limit where your server sends a token.
+
 [MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector) describes the fields of an agent’s MCP server entry. Add an `auth` field to that entry:
 
 ```yaml
@@ -95,7 +97,7 @@ mcp_servers:
       audience: https://mcp-gateway.example.com
 ```
 
-For each tool listing or tool call, your server signs a new token. It sends the token as `Authorization: Bearer <token>`, in place of a vault credential. Neither the model nor the worker receives it.
+For each tool listing or tool call, your server signs a new token. It sends the token as `Authorization: Bearer <token>` in place of a vault credential.
 
 To send both the token and a [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults), replace the `auth` field with an `agent_token_header` field:
 
@@ -109,6 +111,11 @@ mcp_servers:
 ```
 
 The vault credential goes in the `Authorization` header, as it does for an entry with neither field. The token goes in an `Agent-Identity-Token` header, with no `Bearer` prefix.
+
+With either field, your Managed Agents server doesn’t give the token to the model or to the worker that runs the agent’s shell and file tools. If the MCP server repeats the token in an answer, your Managed Agents server replaces it with `[agent token removed]`. That has two limits:
+
+* **The token:** It covers only a simple echo of the token, such as in an MCP tool’s error message. An MCP server can still write the token into a tool result, cut into pieces or encoded another way. The model reads that result, and so can anyone who can read the session’s events, the worker included.
+* **Vault secrets:** A secret stored in a vault isn’t removed from a tool result, even for a simple echo.
 
 The SDK doesn’t have the `auth` and `agent_token_header` fields. In SDK code, add the field to the MCP server entry as an extra field, or send the request as plain JSON.
 

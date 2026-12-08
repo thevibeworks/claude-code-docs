@@ -72,6 +72,8 @@ The steps depend on the app:
 
 * Prompt frames can hold an attachment’s metadata and extracted text, with no raw file or image bytes. So, prompt checks don’t inspect image-only content, for example a screenshot of a document.
 * File checks don’t cover every upload or every way that content reaches Claude; see [What a file check doesn’t cover](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover).
+* The transcript might hold only the parts of a document that Claude reads as text.
+* System prompts are never sent. Content that a user provides outside a message, such as saved preferences, project instructions, project documents, or selected code, might not be inspected.
 * Verdicts are allow or deny. Rewriting or redacting a prompt is not supported.
 * Claude Platform organizations (API access through the Platform) are out of scope.
 

@@ -70,7 +70,7 @@ Files can be uploaded to individual chats or uploaded to a project's **Files** s
 
 ### Chat uploads
 
-- **File size:** 500MB per file
+- **File size:** 500MB per file. If your Enterprise organization checks file uploads, your limit may be 30MB or lower.
 
 - **Number of files:** Up to 20 files per chat
 

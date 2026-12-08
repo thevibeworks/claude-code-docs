@@ -131,6 +131,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -366,6 +368,8 @@ Fetches a tunnel certificate by ID.
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -613,6 +617,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"platform-efs-attestation-2026-11-05"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
   - `:"message-batches-2024-09-24"`
@@ -853,6 +859,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
 

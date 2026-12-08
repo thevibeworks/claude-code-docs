@@ -1,17 +1,17 @@
 ---
 title: "Usage Policy"
 source: https://www.anthropic.com/legal/aup
-archive: https://www.anthropic.com/legal/archive/fbaea72f-9ddc-47cc-bb3e-45c94c0b4dd1
-version: fbaea72f-9ddc-47cc-bb3e-45c94c0b4dd1
-effective: 2026-11-12T20:41:00.000Z
+archive: https://www.anthropic.com/legal/archive/171e08fc-d2fb-42ed-9fb1-5032611013aa
+version: 171e08fc-d2fb-42ed-9fb1-5032611013aa
+effective: 2026-12-08T17:02:35.211Z
 latest: true
-previous: 22742366-2ef0-4c7a-a833-6523f10d3944
-pdf: https://assets.claude.com/88cf16e8b7d203be16d2c726bcd28a6ec7c7f5c8.pdf
+previous: fbaea72f-9ddc-47cc-bb3e-45c94c0b4dd1
+pdf: https://assets.claude.com/2cfdf64a3d6099f2319bb70fab9daf6992f8795d.pdf
 ---
 
 # Usage Policy
 
-Effective 2026-11-12
+Effective 2026-12-08
 
 Our Usage Policy (also referred to as our “Acceptable Use Policy” or “AUP”) applies to anyone who submits inputs to Anthropic’s products or services, all of whom we refer to as “users.” This includes individuals using our apps (such as [Claude.ai](https://claude.ai/) and Claude Code), developers and businesses using our API and developer platforms, customers accessing Claude through cloud providers and authorized resellers, and the end users of products or services integrating Claude. The Usage Policy is intended to prevent our products and services from being used to create or contribute to real-world harm, and to promote the responsible use of our products and services.
 
@@ -82,6 +82,16 @@ This includes using our products or services to:
 * Conduct denial-of-service attacks, or develop tools for denial-of-service attacks or managing botnets
 
 This section does not prohibit security research, testing, or tool development conducted on systems you own or operate, with the authorization of the system owner, or within the scope of an authorized bug bounty program or vulnerability disclosure policy, provided the activity complies with applicable law. For work covered by our real-time cyber safeguards, users may apply for adjusted access through our Cyber Verification Program.
+
+### Do Not Develop Cryptographic Attacks
+
+This includes using our products or services to:
+
+* Develop novel or improved methods to break widely used cryptography deployed in real-world systems, including legacy or deprecated schemes
+
+* Develop novel or improved techniques for solving the mathematical problems that widely deployed cryptography relies on for its security
+
+This section does not prohibit learning about, teaching, or explaining published work, using or implementing cryptography, designing new cryptographic schemes, or unrelated mathematical research, provided these activities are not used for the purposes prohibited above.
 
 ### Do Not Develop or Design Weapons
 
@@ -413,7 +423,8 @@ We also provide additional informational resources in our [Safeguards Support Ce
 
 From the page's own version list.
 
-- 2026-11-12 (this version): [aup/2026-11-12.md](aup/2026-11-12.md)
+- 2026-12-08 (this version): [aup/2026-12-08.md](aup/2026-12-08.md)
+- 2026-11-12: [aup/2026-11-12.md](aup/2026-11-12.md)
 - 2025-09-15: [aup/2025-09-15.md](aup/2025-09-15.md)
 - 2024-06-26: [aup/2024-06-26.md](aup/2024-06-26.md)
 - 2024-06-06: [aup/2024-06-06.md](aup/2024-06-06.md)
