@@ -209,7 +209,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/analytics
 
   - `distinct_files_uploaded_count: number or null`
 
-    Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+    Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `distinct_projects_created_count: number`
 
@@ -269,7 +269,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/analytics
 
     - `distinct_files_uploaded_count: number or null`
 
-      Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `distinct_projects_created_count: number`
 
@@ -471,7 +471,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/analytics
 
   - `distinct_files_uploaded_count: number or null`
 
-    Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+    Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `distinct_projects_created_count: number`
 
@@ -2980,7 +2980,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/analytics
 
     - `distinct_files_uploaded_count: number or null`
 
-      Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `distinct_projects_created_count: number`
 
@@ -3287,7 +3287,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/analytics
 
       - `distinct_files_uploaded_count: number or null`
 
-        Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `distinct_projects_created_count: number`
 
@@ -3479,7 +3479,7 @@ Enterprise plan. Requires an API key with the `read:analytics` scope.
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`. Only `rbac_group_id` is supported (e.g. `filter[]=rbac_group_id:{id}`); repeat the param to OR across groups. Scopes the whole day series to members of the matching group(s), re-aggregated from member-level activity — org-wide seat/invite fields and the adoption rates derived from them are null on scoped rows. `rbac_group_id` accepts the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each UTC day (time-of-usage attribution). At most 100 entries.
 
@@ -3660,9 +3660,10 @@ Enterprise plan. Requires an API key with the `read:analytics` scope.
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/summaries \
+curl -G https://api.anthropic.com/v1/organizations/analytics/summaries \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_date=2026-09-01'
 ```
 
 ##### Response (200)
@@ -3740,13 +3741,13 @@ the `read:analytics` scope.
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a tagged project id (`claude_proj_...`); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. A `project_id` filter limits each member's row to their claude.ai chat activity in that project and cannot be combined with `group_by[]` or an `rbac_group_id` filter. On these rows, every count in `chat_cowork_unified_metrics.sessions` is 0, because sessions are not measured per project. On any day a member sent a chat message in Chat and Cowork unified, all of that member's project activity for the day is counted in `chat_cowork_unified_metrics.chat` instead of `chat_metrics`.
 
   maxItems: 100
 
-- `group_by: optional array of BetaAnalyticsUserGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsUserGroupBy`
 
   Dimensions to break results out by (e.g. `group_by[]=rbac_group_id`). Supported on this endpoint: `rbac_group_id`. Rows are already per-member, so the one supported grouping aggregates them per RBAC group instead. Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries.
 
@@ -3768,7 +3769,7 @@ the `read:analytics` scope.
 
 - `order_by: optional string`
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `email_address`, `chat_cowork_unified_metrics.chat.message_count`, `chat_cowork_unified_metrics.sessions.action_count`, `chat_cowork_unified_metrics.sessions.artifacts_created_count`, `chat_cowork_unified_metrics.sessions.file_edit_count`, `chat_cowork_unified_metrics.sessions.message_count`, `chat_metrics.distinct_skills_used_count`, `chat_metrics.message_count`, `claude_code_metrics.core_metrics.artifacts_created_count`, `claude_code_metrics.core_metrics.commit_count`, `claude_code_metrics.core_metrics.distinct_session_count`, `claude_code_metrics.core_metrics.lines_of_code.added_count`, `claude_code_metrics.core_metrics.lines_of_code.removed_count`, `claude_code_metrics.core_metrics.pull_request_count`, `cowork_metrics.action_count`, `cowork_metrics.artifacts_created_count`, `cowork_metrics.distinct_connectors_used_count`, `cowork_metrics.distinct_plugins_used_count`, `cowork_metrics.distinct_session_count`, `cowork_metrics.file_edit_count`, `cowork_metrics.message_count`, `design_metrics.distinct_projects_used_count`, `design_metrics.distinct_session_count`, `design_metrics.message_count`, `last_activity_date`, `office_metrics.excel.distinct_session_count`, `office_metrics.excel.message_count`, `office_metrics.outlook.distinct_session_count`, `office_metrics.outlook.message_count`, `office_metrics.powerpoint.distinct_session_count`, `office_metrics.powerpoint.message_count`, `office_metrics.word.distinct_session_count`, `office_metrics.word.message_count`, `web_search_count`. An unsupported value returns 400. The default is `email_address`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]`. `last_activity_date` can be used only with `starting_date`. The `chat_cowork_unified_metrics` values can be used only where Chat and Cowork unified is available. With a `project_id` filter, the only metrics supported are `chat_metrics.message_count`, `chat_cowork_unified_metrics.chat.message_count`, and `last_activity_date`.
 
 - `page: optional string`
 
@@ -3814,7 +3815,7 @@ the `read:analytics` scope.
 
     - `distinct_files_uploaded_count: number or null`
 
-      Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `distinct_projects_created_count: number`
 
@@ -4121,7 +4122,7 @@ the `read:analytics` scope.
 
       - `distinct_files_uploaded_count: number or null`
 
-        Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `distinct_projects_created_count: number`
 
@@ -4461,13 +4462,13 @@ plan. Requires an API key with the `read:analytics` scope.
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a tagged project id (`claude_proj_...`); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries.
 
   maxItems: 100
 
-- `group_by: optional array of BetaAnalyticsProjectGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsProjectGroupBy`
 
   Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries.
 
@@ -4493,7 +4494,7 @@ plan. Requires an API key with the `read:analytics` scope.
 
 - `order_by: optional string`
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `project_id`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`.
 
 - `page: optional string`
 
@@ -4641,13 +4642,13 @@ scope.
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a tagged project id (`chan_...`); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries.
 
   maxItems: 100
 
-- `group_by: optional array of BetaAnalyticsSessionProjectGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsSessionProjectGroupBy`
 
   Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on this endpoint: `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries.
 
@@ -4673,7 +4674,7 @@ scope.
 
 - `order_by: optional string`
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `project_id`, `attributed_list_price`, `estimated_overage_spend`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`. `attributed_list_price` and `estimated_overage_spend` can be used only with `starting_date`.
 
 - `page: optional string`
 
@@ -4851,13 +4852,13 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `connector_name`, `product`, `rbac_group_id`, `user_id`. Value forms: `connector_name` matches case-insensitively, a display name such as 'GitHub MCP' also matches its normalized stored form ('github'), and for rows whose `connector_name` is an opaque connector id the connector's display name (`connector_display_name`) also matches; `product` is one of `chat_cowork_unified`, `chat`, `claude_code`, `cowork`, or `office_agent`; `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. `chat_cowork_unified` is accepted as a `product` value only where Chat and Cowork unified is available.
 
   maxItems: 100
 
-- `group_by: optional array of BetaAnalyticsConnectorGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsConnectorGroupBy`
 
   Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on this endpoint: `product`, `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries.
 
@@ -4885,7 +4886,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
 - `order_by: optional string`
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `connector_name`, `distinct_user_count`, `read_call_count`, `unclassified_call_count`, `write_call_count`. An unsupported value returns 400. The default is `connector_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`. `read_call_count`, `write_call_count`, and `unclassified_call_count` return 400 when the requested dates include a day before 2026-05-29.
 
 - `page: optional string`
 
@@ -5128,13 +5129,13 @@ range-rollup mode like `/skills`.
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `plugin_name`, `product`, `rbac_group_id`, `user_id`. Value forms: `plugin_name` matches case-insensitively; `product` is `chat_cowork_unified`, `claude_code`, or `cowork` (the only surfaces with plugin attribution); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. `chat_cowork_unified` is accepted as a `product` value only where Chat and Cowork unified is available.
 
   maxItems: 100
 
-- `group_by: optional array of BetaAnalyticsPluginGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsPluginGroupBy`
 
   Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on this endpoint: `product`, `rbac_group_id`, `user_id`. On this endpoint `product` takes the values `chat_cowork_unified`, `claude_code`, or `cowork` only (the surfaces with plugin attribution). Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries.
 
@@ -5162,7 +5163,7 @@ range-rollup mode like `/skills`.
 
 - `order_by: optional string`
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `plugin_name`, `distinct_user_count`, `install_count`, `invocation_count`. An unsupported value returns 400. The default is `plugin_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 - `page: optional string`
 
@@ -5317,13 +5318,13 @@ on a Claude Enterprise plan. Requires an API key with the
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `product`, `rbac_group_id`, `share_status`, `skill_name`, `user_id`. Value forms: `product` is one of `chat_cowork_unified`, `chat`, `claude_code`, `cowork`, or `office_agent`; `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `share_status` is one of `organization`, `private`, or `public`; `skill_name` matches case-insensitively; `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. `chat_cowork_unified` is accepted as a `product` value only where Chat and Cowork unified is available.
 
   maxItems: 100
 
-- `group_by: optional array of BetaAnalyticsSkillGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsSkillGroupBy`
 
   Dimensions to break results out by (e.g. `group_by[]=user_id`). Supported on this endpoint: `product`, `rbac_group_id`, `user_id`. Grouped rows carry the requested dimension values as additional fields and paginate like ungrouped responses via `next_page`; an unsupported dimension returns 400. `rbac_group_id` attributes a user to every group they held at any point during each covered UTC day, so grouped rows are not an exclusive partition and can sum above org-level totals. At most 100 entries.
 
@@ -5351,7 +5352,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
 - `order_by: optional string`
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`, `distinct_user_count`, `estimated_overage_spend`, `invocation_count`. An unsupported value returns 400. The default is `skill_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 - `page: optional string`
 
@@ -5598,13 +5599,13 @@ can be broken out per product, per member, or per RBAC group via
 
   format: date
 
-- `filter: optional array of string`
+- `"filter[]": optional array of string`
 
   Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `artifact_type`, `is_shared`, `product`, `rbac_group_id`, `user_id`. Value forms: `artifact_type` is a canonical artifact MIME type (e.g. `text/markdown`) or `other`; `is_shared` is `true` or `false`; `product` is `chat_cowork_unified`, `chat`, `claude_code`, or `cowork` (the surfaces that create artifacts); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. `chat_cowork_unified` is accepted as a `product` value only where Chat and Cowork unified is available.
 
   maxItems: 100
 
-- `group_by: optional array of BetaAnalyticsArtifactGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsArtifactGroupBy`
 
   Dimensions to break results out by: `product`, `user_id` and/or `rbac_group_id`. The ungrouped artifact-type cube is finite and returned in full; grouped queries multiply the cube and paginate via `next_page`. `product` takes the values `chat_cowork_unified`, `chat`, `claude_code`, or `cowork` (the surfaces that create artifacts). `rbac_group_id` attributes a user to every group they held at any point during the requested UTC day, so grouped rows are not an exclusive partition. At most 100 entries.
 
@@ -5681,9 +5682,10 @@ can be broken out per product, per member, or per RBAC group via
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/artifacts \
+curl -G https://api.anthropic.com/v1/organizations/analytics/artifacts \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'date=2026-09-01'
 ```
 
 ##### Response (200)
@@ -5737,13 +5739,13 @@ returns a 400 error.
 
   format: date-time
 
-- `actor_ids: optional array of string`
+- `"actor_ids[]": optional array of string`
 
   Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values.
 
   maxItems: 100
 
-- `actor_types: optional array of BetaAnalyticsActorType`
+- `"actor_types[]": optional array of BetaAnalyticsActorType`
 
   Filter to usage attributed to specific kinds of identity. Use `group_by[]=actor_type` to break out per-kind values.
 
@@ -5757,19 +5759,19 @@ returns a 400 error.
 
   - `"user_actor"`
 
-- `agent_ids: optional array of string`
+- `"agent_ids[]": optional array of string`
 
   Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values.
 
   maxItems: 100
 
-- `api_key_ids: optional array of string`
+- `"api_key_ids[]": optional array of string`
 
   Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
 
   maxItems: 100
 
-- `claude_tag_categories: optional array of BetaAnalyticsClaudeTagCategory`
+- `"claude_tag_categories[]": optional array of BetaAnalyticsClaudeTagCategory`
 
   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
 
@@ -5785,13 +5787,13 @@ returns a 400 error.
 
   - `"scheduled"`
 
-- `claude_tag_user_ids: optional array of string`
+- `"claude_tag_user_ids[]": optional array of string`
 
   Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
 
   maxItems: 100
 
-- `context_windows: optional array of BetaAnalyticsContextWindow`
+- `"context_windows[]": optional array of BetaAnalyticsContextWindow`
 
   Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
 
@@ -5801,7 +5803,7 @@ returns a 400 error.
 
   - `"200k-1M"`
 
-- `deployment_ids: optional array of string`
+- `"deployment_ids[]": optional array of string`
 
   Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values.
 
@@ -5813,7 +5815,7 @@ returns a 400 error.
 
   format: date-time
 
-- `environment_ids: optional array of string`
+- `"environment_ids[]": optional array of string`
 
   Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values.
 
@@ -5825,7 +5827,7 @@ returns a 400 error.
 
   default: false
 
-- `group_by: optional array of BetaAnalyticsUsageGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsUsageGroupBy`
 
   Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.
 
@@ -5871,7 +5873,7 @@ returns a 400 error.
 
   - `"workspace_id"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
 
@@ -5889,7 +5891,7 @@ returns a 400 error.
 
   default: 20, minimum: 1, maximum: 1000
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
 
@@ -5917,7 +5919,7 @@ returns a 400 error.
 
   - `"uncached_input_tokens"`
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. The report leaves out child organizations with HIPAA readiness enabled, and naming one returns a 400 error. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
 
@@ -5927,7 +5929,7 @@ returns a 400 error.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `products: optional array of BetaAnalyticsUsageCostProductFilter`
+- `"products[]": optional array of BetaAnalyticsUsageCostProductFilter`
 
   Product surfaces to include. Defaults to all products.
 
@@ -5957,13 +5959,13 @@ returns a 400 error.
 
   - `"office_agent"`
 
-- `rbac_group_ids: optional array of string`
+- `"rbac_group_ids[]": optional array of string`
 
   Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
 
   maxItems: 100
 
-- `service_tiers: optional array of BetaAnalyticsServiceTier`
+- `"service_tiers[]": optional array of BetaAnalyticsServiceTier`
 
   Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values.
 
@@ -5981,19 +5983,19 @@ returns a 400 error.
 
   - `"standard"`
 
-- `session_ids: optional array of string`
+- `"session_ids[]": optional array of string`
 
   Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values.
 
   maxItems: 100
 
-- `slack_channel_ids: optional array of string`
+- `"slack_channel_ids[]": optional array of string`
 
   Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
 
   maxItems: 100
 
-- `speeds: optional array of BetaAnalyticsSpeed`
+- `"speeds[]": optional array of BetaAnalyticsSpeed`
 
   Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
 
@@ -6013,13 +6015,13 @@ returns a 400 error.
 
   - `"1m"`
 
-- `user_profile_ids: optional array of string`
+- `"user_profile_ids[]": optional array of string`
 
   Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values.
 
   maxItems: 100
 
-- `workspace_ids: optional array of string`
+- `"workspace_ids[]": optional array of string`
 
   Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values.
 
@@ -6132,6 +6134,8 @@ returns a 400 error.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -6476,10 +6480,11 @@ returns a 400 error.
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/usage \
+curl -G https://api.anthropic.com/v1/organizations/analytics/usage \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: analytics-usage-cost-2026-08-24' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 ##### Response (200)
@@ -6570,13 +6575,13 @@ returns a 400 error.
 
   format: date-time
 
-- `actor_ids: optional array of string`
+- `"actor_ids[]": optional array of string`
 
   Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values.
 
   maxItems: 100
 
-- `actor_types: optional array of BetaAnalyticsActorType`
+- `"actor_types[]": optional array of BetaAnalyticsActorType`
 
   Filter to usage attributed to specific kinds of identity. Use `group_by[]=actor_type` to break out per-kind values.
 
@@ -6590,19 +6595,19 @@ returns a 400 error.
 
   - `"user_actor"`
 
-- `agent_ids: optional array of string`
+- `"agent_ids[]": optional array of string`
 
   Filter to usage incurred by sessions of specific Claude Managed Agents agents. Use `group_by[]=agent_id` to break out per-agent values.
 
   maxItems: 100
 
-- `api_key_ids: optional array of string`
+- `"api_key_ids[]": optional array of string`
 
   Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
 
   maxItems: 100
 
-- `claude_tag_categories: optional array of BetaAnalyticsClaudeTagCategory`
+- `"claude_tag_categories[]": optional array of BetaAnalyticsClaudeTagCategory`
 
   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
 
@@ -6618,13 +6623,13 @@ returns a 400 error.
 
   - `"scheduled"`
 
-- `claude_tag_user_ids: optional array of string`
+- `"claude_tag_user_ids[]": optional array of string`
 
   Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
 
   maxItems: 100
 
-- `context_windows: optional array of BetaAnalyticsContextWindow`
+- `"context_windows[]": optional array of BetaAnalyticsContextWindow`
 
   Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
 
@@ -6634,7 +6639,7 @@ returns a 400 error.
 
   - `"200k-1M"`
 
-- `deployment_ids: optional array of string`
+- `"deployment_ids[]": optional array of string`
 
   Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values.
 
@@ -6646,7 +6651,7 @@ returns a 400 error.
 
   format: date-time
 
-- `environment_ids: optional array of string`
+- `"environment_ids[]": optional array of string`
 
   Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values.
 
@@ -6658,7 +6663,7 @@ returns a 400 error.
 
   default: false
 
-- `group_by: optional array of BetaAnalyticsCostGroupBy`
+- `"group_by[]": optional array of BetaAnalyticsCostGroupBy`
 
   Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range.
 
@@ -6708,7 +6713,7 @@ returns a 400 error.
 
   - `"workspace_id"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
 
@@ -6726,7 +6731,7 @@ returns a 400 error.
 
   default: 20, minimum: 1, maximum: 1000
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
 
@@ -6750,7 +6755,7 @@ returns a 400 error.
 
   - `"time"`
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter a parent organization's report to specific child organizations, by organization UUID or `org_` ID; an ID that is not one of its child organizations matches nothing. The report leaves out child organizations with HIPAA readiness enabled, and naming one returns a 400 error. Requires an API key created at the parent organization level. Use `group_by[]=organization_id` to break out per-organization values.
 
@@ -6760,7 +6765,7 @@ returns a 400 error.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `products: optional array of BetaAnalyticsUsageCostProductFilter`
+- `"products[]": optional array of BetaAnalyticsUsageCostProductFilter`
 
   Product surfaces to include. Defaults to all products.
 
@@ -6790,13 +6795,13 @@ returns a 400 error.
 
   - `"office_agent"`
 
-- `rbac_group_ids: optional array of string`
+- `"rbac_group_ids[]": optional array of string`
 
   Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
 
   maxItems: 100
 
-- `service_tiers: optional array of BetaAnalyticsServiceTier`
+- `"service_tiers[]": optional array of BetaAnalyticsServiceTier`
 
   Filter to specific service tiers. Use `group_by[]=service_tier` to break out per-tier values.
 
@@ -6814,19 +6819,19 @@ returns a 400 error.
 
   - `"standard"`
 
-- `session_ids: optional array of string`
+- `"session_ids[]": optional array of string`
 
   Filter to usage incurred by specific Claude Managed Agents sessions, by tagged session ID (`sesn_...`). Use `group_by[]=session_id` to break out per-session values.
 
   maxItems: 100
 
-- `slack_channel_ids: optional array of string`
+- `"slack_channel_ids[]": optional array of string`
 
   Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
 
   maxItems: 100
 
-- `speeds: optional array of BetaAnalyticsSpeed`
+- `"speeds[]": optional array of BetaAnalyticsSpeed`
 
   Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
 
@@ -6846,13 +6851,13 @@ returns a 400 error.
 
   - `"1m"`
 
-- `user_profile_ids: optional array of string`
+- `"user_profile_ids[]": optional array of string`
 
   Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values.
 
   maxItems: 100
 
-- `workspace_ids: optional array of string`
+- `"workspace_ids[]": optional array of string`
 
   Filter to usage in specific workspaces, by tagged workspace ID (`wrkspc_...`). Use `group_by[]=workspace_id` to break out per-workspace values.
 
@@ -6965,6 +6970,8 @@ returns a 400 error.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -7309,10 +7316,11 @@ returns a 400 error.
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/cost \
+curl -G https://api.anthropic.com/v1/organizations/analytics/cost \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: analytics-usage-cost-2026-08-24' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 ##### Response (200)
@@ -7399,7 +7407,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"1m"`
 
-- `claude_tag_categories: optional array of BetaAnalyticsClaudeTagCategory`
+- `"claude_tag_categories[]": optional array of BetaAnalyticsClaudeTagCategory`
 
   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
 
@@ -7415,13 +7423,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"scheduled"`
 
-- `claude_tag_user_ids: optional array of string`
+- `"claude_tag_user_ids[]": optional array of string`
 
   Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
 
   maxItems: 100
 
-- `context_windows: optional array of BetaAnalyticsContextWindow`
+- `"context_windows[]": optional array of BetaAnalyticsContextWindow`
 
   Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
 
@@ -7437,7 +7445,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   format: date-time
 
-- `group_by: optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more`
+- `"group_by[]": optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more`
 
   Dimensions to break each time bucket out by. Defaults to no grouping (one total per bucket). Each bucket reports at most its top 100 groups; a group beyond that cap has no row in that bucket (there is no remainder row), so grouped buckets are not exhaustive when a dimension has more than 100 distinct values.
 
@@ -7461,7 +7469,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"speed"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
 
@@ -7479,7 +7487,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   minimum: 1
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
 
@@ -7489,7 +7497,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `products: optional array of BetaAnalyticsProductFilter`
+- `"products[]": optional array of BetaAnalyticsProductFilter`
 
   Product surfaces to include. Defaults to all products. Use `group_by[]=product` to break out per-product values.
 
@@ -7511,19 +7519,19 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"office_agent"`
 
-- `rbac_group_ids: optional array of string`
+- `"rbac_group_ids[]": optional array of string`
 
   Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
 
   maxItems: 100
 
-- `slack_channel_ids: optional array of string`
+- `"slack_channel_ids[]": optional array of string`
 
   Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
 
   maxItems: 100
 
-- `speeds: optional array of "fast" or "standard"`
+- `"speeds[]": optional array of "fast" or "standard"`
 
   Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
 
@@ -7533,7 +7541,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"standard"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to specific users by tagged user ID.
 
@@ -7688,9 +7696,10 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/usage_report \
+curl -G https://api.anthropic.com/v1/organizations/analytics/usage_report \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 ##### Response (200)
@@ -7764,7 +7773,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"1m"`
 
-- `claude_tag_categories: optional array of BetaAnalyticsClaudeTagCategory`
+- `"claude_tag_categories[]": optional array of BetaAnalyticsClaudeTagCategory`
 
   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
 
@@ -7780,13 +7789,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"scheduled"`
 
-- `claude_tag_user_ids: optional array of string`
+- `"claude_tag_user_ids[]": optional array of string`
 
   Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
 
   maxItems: 100
 
-- `context_windows: optional array of BetaAnalyticsContextWindow`
+- `"context_windows[]": optional array of BetaAnalyticsContextWindow`
 
   Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
 
@@ -7808,7 +7817,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   default: false
 
-- `group_by: optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more`
+- `"group_by[]": optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more`
 
   Break each actor's row out by the given dimensions. Accepts the same values as the bucketed `/usage_report` endpoint. `limit` bounds (actor × time bucket × dimension) rows — with dimensions or `bucket_width` present, one actor may span several rows.
 
@@ -7832,7 +7841,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"speed"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
 
@@ -7850,7 +7859,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   default: 20, minimum: 1, maximum: 1000
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
 
@@ -7884,7 +7893,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `products: optional array of BetaAnalyticsProductFilter`
+- `"products[]": optional array of BetaAnalyticsProductFilter`
 
   Product surfaces to include. Defaults to all products.
 
@@ -7906,19 +7915,19 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"office_agent"`
 
-- `rbac_group_ids: optional array of string`
+- `"rbac_group_ids[]": optional array of string`
 
   Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
 
   maxItems: 100
 
-- `slack_channel_ids: optional array of string`
+- `"slack_channel_ids[]": optional array of string`
 
   Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
 
   maxItems: 100
 
-- `speeds: optional array of "fast" or "standard"`
+- `"speeds[]": optional array of "fast" or "standard"`
 
   Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
 
@@ -7928,7 +7937,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"standard"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to specific users by tagged user ID.
 
@@ -8109,9 +8118,10 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/user_usage_report \
+curl -G https://api.anthropic.com/v1/organizations/analytics/user_usage_report \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 ##### Response (200)
@@ -8191,7 +8201,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"1m"`
 
-- `claude_tag_categories: optional array of BetaAnalyticsClaudeTagCategory`
+- `"claude_tag_categories[]": optional array of BetaAnalyticsClaudeTagCategory`
 
   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
 
@@ -8207,13 +8217,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"scheduled"`
 
-- `claude_tag_user_ids: optional array of string`
+- `"claude_tag_user_ids[]": optional array of string`
 
   Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
 
   maxItems: 100
 
-- `context_windows: optional array of BetaAnalyticsContextWindow`
+- `"context_windows[]": optional array of BetaAnalyticsContextWindow`
 
   Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
 
@@ -8229,7 +8239,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   format: date-time
 
-- `group_by: optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 8 more`
+- `"group_by[]": optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 8 more`
 
   Dimensions to break each time bucket out by. Defaults to no grouping (one total per bucket). Each bucket reports at most its top 100 groups; a group beyond that cap has no row in that bucket (there is no remainder row), so grouped buckets are not exhaustive when a dimension has more than 100 distinct values.
 
@@ -8257,7 +8267,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"token_type"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
 
@@ -8275,7 +8285,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   minimum: 1
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
 
@@ -8285,7 +8295,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `products: optional array of BetaAnalyticsProductFilter`
+- `"products[]": optional array of BetaAnalyticsProductFilter`
 
   Product surfaces to include. Defaults to all products. Use `group_by[]=product` to break out per-product values.
 
@@ -8307,19 +8317,19 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"office_agent"`
 
-- `rbac_group_ids: optional array of string`
+- `"rbac_group_ids[]": optional array of string`
 
   Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
 
   maxItems: 100
 
-- `slack_channel_ids: optional array of string`
+- `"slack_channel_ids[]": optional array of string`
 
   Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
 
   maxItems: 100
 
-- `speeds: optional array of "fast" or "standard"`
+- `"speeds[]": optional array of "fast" or "standard"`
 
   Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
 
@@ -8329,7 +8339,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"standard"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to specific users by tagged user ID.
 
@@ -8486,9 +8496,10 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/cost_report \
+curl -G https://api.anthropic.com/v1/organizations/analytics/cost_report \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 ##### Response (200)
@@ -8557,7 +8568,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"1m"`
 
-- `claude_tag_categories: optional array of BetaAnalyticsClaudeTagCategory`
+- `"claude_tag_categories[]": optional array of BetaAnalyticsClaudeTagCategory`
 
   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
 
@@ -8573,13 +8584,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"scheduled"`
 
-- `claude_tag_user_ids: optional array of string`
+- `"claude_tag_user_ids[]": optional array of string`
 
   Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
 
   maxItems: 100
 
-- `context_windows: optional array of BetaAnalyticsContextWindow`
+- `"context_windows[]": optional array of BetaAnalyticsContextWindow`
 
   Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
 
@@ -8601,7 +8612,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   default: false
 
-- `group_by: optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 8 more`
+- `"group_by[]": optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 8 more`
 
   Break each actor's row out by the given dimensions. Accepts the same values as the bucketed `/cost_report` endpoint. The `product`, `model`, `context_window`, `inference_geo`, and `speed` dimensions — and the time bucket, when `bucket_width` is set — count toward `limit`. `cost_type` and `token_type` do not: `cost_type` returns one row per cost component (tokens, web search, code execution); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search and code-execution rows. A page can therefore contain more rows than `limit` when `cost_type` or `token_type` is requested.
 
@@ -8629,7 +8640,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"token_type"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
 
@@ -8647,7 +8658,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   default: 20, minimum: 1, maximum: 1000
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
 
@@ -8677,7 +8688,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `products: optional array of BetaAnalyticsProductFilter`
+- `"products[]": optional array of BetaAnalyticsProductFilter`
 
   Product surfaces to include. Defaults to all products.
 
@@ -8699,19 +8710,19 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"office_agent"`
 
-- `rbac_group_ids: optional array of string`
+- `"rbac_group_ids[]": optional array of string`
 
   Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
 
   maxItems: 100
 
-- `slack_channel_ids: optional array of string`
+- `"slack_channel_ids[]": optional array of string`
 
   Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
 
   maxItems: 100
 
-- `speeds: optional array of "fast" or "standard"`
+- `"speeds[]": optional array of "fast" or "standard"`
 
   Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
 
@@ -8721,7 +8732,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"standard"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to specific users by tagged user ID.
 
@@ -8900,9 +8911,10 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/user_cost_report \
+curl -G https://api.anthropic.com/v1/organizations/analytics/user_cost_report \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 ##### Response (200)

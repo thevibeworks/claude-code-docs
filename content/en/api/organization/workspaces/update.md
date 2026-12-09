@@ -189,6 +189,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+- `baa_confirmation_required` (HTTP status 400)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
 - `external_key_validation_failed` (HTTP status 400)
 
   The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.

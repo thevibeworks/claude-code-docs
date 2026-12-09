@@ -9,6 +9,11 @@ url: https://platform.claude.com/docs/en/api/compliance/apps/chats/files/downloa
 
 Downloads the binary content of a file referenced in chat messages.
 
+An image file created on or after December 15, 2026 (UTC) downloads as the original
+file, in its own format, with any embedded metadata such as location or Content
+Credentials. An older image file, or one whose original is unavailable, usually
+downloads as a JPEG copy, which may be resized and has no such metadata.
+
 ## Path parameters
 
 - `claude_file_id: string`

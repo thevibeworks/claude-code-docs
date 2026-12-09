@@ -25,7 +25,7 @@ List Session Threads
 
   Opaque pagination cursor from a previous response's `next_page`. Forward-only.
 
-- `statuses: optional array of BetaManagedAgentsSessionThreadStatus`
+- `"statuses[]": optional array of BetaManagedAgentsSessionThreadStatus`
 
   Return only threads that have one of these statuses.
 
@@ -146,6 +146,8 @@ List Session Threads
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

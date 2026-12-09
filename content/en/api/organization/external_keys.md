@@ -41,9 +41,9 @@ Create an external key config owned by the caller's organization.
 
     - `role_arn: optional string or null`
 
-      **Deprecated**
+      **Deprecated**: Leave this field out.
 
-      IAM role ARN. Deprecated; this field is ignored.
+      IAM role ARN. This field is ignored.
 
   - `GCPExternalKeyConfig object`
 
@@ -155,9 +155,9 @@ Create an external key config owned by the caller's organization.
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 
@@ -337,9 +337,9 @@ Results are ordered by creation time (newest first). Use the
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 
@@ -505,9 +505,9 @@ Retrieve a single external key config in the caller's organization by ID.
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 
@@ -634,9 +634,9 @@ key's provider and `key_name` cannot be changed at all.
 
     - `role_arn: optional string or null`
 
-      **Deprecated**
+      **Deprecated**: Leave this field out.
 
-      IAM role ARN. Deprecated; this field is ignored.
+      IAM role ARN. This field is ignored.
 
   - `GCPExternalKeyConfig object`
 
@@ -734,9 +734,9 @@ key's provider and `key_name` cannot be changed at all.
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 
@@ -981,9 +981,9 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
 
   - `role_arn: optional string or null`
 
-    **Deprecated**
+    **Deprecated**: Leave this field out.
 
-    IAM role ARN. Deprecated; this field is ignored.
+    IAM role ARN. This field is ignored.
 
 ### Azure External Key Config
 
@@ -1097,9 +1097,9 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 

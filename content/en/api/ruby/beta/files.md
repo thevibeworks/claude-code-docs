@@ -127,6 +127,8 @@ Upload File
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `:"ce-connectors-2026-09-16"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -428,6 +430,8 @@ List Files
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `:"ce-connectors-2026-09-16"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -714,6 +718,8 @@ Download File
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `:"ce-connectors-2026-09-16"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -925,6 +931,8 @@ Get File Metadata
   - `:"experimental-claude-tag-2026-10-21"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
 
   - `:"efs-2026-10-01"`
 
@@ -1206,6 +1214,8 @@ Delete File
   - `:"experimental-claude-tag-2026-10-21"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
 
   - `:"efs-2026-10-01"`
 

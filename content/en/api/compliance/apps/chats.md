@@ -79,11 +79,11 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
   - `"updated_at"`
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter by organization IDs (accepts `org_...` or organization UUID). Enumerate IDs via `GET /v1/compliance/organizations`.
 
-- `project_ids: optional array of string`
+- `"project_ids[]": optional array of string`
 
   Filter by project IDs. Enumerate IDs via `GET /v1/compliance/apps/projects`. A project whose `is_coordinated` is true holds no chats, so its ID adds none. Requires user_ids[]; not supported for org-wide queries.
 
@@ -113,7 +113,7 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
     format: date-time
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to chats created by specific users (max 10 per request). Omit for an org-wide query. Enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users`. Deprecated combination: passing `user_ids[]` together with any `updated_at.*` filter is deprecated and will be rejected after 2026-09-22. For `updated_at`-windowed polling, omit `user_ids[]` and use `order_by=updated_at` with `after_id` pagination.
 
@@ -1062,6 +1062,11 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/files/$CLAUDE_FILE_ID \
 **GET** `/v1/compliance/apps/chats/files/{claude_file_id}/content`
 
 Downloads the binary content of a file referenced in chat messages.
+
+An image file created on or after December 15, 2026 (UTC) downloads as the original
+file, in its own format, with any embedded metadata such as location or Content
+Credentials. An older image file, or one whose original is unavailable, usually
+downloads as a JPEG copy, which may be resized and has no such metadata.
 
 #### Path parameters
 

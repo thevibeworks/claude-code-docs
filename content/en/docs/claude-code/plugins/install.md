@@ -391,7 +391,7 @@ You can also list, update, and remove marketplaces with commands, from your shel
 | Update a marketplace's listing | `claude plugin marketplace update <name>` | `/plugin marketplace update <name>` |
 | Remove a marketplace | `claude plugin marketplace remove <name>` | `/plugin marketplace remove <name>` |
 
-When you remove a marketplace, Claude Code uninstalls every plugin you installed from it and removes their `enabledPlugins` entries from your settings files. The **Marketplaces** tab names those plugins before it asks you to confirm.
+Removing a marketplace can [uninstall the plugins you installed from it](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-marketplace-remove). The **Remove marketplace** option in the **Marketplaces** tab lists those plugins before you confirm.
 
 ## Next steps
 

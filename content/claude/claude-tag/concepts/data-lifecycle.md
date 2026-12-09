@@ -6,7 +6,7 @@
 
 > What Claude Tag stores on Anthropic's side, how long session transcripts and memory are kept, and what disconnecting a workspace, uninstalling the app, deleting a Slack channel, removing a scope, or leaving the organization does to that data.
 
-Claude Tag keeps a record of its work on Anthropic's side, separate from the messages in your Slack workspace. This page is for an Owner or security reviewer who needs to know what that record contains, how long Anthropic keeps it, and which actions in Slack or in your Claude admin settings delete it. For each action, the tables below say what is deleted and whether Claude keeps responding, because the two don't always go together.
+Claude Tag keeps a record of its work on Anthropic's side, separate from the messages in your Slack workspace. This page is for an Owner, a member who manages privacy settings, or a security reviewer who needs to know what that record contains, how long Anthropic keeps it, and which actions in Slack or in your Claude admin settings delete it. For each action, the tables below say what is deleted and whether Claude keeps responding, because the two don't always go together.
 
 ## What Anthropic stores
 
@@ -29,16 +29,16 @@ Deleting or editing a message or file in Slack doesn't remove it from a transcri
 
 Routines that haven't ended, memory, scopes, and account links are kept until one of the actions on this page deletes them. Session transcripts are kept the same way, unless a retention period deletes them.
 
-Claude Tag has its own retention setting, **Retention policy**, in [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag). The setting requires the Enterprise plan. It's separate from the retention periods under **Data and privacy**, and it can delete only Claude Tag sessions and sessions they start. See [Delete inactive sessions automatically](#delete-inactive-sessions-automatically).
+Claude Tag has its own retention setting, **Retention period for Claude Tag sessions**, in the **Data retention** section of [**Organization settings > Data and privacy**](https://claude.ai/admin-settings/data-privacy-controls). The setting requires the Enterprise plan. It's separate from the other retention periods in that section, and it can delete only Claude Tag sessions and sessions they start. See [Delete inactive sessions automatically](#delete-inactive-sessions-automatically).
 
-After an Owner sets a period of 30 days or more, the setting can delete sessions that have been inactive for longer than that period, with their transcripts. Some sessions are kept longer.
+After your organization sets a period of 30 days or more, the setting can delete sessions that have been inactive for longer than that period, with their transcripts. Some sessions are kept longer.
 
 * **Included**: archived sessions, sessions that use a member's [personal connectors](https://claude.com/docs/claude-tag/concepts/personal-connectors.md), and ones that the actions on this page leave in place
 * **Not deleted by this setting**: chats, projects, other sessions, memory, and the artifacts a session published
 
 If a deleted session was still [following another channel](https://claude.com/docs/claude-tag/concepts/how-it-works.md#what-claude-can-do-in-other-channels), [subscribed to a pull request](https://claude.com/docs/claude-tag/users/proactivity.md#follow-a-pull-request), or [watching a published page](https://claude.com/docs/claude-tag/users/use-cases/create-artifacts.md#comment-on-the-page-to-ask-for-changes), that can stop without notice.
 
-When the **Retention policy** setting deletes a session that ran in a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), it deletes the copy that Anthropic stores.
+When the **Retention period for Claude Tag sessions** setting deletes a session that ran in a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments), it deletes the copy that Anthropic stores.
 
 * **Files on your runners**: the setting doesn't delete what a session left there, such as its local transcript, a copy of Claude's [memory](https://claude.com/docs/claude-tag/users/memory.md), uploaded files, and repository clones. Delete those files yourself, or start a runner with the [`--remove-session-state`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) flag to have it delete most of them when a session ends. The flag leaves the copy of memory and the repository clones that the runner reuses. The [actions that delete Claude-side data](#what-each-action-does-to-claude-side-data) leave these files too. To keep a later session from reading these files, give each session its own fresh container, as [Harden your deployment](https://code.claude.com/docs/en/self-hosted-environments-deploy#harden-your-deployment) describes.
 * **Unpushed work**: if a runner still holds a session when the setting deletes it, the runner stops the session. As at the end of any session, it normally removes any local branch or working tree that it set up for that session alone. Unpushed work can be lost unless your [`post-session` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#post-session) saves it.
@@ -49,21 +49,25 @@ Sessions Claude stops using are archived, not deleted. That includes a thread's 
 
 Apart from a retention period for sessions, letting a plan lapse, turning Claude Tag off, or no longer using it doesn't delete anything on its own. To delete a workspace's data when you stop using Claude Tag, [disconnect the workspace](https://claude.com/docs/claude-tag/admins/workspaces.md#revoke-a-pairing) or uninstall the app.
 
-When an action in [the tables below](#what-each-action-does-to-claude-side-data) deletes data, deletion starts right away and completes in the background. After data is deleted, by one of those actions or by the **Retention policy** setting, copies can remain in routine backups for a limited period before they age out.
+When an action in [the tables below](#what-each-action-does-to-claude-side-data) deletes data, deletion starts right away and completes in the background. After data is deleted, by one of those actions or by the **Retention period for Claude Tag sessions** setting, copies can remain in routine backups for a limited period before they age out.
 
 ### Delete inactive sessions automatically
 
-An Owner can have Claude Tag's thread, channel, and direct message [sessions](https://claude.com/docs/claude-tag/concepts/glossary.md#session) in Slack deleted after 30 to 36,500 days without activity, including sessions already past the period. You can't exempt a channel or person. Deleted sessions can't be recovered, and people aren't notified.
+On the Enterprise plan, your organization can have Claude Tag's thread, channel, and direct message [sessions](https://claude.com/docs/claude-tag/concepts/glossary.md#session) in Slack deleted after 30 to 36,500 days without activity, including sessions already past the period. You can't exempt a channel or person. Deleted sessions can't be recovered, and people aren't notified.
 
-Go to [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag) and click **Edit** on the **Retention policy** row:
+An Owner can set the period, and so can a member whose [custom role](https://claude.ai/admin-settings/roles) sets **Privacy** to **Can manage**. A member whose role sets **Privacy** to **Can view** can see the saved period.
 
-* **Start**: turn on the **Auto-delete inactive sessions** switch, enter the days, and click **Turn on auto-delete**
-* **Change**: enter the new period and click **Change period**
-* **Stop**: turn off the **Auto-delete inactive sessions** switch, which saves right away
+Go to [**Organization settings > Data and privacy**](https://claude.ai/admin-settings/data-privacy-controls) and find the **Retention period for Claude Tag sessions** row in the **Data retention** section. Make one of these changes, click **Apply changes**, and then click **Confirm changes**:
+
+* **Start**: select **Days** in the row's unit menu and enter the days
+* **Change**: enter the new number of days
+* **Stop**: select **Off** in the row's unit menu
+
+Owners and [Claude Tag admins](https://claude.com/docs/claude-tag/admins/restrict-access.md#delegate-claude-tag-administration) can also see the saved period on the **Retention policy** row in [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag). That row's **Edit** button links to the row in **Data and privacy**. For a Claude Tag admin, the button works only if their role also includes **Privacy**: **Can view** opens the saved period, and **Can manage** lets them change it.
 
 > [!NOTE]
 >
-> If you don't see the **Retention policy** row after you finish [setup](https://claude.com/docs/claude-tag/admins/setup-overview), your organization doesn't have access.
+> If an Owner sees neither the **Retention period for Claude Tag sessions** row nor the **Retention policy** row after finishing [setup](https://claude.com/docs/claude-tag/admins/setup-overview), your organization doesn't have access.
 
 Deleting can start within an hour of saving and take up to 30 additional days, as described in [How long do you store my organization's data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) Turning Claude Tag off doesn't stop it.
 
@@ -168,7 +172,7 @@ These responses don't confirm a deletion:
 
 ## Audit records for deletions
 
-Disconnecting a workspace or an Enterprise Grid, and removing a channel's scope, are recorded in your organization's audit log, which you read through the [Compliance API](https://platform.claude.com/docs/en/api/compliance). Deletions that start in Slack, such as deleting a channel or uninstalling the app, aren't recorded there, and neither is a member's **Disconnect** in the **Home** tab. Sessions that the [**Retention policy** setting](#delete-inactive-sessions-automatically) deletes aren't recorded there either.
+Disconnecting a workspace or an Enterprise Grid, and removing a channel's scope, are recorded in your organization's audit log, which you read through the [Compliance API](https://platform.claude.com/docs/en/api/compliance). Deletions that start in Slack, such as deleting a channel or uninstalling the app, aren't recorded there, and neither is a member's **Disconnect** in the **Home** tab. Sessions that the [**Retention period for Claude Tag sessions** setting](#delete-inactive-sessions-automatically) deletes aren't recorded there either.
 
 A deletion through the Compliance API can appear in the same audit log as a [`ccr_session_deleted` activity](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). If you don't find one, the session can still have been deleted.
 

@@ -225,6 +225,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -295,11 +297,13 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `enforcement_action: BetaComplianceReviewEnforcementAction or null`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
+    - `BetaComplianceReviewRefusalAction object`
 
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      At least one listed message ended in a refusal.
+
+      - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -420,7 +424,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases \
       "id": "id",
       "created_at": "2019-12-27T18:11:19.117Z",
       "enforcement_action": {
-        "type": "type"
+        "type": "refusal"
       },
       "organization_id": "organization_id",
       "policy_categories": [
@@ -568,6 +572,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -638,11 +644,13 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `enforcement_action: BetaComplianceReviewEnforcementAction or null`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
+    - `BetaComplianceReviewRefusalAction object`
 
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      At least one listed message ended in a refusal.
+
+      - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -757,7 +765,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID \
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -903,6 +911,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1076,11 +1086,13 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
   - `enforcement_action: BetaComplianceReviewEnforcementAction or null`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
+    - `BetaComplianceReviewRefusalAction object`
 
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      At least one listed message ended in a refusal.
+
+      - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -1199,7 +1211,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -1244,11 +1256,13 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
 
   - `enforcement_action: BetaComplianceReviewEnforcementAction or null`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
+    - `BetaComplianceReviewRefusalAction object`
 
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      At least one listed message ended in a refusal.
+
+      - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -1470,13 +1484,15 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
 
 ### Beta Compliance Review Enforcement Action
 
-- `BetaComplianceReviewEnforcementAction object`
+- `BetaComplianceReviewEnforcementAction = BetaComplianceReviewRefusalAction`
 
-  An action that Anthropic took on the flagged traffic.
+  An action that Anthropic took on the flagged traffic. New types can appear, so accept a type that you don't know.
 
-  - `type: string`
+  - `BetaComplianceReviewRefusalAction object`
 
-    The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+    At least one listed message ended in a refusal.
+
+    - `type: "refusal"`
 
 ### Beta Compliance Review Policy Category
 
@@ -1521,6 +1537,14 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
   - `"other"`
 
   - `"undetermined"`
+
+### Beta Compliance Review Refusal Action
+
+- `BetaComplianceReviewRefusalAction object`
+
+  At least one listed message ended in a refusal.
+
+  - `type: "refusal"`
 
 ### Beta Compliance Review Transcript
 

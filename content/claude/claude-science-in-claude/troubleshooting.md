@@ -64,7 +64,7 @@ Saved credentials, like API keys and passwords, aren't available in Claude Scien
 
 Try these fixes for [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster):
 
-* **The machine isn't in the list, or stops responding**: run the **Add compute** command on it again.
+* **The machine isn't in the list, or stops responding**: run the **Add compute** command on it again. Check that you signed in there with the same Claude account and organization.
 * **Claude says the chat can't use the machine**: start a new chat on [claude.ai](https://claude.ai) in your browser.
 * **You need `sudo` and don't have it**: ask the machine's admin to run the line shown in the terminal. It installs bubblewrap, which sandboxes Claude's code. Then run the **Add compute** command again.
 * **The machine is behind a firewall**: allow outbound HTTPS to `api.anthropic.com`, `platform.claude.com`, `claude.ai`, and `downloads.claude.ai`. To install packages, also allow `pypi.org`, `files.pythonhosted.org`, `conda.anaconda.org`, `github.com`, and `*.githubusercontent.com`.

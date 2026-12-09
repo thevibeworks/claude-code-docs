@@ -147,6 +147,7 @@ type AnthropicBeta =
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
@@ -377,7 +378,7 @@ interface BetaManagedAgentsSessionErrorEvent {
   type: "session.error";
   /** Unique identifier for this event. */
   id: string;
-  error: BetaManagedAgentsUnknownErrorObject | BetaManagedAgentsModelOverloadedErrorObject | BetaManagedAgentsModelRateLimitedErrorObject | BetaManagedAgentsModelRequestFailedErrorObject | BetaManagedAgentsMCPConnectionFailedErrorObject | BetaManagedAgentsMCPAuthenticationFailedErrorObject | BetaManagedAgentsBillingErrorObject | BetaManagedAgentsCredentialHostUnreachableErrorObject | BetaManagedAgentsToolUseLimitReachedErrorObject | BetaManagedAgentsCompactionLimitReachedErrorObject | BetaManagedAgentsRepositoryAuthenticationErrorObject | BetaManagedAgentsRepositoryForbiddenErrorObject | BetaManagedAgentsRepositoryNotFoundErrorObject | BetaManagedAgentsRepositoryCheckoutErrorObject | BetaManagedAgentsRepositoryCloneErrorObject;
+  error: BetaManagedAgentsUnknownErrorObject | BetaManagedAgentsModelOverloadedErrorObject | BetaManagedAgentsModelRateLimitedErrorObject | BetaManagedAgentsModelRequestFailedErrorObject | BetaManagedAgentsMCPConnectionFailedErrorObject | BetaManagedAgentsMCPAuthenticationFailedErrorObject | BetaManagedAgentsBillingErrorObject | BetaManagedAgentsCredentialHostUnreachableErrorObject | BetaManagedAgentsToolUseLimitReachedErrorObject | BetaManagedAgentsCompactionLimitReachedErrorObject | BetaManagedAgentsRepositoryAuthenticationErrorObject | BetaManagedAgentsRepositoryForbiddenErrorObject | BetaManagedAgentsRepositoryNotFoundErrorObject | BetaManagedAgentsRepositoryCheckoutErrorObject | BetaManagedAgentsRepositoryCloneErrorObject | BetaManagedAgentsMediaDownloadFailedErrorObject | BetaManagedAgentsMediaProcessingFailedErrorObject | BetaManagedAgentsImageDimensionsTooLargeErrorObject | BetaManagedAgentsFileNotFoundErrorObject | BetaManagedAgentsMediaRejectedErrorObject;
   /** Timestamp when the error occurred. */
   processed_at: string; // format: date-time
 }
@@ -1040,6 +1041,71 @@ interface BetaManagedAgentsRepositoryCloneErrorObject {
   /** URL of the repository that could not be cloned. Null when it could not be identified. */
   repository_url: string | null;
   /** What the client should do next. Always `retrying`: the session keeps running without the repository. */
+  retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
+}
+
+/** The agent went on without an image or document, because its URL could not be downloaded. */
+interface BetaManagedAgentsMediaDownloadFailedErrorObject {
+  type: "media_download_failed_error";
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null; // format: int32
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
+}
+
+/** The agent went on without an image or document, because its content could not be read. */
+interface BetaManagedAgentsMediaProcessingFailedErrorObject {
+  type: "media_processing_failed_error";
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null; // format: int32
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
+}
+
+/** The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images. */
+interface BetaManagedAgentsImageDimensionsTooLargeErrorObject {
+  type: "image_dimensions_too_large_error";
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null; // format: int32
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
+}
+
+/** The agent went on without an image or document, because its File no longer exists or the session cannot access it. */
+interface BetaManagedAgentsFileNotFoundErrorObject {
+  type: "file_not_found_error";
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null; // format: int32
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
+}
+
+/** The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine. */
+interface BetaManagedAgentsMediaRejectedErrorObject {
+  type: "media_rejected_error";
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null; // format: int32
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
   retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
 }
 

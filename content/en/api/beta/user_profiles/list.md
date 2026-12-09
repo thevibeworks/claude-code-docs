@@ -13,7 +13,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
 ## Query parameters
 
-- `enforcement_status: optional array of BetaUserProfileEnforcementStatus`
+- `"enforcement_status[]": optional array of BetaUserProfileEnforcementStatus`
 
   Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment.
 
@@ -168,6 +168,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

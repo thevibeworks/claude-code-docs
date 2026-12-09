@@ -128,6 +128,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
 
+- `LinkedBillingRequiredError` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
 - `EnforcedSpendLimitReachedError` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
   The organization has crossed the monthly API usage threshold of its API tier.
@@ -191,6 +195,7 @@ type AnthropicBeta =
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
@@ -390,10 +395,8 @@ interface MessageCreateParamsNonStreaming {
    */
   tools?: Array<BetaToolUnion>;
   /**
-   * Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=typescript)
-   *
-   * A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
-   * @deprecated
+   * A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=typescript)
+   * @deprecated Use `output_config.format` instead. This parameter will be removed in a future release.
    */
   output_format?: BetaJSONOutputFormat | null; // beta header: structured-outputs-2025-11-13
 }

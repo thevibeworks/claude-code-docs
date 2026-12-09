@@ -33,7 +33,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"1m"`
 
-- `claude_tag_categories: optional array of BetaAnalyticsClaudeTagCategory`
+- `"claude_tag_categories[]": optional array of BetaAnalyticsClaudeTagCategory`
 
   Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values.
 
@@ -49,13 +49,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"scheduled"`
 
-- `claude_tag_user_ids: optional array of string`
+- `"claude_tag_user_ids[]": optional array of string`
 
   Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values.
 
   maxItems: 100
 
-- `context_windows: optional array of BetaAnalyticsContextWindow`
+- `"context_windows[]": optional array of BetaAnalyticsContextWindow`
 
   Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values.
 
@@ -77,7 +77,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   default: false
 
-- `group_by: optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more`
+- `"group_by[]": optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more`
 
   Break each actor's row out by the given dimensions. Accepts the same values as the bucketed `/usage_report` endpoint. `limit` bounds (actor × time bucket × dimension) rows — with dimensions or `bucket_width` present, one actor may span several rows.
 
@@ -101,7 +101,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"speed"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values.
 
@@ -119,7 +119,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   default: 20, minimum: 1, maximum: 1000
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Models to include. Defaults to all models. Use `group_by[]=model` to break out per-model values.
 
@@ -153,7 +153,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `products: optional array of BetaAnalyticsProductFilter`
+- `"products[]": optional array of BetaAnalyticsProductFilter`
 
   Product surfaces to include. Defaults to all products.
 
@@ -175,19 +175,19 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"office_agent"`
 
-- `rbac_group_ids: optional array of string`
+- `"rbac_group_ids[]": optional array of string`
 
   Filter to usage attributed to specific RBAC groups. Accepts tagged RBAC group IDs (`rbac_group_...`) or bare group UUIDs. A row matches when the user belonged to any of the listed groups on the (UTC) day the usage occurred; usage with no group attribution never matches.
 
   maxItems: 100
 
-- `slack_channel_ids: optional array of string`
+- `"slack_channel_ids[]": optional array of string`
 
   Filter to usage originating from specific Slack channels. Use `group_by[]=slack_channel_id` to break out per-channel values.
 
   maxItems: 100
 
-- `speeds: optional array of "fast" or "standard"`
+- `"speeds[]": optional array of "fast" or "standard"`
 
   Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values.
 
@@ -197,7 +197,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `"standard"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to specific users by tagged user ID.
 
@@ -378,9 +378,10 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 ### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/analytics/user_usage_report \
+curl -G https://api.anthropic.com/v1/organizations/analytics/user_usage_report \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 #### Response (200)

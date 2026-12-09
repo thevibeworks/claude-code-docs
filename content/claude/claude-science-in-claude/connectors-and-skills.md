@@ -32,7 +32,7 @@ The **Claude Science** plugin is in the **Claude Science: Research and analysis*
 | Omics datasets | ArrayExpress, GEO, MetaboLights, MGnify, and PRIDE |
 | Drug research | ChEMBL, ClinicalTrials.gov, Drugs\@FDA, Open Targets, openFDA drug labels, and PubMed. Builds a dossier on a disease or condition |
 
-When you [connect your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) with a GPU, Claude can also run models such as AlphaFold2, Boltz-2, DiffDock-L, ESM-2, Borzoi, and scGPT.
+When you [connect your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) with an NVIDIA GPU, Claude can also run models such as AlphaFold2, Boltz-2, DiffDock-L, ESM-2, Borzoi, and scGPT.
 
 Some plugins look things up on public websites. On a Pro, Max, or Ultra plan, these lookups usually need both **Allow plugin-listed web requests** and **Use the internet while making files** (in some accounts, **Allow network egress**) to be on in **Settings > Capabilities**. On Team and Enterprise plans, an Owner controls these settings.
 

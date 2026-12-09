@@ -4205,11 +4205,9 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       - `BetaJsonOutputFormat? OutputFormat`
 
-        **Deprecated**
+        **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-        Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=csharp)
-
-        A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+        A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=csharp)
 
   - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
 
@@ -4308,6 +4306,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -4485,6 +4485,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
 
+- `AnthropicLinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
 - `AnthropicEnforcedSpendLimitReachedException` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
   The organization has crossed the monthly API usage threshold of its API tier.
@@ -4647,8 +4651,22 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.SerializeToElement("bar") },
-                                { "unit", JsonSerializer.SerializeToElement("bar") },
+                                { "location", JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "The city and state, e.g. San Francisco, CA",
+                                      "type": "string"
+                                    }
+                                    """
+                                ) },
+                                { "unit", JsonSerializer.Deserialize<JsonElement>(
+                                    """
+                                    {
+                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                      "type": "string"
+                                    }
+                                    """
+                                ) },
                             },
                             Required =
                             [
@@ -4823,6 +4841,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -5152,6 +5172,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -5479,6 +5501,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -5797,6 +5821,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -6016,6 +6042,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 

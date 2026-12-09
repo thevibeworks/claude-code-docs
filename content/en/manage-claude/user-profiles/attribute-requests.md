@@ -1,12 +1,12 @@
 ---
 title: Create user profiles and attribute requests
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests
-description: Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one end customer.
+description: Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one user profile.
 ---
 
-User profiles tell Anthropic which of your end customers each API request is for. That way, a safety enforcement action, such as a restriction or a ban, can apply to one end customer instead of your whole organization. If you aren’t sure that you need user profiles, see [How user profiles work](https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work).
+User profiles let Anthropic tell each end customer’s API traffic apart from your own usage and from your other end customers’ traffic. That way, a safety enforcement action, such as a restriction or a ban, can apply to one user profile instead of your whole organization. You don’t need to give Anthropic identifying information about an end customer to create or use a user profile. If you aren’t sure that you need user profiles, see [How user profiles work](https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work).
 
-In the code that serves your end customers, you create a user profile for each one with `POST /v1/user_profiles`. You keep the opaque `uprof_` ID it returns and send it on every request you make for them.
+In the code that serves your end customers, you create a user profile for each one with `POST /v1/user_profiles`. You keep the opaque `uprof_` ID it returns and send it on every request you make for them. Then, you check that their requests carry it.
 
 If you use Claude through a cloud platform, that platform determines which organization holds your user profiles and how you send their IDs. Read [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms) before you create your first user profile.
 
@@ -24,13 +24,13 @@ Let Claude Code add user profiles to your code
 
 You need the following:
 
-* **An organization for end-customer traffic:** Keep it separate from the one for your own usage. Separate workspaces in the same organization aren’t enough. Only the organization for end-customer traffic needs user profiles. Before you create another organization, ask your account team or, if you don’t have one, [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+* **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 * **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
 * **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry).
 
 ## Decide who gets a user profile
 
-Each end customer gets one user profile, so a company gets a single one rather than one for each person in it. Send its ID on every request you make for anyone at the company. To also tell Anthropic which person a request comes from, see [Identify one person within a company](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#identify-individual-users-within-a-company).
+Each end customer gets one user profile, so a company gets a single one rather than one for each person in it. Send its ID on every request you make for anyone at the company. To let Anthropic also tell apart requests from different people at one company, see [Identify one person within a company](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#identify-individual-users-within-a-company).
 
 The `access_type` you set depends on whether the end customer uses your product or buys API access from you, such as through your gateway:
 
@@ -49,7 +49,7 @@ Create one user profile for each end customer before the first request that you 
 
 If you already have end customers without user profiles, see [Register an existing customer base](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#register-existing-end-customers).
 
-### What to tell Anthropic about an end customer
+### Details that a user profile can hold
 
 Every field is optional, except that an end customer who buys API access from you needs `access_type` set to `passthrough`. Besides `access_type`, you can send `name`, `metadata`, and these fields in `external_user_details`: `entity_type`, `country`, `reference_id`, `onboarded_at`, `account_status`, `name_hash`, and `email_hash`. For each field’s type, format, and length limit, see the [Create a user profile](https://platform.claude.com/docs/en/api/user_profiles/create) reference.
 
@@ -231,15 +231,17 @@ Store the `id` on your customer record and have your service instances read it f
 Anthropic sets the following fields itself, so leave them out of your request:
 
 * `programs`: The end customer’s status in each Anthropic program that the API reports, such as the Cyber Verification Program. Attribution doesn’t use this field. For what its values mean, see [a user profile’s program statuses](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile).
-* `enforcement_status` and `enforcement_actions`: Restrictions or bans that Anthropic has open on the end customer. See [Check whether Anthropic has restricted or banned a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#check-whether-anthropic-has-restricted-or-banned-a-profile).
+* `enforcement_status` and `enforcement_actions`: Restrictions or bans that Anthropic has open on the user profile. See [Check whether Anthropic has restricted or banned a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#check-whether-anthropic-has-restricted-or-banned-a-profile).
 
 ### Register an existing customer base
 
-An organization can hold any number of user profiles, but creating them is rate limited. Before you register an existing customer base in bulk, contact your Anthropic account team.
+An organization can hold any number of user profiles, but creating them is rate limited. If you go over the limit, the API returns a `429` error with a `retry-after` header. Before you register an existing customer base in bulk, contact your Anthropic account team, who can raise the limit for it.
 
 ## Attribute each request
 
 Send the user profile’s `uprof_` ID, not your own ID for the end customer, in the `anthropic-user-profile-id` header on every request you make for them. The SDK and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) add the header for you when you set `user_profile_id` (java: `.userProfileId()`; php: `userProfileID`; csharp, go: `UserProfileID`; cli: `--user-profile-id`).
+
+Take the ID from your own record of the signed-in end customer, never from a value their client sends. Otherwise, one end customer could send requests under another’s user profile. Set the ID in one shared place, such as your gateway or API client wrapper.
 
 <CodeGroup>
   ```bash cURL
@@ -370,13 +372,13 @@ Send the user profile’s `uprof_` ID, not your own ID for the end customer, in 
   ```
 </CodeGroup>
 
-Send the header the same way on [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting), [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing), and [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) requests. A batch’s header applies to every request in it, so put only one end customer’s requests in [each batch](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-you-send-a-batch).
+Send the header the same way on [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting), [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing), and [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) requests. On `/v1/chat/completions`, the API ignores `user_profile_id` in the request body, so use the header there too. A batch’s header applies to every request in it, so put only one end customer’s requests in [each batch](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-you-send-a-batch).
 
-On Amazon Bedrock, the ID goes in the request body instead, and only on the [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models). To find where the ID goes on each cloud platform, see [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms).
+On Amazon Bedrock, the ID goes in the request body instead, and only on the [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models). To find where the ID goes on each cloud platform, see [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms). To send the ID from the Claude Agent SDK or Claude Code, see [If you use the Claude Agent SDK or Claude Code](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-you-use-the-agent-sdk-or-claude-code). [Claude Managed Agents sessions ignore the ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-you-use-claude-managed-agents).
 
 Here’s how the API handles the ID:
 
-* **No ID:** Anthropic counts the request as your own usage.
+* **No ID:** The request isn’t attributed to any end customer.
 * **A malformed or unrecognized ID:** The Claude API rejects the request with a `400`. See [If a request returns a `400`](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400).
 
 To bill a user profile’s requests to that customer’s own Claude organization, see [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing).
@@ -384,6 +386,21 @@ To bill a user profile’s requests to that customer’s own Claude organization
 ### Identify one person within a company
 
 A company’s user profile stands for the company, not the person a request comes from. If a request comes from one person you can identify, also set [`metadata.user_id`](https://platform.claude.com/docs/en/api/messages/create) on the Messages request to an identifier for them. That field sits in the request’s own `metadata` object, not in the user profile’s `metadata` field. The identifier is optional.
+
+## Check that your end customers’ requests carry a user profile ID
+
+A successful response doesn’t prove that the user profile ID reached the API, because the response doesn’t repeat the ID. A code path you missed can leave the ID out, and a proxy or gateway can drop the header.
+
+On the Claude API and Claude Models on Google Cloud (Anthropic managed), you can measure what Anthropic received with a usage report. Call the [usage endpoint](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#usage-endpoint) with `group_by[]=user_profile_id`, `limit=1000`, no `time_bucket_width`, and a short, recent range, such as one day. The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) is in beta, so check its page for the beta header and the credentials to send.
+
+The report has a row for each user profile with usage. One more row, whose `user_profile_id` is `null`, covers the usage that named no user profile. Page through the whole report, then compare that row’s `requests` with the total across all rows. Before you trust the result, see [If you measure with the usage report](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-you-measure-with-the-usage-report).
+
+You can also check in these ways, which don’t need the usage report:
+
+* **Count in your own logs:** Log the ID with each request, and then count the end-customer requests that went out without it. Your logs show what you sent, though, not what arrived.
+* **Test each code path:** Send one request with a malformed ID, such as `not-a-profile`, and the same request with a real ID. If the first returns a `400` and the second succeeds, the API reads the ID on that path. If the first succeeds, it doesn’t.
+* **Spot-check one request:** On the Claude API, open a request on the [**Logs**](https://platform.claude.com/messages/logs) page in the Claude Console. If it carried a user profile ID, it shows the ID as **User profile**. The page lists Messages API requests from the last 30 days, but not batch, Claude Code, Claude Agent SDK, or Claude Managed Agents requests.
+* **Ask for confirmation:** Ask your account team what share of your end-customer requests carry a user profile ID.
 
 ## Rules and special cases
 
@@ -404,11 +421,29 @@ You attach a user profile by setting `user_profile_id` in [Create Workspace](htt
 The Claude API and Claude Platform on AWS check the ID on every request. So do Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry deployments [hosted on Anthropic](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options). If the check fails, they return a `400` error of type `invalid_request_error`. The check can fail in cases such as these:
 
 * The ID is malformed.
-* Outside Microsoft Foundry, the request comes from one organization, and another organization created the user profile. This can happen even if both organizations are yours, such as one on the Claude API and one on Claude Platform on AWS. To avoid that, create the user profile and send its ID from the same organization.
+* Outside Microsoft Foundry, the request comes from one organization, and another organization created the user profile. This can happen even if both organizations are yours, such as one on the Claude API and one on Claude Platform on AWS. Only the organization that created a user profile, and organizations it shares its user profiles with, can send its ID.
 * On a Microsoft Foundry deployment hosted on Anthropic, [the organization that holds your Foundry resource isn’t linked](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry) to the one that created the user profile.
 
-For Claude Models on Google Cloud (Google managed) and Amazon Bedrock, see [How each platform checks the ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id).
+For Claude Models on Google Cloud (Google managed) and Amazon Bedrock, see [How each platform checks the ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id). Your account team can set up one of your organizations to share its user profiles with another.
 
 ### If you send a batch
 
 Unless the workspace has a [user profile attached](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached), creating a message batch checks only the ID’s format. If a well-formed ID would fail the [rest of the check](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400), the batch is still created. Each request in it then fails with an `errored` result that contains an `invalid_request_error`.
+
+### If a create call times out
+
+Because the SDK can retry a request that times out, one create call can leave you with two user profiles. Store and send only the ID the response returns. The other user profile is harmless, and you can delete it.
+
+### If you measure with the usage report
+
+* **Other usage in the `null` row:** This row also counts usage that isn’t a request, such as code execution container time. To separate it out, also group by `product` and ignore the rows whose `product` is `null`.
+* **Range:** A long range can time out, and it also counts traffic from before you started sending user profile IDs.
+* **Delay:** Data typically appears within 4 hours and can take up to 24 hours. See [Data freshness](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness).
+
+### If you use Claude Managed Agents
+
+[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) sessions ignore the user profile ID header, so their usage isn’t attributed to an end customer. If you use them to serve end customers, contact your account team.
+
+### If you use the Claude Agent SDK or Claude Code
+
+Add `anthropic-user-profile-id` as a [custom header](https://code.claude.com/docs/en/env-vars) on the requests that the Claude Agent SDK or Claude Code makes. A custom header applies to the whole process, so run a separate process for each end customer. Use a credential from the organization that created the user profile, not a claude.ai login. On Amazon Bedrock, contact your account team instead.

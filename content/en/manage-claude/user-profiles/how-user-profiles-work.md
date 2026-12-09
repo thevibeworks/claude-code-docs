@@ -1,10 +1,10 @@
 ---
 title: How user profiles work
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work
-description: A user profile tells Anthropic which of your customers a request to Claude is for. Learn why that matters and when you need one.
+description: User profiles let Anthropic tell your customers' traffic apart from yours and from each other, with no identifying information required. Learn when you need them.
 ---
 
-A user profile tells Anthropic which of your customers a request to Claude is for, whether that’s a person or a company. It matters when your customers (“end customers”) use Claude through your product or platform, because their requests arrive under your organization. With a user profile for each end customer, a safety restriction or ban can apply to that one end customer instead of your whole organization.
+A user profile lets Anthropic tell one customer’s requests apart from yours and other customers’, whether that customer is a person or a company. It matters when your customers (“end customers”) use Claude through your product or platform, because their requests arrive under your organization. With a user profile for each end customer, a safety restriction or ban can apply to one user profile instead of your whole organization. Creating and using a user profile doesn’t require identifying information about the end customer.
 
 ## How it works
 
@@ -40,8 +40,22 @@ How much you send is up to you, because every field is optional. A [`POST /v1/us
 }
 ```
 
-Either request returns the user profile with its `uprof_` ID, as in the [example response](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request). For the rules on these fields, see [What to tell Anthropic about an end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
+Either request returns the user profile with its `uprof_` ID, as in the [example response](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request). For the rules on these fields, see [Details that a user profile can hold](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
 
 ## When to use it
 
-Use user profiles if you operate a platform, operate a gateway, or resell API access. The requests you send for your end customers arrive under your organization. Your own usage doesn’t need a user profile.
+User profiles are for you if you offer Claude in a product or service to people outside your company. That goes for gateways, routers, and resellers too.
+
+Whether you need user profiles depends on who the requests are for:
+
+| Requests | User profiles |
+| ----- | ----- |
+| For end customers who use an Anthropic program, such as the Cyber Verification Program, through your platform | Required |
+| For your other end customers | Required if Anthropic has told you that your platform must use user profiles |
+| For your own usage | Not needed |
+
+An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal).
+
+If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+
+End users are the people outside your company who use your product or service. If your end users cannot prompt the model, ask your account team before you create any user profiles.

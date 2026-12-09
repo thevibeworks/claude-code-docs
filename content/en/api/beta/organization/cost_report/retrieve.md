@@ -32,7 +32,7 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   format: date-time
 
-- `group_by: optional array of "description" or "workspace_id"`
+- `"group_by[]": optional array of "description" or "workspace_id"`
 
   Group by any subset of the available options.
 
@@ -157,6 +157,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -336,9 +338,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 ## Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/cost_report \
+curl -G https://api.anthropic.com/v1/organizations/cost_report \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2024-10-30T23:58:27.427722Z'
 ```
 
 ### Response (200)
