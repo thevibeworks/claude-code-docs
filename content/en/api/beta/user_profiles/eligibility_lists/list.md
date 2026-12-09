@@ -135,6 +135,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -244,10 +246,11 @@ Each code below is the value of `error.details.error_code` in the response body.
 ## Example
 
 ```bash
-curl https://api.anthropic.com/v1/user_profiles/eligibility_lists \
+curl -G https://api.anthropic.com/v1/user_profiles/eligibility_lists \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'policy=policy'
 ```
 
 ### Response (200)

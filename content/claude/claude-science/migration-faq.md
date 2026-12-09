@@ -79,10 +79,10 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > **Doesn't come over automatically, but you can set it up again in Claude:**
 >
 > * Connector sign-ins, custom connectors, and cloud storage connections, where Claude supports them. On Team and Enterprise, an Owner usually [adds custom connectors](https://claude.com/docs/connectors/custom/add-unlisted.md#on-a-team-or-enterprise-plan), then you connect with your own account.
-> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and some Enterprise organizations once your admin turns it on). It now connects over HTTPS instead of SSH.
+> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and Enterprise where it's available, once your admin turns it on). It now connects over HTTPS instead of SSH.
 > * Permissions you gave the app. Add folders from the + menu in the Claude desktop app, choose Auto or Manual in the chat box, and choose "Always allow" for connector actions when Claude asks. You can also choose it in Plugins or Customize > Connectors, whichever your sidebar shows. On Team and Enterprise, your admin may limit these options.
 > * Websites you allowed (Team and Enterprise). Copy your list, or find it in the full report you can download after adding, and ask your admin to add them.
-> * Modal connections. New plugin coming soon from Modal. Check the Claude Directory for updates. You keep your Modal account, images, and data.
+> * Modal connections. New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. You keep your Modal account, images, and data.
 > * BioNeMo NIM connections. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the Claude Directory for updates.
 >
 > **Doesn't come over, and isn't available in Claude yet:**
@@ -113,11 +113,11 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 
 > [accordion] Can Claude Science run code on my own computer?
 >
-> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other files and software. For large jobs or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead.
+> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other files and software. For large jobs or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. You can connect your Mac the same way to use its GPU.
 
 > [accordion] Can I connect my lab's server or cluster?
 >
-> Yes, if it runs Linux. You connect it by [running one command on it](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster), even if you'd already connected it to the Claude Science app. On Team and Enterprise, your admin needs to turn this on first, and it isn't available to every Enterprise organization yet.
+> Yes, if it runs Linux or is an Apple silicon Mac. You connect it by [running one command on it](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster), even if you'd already connected it to the Claude Science app. On Team and Enterprise, your admin needs to turn this on first, and it isn't available to every Enterprise organization yet. Code on the machine runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach.
 
 > [accordion] What if I can't use Claude Science in Claude, or add my work, yet?
 >

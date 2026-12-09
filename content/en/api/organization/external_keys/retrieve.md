@@ -91,9 +91,9 @@ Retrieve a single external key config in the caller's organization by ID.
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 

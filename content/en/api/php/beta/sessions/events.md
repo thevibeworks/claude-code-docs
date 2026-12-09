@@ -2621,6 +2621,28 @@ var_dump($betaManagedAgentsStreamSessionEvents);
 
     ID of a previously uploaded file.
 
+### Beta Managed Agents File Not Found Error Object
+
+- `class ManagedAgentsFileNotFoundErrorObject`
+
+  - `"file_not_found_error" type`
+
+  - `?int contentIndex`
+
+    The block's zero-based position in that event's `content`. Null when the position is not known.
+
+  - `?string eventID`
+
+    The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+  - `string message`
+
+    Human-readable error description.
+
+  - `RetryStatus retryStatus`
+
+    What the client should do next. Always `retrying`: the session keeps running without the content block.
+
 ### Beta Managed Agents File Rubric
 
 - `class ManagedAgentsFileRubric`
@@ -2650,6 +2672,28 @@ var_dump($betaManagedAgentsStreamSessionEvents);
   - `Source source`
 
     The source of the image data.
+
+### Beta Managed Agents Image Dimensions Too Large Error Object
+
+- `class ManagedAgentsImageDimensionsTooLargeErrorObject`
+
+  - `"image_dimensions_too_large_error" type`
+
+  - `?int contentIndex`
+
+    The block's zero-based position in that event's `content`. Null when the position is not known.
+
+  - `?string eventID`
+
+    The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+  - `string message`
+
+    Human-readable error description.
+
+  - `RetryStatus retryStatus`
+
+    What the client should do next. Always `retrying`: the session keeps running without the content block.
 
 ### Beta Managed Agents Max Workflow Runs Workflow Run Error Object
 
@@ -2696,6 +2740,72 @@ var_dump($betaManagedAgentsStreamSessionEvents);
   - `RetryStatus retryStatus`
 
     What the client should do next.
+
+### Beta Managed Agents Media Download Failed Error Object
+
+- `class ManagedAgentsMediaDownloadFailedErrorObject`
+
+  - `"media_download_failed_error" type`
+
+  - `?int contentIndex`
+
+    The block's zero-based position in that event's `content`. Null when the position is not known.
+
+  - `?string eventID`
+
+    The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+  - `string message`
+
+    Human-readable error description.
+
+  - `RetryStatus retryStatus`
+
+    What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+### Beta Managed Agents Media Processing Failed Error Object
+
+- `class ManagedAgentsMediaProcessingFailedErrorObject`
+
+  - `"media_processing_failed_error" type`
+
+  - `?int contentIndex`
+
+    The block's zero-based position in that event's `content`. Null when the position is not known.
+
+  - `?string eventID`
+
+    The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+  - `string message`
+
+    Human-readable error description.
+
+  - `RetryStatus retryStatus`
+
+    What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+### Beta Managed Agents Media Rejected Error Object
+
+- `class ManagedAgentsMediaRejectedErrorObject`
+
+  - `"media_rejected_error" type`
+
+  - `?int contentIndex`
+
+    The block's zero-based position in that event's `content`. Null when the position is not known.
+
+  - `?string eventID`
+
+    The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+  - `string message`
+
+    Human-readable error description.
+
+  - `RetryStatus retryStatus`
+
+    What the client should do next. Always `retrying`: the session keeps running without the content block.
 
 ### Beta Managed Agents Model Overloaded Error Object
 

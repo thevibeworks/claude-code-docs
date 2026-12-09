@@ -115,6 +115,8 @@ Create Deployment
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -1294,6 +1296,8 @@ List Deployments
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -2065,6 +2069,8 @@ Get Deployment
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -2830,6 +2836,8 @@ Update Deployment
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -3971,6 +3979,8 @@ Archive Deployment
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -4737,6 +4747,8 @@ Run Deployment Now
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -5174,6 +5186,8 @@ Pause Deployment
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -5940,6 +5954,8 @@ Unpause Deployment
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 

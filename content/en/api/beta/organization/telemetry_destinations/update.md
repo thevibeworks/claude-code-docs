@@ -129,6 +129,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -269,7 +271,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   The new workspace scope, in the same form as on create. The field can't be `null`.
 
-  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again.
+  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces.
 
   - `BetaTelemetryDestinationWorkspacesAllParams object`
 

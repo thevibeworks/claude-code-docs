@@ -21,7 +21,7 @@ List Workspaces
 
   ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
 
-- `ids: optional array of string`
+- `"ids[]": optional array of string`
 
   Only the Workspaces with these IDs, at most 100. `include_archived` and `include_default` still apply, and IDs of Workspaces the caller can't list are left out.
 
@@ -45,7 +45,7 @@ List Workspaces
 
   default: 20, minimum: 1, maximum: 1000
 
-- `user_profile_ids: optional array of string`
+- `"user_profile_ids[]": optional array of string`
 
   Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
 
@@ -814,6 +814,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+- `baa_confirmation_required` (HTTP status 400)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
 - `external_key_validation_failed` (HTTP status 400)
 
   The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
@@ -1029,7 +1033,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `storage_attached_during_archive` (HTTP status 409)
 
-  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 ### Example
 
@@ -1074,6 +1078,12 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive
   - `"global"`
 
   - `"us"`
+
+### BAA Confirmation Required Error Details
+
+- `BAAConfirmationRequiredErrorDetails object`
+
+  - `error_code: "baa_confirmation_required"`
 
 ### Data Residency
 
@@ -1376,6 +1386,18 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive
 
 ## Errors
 
+### baa_confirmation_required
+
+HTTP status 400
+
+- `error_code: "baa_confirmation_required"`
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
+  - `details: BAAConfirmationRequiredErrorDetails`
+
+    - `error_code: "baa_confirmation_required"`
+
 ### key_profile_mismatch
 
 HTTP status 400
@@ -1450,7 +1472,7 @@ HTTP status 409
 
 - `error_code: "storage_attached_during_archive"`
 
-  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
   - `details: StorageAttachedDuringArchiveErrorDetails`
 

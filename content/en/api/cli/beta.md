@@ -49,6 +49,18 @@ url: https://platform.claude.com/docs/en/api/cli/beta
 
   - `error_code: "cmek_not_approved"`
 
+### Beta CMEK Not Ruled Out Error Details
+
+- `beta_cmek_not_ruled_out_error_details: object`
+
+  - `error_code: "cmek_not_ruled_out"`
+
+### Beta CMEK Operation Unsupported Error Details
+
+- `beta_cmek_operation_unsupported_error_details: object`
+
+  - `error_code: "cmek_operation_unsupported"`
+
 ### Beta Currency
 
 - `beta_currency: "USD"`
@@ -373,6 +385,12 @@ url: https://platform.claude.com/docs/en/api/cli/beta
 
   - `error_code: "region_not_supported"`
 
+### Beta Remote Sessions Not Enabled Error Details
+
+- `beta_remote_sessions_not_enabled_error_details: object`
+
+  - `error_code: "remote_sessions_not_enabled"`
+
 ### Beta Request Body Timeout Error Details
 
 - `beta_request_body_timeout_error_details: object`
@@ -410,6 +428,30 @@ HTTP status 400
   - `details: object`
 
     - `error_code: "cmek_not_approved"`
+
+### cmek_not_ruled_out
+
+HTTP status 400
+
+- `error_code: "cmek_not_ruled_out"`
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+  - `details: object`
+
+    - `error_code: "cmek_not_ruled_out"`
+
+### cmek_operation_unsupported
+
+HTTP status 400
+
+- `error_code: "cmek_operation_unsupported"`
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+  - `details: object`
+
+    - `error_code: "cmek_operation_unsupported"`
 
 ### external_key_not_found
 
@@ -506,6 +548,18 @@ HTTP status 400
   - `details: object`
 
     - `error_code: "unsupported_charset"`
+
+### remote_sessions_not_enabled
+
+HTTP status 403
+
+- `error_code: "remote_sessions_not_enabled"`
+
+  Remote sessions are not enabled for the organization.
+
+  - `details: object`
+
+    - `error_code: "remote_sessions_not_enabled"`
 
 ### gcp_project_controlled_by_another_organization
 
@@ -670,6 +724,8 @@ The Models API response can be used to determine which models are available for 
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1193,6 +1249,8 @@ The Models API response can be used to determine information about a specific mo
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -5460,9 +5518,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
 - `--output-format: optional BetaJSONOutputFormat`
 
-  Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=cli)
-
-  A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+  A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=cli)
 
 - `--service-tier: optional "auto" or "standard_only"`
 
@@ -5846,6 +5902,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -9952,6 +10010,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `media_download_failed` (HTTP status 400)
+
+  One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+- `media_processing_failed` (HTTP status 400)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `organization_on_hold` (HTTP status 400)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -9967,6 +10033,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `request_body_encoding_unsupported` (HTTP status 400)
 
   The request's `Content-Encoding` is not supported.
+
+- `request_json_values_limit_exceeded` (HTTP status 400)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `thread_already_continued` (HTTP status 400)
 
@@ -10003,6 +10073,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `linked_organization_spend_limit_reached` (HTTP status 402)
 
   The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+- `linked_billing_required` (HTTP status 403)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `user_profile_billing_not_authorized` (HTTP status 403)
 
@@ -10042,7 +10116,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `storage_not_ready` (HTTP status 503)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+  This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 
 - `compaction_unavailable` (HTTP status 529)
 
@@ -13777,9 +13851,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
 - `--output-format: optional BetaJSONOutputFormat`
 
-  Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=cli)
-
-  A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+  A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=cli)
 
 - `--speed: optional "standard" or "fast"`
 
@@ -14180,6 +14252,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -14292,6 +14366,14 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `document_text_limit_exceeded` (HTTP status 400)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `media_processing_failed` (HTTP status 400)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `organization_on_hold` (HTTP status 400)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -14307,6 +14389,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `request_body_encoding_unsupported` (HTTP status 400)
 
   The request's `Content-Encoding` is not supported.
+
+- `request_json_values_limit_exceeded` (HTTP status 400)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `tool_name_conflict` (HTTP status 400)
 
@@ -18535,11 +18621,9 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `output_format: optional object`
 
-      **Deprecated**
+      **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-      Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=cli)
-
-      A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+      A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=cli)
 
 - `--beta: optional array of AnthropicBeta` (header parameter)
 
@@ -18638,6 +18722,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -18817,6 +18903,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
 
+- `linked_billing_required` (HTTP status 403)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
 - `enforced_spend_limit_reached` (HTTP status 429)
 
   The organization has crossed the monthly API usage threshold of its API tier.
@@ -18964,6 +19054,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -19286,6 +19378,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -19619,6 +19713,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -19931,6 +20027,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -20144,6 +20242,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -25178,6 +25278,8 @@ Create Agent
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -26220,6 +26322,8 @@ List Agents
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -27256,6 +27360,8 @@ Get Agent
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -29290,6 +29396,8 @@ Update Agent
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -30308,6 +30416,8 @@ Archive Agent
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -31339,6 +31449,8 @@ List Agent Versions
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -32484,6 +32596,8 @@ Create a new environment with the specified configuration.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -32854,6 +32968,8 @@ List environments with pagination support.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -33222,6 +33338,8 @@ Retrieve a specific environment by ID.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -33691,6 +33809,8 @@ Update an existing environment's configuration.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -34057,6 +34177,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -34264,6 +34386,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -34625,6 +34749,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -34930,6 +35056,8 @@ Long poll for work items in the queue.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -35207,6 +35335,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -35491,6 +35621,8 @@ Record a heartbeat for a work item to maintain the lease.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -35720,6 +35852,8 @@ Stop a work item, initiating graceful or forced shutdown.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -36024,6 +36158,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -36310,6 +36446,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -36606,6 +36744,8 @@ Get statistics about the work queue for an environment.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -38019,6 +38159,8 @@ Create Session
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -39543,6 +39685,8 @@ List Sessions
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -40999,6 +41143,8 @@ Get Session
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -43024,6 +43170,8 @@ Update Session
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -44464,6 +44612,8 @@ Delete Session
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -44653,6 +44803,8 @@ Archive Session
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -46222,6 +46374,8 @@ List Events
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -47000,7 +47154,7 @@ List Events
 
         Unique identifier for this event.
 
-      - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 12 more`
+      - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 17 more`
 
         - `beta_managed_agents_unknown_error_object: object`
 
@@ -47421,6 +47575,186 @@ List Events
           - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
 
             What the client should do next. Always `retrying`: the session keeps running without the repository.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_media_download_failed_error_object: object`
+
+          The agent went on without an image or document, because its URL could not be downloaded.
+
+          - `type: "media_download_failed_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_media_processing_failed_error_object: object`
+
+          The agent went on without an image or document, because its content could not be read.
+
+          - `type: "media_processing_failed_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_image_dimensions_too_large_error_object: object`
+
+          The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images.
+
+          - `type: "image_dimensions_too_large_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_file_not_found_error_object: object`
+
+          The agent went on without an image or document, because its File no longer exists or the session cannot access it.
+
+          - `type: "file_not_found_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_media_rejected_error_object: object`
+
+          The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.
+
+          - `type: "media_rejected_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
 
             - `beta_managed_agents_retry_status_retrying: object`
 
@@ -49771,6 +50105,8 @@ Send Events
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -50416,6 +50752,8 @@ Stream Events
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -51191,7 +51529,7 @@ Stream Events
 
       Unique identifier for this event.
 
-    - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 12 more`
+    - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 17 more`
 
       - `beta_managed_agents_unknown_error_object: object`
 
@@ -51612,6 +51950,186 @@ Stream Events
         - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
 
           What the client should do next. Always `retrying`: the session keeps running without the repository.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_media_download_failed_error_object: object`
+
+        The agent went on without an image or document, because its URL could not be downloaded.
+
+        - `type: "media_download_failed_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_media_processing_failed_error_object: object`
+
+        The agent went on without an image or document, because its content could not be read.
+
+        - `type: "media_processing_failed_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_image_dimensions_too_large_error_object: object`
+
+        The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images.
+
+        - `type: "image_dimensions_too_large_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_file_not_found_error_object: object`
+
+        The agent went on without an image or document, because its File no longer exists or the session cannot access it.
+
+        - `type: "file_not_found_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_media_rejected_error_object: object`
+
+        The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.
+
+        - `type: "media_rejected_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
 
           - `beta_managed_agents_retry_status_retrying: object`
 
@@ -53646,6 +54164,8 @@ Add Session Resource
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -53865,6 +54385,8 @@ List Session Resources
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -54187,6 +54709,8 @@ Get Session Resource
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -54494,6 +55018,8 @@ Update Session Resource
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -54796,6 +55322,8 @@ Delete Session Resource
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -55012,6 +55540,8 @@ List Session Threads
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -56107,6 +56637,8 @@ Get Session Thread
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -57188,6 +57720,8 @@ Archive Session Thread
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -58279,6 +58813,8 @@ List Session Thread Events
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -59057,7 +59593,7 @@ List Session Thread Events
 
         Unique identifier for this event.
 
-      - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 12 more`
+      - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 17 more`
 
         - `beta_managed_agents_unknown_error_object: object`
 
@@ -59478,6 +60014,186 @@ List Session Thread Events
           - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
 
             What the client should do next. Always `retrying`: the session keeps running without the repository.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_media_download_failed_error_object: object`
+
+          The agent went on without an image or document, because its URL could not be downloaded.
+
+          - `type: "media_download_failed_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_media_processing_failed_error_object: object`
+
+          The agent went on without an image or document, because its content could not be read.
+
+          - `type: "media_processing_failed_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_image_dimensions_too_large_error_object: object`
+
+          The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images.
+
+          - `type: "image_dimensions_too_large_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_file_not_found_error_object: object`
+
+          The agent went on without an image or document, because its File no longer exists or the session cannot access it.
+
+          - `type: "file_not_found_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+            - `beta_managed_agents_retry_status_retrying: object`
+
+              The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+            - `beta_managed_agents_retry_status_exhausted: object`
+
+              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+            - `beta_managed_agents_retry_status_terminal: object`
+
+              The session encountered a terminal error and will transition to `terminated` state.
+
+        - `beta_managed_agents_media_rejected_error_object: object`
+
+          The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.
+
+          - `type: "media_rejected_error"`
+
+          - `content_index: number`
+
+            The block's zero-based position in that event's `content`. Null when the position is not known.
+
+            format: int32
+
+          - `event_id: string`
+
+            The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+          - `message: string`
+
+            Human-readable error description.
+
+          - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+            What the client should do next. Always `retrying`: the session keeps running without the content block.
 
             - `beta_managed_agents_retry_status_retrying: object`
 
@@ -61477,6 +62193,8 @@ Stream Session Thread Events
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -62251,7 +62969,7 @@ Stream Session Thread Events
 
       Unique identifier for this event.
 
-    - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 12 more`
+    - `error: BetaManagedAgentsUnknownErrorObject or BetaManagedAgentsModelOverloadedErrorObject or BetaManagedAgentsModelRateLimitedErrorObject or 17 more`
 
       - `beta_managed_agents_unknown_error_object: object`
 
@@ -62672,6 +63390,186 @@ Stream Session Thread Events
         - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
 
           What the client should do next. Always `retrying`: the session keeps running without the repository.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_media_download_failed_error_object: object`
+
+        The agent went on without an image or document, because its URL could not be downloaded.
+
+        - `type: "media_download_failed_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_media_processing_failed_error_object: object`
+
+        The agent went on without an image or document, because its content could not be read.
+
+        - `type: "media_processing_failed_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_image_dimensions_too_large_error_object: object`
+
+        The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images.
+
+        - `type: "image_dimensions_too_large_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_file_not_found_error_object: object`
+
+        The agent went on without an image or document, because its File no longer exists or the session cannot access it.
+
+        - `type: "file_not_found_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `beta_managed_agents_retry_status_retrying: object`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `beta_managed_agents_retry_status_exhausted: object`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `beta_managed_agents_retry_status_terminal: object`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `beta_managed_agents_media_rejected_error_object: object`
+
+        The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.
+
+        - `type: "media_rejected_error"`
+
+        - `content_index: number`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: string`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: string`
+
+          Human-readable error description.
+
+        - `retry_status: BetaManagedAgentsRetryStatusRetrying or BetaManagedAgentsRetryStatusExhausted or BetaManagedAgentsRetryStatusTerminal`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
 
           - `beta_managed_agents_retry_status_retrying: object`
 
@@ -65095,6 +65993,8 @@ Create Deployment
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -65886,6 +66786,8 @@ List Deployments
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -66647,6 +67549,8 @@ Get Deployment
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -67802,6 +68706,8 @@ Update Deployment
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -68551,6 +69457,8 @@ Archive Deployment
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -69302,6 +70210,8 @@ Run Deployment Now
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -69723,6 +70633,8 @@ Pause Deployment
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -70473,6 +71385,8 @@ Unpause Deployment
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -71276,6 +72190,8 @@ List Deployment Runs
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -71710,6 +72626,8 @@ Get Deployment Run
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -72140,6 +73058,8 @@ Create a Vault
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -72376,6 +73296,8 @@ List Vaults
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -72616,6 +73538,8 @@ Retrieve a Vault
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -72853,6 +73777,8 @@ Update a Vault
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -73080,6 +74006,8 @@ Delete a Vault
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -73273,6 +74201,8 @@ Archive a Vault
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -73679,6 +74609,8 @@ Create a Credential
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -74043,6 +74975,8 @@ List Credentials
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -74410,6 +75344,8 @@ Retrieve a Credential
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -74906,6 +75842,8 @@ Update a Credential
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -75261,6 +76199,8 @@ Delete a Credential
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -75459,6 +76399,8 @@ Archive a Credential
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -75815,6 +76757,8 @@ Validate an MCP OAuth Credential
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -76124,6 +77068,8 @@ Create a Memory Store
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -76386,6 +77332,8 @@ List Memory Stores
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -76635,6 +77583,8 @@ Retrieve a Memory Store
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -76898,6 +77848,8 @@ Update a Memory Store
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -77140,6 +78092,8 @@ Delete a Memory Store
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -77335,6 +78289,8 @@ Archive a Memory Store
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -77605,6 +78561,8 @@ Create a Memory
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -77901,6 +78859,8 @@ List Memories
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -78203,6 +79163,8 @@ Retrieve a Memory
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -78502,6 +79464,8 @@ Update a Memory
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -78766,6 +79730,8 @@ Delete a Memory
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -79039,6 +80005,8 @@ List Memory Versions
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -79402,6 +80370,8 @@ Retrieve a Memory Version
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -79743,6 +80713,8 @@ Redact a Memory Version
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -80092,6 +81064,8 @@ Upload File
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -80388,6 +81362,8 @@ List Files
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -80676,6 +81652,8 @@ Download File
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -80882,6 +81860,8 @@ Get File Metadata
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -81159,6 +82139,8 @@ Delete File
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -81386,6 +82368,8 @@ Create Skill
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -81689,6 +82673,8 @@ List Skills
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -81976,6 +82962,8 @@ Get Skill
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -82249,6 +83237,8 @@ Delete Skill
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -82470,6 +83460,8 @@ Create Skill Version
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -82738,6 +83730,8 @@ List Skill Versions
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -83001,6 +83995,8 @@ Download a skill version's content as a zip archive.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -83186,6 +84182,8 @@ Get Skill Version
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -83435,6 +84433,8 @@ Delete Skill Version
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -83753,6 +84753,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -84300,6 +85302,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -84802,6 +85806,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -85410,6 +86416,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -85913,6 +86921,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -86108,6 +87118,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -86321,6 +87333,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -86539,6 +87553,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -86789,6 +87805,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -87029,6 +88047,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -87225,6 +88245,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -87861,6 +88883,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -88552,6 +89576,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -89054,6 +90080,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -89505,6 +90533,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -89948,6 +90978,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -90390,6 +91422,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -90836,6 +91870,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -91054,6 +92090,8 @@ Fetches a tunnel by ID.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -91284,6 +92322,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -91517,6 +92557,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -91737,6 +92779,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -91943,6 +92987,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -92152,6 +93198,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -92384,6 +93432,8 @@ Fetches a tunnel certificate by ID.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -92626,6 +93676,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -92870,6 +93922,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -93199,6 +94253,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -93273,11 +94329,9 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `enforcement_action: object`
 
-      The action that Anthropic took before it sent the case. Null when it took none.
+      The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-      - `type: string`
-
-        The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      - `type: "refusal"`
 
     - `organization_id: string`
 
@@ -93396,7 +94450,7 @@ ant beta:compliance:review:cases list
       "id": "id",
       "created_at": "2019-12-27T18:11:19.117Z",
       "enforcement_action": {
-        "type": "type"
+        "type": "refusal"
       },
       "organization_id": "organization_id",
       "policy_categories": [
@@ -93536,6 +94590,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -93606,11 +94662,9 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `enforcement_action: object`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
-
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+    - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -93724,7 +94778,7 @@ ant beta:compliance:review:cases retrieve \
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -93963,6 +95017,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -94033,11 +95089,9 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
   - `enforcement_action: object`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
-
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+    - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -94152,7 +95206,7 @@ ant beta:compliance:review:cases respond \
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -94336,6 +95390,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -94594,6 +95650,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -99231,9 +100289,9 @@ Create an external key config owned by the caller's organization.
 
     - `role_arn: optional string`
 
-      **Deprecated**
+      **Deprecated**: Leave this field out.
 
-      IAM role ARN. Deprecated; this field is ignored.
+      IAM role ARN. This field is ignored.
 
   - `beta_gcp_external_key_config: object`
 
@@ -99339,9 +100397,9 @@ Create an external key config owned by the caller's organization.
 
       - `role_arn: optional string`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `beta_gcp_external_key_config: object`
 
@@ -99504,9 +100562,9 @@ Results are ordered by creation time (newest first). Use the
 
         - `role_arn: optional string`
 
-          **Deprecated**
+          **Deprecated**: Leave this field out.
 
-          IAM role ARN. Deprecated; this field is ignored.
+          IAM role ARN. This field is ignored.
 
       - `beta_gcp_external_key_config: object`
 
@@ -99658,9 +100716,9 @@ Retrieve a single external key config in the caller's organization by ID.
 
       - `role_arn: optional string`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `beta_gcp_external_key_config: object`
 
@@ -99778,9 +100836,9 @@ key's provider and `key_name` cannot be changed at all.
 
     - `role_arn: optional string`
 
-      **Deprecated**
+      **Deprecated**: Leave this field out.
 
-      IAM role ARN. Deprecated; this field is ignored.
+      IAM role ARN. This field is ignored.
 
   - `beta_gcp_external_key_config: object`
 
@@ -99872,9 +100930,9 @@ key's provider and `key_name` cannot be changed at all.
 
       - `role_arn: optional string`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `beta_gcp_external_key_config: object`
 
@@ -100279,6 +101337,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -100638,6 +101698,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -100978,6 +102040,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -101398,6 +102462,8 @@ session.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -101748,6 +102814,8 @@ issuer cannot be changed), or recreate them against another issuer.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -102187,6 +103255,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -102560,6 +103630,8 @@ unless `include_archived=true`.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -102900,6 +103972,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -103335,6 +104409,8 @@ Console session.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -103694,6 +104770,8 @@ other scopes require a Console session.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -104062,6 +105140,8 @@ other scopes require a Console session.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -104299,6 +105379,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -104528,6 +105610,8 @@ Console session.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -105272,6 +106356,8 @@ create `developer`-role service accounts.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -105544,6 +106630,8 @@ archived service accounts.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -105796,6 +106884,8 @@ Retrieve a service account by its ID (`svac_...`).
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -106064,6 +107154,8 @@ interactive credential (a user OAuth token or a Console session).
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -106326,6 +107418,8 @@ those rules first or change their target to another service account.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -106614,6 +107708,8 @@ rejected.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -106868,6 +107964,8 @@ page to recover.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -107108,6 +108206,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -107357,6 +108457,8 @@ as `pending_configuration` and verified when activated.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -107731,6 +108833,8 @@ List the organization's External Storage, newest first.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -108062,6 +109166,8 @@ Get one External Storage in the organization.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -108401,6 +109507,8 @@ Rename External Storage or clear its name, in any status.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -108744,6 +109852,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -108953,6 +110063,8 @@ check.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -109318,6 +110430,8 @@ Your organization must have proved that it owns the project.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -109954,6 +111068,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -110990,6 +112106,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -111289,6 +112407,8 @@ List Workspaces
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -111747,6 +112867,8 @@ Create Workspace
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -111941,6 +113063,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `approval_required` (HTTP status 400)
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
+- `baa_confirmation_required` (HTTP status 400)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
 
 - `external_key_validation_failed` (HTTP status 400)
 
@@ -112176,6 +113302,8 @@ Get Workspace
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -112612,6 +113740,8 @@ Update Workspace
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -112806,6 +113936,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `approval_required` (HTTP status 400)
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
+- `baa_confirmation_required` (HTTP status 400)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
 
 - `external_key_validation_failed` (HTTP status 400)
 
@@ -113060,6 +114194,8 @@ Archive Workspace
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -113257,7 +114393,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `storage_attached_during_archive` (HTTP status 409)
 
-  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 #### Example
 
@@ -114320,6 +115456,8 @@ omitted from the results.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -114574,6 +115712,8 @@ accounts cannot be added and are rejected.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -114814,6 +115954,8 @@ account returns 404.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -115057,6 +116199,8 @@ rejected.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -115296,6 +116440,8 @@ membership. Archived workspaces return 400.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -115692,6 +116838,8 @@ organization reads the state inherited from the parent's configuration.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -115922,6 +117070,8 @@ has a feature that requires it. The error message says which feature.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -116247,7 +117397,7 @@ Enterprise plan. Requires an API key with the `read:analytics` scope.
 
 ```bash
 ant beta:organization:analytics:summaries list \
-  --starting-date ''\''2019-12-27'\'''
+  --starting-date ''\''2026-09-01'\'''
 ```
 
 ##### Response (200)
@@ -116355,7 +117505,7 @@ the `read:analytics` scope.
 
 - `--order-by: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `email_address`, `chat_cowork_unified_metrics.chat.message_count`, `chat_cowork_unified_metrics.sessions.action_count`, `chat_cowork_unified_metrics.sessions.artifacts_created_count`, `chat_cowork_unified_metrics.sessions.file_edit_count`, `chat_cowork_unified_metrics.sessions.message_count`, `chat_metrics.distinct_skills_used_count`, `chat_metrics.message_count`, `claude_code_metrics.core_metrics.artifacts_created_count`, `claude_code_metrics.core_metrics.commit_count`, `claude_code_metrics.core_metrics.distinct_session_count`, `claude_code_metrics.core_metrics.lines_of_code.added_count`, `claude_code_metrics.core_metrics.lines_of_code.removed_count`, `claude_code_metrics.core_metrics.pull_request_count`, `cowork_metrics.action_count`, `cowork_metrics.artifacts_created_count`, `cowork_metrics.distinct_connectors_used_count`, `cowork_metrics.distinct_plugins_used_count`, `cowork_metrics.distinct_session_count`, `cowork_metrics.file_edit_count`, `cowork_metrics.message_count`, `design_metrics.distinct_projects_used_count`, `design_metrics.distinct_session_count`, `design_metrics.message_count`, `last_activity_date`, `office_metrics.excel.distinct_session_count`, `office_metrics.excel.message_count`, `office_metrics.outlook.distinct_session_count`, `office_metrics.outlook.message_count`, `office_metrics.powerpoint.distinct_session_count`, `office_metrics.powerpoint.message_count`, `office_metrics.word.distinct_session_count`, `office_metrics.word.message_count`, `web_search_count`. An unsupported value returns 400. The default is `email_address`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]`. `last_activity_date` can be used only with `starting_date`. The `chat_cowork_unified_metrics` values can be used only where Chat and Cowork unified is available. With a `project_id` filter, the only metrics supported are `chat_metrics.message_count`, `chat_cowork_unified_metrics.chat.message_count`, and `last_activity_date`.
 
 - `--page: optional string` (query parameter)
 
@@ -116397,7 +117547,7 @@ the `read:analytics` scope.
 
       - `distinct_files_uploaded_count: number`
 
-        Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `distinct_projects_created_count: number`
 
@@ -116702,7 +117852,7 @@ the `read:analytics` scope.
 
         - `distinct_files_uploaded_count: number`
 
-          Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+          Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
         - `distinct_projects_created_count: number`
 
@@ -117074,7 +118224,7 @@ plan. Requires an API key with the `read:analytics` scope.
 
 - `--order-by: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `project_id`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`.
 
 - `--page: optional string` (query parameter)
 
@@ -117248,7 +118398,7 @@ scope.
 
 - `--order-by: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `project_id`, `attributed_list_price`, `estimated_overage_spend`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`. `attributed_list_price` and `estimated_overage_spend` can be used only with `starting_date`.
 
 - `--page: optional string` (query parameter)
 
@@ -117454,7 +118604,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
 - `--order-by: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `connector_name`, `distinct_user_count`, `read_call_count`, `unclassified_call_count`, `write_call_count`. An unsupported value returns 400. The default is `connector_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`. `read_call_count`, `write_call_count`, and `unclassified_call_count` return 400 when the requested dates include a day before 2026-05-29.
 
 - `--page: optional string` (query parameter)
 
@@ -117727,7 +118877,7 @@ range-rollup mode like `/skills`.
 
 - `--order-by: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `plugin_name`, `distinct_user_count`, `install_count`, `invocation_count`. An unsupported value returns 400. The default is `plugin_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 - `--page: optional string` (query parameter)
 
@@ -117912,7 +119062,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
 - `--order-by: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`, `distinct_user_count`, `estimated_overage_spend`, `invocation_count`. An unsupported value returns 400. The default is `skill_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 - `--page: optional string` (query parameter)
 
@@ -118240,7 +119390,7 @@ can be broken out per product, per member, or per RBAC group via
 
 ```bash
 ant beta:organization:analytics:artifacts list \
-  --date ''\''2019-12-27'\'''
+  --date ''\''2026-09-01'\'''
 ```
 
 ##### Response (200)
@@ -118679,6 +119829,8 @@ returns a 400 error.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -119503,6 +120655,8 @@ returns a 400 error.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -120218,7 +121372,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 ```bash
 ant beta:organization:analytics:usage-report list \
-  --starting-at ''\''2019-12-27T18:11:19.117Z'\'''
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
 ```
 
 ##### Response (200)
@@ -120626,7 +121780,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 ```bash
 ant beta:organization:analytics:user-usage-report list \
-  --starting-at ''\''2019-12-27T18:11:19.117Z'\'''
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
 ```
 
 ##### Response (200)
@@ -120994,7 +122148,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 ```bash
 ant beta:organization:analytics:cost-report list \
-  --starting-at ''\''2019-12-27T18:11:19.117Z'\'''
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
 ```
 
 ##### Response (200)
@@ -121393,7 +122547,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 ```bash
 ant beta:organization:analytics:user-cost-report list \
-  --starting-at ''\''2019-12-27T18:11:19.117Z'\'''
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
 ```
 
 ##### Response (200)
@@ -121596,6 +122750,8 @@ Anthropic account team.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -122163,6 +123319,8 @@ come in a fixed order that is not creation order.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -125127,6 +126285,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -125570,6 +126730,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -126003,6 +127165,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -126501,6 +127665,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -126929,6 +128095,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -127164,6 +128332,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -127555,6 +128725,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -127911,6 +129083,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -128277,6 +129451,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -128503,6 +129679,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -128795,6 +129973,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -129083,6 +130263,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -129357,6 +130539,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -129644,6 +130828,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -129942,6 +131128,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -130243,6 +131431,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -130562,6 +131752,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -130863,6 +132055,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -131032,6 +132226,3898 @@ ant beta:organization:plugin-marketplaces validate-archive \
   "total_plugin_count": 0,
   "type": "plugin_marketplace_validation_report",
   "valid": false
+}
+```
+
+## Beta › Organization › Connectors
+
+### List Connectors
+
+`$ ant beta:organization:connectors list`
+
+**GET** `/v1/organizations/connectors`
+
+List the organization's Connectors, the most recently added first.
+
+A Connector is a remote MCP server the organization has added for its members: from
+the connector directory in claude.ai, as a custom connector by URL, by approving a
+Connector Request, or added by Anthropic (see `created_by`). A removed connector is not
+listed. `enabled` is the owner's on/off switch, and `tool_policies` are the most the
+owner lets members allow for each tool, with `*` as the connector-wide default. What
+each RBAC Role grants for a connector is on the List Connector RBAC Roles endpoint.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--created-at-gt: optional string` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+  format: date-time
+
+- `--created-at-gte: optional string` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+  format: date-time
+
+- `--created-at-lt: optional string` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+  format: date-time
+
+- `--created-at-lte: optional string` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+  format: date-time
+
+- `--directory-connector-id: optional array of string` (query parameter)
+
+  Only connectors added from these directory listings (prefixed `mcpd_`); at most 100.
+
+- `--enabled: optional boolean` (query parameter)
+
+  Only connectors whose `enabled` switch has this value.
+
+- `--installation-source: optional "custom" or "directory"` (query parameter)
+
+  Only connectors added this way: `directory` or `custom`.
+
+  - `"custom"`
+
+  - `"directory"`
+
+- `--limit: optional number` (query parameter)
+
+  Page size; default 20, max 100.
+
+  minimum: 1, maximum: 100
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--page: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `BetaConnectorListResponse: object`
+
+  - `data: array of BetaConnector`
+
+    - `type: "connector"`
+
+      Object type. Always `connector`.
+
+    - `id: string`
+
+      Tagged ID of the connector (`mcpsrv_` prefix).
+
+    - `created_at: string`
+
+      RFC 3339 datetime string: when the organization added the connector.
+
+      format: date-time
+
+    - `created_by: BetaConnectorUserActor or BetaConnectorAPIActor or BetaConnectorSystemActor`
+
+      Who added the connector: a `user_actor` for a member, an `api_actor` for an Admin API key, or a `system_actor` for an automated Anthropic process (see its `service`). null when this is not known: a connector at the URL of one of the default connectors Anthropic adds to organizations, added before 2026-07-01 UTC, when either Anthropic or a member may have added it; or, rarely, one added by an account that no longer exists. A `user_actor`'s `name` and `email_address` are null once the person has left the organization or deleted their account.
+
+      - `beta_connector_user_actor: object`
+
+        A member of the organization, by identity only: their user ID, name and
+        email address.
+
+        - `type: "user_actor"`
+
+          Actor type. Always `user_actor`.
+
+        - `email_address: string`
+
+          The member's email address; null if the account was deleted.
+
+        - `name: string`
+
+          The member's full name; null if not set or the account was deleted.
+
+        - `user_id: string`
+
+          Tagged ID of the user (`user_` prefix).
+
+      - `beta_connector_api_actor: object`
+
+        The Admin API key that acted, identified by its ID.
+
+        - `type: "api_actor"`
+
+          Actor type. Always `api_actor`.
+
+        - `api_key_id: string`
+
+          Tagged ID of the API key (`apikey_` prefix).
+
+      - `beta_connector_system_actor: object`
+
+        An automated Anthropic process, acting without a member or an API key.
+
+        - `type: "system_actor"`
+
+          Actor type. Always `system_actor`.
+
+        - `service: string`
+
+          Which Anthropic process acted: `default-connectors`, which adds an organization's default connectors, or `connector-migration`, which turned the organization's earlier Google integrations (Gmail, Google Calendar, Google Drive) into connectors. Always set on a Connector.
+
+    - `directory_connector: object`
+
+      The directory listing the connector was added from; null for a custom connector.
+
+      - `type: "directory_connector"`
+
+        Object type. Always `directory_connector`.
+
+      - `id: string`
+
+        Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+      - `description: string`
+
+        The listing's one-line description; null when the listing gives none, or once delisted.
+
+      - `directory_url: string`
+
+        The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+      - `name: string`
+
+        The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+      - `url: string`
+
+        The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+    - `enabled: boolean`
+
+      The owner's on/off switch: false exactly when `tool_policies` has a `*` entry of `blocked`.
+
+    - `installation_source: "custom" or "directory"`
+
+      `directory` when added from a directory listing, otherwise `custom`.
+
+      - `"custom"`
+
+      - `"directory"`
+
+    - `managed_auth: boolean`
+
+      Whether managed sign-in through the organization's identity provider is on.
+
+    - `name: string`
+
+      Display name; null when it cannot currently be read.
+
+    - `tool_policies: array of BetaConnectorToolPolicy`
+
+      The most the owner lets members allow for each tool. A tool without an entry is unrestricted; `*` comes first, then entries by `tool_name`, each name once.
+
+      - `max_permission: "allow" or "ask" or "blocked"`
+
+        The most a member may choose for the tool: `allow` (Claude calls it without asking), `ask` (the member approves each call) or `blocked` (the tool cannot be used).
+
+        - `"allow"`
+
+        - `"ask"`
+
+        - `"blocked"`
+
+      - `tool_name: string`
+
+        The tool's name, or `*` for the connector-wide default.
+
+    - `updated_at: string`
+
+      RFC 3339 datetime string: when the connector's name, URL or other settings last changed. Setting a tool restriction alone does not change it.
+
+      format: date-time
+
+    - `updated_by: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+      Who last changed the connector's own settings; null until someone has, or when the last change was Anthropic's. A `user_actor`'s `name` and `email_address` follow the same rule as on `created_by`.
+
+      - `beta_connector_user_actor: object`
+
+        A member of the organization, by identity only: their user ID, name and
+        email address.
+
+      - `beta_connector_api_actor: object`
+
+        The Admin API key that acted, identified by its ID.
+
+    - `url: string`
+
+      The origin (scheme://host[:port]) of the connector's URL, never its path or query; null when the stored URL has no publishable origin.
+
+  - `next_page: string`
+
+    Token to provide in as `page` in the subsequent request to retrieve the next page of data.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `too_many_connectors` (HTTP status 400)
+
+  The organization has more connectors than this endpoint can list or, with the `enabled` filter, more connector tool restrictions than it can filter by, and retrying will not help. The message says whether listing without `enabled` will.
+
+#### Example
+
+```bash
+ant beta:organization:connectors list
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "created_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "directory_connector": {
+        "id": "id",
+        "description": "description",
+        "directory_url": "directory_url",
+        "name": "name",
+        "type": "directory_connector",
+        "url": "url"
+      },
+      "enabled": true,
+      "installation_source": "custom",
+      "managed_auth": true,
+      "name": "name",
+      "tool_policies": [
+        {
+          "max_permission": "allow",
+          "tool_name": "tool_name"
+        }
+      ],
+      "type": "connector",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "updated_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "url": "url"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Connector
+
+`$ ant beta:organization:connectors retrieve`
+
+**GET** `/v1/organizations/connectors/{connector_id}`
+
+Retrieve one of the organization's Connectors by ID.
+
+A connector the organization has removed returns `404`.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--connector-id: string` (path parameter)
+
+  ID of the Connector (prefixed `mcpsrv_`).
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_connector: object`
+
+  A remote MCP server the organization has added. `enabled` is false exactly when
+  `tool_policies` has a `*` entry of `blocked`, and `installation_source` is
+  `directory` exactly when `directory_connector` is set.
+
+  - `type: "connector"`
+
+    Object type. Always `connector`.
+
+  - `id: string`
+
+    Tagged ID of the connector (`mcpsrv_` prefix).
+
+  - `created_at: string`
+
+    RFC 3339 datetime string: when the organization added the connector.
+
+    format: date-time
+
+  - `created_by: BetaConnectorUserActor or BetaConnectorAPIActor or BetaConnectorSystemActor`
+
+    Who added the connector: a `user_actor` for a member, an `api_actor` for an Admin API key, or a `system_actor` for an automated Anthropic process (see its `service`). null when this is not known: a connector at the URL of one of the default connectors Anthropic adds to organizations, added before 2026-07-01 UTC, when either Anthropic or a member may have added it; or, rarely, one added by an account that no longer exists. A `user_actor`'s `name` and `email_address` are null once the person has left the organization or deleted their account.
+
+    - `beta_connector_user_actor: object`
+
+      A member of the organization, by identity only: their user ID, name and
+      email address.
+
+      - `type: "user_actor"`
+
+        Actor type. Always `user_actor`.
+
+      - `email_address: string`
+
+        The member's email address; null if the account was deleted.
+
+      - `name: string`
+
+        The member's full name; null if not set or the account was deleted.
+
+      - `user_id: string`
+
+        Tagged ID of the user (`user_` prefix).
+
+    - `beta_connector_api_actor: object`
+
+      The Admin API key that acted, identified by its ID.
+
+      - `type: "api_actor"`
+
+        Actor type. Always `api_actor`.
+
+      - `api_key_id: string`
+
+        Tagged ID of the API key (`apikey_` prefix).
+
+    - `beta_connector_system_actor: object`
+
+      An automated Anthropic process, acting without a member or an API key.
+
+      - `type: "system_actor"`
+
+        Actor type. Always `system_actor`.
+
+      - `service: string`
+
+        Which Anthropic process acted: `default-connectors`, which adds an organization's default connectors, or `connector-migration`, which turned the organization's earlier Google integrations (Gmail, Google Calendar, Google Drive) into connectors. Always set on a Connector.
+
+  - `directory_connector: object`
+
+    The directory listing the connector was added from; null for a custom connector.
+
+    - `type: "directory_connector"`
+
+      Object type. Always `directory_connector`.
+
+    - `id: string`
+
+      Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+    - `description: string`
+
+      The listing's one-line description; null when the listing gives none, or once delisted.
+
+    - `directory_url: string`
+
+      The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+    - `name: string`
+
+      The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+    - `url: string`
+
+      The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+  - `enabled: boolean`
+
+    The owner's on/off switch: false exactly when `tool_policies` has a `*` entry of `blocked`.
+
+  - `installation_source: "custom" or "directory"`
+
+    `directory` when added from a directory listing, otherwise `custom`.
+
+    - `"custom"`
+
+    - `"directory"`
+
+  - `managed_auth: boolean`
+
+    Whether managed sign-in through the organization's identity provider is on.
+
+  - `name: string`
+
+    Display name; null when it cannot currently be read.
+
+  - `tool_policies: array of BetaConnectorToolPolicy`
+
+    The most the owner lets members allow for each tool. A tool without an entry is unrestricted; `*` comes first, then entries by `tool_name`, each name once.
+
+    - `max_permission: "allow" or "ask" or "blocked"`
+
+      The most a member may choose for the tool: `allow` (Claude calls it without asking), `ask` (the member approves each call) or `blocked` (the tool cannot be used).
+
+      - `"allow"`
+
+      - `"ask"`
+
+      - `"blocked"`
+
+    - `tool_name: string`
+
+      The tool's name, or `*` for the connector-wide default.
+
+  - `updated_at: string`
+
+    RFC 3339 datetime string: when the connector's name, URL or other settings last changed. Setting a tool restriction alone does not change it.
+
+    format: date-time
+
+  - `updated_by: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+    Who last changed the connector's own settings; null until someone has, or when the last change was Anthropic's. A `user_actor`'s `name` and `email_address` follow the same rule as on `created_by`.
+
+    - `beta_connector_user_actor: object`
+
+      A member of the organization, by identity only: their user ID, name and
+      email address.
+
+    - `beta_connector_api_actor: object`
+
+      The Admin API key that acted, identified by its ID.
+
+  - `url: string`
+
+    The origin (scheme://host[:port]) of the connector's URL, never its path or query; null when the stored URL has no publishable origin.
+
+#### Example
+
+```bash
+ant beta:organization:connectors retrieve \
+  --connector-id connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "created_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "enabled": true,
+  "installation_source": "custom",
+  "managed_auth": true,
+  "name": "name",
+  "tool_policies": [
+    {
+      "max_permission": "allow",
+      "tool_name": "tool_name"
+    }
+  ],
+  "type": "connector",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "updated_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "url": "url"
+}
+```
+
+## Beta › Organization › Connectors › RBAC Roles
+
+### List Connector RBAC Roles
+
+`$ ant beta:organization:connectors:rbac-roles list`
+
+**GET** `/v1/organizations/connectors/{connector_id}/rbac_roles`
+
+List what each of the organization's RBAC Roles grants for one Connector.
+
+There is one entry per RBAC Role the organization has, whether or not the role grants
+the connector, in the order the List RBAC Roles endpoint returns the roles. RBAC Roles
+limit only members whose organization role is `managed`. Such a member may use the
+connector when any RBAC Role they hold grants it, and the Connector's `enabled` switch
+and `tool_policies` still apply. An organization with no RBAC Roles gets an empty
+list. Read a role's `display_name` with the Get RBAC Role endpoint, which needs its
+own scopes.
+
+An entry's `permission` is `unknown` when this endpoint did not determine that role's
+access, because the role holds more permissions than this endpoint reads or was no
+longer found when its permissions were read. Do not read `unknown` as `blocked`. Read
+the page again, and if the value persists, list that role's permissions with the List
+RBAC Role Permissions endpoint, which needs one of its own scopes, such as
+`read:org_audit`.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--connector-id: string` (path parameter)
+
+  ID of the Connector (prefixed `mcpsrv_`).
+
+- `--limit: optional number` (query parameter)
+
+  Page size; default 20, max 100.
+
+  minimum: 1, maximum: 100
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--page: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `BetaConnectorRbacRoleListResponse: object`
+
+  - `data: array of BetaConnectorRBACRole`
+
+    - `type: "connector_rbac_role"`
+
+      Object type. Always `connector_rbac_role`.
+
+    - `connector_id: string`
+
+      Tagged ID of the connector (`mcpsrv_` prefix).
+
+    - `granted_via: "all_connectors" or "connector"`
+
+      null when `permission` is `blocked` or `unknown`; otherwise `connector` when a tool-access grant of the role is on this connector or one of its tools, and `all_connectors` when only the role's grant on all connectors grants it. It says where a grant exists, not which grant set the level.
+
+      - `"all_connectors"`
+
+      - `"connector"`
+
+    - `permission: "allow" or "ask" or "blocked" or 2 more`
+
+      `allow` (members need not approve each tool call), `ask` (members approve tool calls), `blocked` (the role does not grant the connector), `custom` (the role grants some of the connector's tools individually) or `unknown` (this endpoint did not read the role's grants, because the role holds more permissions than this endpoint reads or was no longer found when its grants were read; list them with the List RBAC Role Permissions endpoint).
+
+      - `"allow"`
+
+      - `"ask"`
+
+      - `"blocked"`
+
+      - `"custom"`
+
+      - `"unknown"`
+
+    - `rbac_role_id: string`
+
+      Tagged ID of the RBAC Role (`rbac_role_` prefix), as the RBAC Roles endpoints list it.
+
+  - `next_page: string`
+
+    Token to provide in as `page` in the subsequent request to retrieve the next page of data.
+
+#### Example
+
+```bash
+ant beta:organization:connectors:rbac-roles list \
+  --connector-id connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "connector_id": "connector_id",
+      "granted_via": "all_connectors",
+      "permission": "allow",
+      "rbac_role_id": "rbac_role_id",
+      "type": "connector_rbac_role"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+## Beta › Organization › Connector Requests
+
+### List Connector Requests
+
+`$ ant beta:organization:connector-requests list`
+
+**GET** `/v1/organizations/connector_requests`
+
+List the organization's Connector Requests, the most recently requested first.
+
+A Connector Request gathers the requests that the organization's members make, in
+claude.ai's connector directory, for one connector. There is one per directory connector
+that a current member has asked for, identified by `directory_connector.id`, with no ID
+of its own. Its `status` is `pending` while any member is waiting for a decision, and
+otherwise reports the most recent decision, made through this API or by an owner in
+claude.ai. When a member asks again after a decision, the same Connector Request
+returns to `pending`. Only current members' requests count: when a member leaves,
+their requests stop counting, and a Connector Request with no requester left is no
+longer returned.
+
+Filters combine, and apply again on every page, so a Connector Request decided while
+you page through `status[]=pending` drops out of later pages, and one asked for again
+while you page can appear twice or be skipped. A recent decision or block change,
+made through this API or in claude.ai, may not show in reads right away.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--actor-id: optional array of string` (query parameter)
+
+  Only the Connector Requests these members asked for (user IDs, prefixed `user_`); at most 100.
+
+- `--directory-connector-id: optional array of string` (query parameter)
+
+  Only the Connector Requests for these directory connectors (prefixed `mcpd_`); at most 100.
+
+- `--limit: optional number` (query parameter)
+
+  Page size; default 20, max 100.
+
+  minimum: 1, maximum: 100
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--page: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `--status: optional array of BetaConnectorRequestStatus` (query parameter)
+
+  Only Connector Requests with these statuses. Omit for all.
+
+  - `"approved"`
+
+  - `"denied"`
+
+  - `"pending"`
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `BetaConnectorRequestListResponse: object`
+
+  - `data: array of BetaConnectorRequest`
+
+    - `type: "connector_request"`
+
+      Object type. Always `connector_request`.
+
+    - `blocked: boolean`
+
+      Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+    - `connector_id: string`
+
+      ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+    - `created_at: string`
+
+      RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+      format: date-time
+
+    - `directory_connector: object`
+
+      The directory connector the members asked for.
+
+      - `type: "directory_connector"`
+
+        Object type. Always `directory_connector`.
+
+      - `id: string`
+
+        Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+      - `description: string`
+
+        The listing's one-line description; null when the listing gives none, or once delisted.
+
+      - `directory_url: string`
+
+        The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+      - `name: string`
+
+        The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+      - `url: string`
+
+        The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+    - `latest_requested_at: string`
+
+      RFC 3339 datetime string: when a member most recently asked.
+
+      format: date-time
+
+    - `resolution_id: string`
+
+      Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+    - `resolved_at: string`
+
+      RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+      format: date-time
+
+    - `resolved_by: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+      Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+      - `beta_connector_user_actor: object`
+
+        A member of the organization, by identity only: their user ID, name and
+        email address.
+
+        - `type: "user_actor"`
+
+          Actor type. Always `user_actor`.
+
+        - `email_address: string`
+
+          The member's email address; null if the account was deleted.
+
+        - `name: string`
+
+          The member's full name; null if not set or the account was deleted.
+
+        - `user_id: string`
+
+          Tagged ID of the user (`user_` prefix).
+
+      - `beta_connector_api_actor: object`
+
+        The Admin API key that acted, identified by its ID.
+
+        - `type: "api_actor"`
+
+          Actor type. Always `api_actor`.
+
+        - `api_key_id: string`
+
+          Tagged ID of the API key (`apikey_` prefix).
+
+    - `status: "approved" or "denied" or "pending"`
+
+      `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+      - `"approved"`
+
+      - `"denied"`
+
+      - `"pending"`
+
+  - `next_page: string`
+
+    Token to provide in as `page` in the subsequent request to retrieve the next page of data.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `too_many_connector_requests` (HTTP status 400)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+#### Example
+
+```bash
+ant beta:organization:connector-requests list
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "blocked": true,
+      "connector_id": "connector_id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "directory_connector": {
+        "id": "id",
+        "description": "description",
+        "directory_url": "directory_url",
+        "name": "name",
+        "type": "directory_connector",
+        "url": "url"
+      },
+      "latest_requested_at": "2019-12-27T18:11:19.117Z",
+      "resolution_id": "resolution_id",
+      "resolved_at": "2019-12-27T18:11:19.117Z",
+      "resolved_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "status": "approved",
+      "type": "connector_request"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Connector Request
+
+`$ ant beta:organization:connector-requests retrieve`
+
+**GET** `/v1/organizations/connector_requests/{directory_connector_id}`
+
+Retrieve the organization's Connector Request for one directory connector.
+
+Returns `404` when no current member of the organization has asked for the connector.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--directory-connector-id: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_connector_request: object`
+
+  The requests the organization's current members made for one directory connector,
+  gathered into one object. It has no ID of its own and is addressed by
+  `directory_connector.id`.
+
+  - `type: "connector_request"`
+
+    Object type. Always `connector_request`.
+
+  - `blocked: boolean`
+
+    Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+  - `connector_id: string`
+
+    ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+  - `created_at: string`
+
+    RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+    format: date-time
+
+  - `directory_connector: object`
+
+    The directory connector the members asked for.
+
+    - `type: "directory_connector"`
+
+      Object type. Always `directory_connector`.
+
+    - `id: string`
+
+      Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+    - `description: string`
+
+      The listing's one-line description; null when the listing gives none, or once delisted.
+
+    - `directory_url: string`
+
+      The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+    - `name: string`
+
+      The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+    - `url: string`
+
+      The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+  - `latest_requested_at: string`
+
+    RFC 3339 datetime string: when a member most recently asked.
+
+    format: date-time
+
+  - `resolution_id: string`
+
+    Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+  - `resolved_at: string`
+
+    RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+    format: date-time
+
+  - `resolved_by: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+    Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+    - `beta_connector_user_actor: object`
+
+      A member of the organization, by identity only: their user ID, name and
+      email address.
+
+      - `type: "user_actor"`
+
+        Actor type. Always `user_actor`.
+
+      - `email_address: string`
+
+        The member's email address; null if the account was deleted.
+
+      - `name: string`
+
+        The member's full name; null if not set or the account was deleted.
+
+      - `user_id: string`
+
+        Tagged ID of the user (`user_` prefix).
+
+    - `beta_connector_api_actor: object`
+
+      The Admin API key that acted, identified by its ID.
+
+      - `type: "api_actor"`
+
+        Actor type. Always `api_actor`.
+
+      - `api_key_id: string`
+
+        Tagged ID of the API key (`apikey_` prefix).
+
+  - `status: "approved" or "denied" or "pending"`
+
+    `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+    - `"approved"`
+
+    - `"denied"`
+
+    - `"pending"`
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `too_many_connector_requests` (HTTP status 400)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+#### Example
+
+```bash
+ant beta:organization:connector-requests retrieve \
+  --directory-connector-id directory_connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "blocked": true,
+  "connector_id": "connector_id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "latest_requested_at": "2019-12-27T18:11:19.117Z",
+  "resolution_id": "resolution_id",
+  "resolved_at": "2019-12-27T18:11:19.117Z",
+  "resolved_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "status": "approved",
+  "type": "connector_request"
+}
+```
+
+### Approve Connector Request
+
+`$ ant beta:organization:connector-requests approve`
+
+**POST** `/v1/organizations/connector_requests/{directory_connector_id}/approve`
+
+Approve the organization's Connector Request for one directory connector: enable the
+connector for the organization and approve every member waiting on it.
+
+The connector is enabled exactly as when an owner enables it in claude.ai with no
+options: under the listing's name and URL, without managed sign-in, and with no RBAC
+Role assignment, so members whose role grants all connectors can use it at once. Every
+waiting member is approved, with this key as `resolved_by` and one new `resolution_id`,
+any Connector Request Block on the connector is removed, and the returned Connector
+Request's `connector_id` is the enabled Connector's ID. If the organization already has
+a Connector for the listing, nothing is created and the members are approved against it.
+
+The call is accepted while the Connector Request is `pending` or `approved`. While it is
+`approved` and the organization still has the Connector, the call enables nothing and
+only removes any block. While it is `denied`, the call returns a `400` with error code
+`connector_request_denied`, because enabling a connector with nobody waiting would
+leave the status `denied`. Enable the connector in claude.ai's settings instead, or
+remove any Connector Request Block and approve after a member asks again.
+
+Some connectors cannot be enabled through this API while the organization has no
+Connector for the listing, and return a `400`: one that needs input at enable time that
+only claude.ai's settings can take (`connector_requires_setup`, whose `details.setup`
+says which input), one the organization enabled earlier and has since removed
+(`connector_previously_removed`), any connector while the organization must accept
+legal terms each time it enables one (`legal_attestation_required`), and one that
+cannot be enabled in claude.ai either (`connector_unavailable`). In the first three
+cases an owner can enable the connector in claude.ai, which approves this request; in
+the last, deny the request so that the members waiting on it are answered. Approvals
+that enable a connector are also rate limited for each organization, beyond the Admin
+API's request limits, and a `429` means nothing changed.
+
+Approving is done in steps that each take effect on their own. A `503` means the call
+may have stopped part of the way: a Connector it enabled stays enabled, members it
+approved stay approved, and repeating the call finishes it. A `503` with error code
+`block_not_removed` means that everything but removing the block was done. Repeat the
+call, or delete the Connector Request Block, to finish.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--directory-connector-id: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_connector_request: object`
+
+  The requests the organization's current members made for one directory connector,
+  gathered into one object. It has no ID of its own and is addressed by
+  `directory_connector.id`.
+
+  - `type: "connector_request"`
+
+    Object type. Always `connector_request`.
+
+  - `blocked: boolean`
+
+    Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+  - `connector_id: string`
+
+    ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+  - `created_at: string`
+
+    RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+    format: date-time
+
+  - `directory_connector: object`
+
+    The directory connector the members asked for.
+
+    - `type: "directory_connector"`
+
+      Object type. Always `directory_connector`.
+
+    - `id: string`
+
+      Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+    - `description: string`
+
+      The listing's one-line description; null when the listing gives none, or once delisted.
+
+    - `directory_url: string`
+
+      The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+    - `name: string`
+
+      The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+    - `url: string`
+
+      The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+  - `latest_requested_at: string`
+
+    RFC 3339 datetime string: when a member most recently asked.
+
+    format: date-time
+
+  - `resolution_id: string`
+
+    Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+  - `resolved_at: string`
+
+    RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+    format: date-time
+
+  - `resolved_by: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+    Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+    - `beta_connector_user_actor: object`
+
+      A member of the organization, by identity only: their user ID, name and
+      email address.
+
+      - `type: "user_actor"`
+
+        Actor type. Always `user_actor`.
+
+      - `email_address: string`
+
+        The member's email address; null if the account was deleted.
+
+      - `name: string`
+
+        The member's full name; null if not set or the account was deleted.
+
+      - `user_id: string`
+
+        Tagged ID of the user (`user_` prefix).
+
+    - `beta_connector_api_actor: object`
+
+      The Admin API key that acted, identified by its ID.
+
+      - `type: "api_actor"`
+
+        Actor type. Always `api_actor`.
+
+      - `api_key_id: string`
+
+        Tagged ID of the API key (`apikey_` prefix).
+
+  - `status: "approved" or "denied" or "pending"`
+
+    `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+    - `"approved"`
+
+    - `"denied"`
+
+    - `"pending"`
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `cmek_key_disabled` (HTTP status 400)
+
+  The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+- `connector_previously_removed` (HTTP status 400)
+
+  The organization enabled this connector earlier and has since removed it, and only an owner in claude.ai can enable it again, which approves the Connector Request.
+
+- `connector_request_denied` (HTTP status 400)
+
+  The Connector Request was denied and no member is waiting on it, so it cannot be approved. Enable the connector in claude.ai's settings, or remove any Connector Request Block and approve after a member asks again.
+
+- `connector_requires_setup` (HTTP status 400)
+
+  Enabling the connector needs input that only claude.ai's settings can take, so it cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
+
+- `connector_unavailable` (HTTP status 400)
+
+  The connector cannot be enabled for the organization, through this API or in claude.ai: for example, the connector directory no longer lists it or does not offer it to the organization. Deny the Connector Request so that the members waiting on it are answered.
+
+- `legal_attestation_required` (HTTP status 400)
+
+  The organization must accept legal terms each time it enables a connector, which only a signed-in owner can do, so the connector cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
+
+- `too_many_connector_requests` (HTTP status 400)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `block_not_removed` (HTTP status 503)
+
+  The connector was enabled and the Connector Request approved, but its Connector Request Block could not be removed. Repeat the request, or delete the block, to finish.
+
+#### Example
+
+```bash
+ant beta:organization:connector-requests approve \
+  --directory-connector-id directory_connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "blocked": true,
+  "connector_id": "connector_id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "latest_requested_at": "2019-12-27T18:11:19.117Z",
+  "resolution_id": "resolution_id",
+  "resolved_at": "2019-12-27T18:11:19.117Z",
+  "resolved_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "status": "approved",
+  "type": "connector_request"
+}
+```
+
+### Deny Connector Request
+
+`$ ant beta:organization:connector-requests deny`
+
+**POST** `/v1/organizations/connector_requests/{directory_connector_id}/deny`
+
+Deny the organization's Connector Request for one directory connector: every member
+waiting on it is denied, and with `block` the connector is also blocked, so that
+members can no longer ask for it.
+
+The denial uses this key as `resolved_by` and one new `resolution_id`. Members are not
+emailed, and claude.ai shows them the outcome. The call is also accepted as a retry
+while the Connector Request is `denied`, and then sets the block if `block` is true
+and no block is set yet. While the Connector Request is `approved`, the call returns a `400`
+with error code `connector_request_approved`. Set a Connector Request Block instead if
+members should not be able to ask for the connector again.
+
+Denying is done in steps that each take effect on their own. A `503` means the call may
+have stopped part of the way: members it denied stay denied, and repeating the call
+finishes it. A `503` with error code `block_not_recorded` means that the members were
+denied but the block was not recorded. Repeat the call to finish.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--directory-connector-id: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `--block: optional boolean`
+
+  Also set a Connector Request Block on the connector, so that members can no longer ask for it. Defaults to `false`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_connector_request: object`
+
+  The requests the organization's current members made for one directory connector,
+  gathered into one object. It has no ID of its own and is addressed by
+  `directory_connector.id`.
+
+  - `type: "connector_request"`
+
+    Object type. Always `connector_request`.
+
+  - `blocked: boolean`
+
+    Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+  - `connector_id: string`
+
+    ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+  - `created_at: string`
+
+    RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+    format: date-time
+
+  - `directory_connector: object`
+
+    The directory connector the members asked for.
+
+    - `type: "directory_connector"`
+
+      Object type. Always `directory_connector`.
+
+    - `id: string`
+
+      Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+    - `description: string`
+
+      The listing's one-line description; null when the listing gives none, or once delisted.
+
+    - `directory_url: string`
+
+      The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+    - `name: string`
+
+      The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+    - `url: string`
+
+      The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+  - `latest_requested_at: string`
+
+    RFC 3339 datetime string: when a member most recently asked.
+
+    format: date-time
+
+  - `resolution_id: string`
+
+    Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+  - `resolved_at: string`
+
+    RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+    format: date-time
+
+  - `resolved_by: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+    Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+    - `beta_connector_user_actor: object`
+
+      A member of the organization, by identity only: their user ID, name and
+      email address.
+
+      - `type: "user_actor"`
+
+        Actor type. Always `user_actor`.
+
+      - `email_address: string`
+
+        The member's email address; null if the account was deleted.
+
+      - `name: string`
+
+        The member's full name; null if not set or the account was deleted.
+
+      - `user_id: string`
+
+        Tagged ID of the user (`user_` prefix).
+
+    - `beta_connector_api_actor: object`
+
+      The Admin API key that acted, identified by its ID.
+
+      - `type: "api_actor"`
+
+        Actor type. Always `api_actor`.
+
+      - `api_key_id: string`
+
+        Tagged ID of the API key (`apikey_` prefix).
+
+  - `status: "approved" or "denied" or "pending"`
+
+    `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+    - `"approved"`
+
+    - `"denied"`
+
+    - `"pending"`
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `connector_request_approved` (HTTP status 400)
+
+  The Connector Request is already approved and no member is waiting on it, so it cannot be denied. Set a Connector Request Block if members should not be able to ask for the connector again.
+
+- `too_many_connector_requests` (HTTP status 400)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `block_not_recorded` (HTTP status 503)
+
+  The members waiting on the connector were denied, but the Connector Request Block could not be recorded. Repeat the request to finish.
+
+#### Example
+
+```bash
+ant beta:organization:connector-requests deny \
+  --directory-connector-id directory_connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "blocked": true,
+  "connector_id": "connector_id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "latest_requested_at": "2019-12-27T18:11:19.117Z",
+  "resolution_id": "resolution_id",
+  "resolved_at": "2019-12-27T18:11:19.117Z",
+  "resolved_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "status": "approved",
+  "type": "connector_request"
+}
+```
+
+## Beta › Organization › Connector Requests › Requesters
+
+### List Connector Request Requesters
+
+`$ ant beta:organization:connector-requests:requesters list`
+
+**GET** `/v1/organizations/connector_requests/{directory_connector_id}/requesters`
+
+List the members who asked for one directory connector, one entry per request, newest
+first.
+
+A member who asked again after a decision has one entry per request, and only current
+members' requests are listed. The entries that one decision answered share its
+`resolution_id`, so filter by `resolution_ids[]` to list the members one decision
+answered. Returns `404` when no current member of the organization has asked for the
+connector.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--directory-connector-id: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `--actor-id: optional array of string` (query parameter)
+
+  Only these members' requests (user IDs, prefixed `user_`); at most 100.
+
+- `--limit: optional number` (query parameter)
+
+  Page size; default 20, max 100.
+
+  minimum: 1, maximum: 100
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--page: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `--resolution-id: optional array of string` (query parameter)
+
+  Only the requests these decisions answered (`resolution_id` values, prefixed `rsln_`); at most 100.
+
+- `--status: optional array of BetaConnectorRequestStatus` (query parameter)
+
+  Only requests with these statuses. Omit for all.
+
+  - `"approved"`
+
+  - `"denied"`
+
+  - `"pending"`
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `BetaConnectorRequestRequesterListResponse: object`
+
+  - `data: array of BetaConnectorRequestRequester`
+
+    - `type: "connector_request_requester"`
+
+      Object type. Always `connector_request_requester`.
+
+    - `actor: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+      The member who asked, as a `user_actor`.
+
+      - `beta_connector_user_actor: object`
+
+        A member of the organization, by identity only: their user ID, name and
+        email address.
+
+        - `type: "user_actor"`
+
+          Actor type. Always `user_actor`.
+
+        - `email_address: string`
+
+          The member's email address; null if the account was deleted.
+
+        - `name: string`
+
+          The member's full name; null if not set or the account was deleted.
+
+        - `user_id: string`
+
+          Tagged ID of the user (`user_` prefix).
+
+      - `beta_connector_api_actor: object`
+
+        The Admin API key that acted, identified by its ID.
+
+        - `type: "api_actor"`
+
+          Actor type. Always `api_actor`.
+
+        - `api_key_id: string`
+
+          Tagged ID of the API key (`apikey_` prefix).
+
+    - `created_at: string`
+
+      RFC 3339 datetime string: when the member asked.
+
+      format: date-time
+
+    - `directory_connector_id: string`
+
+      The Connector Request this entry belongs to: the directory connector's ID (prefixed `mcpd_`).
+
+    - `resolution_id: string`
+
+      Identifies the decision that answered this request (prefixed `rsln_`), as on a Connector Request's `resolution_id`, and null in the same cases.
+
+    - `resolved_at: string`
+
+      RFC 3339 datetime string: when this request was decided; null while `pending`.
+
+      format: date-time
+
+    - `resolved_by: BetaConnectorUserActor or BetaConnectorAPIActor`
+
+      Who decided this request, as on a Connector Request's `resolved_by`, and null in the same cases.
+
+      - `beta_connector_user_actor: object`
+
+        A member of the organization, by identity only: their user ID, name and
+        email address.
+
+      - `beta_connector_api_actor: object`
+
+        The Admin API key that acted, identified by its ID.
+
+    - `status: "approved" or "denied" or "pending"`
+
+      `pending` until this request is decided, then `approved` or `denied`.
+
+      - `"approved"`
+
+      - `"denied"`
+
+      - `"pending"`
+
+  - `next_page: string`
+
+    Token to provide in as `page` in the subsequent request to retrieve the next page of data.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `too_many_connector_requests` (HTTP status 400)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+#### Example
+
+```bash
+ant beta:organization:connector-requests:requesters list \
+  --directory-connector-id directory_connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "actor": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "directory_connector_id": "directory_connector_id",
+      "resolution_id": "resolution_id",
+      "resolved_at": "2019-12-27T18:11:19.117Z",
+      "resolved_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "status": "approved",
+      "type": "connector_request_requester"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+## Beta › Organization › Connector Request Blocks
+
+### List Connector Request Blocks
+
+`$ ant beta:organization:connector-request-blocks list`
+
+**GET** `/v1/organizations/connector_request_blocks`
+
+List the organization's Connector Request Blocks, the most recently set first.
+
+A Connector Request Block stops the organization's members from asking for one directory
+connector in claude.ai. It is identified by `directory_connector.id` and has no ID of
+its own. A block is set with the Set Connector Request Block endpoint, by denying a
+Connector Request with `block`, or by an owner who declines the connector with a block
+in claude.ai, and it does not expire. It is removed with the Delete Connector Request
+Block endpoint, by approving the connector's Connector Request, or when an owner enables
+the connector in claude.ai. A block can exist for a connector that nobody asked for,
+and is independent of a Connector Request's `status`.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--limit: optional number` (query parameter)
+
+  Page size; default 20, max 1000.
+
+  minimum: 1, maximum: 1000
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--page: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `BetaConnectorRequestBlockListResponse: object`
+
+  - `data: array of BetaConnectorRequestBlock`
+
+    - `type: "connector_request_block"`
+
+      Object type. Always `connector_request_block`.
+
+    - `created_at: string`
+
+      RFC 3339 datetime string: when the block was last set. Setting a block through this API when one is already present does not change it, and an owner who declines the connector with a block again in claude.ai moves it.
+
+      format: date-time
+
+    - `directory_connector: object`
+
+      The blocked directory connector. When the connector directory does not show the listing to the organization, only `id` is set.
+
+      - `type: "directory_connector"`
+
+        Object type. Always `directory_connector`.
+
+      - `id: string`
+
+        Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+      - `description: string`
+
+        The listing's one-line description; null when the listing gives none, or once delisted.
+
+      - `directory_url: string`
+
+        The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+      - `name: string`
+
+        The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+      - `url: string`
+
+        The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+  - `next_page: string`
+
+    Token to provide in as `page` in the subsequent request to retrieve the next page of data.
+
+#### Example
+
+```bash
+ant beta:organization:connector-request-blocks list
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "directory_connector": {
+        "id": "id",
+        "description": "description",
+        "directory_url": "directory_url",
+        "name": "name",
+        "type": "directory_connector",
+        "url": "url"
+      },
+      "type": "connector_request_block"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Connector Request Block
+
+`$ ant beta:organization:connector-request-blocks retrieve`
+
+**GET** `/v1/organizations/connector_request_blocks/{directory_connector_id}`
+
+Retrieve the organization's Connector Request Block for one directory connector.
+
+Returns `404` when the connector is not blocked.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--directory-connector-id: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `--organization-id: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_connector_request_block: object`
+
+  Stops the organization's members from asking for one directory connector. It has
+  no ID of its own and is addressed by `directory_connector.id`.
+
+  - `type: "connector_request_block"`
+
+    Object type. Always `connector_request_block`.
+
+  - `created_at: string`
+
+    RFC 3339 datetime string: when the block was last set. Setting a block through this API when one is already present does not change it, and an owner who declines the connector with a block again in claude.ai moves it.
+
+    format: date-time
+
+  - `directory_connector: object`
+
+    The blocked directory connector. When the connector directory does not show the listing to the organization, only `id` is set.
+
+    - `type: "directory_connector"`
+
+      Object type. Always `directory_connector`.
+
+    - `id: string`
+
+      Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+    - `description: string`
+
+      The listing's one-line description; null when the listing gives none, or once delisted.
+
+    - `directory_url: string`
+
+      The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+    - `name: string`
+
+      The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+    - `url: string`
+
+      The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+#### Example
+
+```bash
+ant beta:organization:connector-request-blocks retrieve \
+  --directory-connector-id directory_connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "type": "connector_request_block"
+}
+```
+
+### Set Connector Request Block
+
+`$ ant beta:organization:connector-request-blocks set`
+
+**POST** `/v1/organizations/connector_request_blocks/{directory_connector_id}`
+
+Block one directory connector for the organization, whether or not any member asked
+for it.
+
+Members can no longer ask for the connector, and every member waiting on it is denied,
+as the Deny Connector Request endpoint does. The block is set whatever the Connector
+Request's `status`. A block that is already present is left as it is and returned. Only
+a connector that the connector directory lists and shows to the organization can be
+blocked with this endpoint, and any other returns `404`. To block one that it no longer
+shows, deny its Connector Request with `block`. A block on a connector that the
+organization has enabled takes effect once the connector is removed.
+
+Setting a block is done in steps that each take effect on their own. A `503` means the
+call may have stopped part of the way: members it denied stay denied, no block was
+recorded, and repeating the call finishes it. A `503` with error code
+`block_not_recorded` means that every waiting member was denied but the block was not
+recorded. Repeat the call to finish. If the directory has stopped showing the
+connector meanwhile, the repeat returns `404`, and denying its Connector Request with
+`block` sets the block instead.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--directory-connector-id: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_connector_request_block: object`
+
+  Stops the organization's members from asking for one directory connector. It has
+  no ID of its own and is addressed by `directory_connector.id`.
+
+  - `type: "connector_request_block"`
+
+    Object type. Always `connector_request_block`.
+
+  - `created_at: string`
+
+    RFC 3339 datetime string: when the block was last set. Setting a block through this API when one is already present does not change it, and an owner who declines the connector with a block again in claude.ai moves it.
+
+    format: date-time
+
+  - `directory_connector: object`
+
+    The blocked directory connector. When the connector directory does not show the listing to the organization, only `id` is set.
+
+    - `type: "directory_connector"`
+
+      Object type. Always `directory_connector`.
+
+    - `id: string`
+
+      Tagged ID of the directory listing (`mcpd_` prefix). The same for every organization; distinct from the `mcpsrv_` ID an organization's enabled connector has.
+
+    - `description: string`
+
+      The listing's one-line description; null when the listing gives none, or once delisted.
+
+    - `directory_url: string`
+
+      The listing's page in the connector directory on claude.ai; null when the listing has no page yet, or once delisted.
+
+    - `name: string`
+
+      The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null.
+
+    - `url: string`
+
+      The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `block_not_recorded` (HTTP status 503)
+
+  The members waiting on the connector were denied, but the Connector Request Block could not be recorded. Repeat the request to finish.
+
+#### Example
+
+```bash
+ant beta:organization:connector-request-blocks set \
+  --directory-connector-id directory_connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "type": "connector_request_block"
+}
+```
+
+### Delete Connector Request Block
+
+`$ ant beta:organization:connector-request-blocks delete`
+
+**DELETE** `/v1/organizations/connector_request_blocks/{directory_connector_id}`
+
+Remove the organization's Connector Request Block for one directory connector, so that
+members can ask for the connector again.
+
+Nothing else changes: members waiting on the connector keep waiting, and the connector
+is not enabled. Returns `404` when the connector is not blocked, including when its
+block was already removed.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `--directory-connector-id: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_deleted_connector_request_block: object`
+
+  - `type: "connector_request_block_deleted"`
+
+    Object type. Always `connector_request_block_deleted`.
+
+  - `directory_connector_id: string`
+
+    The directory connector whose block was removed (prefixed `mcpd_`).
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```bash
+ant beta:organization:connector-request-blocks delete \
+  --directory-connector-id directory_connector_id
+```
+
+##### Response (200)
+
+```json
+{
+  "directory_connector_id": "directory_connector_id",
+  "type": "connector_request_block_deleted"
 }
 ```
 
@@ -131258,6 +136344,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -131644,6 +136732,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -132028,6 +137118,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -132396,7 +137488,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   The new workspace scope, in the same form as on create. The field can't be `null`.
 
-  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again.
+  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces.
 
   - `beta_telemetry_destination_workspaces_all_params: object`
 
@@ -132535,6 +137627,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -132910,6 +138004,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -133097,6 +138193,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -133319,6 +138417,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -133543,6 +138643,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -133755,6 +138857,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -133987,6 +139091,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -134267,6 +139373,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -134541,6 +139649,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -134836,6 +139946,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -135090,6 +140202,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -135295,6 +140409,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -135491,6 +140607,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -135739,6 +140857,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -136002,6 +141122,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -136244,6 +141366,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -136510,6 +141634,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -136792,6 +141918,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -137003,6 +142131,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -137219,6 +142349,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -137534,6 +142666,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -138027,6 +143161,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -138499,6 +143635,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -139032,6 +144170,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -139503,6 +144643,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -139732,6 +144874,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -140207,6 +145351,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -140743,6 +145889,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -141225,6 +146373,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -141368,7 +146518,7 @@ ant beta:organization:claude-tag:bundles list
 
 **GET** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
 
 #### Parameters
 
@@ -141474,6 +146624,8 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -141526,7 +146678,7 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 
 - `beta_claude_tag_bundle: object`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
 
   - `type: "bundle"`
 
@@ -141717,6 +146869,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -141769,7 +146923,7 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
 - `beta_claude_tag_bundle: object`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
 
   - `type: "bundle"`
 
@@ -141809,11 +146963,11 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `bundle_attachment_not_supported` (HTTP status 400)
 
-  The Bundle has an attachment this API does not support editing, so its instructions can be changed only in claude.ai.
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
 
 - `bundle_on_call` (HTTP status 400)
 
-  This Bundle's instructions are managed in claude.ai and can't be changed through the API.
+  This Bundle is managed in claude.ai and can't be changed through the API.
 
 - `api_key_scope_missing` (HTTP status 403)
 
@@ -141853,6 +147007,968 @@ ant beta:organization:claude-tag:bundles update \
   "instructions": "instructions",
   "type": "bundle",
   "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Plugins
+
+### Get Bundle Plugins
+
+`$ ant beta:organization:claude-tag:bundles:plugins retrieve`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+
+Get the identifiers of the Plugins a Bundle holds.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_claude_tag_bundle_plugins: object`
+
+  The Plugins a Bundle holds, which load in the sessions that can use the Bundle.
+
+  - `type: "bundle_plugins"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `plugin_ids: array of string`
+
+    The Plugins' identifiers, in the order the Bundle holds them. Each starts with `plugin_`, except that an entry added in claude.ai can have another form. Empty when it holds none.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:plugins retrieve \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "plugin_ids": [
+    "plugin_01JyHfbRkZvD1gW7oTqXc3Ne"
+  ],
+  "type": "bundle_plugins"
+}
+```
+
+### Update Bundle Plugins
+
+`$ ant beta:organization:claude-tag:bundles:plugins update`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+
+Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null or an empty list clears it, and leaving it out changes nothing. Each Plugin the update adds must be available to the organization; one the Bundle already holds can always be kept. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--plugin-id: optional array of string`
+
+  The Plugins the Bundle is to hold, which replace the whole list. Each one the update adds is an identifier starting with `plugin_`, and entries the Bundle already holds can be sent back as they are. At most 200 distinct entries when the update adds one. Null or an empty list clears it.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_claude_tag_bundle_plugins: object`
+
+  The Plugins a Bundle holds, which load in the sessions that can use the Bundle.
+
+  - `type: "bundle_plugins"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `plugin_ids: array of string`
+
+    The Plugins' identifiers, in the order the Bundle holds them. Each starts with `plugin_`, except that an entry added in claude.ai can have another form. Empty when it holds none.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `plugin_limit_exceeded` (HTTP status 400)
+
+  The update adds an entry, and the list would hold more distinct entries than the limit.
+
+- `plugin_not_available` (HTTP status 400)
+
+  The update adds a Plugin that is not available to the organization.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
+
+- `slack_channel_set_up_settings_conflict` (HTTP status 409)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:plugins update \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "plugin_ids": [
+    "plugin_01JyHfbRkZvD1gW7oTqXc3Ne"
+  ],
+  "type": "bundle_plugins"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Repositories
+
+### Get Bundle Repositories
+
+`$ ant beta:organization:claude-tag:bundles:repositories retrieve`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+
+Get the GitHub repositories a Bundle grants Claude read and write access to, by their current names. Read-only access, access to a personal account's repositories, and access that Claude's GitHub App cannot use now are not returned.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_claude_tag_bundle_repositories: object`
+
+  The GitHub repositories a Bundle grants Claude read and write access to.
+
+  - `type: "bundle_repositories"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `repositories: array of string`
+
+    Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:repositories retrieve \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "repositories": [
+    "acme/api",
+    "acme-labs/*"
+  ],
+  "type": "bundle_repositories"
+}
+```
+
+### Update Bundle Repositories
+
+`$ ant beta:organization:claude-tag:bundles:repositories update`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+
+Replace the GitHub repositories a Bundle grants Claude read and write access to. `repositories` left out changes nothing, and null or an empty list clears them. An entry the Bundle does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding `owner/*` removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--repository: optional array of string`
+
+  The whole list, in the forms a read returns. Order and letter case are ignored. At most 1,000 distinct entries when the update adds one. Null or an empty list clears it.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+  - `"message-batches-2024-09-24"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"prompt-caching-2024-07-31"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"pdfs-2024-09-25"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-counting-2024-11-01"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"token-efficient-tools-2025-02-19"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"files-api-2025-04-14"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+
+  - `"extended-cache-ttl-2025-04-11"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"skills-2025-10-02"`
+
+    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+
+  - `"cache-diagnosis-2026-04-07"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+  - `"ce-user-management-2026-07-13"`
+
+    **Deprecated**: This value is no longer needed. Remove it from your requests.
+
+#### Returns
+
+- `beta_claude_tag_bundle_repositories: object`
+
+  The GitHub repositories a Bundle grants Claude read and write access to.
+
+  - `type: "bundle_repositories"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `repositories: array of string`
+
+    Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `repository_limit_exceeded` (HTTP status 400)
+
+  The update adds an entry, and the request or the Bundle would hold more than the limit.
+
+- `repository_not_available` (HTTP status 400)
+
+  An added entry names nothing available to the organization.
+
+- `repository_read_only` (HTTP status 400)
+
+  An added entry would raise read-only access that the Bundle grants. Read-only access is changed in claude.ai.
+
+- `repository_renamed` (HTTP status 400)
+
+  An added entry is a former name of a repository that is available to the organization.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
+
+- `slack_channel_set_up_settings_conflict` (HTTP status 409)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:repositories update \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "repositories": [
+    "acme/api",
+    "acme-labs/*"
+  ],
+  "type": "bundle_repositories"
 }
 ```
 
@@ -141979,6 +148095,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -142263,6 +148381,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -142514,6 +148634,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -142764,6 +148886,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

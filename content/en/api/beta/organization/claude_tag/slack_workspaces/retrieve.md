@@ -129,6 +129,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`

@@ -295,6 +295,8 @@ Create a Credential
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -675,6 +677,8 @@ List Credentials
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -1046,6 +1050,8 @@ Retrieve a Credential
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -1553,6 +1559,8 @@ Update a Credential
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -1919,6 +1927,8 @@ Delete a Credential
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -2128,6 +2138,8 @@ Archive a Credential
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -2494,6 +2506,8 @@ Validate an MCP OAuth Credential
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 

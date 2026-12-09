@@ -117,6 +117,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -3834,11 +3836,9 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `Optional<BetaJsonOutputFormat> outputFormat`
 
-    **Deprecated**
+    **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-    Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=java)
-
-    A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+    A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=java)
 
 ## Returns
 
@@ -3892,6 +3892,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `DocumentTextLimitExceededException` (HTTP status 400, error code `document_text_limit_exceeded`)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -3907,6 +3915,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `RequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJsonValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 

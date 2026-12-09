@@ -121,6 +121,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -4114,11 +4116,9 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
 - `output_format: optional BetaJSONOutputFormat or null`
 
-  **Deprecated**
+  **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-  Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=http)
-
-  A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+  A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=http)
 
 ## Returns
 
@@ -4174,6 +4174,14 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `document_text_limit_exceeded` (HTTP status 400)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `media_processing_failed` (HTTP status 400)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `organization_on_hold` (HTTP status 400)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -4189,6 +4197,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `request_body_encoding_unsupported` (HTTP status 400)
 
   The request's `Content-Encoding` is not supported.
+
+- `request_json_values_limit_exceeded` (HTTP status 400)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `tool_name_conflict` (HTTP status 400)
 
@@ -4239,8 +4251,14 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
               "input_schema": {
                 "type": "object",
                 "properties": {
-                  "location": "bar",
-                  "unit": "bar"
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "location"

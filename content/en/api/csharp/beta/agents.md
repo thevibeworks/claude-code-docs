@@ -949,6 +949,8 @@ Create Agent
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -2008,6 +2010,8 @@ List Agents
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -3047,6 +3051,8 @@ Get Agent
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -4918,6 +4924,8 @@ Update Agent
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -5947,6 +5955,8 @@ Archive Agent
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -13291,6 +13301,8 @@ List Agent Versions
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 

@@ -123,6 +123,8 @@ List Session Thread Events
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1318,6 +1320,186 @@ List Session Thread Events
         - `retry_status: RetryStatus`
 
           What the client should do next. Always `retrying`: the session keeps running without the repository.
+
+          - `class BetaManagedAgentsRetryStatusRetrying`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `class BetaManagedAgentsRetryStatusExhausted`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `class BetaManagedAgentsRetryStatusTerminal`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `class BetaManagedAgentsMediaDownloadFailedErrorObject`
+
+        The agent went on without an image or document, because its URL could not be downloaded.
+
+        - `type: Literal["media_download_failed_error"]`
+
+        - `content_index: Optional[int]`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: Optional[str]`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: str`
+
+          Human-readable error description.
+
+        - `retry_status: RetryStatus`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `class BetaManagedAgentsRetryStatusRetrying`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `class BetaManagedAgentsRetryStatusExhausted`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `class BetaManagedAgentsRetryStatusTerminal`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `class BetaManagedAgentsMediaProcessingFailedErrorObject`
+
+        The agent went on without an image or document, because its content could not be read.
+
+        - `type: Literal["media_processing_failed_error"]`
+
+        - `content_index: Optional[int]`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: Optional[str]`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: str`
+
+          Human-readable error description.
+
+        - `retry_status: RetryStatus`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `class BetaManagedAgentsRetryStatusRetrying`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `class BetaManagedAgentsRetryStatusExhausted`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `class BetaManagedAgentsRetryStatusTerminal`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `class BetaManagedAgentsImageDimensionsTooLargeErrorObject`
+
+        The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images.
+
+        - `type: Literal["image_dimensions_too_large_error"]`
+
+        - `content_index: Optional[int]`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: Optional[str]`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: str`
+
+          Human-readable error description.
+
+        - `retry_status: RetryStatus`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `class BetaManagedAgentsRetryStatusRetrying`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `class BetaManagedAgentsRetryStatusExhausted`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `class BetaManagedAgentsRetryStatusTerminal`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `class BetaManagedAgentsFileNotFoundErrorObject`
+
+        The agent went on without an image or document, because its File no longer exists or the session cannot access it.
+
+        - `type: Literal["file_not_found_error"]`
+
+        - `content_index: Optional[int]`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: Optional[str]`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: str`
+
+          Human-readable error description.
+
+        - `retry_status: RetryStatus`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
+
+          - `class BetaManagedAgentsRetryStatusRetrying`
+
+            The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out.
+
+          - `class BetaManagedAgentsRetryStatusExhausted`
+
+            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+
+          - `class BetaManagedAgentsRetryStatusTerminal`
+
+            The session encountered a terminal error and will transition to `terminated` state.
+
+      - `class BetaManagedAgentsMediaRejectedErrorObject`
+
+        The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine.
+
+        - `type: Literal["media_rejected_error"]`
+
+        - `content_index: Optional[int]`
+
+          The block's zero-based position in that event's `content`. Null when the position is not known.
+
+          format: int32
+
+        - `event_id: Optional[str]`
+
+          The `id` of the event whose `content` holds the block. Null when the event is not known.
+
+        - `message: str`
+
+          Human-readable error description.
+
+        - `retry_status: RetryStatus`
+
+          What the client should do next. Always `retrying`: the session keeps running without the content block.
 
           - `class BetaManagedAgentsRetryStatusRetrying`
 

@@ -472,7 +472,8 @@ A member whose custom role includes the permission is a Claude Tag admin. A Clau
 
 Some actions stay outside the permission:
 
-* **Owner-only**: the **Enable Claude Tag in Slack** switch; the [**Allow direct messages**](#allow-or-disable-direct-messages) toggle; the [restriction toggle](#restrict-who-can-use-claude); pairing or disconnecting workspaces; [channel name patterns](#block-or-auto-join-channels-by-name) and the bundles on them; the [**Channels Claude can search**](#limit-which-channels-claude-can-search) setting; and the [**Retention policy**](https://claude.com/docs/claude-tag/concepts/data-lifecycle.md#delete-inactive-sessions-automatically) setting
+* **Owner-only**: the **Enable Claude Tag in Slack** switch; the [**Allow direct messages**](#allow-or-disable-direct-messages) toggle; the [restriction toggle](#restrict-who-can-use-claude); pairing or disconnecting workspaces; [channel name patterns](#block-or-auto-join-channels-by-name) and the bundles on them; and the [**Channels Claude can search**](#limit-which-channels-claude-can-search) setting
+* **Session retention**: changing the [**Retention period for Claude Tag sessions**](https://claude.com/docs/claude-tag/concepts/data-lifecycle.md#delete-inactive-sessions-automatically) setting needs the Owner role or a custom role that sets **Privacy** to **Can manage**
 * **The Claude GitHub App**: [installing the app](https://claude.com/docs/claude-tag/admins/configure-github.md) needs an owner of your GitHub organization
 * **Spend limits and usage analytics**: [usage analytics](#usage-analytics) is open to anyone with permission to view your organization's Analytics dashboard; [spend limits](https://claude.com/docs/claude-tag/admins/set-spend-limit.md) live on the usage page
 

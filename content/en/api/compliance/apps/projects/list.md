@@ -44,7 +44,7 @@ are sorted chronologically (time ascending) by created_at.
 
   default: 20, minimum: 1, maximum: 100
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter by organization IDs (accepts `org_...` or organization UUID). Enumerate IDs via `GET /v1/compliance/organizations`.
 
@@ -78,7 +78,7 @@ are sorted chronologically (time ascending) by created_at.
 
     format: date-time
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter by user IDs. Enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users`.
 

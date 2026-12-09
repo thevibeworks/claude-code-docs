@@ -22,11 +22,11 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   format: date-time
 
-- `account_ids: optional array of string`
+- `"account_ids[]": optional array of string`
 
   Restrict usage returned to the specified user account ID(s).
 
-- `api_key_ids: optional array of string`
+- `"api_key_ids[]": optional array of string`
 
   Restrict usage returned to the specified API key ID(s).
 
@@ -42,7 +42,7 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"1m"`
 
-- `context_window: optional array of BetaAnalyticsContextWindow`
+- `"context_window[]": optional array of BetaAnalyticsContextWindow`
 
   Restrict usage returned to the specified context window(s). See the `context_window` response field for how a request is classified.
 
@@ -56,7 +56,7 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   format: date-time
 
-- `group_by: optional array of "account_id" or "api_key_id" or "context_window" or 6 more`
+- `"group_by[]": optional array of "account_id" or "api_key_id" or "context_window" or 6 more`
 
   Group by any subset of the available options.
 
@@ -78,7 +78,7 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"workspace_id"`
 
-- `inference_geos: optional array of BetaAnalyticsInferenceGeoFilter`
+- `"inference_geos[]": optional array of BetaAnalyticsInferenceGeoFilter`
 
   Restrict usage returned to the specified inference geo(s). Use `not_available` for models that do not support specifying `inference_geo`.
 
@@ -97,7 +97,7 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   • `"1h"`: Default of 24 hours, maximum of 168 hours
   • `"1m"`: Default of 60 minutes, maximum of 1440 minutes
 
-- `models: optional array of string`
+- `"models[]": optional array of string`
 
   Restrict usage returned to the specified model(s).
 
@@ -105,11 +105,11 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   Optionally set to the `next_page` token from the previous response.
 
-- `service_account_ids: optional array of string`
+- `"service_account_ids[]": optional array of string`
 
   Restrict usage returned to the specified service account ID(s).
 
-- `service_tiers: optional array of BetaAnalyticsServiceTier`
+- `"service_tiers[]": optional array of BetaAnalyticsServiceTier`
 
   Restrict usage returned to the specified service tier(s).
 
@@ -125,7 +125,7 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"standard"`
 
-- `speeds: optional array of "standard" or "fast"`
+- `"speeds[]": optional array of "standard" or "fast"`
 
   Restrict usage returned to the specified speed(s).
 
@@ -133,7 +133,7 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"fast"`
 
-- `workspace_ids: optional array of string`
+- `"workspace_ids[]": optional array of string`
 
   Restrict usage returned to the specified workspace ID(s).
 
@@ -244,6 +244,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"experimental-claude-tag-2026-10-21"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -429,9 +431,10 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 ### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/usage_report/messages \
+curl -G https://api.anthropic.com/v1/organizations/usage_report/messages \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2024-10-30T23:58:27.427722Z'
 ```
 
 #### Response (200)
@@ -664,9 +667,10 @@ Enables organizations to analyze developer productivity and build custom dashboa
 ### Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/usage_report/claude_code \
+curl -G https://api.anthropic.com/v1/organizations/usage_report/claude_code \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-07-01'
 ```
 
 #### Response (200)

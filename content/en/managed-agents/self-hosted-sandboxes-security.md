@@ -76,7 +76,6 @@ In every environment, Anthropic secures the parts it runs: session and work queu
 
 If you use Managed Agents through a cloud platform, your worker authenticates with that platform’s credentials instead of the environment service key. See [Worker authentication on cloud platforms](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms).
 
-On Claude Models on Google Cloud (Anthropic managed), take these precautions:
+On Claude Models on Google Cloud (Anthropic managed), keep untrusted workloads apart. The worker’s IAM role applies to every workspace in the Google Cloud project. Separate workspaces in that project don’t limit what the worker can reach. Use a separate project for each untrusted workload. See [Access on cloud platforms](https://platform.claude.com/docs/en/manage-claude/workspaces#access-on-cloud-platforms).
 
-* **Keep untrusted workloads apart:** The worker’s IAM role applies to every workspace in the Google Cloud project. Separate workspaces in that project don’t limit what the worker can reach. Use a separate project for each untrusted workload. See [Access on cloud platforms](https://platform.claude.com/docs/en/manage-claude/workspaces#access-on-cloud-platforms).
-* **Protect the worker’s credentials:** Run tool calls where they can’t reach the worker’s Google Cloud credentials or the cloud metadata server.
+On Claude Models on Google Cloud (Anthropic managed), also run tool calls where they can’t reach the worker’s Google Cloud credentials or the cloud metadata server.

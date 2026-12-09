@@ -25,4 +25,6 @@ On a computer, select a file to open it beside your conversation. If a file type
 
 Open a figure, table, or other scientific result and select **Details** to see how it was made. You can see its version, when it was made, the code behind it, and the packages that code used, so you can check the work or reproduce it.
 
+After Claude has run code with Claude Science, select **Notebook** (the book icon) at the top of the chat to see that code step by step, with its results and figures. You can't edit or run code there, but you can download it as a Jupyter notebook. In a long chat, the earliest steps may be missing.
+
 Ask Claude how it made a number or a figure, and check any result you rely on. After Claude has run code with Claude Science, you can also run the Reviewer from the chat's activity panel to have Claude check its work.

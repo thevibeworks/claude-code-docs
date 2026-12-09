@@ -6,7 +6,7 @@
 
 > Install and configure the Claude Code extension for VS Code. Get AI coding assistance with inline diffs, @-mentions, plan review, and keyboard shortcuts.
 
-![VS Code editor with the Claude Code extension panel open on the right side, showing a conversation with Claude](https://mintcdn.com/claude-code/-YhHHmtSxwr7W8gy/images/vs-code-extension-interface.jpg?fit=max\&auto=format\&n=-YhHHmtSxwr7W8gy\&q=85\&s=300652d5678c63905e6b0ea9e50835f8)
+![VS Code editor with the Claude Code extension panel open on the right side, showing a conversation with Claude](https://mintcdn.com/claude-code/ZM_Xdmq21rwEcTze/images/vs-code-extension-interface.jpg?fit=max\&auto=format\&n=ZM_Xdmq21rwEcTze\&q=85\&s=fdfd3aa45138ec91397478cf79199b35)
 
 The VS Code extension provides a native graphical interface for Claude Code, integrated directly into your IDE. This is the recommended way to use Claude Code in VS Code.
 
@@ -56,68 +56,61 @@ Claude Code also runs in other editors and containers:
 
 ## Get started
 
-Once installed, you can start using Claude Code through the VS Code interface:
+To start your first conversation with Claude in VS Code, follow these steps:
 
 **1. Open the Claude Code panel**
 
-Throughout VS Code, the Spark icon indicates Claude Code: ![Spark icon](https://mintcdn.com/claude-code/c5r9_6tjPMzFdDDT/images/vs-code-spark-icon.svg?fit=max\&auto=format\&n=c5r9_6tjPMzFdDDT\&q=85\&s=3ca45e00deadec8c8f4b4f807da94505)
+Open a file, then click the Spark icon in the **Editor Toolbar** at the top-right corner of the editor.
 
-The quickest way to open Claude is to click the Spark icon in the **Editor Toolbar** (top-right corner of the editor). The icon only appears when you have a file open.
-
-![VS Code editor showing the Spark icon in the Editor Toolbar](https://mintcdn.com/claude-code/mfM-EyoZGnQv8JTc/images/vs-code-editor-icon.png?fit=max\&auto=format\&n=mfM-EyoZGnQv8JTc\&q=85\&s=eb4540325d94664c51776dbbfec4cf02)
-
-Other ways to open Claude Code:
-
-* **Activity Bar**: click the Spark icon in the left sidebar to open the sessions list. Click any session to open it in your [preferred location](#extension-settings), or start a new one. This icon is always visible in the Activity Bar.
-* **Command Palette**: `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux), type "Claude Code", and select an option like "Open in New Tab"
-* **Status Bar**: click **✻ Claude Code** in the bottom-right corner of the window. This works without an open file.
-
-You can drag the Claude panel to reposition it anywhere in VS Code. See [Customize your workflow](#customize-your-workflow) for details.
+![VS Code editor showing the Spark icon in the Editor Toolbar](https://mintcdn.com/claude-code/ZM_Xdmq21rwEcTze/images/vs-code-editor-icon.png?fit=max\&auto=format\&n=ZM_Xdmq21rwEcTze\&q=85\&s=ba48a59d51bace601160154f5ad9c43f)
 
 **2. Sign in**
 
-The first time you open the panel, a sign-in screen appears. Choose a sign-in method and complete authorization in your browser.
+Choose a sign-in method on the screen that appears, then complete authorization in your browser.
 
-To use your Console account [without creating an API key](https://code.claude.com/docs/en/authentication.md#sign-in-without-an-api-key), select the **Anthropic Console (no API key)** button if the sign-in screen offers it. Requires Claude Code v2.1.324 or later.
-
-If you see **Not logged in · Please run /login** later, the extension reopens the sign-in screen automatically. If it doesn't appear, reload the window from the Command Palette with **Developer: Reload Window**.
-
-If you have `ANTHROPIC_API_KEY` set in your shell but still see the sign-in prompt, VS Code may not have inherited your shell environment. Launch VS Code from a terminal with `code .` so it inherits your environment variables, or sign in with your Claude account instead.
-
-After you sign in, a **Learn Claude Code** checklist appears. Work through each item by clicking **Show me**, or dismiss it with the X. To reopen it later, uncheck **Hide Onboarding** in VS Code settings under **Extensions > Claude Code**.
+To use your Console account [without creating an API key](https://code.claude.com/docs/en/authentication.md#sign-in-without-an-api-key), select the **Anthropic Console (no API key)** button if the screen offers it. Requires Claude Code v2.1.324 or later.
 
 **3. Send a prompt**
 
-Ask Claude to help with your code or files, whether that's explaining how something works, debugging an issue, or making changes.
+Select any code you want to ask about, and Claude sees it automatically. Then type a question or task in the prompt box and press `Enter`.
 
-> [!TIP]
->
-> Claude automatically sees your selected text. Press `Option+K` (Mac) / `Alt+K` (Windows/Linux) to also insert an @-mention reference (like `@file.ts#5-10`) into your prompt.
+This example asks about two selected lines, with an [@-mention](#automatic-context-from-your-selection-and-open-file) of them in the prompt:
 
-Here's an example of asking about a particular line in a file:
-
-![VS Code editor with lines 2-3 selected in a Python file, and the Claude Code panel showing a question about those lines with an @-mention reference](https://mintcdn.com/claude-code/FVYz38sRY-VuoGHA/images/vs-code-send-prompt.png?fit=max\&auto=format\&n=FVYz38sRY-VuoGHA\&q=85\&s=ede3ed8d8d5f940e01c5de636d009cfd)
+![VS Code editor with lines 2-3 selected in a Python file, and the Claude Code panel showing a question about those lines with an @-mention reference](https://mintcdn.com/claude-code/ZM_Xdmq21rwEcTze/images/vs-code-send-prompt.png?fit=max\&auto=format\&n=ZM_Xdmq21rwEcTze\&q=85\&s=410d911568fce446c3efffbbbbd4ca4b)
 
 **4. Review changes**
 
 Check the [permission mode](https://code.claude.com/docs/en/permission-modes.md#which-mode-a-session-starts-in) shown at the bottom of the prompt box:
 
-* In Auto or Accept edits mode, Claude edits [most files](https://code.claude.com/docs/en/permission-modes.md#protected-paths) in your workspace without asking.
-* In Manual mode, when Claude wants to edit a file, it shows a side-by-side comparison of the original and proposed changes, then asks for permission. You can accept, reject, or tell Claude what to do instead. If you edit the proposed content directly in the diff view before accepting, Claude is told that you modified it so it doesn't assume the file matches its original proposal.
+* **Auto or Accept edits**: Claude edits [most files](https://code.claude.com/docs/en/permission-modes.md#protected-paths) in your workspace without asking.
+* **Manual**: Claude shows a [diff of the proposed edit](#review-a-proposed-edit) and asks for permission. Accept it, reject it, or tell Claude what to do instead.
 
-  ![VS Code showing a diff of Claude's proposed changes with a permission prompt asking whether to make the edit](https://mintcdn.com/claude-code/FVYz38sRY-VuoGHA/images/vs-code-edits.png?fit=max\&auto=format\&n=FVYz38sRY-VuoGHA\&q=85\&s=e005f9b41c541c5c7c59c082f7c4841c)
+  ![VS Code showing a diff of Claude's proposed changes with a permission prompt asking whether to make the edit](https://mintcdn.com/claude-code/ZM_Xdmq21rwEcTze/images/vs-code-edits.png?fit=max\&auto=format\&n=ZM_Xdmq21rwEcTze\&q=85\&s=70102e023e5eff2f5279574f9d18f2fc)
 
-To review a proposed edit one change at a time, use the **Accept this change** and **Reject this change** buttons under each change in the diff. Rejecting a change reverts it in the proposed content; accepting marks it as reviewed. Per-change review requires Claude Code v2.1.275 or later.
+For a guided tour of the basics, run **Claude Code: Open Walkthrough** from the Command Palette. If the panel shows a **Learn Claude Code** checklist, click **Show me** on an item to try it. To bring back a checklist you dismissed, uncheck **Hide Onboarding** in VS Code settings under **Extensions > Claude Code**.
 
-Accepting or rejecting the whole file still finishes the review. A diff with more than 100 changes opens without the per-change buttons, so review it as a whole file.
+For ideas on what to ask Claude, see [Common workflows](https://code.claude.com/docs/en/common-workflows.md).
 
-The same actions are available at the cursor from the editor's context menu and from the Command Palette as **Claude Code: Accept Change at Cursor** and **Claude Code: Reject Change at Cursor**.
+### Other ways to open Claude Code
 
-For more ideas on what you can do with Claude Code, see [Common workflows](https://code.claude.com/docs/en/common-workflows.md).
+You can also open Claude Code from these places in VS Code, with or without a file open:
 
-> [!TIP]
->
-> Run "Claude Code: Open Walkthrough" from the Command Palette for a guided tour of the basics.
+* **Activity Bar**: click the Spark icon in the left sidebar to open the sessions list. Click any session to open it in your [preferred location](#extension-settings), or start a new one.
+* **Command Palette**: press `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux), type "Claude Code", and select an option like **Open in New Tab**.
+* **Status Bar**: click **Claude Code** in the bottom-right corner of the window.
+
+![VS Code window with a Python file open, and Claude Code near the right end of the Status Bar at the bottom](https://mintcdn.com/claude-code/ZM_Xdmq21rwEcTze/images/vs-code-status-bar.png?fit=max\&auto=format\&n=ZM_Xdmq21rwEcTze\&q=85\&s=5ded3bac4d28ab565abafedfa08d7189)
+
+### Review a proposed edit
+
+When Claude asks for permission to edit a file, you can change the edit or reject parts of it in the diff before you accept it:
+
+* **Edit the proposed content**: type in the diff view. When you accept the edit, Claude is told that you modified the content.
+* **Review one change at a time**: use the **Accept this change** and **Reject this change** buttons under a change in the diff. Rejecting a change reverts it in the proposed content, and accepting marks it as reviewed. Requires Claude Code v2.1.275 or later.
+
+The per-change actions are also in the editor's context menu and the Command Palette, as **Claude Code: Accept Change at Cursor** and **Claude Code: Reject Change at Cursor**. A diff with more than 100 changes opens without the per-change buttons.
+
+To finish the review, select **Yes** in the permission prompt to apply the edit with your changes, or **No** to reject the whole edit.
 
 ## Use the prompt box
 
@@ -424,7 +417,9 @@ To scale all of VS Code along with the Claude panel, zoom the window with `Cmd+=
 
 ### Turn the New Look setting on or off
 
-To use the new look of Claude Code in VS Code, or to go back to the previous look, change the New Look setting and reload the window. Requires Claude Code v2.1.333 or later.
+New Look is a redesign of the chat panel and the sessions list. It adds features such as [Mermaid diagrams](#mermaid-diagrams-in-responses) and [commands that step through your prompts and sessions](#vs-code-commands-and-shortcuts). If you install the extension for the first time at version 2.1.339 or later in desktop VS Code, New Look starts turned on. Otherwise, it's off by default.
+
+To turn New Look on or off, change the **New Look** setting. Requires Claude Code v2.1.333 or later.
 
 **1. Open the setting on the User tab**
 
@@ -573,7 +568,7 @@ Switch to the **Marketplaces** tab to add or remove plugin sources:
 
 * Enter a GitHub repo, URL, or local path to add a new marketplace
 * Click the refresh icon to update a marketplace's plugin list
-* Click the trash icon to remove a marketplace. Removing it [uninstalls every plugin you installed from it](https://code.claude.com/docs/en/plugins/install.md#manage-marketplaces), so a confirmation names those plugins first
+* Click the trash icon to remove a marketplace. Before you confirm, check the plugins the dialog names, because removing the marketplace can [uninstall them](https://code.claude.com/docs/en/plugins/install.md#manage-marketplaces)
 
 Plugin changes you make in the dialog apply right away to the Claude Code sessions open in that VS Code window.
 
@@ -818,7 +813,7 @@ VS Code reads `initialPermissionMode` from your user settings and ignores worksp
 | `continueAfterReload` | `true` | After a window reload, Claude [continues the step that was interrupted](#continue-conversations-after-a-reload) in the restored session. Requires Claude Code v2.1.274 or later |
 | `hideOnboarding` | `false` | Hide the onboarding checklist (graduation cap icon) |
 | `focusView` | `false` | Hide tool calls, tool results, and thinking behind expandable rows, leaving your prompts and Claude's responses. Claude's latest to-do list stays visible; this requires Claude Code v2.1.225 or later. You can also toggle Focus view from the command menu. Requires Claude Code v2.1.221 or later |
-| `newLook` | `false` | [Use the new look of Claude Code in VS Code](#turn-the-new-look-on-or-off). Requires a window reload and Claude Code v2.1.333 or later |
+| `newLook` | [Varies by install](#turn-the-new-look-on-or-off) | [Switch the design of the chat panel and the sessions list](#turn-the-new-look-on-or-off). Requires a window reload and Claude Code v2.1.333 or later |
 | `respectGitIgnore` | `true` | Exclude files that match `.gitignore` patterns from @-mention suggestions for workspace-relative paths and from [selection context](#selected-text-from-excluded-or-ignored-files) |
 | `usePythonEnvironment` | `true` | Activate the workspace's Python environment when running Claude. Requires the Python extension. |
 | `environmentVariables` | `[]` | Set environment variables for the Claude process. Use Claude Code settings instead for shared config. A [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/env-vars) entry applies only when its value is an absolute path; the extension doesn't expand `~` and ignores a relative value. |
@@ -1018,6 +1013,7 @@ The following table links messages and symptoms to their entries:
 | What you see | Where to go |
 | - | - |
 | `API Error: 403 Request not allowed` after you sign in | [403 Forbidden after login](https://code.claude.com/docs/en/troubleshoot-install.md#403-forbidden-after-login) |
+| `Not logged in · Please run /login` | [The Claude Code panel asks you to sign in](#the-claude-code-panel-asks-you-to-sign-in) |
 | You're asked to sign in again after you already signed in | [Not logged in or token expired](https://code.claude.com/docs/en/troubleshoot-install.md#not-logged-in-or-token-expired) |
 | A message that ends with `managed by your organization and must be completed in the terminal.` | [Sign in to a Claude apps gateway](#sign-in-to-a-claude-apps-gateway) |
 | Cloud provider credentials work in your terminal but not in the extension | [Bedrock, Agent Platform, or Foundry credentials not loading](https://code.claude.com/docs/en/troubleshoot-install.md#bedrock-agent-platform-or-foundry-credentials-not-loading) |
@@ -1039,6 +1035,13 @@ The following table links messages and symptoms to their entries:
 * Check that VS Code has permission to install extensions
 * Try installing directly from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 
+### The Claude Code panel asks you to sign in
+
+The Claude Code panel can ask you to sign in after you've signed in, or when you have an API key set in your shell:
+
+* **You see Not logged in · Please run /login**: the extension reopens the sign-in screen automatically. If it doesn't appear, run **Developer: Reload Window** from the Command Palette.
+* **You set `ANTHROPIC_API_KEY` in your shell**: VS Code may not have inherited your shell environment. Launch VS Code from a terminal with `code .` so it inherits your environment variables, or sign in with your Claude account.
+
 ### Spark icon not visible
 
 The Spark icon appears in the **Editor Toolbar** (top-right of editor) when you have a file open. If you don't see it:
@@ -1049,7 +1052,7 @@ The Spark icon appears in the **Editor Toolbar** (top-right of editor) when you 
 4. **Disable conflicting extensions**: Temporarily disable other AI extensions (Cline, Continue, etc.)
 5. **Check workspace trust**: The extension doesn't work in Restricted Mode
 
-Alternatively, click **✻ Claude Code** in the **Status Bar** at the bottom-right corner of the window. This works without a file open. You can also use the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and type "Claude Code".
+To open Claude Code without the Editor Toolbar icon, use the [Status Bar, Activity Bar, or Command Palette](#other-ways-to-open-claude-code).
 
 ### Cmd+Esc does nothing on macOS
 

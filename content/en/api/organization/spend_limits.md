@@ -471,7 +471,7 @@ organizations.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `period: optional array of SpendLimitPeriod`
+- `"period[]": optional array of SpendLimitPeriod`
 
   Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 
@@ -483,7 +483,7 @@ organizations.
 
   - `"weekly"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
 
@@ -732,7 +732,7 @@ Requests whose requester is no longer a member are excluded.
 
 #### Query parameters
 
-- `actor_ids: optional array of string`
+- `"actor_ids[]": optional array of string`
 
   Filter by requester, as `user_...` tagged IDs.
 
@@ -744,7 +744,7 @@ Requests whose requester is no longer a member are excluded.
 
   Opaque cursor from a previous response's `next_page`.
 
-- `status: optional array of SpendLimitIncreaseRequestStatus`
+- `"status[]": optional array of SpendLimitIncreaseRequestStatus`
 
   Filter by status. Omit to return all.
 

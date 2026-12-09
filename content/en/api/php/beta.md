@@ -107,6 +107,8 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -196,6 +198,18 @@ url: https://platform.claude.com/docs/en/api/php/beta
 - `class BetaCMEKNotApprovedErrorDetails`
 
   - `"cmek_not_approved" errorCode`
+
+### Beta CMEK Not Ruled Out Error Details
+
+- `class BetaCMEKNotRuledOutErrorDetails`
+
+  - `"cmek_not_ruled_out" errorCode`
+
+### Beta CMEK Operation Unsupported Error Details
+
+- `class BetaCMEKOperationUnsupportedErrorDetails`
+
+  - `"cmek_operation_unsupported" errorCode`
 
 ### Beta Currency
 
@@ -425,6 +439,12 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `"region_not_supported" errorCode`
 
+### Beta Remote Sessions Not Enabled Error Details
+
+- `class BetaRemoteSessionsNotEnabledErrorDetails`
+
+  - `"remote_sessions_not_enabled" errorCode`
+
 ### Beta Request Body Timeout Error Details
 
 - `class BetaRequestBodyTimeoutErrorDetails`
@@ -464,6 +484,34 @@ HTTP status 400, error code `cmek_not_approved`
   - `getDetails(): BetaCMEKNotApprovedErrorDetails`
 
     - `"cmek_not_approved" errorCode`
+
+### BetaCMEKNotRuledOutException
+
+HTTP status 400, error code `cmek_not_ruled_out`
+
+- `class BetaCMEKNotRuledOutException extends BadRequestException`
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+  - `getErrorCode(): "cmek_not_ruled_out"`
+
+  - `getDetails(): BetaCMEKNotRuledOutErrorDetails`
+
+    - `"cmek_not_ruled_out" errorCode`
+
+### BetaCMEKOperationUnsupportedException
+
+HTTP status 400, error code `cmek_operation_unsupported`
+
+- `class BetaCMEKOperationUnsupportedException extends BadRequestException`
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+  - `getErrorCode(): "cmek_operation_unsupported"`
+
+  - `getDetails(): BetaCMEKOperationUnsupportedErrorDetails`
+
+    - `"cmek_operation_unsupported" errorCode`
 
 ### BetaExternalKeyNotFoundException
 
@@ -576,6 +624,20 @@ HTTP status 400, error code `unsupported_charset`
   - `getDetails(): BetaUnsupportedCharsetErrorDetails`
 
     - `"unsupported_charset" errorCode`
+
+### BetaRemoteSessionsNotEnabledException
+
+HTTP status 403, error code `remote_sessions_not_enabled`
+
+- `class BetaRemoteSessionsNotEnabledException extends PermissionDeniedException`
+
+  Remote sessions are not enabled for the organization.
+
+  - `getErrorCode(): "remote_sessions_not_enabled"`
+
+  - `getDetails(): BetaRemoteSessionsNotEnabledErrorDetails`
+
+    - `"remote_sessions_not_enabled" errorCode`
 
 ### BetaGCPProjectControlledByAnotherOrganizationException
 
@@ -1349,11 +1411,9 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
 - `outputFormat?: optional BetaJSONOutputFormat`
 
-  **Deprecated**
+  **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-  Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=php)
-
-  A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+  A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=php)
 
 #### Returns
 
@@ -1638,6 +1698,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `MediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
+
+  One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+- `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -1653,6 +1721,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJSONValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ThreadAlreadyContinuedException` (HTTP status 400, error code `thread_already_continued`)
 
@@ -1689,6 +1761,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `LinkedOrganizationSpendLimitReachedException` (HTTP status 402, error code `linked_organization_spend_limit_reached`)
 
   The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+- `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -1728,7 +1804,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `StorageNotReadyException` (HTTP status 503, error code `storage_not_ready`)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+  This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
@@ -1827,7 +1903,16 @@ $betaMessage = $client->beta->messages->create(
     [
       'inputSchema' => [
         'type' => 'object',
-        'properties' => ['location' => 'bar', 'unit' => 'bar'],
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
         'required' => ['location'],
       ],
       'name' => 'name',
@@ -2140,11 +2225,9 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
 - `outputFormat?: optional BetaJSONOutputFormat`
 
-  **Deprecated**
+  **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-  Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=php)
-
-  A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+  A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=php)
 
 #### Returns
 
@@ -2194,6 +2277,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `DocumentTextLimitExceededException` (HTTP status 400, error code `document_text_limit_exceeded`)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -2209,6 +2300,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `RequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJSONValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
@@ -2308,7 +2403,16 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     [
       'inputSchema' => [
         'type' => 'object',
-        'properties' => ['location' => 'bar', 'unit' => 'bar'],
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
         'required' => ['location'],
       ],
       'name' => 'name',
@@ -2449,6 +2553,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
 
+- `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
 - `EnforcedSpendLimitReachedException` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
   The organization has crossed the monthly API usage threshold of its API tier.
@@ -2561,7 +2669,16 @@ $betaMessageBatch = $client->beta->messages->batches->create(
           [
             'inputSchema' => [
               'type' => 'object',
-              'properties' => ['location' => 'bar', 'unit' => 'bar'],
+              'properties' => [
+                'location' => [
+                  'description' => 'The city and state, e.g. San Francisco, CA',
+                  'type' => 'string',
+                ],
+                'unit' => [
+                  'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+                  'type' => 'string',
+                ],
+              ],
               'required' => ['location'],
             ],
             'name' => 'name',
@@ -22628,9 +22745,9 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     When Anthropic sent the case. The time you have to respond starts here.
 
-  - `?BetaComplianceReviewEnforcementAction enforcementAction`
+  - `?BetaComplianceReviewRefusalAction enforcementAction`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
   - `string organizationID`
 
@@ -22701,7 +22818,7 @@ var_dump($page);
       "id": "id",
       "created_at": "2019-12-27T18:11:19.117Z",
       "enforcement_action": {
-        "type": "type"
+        "type": "refusal"
       },
       "organization_id": "organization_id",
       "policy_categories": [
@@ -22763,9 +22880,9 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     When Anthropic sent the case. The time you have to respond starts here.
 
-  - `?BetaComplianceReviewEnforcementAction enforcementAction`
+  - `?BetaComplianceReviewRefusalAction enforcementAction`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
   - `string organizationID`
 
@@ -22817,7 +22934,7 @@ var_dump($betaComplianceReviewCase);
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -22890,9 +23007,9 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
     When Anthropic sent the case. The time you have to respond starts here.
 
-  - `?BetaComplianceReviewEnforcementAction enforcementAction`
+  - `?BetaComplianceReviewRefusalAction enforcementAction`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
   - `string organizationID`
 
@@ -22956,7 +23073,7 @@ var_dump($betaComplianceReviewCase);
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -29533,6 +29650,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
 
+- `BAAConfirmationRequiredException` (HTTP status 400, error code `baa_confirmation_required`)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
 - `ExternalKeyValidationFailedException` (HTTP status 400, error code `external_key_validation_failed`)
 
   The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
@@ -29969,6 +30090,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
 
+- `BAAConfirmationRequiredException` (HTTP status 400, error code `baa_confirmation_required`)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
 - `ExternalKeyValidationFailedException` (HTTP status 400, error code `external_key_validation_failed`)
 
   The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
@@ -30239,7 +30364,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `StorageAttachedDuringArchiveException` (HTTP status 409, error code `storage_attached_during_archive`)
 
-  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 #### Example
 
@@ -31941,7 +32066,7 @@ use Anthropic\Client;
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->analytics->summaries->list(
-  startingDate: '2019-12-27',
+  startingDate: '2026-09-01',
   endingDate: '2019-12-27',
   filter: ['string'],
   limit: 1,
@@ -32042,7 +32167,7 @@ the `read:analytics` scope.
 
 - `orderBy?: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `email_address`, `chat_cowork_unified_metrics.chat.message_count`, `chat_cowork_unified_metrics.sessions.action_count`, `chat_cowork_unified_metrics.sessions.artifacts_created_count`, `chat_cowork_unified_metrics.sessions.file_edit_count`, `chat_cowork_unified_metrics.sessions.message_count`, `chat_metrics.distinct_skills_used_count`, `chat_metrics.message_count`, `claude_code_metrics.core_metrics.artifacts_created_count`, `claude_code_metrics.core_metrics.commit_count`, `claude_code_metrics.core_metrics.distinct_session_count`, `claude_code_metrics.core_metrics.lines_of_code.added_count`, `claude_code_metrics.core_metrics.lines_of_code.removed_count`, `claude_code_metrics.core_metrics.pull_request_count`, `cowork_metrics.action_count`, `cowork_metrics.artifacts_created_count`, `cowork_metrics.distinct_connectors_used_count`, `cowork_metrics.distinct_plugins_used_count`, `cowork_metrics.distinct_session_count`, `cowork_metrics.file_edit_count`, `cowork_metrics.message_count`, `design_metrics.distinct_projects_used_count`, `design_metrics.distinct_session_count`, `design_metrics.message_count`, `last_activity_date`, `office_metrics.excel.distinct_session_count`, `office_metrics.excel.message_count`, `office_metrics.outlook.distinct_session_count`, `office_metrics.outlook.message_count`, `office_metrics.powerpoint.distinct_session_count`, `office_metrics.powerpoint.message_count`, `office_metrics.word.distinct_session_count`, `office_metrics.word.message_count`, `web_search_count`. An unsupported value returns 400. The default is `email_address`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]`. `last_activity_date` can be used only with `starting_date`. The `chat_cowork_unified_metrics` values can be used only where Chat and Cowork unified is available. With a `project_id` filter, the only metrics supported are `chat_metrics.message_count`, `chat_cowork_unified_metrics.chat.message_count`, and `last_activity_date`.
 
 - `page?: optional string` (query parameter)
 
@@ -32355,7 +32480,7 @@ plan. Requires an API key with the `read:analytics` scope.
 
 - `orderBy?: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `project_id`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`.
 
 - `page?: optional string` (query parameter)
 
@@ -32509,7 +32634,7 @@ scope.
 
 - `orderBy?: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `project_id`, `attributed_list_price`, `estimated_overage_spend`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`. `attributed_list_price` and `estimated_overage_spend` can be used only with `starting_date`.
 
 - `page?: optional string` (query parameter)
 
@@ -32689,7 +32814,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
 - `orderBy?: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `connector_name`, `distinct_user_count`, `read_call_count`, `unclassified_call_count`, `write_call_count`. An unsupported value returns 400. The default is `connector_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`. `read_call_count`, `write_call_count`, and `unclassified_call_count` return 400 when the requested dates include a day before 2026-05-29.
 
 - `page?: optional string` (query parameter)
 
@@ -32904,7 +33029,7 @@ range-rollup mode like `/skills`.
 
 - `orderBy?: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `plugin_name`, `distinct_user_count`, `install_count`, `invocation_count`. An unsupported value returns 400. The default is `plugin_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 - `page?: optional string` (query parameter)
 
@@ -33069,7 +33194,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
 - `orderBy?: optional string` (query parameter)
 
-  Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+  Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`, `distinct_user_count`, `estimated_overage_spend`, `invocation_count`. An unsupported value returns 400. The default is `skill_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 - `page?: optional string` (query parameter)
 
@@ -33335,7 +33460,7 @@ use Anthropic\Beta\Organization\Analytics\AnalyticsArtifactGroupBy;
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->analytics->artifacts->list(
-  date: '2019-12-27',
+  date: '2026-09-01',
   filter: ['string'],
   groupBy: [AnalyticsArtifactGroupBy::PRODUCT],
   limit: 1,
@@ -34048,7 +34173,7 @@ use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->analytics->usageReport->list(
-  startingAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  startingAt: new \DateTimeImmutable('2026-09-01T00:00:00Z'),
   bucketWidth: '1d',
   claudeTagCategories: [AnalyticsClaudeTagCategory::ENGAGED],
   claudeTagUserIDs: ['U0123ABCDEF'],
@@ -34306,7 +34431,7 @@ use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->analytics->userUsageReport->list(
-  startingAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  startingAt: new \DateTimeImmutable('2026-09-01T00:00:00Z'),
   bucketWidth: '1d',
   claudeTagCategories: [AnalyticsClaudeTagCategory::ENGAGED],
   claudeTagUserIDs: ['U0123ABCDEF'],
@@ -34489,7 +34614,7 @@ use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->analytics->costReport->list(
-  startingAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  startingAt: new \DateTimeImmutable('2026-09-01T00:00:00Z'),
   bucketWidth: '1d',
   claudeTagCategories: [AnalyticsClaudeTagCategory::ENGAGED],
   claudeTagUserIDs: ['U0123ABCDEF'],
@@ -34738,7 +34863,7 @@ use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->analytics->userCostReport->list(
-  startingAt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  startingAt: new \DateTimeImmutable('2026-09-01T00:00:00Z'),
   bucketWidth: '1d',
   claudeTagCategories: [AnalyticsClaudeTagCategory::ENGAGED],
   claudeTagUserIDs: ['U0123ABCDEF'],
@@ -39570,6 +39695,1661 @@ var_dump($betaPluginMarketplaceValidationReport);
 }
 ```
 
+## Beta › Organization › Connectors
+
+### List Connectors
+
+`$client->beta->organization->connectors->list(?\Datetime createdAtGt, ?\Datetime createdAtGte, ?\Datetime createdAtLt, ?\Datetime createdAtLte, ?list<string> directoryConnectorIDs, ?bool enabled, ?InstallationSource installationSource, ?int limit, ?string organizationID, ?string page, ?list<AnthropicBeta> betas): PageCursor<Connector>`
+
+**GET** `/v1/organizations/connectors`
+
+List the organization's Connectors, the most recently added first.
+
+A Connector is a remote MCP server the organization has added for its members: from
+the connector directory in claude.ai, as a custom connector by URL, by approving a
+Connector Request, or added by Anthropic (see `created_by`). A removed connector is not
+listed. `enabled` is the owner's on/off switch, and `tool_policies` are the most the
+owner lets members allow for each tool, with `*` as the connector-wide default. What
+each RBAC Role grants for a connector is on the List Connector RBAC Roles endpoint.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `createdAtGt?: optional \Datetime` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+- `createdAtLt?: optional \Datetime` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  RFC 3339 timestamp bound; combine [gte], [gt], [lte], [lt].
+
+- `directoryConnectorIDs?: optional list<string>` (query parameter)
+
+  Only connectors added from these directory listings (prefixed `mcpd_`); at most 100.
+
+- `enabled?: optional bool` (query parameter)
+
+  Only connectors whose `enabled` switch has this value.
+
+- `installationSource?: optional InstallationSource` (query parameter)
+
+  Only connectors added this way: `directory` or `custom`.
+
+- `limit?: optional int` (query parameter)
+
+  Page size; default 20, max 100.
+
+  default: 20
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `page?: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class Connector`
+
+  - `"connector" type`
+
+    Object type. Always `connector`.
+
+  - `string id`
+
+    Tagged ID of the connector (`mcpsrv_` prefix).
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the organization added the connector.
+
+  - `?CreatedBy createdBy`
+
+    Who added the connector: a `user_actor` for a member, an `api_actor` for an Admin API key, or a `system_actor` for an automated Anthropic process (see its `service`). null when this is not known: a connector at the URL of one of the default connectors Anthropic adds to organizations, added before 2026-07-01 UTC, when either Anthropic or a member may have added it; or, rarely, one added by an account that no longer exists. A `user_actor`'s `name` and `email_address` are null once the person has left the organization or deleted their account.
+
+  - `?DirectoryConnector directoryConnector`
+
+    The directory listing the connector was added from; null for a custom connector.
+
+  - `bool enabled`
+
+    The owner's on/off switch: false exactly when `tool_policies` has a `*` entry of `blocked`.
+
+  - `InstallationSource installationSource`
+
+    `directory` when added from a directory listing, otherwise `custom`.
+
+  - `bool managedAuth`
+
+    Whether managed sign-in through the organization's identity provider is on.
+
+  - `?string name`
+
+    Display name; null when it cannot currently be read.
+
+  - `list<ConnectorToolPolicy> toolPolicies`
+
+    The most the owner lets members allow for each tool. A tool without an entry is unrestricted; `*` comes first, then entries by `tool_name`, each name once.
+
+  - `\Datetime updatedAt`
+
+    RFC 3339 datetime string: when the connector's name, URL or other settings last changed. Setting a tool restriction alone does not change it.
+
+  - `?UpdatedBy updatedBy`
+
+    Who last changed the connector's own settings; null until someone has, or when the last change was Anthropic's. A `user_actor`'s `name` and `email_address` follow the same rule as on `created_by`.
+
+  - `?string url`
+
+    The origin (scheme://host[:port]) of the connector's URL, never its path or query; null when the stored URL has no publishable origin.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `TooManyConnectorsException` (HTTP status 400, error code `too_many_connectors`)
+
+  The organization has more connectors than this endpoint can list or, with the `enabled` filter, more connector tool restrictions than it can filter by, and retrying will not help. The message says whether listing without `enabled` will.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->organization->connectors->list(
+  createdAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  directoryConnectorIDs: ['string'],
+  enabled: true,
+  installationSource: 'custom',
+  limit: 1,
+  organizationID: 'organization_id',
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "created_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "directory_connector": {
+        "id": "id",
+        "description": "description",
+        "directory_url": "directory_url",
+        "name": "name",
+        "type": "directory_connector",
+        "url": "url"
+      },
+      "enabled": true,
+      "installation_source": "custom",
+      "managed_auth": true,
+      "name": "name",
+      "tool_policies": [
+        {
+          "max_permission": "allow",
+          "tool_name": "tool_name"
+        }
+      ],
+      "type": "connector",
+      "updated_at": "2019-12-27T18:11:19.117Z",
+      "updated_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "url": "url"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Connector
+
+`$client->beta->organization->connectors->retrieve(string connectorID, ?string organizationID, ?list<AnthropicBeta> betas): Connector`
+
+**GET** `/v1/organizations/connectors/{connector_id}`
+
+Retrieve one of the organization's Connectors by ID.
+
+A connector the organization has removed returns `404`.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `connectorID: string` (path parameter)
+
+  ID of the Connector (prefixed `mcpsrv_`).
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class Connector`
+
+  - `"connector" type`
+
+    Object type. Always `connector`.
+
+  - `string id`
+
+    Tagged ID of the connector (`mcpsrv_` prefix).
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the organization added the connector.
+
+  - `?CreatedBy createdBy`
+
+    Who added the connector: a `user_actor` for a member, an `api_actor` for an Admin API key, or a `system_actor` for an automated Anthropic process (see its `service`). null when this is not known: a connector at the URL of one of the default connectors Anthropic adds to organizations, added before 2026-07-01 UTC, when either Anthropic or a member may have added it; or, rarely, one added by an account that no longer exists. A `user_actor`'s `name` and `email_address` are null once the person has left the organization or deleted their account.
+
+  - `?DirectoryConnector directoryConnector`
+
+    The directory listing the connector was added from; null for a custom connector.
+
+  - `bool enabled`
+
+    The owner's on/off switch: false exactly when `tool_policies` has a `*` entry of `blocked`.
+
+  - `InstallationSource installationSource`
+
+    `directory` when added from a directory listing, otherwise `custom`.
+
+  - `bool managedAuth`
+
+    Whether managed sign-in through the organization's identity provider is on.
+
+  - `?string name`
+
+    Display name; null when it cannot currently be read.
+
+  - `list<ConnectorToolPolicy> toolPolicies`
+
+    The most the owner lets members allow for each tool. A tool without an entry is unrestricted; `*` comes first, then entries by `tool_name`, each name once.
+
+  - `\Datetime updatedAt`
+
+    RFC 3339 datetime string: when the connector's name, URL or other settings last changed. Setting a tool restriction alone does not change it.
+
+  - `?UpdatedBy updatedBy`
+
+    Who last changed the connector's own settings; null until someone has, or when the last change was Anthropic's. A `user_actor`'s `name` and `email_address` follow the same rule as on `created_by`.
+
+  - `?string url`
+
+    The origin (scheme://host[:port]) of the connector's URL, never its path or query; null when the stored URL has no publishable origin.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaConnector = $client->beta->organization->connectors->retrieve(
+  'connector_id',
+  organizationID: 'organization_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaConnector);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "created_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "enabled": true,
+  "installation_source": "custom",
+  "managed_auth": true,
+  "name": "name",
+  "tool_policies": [
+    {
+      "max_permission": "allow",
+      "tool_name": "tool_name"
+    }
+  ],
+  "type": "connector",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "updated_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "url": "url"
+}
+```
+
+## Beta › Organization › Connectors › RBAC Roles
+
+### List Connector RBAC Roles
+
+`$client->beta->organization->connectors->rbacRoles->list(string connectorID, ?int limit, ?string organizationID, ?string page, ?list<AnthropicBeta> betas): PageCursor<BetaConnectorRBACRole>`
+
+**GET** `/v1/organizations/connectors/{connector_id}/rbac_roles`
+
+List what each of the organization's RBAC Roles grants for one Connector.
+
+There is one entry per RBAC Role the organization has, whether or not the role grants
+the connector, in the order the List RBAC Roles endpoint returns the roles. RBAC Roles
+limit only members whose organization role is `managed`. Such a member may use the
+connector when any RBAC Role they hold grants it, and the Connector's `enabled` switch
+and `tool_policies` still apply. An organization with no RBAC Roles gets an empty
+list. Read a role's `display_name` with the Get RBAC Role endpoint, which needs its
+own scopes.
+
+An entry's `permission` is `unknown` when this endpoint did not determine that role's
+access, because the role holds more permissions than this endpoint reads or was no
+longer found when its permissions were read. Do not read `unknown` as `blocked`. Read
+the page again, and if the value persists, list that role's permissions with the List
+RBAC Role Permissions endpoint, which needs one of its own scopes, such as
+`read:org_audit`.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `connectorID: string` (path parameter)
+
+  ID of the Connector (prefixed `mcpsrv_`).
+
+- `limit?: optional int` (query parameter)
+
+  Page size; default 20, max 100.
+
+  default: 20
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `page?: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class BetaConnectorRBACRole`
+
+  - `"connector_rbac_role" type`
+
+    Object type. Always `connector_rbac_role`.
+
+  - `string connectorID`
+
+    Tagged ID of the connector (`mcpsrv_` prefix).
+
+  - `?GrantedVia grantedVia`
+
+    null when `permission` is `blocked` or `unknown`; otherwise `connector` when a tool-access grant of the role is on this connector or one of its tools, and `all_connectors` when only the role's grant on all connectors grants it. It says where a grant exists, not which grant set the level.
+
+  - `Permission permission`
+
+    `allow` (members need not approve each tool call), `ask` (members approve tool calls), `blocked` (the role does not grant the connector), `custom` (the role grants some of the connector's tools individually) or `unknown` (this endpoint did not read the role's grants, because the role holds more permissions than this endpoint reads or was no longer found when its grants were read; list them with the List RBAC Role Permissions endpoint).
+
+  - `string rbacRoleID`
+
+    Tagged ID of the RBAC Role (`rbac_role_` prefix), as the RBAC Roles endpoints list it.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->organization->connectors->rbacRoles->list(
+  'connector_id',
+  limit: 1,
+  organizationID: 'organization_id',
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "connector_id": "connector_id",
+      "granted_via": "all_connectors",
+      "permission": "allow",
+      "rbac_role_id": "rbac_role_id",
+      "type": "connector_rbac_role"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+## Beta › Organization › Connector Requests
+
+### List Connector Requests
+
+`$client->beta->organization->connectorRequests->list(?list<string> actorIDs, ?list<string> directoryConnectorIDs, ?int limit, ?string organizationID, ?string page, ?list<ConnectorRequestStatus> status, ?list<AnthropicBeta> betas): PageCursor<ConnectorRequest>`
+
+**GET** `/v1/organizations/connector_requests`
+
+List the organization's Connector Requests, the most recently requested first.
+
+A Connector Request gathers the requests that the organization's members make, in
+claude.ai's connector directory, for one connector. There is one per directory connector
+that a current member has asked for, identified by `directory_connector.id`, with no ID
+of its own. Its `status` is `pending` while any member is waiting for a decision, and
+otherwise reports the most recent decision, made through this API or by an owner in
+claude.ai. When a member asks again after a decision, the same Connector Request
+returns to `pending`. Only current members' requests count: when a member leaves,
+their requests stop counting, and a Connector Request with no requester left is no
+longer returned.
+
+Filters combine, and apply again on every page, so a Connector Request decided while
+you page through `status[]=pending` drops out of later pages, and one asked for again
+while you page can appear twice or be skipped. A recent decision or block change,
+made through this API or in claude.ai, may not show in reads right away.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `actorIDs?: optional list<string>` (query parameter)
+
+  Only the Connector Requests these members asked for (user IDs, prefixed `user_`); at most 100.
+
+- `directoryConnectorIDs?: optional list<string>` (query parameter)
+
+  Only the Connector Requests for these directory connectors (prefixed `mcpd_`); at most 100.
+
+- `limit?: optional int` (query parameter)
+
+  Page size; default 20, max 100.
+
+  default: 20
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `page?: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `status?: optional list<ConnectorRequestStatus>` (query parameter)
+
+  Only Connector Requests with these statuses. Omit for all.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class ConnectorRequest`
+
+  - `"connector_request" type`
+
+    Object type. Always `connector_request`.
+
+  - `bool blocked`
+
+    Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+  - `?string connectorID`
+
+    ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+  - `DirectoryConnector directoryConnector`
+
+    The directory connector the members asked for.
+
+  - `\Datetime latestRequestedAt`
+
+    RFC 3339 datetime string: when a member most recently asked.
+
+  - `?string resolutionID`
+
+    Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+  - `?\Datetime resolvedAt`
+
+    RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+  - `?ConnectorRequestResolvedBy resolvedBy`
+
+    Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+  - `ConnectorRequestStatus status`
+
+    `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `TooManyConnectorRequestsException` (HTTP status 400, error code `too_many_connector_requests`)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Organization\ConnectorRequests\ConnectorRequestStatus;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->organization->connectorRequests->list(
+  actorIDs: ['string'],
+  directoryConnectorIDs: ['string'],
+  limit: 1,
+  organizationID: 'organization_id',
+  page: 'page',
+  status: [ConnectorRequestStatus::APPROVED],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "blocked": true,
+      "connector_id": "connector_id",
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "directory_connector": {
+        "id": "id",
+        "description": "description",
+        "directory_url": "directory_url",
+        "name": "name",
+        "type": "directory_connector",
+        "url": "url"
+      },
+      "latest_requested_at": "2019-12-27T18:11:19.117Z",
+      "resolution_id": "resolution_id",
+      "resolved_at": "2019-12-27T18:11:19.117Z",
+      "resolved_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "status": "approved",
+      "type": "connector_request"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Connector Request
+
+`$client->beta->organization->connectorRequests->retrieve(string directoryConnectorID, ?string organizationID, ?list<AnthropicBeta> betas): ConnectorRequest`
+
+**GET** `/v1/organizations/connector_requests/{directory_connector_id}`
+
+Retrieve the organization's Connector Request for one directory connector.
+
+Returns `404` when no current member of the organization has asked for the connector.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `directoryConnectorID: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class ConnectorRequest`
+
+  - `"connector_request" type`
+
+    Object type. Always `connector_request`.
+
+  - `bool blocked`
+
+    Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+  - `?string connectorID`
+
+    ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+  - `DirectoryConnector directoryConnector`
+
+    The directory connector the members asked for.
+
+  - `\Datetime latestRequestedAt`
+
+    RFC 3339 datetime string: when a member most recently asked.
+
+  - `?string resolutionID`
+
+    Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+  - `?\Datetime resolvedAt`
+
+    RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+  - `?ConnectorRequestResolvedBy resolvedBy`
+
+    Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+  - `ConnectorRequestStatus status`
+
+    `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `TooManyConnectorRequestsException` (HTTP status 400, error code `too_many_connector_requests`)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaConnectorRequest = $client
+  ->beta
+  ->organization
+  ->connectorRequests
+  ->retrieve(
+  'directory_connector_id',
+  organizationID: 'organization_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaConnectorRequest);
+```
+
+##### Response (200)
+
+```json
+{
+  "blocked": true,
+  "connector_id": "connector_id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "latest_requested_at": "2019-12-27T18:11:19.117Z",
+  "resolution_id": "resolution_id",
+  "resolved_at": "2019-12-27T18:11:19.117Z",
+  "resolved_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "status": "approved",
+  "type": "connector_request"
+}
+```
+
+### Approve Connector Request
+
+`$client->beta->organization->connectorRequests->approve(string directoryConnectorID, ?list<AnthropicBeta> betas): ConnectorRequest`
+
+**POST** `/v1/organizations/connector_requests/{directory_connector_id}/approve`
+
+Approve the organization's Connector Request for one directory connector: enable the
+connector for the organization and approve every member waiting on it.
+
+The connector is enabled exactly as when an owner enables it in claude.ai with no
+options: under the listing's name and URL, without managed sign-in, and with no RBAC
+Role assignment, so members whose role grants all connectors can use it at once. Every
+waiting member is approved, with this key as `resolved_by` and one new `resolution_id`,
+any Connector Request Block on the connector is removed, and the returned Connector
+Request's `connector_id` is the enabled Connector's ID. If the organization already has
+a Connector for the listing, nothing is created and the members are approved against it.
+
+The call is accepted while the Connector Request is `pending` or `approved`. While it is
+`approved` and the organization still has the Connector, the call enables nothing and
+only removes any block. While it is `denied`, the call returns a `400` with error code
+`connector_request_denied`, because enabling a connector with nobody waiting would
+leave the status `denied`. Enable the connector in claude.ai's settings instead, or
+remove any Connector Request Block and approve after a member asks again.
+
+Some connectors cannot be enabled through this API while the organization has no
+Connector for the listing, and return a `400`: one that needs input at enable time that
+only claude.ai's settings can take (`connector_requires_setup`, whose `details.setup`
+says which input), one the organization enabled earlier and has since removed
+(`connector_previously_removed`), any connector while the organization must accept
+legal terms each time it enables one (`legal_attestation_required`), and one that
+cannot be enabled in claude.ai either (`connector_unavailable`). In the first three
+cases an owner can enable the connector in claude.ai, which approves this request; in
+the last, deny the request so that the members waiting on it are answered. Approvals
+that enable a connector are also rate limited for each organization, beyond the Admin
+API's request limits, and a `429` means nothing changed.
+
+Approving is done in steps that each take effect on their own. A `503` means the call
+may have stopped part of the way: a Connector it enabled stays enabled, members it
+approved stay approved, and repeating the call finishes it. A `503` with error code
+`block_not_removed` means that everything but removing the block was done. Repeat the
+call, or delete the Connector Request Block, to finish.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `directoryConnectorID: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class ConnectorRequest`
+
+  - `"connector_request" type`
+
+    Object type. Always `connector_request`.
+
+  - `bool blocked`
+
+    Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+  - `?string connectorID`
+
+    ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+  - `DirectoryConnector directoryConnector`
+
+    The directory connector the members asked for.
+
+  - `\Datetime latestRequestedAt`
+
+    RFC 3339 datetime string: when a member most recently asked.
+
+  - `?string resolutionID`
+
+    Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+  - `?\Datetime resolvedAt`
+
+    RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+  - `?ConnectorRequestResolvedBy resolvedBy`
+
+    Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+  - `ConnectorRequestStatus status`
+
+    `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `CMEKKeyDisabledException` (HTTP status 400, error code `cmek_key_disabled`)
+
+  The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
+
+- `ConnectorPreviouslyRemovedException` (HTTP status 400, error code `connector_previously_removed`)
+
+  The organization enabled this connector earlier and has since removed it, and only an owner in claude.ai can enable it again, which approves the Connector Request.
+
+- `ConnectorRequestDeniedException` (HTTP status 400, error code `connector_request_denied`)
+
+  The Connector Request was denied and no member is waiting on it, so it cannot be approved. Enable the connector in claude.ai's settings, or remove any Connector Request Block and approve after a member asks again.
+
+- `ConnectorRequiresSetupException` (HTTP status 400, error code `connector_requires_setup`)
+
+  Enabling the connector needs input that only claude.ai's settings can take, so it cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
+
+- `ConnectorUnavailableException` (HTTP status 400, error code `connector_unavailable`)
+
+  The connector cannot be enabled for the organization, through this API or in claude.ai: for example, the connector directory no longer lists it or does not offer it to the organization. Deny the Connector Request so that the members waiting on it are answered.
+
+- `BetaLegalAttestationRequiredException` (HTTP status 400, error code `legal_attestation_required`)
+
+  The organization must accept legal terms each time it enables a connector, which only a signed-in owner can do, so the connector cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
+
+- `TooManyConnectorRequestsException` (HTTP status 400, error code `too_many_connector_requests`)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `BlockNotRemovedException` (HTTP status 503, error code `block_not_removed`)
+
+  The connector was enabled and the Connector Request approved, but its Connector Request Block could not be removed. Repeat the request, or delete the block, to finish.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaConnectorRequest = $client->beta->organization->connectorRequests->approve(
+  'directory_connector_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+);
+
+var_dump($betaConnectorRequest);
+```
+
+##### Response (200)
+
+```json
+{
+  "blocked": true,
+  "connector_id": "connector_id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "latest_requested_at": "2019-12-27T18:11:19.117Z",
+  "resolution_id": "resolution_id",
+  "resolved_at": "2019-12-27T18:11:19.117Z",
+  "resolved_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "status": "approved",
+  "type": "connector_request"
+}
+```
+
+### Deny Connector Request
+
+`$client->beta->organization->connectorRequests->deny(string directoryConnectorID, ?bool block, ?list<AnthropicBeta> betas): ConnectorRequest`
+
+**POST** `/v1/organizations/connector_requests/{directory_connector_id}/deny`
+
+Deny the organization's Connector Request for one directory connector: every member
+waiting on it is denied, and with `block` the connector is also blocked, so that
+members can no longer ask for it.
+
+The denial uses this key as `resolved_by` and one new `resolution_id`. Members are not
+emailed, and claude.ai shows them the outcome. The call is also accepted as a retry
+while the Connector Request is `denied`, and then sets the block if `block` is true
+and no block is set yet. While the Connector Request is `approved`, the call returns a `400`
+with error code `connector_request_approved`. Set a Connector Request Block instead if
+members should not be able to ask for the connector again.
+
+Denying is done in steps that each take effect on their own. A `503` means the call may
+have stopped part of the way: members it denied stay denied, and repeating the call
+finishes it. A `503` with error code `block_not_recorded` means that the members were
+denied but the block was not recorded. Repeat the call to finish.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `directoryConnectorID: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `block?: optional bool`
+
+  Also set a Connector Request Block on the connector, so that members can no longer ask for it. Defaults to `false`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class ConnectorRequest`
+
+  - `"connector_request" type`
+
+    Object type. Always `connector_request`.
+
+  - `bool blocked`
+
+    Whether a Connector Request Block is set on the connector, so that members cannot ask for it.
+
+  - `?string connectorID`
+
+    ID of the organization's Connector for this listing (prefixed `mcpsrv_`), however it was added. null while the organization has none, including after it removed one.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the earliest of its current requesters asked.
+
+  - `DirectoryConnector directoryConnector`
+
+    The directory connector the members asked for.
+
+  - `\Datetime latestRequestedAt`
+
+    RFC 3339 datetime string: when a member most recently asked.
+
+  - `?string resolutionID`
+
+    Identifies the decision that `status` reports (prefixed `rsln_`); the same on every requester that decision answered. null while `pending`, or when that decision was made before decisions had identifiers.
+
+  - `?\Datetime resolvedAt`
+
+    RFC 3339 datetime string: when the decision that `status` reports was made; null while `pending`.
+
+  - `?ConnectorRequestResolvedBy resolvedBy`
+
+    Who made the decision that `status` reports: an `api_actor` for an Admin API key, named even after the key is deleted, or a `user_actor` for an owner in claude.ai. null while `pending`, when the deciding owner has left the organization or deleted their account, or when Anthropic enabled the connector.
+
+  - `ConnectorRequestStatus status`
+
+    `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `ConnectorRequestApprovedException` (HTTP status 400, error code `connector_request_approved`)
+
+  The Connector Request is already approved and no member is waiting on it, so it cannot be denied. Set a Connector Request Block if members should not be able to ask for the connector again.
+
+- `TooManyConnectorRequestsException` (HTTP status 400, error code `too_many_connector_requests`)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `BlockNotRecordedException` (HTTP status 503, error code `block_not_recorded`)
+
+  The members waiting on the connector were denied, but the Connector Request Block could not be recorded. Repeat the request to finish.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaConnectorRequest = $client->beta->organization->connectorRequests->deny(
+  'directory_connector_id',
+  block: true,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaConnectorRequest);
+```
+
+##### Response (200)
+
+```json
+{
+  "blocked": true,
+  "connector_id": "connector_id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "latest_requested_at": "2019-12-27T18:11:19.117Z",
+  "resolution_id": "resolution_id",
+  "resolved_at": "2019-12-27T18:11:19.117Z",
+  "resolved_by": {
+    "email_address": "email_address",
+    "name": "name",
+    "type": "user_actor",
+    "user_id": "user_id"
+  },
+  "status": "approved",
+  "type": "connector_request"
+}
+```
+
+## Beta › Organization › Connector Requests › Requesters
+
+### List Connector Request Requesters
+
+`$client->beta->organization->connectorRequests->requesters->list(string directoryConnectorID, ?list<string> actorIDs, ?int limit, ?string organizationID, ?string page, ?list<string> resolutionIDs, ?list<ConnectorRequestStatus> status, ?list<AnthropicBeta> betas): PageCursor<BetaConnectorRequestRequester>`
+
+**GET** `/v1/organizations/connector_requests/{directory_connector_id}/requesters`
+
+List the members who asked for one directory connector, one entry per request, newest
+first.
+
+A member who asked again after a decision has one entry per request, and only current
+members' requests are listed. The entries that one decision answered share its
+`resolution_id`, so filter by `resolution_ids[]` to list the members one decision
+answered. Returns `404` when no current member of the organization has asked for the
+connector.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `directoryConnectorID: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `actorIDs?: optional list<string>` (query parameter)
+
+  Only these members' requests (user IDs, prefixed `user_`); at most 100.
+
+- `limit?: optional int` (query parameter)
+
+  Page size; default 20, max 100.
+
+  default: 20
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `page?: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `resolutionIDs?: optional list<string>` (query parameter)
+
+  Only the requests these decisions answered (`resolution_id` values, prefixed `rsln_`); at most 100.
+
+- `status?: optional list<ConnectorRequestStatus>` (query parameter)
+
+  Only requests with these statuses. Omit for all.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class BetaConnectorRequestRequester`
+
+  - `"connector_request_requester" type`
+
+    Object type. Always `connector_request_requester`.
+
+  - `Actor actor`
+
+    The member who asked, as a `user_actor`.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the member asked.
+
+  - `string directoryConnectorID`
+
+    The Connector Request this entry belongs to: the directory connector's ID (prefixed `mcpd_`).
+
+  - `?string resolutionID`
+
+    Identifies the decision that answered this request (prefixed `rsln_`), as on a Connector Request's `resolution_id`, and null in the same cases.
+
+  - `?\Datetime resolvedAt`
+
+    RFC 3339 datetime string: when this request was decided; null while `pending`.
+
+  - `?ConnectorRequestResolvedBy resolvedBy`
+
+    Who decided this request, as on a Connector Request's `resolved_by`, and null in the same cases.
+
+  - `ConnectorRequestStatus status`
+
+    `pending` until this request is decided, then `approved` or `denied`.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `TooManyConnectorRequestsException` (HTTP status 400, error code `too_many_connector_requests`)
+
+  There are more connector requests than this endpoint can read in one call, and retrying will not help. The message says which filter, if any, narrows the call.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Organization\ConnectorRequests\ConnectorRequestStatus;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->organization->connectorRequests->requesters->list(
+  'directory_connector_id',
+  actorIDs: ['string'],
+  limit: 1,
+  organizationID: 'organization_id',
+  page: 'page',
+  resolutionIDs: ['string'],
+  status: [ConnectorRequestStatus::APPROVED],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "actor": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "directory_connector_id": "directory_connector_id",
+      "resolution_id": "resolution_id",
+      "resolved_at": "2019-12-27T18:11:19.117Z",
+      "resolved_by": {
+        "email_address": "email_address",
+        "name": "name",
+        "type": "user_actor",
+        "user_id": "user_id"
+      },
+      "status": "approved",
+      "type": "connector_request_requester"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+## Beta › Organization › Connector Request Blocks
+
+### List Connector Request Blocks
+
+`$client->beta->organization->connectorRequestBlocks->list(?int limit, ?string organizationID, ?string page, ?list<AnthropicBeta> betas): PageCursor<ConnectorRequestBlock>`
+
+**GET** `/v1/organizations/connector_request_blocks`
+
+List the organization's Connector Request Blocks, the most recently set first.
+
+A Connector Request Block stops the organization's members from asking for one directory
+connector in claude.ai. It is identified by `directory_connector.id` and has no ID of
+its own. A block is set with the Set Connector Request Block endpoint, by denying a
+Connector Request with `block`, or by an owner who declines the connector with a block
+in claude.ai, and it does not expire. It is removed with the Delete Connector Request
+Block endpoint, by approving the connector's Connector Request, or when an owner enables
+the connector in claude.ai. A block can exist for a connector that nobody asked for,
+and is independent of a Connector Request's `status`.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `limit?: optional int` (query parameter)
+
+  Page size; default 20, max 1000.
+
+  default: 20
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `page?: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class ConnectorRequestBlock`
+
+  - `"connector_request_block" type`
+
+    Object type. Always `connector_request_block`.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the block was last set. Setting a block through this API when one is already present does not change it, and an owner who declines the connector with a block again in claude.ai moves it.
+
+  - `DirectoryConnector directoryConnector`
+
+    The blocked directory connector. When the connector directory does not show the listing to the organization, only `id` is set.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$page = $client->beta->organization->connectorRequestBlocks->list(
+  limit: 1,
+  organizationID: 'organization_id',
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "created_at": "2019-12-27T18:11:19.117Z",
+      "directory_connector": {
+        "id": "id",
+        "description": "description",
+        "directory_url": "directory_url",
+        "name": "name",
+        "type": "directory_connector",
+        "url": "url"
+      },
+      "type": "connector_request_block"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Get Connector Request Block
+
+`$client->beta->organization->connectorRequestBlocks->retrieve(string directoryConnectorID, ?string organizationID, ?list<AnthropicBeta> betas): ConnectorRequestBlock`
+
+**GET** `/v1/organizations/connector_request_blocks/{directory_connector_id}`
+
+Retrieve the organization's Connector Request Block for one directory connector.
+
+Returns `404` when the connector is not blocked.
+
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `directoryConnectorID: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `organizationID?: optional string` (query parameter)
+
+  For a `read:compliance_org_data` or `read:org_audit` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Connectors API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class ConnectorRequestBlock`
+
+  - `"connector_request_block" type`
+
+    Object type. Always `connector_request_block`.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the block was last set. Setting a block through this API when one is already present does not change it, and an owner who declines the connector with a block again in claude.ai moves it.
+
+  - `DirectoryConnector directoryConnector`
+
+    The blocked directory connector. When the connector directory does not show the listing to the organization, only `id` is set.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaConnectorRequestBlock = $client
+  ->beta
+  ->organization
+  ->connectorRequestBlocks
+  ->retrieve(
+  'directory_connector_id',
+  organizationID: 'organization_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaConnectorRequestBlock);
+```
+
+##### Response (200)
+
+```json
+{
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "type": "connector_request_block"
+}
+```
+
+### Set Connector Request Block
+
+`$client->beta->organization->connectorRequestBlocks->set(string directoryConnectorID, ?list<AnthropicBeta> betas): ConnectorRequestBlock`
+
+**POST** `/v1/organizations/connector_request_blocks/{directory_connector_id}`
+
+Block one directory connector for the organization, whether or not any member asked
+for it.
+
+Members can no longer ask for the connector, and every member waiting on it is denied,
+as the Deny Connector Request endpoint does. The block is set whatever the Connector
+Request's `status`. A block that is already present is left as it is and returned. Only
+a connector that the connector directory lists and shows to the organization can be
+blocked with this endpoint, and any other returns `404`. To block one that it no longer
+shows, deny its Connector Request with `block`. A block on a connector that the
+organization has enabled takes effect once the connector is removed.
+
+Setting a block is done in steps that each take effect on their own. A `503` means the
+call may have stopped part of the way: members it denied stay denied, no block was
+recorded, and repeating the call finishes it. A `503` with error code
+`block_not_recorded` means that every waiting member was denied but the block was not
+recorded. Repeat the call to finish. If the directory has stopped showing the
+connector meanwhile, the repeat returns `404`, and denying its Connector Request with
+`block` sets the block instead.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `directoryConnectorID: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class ConnectorRequestBlock`
+
+  - `"connector_request_block" type`
+
+    Object type. Always `connector_request_block`.
+
+  - `\Datetime createdAt`
+
+    RFC 3339 datetime string: when the block was last set. Setting a block through this API when one is already present does not change it, and an owner who declines the connector with a block again in claude.ai moves it.
+
+  - `DirectoryConnector directoryConnector`
+
+    The blocked directory connector. When the connector directory does not show the listing to the organization, only `id` is set.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `BlockNotRecordedException` (HTTP status 503, error code `block_not_recorded`)
+
+  The members waiting on the connector were denied, but the Connector Request Block could not be recorded. Repeat the request to finish.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaConnectorRequestBlock = $client
+  ->beta
+  ->organization
+  ->connectorRequestBlocks
+  ->set(
+  'directory_connector_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+);
+
+var_dump($betaConnectorRequestBlock);
+```
+
+##### Response (200)
+
+```json
+{
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "directory_connector": {
+    "id": "id",
+    "description": "description",
+    "directory_url": "directory_url",
+    "name": "name",
+    "type": "directory_connector",
+    "url": "url"
+  },
+  "type": "connector_request_block"
+}
+```
+
+### Delete Connector Request Block
+
+`$client->beta->organization->connectorRequestBlocks->delete(string directoryConnectorID, ?list<AnthropicBeta> betas): DeletedConnectorRequestBlock`
+
+**DELETE** `/v1/organizations/connector_request_blocks/{directory_connector_id}`
+
+Remove the organization's Connector Request Block for one directory connector, so that
+members can ask for the connector again.
+
+Nothing else changes: members waiting on the connector keep waiting, and the connector
+is not enabled. Returns `404` when the connector is not blocked, including when its
+block was already removed.
+
+**Accepted credentials:** an Admin API key with the `write:connector_requests` scope.
+
+Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Parameters
+
+- `directoryConnectorID: string` (path parameter)
+
+  ID of the connector's listing in the connector directory (prefixed `mcpd_`), the same ID as `directory_connector.id` on Connector Requests and Connector Request Blocks.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header.
+
+#### Returns
+
+- `class DeletedConnectorRequestBlock`
+
+  - `"connector_request_block_deleted" type`
+
+    Object type. Always `connector_request_block_deleted`.
+
+  - `string directoryConnectorID`
+
+    The directory connector whose block was removed (prefixed `mcpd_`).
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaDeletedConnectorRequestBlock = $client
+  ->beta
+  ->organization
+  ->connectorRequestBlocks
+  ->delete(
+  'directory_connector_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+);
+
+var_dump($betaDeletedConnectorRequestBlock);
+```
+
+##### Response (200)
+
+```json
+{
+  "directory_connector_id": "directory_connector_id",
+  "type": "connector_request_block_deleted"
+}
+```
+
 ## Beta › Organization › Telemetry Destinations
 
 ### Create a Telemetry Destination
@@ -40055,7 +41835,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   The new workspace scope, in the same form as on create. The field can't be `null`.
 
-  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again.
+  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces.
 
 - `betas?: optional list<AnthropicBeta>` (header parameter)
 
@@ -43376,7 +45156,7 @@ var_dump($page);
 
 **GET** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
 
 #### Parameters
 
@@ -43535,11 +45315,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
 
-  The Bundle has an attachment this API does not support editing, so its instructions can be changed only in claude.ai.
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
 
 - `BundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
 
-  This Bundle's instructions are managed in claude.ai and can't be changed through the API.
+  This Bundle is managed in claude.ai and can't be changed through the API.
 
 - `APIKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
 
@@ -43593,6 +45373,454 @@ var_dump($betaClaudeTagBundle);
   "instructions": "instructions",
   "type": "bundle",
   "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Plugins
+
+### Get Bundle Plugins
+
+`$client->beta->organization->claudeTag->bundles->plugins->retrieve(string bundleID, ?list<AnthropicBeta> betas): BetaClaudeTagBundlePlugins`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+
+Get the identifiers of the Plugins a Bundle holds.
+
+#### Parameters
+
+- `bundleID: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+#### Returns
+
+- `class BetaClaudeTagBundlePlugins`
+
+  - `"bundle_plugins" type`
+
+  - `string bundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `list<string> pluginIDs`
+
+    The Plugins' identifiers, in the order the Bundle holds them. Each starts with `plugin_`, except that an entry added in claude.ai can have another form. Empty when it holds none.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `APIKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `ClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `ComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `OrganizationLevelScopedAPIKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaClaudeTagBundlePlugins = $client
+  ->beta
+  ->organization
+  ->claudeTag
+  ->bundles
+  ->plugins
+  ->retrieve(
+  'capp_011CZkZjLP1cWxj5EtMmdgbq',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaClaudeTagBundlePlugins);
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "plugin_ids": [
+    "plugin_01JyHfbRkZvD1gW7oTqXc3Ne"
+  ],
+  "type": "bundle_plugins"
+}
+```
+
+### Update Bundle Plugins
+
+`$client->beta->organization->claudeTag->bundles->plugins->update(string bundleID, ?list<string> pluginIDs, ?list<AnthropicBeta> betas): BetaClaudeTagBundlePlugins`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/plugins`
+
+Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null or an empty list clears it, and leaving it out changes nothing. Each Plugin the update adds must be available to the organization; one the Bundle already holds can always be kept. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### Parameters
+
+- `bundleID: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `pluginIDs?: optional list<string>`
+
+  The Plugins the Bundle is to hold, which replace the whole list. Each one the update adds is an identifier starting with `plugin_`, and entries the Bundle already holds can be sent back as they are. At most 200 distinct entries when the update adds one. Null or an empty list clears it.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+#### Returns
+
+- `class BetaClaudeTagBundlePlugins`
+
+  - `"bundle_plugins" type`
+
+  - `string bundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `list<string> pluginIDs`
+
+    The Plugins' identifiers, in the order the Bundle holds them. Each starts with `plugin_`, except that an entry added in claude.ai can have another form. Empty when it holds none.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `BundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `PluginLimitExceededException` (HTTP status 400, error code `plugin_limit_exceeded`)
+
+  The update adds an entry, and the list would hold more distinct entries than the limit.
+
+- `PluginNotAvailableException` (HTTP status 400, error code `plugin_not_available`)
+
+  The update adds a Plugin that is not available to the organization.
+
+- `APIKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `ClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `ComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `OrganizationLevelScopedAPIKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `SlackChannelSetUpSettingsConflictException` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaClaudeTagBundlePlugins = $client
+  ->beta
+  ->organization
+  ->claudeTag
+  ->bundles
+  ->plugins
+  ->update(
+  'capp_011CZkZjLP1cWxj5EtMmdgbq',
+  pluginIDs: ['plugin_01JyHfbRkZvD1gW7oTqXc3Ne'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaClaudeTagBundlePlugins);
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "plugin_ids": [
+    "plugin_01JyHfbRkZvD1gW7oTqXc3Ne"
+  ],
+  "type": "bundle_plugins"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Repositories
+
+### Get Bundle Repositories
+
+`$client->beta->organization->claudeTag->bundles->repositories->retrieve(string bundleID, ?list<AnthropicBeta> betas): BetaClaudeTagBundleRepositories`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+
+Get the GitHub repositories a Bundle grants Claude read and write access to, by their current names. Read-only access, access to a personal account's repositories, and access that Claude's GitHub App cannot use now are not returned.
+
+#### Parameters
+
+- `bundleID: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+#### Returns
+
+- `class BetaClaudeTagBundleRepositories`
+
+  - `"bundle_repositories" type`
+
+  - `string bundleID`
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `list<string> repositories`
+
+    Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `APIKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `ClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `ComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `OrganizationLevelScopedAPIKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaClaudeTagBundleRepositories = $client
+  ->beta
+  ->organization
+  ->claudeTag
+  ->bundles
+  ->repositories
+  ->retrieve(
+  'capp_011CZkZjLP1cWxj5EtMmdgbq',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaClaudeTagBundleRepositories);
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "repositories": [
+    "acme/api",
+    "acme-labs/*"
+  ],
+  "type": "bundle_repositories"
+}
+```
+
+### Update Bundle Repositories
+
+`$client->beta->organization->claudeTag->bundles->repositories->update(string bundleID, ?list<string> repositories, ?list<AnthropicBeta> betas): BetaClaudeTagBundleRepositories`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
+
+Replace the GitHub repositories a Bundle grants Claude read and write access to. `repositories` left out changes nothing, and null or an empty list clears them. An entry the Bundle does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding `owner/*` removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### Parameters
+
+- `bundleID: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `repositories?: optional list<string>`
+
+  The whole list, in the forms a read returns. Order and letter case are ignored. At most 1,000 distinct entries when the update adds one. Null or an empty list clears it.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+#### Returns
+
+- `class BetaClaudeTagBundleRepositories`
+
+  - `"bundle_repositories" type`
+
+  - `string bundleID`
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `list<string> repositories`
+
+    Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `BundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `RepositoryLimitExceededException` (HTTP status 400, error code `repository_limit_exceeded`)
+
+  The update adds an entry, and the request or the Bundle would hold more than the limit.
+
+- `RepositoryNotAvailableException` (HTTP status 400, error code `repository_not_available`)
+
+  An added entry names nothing available to the organization.
+
+- `RepositoryReadOnlyException` (HTTP status 400, error code `repository_read_only`)
+
+  An added entry would raise read-only access that the Bundle grants. Read-only access is changed in claude.ai.
+
+- `RepositoryRenamedException` (HTTP status 400, error code `repository_renamed`)
+
+  An added entry is a former name of a repository that is available to the organization.
+
+- `APIKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `ClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `ComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `OrganizationLevelScopedAPIKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `SlackChannelSetUpSettingsConflictException` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaClaudeTagBundleRepositories = $client
+  ->beta
+  ->organization
+  ->claudeTag
+  ->bundles
+  ->repositories
+  ->update(
+  'capp_011CZkZjLP1cWxj5EtMmdgbq',
+  repositories: ['acme/api', 'acme-labs/*'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaClaudeTagBundleRepositories);
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "repositories": [
+    "acme/api",
+    "acme-labs/*"
+  ],
+  "type": "bundle_repositories"
 }
 ```
 

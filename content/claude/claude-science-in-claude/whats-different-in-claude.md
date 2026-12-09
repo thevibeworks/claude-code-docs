@@ -28,8 +28,8 @@ This table compares the two in a few areas.
 Some Claude Science desktop app features work differently in Claude.
 
 * **Specialists you made**: your Specialists come over as plugins if you use [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your app work to Claude. You can also make a new [plugin](https://claude.com/docs/plugins/create-with-claude.md) with the same skills and instructions. Claude uses them when they match the task or when you pick a skill.
-* **SSH hosts**: [connect each server or cluster again](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) by running one command on it. Remote compute connects over HTTPS instead of SSH.
-* **Modal**: connections don't come over. New plugin coming soon from Modal. Check the [Claude Directory](https://claude.ai/directory) for updates. You keep your Modal account, images, and data.
+* **SSH hosts**: [connect each server or cluster again](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) by running one command on it. Remote compute connects over HTTPS instead of SSH. Code there runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default.
+* **Modal**: connections don't come over. New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. You keep your Modal account, images, and data.
 * **BioNeMo NIM**: connections don't come over. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the [Claude Directory](https://claude.ai/directory) for updates.
 
 ## Add work from the Claude Science desktop app to Claude

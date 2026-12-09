@@ -233,7 +233,7 @@ To use a server that only your network can reach, make the worker the MCP client
 At runtime the model calls a wrapped tool like any other custom tool:
 
 1. The agent emits an `agent.custom_tool_use` event.
-2. The worker, inside your sandbox, forwards the call over its open MCP session to the server on your network.
+2. Inside your sandbox, the worker forwards the call over its open MCP session to the server on your network.
 3. The worker posts the server’s response as the `user.custom_tool_result`.
 
 ### Install an MCP SDK

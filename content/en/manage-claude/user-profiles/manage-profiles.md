@@ -1,10 +1,10 @@
 ---
 title: Manage user profiles
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles
-description: Check whether Anthropic has restricted or banned one of your end customers, update a user profile when the end customer's details change, and delete a user profile.
+description: Check whether Anthropic has restricted or banned a user profile, update a user profile when an end customer's details change, and delete a user profile.
 ---
 
-After you [create a user profile for each end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#create-a-profile-for-each-end-customer), you can check whether Anthropic has restricted or banned any of them. You can also update a user profile when an end customer’s details change. You can delete the user profile when they leave or ask you to erase their data.
+After you [create a user profile for each end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#create-a-profile-for-each-end-customer), you can check whether Anthropic has restricted or banned any of those user profiles. You can also update a user profile when an end customer’s details change. You can delete the user profile when they leave or ask you to erase their data.
 
 ## Before you begin
 
@@ -15,7 +15,7 @@ You need two things:
 
 ## Check whether Anthropic has restricted or banned a user profile
 
-Anthropic can restrict or ban one of your end customers. An enforcement action (“action”) is a restriction or a ban on that end customer’s user profile. While an action is open, Anthropic refuses some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
+Anthropic can restrict or ban one of your user profiles. An enforcement action (“action”) is a restriction or a ban on a user profile. While an action is open, Anthropic refuses some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
 
 * **A restriction** limits how Anthropic serves the end customer until it ends, and some of their requests might still succeed.
 * **A ban** means that Anthropic has stopped serving the end customer where the ban applies and doesn’t plan to serve them there again. It has no end date, and they can’t clear it.
@@ -318,7 +318,7 @@ The following example deletes a user profile:
 
 The response repeats the ID with `"type": "user_profile_deleted"`. If a delete returns a server error, retry it. If the retry returns a `404`, the first delete went through.
 
-After a delete, the user profile endpoints return a `404` for that ID. For up to about 10 minutes, inference requests that carry the deleted ID can still succeed. After that, the [platforms that check the ID on every request](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400) reject them with a `400`. Claude Models on Google Cloud (Google managed) doesn’t look user profiles up, so it still accepts the ID. The same is true of Amazon Bedrock on the [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models).
+After a delete, the user profile endpoints return a `404` for that ID. For up to about 10 minutes, inference requests that carry the deleted ID can still succeed. After that, the [platforms that check the ID on every request](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400) reject them with a `400`. On every platform, stop sending the deleted ID.
 
 ## Rules and special cases
 

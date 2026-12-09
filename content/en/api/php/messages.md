@@ -447,6 +447,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `MediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
+
+  One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+- `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -462,6 +470,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJSONValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ThreadAlreadyContinuedException` (HTTP status 400, error code `thread_already_continued`)
 
@@ -498,6 +510,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `LinkedOrganizationSpendLimitReachedException` (HTTP status 402, error code `linked_organization_spend_limit_reached`)
 
   The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+- `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -537,7 +553,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `StorageNotReadyException` (HTTP status 503, error code `storage_not_ready`)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+  This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
@@ -599,7 +615,16 @@ $message = $client->messages->create(
     [
       'inputSchema' => [
         'type' => 'object',
-        'properties' => ['location' => 'bar', 'unit' => 'bar'],
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
         'required' => ['location'],
       ],
       'name' => 'name',
@@ -894,6 +919,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `DocumentTextLimitExceededException` (HTTP status 400, error code `document_text_limit_exceeded`)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `OrganizationOnHoldException` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -909,6 +942,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `RequestBodyEncodingUnsupportedException` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `RequestJSONValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
@@ -974,7 +1011,16 @@ $messageTokensCount = $client->messages->countTokens(
     [
       'inputSchema' => [
         'type' => 'object',
-        'properties' => ['location' => 'bar', 'unit' => 'bar'],
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
         'required' => ['location'],
       ],
       'name' => 'name',
@@ -5858,6 +5904,12 @@ var_dump($messageTokensCount);
 
   - `?string title`
 
+### Document Text Limit Exceeded Error Details
+
+- `class DocumentTextLimitExceededErrorDetails`
+
+  - `"document_text_limit_exceeded" errorCode`
+
 ### Encrypted Code Execution Result Block
 
 - `class EncryptedCodeExecutionResultBlock`
@@ -5957,6 +6009,26 @@ var_dump($messageTokensCount);
   - `array<string,mixed> schema`
 
     The JSON schema of the format
+
+### Media Download Failed Error Details
+
+- `class MediaDownloadFailedErrorDetails`
+
+  - `"media_download_failed" errorCode`
+
+  - `list<string> paths`
+
+    The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
+
+### Media Processing Failed Error Details
+
+- `class MediaProcessingFailedErrorDetails`
+
+  - `"media_processing_failed" errorCode`
+
+  - `list<string> paths`
+
+    The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
 
 ### Memory Tool 20250818
 
@@ -11011,6 +11083,20 @@ HTTP status 400, error code `compaction_tool_changes_mismatch`
 
     - `"compaction_tool_changes_mismatch" errorCode`
 
+### DocumentTextLimitExceededException
+
+HTTP status 400, error code `document_text_limit_exceeded`
+
+- `class DocumentTextLimitExceededException extends BadRequestException`
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+  - `getErrorCode(): "document_text_limit_exceeded"`
+
+  - `getDetails(): DocumentTextLimitExceededErrorDetails`
+
+    - `"document_text_limit_exceeded" errorCode`
+
 ### ImageDimensionsTooLargeException
 
 HTTP status 400, error code `image_dimensions_too_large`
@@ -11032,6 +11118,42 @@ HTTP status 400, error code `image_dimensions_too_large`
     - `list<string> paths`
 
       The position of every image over the limit, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for an image in a `tool_result` block.
+
+### MediaDownloadFailedException
+
+HTTP status 400, error code `media_download_failed`
+
+- `class MediaDownloadFailedException extends BadRequestException`
+
+  One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+  - `getErrorCode(): "media_download_failed"`
+
+  - `getDetails(): MediaDownloadFailedErrorDetails`
+
+    - `"media_download_failed" errorCode`
+
+    - `list<string> paths`
+
+      The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
+
+### MediaProcessingFailedException
+
+HTTP status 400, error code `media_processing_failed`
+
+- `class MediaProcessingFailedException extends BadRequestException`
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+  - `getErrorCode(): "media_processing_failed"`
+
+  - `getDetails(): MediaProcessingFailedErrorDetails`
+
+    - `"media_processing_failed" errorCode`
+
+    - `list<string> paths`
+
+      The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
 
 ### ThreadAlreadyContinuedException
 
@@ -11253,6 +11375,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
 
+- `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
 - `EnforcedSpendLimitReachedException` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
   The organization has crossed the monthly API usage threshold of its API tier.
@@ -11318,7 +11444,16 @@ $messageBatch = $client->messages->batches->create(
           [
             'inputSchema' => [
               'type' => 'object',
-              'properties' => ['location' => 'bar', 'unit' => 'bar'],
+              'properties' => [
+                'location' => [
+                  'description' => 'The city and state, e.g. San Francisco, CA',
+                  'type' => 'string',
+                ],
+                'unit' => [
+                  'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+                  'type' => 'string',
+                ],
+              ],
               'required' => ['location'],
             ],
             'name' => 'name',
