@@ -96,8 +96,10 @@ inference goes to `api.anthropic.com`.
 | `pivot.claude.ai` | Always | Add-in host serving task pane UI, analytics, icon search, skill downloads, telemetry, and the WebSocket relay for dictation audio. |
 | `claude.ai` | Always | Anthropic OAuth sign-in and feature-flag evaluation. |
 | `hcaptcha.com`, `*.hcaptcha.com` | Always | hCaptcha browser check on the `claude.ai` sign-in and approval pages, which open in the user's web browser. If these domains are blocked, the sign-in approval can fail with a message that the browser couldn't be verified. |
+| `assets-proxy.anthropic.com` | Always | Scripts and stylesheets for the `claude.ai` sign-in and approval pages, which open in the user's web browser. If this domain is blocked, the approval page can't finish loading, and the sign-in can't be approved. |
 | `api.anthropic.com` | Always | Claude inference API, file uploads, code-execution containers, and each user's list of MCP connectors. |
 | `appsforoffice.microsoft.com` | Always | Microsoft Office.js runtime script (required by all Office add-ins). |
+| `ajax.aspnetcdn.com` | Always | Microsoft Ajax JavaScript Library, which Office and Office add-ins use. Microsoft lists this domain as required for Microsoft 365. |
 | `login.microsoftonline.com` | If using Outlook | Microsoft Entra ID sign-in via Nested App Auth for the Graph token. |
 | `o1158394.ingest.us.sentry.io` | Optional | Crash and error reporting; blocking degrades diagnostics only. |
 | `mcp-proxy.anthropic.com` | If using MCP connectors | Proxy for MCP connector tool calls. |
@@ -132,6 +134,7 @@ Microsoft Foundry.
 | `pivot.claude.ai` | Always | Add-in host serving task pane UI, analytics, and telemetry. |
 | `claude.ai/api/` | Always | Feature-flag evaluation without sign-in. |
 | `appsforoffice.microsoft.com` | Always | Microsoft Office.js runtime script. |
+| `ajax.aspnetcdn.com` | Always | Microsoft Ajax JavaScript Library, which Office and Office add-ins use. Microsoft lists this domain as required for Microsoft 365. |
 | `login.microsoftonline.com` | Always | Microsoft Entra ID sign-in via Nested App Auth; reads admin config and issues tokens. |
 | `o1158394.ingest.us.sentry.io` | Optional | Crash and error reporting; blocking degrades diagnostics only. |
 | Your LLM gateway URL | If using LLM gateway | Organization's LLM gateway for inference. |
@@ -1437,7 +1440,10 @@ Before users connect, secure the gateway:
   Anyone who holds it has full admin access to the proxy.
 * **User tokens**: create a
   [virtual key](https://docs.litellm.ai/docs/proxy/virtual_keys) for each
-  user or team, and give users that key as the add-in's gateway token.
+  user or team, and give users that key as the add-in's gateway token. Don't
+  store it in an extension attribute, as
+  [Keep credentials out of extension attributes](#keep-credentials-out-of-extension-attributes)
+  describes.
   Virtual keys need a database connected to the proxy. Don't assign these
   keys to a proxy admin user, because a key owned by a proxy admin can call
   LiteLLM's admin endpoints.

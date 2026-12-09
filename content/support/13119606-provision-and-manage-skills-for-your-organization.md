@@ -164,9 +164,7 @@ When the Primary Owner applies the **[HIPAA configuration to Claude Code (local 
 
 - **User-created skills** turns off. Members can't create skills until an Owner turns on **User-created skills** in the "Policy" tab.
 
-- Members can't share skills with a group, and no setting turns that on.
-
-With **Skills** on, the skills a member turns on in Claude are also available in their Cowork and Code tab sessions. Skills are available but not covered under your BAA.
+With **Skills** on, the skills a member turns on in Claude are also available in their Cowork and Code tab sessions. Your BAA covers the storage of skill files (description and content), but not actions driven by skills, such as commands and outbound data. Don't include PHI in skill names.
 
 **Note:** Shared skills and plugins are view-only, and stay off until the recipient chooses to enable them. Recipients can enable and use a shared skill or plugin but can't edit its contents. When the owner saves a new version, everyone it's shared with gets the update automatically at next use. The owner can revoke someone's access at any time, and access is removed automatically if the recipient leaves the organization.
 

@@ -76,7 +76,7 @@ A member who is stopped at sign-in sees "Claude Science is moving into Claude" a
 * **Their custom role lacks the capability (Enterprise plans):** Give the role access on the **Roles** page.
 * **Their account hasn't used the app before:** They may need to switch to an account that has.
 
-Requests for the app that members sent earlier stay under **Requests** in **Organization settings** > **Notifications**.
+Requests for the app that members sent earlier stay on the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings**, under **Notifications** or the bell at the top. In Enterprise organizations that have **Home**, the tab is under **Home**.
 
 Members who belong to more than one organization on claude.ai, such as a personal account alongside yours, need to choose your organization when claude.ai asks which one to connect. Before they select **Authorize**, they can also select **Switch organization** on the authorization screen to change that choice. A member who connects a Free personal account instead can't sign in with it. The message says "Claude Science isn't available on the Free plan, so this account can't sign in." They can select **Switch account** to sign in again and choose your organization.
 

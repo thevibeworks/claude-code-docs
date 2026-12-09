@@ -136,7 +136,7 @@ When someone else holds a service's secret, send them a setup link instead of co
 >
 > Setup links work for the Bearer and Basic credential types and can't carry path prefixes. For other types, or when the credential has path prefixes, the button is unavailable. To limit a credential a teammate submits through a setup link to specific paths, [restrict it by path](#restrict-by-path-or-method) after you approve it.
 
-After the teammate submits the credential, it waits for your approval. Go to [**Notifications**](https://claude.ai/admin-settings/notifications) in admin settings, open the **Requests** tab, and click **Review** on the **Approval needed** row. Then click **Approve** or **Reject**. The credential becomes active only after you approve it.
+After the teammate submits the credential, it waits for your approval. Go to the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in admin settings on claude.ai, under **Notifications** or the bell at the top. In Enterprise organizations that have **Home**, the tab is under **Home**. Click **Review** on the **Approval needed** row, then click **Approve** or **Reject**. The credential becomes active only after you approve it.
 
 A link that hasn't been used yet is listed in one of two places:
 
@@ -357,7 +357,7 @@ Anthropic's **Security Guidance** [plugin](https://code.claude.com/docs/en/plugi
 * The connector appears on the **Claude's connectors** tab, under **Services** or **Custom hosts**.
 * On the connector's page, the **Access from** table lists each credential with the hosts it's sent to, and its **Used at** column shows where it applies.
 * A credential marked **Not enabled** is stored, but no allow rule sends it yet, so Claude can't use it. To let Claude reach its hosts with the credential, click **Enable** beside it and confirm.
-* A credential a teammate submitted through a setup link waits on the **Requests** tab of [**Notifications**](https://claude.ai/admin-settings/notifications) as **Approval needed** until you review and approve it.
+* A credential a teammate submitted through a setup link waits on the **Requests** tab of [**Notifications** or **Home**](https://claude.ai/admin-settings/notifications?tab=requests) in admin settings as **Approval needed** until you review and approve it.
 * New threads pick up new connectors on their own, and a connector that uses a key or token works in a thread that started before you added it.
 
 ## Related resources

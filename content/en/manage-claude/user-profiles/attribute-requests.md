@@ -10,6 +10,16 @@ In the code that serves your end customers, you create a user profile for each o
 
 If you use Claude through a cloud platform, that platform determines which organization holds your user profiles and how you send their IDs. Read [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms) before you create your first user profile.
 
+Instead of writing the code yourself, you can use the `user-profiles` subcommand of the [Claude API skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill) bundled with Claude Code. It edits your code after you approve its plan and asks before it sends API requests to test the changes. Have an engineer review the new code. That code doesn’t send IDs until you turn on the setting that the subcommand names in its final report.
+
+When you have what [Before you begin](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#before-you-begin) lists, run `claude update`. Then, run the subcommand in Claude Code in the repository that builds your requests:
+
+Let Claude Code add user profiles to your code
+
+```text
+/claude-api user-profiles
+```
+
 ## Before you begin
 
 You need the following:

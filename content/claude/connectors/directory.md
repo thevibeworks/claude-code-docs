@@ -40,7 +40,7 @@ On Claude Team plans, members who do not have permission to enable connectors se
 If you are an Owner on a Team plan, member requests appear in two places:
 
 * **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)** shows a **Requested by your team** section above the connector list
-* **[Organization settings > Notifications](https://claude.ai/admin-settings/notifications)** lists each requested connector on the **Requests** tab, and the **Notifications** item in the admin sidebar shows a count badge while requests are pending
+* The **Requests** tab under [**Notifications**](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings** lists each requested connector
 
 From either location you can enable the connector for your organization or dismiss the request. Claude shows the requesting member the outcome the next time they open the connectors directory.
 

@@ -17,6 +17,8 @@ A company with Claude Enterprise normally also has a **parent organization**. It
 
 ![With Claude Enterprise, a parent organization holds linked organizations. A Claude Console organization holds workspaces.](https://platform.claude.com/docs/images/admin-organization-structure.svg)
 
+The outer box is the parent organization, which comes with Claude Enterprise and is where single sign-on is set. It holds two boxes: a Claude Enterprise organization, with members, chats, projects, and files, and a Claude Console organization, with members, service accounts, and Developer API keys. The Claude Console organization holds two more: the default workspace, with files, batches, and limits, and other workspaces, with members, files, batches, and limits.
+
 On a cloud platform, your cloud account’s access controls, such as identity and access management (IAM), determine who can use Claude. See your platform’s page, listed under [Claude API versus cloud platforms](https://platform.claude.com/docs/en/api/overview#claude-api-vs-cloud-platforms) on the API overview page.
 
 ## In a Claude Console organization

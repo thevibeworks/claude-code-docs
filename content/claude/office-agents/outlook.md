@@ -313,7 +313,8 @@ until it expires.
 
 To use Claude for Outlook, upgrade your plan. Then sign in again from the
 Claude pane: select "Start over" if the code expired, "Continue in browser" if
-your code still shows, or "Log in".
+your code still shows, or "Log in". In new Outlook on Windows,
+"Continue in browser" reads "Continue in a new window".
 
 If you also belong to an organization on a Team or Enterprise plan, you do
 not need to upgrade. On the page in your browser, select "Try a different

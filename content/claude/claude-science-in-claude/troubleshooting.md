@@ -50,7 +50,7 @@ On a Pro, Max, or Ultra plan, also check both of these in **Settings > Capabilit
 * **Use the internet while making files** (in some accounts, **Allow network egress**) is on.
 * **Allow plugin-listed web requests** is on.
 
-On Team and Enterprise plans, ask an Owner to check that the **Allow network egress** and **Allow plugin-listed web requests** toggles are on in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities).
+On Team and Enterprise plans, ask an Owner to check that the **Allow network egress** and **Allow plugin-listed web requests** toggles are on in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Searching scientific databases and other websites may not be available for your organization.
 
 To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan look for allowed websites or allowed domains in **Settings > Capabilities**. On Team and Enterprise plans, ask an Owner.
 
