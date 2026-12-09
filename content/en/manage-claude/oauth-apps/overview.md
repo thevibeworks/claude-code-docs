@@ -20,6 +20,8 @@ A user at your customer’s company clicks the [Link your Claude organization bu
 
 <Frame>
   ![Sequence diagram: the person approves your app at auth.claude.com, then your back end exchanges the one-time code](https://platform.claude.com/docs/images/linked-billing-round-trip.svg)
+
+  Three participants side by side: the customer's browser, your back end, and auth.claude.com, with time running down. The person clicks the link button, and the browser sends the click to your back end. Your back end redirects the browser to Claude's approval page. In the browser, the person signs in to auth.claude.com and approves your app. Then, auth.claude.com redirects the browser back with a one-time code, and the browser delivers the code to your back end. Your back end sends the code to auth.claude.com in the code exchange and gets back the connection ID and OAuth tokens.
 </Frame>
 
 Someone without either role can’t approve: see [What your customers see](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see#approving-the-link). If you know OAuth, this is the authorization code flow with PKCE.

@@ -10,6 +10,23 @@ With customer-managed encryption keys (CMEK), your key lives in your key managem
 
 <Frame>
   ![Key states: attaching is one-way, a disabled key can be re-enabled, and Anthropic can't recover data once the key is deleted.](https://platform.claude.com/docs/images/cmek/key-states.svg)
+
+  * Key states
+    * Not attached
+    * In use Claude reads and writes your data
+    * Unavailable Requests fail
+    * Deleted Anthropic can't recover your data
+  * What moves a key between states
+    * Attach
+      * From Not attached to In use: attach
+    * Disable the key or remove access (within 1 hour)
+      * From In use to Unavailable: disable the key or remove access (within 1 hour)
+    * Re-enable the key or restore access
+      * From Unavailable to In use: re-enable the key or restore access
+    * Delete the key
+      * From In use to Deleted: delete the key
+    * Delete the key
+      * From Unavailable to Deleted: delete the key
 </Frame>
 
 | Action | What happens | Can you undo it? |

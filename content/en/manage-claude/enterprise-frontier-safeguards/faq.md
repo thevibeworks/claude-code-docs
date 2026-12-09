@@ -45,6 +45,14 @@ To set up [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/m
     EFS applies from the time the configuration takes effect. Data written earlier remains where it was written until it expires.
   </Accordion>
 
+  <Accordion title="Can I send protected health information (PHI) to a workspace that uses EFS?">
+    No.
+
+    EFS is not a [HIPAA-eligible service](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
+    For where to run workloads with PHI, see [Plan your setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#plan-your-setup).
+  </Accordion>
+
   <Accordion title="Does EFS support the Batch API?">
     No, because the [Batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) keeps no Transcript for your team to review. Send each request on its own through the Messages API instead, or send batches from a workspace that isn’t on EFS and has Anthropic Human Review on.
   </Accordion>

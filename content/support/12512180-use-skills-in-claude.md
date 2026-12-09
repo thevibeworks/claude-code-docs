@@ -52,17 +52,17 @@ You can also create and upload your own skills to teach Claude your specific wor
 
 2. Package your skill folder as a ZIP file.
 
-3. Navigate to **[Customize > Skills](https://claude.ai/customize/skills)**.
+3. Click "Plugins" in the sidebar, or go to **[claude.ai/plugins](https://claude.ai/plugins)**.
 
-4. To add custom skills, click the "+" button, then “+ Create skill.”
+4. Click "Add," then select "Upload plugin."
 
-5. Select "Upload a skill.”
+5. Upload the ZIP file containing your skill folder.
 
-6. Upload a ZIP file containing your skill folder.
+Your skill appears under **Your plugins**.
 
-7. Your skill will appear in your skills list and can be toggled on or off.
+If you still see **Customize** in your sidebar, go to **[Customize > Skills](https://claude.ai/customize/skills)**, click the "+" button, click "+ Create skill," then select "Upload a skill."
 
-**Note:** Custom skills you upload aren't visible to colleagues until you share them. Admins can see their names and sharing status, but not their files On Team and Enterprise plans, you can share skills (see **Share a skill** below), or provision skills for your organization. Learn more about **[provisioning skills for your organization](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin#h_4dea113421)**.
+**Note:** Custom skills you upload aren't visible to colleagues until you share them. Admins can see the skills' names and sharing status. On Enterprise plans, your organization can also download the skills' files with an **[Enterprise Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys)**. On Team and Enterprise plans, you can share skills (see **Share a skill** below), or provision skills for your organization. Learn more about **[provisioning skills for your organization](https://support.claude.com/en/articles/13119606-managing-skills-as-an-admin#h_4dea113421)**.
 
 ---
 

@@ -82,4 +82,4 @@ To enable Plugins, you'll need to be an owner:
 
   - **Note:** This will be renamed to **Plugins** on November 30.
 
-**Important:** If your organization uses the HIPAA configuration, your BAA doesn't cover connectors, plugins, or skills, including after an owner turns them on. Keep protected health information (PHI) out of them.
+**Important:** If your organization uses the HIPAA configuration, your BAA doesn't cover connectors or plugins, including after an owner turns them on. Keep protected health information (PHI) out of them. Your BAA covers the storage of skill files (description and content), but not actions driven by skills. Don't include PHI in skill names.

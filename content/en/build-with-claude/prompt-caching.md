@@ -897,6 +897,54 @@ Here are three example requests, each with different cache hits and cache misses
 
 <Frame>
   ![Three requests with different cache hits and misses: A, B, and C mark where reads, 1-hour writes, and 5-minute writes end](https://platform.claude.com/docs/images/prompt-cache-mixed-ttl.svg)
+
+  * Three example requests
+    * Input tokens of the first request, in order
+      * Cache Read
+      * 1h Cache Write
+      * 5m Cache Write
+      * Rest of the prompt
+    * Cache breakpoints of the first request, in order
+      * 1h hit
+        * (A)
+        * Breakpoint where Cache Read ends
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * (B)
+        * Breakpoint where 1h Cache Write ends
+      * 5m miss
+        * (C)
+        * Breakpoint where 5m Cache Write ends
+    * Input tokens of the second request, in order
+      * 1h Cache Write
+      * 5m Cache Write
+      * Rest of the prompt
+    * (A is zero)
+    * Cache breakpoints of the second request, in order
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * (B)
+        * Breakpoint where 1h Cache Write ends
+      * 5m miss
+        * (C)
+        * Breakpoint where 5m Cache Write ends
+    * Input tokens of the third request, in order
+      * Cache Read
+      * Rest of the prompt
+    * Cache breakpoints of the third request, in order
+      * 1h miss
+        * Breakpoint inside Cache Read
+      * 5m hit
+        * (A, B, C)
+        * Breakpoint where Cache Read ends
 </Frame>
 
 ***

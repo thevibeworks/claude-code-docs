@@ -41,6 +41,24 @@ From then on the block takes the place of the messages it summarizes. It goes fi
 
 <Frame>
   ![A compaction request with four messages returns one compaction block, no reply; the next request opens with it in their place](https://platform.claude.com/docs/images/compaction-on-demand-swap.svg)
+
+  * Two requests and the response between them
+    * Compaction request
+      * four messages
+      * Messages of the compaction request
+        * user 1
+        * asst 1
+        * user 2
+        * asst 2
+    * Response
+      * one block, no reply
+      * Contents of the response
+        * compaction block
+    * Next request
+      * block first
+      * Contents of the next request
+        * compaction block
+        * user 3
 </Frame>
 
 ## Request a summary

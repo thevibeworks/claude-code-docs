@@ -264,12 +264,94 @@ A basic Skill starts with just a `SKILL.md` file containing metadata and instruc
 
 <Frame>
   ![Simple SKILL.md file showing YAML frontmatter and markdown body](https://platform.claude.com/docs/images/agent-skills-simple-file.svg)
+
+  * A simple SKILL.md file
+  * File
+    * pdf/SKILL.md
+    * Parts of the file, from top to bottom
+      * YAML Frontmatter
+        * \---
+        * name: PDF Processing
+        * description: Comprehensive PDF toolkit for extracting text and tables, merging/splitting documents, and filling-out forms.
+        * \---
+      * Markdown
+        * \## Overview
+        * This guide covers essential PDF processing operations using Python libraries and command-line tools. For advanced features, JavaScript
+        * libraries, and detailed examples, see ./reference.md. If you need to fill out a PDF form, read ./forms.md and follow its instructions.
+        * \## Quick Start
+        * \`\`\`python
+        * from pypdf import PdfReader, PdfWriter
+        * \# Read a PDF
+        * reader = PdfReader("document.pdf")
+        * print(f"Pages: \{len(reader.pages)}")
+        * \# Extract text
+        * text = ""
+        * for page in reader.pages:
+        * text += page.extract\_text()
+        * \`\`\`
 </Frame>
 
 As your Skill grows, you can bundle additional content that Claude loads only when needed:
 
 <Frame>
   ![Bundling additional reference files such as reference.md and forms.md.](https://platform.claude.com/docs/images/agent-skills-bundling-content.svg)
+
+  * Bundling additional content
+  * Files
+    * pdf/SKILL.md
+      * Parts of the file, from top to bottom
+        * YAML Frontmatter
+          * \---
+          * name: PDF Processing
+          * description: Comprehensive PDF toolkit for extracting text and
+          * tables, merging/splitting documents, and filling-out forms.
+          * \---
+        * Markdown
+          * \## Overview
+          * This guide covers essential PDF processing operations using Python
+          * libraries and command-line tools. For advanced features,
+          * JavaScript libraries, and detailed examples, see ./reference.md.
+          * If you need to fill out a PDF form, read ./forms.md and follow its
+          * instructions.
+          * \## Quick Start
+          * \`\`\`python
+          * from pypdf import PdfReader, PdfWriter
+          * \# Read a PDF
+          * reader = PdfReader("document.pdf")
+          * print(f"Pages: \{len(reader.pages)}")
+          * \# Extract text
+          * text = ""
+          * for page in reader.pages:
+          * text += page.extract\_text()
+          * \`\`\`
+          * The highlighted path ./reference.md refers to the file pdf/reference.md
+          * The highlighted path ./forms.md refers to the file pdf/forms.md
+    * pdf/reference.md
+      * Contents of the file
+        * \# PDF Processing Advanced Reference
+        * This document contains advanced PDF processing features,
+        * detailed examples, and additional libraries not covered
+        * in the main skill instructions.
+        * \## pypdfium2 Library (Apache/BSD License)
+        * \### Overview
+        * pypdfium2 is a Python binding for PDFium (Chromium's PDF
+        * library). It's excellent for fast PDF rendering, image
+        * generation, and serves as ...
+    * pdf/forms.md
+      * Contents of the file
+        * If you need to fill out a PDF form, first check to see
+        * if the PDF has fillable form fields. Run this script
+        * from this file's directory:
+        * \`python scripts/check\_fillable\_fields \<file.pdf>\`,
+        * and depending on the result go to either the "Fillable
+        * fields" or "Non-fillable fields" and follow those
+        * instructions.
+        * \# Fillable fields
+        * If the PDF has fillable form fields:
+        * \- Run this script from this file's directory:
+        * \`python scripts/extract\_form\_field\_info.py \<input.pdf>
+        * \<fields.json>\`.
+        * ...
 </Frame>
 
 The complete Skill directory structure might look like this:
@@ -943,6 +1025,41 @@ Even if Claude could write a script, pre-made scripts offer advantages:
 
 <Frame>
   ![Bundling executable scripts alongside instruction files](https://platform.claude.com/docs/images/agent-skills-executable-scripts.svg)
+
+  * Bundling executable scripts
+  * Files
+    * pdf/forms.md
+      * Contents of the file
+        * If you need to fill out a PDF form, first check
+        * to see if the PDF has fillable form fields.
+        * Run this script from this file's directory:
+        * \`python scripts/check\_fillable\_fields \<file.pdf>\`,
+        * and depending on the result go to either the
+        * "Fillable fields"
+        * or "Non-fillable fields" and follow those
+        * instructions.
+        * \# Fillable fields If the PDF has fillable form
+        * fields:
+        * \- Run this script from this file's directory:
+        * \`python ./extract\_fields.py
+        * \<input.pdf> \<fields.json>\`.
+        * ...
+      * The highlighted path ./extract\_fields.py refers to the file pdf/extract\_fields.py
+    * pdf/extract\_fields.py
+      * Contents of the file
+        * from pypdf import PdfReader
+        * def write\_field\_info(pdf\_path: str, output\_path: str):
+        * """Extract form fields from PDF and store as JSON."""
+        * reader = PdfReader(pdf\_path)
+        * fields = get\_fields(reader)
+        * with open(output\_path, "w") as f:
+        * json.dump(fields, f)
+        * \# ... omitted ...
+        * if \_\_name\_\_ == "\_\_main\_\_":
+        * if len(sys.argv) != 3:
+        * print(f"Usage: python \{sys.argv\[0]} \<pdf\_path> \<output\_json\_path>")
+        * sys.exit(1)
+        * write\_field\_info(sys.argv\[1], sys.argv\[2])
 </Frame>
 
 The preceding diagram shows how executable scripts work alongside instruction files. The instruction file (`forms.md`) references the script, and Claude can run it without loading its contents into context.

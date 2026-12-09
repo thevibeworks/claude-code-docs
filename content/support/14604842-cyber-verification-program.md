@@ -303,13 +303,15 @@ To turn on access to CVP in Claude Enterprise:
 
 1. Sign in as an Owner or Primary Owner.
 
-2. Go to **Organization settings > Roles** and add or edit a custom role.
+2. Go to **[Organization settings > Programs](https://claude.ai/admin-settings/programs)** and select "Give access" next to your tier.
 
-3. Select the **Details** tab, then choose the groups that need access.
+3. Pick a role, or type a name for a new one. Then add the groups that need access.
 
-4. Select the **Models** tab, then choose the grant under **Grants** and save.
+4. Check the total, then select "Give access." For Red Team Access and Specialized Access, going over the cap turns the access off for everyone until you're back within it.
 
-5. Confirm that your approved users have the **Custom** role type. Built-in roles aren’t covered.
+5. If you see **Choose who changes to Custom**, select the people who should get access. Only people with the role type "Custom" get it, and on "Custom" they have only what their custom roles give them.
+
+6. Check that your tier's status is "Active." Select its name to see who has access.
 
 For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
 

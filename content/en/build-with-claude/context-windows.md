@@ -18,6 +18,36 @@ The following diagram illustrates the standard context window behavior for API r
 
 <Frame>
   ![Diagram of turns accumulating in the context window until the conversation approaches the token limit](https://platform.claude.com/docs/images/context-window.svg)
+
+  * 0 tokens
+  * The context window starts empty; each turn's blocks fill it from here down
+  * Turns
+    * Turn 1
+      * Turn 1 input
+        * User message
+      * Turn 1 output
+        * Text response
+      * The input and output of turn 1 become part of the input of turn 2
+    * Turn 2
+      * Turn 2 input
+        * User message
+        * Text response
+        * User message
+      * Turn 2 output
+        * Text response
+      * The input and output of turn 2 become part of the input of turn 3
+    * Turn 3
+      * Turn 3 input
+        * User message
+        * Text response
+        * User message
+        * Text response
+        * User message
+      * Turn 3 output
+        * Text response
+  * Context window
+  * 1M (or 200k) tokens
+  * The context window limit cuts off the output of turn 3
 </Frame>
 
 *<sup>1</sup> Chat interfaces such as [claude.ai](https://claude.ai/) can also manage the context window on a rolling “first in, first out” basis.*
@@ -75,6 +105,42 @@ The following diagram shows how tokens are managed when thinking is enabled on a
 
 <Frame>
   ![Thinking on a model that strips previous thinking: each turn's thinking is generated but not carried into later turns' input](https://platform.claude.com/docs/images/context-window-thinking.svg)
+
+  * 0 tokens
+  * The context window starts empty; each turn's blocks fill it from here down
+  * Turns
+    * Turn 1
+      * Turn 1 input
+        * System
+        * User message
+      * Turn 1 output
+        * Thinking
+        * Text response
+      * The input and the text response of turn 1 become part of the input of turn 2; the thinking block does not
+    * Turn 2
+      * Turn 2 input
+        * System
+        * User message
+        * Text response
+        * User message
+      * Turn 2 output
+        * Thinking
+        * Text response
+      * The input and the text response of turn 2 become part of the input of turn 3; the thinking block does not
+    * Turn 3
+      * Turn 3 input
+        * System
+        * User message
+        * Text response
+        * User message
+        * Text response
+        * User message
+      * Turn 3 output
+        * Thinking
+        * Text response
+  * Context window
+  * 1M (or 200k) tokens
+  * The context window limit cuts off the output of turn 3
 </Frame>
 
 * **Stripping thinking blocks:** On models that strip previous thinking blocks, thinking blocks (shown in dark gray) are generated during each turn’s output phase but are not carried forward as input tokens for subsequent turns. You do not need to strip the thinking blocks yourself: if you pass them back, the Claude API strips them automatically.
@@ -90,6 +156,44 @@ The following diagram illustrates how tokens are managed when you combine thinki
 
 <Frame>
   ![Thinking with tools on a model that strips previous thinking: thinking stays with its tool result until the next user turn](https://platform.claude.com/docs/images/context-window-thinking-tools.svg)
+
+  * 0 tokens
+  * The context window starts empty; each turn's blocks fill it from here down
+  * Turns
+    * Turn 1
+      * Turn 1 input
+        * Tools
+        * User message
+      * Turn 1 output
+        * Thinking
+        * Text response
+        * Tool use
+      * The input and output of turn 1, including the thinking block, become part of the input of turn 2
+    * Turn 2
+      * Turn 2 input
+        * Tools
+        * User message
+        * Thinking
+        * Text response
+        * Tool use
+        * Tool result
+      * Turn 2 output
+        * Text response
+      * The input and output of turn 2, without the thinking block, become part of the input of turn 3
+    * Turn 3
+      * Turn 3 input
+        * Tools
+        * User message
+        * Text response
+        * Tool use
+        * Tool result
+        * Text response
+        * User message
+      * Turn 3 output
+        * Thinking
+        * No text response due to truncation
+  * Context window 1M (or 200k) tokens
+  * The context window limit cuts off the output of turn 3 during its thinking block
 </Frame>
 
 <Steps>

@@ -27,6 +27,36 @@ The following diagram traces one example (a Cowork request where Claude also cal
 
 <Frame>
   ![Flow diagram: the prompt, the tool call, and the tool result are each checked by the AI security server; the response is not](https://platform.claude.com/docs/images/inference-hooks-flow-2.svg)
+
+  * Hooked flows, highlighted
+  * Highlighted flows are checked by your security server before Claude Inference uses them.
+  * Legend
+    * Highlighted: hooked. Sent for validation to the AI server.
+    * Grey: not hooked today.
+  * Components
+    * Application / Harness Cowork
+    * Claude Inference
+      * Anthropic-hosted
+    * MCP connector
+      * O365
+  * Steps, in order
+    * 1
+      * Prompt
+      * “Find my calendar for tomorrow”
+      * Hooked: from Application / Harness to Claude Inference
+    * 2 Tool call
+      * “Check calendar”
+      * New
+      * Requires tool call setting
+      * Hooked: from Claude Inference to MCP connector
+    * 3
+      * Tool result
+      * “Return meetings”
+      * Hooked: from MCP connector to Claude Inference
+    * 4
+      * Response
+      * “Schedule for tomorrow”
+      * Not hooked today: from Claude Inference to Application / Harness
 </Frame>
 
 A verdict is a small JSON object: `{"action": "allow"}` lets the request proceed, and a deny carries the user-facing reason. For the full verdict schema, see [Return a verdict](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#return-a-verdict).

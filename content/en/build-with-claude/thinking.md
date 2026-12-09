@@ -51,6 +51,30 @@ Thinking has a cost: the tokens Claude spends reasoning are billed as output tok
 
 <Frame>
   ![Diagram: Claude determines whether to think up front, might think between tool calls, and returns thinking blocks before text](https://platform.claude.com/docs/images/how-thinking-works.svg)
+
+  * Steps
+    * API request
+    * Claude evaluates the prompt
+      * Then one of these two
+        * thinks up front
+          * Claude thinks up front, then distills a summary into the "thinking" block
+        * skips up-front thinking
+          * no "thinking" block is produced
+    * Tool use?
+      * Possible answers
+        * yes
+          * tool loop · one assistant turn
+            * Claude calls a tool
+            * Tool result comes back
+            * Claude evaluates the result — may think again, adding a "thinking" summary
+              * Then one of these two
+                * more tool calls
+                  * Back to “Claude calls a tool”
+                * done
+                  * On to “One response is returned”
+        * no
+          * On to “One response is returned”
+    * One response is returned: "thinking" block(s), then final "text" blocks
 </Frame>
 
 Whether Claude thinks on a given request, and how deeply, depends on your thinking configuration and the complexity of the request.
@@ -568,6 +592,19 @@ Thinking works with [streaming](https://platform.claude.com/docs/en/build-with-c
 
 <Frame>
   ![Thinking stream: the block opens, deltas carry text only if display returns text, one signature delta closes it, then text](https://platform.claude.com/docs/images/how-thinking-streams.svg)
+
+  * Stream events
+    * Stream opens: message\_start
+    * Thinking block opens: content\_block\_start
+      * Then, by the display setting
+        * display: "summarized"
+          * thinking\_delta events stream the thinking summary
+        * display: "omitted"
+          * an empty thinking\_delta, no thinking text
+    * a single signature\_delta arrives, then content\_block\_stop closes it
+    * Text block opens: content\_block\_start
+    * text\_delta events stream the response
+    * Stream closes: message\_delta with stop reason, then message\_stop
 </Frame>
 
 The following examples stream a response with adaptive thinking, printing thinking and text deltas as they arrive:
@@ -1196,12 +1233,86 @@ The following diagrams illustrate the last-turn-only (stripping) regime. The fir
 
 <Frame>
   ![Thinking on a model that strips previous thinking: each turn's thinking is generated but not carried into later turns' input](https://platform.claude.com/docs/images/context-window-thinking.svg)
+
+  * 0 tokens
+  * The context window starts empty; each turn's blocks fill it from here down
+  * Turns
+    * Turn 1
+      * Turn 1 input
+        * System
+        * User message
+      * Turn 1 output
+        * Thinking
+        * Text response
+      * The input and the text response of turn 1 become part of the input of turn 2; the thinking block does not
+    * Turn 2
+      * Turn 2 input
+        * System
+        * User message
+        * Text response
+        * User message
+      * Turn 2 output
+        * Thinking
+        * Text response
+      * The input and the text response of turn 2 become part of the input of turn 3; the thinking block does not
+    * Turn 3
+      * Turn 3 input
+        * System
+        * User message
+        * Text response
+        * User message
+        * Text response
+        * User message
+      * Turn 3 output
+        * Thinking
+        * Text response
+  * Context window
+  * 1M (or 200k) tokens
+  * The context window limit cuts off the output of turn 3
 </Frame>
 
 The second shows the same regime with tool use: thinking stays in context alongside its tool result for the duration of the assistant turn, then drops out on the next user turn.
 
 <Frame>
   ![Thinking with tools on a model that strips previous thinking: thinking stays with its tool result until the next user turn](https://platform.claude.com/docs/images/context-window-thinking-tools.svg)
+
+  * 0 tokens
+  * The context window starts empty; each turn's blocks fill it from here down
+  * Turns
+    * Turn 1
+      * Turn 1 input
+        * Tools
+        * User message
+      * Turn 1 output
+        * Thinking
+        * Text response
+        * Tool use
+      * The input and output of turn 1, including the thinking block, become part of the input of turn 2
+    * Turn 2
+      * Turn 2 input
+        * Tools
+        * User message
+        * Thinking
+        * Text response
+        * Tool use
+        * Tool result
+      * Turn 2 output
+        * Text response
+      * The input and output of turn 2, without the thinking block, become part of the input of turn 3
+    * Turn 3
+      * Turn 3 input
+        * Tools
+        * User message
+        * Text response
+        * Tool use
+        * Tool result
+        * Text response
+        * User message
+      * Turn 3 output
+        * Thinking
+        * No text response due to truncation
+  * Context window 1M (or 200k) tokens
+  * The context window limit cuts off the output of turn 3 during its thinking block
 </Frame>
 
 Use the [token counting API](https://platform.claude.com/docs/en/build-with-claude/token-counting) to get accurate counts for your specific use case, especially for multi-turn conversations that include thinking.

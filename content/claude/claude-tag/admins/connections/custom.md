@@ -132,7 +132,7 @@ In a channel where the connector applies, in a new thread, ask Claude to make a 
 
 Check the service's own audit log to confirm the call landed under your service account. New threads pick up the connector on their own.
 
-If Claude reports that it can't use the credential, open the connector from the **Claude's connectors** tab, where custom connectors are listed under **Custom hosts**. In its **Access from** table, **Not enabled** means no allow rule sends the credential yet; click **Enable** and confirm. A credential a teammate submitted through a setup link waits on the **Requests** tab of [**Notifications**](https://claude.ai/admin-settings/notifications) as **Approval needed**; click **Review**, then **Approve**. See [Verify the connector saved](https://claude.com/docs/claude-tag/admins/add-connections.md#verify-the-connector-saved).
+If Claude reports that it can't use the credential, open the connector from the **Claude's connectors** tab, where custom connectors are listed under **Custom hosts**. In its **Access from** table, **Not enabled** means no allow rule sends the credential yet; click **Enable** and confirm. A credential a teammate submitted through a setup link waits on the **Requests** tab of [**Notifications** or **Home**](https://claude.ai/admin-settings/notifications?tab=requests) in admin settings as **Approval needed**; click **Review**, then **Approve**. See [Verify the connector saved](https://claude.com/docs/claude-tag/admins/add-connections.md#verify-the-connector-saved).
 
 ## Related resources
 

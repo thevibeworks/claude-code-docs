@@ -67,6 +67,19 @@ On subsequent requests, append the response to your messages. The API automatica
 
 <Frame>
   ![Compaction flow: when input tokens reach the trigger, Claude writes a summary into a compaction block and continues](https://platform.claude.com/docs/images/compaction-flow.svg)
+
+  * Where each step runs
+    * Server
+      * Server steps
+        * Input tokens exceed trigger threshold
+        * Conversation is summarized
+        * Compaction block created with summary
+        * Response continues with compacted context
+    * next request
+      * Client
+      * Client steps
+        * Append response to messages
+  * Messages before the compaction block are dropped on next request
 </Frame>
 
 ## Basic usage
