@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/cli/beta/sessions/events
 
 # Events
 
+See the [Amazon Bedrock version](/docs/en/api/cli/beta/bedrock/sessions/events.md) of this page.
+
 ## List Events
 
 `$ ant beta:sessions:events list`
@@ -238,6 +240,8 @@ List Events
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
@@ -3970,6 +3974,8 @@ Send Events
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -4617,6 +4623,8 @@ Stream Events
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

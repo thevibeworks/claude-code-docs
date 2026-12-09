@@ -27,7 +27,7 @@ so keep paging until `has_more` is `false`.
 
 ## Query parameters
 
-- `"activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 669 more`
+- `"activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 670 more`
 
   Filter activities by type. See the response `data` schema for the additional fields each type returns. Cannot be combined with `exclude_activity_types[]`.
 
@@ -601,6 +601,10 @@ so keep paging until `has_more` is `false`.
   - `"claude_file_exported"`
 
     A file was exported from Claude to an external storage destination.
+
+  - `"claude_file_text_extracted"`
+
+    Text was extracted from a file that a user added, and the file had a Microsoft Purview sensitivity label.
 
   - `"claude_file_uploaded"`
 
@@ -2777,7 +2781,7 @@ so keep paging until `has_more` is `false`.
 
     format: date-time
 
-- `"exclude_activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 669 more`
+- `"exclude_activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 670 more`
 
   Exclude activities of these types. Cannot be combined with `activity_types[]`.
 
@@ -3351,6 +3355,10 @@ so keep paging until `has_more` is `false`.
   - `"claude_file_exported"`
 
     A file was exported from Claude to an external storage destination.
+
+  - `"claude_file_text_extracted"`
+
+    Text was extracted from a file that a user added, and the file had a Microsoft Purview sensitivity label.
 
   - `"claude_file_uploaded"`
 
@@ -5525,7 +5533,7 @@ so keep paging until `has_more` is `false`.
 
 ## Returns
 
-- `data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 669 more`
+- `data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 670 more`
 
   List of activity records. Each element's `type` field identifies which activity it is and which additional fields are present.
 
@@ -40606,6 +40614,296 @@ so keep paging until `has_more` is `false`.
 
       No longer populated. Where `claude_file_id` is present, resolve the name via the Compliance API files endpoint; sandbox and desktop exports carry no file id.
 
+  - `ClaudeFileTextExtracted object`
+
+    Text was extracted from a file that a user added, and the file had a Microsoft Purview sensitivity label.
+
+    - `type: optional "claude_file_text_extracted"`
+
+      default: claude_file_text_extracted
+
+    - `actor: APIActor or UserActor or UnauthenticatedUserActor or 8 more`
+
+      - `APIActor object`
+
+        - `type: optional "api_actor"`
+
+          default: api_actor
+
+        - `api_key_id: string`
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+      - `UserActor object`
+
+        - `type: optional "user_actor"`
+
+          default: user_actor
+
+        - `email_address: string`
+
+          format: email
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+        - `user_id: string`
+
+      - `UnauthenticatedUserActor object`
+
+        - `type: optional "unauthenticated_user_actor"`
+
+          default: unauthenticated_user_actor
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+        - `unauthenticated_email_address: optional string or null`
+
+          format: email
+
+      - `AnthropicActor object`
+
+        - `type: optional "anthropic_actor"`
+
+          default: anthropic_actor
+
+        - `email_address: optional string or null`
+
+          format: email
+
+      - `SystemActor object`
+
+        Automated background processing performed by Anthropic systems, acting
+        without a user or customer credential.
+
+        - `type: optional "system_actor"`
+
+          default: system_actor
+
+        - `service: optional string or null`
+
+          Name of the automated process that performed the action, when known.
+
+      - `AdminAPIKeyActor object`
+
+        - `type: optional "admin_api_key_actor"`
+
+          default: admin_api_key_actor
+
+        - `admin_api_key_id: string`
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+      - `ServiceAccountActor object`
+
+        - `type: optional "service_account_actor"`
+
+          default: service_account_actor
+
+        - `ip_address: string`
+
+        - `service_account_id: string`
+
+        - `user_agent: string`
+
+      - `ScimDirectorySyncActor object`
+
+        - `type: optional "scim_directory_sync_actor"`
+
+          default: scim_directory_sync_actor
+
+        - `directory_id: string`
+
+        - `workos_event_id: string`
+
+        - `idp_connection_type: optional string or null`
+
+      - `FederatedIdentityActor object`
+
+        A federated external workload authenticated via a verified OIDC token.
+
+        Carries the verified issuer, subject, and audience claims from the
+        presented JWT.
+
+        - `type: optional "federated_identity_actor"`
+
+          default: federated_identity_actor
+
+        - `issuer: string`
+
+        - `subject: string`
+
+        - `audience: optional array of string`
+
+        - `ip_address: optional string or null`
+
+        - `user_agent: optional string or null`
+
+      - `FederatedActor object`
+
+        An external identity asserted by a trusted provider — a cloud-provider
+        gateway or a customer-registered federation issuer — acting without an
+        Anthropic-provisioned account or service account.
+
+        - `type: optional "federated_actor"`
+
+          default: federated_actor
+
+        - `provider: Aws or Azure or Gcp or Oidc`
+
+          - `Aws object`
+
+            Asserting party: the AWS account the organization is bound to.
+
+            - `type: optional "aws"`
+
+              default: aws
+
+            - `account_id: string`
+
+            - `signed_principal: string`
+
+              The AWS-signed ARN of the IAM principal that requested the token.
+
+          - `Azure object`
+
+            Asserting party: the Azure subscription the organization is bound to.
+
+            - `type: optional "azure"`
+
+              default: azure
+
+            - `subscription_id: string`
+
+          - `Gcp object`
+
+            Asserting party: the GCP project the organization is bound to.
+
+            - `type: optional "gcp"`
+
+              default: gcp
+
+            - `project_number: string`
+
+          - `Oidc object`
+
+            Asserting party: a customer-registered OIDC federation issuer.
+
+            - `type: optional "oidc"`
+
+              default: oidc
+
+            - `issuer: optional string or null`
+
+              The federation issuer's URL. Null when the presented credential failed verification.
+
+        - `ip_address: optional string or null`
+
+        - `subject: optional string or null`
+
+          The provider's verified identifier for the caller; its form depends on the provider.
+
+        - `user_agent: optional string or null`
+
+      - `AttestedDeviceActor object`
+
+        An attested mobile device authenticated via Apple App Attest.
+
+        - `type: optional "attested_device_actor"`
+
+          default: attested_device_actor
+
+        - `external_client_id: string`
+
+        - `kid_hash: string`
+
+        - `ip_address: optional string or null`
+
+        - `user_agent: optional string or null`
+
+    - `purview_sensitivity_labels: Found or NotApplicable or Unreadable or NotChecked`
+
+      The Microsoft Purview sensitivity labels that the file had when its text was extracted. The original file is not kept, so the record names no file. No record does not mean no label, as the labels of some files are not read. A file that is also uploaded has a separate upload record. The values come from unsigned text inside the file, so they are a signal to alert on and not proof of how the file is classified.
+
+      - `Found object`
+
+        The file's labels were read. If `labels` is empty, every place where a file of this type can store a label was read, and the file has no label other than ones marked disabled or removed.
+
+        - `type: optional "found"`
+
+          default: found
+
+        - `labels: optional array of object`
+
+          The labels that the file applies, in no particular order: at most 16, and no two with the same `label_id` and `entra_tenant_id`. If there is at least one, others may exist, because part of the file could not be read, the file names more than 16, or an ID in it is not a GUID.
+
+          - `label_id: string`
+
+            ID of the label in Microsoft Purview, a lowercase GUID.
+
+          - `entra_tenant_id: optional string or null`
+
+            Directory (tenant) ID of the Microsoft Entra tenant that the label belongs to, a lowercase GUID. Null or absent when the file does not name exactly one tenant for the label, or names something that is not a GUID.
+
+          - `has_protection: optional boolean or null`
+
+            Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+          - `set_at: optional string or null`
+
+            When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
+
+            format: date-time
+
+      - `NotApplicable object`
+
+        Labels are not read from files of this type, whether or not such a file could hold one.
+
+        - `type: optional "not_applicable"`
+
+          default: not_applicable
+
+      - `Unreadable object`
+
+        No label could be read because of the file itself, for example because it is damaged or in an older Office format such as .doc.
+
+        - `type: optional "unreadable"`
+
+          default: unreadable
+
+      - `NotChecked object`
+
+        The read was not made or not completed for a reason that has nothing to do with the file's content, such as a timeout.
+
+        - `type: optional "not_checked"`
+
+          default: not_checked
+
+    - `id: optional string`
+
+      Unique identifier for the activity e.g. 'activity_abcd1234'
+
+    - `created_at: optional string`
+
+      When this activity occurred.
+
+      format: date-time
+
+    - `organization_id: optional string or null`
+
+      Organization ID this activity is associated with
+
+    - `organization_uuid: optional string or null`
+
+      Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
   - `ClaudeFileViewed object`
 
     A user viewed a file in Claude.ai.
@@ -65221,6 +65519,64 @@ so keep paging until `has_more` is `false`.
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `purview_sensitivity_labels: optional Found or NotApplicable or Unreadable or NotChecked or null`
+
+      The Microsoft Purview sensitivity labels that the file had when it was uploaded. Null or absent when no answer was recorded, for example because Anthropic had not enabled this field for the organization when the file was uploaded. An absent value does not show that the field was off. Only `found` with an empty `labels` means that the file had no label. `found` alone does not mean that the file had one, so a rule that looks for labeled files must test the entries of `labels` and not only `type`. Treat a `type` that you do not recognize as an answer that is not known. The values come from unsigned text inside the file, so they are a signal to alert on and not proof of how the file is classified. They are not encrypted with the organization's customer-managed key, if it has one.
+
+      - `Found object`
+
+        The file's labels were read. If `labels` is empty, every place where a file of this type can store a label was read, and the file has no label other than ones marked disabled or removed.
+
+        - `type: optional "found"`
+
+          default: found
+
+        - `labels: optional array of object`
+
+          The labels that the file applies, in no particular order: at most 16, and no two with the same `label_id` and `entra_tenant_id`. If there is at least one, others may exist, because part of the file could not be read, the file names more than 16, or an ID in it is not a GUID.
+
+          - `label_id: string`
+
+            ID of the label in Microsoft Purview, a lowercase GUID.
+
+          - `entra_tenant_id: optional string or null`
+
+            Directory (tenant) ID of the Microsoft Entra tenant that the label belongs to, a lowercase GUID. Null or absent when the file does not name exactly one tenant for the label, or names something that is not a GUID.
+
+          - `has_protection: optional boolean or null`
+
+            Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+          - `set_at: optional string or null`
+
+            When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
+
+            format: date-time
+
+      - `NotApplicable object`
+
+        Labels are not read from files of this type, whether or not such a file could hold one.
+
+        - `type: optional "not_applicable"`
+
+          default: not_applicable
+
+      - `Unreadable object`
+
+        No label could be read because of the file itself, for example because it is damaged or in an older Office format such as .doc.
+
+        - `type: optional "unreadable"`
+
+          default: unreadable
+
+      - `NotChecked object`
+
+        The read was not made or not completed for a reason that has nothing to do with the file's content, such as a timeout.
+
+        - `type: optional "not_checked"`
+
+          default: not_checked
 
     - `filename: optional string or null`
 
@@ -154813,6 +155169,64 @@ so keep paging until `has_more` is `false`.
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
 
+    - `purview_sensitivity_labels: optional Found or NotApplicable or Unreadable or NotChecked or null`
+
+      The Microsoft Purview sensitivity labels of the file that the document's text was extracted from. Null or absent when no answer was recorded, for example because Anthropic had not enabled this field for the organization, or because the document was saved from text alone, without its file. An absent value does not show that the field was off. Only `found` with an empty `labels` means that no label was found in the file. `found` alone does not mean that there was one, so a rule that looks for labeled files must test the entries of `labels` and not only `type`. Treat a `type` that you do not recognize as an answer that is not known. The values come from unsigned text inside the file, so they are a signal to alert on and not proof of how the file is classified. They are not encrypted with the organization's customer-managed key, if it has one.
+
+      - `Found object`
+
+        The file's labels were read. If `labels` is empty, every place where a file of this type can store a label was read, and the file has no label other than ones marked disabled or removed.
+
+        - `type: optional "found"`
+
+          default: found
+
+        - `labels: optional array of object`
+
+          The labels that the file applies, in no particular order: at most 16, and no two with the same `label_id` and `entra_tenant_id`. If there is at least one, others may exist, because part of the file could not be read, the file names more than 16, or an ID in it is not a GUID.
+
+          - `label_id: string`
+
+            ID of the label in Microsoft Purview, a lowercase GUID.
+
+          - `entra_tenant_id: optional string or null`
+
+            Directory (tenant) ID of the Microsoft Entra tenant that the label belongs to, a lowercase GUID. Null or absent when the file does not name exactly one tenant for the label, or names something that is not a GUID.
+
+          - `has_protection: optional boolean or null`
+
+            Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+          - `set_at: optional string or null`
+
+            When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
+
+            format: date-time
+
+      - `NotApplicable object`
+
+        Labels are not read from files of this type, whether or not such a file could hold one.
+
+        - `type: optional "not_applicable"`
+
+          default: not_applicable
+
+      - `Unreadable object`
+
+        No label could be read because of the file itself, for example because it is damaged or in an older Office format such as .doc.
+
+        - `type: optional "unreadable"`
+
+          default: unreadable
+
+      - `NotChecked object`
+
+        The read was not made or not completed for a reason that has nothing to do with the file's content, such as a timeout.
+
+        - `type: optional "not_checked"`
+
+          default: not_checked
+
     - `filename: optional string or null`
 
       **Deprecated**
@@ -156278,6 +156692,64 @@ so keep paging until `has_more` is `false`.
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `purview_sensitivity_labels: optional Found or NotApplicable or Unreadable or NotChecked or null`
+
+      The Microsoft Purview sensitivity labels that the file had when it was uploaded. Null or absent when no answer was recorded, for example because Anthropic had not enabled this field for the organization when the file was uploaded. An absent value does not show that the field was off. Only `found` with an empty `labels` means that the file had no label. `found` alone does not mean that the file had one, so a rule that looks for labeled files must test the entries of `labels` and not only `type`. Treat a `type` that you do not recognize as an answer that is not known. The values come from unsigned text inside the file, so they are a signal to alert on and not proof of how the file is classified. They are not encrypted with the organization's customer-managed key, if it has one.
+
+      - `Found object`
+
+        The file's labels were read. If `labels` is empty, every place where a file of this type can store a label was read, and the file has no label other than ones marked disabled or removed.
+
+        - `type: optional "found"`
+
+          default: found
+
+        - `labels: optional array of object`
+
+          The labels that the file applies, in no particular order: at most 16, and no two with the same `label_id` and `entra_tenant_id`. If there is at least one, others may exist, because part of the file could not be read, the file names more than 16, or an ID in it is not a GUID.
+
+          - `label_id: string`
+
+            ID of the label in Microsoft Purview, a lowercase GUID.
+
+          - `entra_tenant_id: optional string or null`
+
+            Directory (tenant) ID of the Microsoft Entra tenant that the label belongs to, a lowercase GUID. Null or absent when the file does not name exactly one tenant for the label, or names something that is not a GUID.
+
+          - `has_protection: optional boolean or null`
+
+            Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+          - `set_at: optional string or null`
+
+            When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
+
+            format: date-time
+
+      - `NotApplicable object`
+
+        Labels are not read from files of this type, whether or not such a file could hold one.
+
+        - `type: optional "not_applicable"`
+
+          default: not_applicable
+
+      - `Unreadable object`
+
+        No label could be read because of the file itself, for example because it is damaged or in an older Office format such as .doc.
+
+        - `type: optional "unreadable"`
+
+          default: unreadable
+
+      - `NotChecked object`
+
+        The read was not made or not completed for a reason that has nothing to do with the file's content, such as a timeout.
+
+        - `type: optional "not_checked"`
+
+          default: not_checked
 
     - `filename: optional string or null`
 

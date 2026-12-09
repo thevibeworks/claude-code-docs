@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/create
 
 # Create Session
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/create.md) of this page.
+
 `$client->beta->sessions->create(Agent agent, string environmentID, ?BetaManagedAgentsBudgetLimit budget, ?list<InitialEvent> initialEvents, ?array<string,string> metadata, ?list<Resource> resources, ?string title, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsSession`
 
 **POST** `/v1/sessions`

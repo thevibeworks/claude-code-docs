@@ -75,9 +75,11 @@ Repeating steps 2 and 3 can overwrite your key and publish another, and receiver
 To change the key later, keep to these rules:
 
 * **A planned change:** Publish the new key, and wait until every receiver has it before your servers sign with it. Keep the old one published until its tokens expire (see [`published_key_files`](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity)).
-* **A leak:** Right away, publish a key set that holds only a new key, clear your web host’s cache, and restart every server with the new key. Keep the leaked key out of `published_key_files`, and check that each server logs the new key’s ID as `signing_key_id`.
+* **A leak:** Right away, publish a key set that holds only a new key, clear your web host’s cache, and [restart every server](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file) with the new key. Keep the leaked key out of `published_key_files`, and check that each server logs the new key’s ID as `signing_key_id`.
 * **Receivers after a leak:** They accept the leaked key until they get the new set, so have each owner fetch or paste that set now. Have the owner confirm that every instance dropped the leaked key and then revoke each session or credential issued for your tokens.
 * **A rollback after a change or leak:** When you [roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#roll-back), the old release starts from its old values files or Compose directory. If they hold or name an earlier key, first replace it with the key in use and its files. In that case, also match `published_key_files` to the settings in use, because the old list can return a leaked key to your key set.
+
+With [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants), each authorization server counts as a receiver in a planned key change or leak. So does the client registration for each [`client_id` setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#workload-authorization-grant-settings). Send every authorization server’s administrator each key set that you publish. For a leak, see [If the signing key leaks](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants#if-the-signing-key-leaks).
 
 To keep the private key out of files, use `key_secret` (your [secret manager](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#secret-manager)) or `kms_key` (AWS KMS or Google Cloud KMS). [Configuration reference](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity) describes both settings.
 
@@ -309,7 +311,7 @@ The gateway’s file sets the server’s other `egress` settings, so don’t add
 
 ### Turn on the gateway on Kubernetes
 
-These steps start from the deployment in [Deploy on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the archive’s top directory, with OpenSSL 3.0 or later. The sandbox chart doesn’t offer the gateway on Azure Kubernetes Service (AKS).
+These steps start from the deployment in [Deploy on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the top directory of the installed release’s archive, with OpenSSL 3.0 or later. The sandbox chart doesn’t offer the gateway on Azure Kubernetes Service (AKS).
 
 The server chart’s upgrade in these steps also adds a network policy over the servers’ pods. Check two of the ports that it covers before you start:
 
@@ -415,7 +417,7 @@ Your server adds rules of its own. It refuses a request that breaks one with a `
 * `networking` (csharp, go: `Networking`) must have the type `limited`, and every host in `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) must be on the server’s `egress.allowed_hostnames` list.
 * `injection_location` (java, php: `injectionLocation`; csharp, go: `InjectionLocation`) must be `{"header": true}` in JSON, and can’t be left out.
 
-After you add a host to the server’s list, apply the change. On Docker Compose, run `docker compose up -d`. On Kubernetes, run the server’s `helm upgrade` command and `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
+After you add a host to the server’s list, apply the change. On Docker Compose, run `docker compose up -d`. On Kubernetes, follow [Apply a change to the settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
 
 ### Check the egress gateway
 

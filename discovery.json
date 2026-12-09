@@ -59,7 +59,6 @@
     }
   },
   "redirect_targets": [
-    "academy.claude.com",
     "claude.com",
     "code.claude.com",
     "platform.claude.com",
@@ -143,6 +142,7 @@
       "anthropics/maestro",
       "anthropics/mockturtle",
       "anthropics/model-cards",
+      "anthropics/multi-agent-political-economy",
       "anthropics/mythos-5-incident-transcript",
       "anthropics/nix-eval-jobs",
       "anthropics/oncall-kit",

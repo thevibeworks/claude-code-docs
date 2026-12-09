@@ -1,10 +1,8 @@
 # Review your organization's security posture with the security center
 
-The security center (beta) is a page in Organization settings for Claude Enterprise. It shows how your organization's Claude settings compare with Anthropic's recommended configuration across chats, Claude Cowork, and Claude Code, so your security and IT teams can review them in one place. It also shows which settings are new or recently changed.
+The security center is a page in Organization settings for Claude Enterprise. It shows how your organization's Claude settings compare with Anthropic's recommended configuration across chats, Claude Cowork, and Claude Code, so your security and IT teams can review them in one place. It also shows which settings are new or recently changed.
 
 For each control, the security center shows the current value, the recommended value where there is one, whether the control passed, and where to change the setting. It's built for the people who own your organization's Claude configuration: Claude Owners, and the IT and security teams who review how Claude is set up.
-
-Security center is in beta for Claude Enterprise organizations.
 
 ## Open the security center
 
@@ -46,6 +44,6 @@ The setting is managed outside Claude's admin settings, for example in your devi
 
 ### Who can see the security center?
 
-Owners and the Primary Owner. Admins and users can't open it.
+Owners and the Primary Owner can open it, as can users whose custom role includes Security posture access through **[role-based access control (RBAC)](https://support.claude.com/en/articles/13930452)**. Some organizations, including HIPAA-ready ones, can't give Security posture access through custom roles.
 
-**Important:** Security center is guidance, not a guarantee. Its checks compare your settings with Anthropic's recommended configuration, and neither the page nor its PDF report is a security certification. Results Claude checks automatically are labeled separately from controls an Owner confirms by hand.
+**Important:** Security center is guidance, not a guarantee. Its checks compare your settings with Anthropic's recommended configuration, and neither the page nor its PDF report is a security certification. Results Claude checks automatically are labeled separately from controls confirmed manually.

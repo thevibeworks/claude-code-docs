@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/memories/upd
 
 # Update a Memory
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/memories/update.md) of this page.
+
 `$client->beta->memoryStores->memories->update(string memoryID, string memoryStoreID, ?ManagedAgentsMemoryView view, ?string content, ?string path, ?ManagedAgentsPrecondition precondition, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsMemory`
 
 **POST** `/v1/memory_stores/{memory_store_id}/memories/{memory_id}`

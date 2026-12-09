@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/agents/retrieve
 
 # Get Agent
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/agents/retrieve.md) of this page.
+
 `$client->beta->agents->retrieve(string agentID, ?int version, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsAgent`
 
 **GET** `/v1/agents/{agent_id}`

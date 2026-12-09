@@ -32,6 +32,22 @@ const betaMessage = await client.beta.messages.create({
 console.log(betaMessage.id);
 ```
 
+## Example request (Amazon Bedrock)
+
+```ts
+import { AnthropicBedrockMantle } from "@anthropic-ai/bedrock-sdk";
+
+const client = new AnthropicBedrockMantle();
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "anthropic.claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
 ## Example response (200)
 
 ```json
@@ -777,6 +793,7 @@ type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"

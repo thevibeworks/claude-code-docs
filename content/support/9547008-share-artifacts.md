@@ -13,7 +13,7 @@ Artifacts start private to you. Nothing is shared until you share it.
 | Publish a legacy artifact (made in a chat)                         | ✅        | ✅       | ✅       | ✅         |          |                |
 | Share a legacy artifact with "Share & copy link"                   |          |         |         |           | ✅        | ✅              |
 
-On Team and Enterprise plans, artifacts stay inside your organization by default. An owner decides whether users can share outside it. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_fd0c095985)**.
+On Team and Enterprise plans, an owner decides whether users can share artifacts outside your organization. On Team plans, email invitations outside your organization start on. External sharing starts off, unless you created your Team by upgrading a Pro, Max, or Ultra account in place. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_fd0c095985)**.
 
 **Note:** Live artifacts, which are Cowork artifacts made before August 19, 2026, have their own sharing rules. Learn more about **[using live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
@@ -37,7 +37,7 @@ Legacy artifacts show "Publish" or "Share & copy link" instead of "Share." To sh
 
 - **Pro, Max, and Ultra plans:** "Only you" or "Anyone with the link." To give specific people access, invite them by email.
 
-- **Team and Enterprise plans:** "Only people invited," "Anyone at [your organization's name]," or "Anyone with the link." "Only you" shows when you haven't added anyone. "Anyone with the link" is available only when an Owner has turned on **External sharing** or has allowed that artifact individually. If it's grayed out, ask an Owner or Primary Owner.
+- **Team and Enterprise plans:** "Only people invited," "Anyone at [your organization's name]," or "Anyone with the link." "Only you" shows when you haven't added anyone. "Anyone with the link" is available only when External sharing is on or an Owner has allowed that artifact individually. If it's grayed out, ask an Owner or Primary Owner.
 
 ### Choose an access level
 
@@ -167,7 +167,7 @@ On Team and Enterprise plans, owners can also remove outside access to individua
 
 ### When an artifact's creator leaves your organization
 
-Artifacts shared with your organization stay shared after their creator leaves.
+Artifacts shared with your organization stay shared after their creator leaves. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, they stay on Explore. An owner or Admin can remove them.
 
 To stop sharing an artifact, an Owner or Primary Owner can open **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, find it by name under **Published artifacts**, and choose "Stop sharing with [organization name]" or "Delete" from its menu.
 
@@ -211,6 +211,8 @@ Publishing adds the artifact to Artifacts (**[claude.ai/artifacts](https://claud
 
 - People signed in on Free, Pro, Max, or Ultra plans can also copy and save it. Features that use Claude count toward their own usage limits.
 
+- If you published it before upgrading to Team, its public link keeps working after the upgrade.
+
 ### Embed a published chat artifact
 
 After you publish, click "Get embed code" to get code you can paste into another website. In the **Allowed domains** field, enter the websites that can embed your artifact, separated by commas.
@@ -233,7 +235,7 @@ Click "Unpublish" to revoke access to a published artifact.
 
 - Users in your organization, signed in with their Team or Enterprise account.
 
-- Anyone with the link, if an owner has turned on **External sharing** and you chose "Anyone with the link." They need a Claude account.
+- People outside your organization can't open a link made with "Share & copy link," even when External sharing is on.
 
 - If the artifact was made in a project, viewers also need access to that project.
 

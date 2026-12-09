@@ -4427,3 +4427,41 @@ func main() {
   }
 }
 ```
+
+## Example (Amazon Bedrock)
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/bedrock"
+)
+
+func main() {
+	client, err := bedrock.NewMantleClient(context.TODO(), bedrock.MantleClientConfig{})
+	if err != nil {
+		panic(err.Error())
+	}
+	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+		MaxTokens: 1024,
+		Messages: []anthropic.MessageParam{{
+			OfUser: &anthropic.UserMessageParam{
+				Content: []anthropic.ContentBlockParamUnion{{
+					OfText: &anthropic.TextBlockParam{
+						Text: "x",
+					},
+				}},
+			},
+		}},
+		Model: anthropic.Model("anthropic.claude-opus-5-5"),
+	})
+	if err != nil {
+		panic(err.Error())
+	}
+	fmt.Printf("%+v\n", message.ID)
+}
+```

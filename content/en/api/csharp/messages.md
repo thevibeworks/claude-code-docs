@@ -4298,6 +4298,31 @@ Console.WriteLine(message);
 }
 ```
 
+### Example (Amazon Bedrock)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Bedrock;
+
+var client = new AnthropicBedrockMantleClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages =
+    [
+        new UserMessageParam("Hello, world")
+    ],
+    Model = "anthropic.claude-opus-5-5",
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
 ## Count tokens in a Message
 
 `MessageTokensCount Messages.CountTokens(parameters, cancellationToken = default)`
@@ -7196,6 +7221,30 @@ Console.WriteLine(messageTokensCount);
 {
   "input_tokens": 2095
 }
+```
+
+### Example (Amazon Bedrock)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Bedrock;
+
+var client = new AnthropicBedrockMantleClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages =
+    [
+        new UserMessageParam("Hello, world")
+    ],
+    Model = "anthropic.claude-opus-5-5",
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
 ```
 
 ## Domain types

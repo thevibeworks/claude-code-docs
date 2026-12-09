@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/archive
 
 # Archive a Memory Store
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/archive.md) of this page.
+
 `$client->beta->memoryStores->archive(string memoryStoreID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsMemoryStore`
 
 **POST** `/v1/memory_stores/{memory_store_id}/archive`

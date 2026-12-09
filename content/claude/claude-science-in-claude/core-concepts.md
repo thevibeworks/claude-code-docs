@@ -30,7 +30,7 @@ Claude runs code in the cloud by default, or on [your own compute](https://claud
 
 ## When Claude shows a plan
 
-Before long work, or when a choice is yours to make, Claude may show you a plan. You can ask for a plan first, or to skip it.
+Before long work, or when a choice is yours to make, Claude may show you a plan. You can ask for a plan first, or to skip it. Approve the plan to let Claude start, or tell Claude what to change. If the plan opens as a document, you can also edit it yourself.
 
 ## Permission settings
 

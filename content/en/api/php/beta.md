@@ -105,6 +105,8 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -367,6 +369,12 @@ url: https://platform.claude.com/docs/en/api/php/beta
 
     A human-readable explanation of the error. Its wording can change, so don't match on it.
 
+### Beta IP Not In Allowed Range Error Details
+
+- `class BetaIPNotInAllowedRangeErrorDetails`
+
+  - `"ip_not_in_allowed_range" errorCode`
+
 ### Beta Monetary Amount
 
 - `class BetaMonetaryAmount`
@@ -624,6 +632,20 @@ HTTP status 400, error code `unsupported_charset`
   - `getDetails(): BetaUnsupportedCharsetErrorDetails`
 
     - `"unsupported_charset" errorCode`
+
+### BetaIPNotInAllowedRangeException
+
+HTTP status 403, error code `ip_not_in_allowed_range`
+
+- `class BetaIPNotInAllowedRangeException extends PermissionDeniedException`
+
+  The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+
+  - `getErrorCode(): "ip_not_in_allowed_range"`
+
+  - `getDetails(): BetaIPNotInAllowedRangeErrorDetails`
+
+    - `"ip_not_in_allowed_range" errorCode`
 
 ### BetaRemoteSessionsNotEnabledException
 
@@ -2022,6 +2044,10 @@ var_dump($betaMessage);
 }
 ```
 
+#### Example (Amazon Bedrock)
+
+There's no PHP example for this platform. This method's HTTP page has a cURL one.
+
 ### Count tokens in a Message
 
 `$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
@@ -2444,6 +2470,10 @@ var_dump($betaMessageTokensCount);
   "input_tokens": 2095
 }
 ```
+
+#### Example (Amazon Bedrock)
+
+There's no PHP example for this platform. This method's HTTP page has a cURL one.
 
 ## Beta › Messages › Batches
 
@@ -31867,6 +31897,246 @@ var_dump($betaComplianceSettings);
 }
 ```
 
+## Beta › Organization › IP Allowlist
+
+### Get IP Allowlist
+
+`$client->beta->organization->ipAllowlist->retrieve(?list<AnthropicBeta> betas): IPAllowlist`
+
+**GET** `/v1/organizations/ip_allowlist`
+
+Retrieve the organization's IP allowlist and whether it is enforced.
+
+**Accepted credentials:** in a Claude Enterprise organization, an organization-level Admin API key with the `read:ip_allowlist`, `write:ip_allowlist` or `read:org_audit` scope. In a Claude Console organization, an Admin API key, an OAuth access token with the `org:admin` scope, or a personal key or service account key that isn't scoped to a workspace and whose linked account has the admin role.
+
+While the list is enforced and holds a range, a request from an address outside it returns `403`.
+
+Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2026-10-22`. A request without it, or from an organization not enabled for this beta, returns `404`. The IP Allowlist API is in beta and is available to Claude Enterprise and Claude Console organizations. It is not available to organizations managed through a cloud provider.
+
+#### Parameters
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in this header.
+
+#### Returns
+
+- `class IPAllowlist`
+
+  - `"ip_allowlist" type`
+
+  - `IPAllowlistEnforcement enforcement`
+
+    Whether the list is enforced. Read-only: turn enforcement on or off in the organization's settings.
+
+  - `list<string> ipRanges`
+
+    The allowed ranges in CIDR notation, sorted by their text.
+
+  - `string ipRangesVersion`
+
+    An opaque version of `ip_ranges`. Send it with a replace, so that the replace cannot overwrite a change made since this read.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `OrganizationTypeNotSupportedException` (HTTP status 400, error code `organization_type_not_supported`)
+
+  The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+- `BetaIPNotInAllowedRangeException` (HTTP status 403, error code `ip_not_in_allowed_range`)
+
+  The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaIPAllowlist = $client->beta->organization->ipAllowlist->retrieve(
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+);
+
+var_dump($betaIPAllowlist);
+```
+
+##### Response (200)
+
+```json
+{
+  "enforcement": {
+    "admin_access": {
+      "type": "any_address"
+    },
+    "type": "enabled"
+  },
+  "ip_ranges": [
+    "192.0.2.0/24",
+    "2001:db8::/48"
+  ],
+  "ip_ranges_version": "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae",
+  "type": "ip_allowlist"
+}
+```
+
+### Replace IP Allowlist
+
+`$client->beta->organization->ipAllowlist->update(list<string> ipRanges, string ipRangesVersion, ?list<AnthropicBeta> betas): IPAllowlist`
+
+**POST** `/v1/organizations/ip_allowlist`
+
+Replace the organization's IP allowlist with a new list, in one atomic write. Ranges the request leaves out are removed. This does not turn enforcement on or off.
+
+Send the `ip_ranges_version` from the read the change is based on. If the list has changed since then and the request would change it, the request returns `409` with the error code `ip_allowlist_version_mismatch`: read the list again, reapply your change to it, and send the new version.
+
+While the list is enforced, it cannot be empty and must include the address the request comes from. Only that address is checked, so a replace can shut out your other systems. A change normally applies within about 15 minutes and can take longer. Until then, a removed range can still be accepted and an added one refused, so wait before you move traffic to a new range.
+
+A request cannot grow the list past 1,000 ranges, and a new range can be no broader than `/8` in IPv4 or `/32` in IPv6. One request can add and remove up to 450 ranges in total, so make a larger change over several requests.
+
+An SDK can retry a request by itself, so an error can follow an attempt that applied. Wait a few seconds and read the list before you retry.
+
+**Accepted credentials:** in a Claude Enterprise organization, an organization-level Admin API key with the `write:ip_allowlist` scope. In a Claude Console organization, an Admin API key, an OAuth access token with the `org:admin` scope, or a personal key or service account key that isn't scoped to a workspace and whose linked account has the admin role.
+
+While the list is enforced and holds a range, a request from an address outside it returns `403`.
+
+Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2026-10-22`. A request without it, or from an organization not enabled for this beta, returns `404`. The IP Allowlist API is in beta and is available to Claude Enterprise and Claude Console organizations. It is not available to organizations managed through a cloud provider.
+
+#### Parameters
+
+- `ipRanges: list<string>`
+
+  Every range the list should hold, each an IPv4 or IPv6 range in CIDR notation or a single address. The response returns each range in a normalized form, so `10.0.0.5/24` becomes `10.0.0.0/24`.
+
+- `ipRangesVersion: string`
+
+  The `ip_ranges_version` from the read or replace this change is based on.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in this header.
+
+#### Returns
+
+- `class IPAllowlist`
+
+  - `"ip_allowlist" type`
+
+  - `IPAllowlistEnforcement enforcement`
+
+    Whether the list is enforced. Read-only: turn enforcement on or off in the organization's settings.
+
+  - `list<string> ipRanges`
+
+    The allowed ranges in CIDR notation, sorted by their text.
+
+  - `string ipRangesVersion`
+
+    An opaque version of `ip_ranges`. Send it with a replace, so that the replace cannot overwrite a change made since this read.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
+
+- `IPAllowlistCannotRemoveLastRangeException` (HTTP status 400, error code `ip_allowlist_cannot_remove_last_range`)
+
+  The list cannot be empty while it is enforced. Add a range, or turn enforcement off first.
+
+- `IPAllowlistDuplicateRangeException` (HTTP status 400, error code `ip_allowlist_duplicate_range`)
+
+  Two elements of `ip_ranges` are the same network.
+
+- `IPAllowlistRangeTooBroadException` (HTTP status 400, error code `ip_allowlist_range_too_broad`)
+
+  A range the request adds is broader than the API accepts.
+
+- `IPAllowlistTooManyChangesException` (HTTP status 400, error code `ip_allowlist_too_many_changes`)
+
+  The request adds and removes more ranges than one request can. Make the change over several requests.
+
+- `IPAllowlistTooManyRangesException` (HTTP status 400, error code `ip_allowlist_too_many_ranges`)
+
+  The list would grow past the most ranges it can hold.
+
+- `IPAllowlistWouldLockOutException` (HTTP status 400, error code `ip_allowlist_would_lock_out`)
+
+  The list is enforced, and the new list leaves out the address the request came from.
+
+- `OrganizationTypeNotSupportedException` (HTTP status 400, error code `organization_type_not_supported`)
+
+  The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+- `IPAllowlistChangesDisabledException` (HTTP status 403, error code `ip_allowlist_changes_disabled`)
+
+  Anthropic sets this organization's IP allowlist, so only Anthropic support can change it.
+
+- `BetaIPNotInAllowedRangeException` (HTTP status 403, error code `ip_not_in_allowed_range`)
+
+  The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+
+- `SandboxEgressRestrictedException` (HTTP status 403, error code `sandbox_egress_restricted`)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+- `IPAllowlistBusyException` (HTTP status 409, error code `ip_allowlist_busy`)
+
+  Other changes to the organization were in progress, so nothing was saved. Repeat the request.
+
+- `IPAllowlistVersionMismatchException` (HTTP status 409, error code `ip_allowlist_version_mismatch`)
+
+  The list has changed since `ip_ranges_version` was read, so nothing was saved. Read the list again.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Client;
+use Anthropic\Beta\AnthropicBeta;
+
+$client = new Client(apiKey: 'my-anthropic-api-key');
+
+$betaIPAllowlist = $client->beta->organization->ipAllowlist->update(
+  ipRanges: ['192.0.2.0/24', '2001:db8::/48'],
+  ipRangesVersion: '308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaIPAllowlist);
+```
+
+##### Response (200)
+
+```json
+{
+  "enforcement": {
+    "admin_access": {
+      "type": "any_address"
+    },
+    "type": "enabled"
+  },
+  "ip_ranges": [
+    "192.0.2.0/24",
+    "2001:db8::/48"
+  ],
+  "ip_ranges_version": "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae",
+  "type": "ip_allowlist"
+}
+```
+
 ## Beta › Organization › Analytics › Summaries
 
 ### Get Activity Summaries
@@ -46264,5 +46534,8367 @@ var_dump($betaClaudeTagDeletedBundleTarget);
 {
   "id": "id",
   "type": "bundle_target_deleted"
+}
+```
+
+## Beta › Bedrock › Agents
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock?sdk_languages=php).
+
+### Create Agent
+
+`$client->beta->agents->create(BetaManagedAgentsAWSRoleExecutionIdentityParams executionIdentity, Model model, string name, ?string description, ?list<ManagedAgentsAWSAgentCoreGatewayMCPServerParams> mcpServers, ?array<string,string> metadata, ?ManagedAgentsBedrockMultiagentCoordinatorParams multiagent, ?list<ManagedAgentsSandboxSkillParams> skills, ?string system, ?list<ManagedAgentsBedrockAgentToolParams> tools, ?list<AnthropicBeta> betas): ManagedAgentsBedrockAgent`
+
+**POST** `/anthropic/v1/agents`
+
+Create Agent
+
+#### Parameters
+
+- `executionIdentity: BetaManagedAgentsAWSRoleExecutionIdentityParams`
+
+  The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+
+- `model: Model`
+
+  Model identifier. Amazon Bedrock takes an inference profile ID, such as `us.anthropic.claude-sonnet-5-5`. The prefix of the ID, such as `us.`, `eu.` or `global.`, decides where the model runs. Amazon Bedrock refuses these with a 400 error: a Claude model name (`claude-sonnet-5-5`), an ID with no geography prefix (`anthropic.claude-sonnet-5-5`) and an inference profile ARN. Send the inference profile ID as a string, or as `id` in an object.
+
+- `name: string`
+
+  Human-readable name for the agent.
+
+- `description?: optional string`
+
+  Description of what the agent does.
+
+- `mcpServers?: optional list<ManagedAgentsAWSAgentCoreGatewayMCPServerParams>`
+
+  MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected. Null is treated as an empty array.
+
+- `metadata?: optional array<string,string>`
+
+  Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+- `multiagent?: optional ManagedAgentsBedrockMultiagentCoordinatorParams`
+
+  Multiagent orchestration configuration. Amazon Bedrock supports only the `coordinator` type: a request with any other type fails with a 400 error.
+
+- `skills?: optional list<ManagedAgentsSandboxSkillParams>`
+
+  Folders of skills available to the agent. Maximum 20. Null is treated as an empty array.
+
+- `system?: optional string`
+
+  System prompt for the agent.
+
+- `tools?: optional list<ManagedAgentsBedrockAgentToolParams>`
+
+  Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockAgent`
+
+  - `"agent" type`
+
+  - `string id`
+
+    Unique identifier of the agent.
+
+  - `?\Datetime archivedAt`
+
+    When the agent was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When version 1 was created. The same on every version.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the agent. The same on every version. Null when no creator was recorded.
+
+  - `?string description`
+
+    Description of what the agent does. Null until set.
+
+  - `list<ManagedAgentsAWSAgentCoreGatewayMCPServer> mcpServers`
+
+    MCP servers the agent connects to.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `BetaManagedAgentsModelConfig model`
+
+    Model the agent uses.
+
+  - `?ManagedAgentsBedrockMultiagentCoordinator multiagent`
+
+    Multiagent orchestration configuration. Null when the agent is single-threaded.
+
+  - `string name`
+
+    Human-readable name of the agent.
+
+  - `?string resourceARN`
+
+    ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
+
+  - `list<ManagedAgentsSandboxSkill> skills`
+
+    Folders of skills available to the agent.
+
+  - `?string system`
+
+    System prompt. Null until set.
+
+  - `list<ManagedAgentsBedrockAgentTool> tools`
+
+    Tool configurations available to the agent, with every default filled in.
+
+  - `\Datetime updatedAt`
+
+    When this version was written.
+
+  - `int version`
+
+    The agent's current version. Starts at 1 and increments when an update changes the agent.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockAgent = $client->beta->agents->create(
+  executionIdentity: [
+    'roleARN' => 'arn:aws:iam::111122223333:role/ExampleAgentRole',
+    'type' => 'aws_role',
+  ],
+  model: 'us.anthropic.claude-sonnet-5-5',
+  name: 'My First Agent',
+  description: 'A general-purpose starter agent.',
+  mcpServers: [
+    [
+      'gatewayARN' => 'arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/example-gateway-a1b2c3d4e5',
+      'name' => 'example-mcp',
+      'type' => 'aws_agentcore_gateway',
+    ],
+  ],
+  metadata: ['foo' => 'bar'],
+  multiagent: [
+    'agents' => ['agent_011CZkYqphY8vELVzwCUpqiQ', ['type' => 'self']],
+    'type' => 'coordinator',
+  ],
+  skills: [['path' => '/workspace/skills', 'type' => 'sandbox_path']],
+  system: 'You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user\'s task end to end.',
+  tools: [
+    [
+      'type' => 'agent_toolset_20260401',
+      'configs' => [
+        [
+          'name' => 'bash',
+          'enabled' => true,
+          'permissionPolicy' => ['type' => 'always_allow'],
+          'type' => 'bash',
+        ],
+      ],
+      'defaultConfig' => [
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+      ],
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockAgent);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "agent_011CZkYpogX7uDKUyvBTophP",
+  "archived_at": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "A general-purpose starter agent.",
+  "mcp_servers": [
+    {
+      "gateway_arn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/example-gateway-a1b2c3d4e5",
+      "name": "example-mcp",
+      "type": "aws_agentcore_gateway"
+    }
+  ],
+  "metadata": {
+    "foo": "bar"
+  },
+  "model": {
+    "id": "us.anthropic.claude-sonnet-5-5",
+    "effort": {
+      "type": "low"
+    },
+    "inference_geo": "inference_geo",
+    "speed": "standard"
+  },
+  "multiagent": null,
+  "name": "My First Agent",
+  "resource_arn": null,
+  "skills": [
+    {
+      "path": "/workspace/skills",
+      "type": "sandbox_path"
+    }
+  ],
+  "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+  "tools": [
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "type": "agent_toolset_20260401"
+    },
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "mcp_server_name": "example-mcp",
+      "type": "mcp_toolset"
+    }
+  ],
+  "type": "agent",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "version": 1,
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleAgentRole",
+    "type": "aws_role"
+  }
+}
+```
+
+### List Agents
+
+`$client->beta->agents->list(?\Datetime createdAtGte, ?\Datetime createdAtLte, ?bool includeArchived, ?int limit, ?string page, ?list<AnthropicBeta> betas): PageCursor<ManagedAgentsBedrockAgentListItem>`
+
+**GET** `/anthropic/v1/agents`
+
+List Agents
+
+#### Parameters
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  Return agents created at or after this time (inclusive).
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  Return agents created at or before this time (inclusive).
+
+- `includeArchived?: optional bool` (query parameter)
+
+  Include archived agents in results. Defaults to false.
+
+- `limit?: optional int` (query parameter)
+
+  Maximum results per page. Default 20, maximum 100.
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor from a previous response.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockAgentListItem`
+
+  - `"agent" type`
+
+  - `string id`
+
+    Unique identifier of the agent.
+
+  - `?\Datetime archivedAt`
+
+    When the agent was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When version 1 was created. The same on every version.
+
+  - `ManagedAgentsBedrockAgentListItemModel model`
+
+    Model the agent uses. A list returns only the model's `id`.
+
+  - `string name`
+
+    Human-readable name of the agent.
+
+  - `?string resourceARN`
+
+    ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
+
+  - `\Datetime updatedAt`
+
+    When this version was written.
+
+  - `int version`
+
+    The version of the agent that this item shows. In the list of agents, it is the agent's current version. In the list of an agent's versions, each item shows a different version. Starts at 1 and increments when an update changes the agent.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->agents->list(
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  includeArchived: true,
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "agent_011CZkYpogX7uDKUyvBTophP",
+      "archived_at": null,
+      "created_at": "2026-03-15T10:00:00Z",
+      "model": {
+        "id": "us.anthropic.claude-sonnet-5-5"
+      },
+      "name": "My First Agent",
+      "resource_arn": null,
+      "type": "agent",
+      "updated_at": "2026-03-15T10:00:00Z",
+      "version": 1
+    }
+  ],
+  "next_page": "page_N"
+}
+```
+
+### Get Agent
+
+`$client->beta->agents->retrieve(string agentID, ?int version, ?list<AnthropicBeta> betas): ManagedAgentsBedrockAgent`
+
+**GET** `/anthropic/v1/agents/{agent_id}`
+
+Get Agent
+
+#### Parameters
+
+- `agentID: string` (path parameter)
+
+  Unique identifier of the agent to retrieve.
+
+- `version?: optional int` (query parameter)
+
+  Agent version. Omit for the most recent version. Must be at least 1 if specified.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockAgent`
+
+  - `"agent" type`
+
+  - `string id`
+
+    Unique identifier of the agent.
+
+  - `?\Datetime archivedAt`
+
+    When the agent was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When version 1 was created. The same on every version.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the agent. The same on every version. Null when no creator was recorded.
+
+  - `?string description`
+
+    Description of what the agent does. Null until set.
+
+  - `list<ManagedAgentsAWSAgentCoreGatewayMCPServer> mcpServers`
+
+    MCP servers the agent connects to.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `BetaManagedAgentsModelConfig model`
+
+    Model the agent uses.
+
+  - `?ManagedAgentsBedrockMultiagentCoordinator multiagent`
+
+    Multiagent orchestration configuration. Null when the agent is single-threaded.
+
+  - `string name`
+
+    Human-readable name of the agent.
+
+  - `?string resourceARN`
+
+    ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
+
+  - `list<ManagedAgentsSandboxSkill> skills`
+
+    Folders of skills available to the agent.
+
+  - `?string system`
+
+    System prompt. Null until set.
+
+  - `list<ManagedAgentsBedrockAgentTool> tools`
+
+    Tool configurations available to the agent, with every default filled in.
+
+  - `\Datetime updatedAt`
+
+    When this version was written.
+
+  - `int version`
+
+    The agent's current version. Starts at 1 and increments when an update changes the agent.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockAgent = $client->beta->agents->retrieve(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  version: 0,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockAgent);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "agent_011CZkYpogX7uDKUyvBTophP",
+  "archived_at": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "A general-purpose starter agent.",
+  "mcp_servers": [
+    {
+      "gateway_arn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/example-gateway-a1b2c3d4e5",
+      "name": "example-mcp",
+      "type": "aws_agentcore_gateway"
+    }
+  ],
+  "metadata": {
+    "foo": "bar"
+  },
+  "model": {
+    "id": "us.anthropic.claude-sonnet-5-5",
+    "effort": {
+      "type": "low"
+    },
+    "inference_geo": "inference_geo",
+    "speed": "standard"
+  },
+  "multiagent": null,
+  "name": "My First Agent",
+  "resource_arn": null,
+  "skills": [
+    {
+      "path": "/workspace/skills",
+      "type": "sandbox_path"
+    }
+  ],
+  "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+  "tools": [
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "type": "agent_toolset_20260401"
+    },
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "mcp_server_name": "example-mcp",
+      "type": "mcp_toolset"
+    }
+  ],
+  "type": "agent",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "version": 1,
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleAgentRole",
+    "type": "aws_role"
+  }
+}
+```
+
+### Update Agent
+
+`$client->beta->agents->update(string agentID, ?string description, ?list<ManagedAgentsAWSAgentCoreGatewayMCPServerParams> mcpServers, ?array<string,string> metadata, ?Model model, ?ManagedAgentsBedrockMultiagentCoordinatorParams multiagent, ?string name, ?list<ManagedAgentsSandboxSkillParams> skills, ?string system, ?list<ManagedAgentsBedrockAgentToolParams> tools, ?int version, ?list<AnthropicBeta> betas): ManagedAgentsBedrockAgent`
+
+**POST** `/anthropic/v1/agents/{agent_id}`
+
+Update Agent
+
+#### Parameters
+
+- `agentID: string` (path parameter)
+
+  Unique identifier of the agent to update.
+
+- `description?: optional string`
+
+  Description. Omit to preserve; send null to clear.
+
+- `mcpServers?: optional list<ManagedAgentsAWSAgentCoreGatewayMCPServerParams>`
+
+  MCP servers. Full replacement. Omit to preserve; send empty array or `null` to clear. Names must be unique. Maximum 20. Every server must be referenced by an `mcp_toolset` in the agent's resulting `tools`; unreferenced servers are rejected.
+
+- `metadata?: optional array<string,string>`
+
+  Changes to the metadata. Set a key to a string to add or replace it, or to null to delete it. Omit this field to keep the metadata as it is. Do not set the whole field to null. It does not clear the metadata: the service either ignores the null or fails the request with a 400 error and saves nothing. To clear the metadata, set each key to null. The stored metadata is limited to 16 keys (up to 64 characters each) with values up to 512 characters.
+
+- `model?: optional Model`
+
+  Model identifier. Amazon Bedrock takes an inference profile ID, such as `us.anthropic.claude-sonnet-5-5`. The prefix of the ID, such as `us.`, `eu.` or `global.`, decides where the model runs. Amazon Bedrock refuses these with a 400 error: a Claude model name (`claude-sonnet-5-5`), an ID with no geography prefix (`anthropic.claude-sonnet-5-5`) and an inference profile ARN. Send the inference profile ID as a string, or as `id` in an object. Full replacement. Omit to preserve. Cannot be cleared.
+
+- `multiagent?: optional ManagedAgentsBedrockMultiagentCoordinatorParams`
+
+  Multiagent orchestration configuration. Amazon Bedrock supports only the `coordinator` type: a request with any other type fails with a 400 error. Full replacement. Omit to preserve; send null to clear.
+
+- `name?: optional string`
+
+  Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared.
+
+- `skills?: optional list<ManagedAgentsSandboxSkillParams>`
+
+  Folders of skills. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 20.
+
+- `system?: optional string`
+
+  System prompt. Omit to preserve; send null to clear.
+
+- `tools?: optional list<ManagedAgentsBedrockAgentToolParams>`
+
+  Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+
+- `version?: optional int`
+
+  The agent's current version, used to prevent concurrent overwrites. Obtain this value from a create or retrieve response. Must be at least 1 if specified. When supplied, the request fails if it does not match the server's current version; omit, or send null, to apply the update unconditionally.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockAgent`
+
+  - `"agent" type`
+
+  - `string id`
+
+    Unique identifier of the agent.
+
+  - `?\Datetime archivedAt`
+
+    When the agent was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When version 1 was created. The same on every version.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the agent. The same on every version. Null when no creator was recorded.
+
+  - `?string description`
+
+    Description of what the agent does. Null until set.
+
+  - `list<ManagedAgentsAWSAgentCoreGatewayMCPServer> mcpServers`
+
+    MCP servers the agent connects to.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `BetaManagedAgentsModelConfig model`
+
+    Model the agent uses.
+
+  - `?ManagedAgentsBedrockMultiagentCoordinator multiagent`
+
+    Multiagent orchestration configuration. Null when the agent is single-threaded.
+
+  - `string name`
+
+    Human-readable name of the agent.
+
+  - `?string resourceARN`
+
+    ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
+
+  - `list<ManagedAgentsSandboxSkill> skills`
+
+    Folders of skills available to the agent.
+
+  - `?string system`
+
+    System prompt. Null until set.
+
+  - `list<ManagedAgentsBedrockAgentTool> tools`
+
+    Tool configurations available to the agent, with every default filled in.
+
+  - `\Datetime updatedAt`
+
+    When this version was written.
+
+  - `int version`
+
+    The agent's current version. Starts at 1 and increments when an update changes the agent.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockAgent = $client->beta->agents->update(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  description: 'description',
+  mcpServers: [
+    [
+      'gatewayARN' => 'arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/example-gateway-a1b2c3d4e5',
+      'name' => 'example-mcp',
+      'type' => 'aws_agentcore_gateway',
+    ],
+  ],
+  metadata: ['foo' => 'string'],
+  model: ['id' => 'us.anthropic.claude-sonnet-5-5', 'effort' => 'low'],
+  multiagent: [
+    'agents' => ['agent_011CZkYqphY8vELVzwCUpqiQ', ['type' => 'self']],
+    'type' => 'coordinator',
+  ],
+  name: 'x',
+  skills: [['path' => '/workspace/skills', 'type' => 'sandbox_path']],
+  system: 'You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user\'s task end to end.',
+  tools: [
+    [
+      'type' => 'agent_toolset_20260401',
+      'configs' => [
+        [
+          'name' => 'bash',
+          'enabled' => true,
+          'permissionPolicy' => ['type' => 'always_allow'],
+          'type' => 'bash',
+        ],
+      ],
+      'defaultConfig' => [
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+      ],
+    ],
+  ],
+  version: 1,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockAgent);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "agent_011CZkYpogX7uDKUyvBTophP",
+  "archived_at": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "A general-purpose starter agent.",
+  "mcp_servers": [
+    {
+      "gateway_arn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/example-gateway-a1b2c3d4e5",
+      "name": "example-mcp",
+      "type": "aws_agentcore_gateway"
+    }
+  ],
+  "metadata": {
+    "foo": "bar"
+  },
+  "model": {
+    "id": "us.anthropic.claude-sonnet-5-5",
+    "effort": {
+      "type": "low"
+    },
+    "inference_geo": "inference_geo",
+    "speed": "standard"
+  },
+  "multiagent": null,
+  "name": "My First Agent",
+  "resource_arn": null,
+  "skills": [
+    {
+      "path": "/workspace/skills",
+      "type": "sandbox_path"
+    }
+  ],
+  "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+  "tools": [
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "type": "agent_toolset_20260401"
+    },
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "mcp_server_name": "example-mcp",
+      "type": "mcp_toolset"
+    }
+  ],
+  "type": "agent",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "version": 1,
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleAgentRole",
+    "type": "aws_role"
+  }
+}
+```
+
+### Archive Agent
+
+`$client->beta->agents->archive(string agentID, ?list<AnthropicBeta> betas): ManagedAgentsBedrockAgent`
+
+**POST** `/anthropic/v1/agents/{agent_id}/archive`
+
+Archive Agent
+
+#### Parameters
+
+- `agentID: string` (path parameter)
+
+  Unique identifier of the agent to archive.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockAgent`
+
+  - `"agent" type`
+
+  - `string id`
+
+    Unique identifier of the agent.
+
+  - `?\Datetime archivedAt`
+
+    When the agent was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When version 1 was created. The same on every version.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the agent. The same on every version. Null when no creator was recorded.
+
+  - `?string description`
+
+    Description of what the agent does. Null until set.
+
+  - `list<ManagedAgentsAWSAgentCoreGatewayMCPServer> mcpServers`
+
+    MCP servers the agent connects to.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `BetaManagedAgentsModelConfig model`
+
+    Model the agent uses.
+
+  - `?ManagedAgentsBedrockMultiagentCoordinator multiagent`
+
+    Multiagent orchestration configuration. Null when the agent is single-threaded.
+
+  - `string name`
+
+    Human-readable name of the agent.
+
+  - `?string resourceARN`
+
+    ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
+
+  - `list<ManagedAgentsSandboxSkill> skills`
+
+    Folders of skills available to the agent.
+
+  - `?string system`
+
+    System prompt. Null until set.
+
+  - `list<ManagedAgentsBedrockAgentTool> tools`
+
+    Tool configurations available to the agent, with every default filled in.
+
+  - `\Datetime updatedAt`
+
+    When this version was written.
+
+  - `int version`
+
+    The agent's current version. Starts at 1 and increments when an update changes the agent.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockAgent = $client->beta->agents->archive(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockAgent);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "agent_011CZkYpogX7uDKUyvBTophP",
+  "archived_at": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "A general-purpose starter agent.",
+  "mcp_servers": [
+    {
+      "gateway_arn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/example-gateway-a1b2c3d4e5",
+      "name": "example-mcp",
+      "type": "aws_agentcore_gateway"
+    }
+  ],
+  "metadata": {
+    "foo": "bar"
+  },
+  "model": {
+    "id": "us.anthropic.claude-sonnet-5-5",
+    "effort": {
+      "type": "low"
+    },
+    "inference_geo": "inference_geo",
+    "speed": "standard"
+  },
+  "multiagent": null,
+  "name": "My First Agent",
+  "resource_arn": null,
+  "skills": [
+    {
+      "path": "/workspace/skills",
+      "type": "sandbox_path"
+    }
+  ],
+  "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+  "tools": [
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "type": "agent_toolset_20260401"
+    },
+    {
+      "configs": [],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_ask"
+        }
+      },
+      "mcp_server_name": "example-mcp",
+      "type": "mcp_toolset"
+    }
+  ],
+  "type": "agent",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "version": 1,
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleAgentRole",
+    "type": "aws_role"
+  }
+}
+```
+
+## Beta › Bedrock › Agents › Versions
+
+### List Agent Versions
+
+`$client->beta->agents->versions->list(string agentID, ?int limit, ?string page, ?list<AnthropicBeta> betas): PageCursor<ManagedAgentsBedrockAgentListItem>`
+
+**GET** `/anthropic/v1/agents/{agent_id}/versions`
+
+List Agent Versions
+
+#### Parameters
+
+- `agentID: string` (path parameter)
+
+  Agent ID to list versions for.
+
+- `limit?: optional int` (query parameter)
+
+  Maximum results per page. Default 20, maximum 100.
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockAgentListItem`
+
+  - `"agent" type`
+
+  - `string id`
+
+    Unique identifier of the agent.
+
+  - `?\Datetime archivedAt`
+
+    When the agent was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When version 1 was created. The same on every version.
+
+  - `ManagedAgentsBedrockAgentListItemModel model`
+
+    Model the agent uses. A list returns only the model's `id`.
+
+  - `string name`
+
+    Human-readable name of the agent.
+
+  - `?string resourceARN`
+
+    ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
+
+  - `\Datetime updatedAt`
+
+    When this version was written.
+
+  - `int version`
+
+    The version of the agent that this item shows. In the list of agents, it is the agent's current version. In the list of an agent's versions, each item shows a different version. Starts at 1 and increments when an update changes the agent.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->agents->versions->list(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "agent_011CZkYpogX7uDKUyvBTophP",
+      "archived_at": null,
+      "created_at": "2026-03-15T10:00:00Z",
+      "model": {
+        "id": "us.anthropic.claude-sonnet-5-5"
+      },
+      "name": "My First Agent",
+      "resource_arn": null,
+      "type": "agent",
+      "updated_at": "2026-03-15T10:00:00Z",
+      "version": 1
+    }
+  ],
+  "next_page": "page_N"
+}
+```
+
+## Beta › Bedrock › Sessions
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock?sdk_languages=php).
+
+### Create Session
+
+`$client->beta->sessions->create(Agent agent, string environmentID, ?BetaManagedAgentsBudgetLimit budget, ?BetaManagedAgentsAWSRoleExecutionIdentityParams executionIdentity, ?list<BetaManagedAgentsBedrockUserMessageEventParams> initialEvents, ?array<string,string> metadata, ?list<ManagedAgentsBedrockSessionResourceParams> resources, ?string roleARN, ?string title, ?string workingDirectory, ?list<AnthropicBeta> betas): ManagedAgentsBedrockSession`
+
+**POST** `/anthropic/v1/sessions`
+
+Creates a session. In a session that has an `s3_mount` or `s3_object` resource, `initial_events` start the sandbox, and the request does not wait for it: if the sandbox does not start, the session is still created. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted in `initial_events` are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with `initial_events` can wait for the sandbox and fail if it does not start.
+
+#### Parameters
+
+- `agent: Agent`
+
+  Agent identifier. Accepts the `agent` ID string, which pins the latest version for the session, or an `agent` object with both id and version specified.
+
+- `environmentID: string`
+
+  ARN of the sandbox where the session's built-in tools run. Up to 2048 printable ASCII characters, with no space and no `#`.
+
+- `budget?: optional BetaManagedAgentsBudgetLimit`
+
+  Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its `multiagent` roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that says `budget` is an unknown field, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that.
+
+- `executionIdentity?: optional BetaManagedAgentsAWSRoleExecutionIdentityParams`
+
+  The IAM role that the session runs as, in your account, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is not the execution role of the sandbox that `environment_id` names. `role_arn` is the older name for this field. New code uses this field. A request with both fails with a 400 error. If the agent has a list of allowed roles, which no response shows, the role must be in that list, also when the session takes the agent's role, or the request fails with a 400 error. If that happens, use a new agent, which has no list.
+
+  If you sign in as an IAM role, name the role here. If you leave out this field and `role_arn`, Amazon Bedrock can add a role, the session can take the agent's `execution_identity`, or the request can fail with a 400 error. To be sure of the role, name it.
+
+  If you signed in through an identity provider (`person_actor`), you cannot name a role: a request that holds this field or `role_arn` fails. Amazon Bedrock can also refuse every agent operation, such as create agent and list agents. Leave out this field and `role_arn`, and send in `agent` only the ID of an agent that has an `execution_identity`. Only a caller that signs in as an IAM role can create that agent and give you its ID. The session runs as the agent's role. A create-session request on an agent with no role fails with a 400 error.
+
+- `initialEvents?: optional list<BetaManagedAgentsBedrockUserMessageEventParams>`
+
+  Initial events to send to the `session` at creation, processed in order. Supports only `user.message` events. Maximum 50 events. Null is treated as absent.
+
+- `metadata?: optional array<string,string>`
+
+  Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+- `resources?: optional list<ManagedAgentsBedrockSessionResourceParams>`
+
+  Resources for the session's sandbox. Maximum 8 `memory_store` entries, and 20 of the other types together. Null is treated as absent.
+
+- `roleARN?: optional string`
+
+  IAM role the session runs as, in your account. Up to 2048 characters. This is the older name for `execution_identity`, and every rule in that field's text applies to it. A request with both fields fails with a 400 error. An empty string does not leave this field out: the request fails with a 400 error.
+
+- `title?: optional string`
+
+  Human-readable session title.
+
+- `workingDirectory?: optional string`
+
+  Absolute path in the sandbox where the session's built-in tools start. Up to 1024 printable ASCII characters, with no ".." segment. Defaults to `/mnt/workspace`, which null and an empty string also select.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockSession`
+
+  - `"session" type`
+
+  - `string id`
+
+    Unique identifier of the session.
+
+  - `ManagedAgentsBedrockSessionAgent agent`
+
+    The session's copy of its agent.
+
+  - `?\Datetime archivedAt`
+
+    When the session was archived. Null if not archived.
+
+  - `?BetaManagedAgentsBudgetLimit budget`
+
+    The session's enforced spend ceiling, or null when no budget is set. The field can also be absent: read that as no budget.
+
+  - `\Datetime createdAt`
+
+    When the session was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the session. Null when no creator was recorded.
+
+  - `string environmentID`
+
+    ARN of the sandbox where the session's built-in tools run.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `list<BetaManagedAgentsOutcomeEvaluationResource> outcomeEvaluations`
+
+    Per-outcome evaluation state. Amazon Bedrock does not support outcomes, so the list is empty unless the session already holds one.
+
+  - `?string resourceARN`
+
+    ARN of the session itself, not of an IAM role. It never changes. Null for a session that was created without one.
+
+  - `list<ManagedAgentsBedrockSessionResource> resources`
+
+    Resources of the session's sandbox. They cannot be changed after the session is created.
+
+  - `BetaManagedAgentsSessionStats stats`
+
+    Timing statistics for the session.
+
+  - `Status status`
+
+    Current status of the session.
+
+  - `?string title`
+
+    Human-readable session title. Null until set.
+
+  - `\Datetime updatedAt`
+
+    When the session was last updated.
+
+  - `BetaManagedAgentsSessionUsage usage`
+
+    Cumulative token usage for the session.
+
+  - `string workingDirectory`
+
+    Absolute path in the sandbox where the session's built-in tools start.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that the session runs as, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. The role is set when the session is created and does not change. It is not the execution role of the sandbox that `environment_id` names. This field is null only for a session that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\BetaCurrency;
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockSession = $client->beta->sessions->create(
+  agent: 'agent_011CZkYpogX7uDKUyvBTophP',
+  environmentID: 'arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandbox-a1b2c3d4e5',
+  budget: [
+    'maxListCost' => ['amount' => '2500', 'currency' => BetaCurrency::USD],
+    'type' => 'limit',
+  ],
+  executionIdentity: [
+    'roleARN' => 'arn:aws:iam::111122223333:role/ExampleRole',
+    'type' => 'aws_role',
+  ],
+  initialEvents: [
+    [
+      'content' => [['text' => 'Summarize claim 2291.', 'type' => 'text']],
+      'type' => 'user.message',
+    ],
+  ],
+  metadata: ['foo' => 'string'],
+  resources: [
+    [
+      'mountAs' => 'read_write',
+      'mountPath' => '/mnt/outputs',
+      'region' => 'us-east-1',
+      's3URI' => 's3://acme-agents/outputs/{session_id}/',
+      'type' => 's3_mount',
+      'description' => 'The finished claim report',
+      'instructions' => 'Cite the file and page for every fact you take from these.',
+      'isOutput' => true,
+    ],
+  ],
+  roleARN: 'arn:y:iam::i:role/y',
+  title: 'Claim 2291',
+  workingDirectory: '/',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockSession);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  "agent": {
+    "id": "agent_011CZkYpogX7uDKUyvBTophP",
+    "description": "A general-purpose starter agent.",
+    "mcp_servers": [],
+    "model": {
+      "id": "us.anthropic.claude-sonnet-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": "inference_geo",
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "My First Agent",
+    "skills": [
+      {
+        "path": "/opt/company-skills",
+        "type": "sandbox_path"
+      }
+    ],
+    "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+    "tools": [
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_ask"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "budget": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "environment_id": "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandbox-a1b2c3d4e5",
+  "metadata": {
+    "foo": "bar"
+  },
+  "outcome_evaluations": [],
+  "resource_arn": null,
+  "resources": [
+    {
+      "id": "sesrsc_011CZkZB2nPq8yVxKdE4wQ1b",
+      "created_at": "2026-03-15T10:00:00Z",
+      "description": "The finished claim report",
+      "instructions": null,
+      "is_output": true,
+      "mount_as": "read_write",
+      "mount_path": "/mnt/outputs",
+      "region": "us-east-1",
+      "s3_uri": "s3://acme-agents/outputs/sesn_011CZkZAtmR3yMPDzynEDxu7/",
+      "type": "s3_mount",
+      "updated_at": "2026-03-15T10:00:00Z"
+    }
+  ],
+  "stats": {
+    "active_seconds": 0,
+    "duration_seconds": 0
+  },
+  "status": "idle",
+  "title": "Claim 2291",
+  "type": "session",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "usage": {
+    "active_seconds": 0,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_read_input_tokens": 0,
+    "input_tokens": 0,
+    "list_cost": {
+      "amount": "2500",
+      "currency": "USD"
+    },
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 3
+    }
+  },
+  "working_directory": "/mnt/workspace",
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "type": "aws_role"
+  }
+}
+```
+
+### List Sessions
+
+`$client->beta->sessions->list(?string agentID, ?int agentVersion, ?\Datetime createdAtGt, ?\Datetime createdAtGte, ?\Datetime createdAtLt, ?\Datetime createdAtLte, ?bool createdByMe, ?bool includeArchived, ?int limit, ?string memoryStoreID, ?Order order, ?string page, ?list<Status> statuses, ?list<AnthropicBeta> betas): BidirectionalPageCursor<ManagedAgentsBedrockSessionListItem>`
+
+**GET** `/anthropic/v1/sessions`
+
+List Sessions
+
+#### Parameters
+
+- `agentID?: optional string` (query parameter)
+
+  Filter sessions created with this agent ID.
+
+- `agentVersion?: optional int` (query parameter)
+
+  Filter by agent version. Only applies when `agent_id` is also set.
+
+- `createdAtGt?: optional \Datetime` (query parameter)
+
+  Return sessions created after this time (exclusive).
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  Return sessions created at or after this time (inclusive).
+
+- `createdAtLt?: optional \Datetime` (query parameter)
+
+  Return sessions created before this time (exclusive).
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  Return sessions created at or before this time (inclusive).
+
+- `createdByMe?: optional bool` (query parameter)
+
+  When true, returns only sessions that the caller created. Default: false.
+
+- `includeArchived?: optional bool` (query parameter)
+
+  When true, includes archived sessions. Default: false (exclude archived).
+
+- `limit?: optional int` (query parameter)
+
+  Maximum results per page. Default 100, maximum 100.
+
+- `memoryStoreID?: optional string` (query parameter)
+
+  Filter sessions whose resources contain a `memory_store` with this memory store ID.
+
+- `order?: optional Order` (query parameter)
+
+  Sort direction for results, ordered by `created_at`. Defaults to `desc` (newest first).
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor from a previous response.
+
+- `statuses?: optional list<Status>` (query parameter)
+
+  Filter by session status. Repeat the parameter to match any of multiple statuses.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockSessionListItem`
+
+  - `"session" type`
+
+  - `string id`
+
+    Unique identifier of the session.
+
+  - `ManagedAgentsBedrockSessionListItemAgent agent`
+
+    The ID and the version of the agent that the session was created from. Retrieve the session to read its copy of the agent.
+
+  - `?\Datetime archivedAt`
+
+    When the session was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When the session was created.
+
+  - `bool createdByMe`
+
+    True when the caller that made this list request created the session. Otherwise false.
+
+  - `?string resourceARN`
+
+    ARN of the session itself, not of an IAM role. It never changes. Null for a session that was created without one.
+
+  - `list<ManagedAgentsBedrockSessionListItemMemoryStoreResource> resources`
+
+    The session's memory store resources, each as its type tag and two IDs. A list shows no other kind of resource: a session whose resources are all of other kinds has an empty list here. Retrieve the session to read every resource in full.
+
+  - `Status status`
+
+    Current status of the session.
+
+  - `?string title`
+
+    Human-readable session title. Null until set.
+
+  - `\Datetime updatedAt`
+
+    When the session was last updated.
+
+  - `?ManagedAgentsBedrockSessionListItemUsage usage`
+
+    Cumulative token usage for the session. A list returns only `input_tokens` and `output_tokens`.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->sessions->list(
+  agentID: 'agent_id',
+  agentVersion: 0,
+  createdAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdByMe: true,
+  includeArchived: true,
+  limit: 0,
+  memoryStoreID: 'memory_store_id',
+  order: 'asc',
+  page: 'page',
+  statuses: ['rescheduling'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+      "agent": {
+        "id": "agent_011CZkYpogX7uDKUyvBTophP",
+        "version": 1
+      },
+      "archived_at": null,
+      "created_at": "2026-03-15T10:00:00Z",
+      "created_by_me": true,
+      "resource_arn": null,
+      "resources": [
+        {
+          "id": "sesrsc_011CZkZB2nPq8yVxKdE4wQ1a",
+          "memory_store_id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+          "type": "memory_store"
+        }
+      ],
+      "status": "idle",
+      "title": "Claim 2291",
+      "type": "session",
+      "updated_at": "2026-03-15T10:00:00Z",
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "next_page": "page_N",
+  "prev_page": "page_N"
+}
+```
+
+### Get Session
+
+`$client->beta->sessions->retrieve(string sessionID, ?list<AnthropicBeta> betas): ManagedAgentsBedrockSession`
+
+**GET** `/anthropic/v1/sessions/{session_id}`
+
+Get Session
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session to retrieve.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockSession`
+
+  - `"session" type`
+
+  - `string id`
+
+    Unique identifier of the session.
+
+  - `ManagedAgentsBedrockSessionAgent agent`
+
+    The session's copy of its agent.
+
+  - `?\Datetime archivedAt`
+
+    When the session was archived. Null if not archived.
+
+  - `?BetaManagedAgentsBudgetLimit budget`
+
+    The session's enforced spend ceiling, or null when no budget is set. The field can also be absent: read that as no budget.
+
+  - `\Datetime createdAt`
+
+    When the session was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the session. Null when no creator was recorded.
+
+  - `string environmentID`
+
+    ARN of the sandbox where the session's built-in tools run.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `list<BetaManagedAgentsOutcomeEvaluationResource> outcomeEvaluations`
+
+    Per-outcome evaluation state. Amazon Bedrock does not support outcomes, so the list is empty unless the session already holds one.
+
+  - `?string resourceARN`
+
+    ARN of the session itself, not of an IAM role. It never changes. Null for a session that was created without one.
+
+  - `list<ManagedAgentsBedrockSessionResource> resources`
+
+    Resources of the session's sandbox. They cannot be changed after the session is created.
+
+  - `BetaManagedAgentsSessionStats stats`
+
+    Timing statistics for the session.
+
+  - `Status status`
+
+    Current status of the session.
+
+  - `?string title`
+
+    Human-readable session title. Null until set.
+
+  - `\Datetime updatedAt`
+
+    When the session was last updated.
+
+  - `BetaManagedAgentsSessionUsage usage`
+
+    Cumulative token usage for the session.
+
+  - `string workingDirectory`
+
+    Absolute path in the sandbox where the session's built-in tools start.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that the session runs as, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. The role is set when the session is created and does not change. It is not the execution role of the sandbox that `environment_id` names. This field is null only for a session that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockSession = $client->beta->sessions->retrieve(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockSession);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  "agent": {
+    "id": "agent_011CZkYpogX7uDKUyvBTophP",
+    "description": "A general-purpose starter agent.",
+    "mcp_servers": [],
+    "model": {
+      "id": "us.anthropic.claude-sonnet-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": "inference_geo",
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "My First Agent",
+    "skills": [
+      {
+        "path": "/opt/company-skills",
+        "type": "sandbox_path"
+      }
+    ],
+    "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+    "tools": [
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_ask"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "budget": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "environment_id": "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandbox-a1b2c3d4e5",
+  "metadata": {
+    "foo": "bar"
+  },
+  "outcome_evaluations": [],
+  "resource_arn": null,
+  "resources": [
+    {
+      "id": "sesrsc_011CZkZB2nPq8yVxKdE4wQ1b",
+      "created_at": "2026-03-15T10:00:00Z",
+      "description": "The finished claim report",
+      "instructions": null,
+      "is_output": true,
+      "mount_as": "read_write",
+      "mount_path": "/mnt/outputs",
+      "region": "us-east-1",
+      "s3_uri": "s3://acme-agents/outputs/sesn_011CZkZAtmR3yMPDzynEDxu7/",
+      "type": "s3_mount",
+      "updated_at": "2026-03-15T10:00:00Z"
+    }
+  ],
+  "stats": {
+    "active_seconds": 0,
+    "duration_seconds": 0
+  },
+  "status": "idle",
+  "title": "Claim 2291",
+  "type": "session",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "usage": {
+    "active_seconds": 0,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_read_input_tokens": 0,
+    "input_tokens": 0,
+    "list_cost": {
+      "amount": "2500",
+      "currency": "USD"
+    },
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 3
+    }
+  },
+  "working_directory": "/mnt/workspace",
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "type": "aws_role"
+  }
+}
+```
+
+### Update Session
+
+`$client->beta->sessions->update(string sessionID, ?ManagedAgentsBedrockSessionAgentUpdate agent, ?BetaManagedAgentsBudgetLimit budget, ?array<string,string> metadata, ?string title, ?list<AnthropicBeta> betas): ManagedAgentsBedrockSession`
+
+**POST** `/anthropic/v1/sessions/{session_id}`
+
+Update Session
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session to update.
+
+- `agent?: optional ManagedAgentsBedrockSessionAgentUpdate`
+
+  Agent configuration update. Only `tools` and `mcp_servers` are updatable mid-session. The session must not be running. Null is treated as absent.
+
+- `budget?: optional BetaManagedAgentsBudgetLimit`
+
+  Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its `max_list_cost` is at or below the session's consumed list cost, or if the session has used a model that has no list price. `null` skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an `s3_mount` or `s3_object` resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. If the service does not support this field, the request fails, even with `null`, with a 400 error that says `budget` is an unknown field, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was.
+
+- `metadata?: optional array<string,string>`
+
+  Changes to the metadata. Set a key to a string to add or replace it, or to null to delete it. Omit this field to keep the metadata as it is. Do not set the whole field to null. It does not clear the metadata: the service either ignores the null or fails the request with a 400 error and saves nothing. To clear the metadata, set each key to null.
+
+- `title?: optional string`
+
+  Human-readable session title.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockSession`
+
+  - `"session" type`
+
+  - `string id`
+
+    Unique identifier of the session.
+
+  - `ManagedAgentsBedrockSessionAgent agent`
+
+    The session's copy of its agent.
+
+  - `?\Datetime archivedAt`
+
+    When the session was archived. Null if not archived.
+
+  - `?BetaManagedAgentsBudgetLimit budget`
+
+    The session's enforced spend ceiling, or null when no budget is set. The field can also be absent: read that as no budget.
+
+  - `\Datetime createdAt`
+
+    When the session was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the session. Null when no creator was recorded.
+
+  - `string environmentID`
+
+    ARN of the sandbox where the session's built-in tools run.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `list<BetaManagedAgentsOutcomeEvaluationResource> outcomeEvaluations`
+
+    Per-outcome evaluation state. Amazon Bedrock does not support outcomes, so the list is empty unless the session already holds one.
+
+  - `?string resourceARN`
+
+    ARN of the session itself, not of an IAM role. It never changes. Null for a session that was created without one.
+
+  - `list<ManagedAgentsBedrockSessionResource> resources`
+
+    Resources of the session's sandbox. They cannot be changed after the session is created.
+
+  - `BetaManagedAgentsSessionStats stats`
+
+    Timing statistics for the session.
+
+  - `Status status`
+
+    Current status of the session.
+
+  - `?string title`
+
+    Human-readable session title. Null until set.
+
+  - `\Datetime updatedAt`
+
+    When the session was last updated.
+
+  - `BetaManagedAgentsSessionUsage usage`
+
+    Cumulative token usage for the session.
+
+  - `string workingDirectory`
+
+    Absolute path in the sandbox where the session's built-in tools start.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that the session runs as, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. The role is set when the session is created and does not change. It is not the execution role of the sandbox that `environment_id` names. This field is null only for a session that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\BetaCurrency;
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockSession = $client->beta->sessions->update(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  agent: [
+    'mcpServers' => [
+      [
+        'gatewayARN' => 'arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/example-gateway-a1b2c3d4e5',
+        'name' => 'example-mcp',
+        'type' => 'aws_agentcore_gateway',
+      ],
+    ],
+    'tools' => [
+      [
+        'type' => 'agent_toolset_20260401',
+        'configs' => [
+          [
+            'name' => 'bash',
+            'enabled' => true,
+            'permissionPolicy' => ['type' => 'always_allow'],
+            'type' => 'bash',
+          ],
+        ],
+        'defaultConfig' => [
+          'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        ],
+      ],
+    ],
+  ],
+  budget: [
+    'maxListCost' => ['amount' => '2500', 'currency' => BetaCurrency::USD],
+    'type' => 'limit',
+  ],
+  metadata: ['foo' => 'string'],
+  title: 'Claim 2291',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockSession);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  "agent": {
+    "id": "agent_011CZkYpogX7uDKUyvBTophP",
+    "description": "A general-purpose starter agent.",
+    "mcp_servers": [],
+    "model": {
+      "id": "us.anthropic.claude-sonnet-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": "inference_geo",
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "My First Agent",
+    "skills": [
+      {
+        "path": "/opt/company-skills",
+        "type": "sandbox_path"
+      }
+    ],
+    "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+    "tools": [
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_ask"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "budget": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "environment_id": "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandbox-a1b2c3d4e5",
+  "metadata": {
+    "foo": "bar"
+  },
+  "outcome_evaluations": [],
+  "resource_arn": null,
+  "resources": [
+    {
+      "id": "sesrsc_011CZkZB2nPq8yVxKdE4wQ1b",
+      "created_at": "2026-03-15T10:00:00Z",
+      "description": "The finished claim report",
+      "instructions": null,
+      "is_output": true,
+      "mount_as": "read_write",
+      "mount_path": "/mnt/outputs",
+      "region": "us-east-1",
+      "s3_uri": "s3://acme-agents/outputs/sesn_011CZkZAtmR3yMPDzynEDxu7/",
+      "type": "s3_mount",
+      "updated_at": "2026-03-15T10:00:00Z"
+    }
+  ],
+  "stats": {
+    "active_seconds": 0,
+    "duration_seconds": 0
+  },
+  "status": "idle",
+  "title": "Claim 2291",
+  "type": "session",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "usage": {
+    "active_seconds": 0,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_read_input_tokens": 0,
+    "input_tokens": 0,
+    "list_cost": {
+      "amount": "2500",
+      "currency": "USD"
+    },
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 3
+    }
+  },
+  "working_directory": "/mnt/workspace",
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "type": "aws_role"
+  }
+}
+```
+
+### Delete Session
+
+`$client->beta->sessions->delete(string sessionID, ?list<AnthropicBeta> betas): BetaManagedAgentsDeletedSession`
+
+**DELETE** `/anthropic/v1/sessions/{session_id}`
+
+Delete Session
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session to delete.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsDeletedSession`
+
+  - `"session_deleted" type`
+
+  - `string id`
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsDeletedSession = $client->beta->sessions->delete(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsDeletedSession);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  "type": "session_deleted"
+}
+```
+
+### Archive Session
+
+`$client->beta->sessions->archive(string sessionID, ?list<AnthropicBeta> betas): ManagedAgentsBedrockSession`
+
+**POST** `/anthropic/v1/sessions/{session_id}/archive`
+
+Archive Session
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session to archive.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockSession`
+
+  - `"session" type`
+
+  - `string id`
+
+    Unique identifier of the session.
+
+  - `ManagedAgentsBedrockSessionAgent agent`
+
+    The session's copy of its agent.
+
+  - `?\Datetime archivedAt`
+
+    When the session was archived. Null if not archived.
+
+  - `?BetaManagedAgentsBudgetLimit budget`
+
+    The session's enforced spend ceiling, or null when no budget is set. The field can also be absent: read that as no budget.
+
+  - `\Datetime createdAt`
+
+    When the session was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the session. Null when no creator was recorded.
+
+  - `string environmentID`
+
+    ARN of the sandbox where the session's built-in tools run.
+
+  - `array<string,string> metadata`
+
+    Arbitrary key-value metadata.
+
+  - `list<BetaManagedAgentsOutcomeEvaluationResource> outcomeEvaluations`
+
+    Per-outcome evaluation state. Amazon Bedrock does not support outcomes, so the list is empty unless the session already holds one.
+
+  - `?string resourceARN`
+
+    ARN of the session itself, not of an IAM role. It never changes. Null for a session that was created without one.
+
+  - `list<ManagedAgentsBedrockSessionResource> resources`
+
+    Resources of the session's sandbox. They cannot be changed after the session is created.
+
+  - `BetaManagedAgentsSessionStats stats`
+
+    Timing statistics for the session.
+
+  - `Status status`
+
+    Current status of the session.
+
+  - `?string title`
+
+    Human-readable session title. Null until set.
+
+  - `\Datetime updatedAt`
+
+    When the session was last updated.
+
+  - `BetaManagedAgentsSessionUsage usage`
+
+    Cumulative token usage for the session.
+
+  - `string workingDirectory`
+
+    Absolute path in the sandbox where the session's built-in tools start.
+
+  - `?BetaManagedAgentsAWSRoleExecutionIdentity executionIdentity`
+
+    The IAM role that the session runs as, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. The role is set when the session is created and does not change. It is not the execution role of the sandbox that `environment_id` names. This field is null only for a session that was stored with no role, which no request can create.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockSession = $client->beta->sessions->archive(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockSession);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  "agent": {
+    "id": "agent_011CZkYpogX7uDKUyvBTophP",
+    "description": "A general-purpose starter agent.",
+    "mcp_servers": [],
+    "model": {
+      "id": "us.anthropic.claude-sonnet-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": "inference_geo",
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "My First Agent",
+    "skills": [
+      {
+        "path": "/opt/company-skills",
+        "type": "sandbox_path"
+      }
+    ],
+    "system": "You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.",
+    "tools": [
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_ask"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "budget": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "environment_id": "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandbox-a1b2c3d4e5",
+  "metadata": {
+    "foo": "bar"
+  },
+  "outcome_evaluations": [],
+  "resource_arn": null,
+  "resources": [
+    {
+      "id": "sesrsc_011CZkZB2nPq8yVxKdE4wQ1b",
+      "created_at": "2026-03-15T10:00:00Z",
+      "description": "The finished claim report",
+      "instructions": null,
+      "is_output": true,
+      "mount_as": "read_write",
+      "mount_path": "/mnt/outputs",
+      "region": "us-east-1",
+      "s3_uri": "s3://acme-agents/outputs/sesn_011CZkZAtmR3yMPDzynEDxu7/",
+      "type": "s3_mount",
+      "updated_at": "2026-03-15T10:00:00Z"
+    }
+  ],
+  "stats": {
+    "active_seconds": 0,
+    "duration_seconds": 0
+  },
+  "status": "idle",
+  "title": "Claim 2291",
+  "type": "session",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "usage": {
+    "active_seconds": 0,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_read_input_tokens": 0,
+    "input_tokens": 0,
+    "list_cost": {
+      "amount": "2500",
+      "currency": "USD"
+    },
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 3
+    }
+  },
+  "working_directory": "/mnt/workspace",
+  "execution_identity": {
+    "role_arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "type": "aws_role"
+  }
+}
+```
+
+## Beta › Bedrock › Sessions › Events
+
+### List Events
+
+`$client->beta->sessions->events->list(string sessionID, ?\Datetime createdAtGt, ?\Datetime createdAtGte, ?\Datetime createdAtLt, ?\Datetime createdAtLte, ?int limit, ?Order order, ?string page, ?list<BetaManagedAgentsBedrockSessionEventType> types, ?list<AnthropicBeta> betas): PageCursor<BetaManagedAgentsBedrockSessionEvent>`
+
+**GET** `/anthropic/v1/sessions/{session_id}/events`
+
+List Events
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Session ID to list events for.
+
+- `createdAtGt?: optional \Datetime` (query parameter)
+
+  Return events created after this time (exclusive). Compared against the event's `processed_at` value.
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  Return events created at or after this time (inclusive). Compared against the event's `processed_at` value.
+
+- `createdAtLt?: optional \Datetime` (query parameter)
+
+  Return events created before this time (exclusive). Compared against the event's `processed_at` value.
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  Return events created at or before this time (inclusive). Compared against the event's `processed_at` value.
+
+- `limit?: optional int` (query parameter)
+
+  Maximum results per page. Default 1000, maximum 1000.
+
+- `order?: optional Order` (query parameter)
+
+  Sort direction for results, ordered by the event's `processed_at`. Defaults to `asc` (chronological).
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor from a previous response's `next_page`.
+
+- `types?: optional list<BetaManagedAgentsBedrockSessionEventType>` (query parameter)
+
+  Filter by event type. Values match the `type` field on returned events (for example, `user.message` or `agent.tool_use`). Omit to return all event types. If the service does not support MCP elicitation, a request that names `agent.mcp_elicitation` or `user.mcp_elicitation_response` fails with a 400 error. Send the request again without those types.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockSessionEvent`
+
+  - `class BetaManagedAgentsBedrockUserMessageEvent`
+
+    - `"user.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of content blocks comprising the user message.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the agent finished processing this message. Omitted while the event is queued.
+
+  - `class BetaManagedAgentsBedrockUserInterruptEvent`
+
+    - `"user.interrupt" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the interrupt was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread.
+
+  - `class BetaManagedAgentsBedrockUserToolConfirmationEvent`
+
+    - `"user.tool_confirmation" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Result result`
+
+      The confirmation result: 'allow' or 'deny'.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?string denyMessage`
+
+      Message providing context for a 'deny' decision.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the confirmation was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this confirmation was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserCustomToolResultEvent`
+
+    - `"user.custom_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string customToolUseID`
+
+      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserDefineOutcomeEvent`
+
+    - `"user.define_outcome" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string description`
+
+      What the agent should produce. Copied from the input event.
+
+    - `?int maxIterations`
+
+      Evaluate-then-revise cycles before giving up. Null when the input event set none.
+
+    - `string outcomeID`
+
+      Server-generated `outc_` ID for this outcome. Referenced by `span.outcome_evaluation_*` events and the session's `outcome_evaluations` list.
+
+    - `\Datetime processedAt`
+
+      The arrival time while the outcome waits, then the time the server processed the event.
+
+    - `Rubric rubric`
+
+      How to grade the outcome.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+  - `class BetaManagedAgentsUserToolResultEvent`
+
+    - `"user.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class ManagedAgentsBedrockSystemMessageEvent`
+
+    - `"system.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<BetaManagedAgentsSystemContentBlock> content`
+
+      System content blocks. Text-only.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this system message was processed. Omitted while the event is queued.
+
+  - `class ManagedAgentsAgentCustomToolUseEvent`
+
+    - `"agent.custom_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the custom tool being called.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this tool use was processed.
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its custom tool use on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.custom_tool_result` by `custom_tool_use_id`, so clients do not send it back.
+
+  - `class ManagedAgentsAgentMessageEvent`
+
+    - `"agent.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of text blocks comprising the agent response.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this response was generated.
+
+  - `class ManagedAgentsAgentThinkingEvent`
+
+    - `"agent.thinking" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this thinking was produced.
+
+  - `class ManagedAgentsAgentMCPToolUseEvent`
+
+    - `"agent.mcp_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string mcpServerName`
+
+      Name of the MCP server providing the tool.
+
+    - `string name`
+
+      Name of the MCP tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentMCPToolResultEvent`
+
+    - `"agent.mcp_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event this result corresponds to.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+  - `class ManagedAgentsAgentToolUseEvent`
+
+    - `"agent.tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the agent tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` or `user.tool_result` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentToolResultEvent`
+
+    - `"agent.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to.
+
+  - `class ManagedAgentsAgentThreadMessageReceivedEvent`
+
+    - `"agent.thread_message_received" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `string fromSessionThreadID`
+
+      Public `sthr_` ID of the thread that sent the message.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was received.
+
+    - `?string fromAgentName`
+
+      Name of the callable agent this message came from. Absent when received from the primary agent.
+
+  - `class ManagedAgentsAgentThreadMessageSentEvent`
+
+    - `"agent.thread_message_sent" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was sent.
+
+    - `string toSessionThreadID`
+
+      Public `sthr_` ID of the thread the message was sent to.
+
+    - `?string toAgentName`
+
+      Name of the callable agent this message was sent to. Absent when sent to the primary agent.
+
+  - `class ManagedAgentsAgentThreadContextCompactedEvent`
+
+    - `"agent.thread_context_compacted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when compaction was processed.
+
+  - `class BetaManagedAgentsBedrockSessionErrorEvent`
+
+    - `"session.error" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Error error`
+
+    - `\Datetime processedAt`
+
+      Timestamp when the error occurred.
+
+  - `class ManagedAgentsSessionStatusRescheduledEvent`
+
+    - `"session.status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusRunningEvent`
+
+    - `"session.status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusIdleEvent`
+
+    - `"session.status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the session stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionStatusTerminatedEvent`
+
+    - `"session.status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionThreadCreatedEvent`
+
+    - `"session.thread_created" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the callable agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the thread was created.
+
+    - `string sessionThreadID`
+
+      Public `sthr_` ID of the newly created thread.
+
+    - `?string workflowRunID`
+
+      Identifier of the workflow run that created the thread, or `null` for any other thread.
+
+  - `class ManagedAgentsSessionThreadStatusRunningEvent`
+
+    - `"session.thread_status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that started running.
+
+  - `class ManagedAgentsSessionThreadStatusIdleEvent`
+
+    - `"session.thread_status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that went idle.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the thread stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionThreadStatusTerminatedEvent`
+
+    - `"session.thread_status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that terminated.
+
+  - `class ManagedAgentsSessionThreadStatusRescheduledEvent`
+
+    - `"session.thread_status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that is retrying.
+
+  - `class ManagedAgentsBedrockSessionUpdatedEvent`
+
+    - `"session.updated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the update was applied.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that made the update. Null when none was recorded.
+
+    - `?ManagedAgentsBedrockSessionAgent agent`
+
+      The session's effective agent configuration after the update. Present only when the update changed `agent` (tools or mcp_servers); when present it is the full materialised snapshot, not a diff.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's budget after the update: the new budget when set or replaced, or null when the update removed it. Present only when the update changed the budget.
+
+    - `?array<string,string> metadata`
+
+      The session's full metadata after the update, when this field has entries. If the field is absent or `{}`, the metadata did not change or was cleared. To get the metadata, read the session.
+
+    - `?string title`
+
+      The session's new title. Present only when the update changed it.
+
+  - `class ManagedAgentsSessionDeletedEvent`
+
+    - `"session.deleted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the session was deleted.
+
+  - `class BetaManagedAgentsSessionUsageEvent`
+
+    - `"session.usage" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the snapshot was taken.
+
+    - `ManagedAgentsSessionUsageSnapshot usage`
+
+      The session's cumulative usage at the snapshot time.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's configured budget at the snapshot time, or null when the session has no budget.
+
+  - `class BetaManagedAgentsBedrockAgentMCPElicitationEvent`
+
+    - `"agent.mcp_elicitation" type`
+
+    - `string id`
+
+      Identifier for this event. A child thread's event has two copies, one in each stream, with the same id. A `user.mcp_elicitation_response` names it in `mcp_elicitation_id`.
+
+    - `string mcpServerName`
+
+      Name of the MCP server that asks. It is the same name as on the `agent.mcp_tool_use` event of the waiting call, and it names an entry of `mcp_servers` on the agent whose thread made the call.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event of the waiting call. That event has the tool's name. If a child thread made the call, that event may be in the child thread's stream and not in the primary thread's stream. On the primary thread's copy of this event, `session_thread_id` names that thread.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `BetaManagedAgentsBedrockMCPElicitationURLRequest request`
+
+      What the MCP server asks the person to do.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that made the call. It has a value only on the copy of this event in the primary thread's stream. Null on the child thread's own stream, and when the primary thread made the call. Both copies have the same `id`, so answer once.
+
+  - `class BetaManagedAgentsBedrockUserMCPElicitationResponseEvent`
+
+    - `"user.mcp_elicitation_response" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string mcpElicitationID`
+
+      The id of the `agent.mcp_elicitation` event that this answers.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the service applied the answer. Null until then, so it is always null in the response to your send-events request.
+
+    - `BetaManagedAgentsBedrockMCPElicitationResponse response`
+
+      The answer. More types can be added: if you read a type that you do not recognize, treat the elicitation as answered.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that waited. Null if the primary thread made the call. It can also be null in the response to your send-events request, for an answer that the service did not apply. This event is in the primary thread's stream.
+
+  - `class ManagedAgentsSpanModelRequestStartEvent`
+
+    - `"span.model_request_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request started.
+
+  - `class ManagedAgentsSpanModelRequestEndEvent`
+
+    - `"span.model_request_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?bool isError`
+
+      Whether the model request resulted in an error.
+
+    - `string modelRequestStartID`
+
+      The id of the corresponding `span.model_request_start` event.
+
+    - `ManagedAgentsSpanModelUsage modelUsage`
+
+      Token usage for this model request.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request completed.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationStartEvent`
+
+    - `"span.outcome_evaluation_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation after the first revision; etc.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation started.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationOngoingEvent`
+
+    - `"span.outcome_evaluation_ongoing" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this heartbeat was emitted.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationEndEvent`
+
+    - `"span.outcome_evaluation_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string explanation`
+
+      Human-readable explanation of the verdict. For `needs_revision`, describes which criteria failed and why.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeEvaluationStartID`
+
+      The id of the corresponding `span.outcome_evaluation_start` event.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation ended.
+
+    - `string result`
+
+      Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revision': criteria not met, another revision cycle follows. 'max_iterations_reached': evaluation budget exhausted with criteria still unmet — one final acknowledgment turn follows before the session goes idle, but no further evaluation runs. 'failed': grader determined the rubric does not apply to the deliverables. 'interrupted': user sent an interrupt while evaluation was in progress.
+
+    - `ManagedAgentsSpanModelUsage usage`
+
+      Aggregate token usage for this evaluation cycle. Sums across all grader model requests within the cycle.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Bedrock\Sessions\Events\BetaManagedAgentsBedrockSessionEventType;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->sessions->events->list(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  createdAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  limit: 0,
+  order: 'asc',
+  page: 'page',
+  types: [BetaManagedAgentsBedrockSessionEventType::USER_MESSAGE],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "sevt_011CZkZGPp1iBcp4kaQSihUm",
+      "content": [
+        {
+          "text": "Summarize claim 2291.",
+          "type": "text"
+        }
+      ],
+      "sent_by": {
+        "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+        "role_id": "AROAEXAMPLEID",
+        "type": "role_actor"
+      },
+      "type": "user.message",
+      "processed_at": "2026-03-15T10:00:00Z"
+    }
+  ],
+  "next_page": "page_N"
+}
+```
+
+### Send Events
+
+`$client->beta->sessions->events->send(string sessionID, list<BetaManagedAgentsBedrockEventParams> events, ?list<AnthropicBeta> betas): BetaManagedAgentsSendBedrockSessionEvents`
+
+**POST** `/anthropic/v1/sessions/{session_id}/events`
+
+Sends events to the session. Unless it holds only `user.interrupt` events, the request starts the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Session ID to send events to.
+
+- `events: list<BetaManagedAgentsBedrockEventParams>`
+
+  Events to send to the `session`, applied in order. Maximum 1000 events.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsSendBedrockSessionEvents`
+
+  - `list<BetaManagedAgentsBedrockInputEvent> data`
+
+    Sent events
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsSendBedrockSessionEvents = $client
+  ->beta
+  ->sessions
+  ->events
+  ->send(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  events: [
+    [
+      'content' => [['text' => 'Summarize claim 2291.', 'type' => 'text']],
+      'type' => 'user.message',
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsSendBedrockSessionEvents);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "sevt_011CZkZGPp1iBcp4kaQSihUm",
+      "content": [
+        {
+          "text": "Summarize claim 2291.",
+          "type": "text"
+        }
+      ],
+      "sent_by": {
+        "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+        "role_id": "AROAEXAMPLEID",
+        "type": "role_actor"
+      },
+      "type": "user.message",
+      "processed_at": "2026-03-15T10:00:00Z"
+    }
+  ]
+}
+```
+
+### Stream Events
+
+`$client->beta->sessions->events->streamStream(string sessionID, ?list<ManagedAgentsBedrockDeltaType> eventDeltas, ?list<AnthropicBeta> betas): BaseStream<BetaManagedAgentsStreamBedrockSessionEvents>`
+
+**GET** `/anthropic/v1/sessions/{session_id}/events/stream`
+
+Stream Events
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Session ID to stream events from.
+
+- `eventDeltas?: optional list<ManagedAgentsBedrockDeltaType>` (query parameter)
+
+  When set, this connection also receives streaming deltas (`event_start`, `event_delta`) while an event is being produced, before the event itself arrives. Deltas are best-effort; when the final event is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no final event — its terminal `span.model_request_end` closes the preview. Accepts one or more event types to preview and may be repeated: `agent.message` streams `content_delta` fragments; `agent.thinking` is start-only — a signal that the agent has begun extended thinking, concluded by the `agent.thinking` event itself. Only previews of the requested event types are sent.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsStreamBedrockSessionEvents`
+
+  - `class BetaManagedAgentsBedrockUserMessageEvent`
+
+    - `"user.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of content blocks comprising the user message.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the agent finished processing this message. Omitted while the event is queued.
+
+  - `class BetaManagedAgentsBedrockUserInterruptEvent`
+
+    - `"user.interrupt" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the interrupt was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread.
+
+  - `class BetaManagedAgentsBedrockUserToolConfirmationEvent`
+
+    - `"user.tool_confirmation" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Result result`
+
+      The confirmation result: 'allow' or 'deny'.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?string denyMessage`
+
+      Message providing context for a 'deny' decision.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the confirmation was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this confirmation was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserCustomToolResultEvent`
+
+    - `"user.custom_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string customToolUseID`
+
+      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserDefineOutcomeEvent`
+
+    - `"user.define_outcome" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string description`
+
+      What the agent should produce. Copied from the input event.
+
+    - `?int maxIterations`
+
+      Evaluate-then-revise cycles before giving up. Null when the input event set none.
+
+    - `string outcomeID`
+
+      Server-generated `outc_` ID for this outcome. Referenced by `span.outcome_evaluation_*` events and the session's `outcome_evaluations` list.
+
+    - `\Datetime processedAt`
+
+      The arrival time while the outcome waits, then the time the server processed the event.
+
+    - `Rubric rubric`
+
+      How to grade the outcome.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+  - `class BetaManagedAgentsUserToolResultEvent`
+
+    - `"user.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class ManagedAgentsBedrockSystemMessageEvent`
+
+    - `"system.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<BetaManagedAgentsSystemContentBlock> content`
+
+      System content blocks. Text-only.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this system message was processed. Omitted while the event is queued.
+
+  - `class ManagedAgentsAgentCustomToolUseEvent`
+
+    - `"agent.custom_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the custom tool being called.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this tool use was processed.
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its custom tool use on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.custom_tool_result` by `custom_tool_use_id`, so clients do not send it back.
+
+  - `class ManagedAgentsAgentMessageEvent`
+
+    - `"agent.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of text blocks comprising the agent response.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this response was generated.
+
+  - `class ManagedAgentsAgentThinkingEvent`
+
+    - `"agent.thinking" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this thinking was produced.
+
+  - `class ManagedAgentsAgentMCPToolUseEvent`
+
+    - `"agent.mcp_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string mcpServerName`
+
+      Name of the MCP server providing the tool.
+
+    - `string name`
+
+      Name of the MCP tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentMCPToolResultEvent`
+
+    - `"agent.mcp_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event this result corresponds to.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+  - `class ManagedAgentsAgentToolUseEvent`
+
+    - `"agent.tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the agent tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` or `user.tool_result` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentToolResultEvent`
+
+    - `"agent.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to.
+
+  - `class ManagedAgentsAgentThreadMessageReceivedEvent`
+
+    - `"agent.thread_message_received" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `string fromSessionThreadID`
+
+      Public `sthr_` ID of the thread that sent the message.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was received.
+
+    - `?string fromAgentName`
+
+      Name of the callable agent this message came from. Absent when received from the primary agent.
+
+  - `class ManagedAgentsAgentThreadMessageSentEvent`
+
+    - `"agent.thread_message_sent" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was sent.
+
+    - `string toSessionThreadID`
+
+      Public `sthr_` ID of the thread the message was sent to.
+
+    - `?string toAgentName`
+
+      Name of the callable agent this message was sent to. Absent when sent to the primary agent.
+
+  - `class ManagedAgentsAgentThreadContextCompactedEvent`
+
+    - `"agent.thread_context_compacted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when compaction was processed.
+
+  - `class BetaManagedAgentsBedrockSessionErrorEvent`
+
+    - `"session.error" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Error error`
+
+    - `\Datetime processedAt`
+
+      Timestamp when the error occurred.
+
+  - `class ManagedAgentsSessionStatusRescheduledEvent`
+
+    - `"session.status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusRunningEvent`
+
+    - `"session.status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusIdleEvent`
+
+    - `"session.status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the session stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionStatusTerminatedEvent`
+
+    - `"session.status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionThreadCreatedEvent`
+
+    - `"session.thread_created" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the callable agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the thread was created.
+
+    - `string sessionThreadID`
+
+      Public `sthr_` ID of the newly created thread.
+
+    - `?string workflowRunID`
+
+      Identifier of the workflow run that created the thread, or `null` for any other thread.
+
+  - `class ManagedAgentsSessionThreadStatusRunningEvent`
+
+    - `"session.thread_status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that started running.
+
+  - `class ManagedAgentsSessionThreadStatusIdleEvent`
+
+    - `"session.thread_status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that went idle.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the thread stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionThreadStatusTerminatedEvent`
+
+    - `"session.thread_status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that terminated.
+
+  - `class ManagedAgentsSessionThreadStatusRescheduledEvent`
+
+    - `"session.thread_status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that is retrying.
+
+  - `class ManagedAgentsBedrockSessionUpdatedEvent`
+
+    - `"session.updated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the update was applied.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that made the update. Null when none was recorded.
+
+    - `?ManagedAgentsBedrockSessionAgent agent`
+
+      The session's effective agent configuration after the update. Present only when the update changed `agent` (tools or mcp_servers); when present it is the full materialised snapshot, not a diff.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's budget after the update: the new budget when set or replaced, or null when the update removed it. Present only when the update changed the budget.
+
+    - `?array<string,string> metadata`
+
+      The session's full metadata after the update, when this field has entries. If the field is absent or `{}`, the metadata did not change or was cleared. To get the metadata, read the session.
+
+    - `?string title`
+
+      The session's new title. Present only when the update changed it.
+
+  - `class ManagedAgentsSessionDeletedEvent`
+
+    - `"session.deleted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the session was deleted.
+
+  - `class BetaManagedAgentsSessionUsageEvent`
+
+    - `"session.usage" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the snapshot was taken.
+
+    - `ManagedAgentsSessionUsageSnapshot usage`
+
+      The session's cumulative usage at the snapshot time.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's configured budget at the snapshot time, or null when the session has no budget.
+
+  - `class BetaManagedAgentsBedrockAgentMCPElicitationEvent`
+
+    - `"agent.mcp_elicitation" type`
+
+    - `string id`
+
+      Identifier for this event. A child thread's event has two copies, one in each stream, with the same id. A `user.mcp_elicitation_response` names it in `mcp_elicitation_id`.
+
+    - `string mcpServerName`
+
+      Name of the MCP server that asks. It is the same name as on the `agent.mcp_tool_use` event of the waiting call, and it names an entry of `mcp_servers` on the agent whose thread made the call.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event of the waiting call. That event has the tool's name. If a child thread made the call, that event may be in the child thread's stream and not in the primary thread's stream. On the primary thread's copy of this event, `session_thread_id` names that thread.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `BetaManagedAgentsBedrockMCPElicitationURLRequest request`
+
+      What the MCP server asks the person to do.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that made the call. It has a value only on the copy of this event in the primary thread's stream. Null on the child thread's own stream, and when the primary thread made the call. Both copies have the same `id`, so answer once.
+
+  - `class BetaManagedAgentsBedrockUserMCPElicitationResponseEvent`
+
+    - `"user.mcp_elicitation_response" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string mcpElicitationID`
+
+      The id of the `agent.mcp_elicitation` event that this answers.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the service applied the answer. Null until then, so it is always null in the response to your send-events request.
+
+    - `BetaManagedAgentsBedrockMCPElicitationResponse response`
+
+      The answer. More types can be added: if you read a type that you do not recognize, treat the elicitation as answered.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that waited. Null if the primary thread made the call. It can also be null in the response to your send-events request, for an answer that the service did not apply. This event is in the primary thread's stream.
+
+  - `class ManagedAgentsSpanModelRequestStartEvent`
+
+    - `"span.model_request_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request started.
+
+  - `class ManagedAgentsSpanModelRequestEndEvent`
+
+    - `"span.model_request_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?bool isError`
+
+      Whether the model request resulted in an error.
+
+    - `string modelRequestStartID`
+
+      The id of the corresponding `span.model_request_start` event.
+
+    - `ManagedAgentsSpanModelUsage modelUsage`
+
+      Token usage for this model request.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request completed.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationStartEvent`
+
+    - `"span.outcome_evaluation_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation after the first revision; etc.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation started.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationOngoingEvent`
+
+    - `"span.outcome_evaluation_ongoing" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this heartbeat was emitted.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationEndEvent`
+
+    - `"span.outcome_evaluation_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string explanation`
+
+      Human-readable explanation of the verdict. For `needs_revision`, describes which criteria failed and why.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeEvaluationStartID`
+
+      The id of the corresponding `span.outcome_evaluation_start` event.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation ended.
+
+    - `string result`
+
+      Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revision': criteria not met, another revision cycle follows. 'max_iterations_reached': evaluation budget exhausted with criteria still unmet — one final acknowledgment turn follows before the session goes idle, but no further evaluation runs. 'failed': grader determined the rubric does not apply to the deliverables. 'interrupted': user sent an interrupt while evaluation was in progress.
+
+    - `ManagedAgentsSpanModelUsage usage`
+
+      Aggregate token usage for this evaluation cycle. Sums across all grader model requests within the cycle.
+
+  - `class BetaManagedAgentsStartEvent`
+
+    - `"event_start" type`
+
+    - `BetaManagedAgentsStartEventPreview event`
+
+      The previewed event's type and id. The event type determines which delta types the preview's event_delta events carry: agent.message events stream content_delta fragments; agent.thinking previews are start-only — no deltas follow, and the buffered agent.thinking with the same id concludes them.
+
+  - `class BetaManagedAgentsDeltaEvent`
+
+    - `"event_delta" type`
+
+    - `BetaManagedAgentsDeltaContent delta`
+
+      One fragment of the previewed event. The delta type is named for the previewed event's field it streams into: agent.message events stream content_delta fragments, each a partial element of the content array.
+
+    - `string eventID`
+
+      The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that reconciles the preview.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Bedrock\Sessions\ManagedAgentsBedrockDeltaType;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsStreamBedrockSessionEvents = $client
+  ->beta
+  ->sessions
+  ->events
+  ->streamStream(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  eventDeltas: [ManagedAgentsBedrockDeltaType::AGENT_MESSAGE],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsStreamBedrockSessionEvents);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sevt_011CZkZGPp1iBcp4kaQSihUm",
+  "content": [
+    {
+      "text": "Summarize claim 2291.",
+      "type": "text"
+    }
+  ],
+  "sent_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "type": "user.message",
+  "processed_at": "2026-03-15T10:00:00Z"
+}
+```
+
+## Beta › Bedrock › Sessions › Threads
+
+### List Session Threads
+
+`$client->beta->sessions->threads->list(string sessionID, ?int limit, ?string page, ?list<AnthropicBeta> betas): PageCursor<BetaManagedAgentsBedrockSessionThread>`
+
+**GET** `/anthropic/v1/sessions/{session_id}/threads`
+
+List Session Threads
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Session ID to list threads for.
+
+- `limit?: optional int` (query parameter)
+
+  Maximum results per page, from 1 to 1000. The default is not fixed, so send this field if you need a known page size.
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor from a previous response's `next_page`. Forward-only.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockSessionThread`
+
+  - `"session_thread" type`
+
+  - `string id`
+
+    Unique identifier for this thread.
+
+  - `ManagedAgentsBedrockSessionThreadAgent agent`
+
+    Resolved agent definition for this thread. Snapshot of the agent at thread creation time.
+
+  - `?\Datetime archivedAt`
+
+    When the thread was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When the thread was created.
+
+  - `?string parentThreadID`
+
+    Parent thread that spawned this thread. Null for the primary thread.
+
+  - `string sessionID`
+
+    The session this thread belongs to.
+
+  - `?ManagedAgentsSessionThreadStats stats`
+
+    Timing statistics for this thread. Null until the thread first runs.
+
+  - `ManagedAgentsSessionThreadStatus status`
+
+    Current execution status of the thread.
+
+  - `\Datetime updatedAt`
+
+    When the thread was last updated.
+
+  - `?ManagedAgentsSessionThreadUsage usage`
+
+    Cumulative token usage for this thread. Null until the thread first runs.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->sessions->threads->list(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+      "agent": {
+        "id": "agent_011CZkYqphY8vELVzwCUpqiQ",
+        "description": "A focused research subagent.",
+        "mcp_servers": [],
+        "model": {
+          "id": "us.anthropic.claude-sonnet-5-5",
+          "effort": {
+            "type": "low"
+          },
+          "inference_geo": "inference_geo",
+          "speed": "standard"
+        },
+        "name": "Researcher",
+        "skills": [],
+        "system": "You are a research subagent that gathers and summarises sources for the coordinating agent.",
+        "tools": [
+          {
+            "configs": [],
+            "default_config": {
+              "enabled": true,
+              "permission_policy": {
+                "type": "always_ask"
+              }
+            },
+            "type": "agent_toolset_20260401"
+          }
+        ],
+        "type": "agent",
+        "version": 1
+      },
+      "archived_at": null,
+      "created_at": "2026-03-15T10:00:00Z",
+      "parent_thread_id": null,
+      "session_id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+      "stats": {
+        "active_seconds": 0,
+        "duration_seconds": 0,
+        "startup_seconds": 0
+      },
+      "status": "idle",
+      "type": "session_thread",
+      "updated_at": "2026-03-15T10:00:00Z",
+      "usage": {
+        "active_seconds": 0,
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_read_input_tokens": 0,
+        "input_tokens": 0,
+        "list_cost": {
+          "amount": "2500",
+          "currency": "USD"
+        },
+        "output_tokens": 0,
+        "server_tool_use": {
+          "web_fetch_requests": 0,
+          "web_search_requests": 3
+        }
+      }
+    }
+  ],
+  "next_page": "page_N"
+}
+```
+
+### Get Session Thread
+
+`$client->beta->sessions->threads->retrieve(string threadID, string sessionID, ?list<AnthropicBeta> betas): BetaManagedAgentsBedrockSessionThread`
+
+**GET** `/anthropic/v1/sessions/{session_id}/threads/{thread_id}`
+
+Get Session Thread
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session the thread belongs to.
+
+- `threadID: string` (path parameter)
+
+  Unique identifier of the thread to retrieve.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockSessionThread`
+
+  - `"session_thread" type`
+
+  - `string id`
+
+    Unique identifier for this thread.
+
+  - `ManagedAgentsBedrockSessionThreadAgent agent`
+
+    Resolved agent definition for this thread. Snapshot of the agent at thread creation time.
+
+  - `?\Datetime archivedAt`
+
+    When the thread was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When the thread was created.
+
+  - `?string parentThreadID`
+
+    Parent thread that spawned this thread. Null for the primary thread.
+
+  - `string sessionID`
+
+    The session this thread belongs to.
+
+  - `?ManagedAgentsSessionThreadStats stats`
+
+    Timing statistics for this thread. Null until the thread first runs.
+
+  - `ManagedAgentsSessionThreadStatus status`
+
+    Current execution status of the thread.
+
+  - `\Datetime updatedAt`
+
+    When the thread was last updated.
+
+  - `?ManagedAgentsSessionThreadUsage usage`
+
+    Cumulative token usage for this thread. Null until the thread first runs.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockSessionThread = $client
+  ->beta
+  ->sessions
+  ->threads
+  ->retrieve(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockSessionThread);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  "agent": {
+    "id": "agent_011CZkYqphY8vELVzwCUpqiQ",
+    "description": "A focused research subagent.",
+    "mcp_servers": [],
+    "model": {
+      "id": "us.anthropic.claude-sonnet-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": "inference_geo",
+      "speed": "standard"
+    },
+    "name": "Researcher",
+    "skills": [],
+    "system": "You are a research subagent that gathers and summarises sources for the coordinating agent.",
+    "tools": [
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_ask"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "parent_thread_id": null,
+  "session_id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  "stats": {
+    "active_seconds": 0,
+    "duration_seconds": 0,
+    "startup_seconds": 0
+  },
+  "status": "idle",
+  "type": "session_thread",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "usage": {
+    "active_seconds": 0,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_read_input_tokens": 0,
+    "input_tokens": 0,
+    "list_cost": {
+      "amount": "2500",
+      "currency": "USD"
+    },
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 3
+    }
+  }
+}
+```
+
+### Archive Session Thread
+
+`$client->beta->sessions->threads->archive(string threadID, string sessionID, ?list<AnthropicBeta> betas): BetaManagedAgentsBedrockSessionThread`
+
+**POST** `/anthropic/v1/sessions/{session_id}/threads/{thread_id}/archive`
+
+Archive Session Thread
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session the thread belongs to.
+
+- `threadID: string` (path parameter)
+
+  Unique identifier of the thread to archive.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockSessionThread`
+
+  - `"session_thread" type`
+
+  - `string id`
+
+    Unique identifier for this thread.
+
+  - `ManagedAgentsBedrockSessionThreadAgent agent`
+
+    Resolved agent definition for this thread. Snapshot of the agent at thread creation time.
+
+  - `?\Datetime archivedAt`
+
+    When the thread was archived. Null if not archived.
+
+  - `\Datetime createdAt`
+
+    When the thread was created.
+
+  - `?string parentThreadID`
+
+    Parent thread that spawned this thread. Null for the primary thread.
+
+  - `string sessionID`
+
+    The session this thread belongs to.
+
+  - `?ManagedAgentsSessionThreadStats stats`
+
+    Timing statistics for this thread. Null until the thread first runs.
+
+  - `ManagedAgentsSessionThreadStatus status`
+
+    Current execution status of the thread.
+
+  - `\Datetime updatedAt`
+
+    When the thread was last updated.
+
+  - `?ManagedAgentsSessionThreadUsage usage`
+
+    Cumulative token usage for this thread. Null until the thread first runs.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockSessionThread = $client
+  ->beta
+  ->sessions
+  ->threads
+  ->archive(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockSessionThread);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  "agent": {
+    "id": "agent_011CZkYqphY8vELVzwCUpqiQ",
+    "description": "A focused research subagent.",
+    "mcp_servers": [],
+    "model": {
+      "id": "us.anthropic.claude-sonnet-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": "inference_geo",
+      "speed": "standard"
+    },
+    "name": "Researcher",
+    "skills": [],
+    "system": "You are a research subagent that gathers and summarises sources for the coordinating agent.",
+    "tools": [
+      {
+        "configs": [],
+        "default_config": {
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_ask"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "created_at": "2026-03-15T10:00:00Z",
+  "parent_thread_id": null,
+  "session_id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  "stats": {
+    "active_seconds": 0,
+    "duration_seconds": 0,
+    "startup_seconds": 0
+  },
+  "status": "idle",
+  "type": "session_thread",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "usage": {
+    "active_seconds": 0,
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_read_input_tokens": 0,
+    "input_tokens": 0,
+    "list_cost": {
+      "amount": "2500",
+      "currency": "USD"
+    },
+    "output_tokens": 0,
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 3
+    }
+  }
+}
+```
+
+## Beta › Bedrock › Sessions › Threads › Events
+
+### List Session Thread Events
+
+`$client->beta->sessions->threads->events->list(string threadID, string sessionID, ?int limit, ?string page, ?list<AnthropicBeta> betas): PageCursor<BetaManagedAgentsBedrockSessionEvent>`
+
+**GET** `/anthropic/v1/sessions/{session_id}/threads/{thread_id}/events`
+
+List Session Thread Events
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session the thread belongs to.
+
+- `threadID: string` (path parameter)
+
+  Thread ID to list events for.
+
+- `limit?: optional int` (query parameter)
+
+  Maximum results per page. Default 1000, maximum 1000.
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor from a previous response's `next_page`. Forward-only.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockSessionEvent`
+
+  - `class BetaManagedAgentsBedrockUserMessageEvent`
+
+    - `"user.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of content blocks comprising the user message.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the agent finished processing this message. Omitted while the event is queued.
+
+  - `class BetaManagedAgentsBedrockUserInterruptEvent`
+
+    - `"user.interrupt" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the interrupt was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread.
+
+  - `class BetaManagedAgentsBedrockUserToolConfirmationEvent`
+
+    - `"user.tool_confirmation" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Result result`
+
+      The confirmation result: 'allow' or 'deny'.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?string denyMessage`
+
+      Message providing context for a 'deny' decision.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the confirmation was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this confirmation was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserCustomToolResultEvent`
+
+    - `"user.custom_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string customToolUseID`
+
+      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserDefineOutcomeEvent`
+
+    - `"user.define_outcome" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string description`
+
+      What the agent should produce. Copied from the input event.
+
+    - `?int maxIterations`
+
+      Evaluate-then-revise cycles before giving up. Null when the input event set none.
+
+    - `string outcomeID`
+
+      Server-generated `outc_` ID for this outcome. Referenced by `span.outcome_evaluation_*` events and the session's `outcome_evaluations` list.
+
+    - `\Datetime processedAt`
+
+      The arrival time while the outcome waits, then the time the server processed the event.
+
+    - `Rubric rubric`
+
+      How to grade the outcome.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+  - `class BetaManagedAgentsUserToolResultEvent`
+
+    - `"user.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class ManagedAgentsBedrockSystemMessageEvent`
+
+    - `"system.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<BetaManagedAgentsSystemContentBlock> content`
+
+      System content blocks. Text-only.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this system message was processed. Omitted while the event is queued.
+
+  - `class ManagedAgentsAgentCustomToolUseEvent`
+
+    - `"agent.custom_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the custom tool being called.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this tool use was processed.
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its custom tool use on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.custom_tool_result` by `custom_tool_use_id`, so clients do not send it back.
+
+  - `class ManagedAgentsAgentMessageEvent`
+
+    - `"agent.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of text blocks comprising the agent response.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this response was generated.
+
+  - `class ManagedAgentsAgentThinkingEvent`
+
+    - `"agent.thinking" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this thinking was produced.
+
+  - `class ManagedAgentsAgentMCPToolUseEvent`
+
+    - `"agent.mcp_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string mcpServerName`
+
+      Name of the MCP server providing the tool.
+
+    - `string name`
+
+      Name of the MCP tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentMCPToolResultEvent`
+
+    - `"agent.mcp_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event this result corresponds to.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+  - `class ManagedAgentsAgentToolUseEvent`
+
+    - `"agent.tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the agent tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` or `user.tool_result` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentToolResultEvent`
+
+    - `"agent.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to.
+
+  - `class ManagedAgentsAgentThreadMessageReceivedEvent`
+
+    - `"agent.thread_message_received" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `string fromSessionThreadID`
+
+      Public `sthr_` ID of the thread that sent the message.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was received.
+
+    - `?string fromAgentName`
+
+      Name of the callable agent this message came from. Absent when received from the primary agent.
+
+  - `class ManagedAgentsAgentThreadMessageSentEvent`
+
+    - `"agent.thread_message_sent" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was sent.
+
+    - `string toSessionThreadID`
+
+      Public `sthr_` ID of the thread the message was sent to.
+
+    - `?string toAgentName`
+
+      Name of the callable agent this message was sent to. Absent when sent to the primary agent.
+
+  - `class ManagedAgentsAgentThreadContextCompactedEvent`
+
+    - `"agent.thread_context_compacted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when compaction was processed.
+
+  - `class BetaManagedAgentsBedrockSessionErrorEvent`
+
+    - `"session.error" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Error error`
+
+    - `\Datetime processedAt`
+
+      Timestamp when the error occurred.
+
+  - `class ManagedAgentsSessionStatusRescheduledEvent`
+
+    - `"session.status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusRunningEvent`
+
+    - `"session.status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusIdleEvent`
+
+    - `"session.status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the session stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionStatusTerminatedEvent`
+
+    - `"session.status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionThreadCreatedEvent`
+
+    - `"session.thread_created" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the callable agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the thread was created.
+
+    - `string sessionThreadID`
+
+      Public `sthr_` ID of the newly created thread.
+
+    - `?string workflowRunID`
+
+      Identifier of the workflow run that created the thread, or `null` for any other thread.
+
+  - `class ManagedAgentsSessionThreadStatusRunningEvent`
+
+    - `"session.thread_status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that started running.
+
+  - `class ManagedAgentsSessionThreadStatusIdleEvent`
+
+    - `"session.thread_status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that went idle.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the thread stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionThreadStatusTerminatedEvent`
+
+    - `"session.thread_status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that terminated.
+
+  - `class ManagedAgentsSessionThreadStatusRescheduledEvent`
+
+    - `"session.thread_status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that is retrying.
+
+  - `class ManagedAgentsBedrockSessionUpdatedEvent`
+
+    - `"session.updated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the update was applied.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that made the update. Null when none was recorded.
+
+    - `?ManagedAgentsBedrockSessionAgent agent`
+
+      The session's effective agent configuration after the update. Present only when the update changed `agent` (tools or mcp_servers); when present it is the full materialised snapshot, not a diff.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's budget after the update: the new budget when set or replaced, or null when the update removed it. Present only when the update changed the budget.
+
+    - `?array<string,string> metadata`
+
+      The session's full metadata after the update, when this field has entries. If the field is absent or `{}`, the metadata did not change or was cleared. To get the metadata, read the session.
+
+    - `?string title`
+
+      The session's new title. Present only when the update changed it.
+
+  - `class ManagedAgentsSessionDeletedEvent`
+
+    - `"session.deleted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the session was deleted.
+
+  - `class BetaManagedAgentsSessionUsageEvent`
+
+    - `"session.usage" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the snapshot was taken.
+
+    - `ManagedAgentsSessionUsageSnapshot usage`
+
+      The session's cumulative usage at the snapshot time.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's configured budget at the snapshot time, or null when the session has no budget.
+
+  - `class BetaManagedAgentsBedrockAgentMCPElicitationEvent`
+
+    - `"agent.mcp_elicitation" type`
+
+    - `string id`
+
+      Identifier for this event. A child thread's event has two copies, one in each stream, with the same id. A `user.mcp_elicitation_response` names it in `mcp_elicitation_id`.
+
+    - `string mcpServerName`
+
+      Name of the MCP server that asks. It is the same name as on the `agent.mcp_tool_use` event of the waiting call, and it names an entry of `mcp_servers` on the agent whose thread made the call.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event of the waiting call. That event has the tool's name. If a child thread made the call, that event may be in the child thread's stream and not in the primary thread's stream. On the primary thread's copy of this event, `session_thread_id` names that thread.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `BetaManagedAgentsBedrockMCPElicitationURLRequest request`
+
+      What the MCP server asks the person to do.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that made the call. It has a value only on the copy of this event in the primary thread's stream. Null on the child thread's own stream, and when the primary thread made the call. Both copies have the same `id`, so answer once.
+
+  - `class BetaManagedAgentsBedrockUserMCPElicitationResponseEvent`
+
+    - `"user.mcp_elicitation_response" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string mcpElicitationID`
+
+      The id of the `agent.mcp_elicitation` event that this answers.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the service applied the answer. Null until then, so it is always null in the response to your send-events request.
+
+    - `BetaManagedAgentsBedrockMCPElicitationResponse response`
+
+      The answer. More types can be added: if you read a type that you do not recognize, treat the elicitation as answered.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that waited. Null if the primary thread made the call. It can also be null in the response to your send-events request, for an answer that the service did not apply. This event is in the primary thread's stream.
+
+  - `class ManagedAgentsSpanModelRequestStartEvent`
+
+    - `"span.model_request_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request started.
+
+  - `class ManagedAgentsSpanModelRequestEndEvent`
+
+    - `"span.model_request_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?bool isError`
+
+      Whether the model request resulted in an error.
+
+    - `string modelRequestStartID`
+
+      The id of the corresponding `span.model_request_start` event.
+
+    - `ManagedAgentsSpanModelUsage modelUsage`
+
+      Token usage for this model request.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request completed.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationStartEvent`
+
+    - `"span.outcome_evaluation_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation after the first revision; etc.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation started.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationOngoingEvent`
+
+    - `"span.outcome_evaluation_ongoing" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this heartbeat was emitted.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationEndEvent`
+
+    - `"span.outcome_evaluation_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string explanation`
+
+      Human-readable explanation of the verdict. For `needs_revision`, describes which criteria failed and why.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeEvaluationStartID`
+
+      The id of the corresponding `span.outcome_evaluation_start` event.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation ended.
+
+    - `string result`
+
+      Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revision': criteria not met, another revision cycle follows. 'max_iterations_reached': evaluation budget exhausted with criteria still unmet — one final acknowledgment turn follows before the session goes idle, but no further evaluation runs. 'failed': grader determined the rubric does not apply to the deliverables. 'interrupted': user sent an interrupt while evaluation was in progress.
+
+    - `ManagedAgentsSpanModelUsage usage`
+
+      Aggregate token usage for this evaluation cycle. Sums across all grader model requests within the cycle.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->sessions->threads->events->list(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "sevt_011CZkZGPp1iBcp4kaQSihUm",
+      "content": [
+        {
+          "text": "Summarize claim 2291.",
+          "type": "text"
+        }
+      ],
+      "sent_by": {
+        "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+        "role_id": "AROAEXAMPLEID",
+        "type": "role_actor"
+      },
+      "type": "user.message",
+      "processed_at": "2026-03-15T10:00:00Z"
+    }
+  ],
+  "next_page": "page_N"
+}
+```
+
+### Stream Session Thread Events
+
+`$client->beta->sessions->threads->events->streamStream(string threadID, string sessionID, ?list<ManagedAgentsBedrockDeltaType> eventDeltas, ?list<AnthropicBeta> betas): BaseStream<BetaManagedAgentsStreamBedrockSessionThreadEvents>`
+
+**GET** `/anthropic/v1/sessions/{session_id}/threads/{thread_id}/stream`
+
+Stream Session Thread Events
+
+#### Parameters
+
+- `sessionID: string` (path parameter)
+
+  Unique identifier of the session the thread belongs to.
+
+- `threadID: string` (path parameter)
+
+  Thread ID to stream events from.
+
+- `eventDeltas?: optional list<ManagedAgentsBedrockDeltaType>` (query parameter)
+
+  When set, this connection also receives streaming deltas (`event_start`, `event_delta`) while an event is being produced, before the event itself arrives. Deltas are best-effort; when the final event is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no final event — its terminal `span.model_request_end` closes the preview. Accepts one or more event types to preview and may be repeated: `agent.message` streams `content_delta` fragments; `agent.thinking` is start-only — a signal that the agent has begun extended thinking, concluded by the `agent.thinking` event itself. Only previews of the requested event types are sent.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsStreamBedrockSessionThreadEvents`
+
+  - `class BetaManagedAgentsBedrockUserMessageEvent`
+
+    - `"user.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of content blocks comprising the user message.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the agent finished processing this message. Omitted while the event is queued.
+
+  - `class BetaManagedAgentsBedrockUserInterruptEvent`
+
+    - `"user.interrupt" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the interrupt was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread.
+
+  - `class BetaManagedAgentsBedrockUserToolConfirmationEvent`
+
+    - `"user.tool_confirmation" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Result result`
+
+      The confirmation result: 'allow' or 'deny'.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?string denyMessage`
+
+      Message providing context for a 'deny' decision.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the confirmation was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this confirmation was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserCustomToolResultEvent`
+
+    - `"user.custom_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string customToolUseID`
+
+      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event's `stop_reason.event_ids` field.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed. Omitted while the event is queued.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class BetaManagedAgentsBedrockUserDefineOutcomeEvent`
+
+    - `"user.define_outcome" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string description`
+
+      What the agent should produce. Copied from the input event.
+
+    - `?int maxIterations`
+
+      Evaluate-then-revise cycles before giving up. Null when the input event set none.
+
+    - `string outcomeID`
+
+      Server-generated `outc_` ID for this outcome. Referenced by `span.outcome_evaluation_*` events and the session's `outcome_evaluations` list.
+
+    - `\Datetime processedAt`
+
+      The arrival time while the outcome waits, then the time the server processed the event.
+
+    - `Rubric rubric`
+
+      How to grade the outcome.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+  - `class BetaManagedAgentsUserToolResultEvent`
+
+    - `"user.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+
+    - `?list<Content> content`
+
+      The result content returned by the tool.
+
+    - `?bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this result was processed.
+
+    - `?string sessionThreadID`
+
+      Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread.
+
+  - `class ManagedAgentsBedrockSystemMessageEvent`
+
+    - `"system.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<BetaManagedAgentsSystemContentBlock> content`
+
+      System content blocks. Text-only.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this system message was processed. Omitted while the event is queued.
+
+  - `class ManagedAgentsAgentCustomToolUseEvent`
+
+    - `"agent.custom_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the custom tool being called.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this tool use was processed.
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its custom tool use on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.custom_tool_result` by `custom_tool_use_id`, so clients do not send it back.
+
+  - `class ManagedAgentsAgentMessageEvent`
+
+    - `"agent.message" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Array of text blocks comprising the agent response.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this response was generated.
+
+  - `class ManagedAgentsAgentThinkingEvent`
+
+    - `"agent.thinking" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this thinking was produced.
+
+  - `class ManagedAgentsAgentMCPToolUseEvent`
+
+    - `"agent.mcp_tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string mcpServerName`
+
+      Name of the MCP server providing the tool.
+
+    - `string name`
+
+      Name of the MCP tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentMCPToolResultEvent`
+
+    - `"agent.mcp_tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event this result corresponds to.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+  - `class ManagedAgentsAgentToolUseEvent`
+
+    - `"agent.tool_use" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `array<string,mixed> input`
+
+      Input parameters for the tool call.
+
+    - `string name`
+
+      Name of the agent tool being used.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The evaluated permission policy for this tool invocation.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
+
+    - `?string sessionThreadID`
+
+      When set, this event was cross-posted from a subagent's thread to surface its permission request on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.tool_confirmation` or `user.tool_result` by `tool_use_id`, so clients do not send it back.
+
+  - `class BetaManagedAgentsBedrockAgentToolResultEvent`
+
+    - `"agent.tool_result" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      The result content returned by the tool.
+
+    - `bool isError`
+
+      Whether the tool execution resulted in an error.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when this event was processed. Null while the result is queued.
+
+    - `string toolUseID`
+
+      The id of the `agent.tool_use` event this result corresponds to.
+
+  - `class ManagedAgentsAgentThreadMessageReceivedEvent`
+
+    - `"agent.thread_message_received" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `string fromSessionThreadID`
+
+      Public `sthr_` ID of the thread that sent the message.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was received.
+
+    - `?string fromAgentName`
+
+      Name of the callable agent this message came from. Absent when received from the primary agent.
+
+  - `class ManagedAgentsAgentThreadMessageSentEvent`
+
+    - `"agent.thread_message_sent" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `list<Content> content`
+
+      Message content blocks.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the message was sent.
+
+    - `string toSessionThreadID`
+
+      Public `sthr_` ID of the thread the message was sent to.
+
+    - `?string toAgentName`
+
+      Name of the callable agent this message was sent to. Absent when sent to the primary agent.
+
+  - `class ManagedAgentsAgentThreadContextCompactedEvent`
+
+    - `"agent.thread_context_compacted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when compaction was processed.
+
+  - `class BetaManagedAgentsBedrockSessionErrorEvent`
+
+    - `"session.error" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `Error error`
+
+    - `\Datetime processedAt`
+
+      Timestamp when the error occurred.
+
+  - `class ManagedAgentsSessionStatusRescheduledEvent`
+
+    - `"session.status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusRunningEvent`
+
+    - `"session.status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionStatusIdleEvent`
+
+    - `"session.status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the session stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionStatusTerminatedEvent`
+
+    - `"session.status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp of status change.
+
+  - `class ManagedAgentsSessionThreadCreatedEvent`
+
+    - `"session.thread_created" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the callable agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the thread was created.
+
+    - `string sessionThreadID`
+
+      Public `sthr_` ID of the newly created thread.
+
+    - `?string workflowRunID`
+
+      Identifier of the workflow run that created the thread, or `null` for any other thread.
+
+  - `class ManagedAgentsSessionThreadStatusRunningEvent`
+
+    - `"session.thread_status_running" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that started running.
+
+  - `class ManagedAgentsSessionThreadStatusIdleEvent`
+
+    - `"session.thread_status_idle" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that went idle.
+
+    - `?ManagedAgentsSessionRefusalStopDetails stopDetails`
+
+      Structured information about why the thread stopped. `null` when there is nothing more to report.
+
+    - `StopReason stopReason`
+
+  - `class ManagedAgentsSessionThreadStatusTerminatedEvent`
+
+    - `"session.thread_status_terminated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that terminated.
+
+  - `class ManagedAgentsSessionThreadStatusRescheduledEvent`
+
+    - `"session.thread_status_rescheduled" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string agentName`
+
+      Name of the agent the thread runs.
+
+    - `\Datetime processedAt`
+
+      Timestamp of the status transition.
+
+    - `string sessionThreadID`
+
+      Public sthr_ ID of the thread that is retrying.
+
+  - `class ManagedAgentsBedrockSessionUpdatedEvent`
+
+    - `"session.updated" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the update was applied.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that made the update. Null when none was recorded.
+
+    - `?ManagedAgentsBedrockSessionAgent agent`
+
+      The session's effective agent configuration after the update. Present only when the update changed `agent` (tools or mcp_servers); when present it is the full materialised snapshot, not a diff.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's budget after the update: the new budget when set or replaced, or null when the update removed it. Present only when the update changed the budget.
+
+    - `?array<string,string> metadata`
+
+      The session's full metadata after the update, when this field has entries. If the field is absent or `{}`, the metadata did not change or was cleared. To get the metadata, read the session.
+
+    - `?string title`
+
+      The session's new title. Present only when the update changed it.
+
+  - `class ManagedAgentsSessionDeletedEvent`
+
+    - `"session.deleted" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the session was deleted.
+
+  - `class BetaManagedAgentsSessionUsageEvent`
+
+    - `"session.usage" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the snapshot was taken.
+
+    - `ManagedAgentsSessionUsageSnapshot usage`
+
+      The session's cumulative usage at the snapshot time.
+
+    - `?BetaManagedAgentsBudgetLimit budget`
+
+      The session's configured budget at the snapshot time, or null when the session has no budget.
+
+  - `class BetaManagedAgentsBedrockAgentMCPElicitationEvent`
+
+    - `"agent.mcp_elicitation" type`
+
+    - `string id`
+
+      Identifier for this event. A child thread's event has two copies, one in each stream, with the same id. A `user.mcp_elicitation_response` names it in `mcp_elicitation_id`.
+
+    - `string mcpServerName`
+
+      Name of the MCP server that asks. It is the same name as on the `agent.mcp_tool_use` event of the waiting call, and it names an entry of `mcp_servers` on the agent whose thread made the call.
+
+    - `string mcpToolUseID`
+
+      The id of the `agent.mcp_tool_use` event of the waiting call. That event has the tool's name. If a child thread made the call, that event may be in the child thread's stream and not in the primary thread's stream. On the primary thread's copy of this event, `session_thread_id` names that thread.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this event was processed.
+
+    - `BetaManagedAgentsBedrockMCPElicitationURLRequest request`
+
+      What the MCP server asks the person to do.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that made the call. It has a value only on the copy of this event in the primary thread's stream. Null on the child thread's own stream, and when the primary thread made the call. Both copies have the same `id`, so answer once.
+
+  - `class BetaManagedAgentsBedrockUserMCPElicitationResponseEvent`
+
+    - `"user.mcp_elicitation_response" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string mcpElicitationID`
+
+      The id of the `agent.mcp_elicitation` event that this answers.
+
+    - `?\Datetime processedAt`
+
+      Timestamp when the service applied the answer. Null until then, so it is always null in the response to your send-events request.
+
+    - `BetaManagedAgentsBedrockMCPElicitationResponse response`
+
+      The answer. More types can be added: if you read a type that you do not recognize, treat the elicitation as answered.
+
+    - `?ManagedAgentsCallerIdentity sentBy`
+
+      The caller that sent this event. Null when no sender was recorded.
+
+    - `?string sessionThreadID`
+
+      The id of the child thread that waited. Null if the primary thread made the call. It can also be null in the response to your send-events request, for an answer that the service did not apply. This event is in the primary thread's stream.
+
+  - `class ManagedAgentsSpanModelRequestStartEvent`
+
+    - `"span.model_request_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request started.
+
+  - `class ManagedAgentsSpanModelRequestEndEvent`
+
+    - `"span.model_request_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `?bool isError`
+
+      Whether the model request resulted in an error.
+
+    - `string modelRequestStartID`
+
+      The id of the corresponding `span.model_request_start` event.
+
+    - `ManagedAgentsSpanModelUsage modelUsage`
+
+      Token usage for this model request.
+
+    - `\Datetime processedAt`
+
+      Timestamp when the model request completed.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationStartEvent`
+
+    - `"span.outcome_evaluation_start" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle. 0 is the first evaluation; 1 is the re-evaluation after the first revision; etc.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation started.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationOngoingEvent`
+
+    - `"span.outcome_evaluation_ongoing" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when this heartbeat was emitted.
+
+  - `class ManagedAgentsSpanOutcomeEvaluationEndEvent`
+
+    - `"span.outcome_evaluation_end" type`
+
+    - `string id`
+
+      Unique identifier for this event.
+
+    - `string explanation`
+
+      Human-readable explanation of the verdict. For `needs_revision`, describes which criteria failed and why.
+
+    - `int iteration`
+
+      0-indexed revision cycle, matching the corresponding `span.outcome_evaluation_start`.
+
+    - `string outcomeEvaluationStartID`
+
+      The id of the corresponding `span.outcome_evaluation_start` event.
+
+    - `string outcomeID`
+
+      The `outc_` ID of the outcome being evaluated.
+
+    - `\Datetime processedAt`
+
+      Timestamp when outcome evaluation ended.
+
+    - `string result`
+
+      Evaluation verdict. 'satisfied': criteria met, session goes idle. 'needs_revision': criteria not met, another revision cycle follows. 'max_iterations_reached': evaluation budget exhausted with criteria still unmet — one final acknowledgment turn follows before the session goes idle, but no further evaluation runs. 'failed': grader determined the rubric does not apply to the deliverables. 'interrupted': user sent an interrupt while evaluation was in progress.
+
+    - `ManagedAgentsSpanModelUsage usage`
+
+      Aggregate token usage for this evaluation cycle. Sums across all grader model requests within the cycle.
+
+  - `class BetaManagedAgentsStartEvent`
+
+    - `"event_start" type`
+
+    - `BetaManagedAgentsStartEventPreview event`
+
+      The previewed event's type and id. The event type determines which delta types the preview's event_delta events carry: agent.message events stream content_delta fragments; agent.thinking previews are start-only — no deltas follow, and the buffered agent.thinking with the same id concludes them.
+
+  - `class BetaManagedAgentsDeltaEvent`
+
+    - `"event_delta" type`
+
+    - `BetaManagedAgentsDeltaContent delta`
+
+      One fragment of the previewed event. The delta type is named for the previewed event's field it streams into: agent.message events stream content_delta fragments, each a partial element of the content array.
+
+    - `string eventID`
+
+      The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that reconciles the preview.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Bedrock\Sessions\ManagedAgentsBedrockDeltaType;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsStreamBedrockSessionThreadEvents = $client
+  ->beta
+  ->sessions
+  ->threads
+  ->events
+  ->streamStream(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  eventDeltas: [ManagedAgentsBedrockDeltaType::AGENT_MESSAGE],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsStreamBedrockSessionThreadEvents);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "sevt_011CZkZGPp1iBcp4kaQSihUm",
+  "content": [
+    {
+      "text": "Summarize claim 2291.",
+      "type": "text"
+    }
+  ],
+  "sent_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "type": "user.message",
+  "processed_at": "2026-03-15T10:00:00Z"
+}
+```
+
+## Beta › Bedrock › Memory Stores
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock?sdk_languages=php).
+
+### Create a Memory Store
+
+`$client->beta->memoryStores->create(string name, ?ManagedAgentsManagedMemoryStoreBackend backend, ?string description, ?array<string,string> metadata, ?list<AnthropicBeta> betas): ManagedAgentsBedrockMemoryStore`
+
+**POST** `/anthropic/v1/memory_stores`
+
+Create a Memory Store
+
+#### Parameters
+
+- `name: string`
+
+  The name of the memory store, 1 to 255 characters long, without control characters. Names don't have to be unique. Shown to the agent in sessions that attach the store.
+
+- `backend?: optional ManagedAgentsManagedMemoryStoreBackend`
+
+  Where the store's memories are kept. Omitted and null mean `{"type": "managed"}`. Can't be changed after create.
+
+- `description?: optional string`
+
+  Free-text description of what the store contains, up to 1,024 characters. Shown to the agent in sessions that attach the store, so word it to be useful to the agent.
+
+- `metadata?: optional array<string,string>`
+
+  Key-value pairs for your own use. At most 16 pairs, keys up to 64 characters, values up to 512 characters.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockMemoryStore`
+
+  - `"memory_store" type`
+
+  - `string id`
+
+    The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
+
+  - `?\Datetime archivedAt`
+
+    When the memory store was archived. Null if it hasn't been.
+
+  - `ManagedAgentsManagedMemoryStoreBackend backend`
+
+    Where the store's memories are kept. It never changes.
+
+  - `\Datetime createdAt`
+
+    When the memory store was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the memory store. Null when no creator was recorded.
+
+  - `string description`
+
+    Free-text description of what the store contains. Empty string when unset.
+
+  - `array<string,string> metadata`
+
+    Key-value pairs for your own use.
+
+  - `string name`
+
+    Human-readable name for the store.
+
+  - `?string resourceARN`
+
+    ARN of the memory store itself, not of an IAM role. It never changes. Null for a store that was created without one.
+
+  - `\Datetime updatedAt`
+
+    When the memory store was last changed. Archiving the store sets it too, the first time only.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockMemoryStore = $client->beta->memoryStores->create(
+  name: 'User Preferences',
+  backend: ['type' => 'managed'],
+  description: 'Per-user preferences and project context.',
+  metadata: ['foo' => 'string'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockMemoryStore);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+  "archived_at": null,
+  "backend": {
+    "type": "managed"
+  },
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "Per-user preferences and project context.",
+  "metadata": {},
+  "name": "User Preferences",
+  "resource_arn": null,
+  "type": "memory_store",
+  "updated_at": "2026-03-15T10:00:00Z"
+}
+```
+
+### List Memory Stores
+
+`$client->beta->memoryStores->list(?\Datetime createdAtGte, ?\Datetime createdAtLte, ?bool createdByMe, ?bool includeArchived, ?int limit, ?string page, ?list<AnthropicBeta> betas): PageCursor<ManagedAgentsBedrockMemoryStoreListItem>`
+
+**GET** `/anthropic/v1/memory_stores`
+
+List Memory Stores
+
+#### Parameters
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  Return only memory stores created at or after this time (inclusive).
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  Return only memory stores created at or before this time.
+
+- `createdByMe?: optional bool` (query parameter)
+
+  When true, returns only memory stores that the caller created. Default: false.
+
+- `includeArchived?: optional bool` (query parameter)
+
+  Include archived stores in results. Defaults to false.
+
+- `limit?: optional int` (query parameter)
+
+  Maximum number of stores to return per page. Default 20, maximum 100.
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor from a previous response. It doesn't carry filters: resend them with every request.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockMemoryStoreListItem`
+
+  - `"memory_store" type`
+
+  - `string id`
+
+    The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
+
+  - `?\Datetime archivedAt`
+
+    When the memory store was archived. Null if it hasn't been.
+
+  - `\Datetime createdAt`
+
+    When the memory store was created.
+
+  - `bool createdByMe`
+
+    True when the caller that made this list request created the memory store. Otherwise false.
+
+  - `string name`
+
+    Human-readable name for the store.
+
+  - `?string resourceARN`
+
+    ARN of the memory store itself, not of an IAM role. It never changes. Null for a store that was created without one.
+
+  - `\Datetime updatedAt`
+
+    When the memory store was last changed. Archiving the store sets it too, the first time only.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->memoryStores->list(
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdByMe: true,
+  includeArchived: true,
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+      "archived_at": null,
+      "created_at": "2026-03-15T10:00:00Z",
+      "created_by_me": true,
+      "name": "User Preferences",
+      "resource_arn": null,
+      "type": "memory_store",
+      "updated_at": "2026-03-15T10:00:00Z"
+    }
+  ],
+  "next_page": "page_N"
+}
+```
+
+### Retrieve a Memory Store
+
+`$client->beta->memoryStores->retrieve(string memoryStoreID, ?list<AnthropicBeta> betas): ManagedAgentsBedrockMemoryStore`
+
+**GET** `/anthropic/v1/memory_stores/{memory_store_id}`
+
+Retrieve a Memory Store
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store to retrieve (`memstore_...`).
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockMemoryStore`
+
+  - `"memory_store" type`
+
+  - `string id`
+
+    The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
+
+  - `?\Datetime archivedAt`
+
+    When the memory store was archived. Null if it hasn't been.
+
+  - `ManagedAgentsManagedMemoryStoreBackend backend`
+
+    Where the store's memories are kept. It never changes.
+
+  - `\Datetime createdAt`
+
+    When the memory store was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the memory store. Null when no creator was recorded.
+
+  - `string description`
+
+    Free-text description of what the store contains. Empty string when unset.
+
+  - `array<string,string> metadata`
+
+    Key-value pairs for your own use.
+
+  - `string name`
+
+    Human-readable name for the store.
+
+  - `?string resourceARN`
+
+    ARN of the memory store itself, not of an IAM role. It never changes. Null for a store that was created without one.
+
+  - `\Datetime updatedAt`
+
+    When the memory store was last changed. Archiving the store sets it too, the first time only.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockMemoryStore = $client->beta->memoryStores->retrieve(
+  'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockMemoryStore);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+  "archived_at": null,
+  "backend": {
+    "type": "managed"
+  },
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "Per-user preferences and project context.",
+  "metadata": {},
+  "name": "User Preferences",
+  "resource_arn": null,
+  "type": "memory_store",
+  "updated_at": "2026-03-15T10:00:00Z"
+}
+```
+
+### Update a Memory Store
+
+`$client->beta->memoryStores->update(string memoryStoreID, ?string description, ?array<string,string> metadata, ?string name, ?list<AnthropicBeta> betas): ManagedAgentsBedrockMemoryStore`
+
+**POST** `/anthropic/v1/memory_stores/{memory_store_id}`
+
+Update a Memory Store
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store to update (`memstore_...`). The request fails with HTTP status 400 if the store is archived.
+
+- `description?: optional string`
+
+  New description for the store, up to 1,024 characters. Pass an empty string to clear it.
+
+- `metadata?: optional array<string,string>`
+
+  Changes to apply to the memory store's metadata. Keys you leave out keep their values.
+
+  Set a key to a string to add or replace it, or to `null` to remove it. After the change, the metadata can hold at most 16 key-value pairs. Keys are 1 to 64 characters long and values at most 512 characters.
+
+- `name?: optional string`
+
+  The new name of the memory store, 1 to 255 characters long, without control characters.
+
+  Sessions created after the change use the new name for the store's directory under `/mnt/memory/`.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockMemoryStore`
+
+  - `"memory_store" type`
+
+  - `string id`
+
+    The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
+
+  - `?\Datetime archivedAt`
+
+    When the memory store was archived. Null if it hasn't been.
+
+  - `ManagedAgentsManagedMemoryStoreBackend backend`
+
+    Where the store's memories are kept. It never changes.
+
+  - `\Datetime createdAt`
+
+    When the memory store was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the memory store. Null when no creator was recorded.
+
+  - `string description`
+
+    Free-text description of what the store contains. Empty string when unset.
+
+  - `array<string,string> metadata`
+
+    Key-value pairs for your own use.
+
+  - `string name`
+
+    Human-readable name for the store.
+
+  - `?string resourceARN`
+
+    ARN of the memory store itself, not of an IAM role. It never changes. Null for a store that was created without one.
+
+  - `\Datetime updatedAt`
+
+    When the memory store was last changed. Archiving the store sets it too, the first time only.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockMemoryStore = $client->beta->memoryStores->update(
+  'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  description: 'description',
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockMemoryStore);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+  "archived_at": null,
+  "backend": {
+    "type": "managed"
+  },
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "Per-user preferences and project context.",
+  "metadata": {},
+  "name": "User Preferences",
+  "resource_arn": null,
+  "type": "memory_store",
+  "updated_at": "2026-03-15T10:00:00Z"
+}
+```
+
+### Delete a Memory Store
+
+`$client->beta->memoryStores->delete(string memoryStoreID, ?list<AnthropicBeta> betas): BetaManagedAgentsDeletedMemoryStore`
+
+**DELETE** `/anthropic/v1/memory_stores/{memory_store_id}`
+
+Delete a Memory Store
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store to delete (`memstore_...`). Deleting a store can't be undone, and no other store can take its ID.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsDeletedMemoryStore`
+
+  - `"memory_store_deleted" type`
+
+  - `string id`
+
+    ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no longer retrievable.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsDeletedMemoryStore = $client->beta->memoryStores->delete(
+  'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsDeletedMemoryStore);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "type": "memory_store_deleted"
+}
+```
+
+### Archive a Memory Store
+
+`$client->beta->memoryStores->archive(string memoryStoreID, ?list<AnthropicBeta> betas): ManagedAgentsBedrockMemoryStore`
+
+**POST** `/anthropic/v1/memory_stores/{memory_store_id}/archive`
+
+Archive a Memory Store
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store to archive (`memstore_...`). Archiving can't be undone. Archiving a store that is already archived returns it unchanged.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsBedrockMemoryStore`
+
+  - `"memory_store" type`
+
+  - `string id`
+
+    The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session.
+
+  - `?\Datetime archivedAt`
+
+    When the memory store was archived. Null if it hasn't been.
+
+  - `ManagedAgentsManagedMemoryStoreBackend backend`
+
+    Where the store's memories are kept. It never changes.
+
+  - `\Datetime createdAt`
+
+    When the memory store was created.
+
+  - `?ManagedAgentsCallerIdentity createdBy`
+
+    The caller that created the memory store. Null when no creator was recorded.
+
+  - `string description`
+
+    Free-text description of what the store contains. Empty string when unset.
+
+  - `array<string,string> metadata`
+
+    Key-value pairs for your own use.
+
+  - `string name`
+
+    Human-readable name for the store.
+
+  - `?string resourceARN`
+
+    ARN of the memory store itself, not of an IAM role. It never changes. Null for a store that was created without one.
+
+  - `\Datetime updatedAt`
+
+    When the memory store was last changed. Archiving the store sets it too, the first time only.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockMemoryStore = $client->beta->memoryStores->archive(
+  'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockMemoryStore);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+  "archived_at": null,
+  "backend": {
+    "type": "managed"
+  },
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+    "role_id": "AROAEXAMPLEID",
+    "type": "role_actor"
+  },
+  "description": "Per-user preferences and project context.",
+  "metadata": {},
+  "name": "User Preferences",
+  "resource_arn": null,
+  "type": "memory_store",
+  "updated_at": "2026-03-15T10:00:00Z"
+}
+```
+
+## Beta › Bedrock › Memory Stores › Memories
+
+### Create a Memory
+
+`$client->beta->memoryStores->memories->create(string memoryStoreID, ?string content, string path, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas): ManagedAgentsMemory`
+
+**POST** `/anthropic/v1/memory_stores/{memory_store_id}/memories`
+
+Create a Memory
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store to create the memory in (`memstore_...`).
+
+- `content: string`
+
+  The UTF-8 text content of the new memory. Pass `""` to create an empty memory.
+
+  The maximum size is 100 kB (102,400 bytes).
+
+- `path: string`
+
+  The path of the new memory, such as `/projects/foo/notes.md`. Paths are case-sensitive.
+
+  A path starts with `/` and has 1 to 20 segments. A segment can't be empty and can't be `.` or `..`. A path can't contain control characters, format characters, or the line and paragraph separators U+2028 and U+2029. It must be in Unicode Normalization Form C and at most 1,024 bytes long.
+
+- `view?: optional ManagedAgentsMemoryView` (query parameter)
+
+  Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+
+  With `full`, list operations return at most 20 items per page.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsMemory`
+
+  - `"memory" type`
+
+  - `string id`
+
+    The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.
+
+    To retrieve, update, or delete the memory, pass this ID.
+
+  - `string contentSha256`
+
+    Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The server applies no normalization, so clients can compute the same hash locally for staleness checks and as the value for a `content_sha256` precondition on update. Always populated, regardless of `view`.
+
+  - `int contentSizeBytes`
+
+    The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`.
+
+  - `\Datetime createdAt`
+
+    When this memory was created, in RFC 3339 format.
+
+  - `string memoryStoreID`
+
+    ID of the memory store this memory belongs to (a `memstore_...` value).
+
+  - `string memoryVersionID`
+
+    The ID of the memory version that holds the memory's current content (`memver_...`).
+
+    Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.
+
+    See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory?sdk_languages=php#audit-memory-changes) to learn more about memory versions.
+
+  - `string path`
+
+    Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`. Always starts with `/`. Paths are case-sensitive and unique within a store. Maximum 1,024 bytes.
+
+  - `\Datetime updatedAt`
+
+    When the memory was last changed, in RFC 3339.
+
+    To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references.
+
+  - `?string content`
+
+    The memory's UTF-8 text content, or `null` when the response uses `view=basic`.
+
+    The maximum size is 100 kB (102,400 bytes).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->create(
+  'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  content: 'content',
+  path: '/P',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "content_sha256": "content_sha256",
+  "content_size_bytes": 0,
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "memory_store_id": "memory_store_id",
+  "memory_version_id": "memory_version_id",
+  "path": "path",
+  "type": "memory",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "content": "content"
+}
+```
+
+### List Memories
+
+`$client->beta->memoryStores->memories->list(string memoryStoreID, ?int depth, ?int limit, ?string page, ?string pathPrefix, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas): PageCursor<ManagedAgentsMemoryListItem>`
+
+**GET** `/anthropic/v1/memory_stores/{memory_store_id}/memories`
+
+List Memories
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store to list memories from (`memstore_...`).
+
+- `depth?: optional int` (query parameter)
+
+  How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
+
+  Pass `1` to list only the direct children. Deeper memories are then grouped into `memory_prefix` items.
+
+- `limit?: optional int` (query parameter)
+
+  The maximum number of items to return per page, from 1 to 100. Defaults to 20.
+
+  With `view=full`, a page holds at most 20 items. `memory` and `memory_prefix` items both count toward the limit.
+
+- `page?: optional string` (query parameter)
+
+  The `next_page` value from a previous response, to get the next page. Omit it to get the first page.
+
+- `pathPrefix?: optional string` (query parameter)
+
+  Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
+
+  Omit it to list the whole store. The prefix must end with `/` and matches whole segments, so `/notes/` matches `/notes/todo.md` but not `/notes-archive/todo.md`.
+
+- `view?: optional ManagedAgentsMemoryView` (query parameter)
+
+  Whether each memory in the response includes `content`. Defaults to `basic`, which sets it to `null`.
+
+  With `full`, a page holds at most 20 items.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsMemoryListItem`
+
+  - `class ManagedAgentsMemory`
+
+    - `"memory" type`
+
+    - `string id`
+
+      The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.
+
+      To retrieve, update, or delete the memory, pass this ID.
+
+    - `string contentSha256`
+
+      Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The server applies no normalization, so clients can compute the same hash locally for staleness checks and as the value for a `content_sha256` precondition on update. Always populated, regardless of `view`.
+
+    - `int contentSizeBytes`
+
+      The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`.
+
+    - `\Datetime createdAt`
+
+      When this memory was created, in RFC 3339 format.
+
+    - `string memoryStoreID`
+
+      ID of the memory store this memory belongs to (a `memstore_...` value).
+
+    - `string memoryVersionID`
+
+      The ID of the memory version that holds the memory's current content (`memver_...`).
+
+      Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.
+
+      See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory?sdk_languages=php#audit-memory-changes) to learn more about memory versions.
+
+    - `string path`
+
+      Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`. Always starts with `/`. Paths are case-sensitive and unique within a store. Maximum 1,024 bytes.
+
+    - `\Datetime updatedAt`
+
+      When the memory was last changed, in RFC 3339.
+
+      To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references.
+
+    - `?string content`
+
+      The memory's UTF-8 text content, or `null` when the response uses `view=basic`.
+
+      The maximum size is 100 kB (102,400 bytes).
+
+  - `class ManagedAgentsMemoryPrefix`
+
+    - `"memory_prefix" type`
+
+    - `string path`
+
+      The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on a subsequent list call to drill into the directory.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->memoryStores->memories->list(
+  'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  depth: 0,
+  limit: 0,
+  page: 'page',
+  pathPrefix: 'path_prefix',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "mem_011CZkZ9X2dpNyB6YbtxvB6e",
+      "content_sha256": "ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024",
+      "content_size_bytes": 28,
+      "created_at": "2026-03-15T10:00:00Z",
+      "memory_store_id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+      "memory_version_id": "memver_011CZkZBJq5dWxk9fVLNcPht",
+      "path": "/preferences/formatting.md",
+      "type": "memory",
+      "updated_at": "2026-03-15T10:00:00Z",
+      "content": null
+    }
+  ],
+  "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
+}
+```
+
+### Retrieve a Memory
+
+`$client->beta->memoryStores->memories->retrieve(string memoryID, string memoryStoreID, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas): ManagedAgentsMemory`
+
+**GET** `/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+
+Retrieve a Memory
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store that holds the memory (`memstore_...`).
+
+- `memoryID: string` (path parameter)
+
+  The ID of the memory to retrieve (`mem_...`).
+
+- `view?: optional ManagedAgentsMemoryView` (query parameter)
+
+  Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+
+  With `full`, list operations return at most 20 items per page.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsMemory`
+
+  - `"memory" type`
+
+  - `string id`
+
+    The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.
+
+    To retrieve, update, or delete the memory, pass this ID.
+
+  - `string contentSha256`
+
+    Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The server applies no normalization, so clients can compute the same hash locally for staleness checks and as the value for a `content_sha256` precondition on update. Always populated, regardless of `view`.
+
+  - `int contentSizeBytes`
+
+    The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`.
+
+  - `\Datetime createdAt`
+
+    When this memory was created, in RFC 3339 format.
+
+  - `string memoryStoreID`
+
+    ID of the memory store this memory belongs to (a `memstore_...` value).
+
+  - `string memoryVersionID`
+
+    The ID of the memory version that holds the memory's current content (`memver_...`).
+
+    Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.
+
+    See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory?sdk_languages=php#audit-memory-changes) to learn more about memory versions.
+
+  - `string path`
+
+    Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`. Always starts with `/`. Paths are case-sensitive and unique within a store. Maximum 1,024 bytes.
+
+  - `\Datetime updatedAt`
+
+    When the memory was last changed, in RFC 3339.
+
+    To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references.
+
+  - `?string content`
+
+    The memory's UTF-8 text content, or `null` when the response uses `view=basic`.
+
+    The maximum size is 100 kB (102,400 bytes).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->retrieve(
+  'mem_011CZkZ9X2dpNyB6YbtxvB6e',
+  memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "content_sha256": "content_sha256",
+  "content_size_bytes": 0,
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "memory_store_id": "memory_store_id",
+  "memory_version_id": "memory_version_id",
+  "path": "path",
+  "type": "memory",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "content": "content"
+}
+```
+
+### Update a Memory
+
+`$client->beta->memoryStores->memories->update(string memoryID, string memoryStoreID, ?ManagedAgentsMemoryView view, ?string content, ?string path, ?ManagedAgentsPrecondition precondition, ?list<AnthropicBeta> betas): ManagedAgentsMemory`
+
+**POST** `/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+
+Update a Memory
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store that holds the memory (`memstore_...`).
+
+- `memoryID: string` (path parameter)
+
+  The ID of the memory to update (`mem_...`).
+
+- `view?: optional ManagedAgentsMemoryView` (query parameter)
+
+  Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+
+  With `full`, list operations return at most 20 items per page.
+
+- `content?: optional string`
+
+  New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes). Omit to leave the content unchanged (e.g., for a rename-only update).
+
+- `path?: optional string`
+
+  The new path of the memory, which renames it. Omit it to keep the current path.
+
+  The memory keeps its `id`. A path starts with `/` and has 1 to 20 segments. A segment can't be empty and can't be `.` or `..`. A path can't contain control characters, format characters, or the line and paragraph separators U+2028 and U+2029. It must be in Unicode Normalization Form C and at most 1,024 bytes long. Paths are case-sensitive.
+
+- `precondition?: optional ManagedAgentsPrecondition`
+
+  The condition that the memory must meet for the update to apply. Omit it to update unconditionally.
+
+  If the condition fails, the request fails with HTTP status 409.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsMemory`
+
+  - `"memory" type`
+
+  - `string id`
+
+    The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes.
+
+    To retrieve, update, or delete the memory, pass this ID.
+
+  - `string contentSha256`
+
+    Lowercase hex SHA-256 digest of the UTF-8 `content` bytes (64 characters). The server applies no normalization, so clients can compute the same hash locally for staleness checks and as the value for a `content_sha256` precondition on update. Always populated, regardless of `view`.
+
+  - `int contentSizeBytes`
+
+    The size of the memory's `content` in UTF-8 bytes. It is set regardless of `view`.
+
+  - `\Datetime createdAt`
+
+    When this memory was created, in RFC 3339 format.
+
+  - `string memoryStoreID`
+
+    ID of the memory store this memory belongs to (a `memstore_...` value).
+
+  - `string memoryVersionID`
+
+    The ID of the memory version that holds the memory's current content (`memver_...`).
+
+    Memory versions don't have a flag that marks the latest one. Compare their IDs with this field instead.
+
+    See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory?sdk_languages=php#audit-memory-changes) to learn more about memory versions.
+
+  - `string path`
+
+    Hierarchical path of the memory within the store, e.g. `/projects/foo/notes.md`. Always starts with `/`. Paths are case-sensitive and unique within a store. Maximum 1,024 bytes.
+
+  - `\Datetime updatedAt`
+
+    When the memory was last changed, in RFC 3339.
+
+    To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references.
+
+  - `?string content`
+
+    The memory's UTF-8 text content, or `null` when the response uses `view=basic`.
+
+    The maximum size is 100 kB (102,400 bytes).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->update(
+  'mem_011CZkZ9X2dpNyB6YbtxvB6e',
+  memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  view: ManagedAgentsMemoryView::BASIC,
+  content: 'content',
+  path: '/P',
+  precondition: [
+    'type' => 'content_sha256',
+    'contentSha256' => '210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26',
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "content_sha256": "content_sha256",
+  "content_size_bytes": 0,
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "memory_store_id": "memory_store_id",
+  "memory_version_id": "memory_version_id",
+  "path": "path",
+  "type": "memory",
+  "updated_at": "2019-12-27T18:11:19.117Z",
+  "content": "content"
+}
+```
+
+### Delete a Memory
+
+`$client->beta->memoryStores->memories->delete(string memoryID, string memoryStoreID, ?string expectedContentSha256, ?list<AnthropicBeta> betas): ManagedAgentsDeletedMemory`
+
+**DELETE** `/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}`
+
+Delete a Memory
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store that holds the memory (`memstore_...`).
+
+- `memoryID: string` (path parameter)
+
+  The ID of the memory to delete (`mem_...`).
+
+- `expectedContentSha256?: optional string` (query parameter)
+
+  Delete the memory only if its current `content_sha256` equals this value, given as 64 lowercase hexadecimal characters. Omit it to delete unconditionally. If the hashes differ, the request fails with HTTP status 409 and nothing is deleted.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class ManagedAgentsDeletedMemory`
+
+  - `"memory_deleted" type`
+
+  - `string id`
+
+    ID of the deleted memory (a `mem_...` value).
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsDeletedMemory = $client->beta->memoryStores->memories->delete(
+  'mem_011CZkZ9X2dpNyB6YbtxvB6e',
+  memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  expectedContentSha256: 'expected_content_sha256',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsDeletedMemory);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "type": "memory_deleted"
+}
+```
+
+## Beta › Bedrock › Memory Stores › Memory Versions
+
+### List Memory Versions
+
+`$client->beta->memoryStores->memoryVersions->list(string memoryStoreID, ?\Datetime createdAtGte, ?\Datetime createdAtLte, ?bool createdByMe, ?int limit, ?string memoryID, ?ManagedAgentsMemoryVersionOperation operation, ?string page, ?string sessionID, ?string sessionThreadID, ?string toolUseID, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas): PageCursor<BetaManagedAgentsBedrockMemoryVersion>`
+
+**GET** `/anthropic/v1/memory_stores/{memory_store_id}/memory_versions`
+
+List Memory Versions
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store whose version history to list (`memstore_...`).
+
+- `createdAtGte?: optional \Datetime` (query parameter)
+
+  Return versions created at or after this time (inclusive).
+
+- `createdAtLte?: optional \Datetime` (query parameter)
+
+  Return versions created at or before this time (inclusive).
+
+- `createdByMe?: optional bool` (query parameter)
+
+  When true, returns only versions that the caller wrote through the API. Default: false.
+
+- `limit?: optional int` (query parameter)
+
+  The maximum number of versions to return per page, from 1 to 100. Defaults to 20. With `view=full`, a page holds at most 20 versions.
+
+- `memoryID?: optional string` (query parameter)
+
+  Return only versions of the memory with this ID (`mem_...`). The filter follows renames and still works after the memory is deleted.
+
+- `operation?: optional ManagedAgentsMemoryVersionOperation` (query parameter)
+
+  Return only versions that record this kind of change.
+
+- `page?: optional string` (query parameter)
+
+  Opaque pagination cursor from a previous response.
+
+- `sessionID?: optional string` (query parameter)
+
+  Return only versions that an agent of the session with this ID wrote.
+
+- `sessionThreadID?: optional string` (query parameter)
+
+  Return only versions that the agent of the thread with this ID wrote.
+
+- `toolUseID?: optional string` (query parameter)
+
+  Return only the version that the tool call with this `agent.tool_use` event ID appended, if it appended one.
+
+- `view?: optional ManagedAgentsMemoryView` (query parameter)
+
+  Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+
+  With `full`, list operations return at most 20 items per page.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockMemoryVersion`
+
+  - `"memory_version" type`
+
+  - `string id`
+
+    Unique identifier for this version (a `memver_...` value).
+
+  - `?string content`
+
+    The memory's UTF-8 text content as of this version. `null` when `view=basic`, when `operation` is `deleted`, or when redacted.
+
+  - `?string contentSha256`
+
+    Lowercase hex SHA-256 digest of `content` as of this version (64 characters). `null` when `operation` is `deleted` or when redacted.
+
+  - `?int contentSizeBytes`
+
+    Size of `content` in bytes as of this version. `null` when `operation` is `deleted` or when redacted.
+
+  - `\Datetime createdAt`
+
+    When this version was written.
+
+  - `BetaManagedAgentsBedrockMemoryActor createdBy`
+
+    Who made this change to the memory. Redacting the version doesn't change this field.
+
+  - `string memoryID`
+
+    The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
+
+  - `string memoryStoreID`
+
+    ID of the memory store this version belongs to (a `memstore_...` value).
+
+  - `ManagedAgentsMemoryVersionOperation operation`
+
+    The kind of change this version records: `created`, `modified`, or `deleted`.
+
+  - `?string path`
+
+    The memory's path at the time of this write. `null` when redacted.
+
+  - `?\Datetime redactedAt`
+
+    When the version was redacted, or `null` if it hasn't been.
+
+  - `?ManagedAgentsCallerIdentity redactedBy`
+
+    The caller that redacted this version, or `null` if it has not been redacted. Never a session: no memory tool redacts.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Beta\MemoryStores\MemoryVersions\ManagedAgentsMemoryVersionOperation;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$page = $client->beta->memoryStores->memoryVersions->list(
+  'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdByMe: true,
+  limit: 0,
+  memoryID: 'memory_id',
+  operation: ManagedAgentsMemoryVersionOperation::CREATED,
+  page: 'page',
+  sessionID: 'session_id',
+  sessionThreadID: 'session_thread_id',
+  toolUseID: 'tool_use_id',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($page);
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "memver_011CZkZBJq5dWxk9fVLNcPht",
+      "content": null,
+      "content_sha256": "ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024",
+      "content_size_bytes": 28,
+      "created_at": "2026-03-15T10:00:00Z",
+      "created_by": {
+        "session_id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+        "session_thread_id": "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+        "tool_use_id": "sevt_011CZkZHLu7fYzm1hXNPeRjv",
+        "type": "session_actor"
+      },
+      "memory_id": "mem_011CZkZ9X2dpNyB6YbtxvB6e",
+      "memory_store_id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+      "operation": "created",
+      "path": "/preferences/formatting.md",
+      "redacted_at": null,
+      "redacted_by": null,
+      "type": "memory_version"
+    }
+  ],
+  "next_page": "page_N"
+}
+```
+
+### Retrieve a Memory Version
+
+`$client->beta->memoryStores->memoryVersions->retrieve(string memoryVersionID, string memoryStoreID, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas): BetaManagedAgentsBedrockMemoryVersion`
+
+**GET** `/anthropic/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}`
+
+Retrieve a Memory Version
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store that holds the version (`memstore_...`).
+
+- `memoryVersionID: string` (path parameter)
+
+  The ID of the memory version to retrieve (`memver_...`).
+
+- `view?: optional ManagedAgentsMemoryView` (query parameter)
+
+  Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+
+  With `full`, list operations return at most 20 items per page.
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockMemoryVersion`
+
+  - `"memory_version" type`
+
+  - `string id`
+
+    Unique identifier for this version (a `memver_...` value).
+
+  - `?string content`
+
+    The memory's UTF-8 text content as of this version. `null` when `view=basic`, when `operation` is `deleted`, or when redacted.
+
+  - `?string contentSha256`
+
+    Lowercase hex SHA-256 digest of `content` as of this version (64 characters). `null` when `operation` is `deleted` or when redacted.
+
+  - `?int contentSizeBytes`
+
+    Size of `content` in bytes as of this version. `null` when `operation` is `deleted` or when redacted.
+
+  - `\Datetime createdAt`
+
+    When this version was written.
+
+  - `BetaManagedAgentsBedrockMemoryActor createdBy`
+
+    Who made this change to the memory. Redacting the version doesn't change this field.
+
+  - `string memoryID`
+
+    The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
+
+  - `string memoryStoreID`
+
+    ID of the memory store this version belongs to (a `memstore_...` value).
+
+  - `ManagedAgentsMemoryVersionOperation operation`
+
+    The kind of change this version records: `created`, `modified`, or `deleted`.
+
+  - `?string path`
+
+    The memory's path at the time of this write. `null` when redacted.
+
+  - `?\Datetime redactedAt`
+
+    When the version was redacted, or `null` if it hasn't been.
+
+  - `?ManagedAgentsCallerIdentity redactedBy`
+
+    The caller that redacted this version, or `null` if it has not been redacted. Never a session: no memory tool redacts.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockMemoryVersion = $client
+  ->beta
+  ->memoryStores
+  ->memoryVersions
+  ->retrieve(
+  'memver_011CZkZBJq5dWxk9fVLNcPht',
+  memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockMemoryVersion);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "memver_011CZkZBJq5dWxk9fVLNcPht",
+  "content": null,
+  "content_sha256": "ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024",
+  "content_size_bytes": 28,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "session_id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    "session_thread_id": "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    "tool_use_id": "sevt_011CZkZHLu7fYzm1hXNPeRjv",
+    "type": "session_actor"
+  },
+  "memory_id": "mem_011CZkZ9X2dpNyB6YbtxvB6e",
+  "memory_store_id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+  "operation": "created",
+  "path": "/preferences/formatting.md",
+  "redacted_at": null,
+  "redacted_by": null,
+  "type": "memory_version"
+}
+```
+
+### Redact a Memory Version
+
+`$client->beta->memoryStores->memoryVersions->redact(string memoryVersionID, string memoryStoreID, ?list<AnthropicBeta> betas): BetaManagedAgentsBedrockMemoryVersion`
+
+**POST** `/anthropic/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
+
+Redact a Memory Version
+
+#### Parameters
+
+- `memoryStoreID: string` (path parameter)
+
+  The ID of the memory store that holds the version (`memstore_...`).
+
+- `memoryVersionID: string` (path parameter)
+
+  The ID of the memory version to redact (`memver_...`).
+
+- `betas?: optional list<AnthropicBeta>` (header parameter)
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+#### Returns
+
+- `class BetaManagedAgentsBedrockMemoryVersion`
+
+  - `"memory_version" type`
+
+  - `string id`
+
+    Unique identifier for this version (a `memver_...` value).
+
+  - `?string content`
+
+    The memory's UTF-8 text content as of this version. `null` when `view=basic`, when `operation` is `deleted`, or when redacted.
+
+  - `?string contentSha256`
+
+    Lowercase hex SHA-256 digest of `content` as of this version (64 characters). `null` when `operation` is `deleted` or when redacted.
+
+  - `?int contentSizeBytes`
+
+    Size of `content` in bytes as of this version. `null` when `operation` is `deleted` or when redacted.
+
+  - `\Datetime createdAt`
+
+    When this version was written.
+
+  - `BetaManagedAgentsBedrockMemoryActor createdBy`
+
+    Who made this change to the memory. Redacting the version doesn't change this field.
+
+  - `string memoryID`
+
+    The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
+
+  - `string memoryStoreID`
+
+    ID of the memory store this version belongs to (a `memstore_...` value).
+
+  - `ManagedAgentsMemoryVersionOperation operation`
+
+    The kind of change this version records: `created`, `modified`, or `deleted`.
+
+  - `?string path`
+
+    The memory's path at the time of this write. `null` when redacted.
+
+  - `?\Datetime redactedAt`
+
+    When the version was redacted, or `null` if it hasn't been.
+
+  - `?ManagedAgentsCallerIdentity redactedBy`
+
+    The caller that redacted this version, or `null` if it has not been redacted. Never a session: no memory tool redacts.
+
+#### Example
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Bedrock;
+
+$client = Bedrock\Client::fromEnvironment();
+
+$betaManagedAgentsBedrockMemoryVersion = $client
+  ->beta
+  ->memoryStores
+  ->memoryVersions
+  ->redact(
+  'memver_011CZkZBJq5dWxk9fVLNcPht',
+  memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaManagedAgentsBedrockMemoryVersion);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "memver_011CZkZBJq5dWxk9fVLNcPht",
+  "content": null,
+  "content_sha256": "ba7936d94c84d948a2232088f78228f175df6a8353b2d5bc9228eee5794a0024",
+  "content_size_bytes": 28,
+  "created_at": "2026-03-15T10:00:00Z",
+  "created_by": {
+    "session_id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    "session_thread_id": "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    "tool_use_id": "sevt_011CZkZHLu7fYzm1hXNPeRjv",
+    "type": "session_actor"
+  },
+  "memory_id": "mem_011CZkZ9X2dpNyB6YbtxvB6e",
+  "memory_store_id": "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
+  "operation": "created",
+  "path": "/preferences/formatting.md",
+  "redacted_at": null,
+  "redacted_by": null,
+  "type": "memory_version"
 }
 ```

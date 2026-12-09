@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/ruby/beta/memory_stores/memories/de
 
 # Delete a Memory
 
+See the [Amazon Bedrock version](/docs/en/api/ruby/beta/bedrock/memory_stores/memories/delete.md) of this page.
+
 `beta.memory_stores.memories.delete(memory_id, **kwargs) -> BetaManagedAgentsDeletedMemory`
 
 **DELETE** `/v1/memory_stores/{memory_store_id}/memories/{memory_id}`
@@ -124,6 +126,8 @@ Delete a Memory
   - `:"analytics-usage-cost-2026-08-24"`
 
   - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 

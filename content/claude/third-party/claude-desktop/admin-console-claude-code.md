@@ -46,13 +46,14 @@ Ensure that:
 * You're an Owner or Primary Owner of the organization
 * You saved the **Connection** page under **Organization settings > Desktop 3P**
 * Your developers are members of your organization, like your Claude Desktop users
-* Your developers have Claude Code 2.1.336 or later, and the same version of the VS Code extension. Earlier versions ignore the console or follow only part of it.
+* Your developers have Claude Code 2.1.336 or later, and the same version of the VS Code extension. Earlier versions ignore the console or follow only part of it. If you use [in-app Google sign-in](https://claude.com/docs/third-party/claude-desktop/vertex.md#in-app-google-sign-in), your developers need 2.1.340 or later.
 * Developers on Claude Code's [`stable` release channel](https://code.claude.com/docs/en/setup#configure-release-channel) switch to `latest`, unless `stable` has reached that version. `stable` is about a week behind `latest`. Homebrew's `claude-code` cask and the apt, dnf, and apk install commands in Claude Code's docs use `stable`.
-* Your developers have access to your provider. The sign-in tells Claude Code where to send requests, but it doesn't give the developer access. With a gateway, or an [Amazon Bedrock proxy that uses **Identity provider sign-in (OIDC)**](https://claude.com/docs/third-party/claude-desktop/bedrock.md#sign-in-with-your-identity-provider), each developer must be able to sign in to the gateway or proxy. With any other cloud provider connection, each developer needs cloud credentials.
+* Your developers have access to your provider. The sign-in tells Claude Code where to send requests, but it doesn't give the developer access. With a gateway, or an [Amazon Bedrock proxy that uses **Identity provider sign-in (OIDC)**](https://claude.com/docs/third-party/claude-desktop/bedrock.md#sign-in-with-your-identity-provider), each developer must be able to sign in to the gateway or proxy. With Google Cloud's Agent Platform and [in-app Google sign-in](https://claude.com/docs/third-party/claude-desktop/vertex.md#in-app-google-sign-in), each developer signs in with a Google account that has access to your project. On versions before 2.1.340, each developer needs their own Google Cloud credentials instead. With any other cloud provider connection, each developer needs cloud credentials.
 * If you use a **Helper script** on the **Connection** page or an **OTLP headers helper script** on the **Telemetry & updates** page, you [installed it for Claude Code in the terminal](https://claude.com/docs/third-party/claude-desktop/credential-helper.md#install-the-helper-for-claude-code-in-the-terminal). A script that works in Claude Desktop can fail in the terminal.
 * The developer's terminal can reach `api.anthropic.com`, `platform.claude.com`, and your OpenTelemetry collector, if you set one
 * If you use Amazon Bedrock in AWS GovCloud with no **Bedrock base URL**, the developer's terminal can reach the FIPS endpoints, `bedrock-runtime-fips.<region>.amazonaws.com` and `bedrock-fips.<region>.amazonaws.com`. Claude Desktop uses the same endpoints. Versions before 2.1.336 use `bedrock-runtime.<region>.amazonaws.com` and `bedrock.<region>.amazonaws.com`, so allow both sets of hosts while developers update.
 * The developer's browser can reach `claude.com`, `claude.ai`, `assets-proxy.anthropic.com`, `platform.claude.com`, `hcaptcha.com`, `*.hcaptcha.com`, `challenges.cloudflare.com`, and, if your organization uses single sign-on, `api.workos.com` and `sso.claude.com`. The `claude.ai` sign-in and approval pages load their scripts from `assets-proxy.anthropic.com`. Cloudflare can check the browser before a `claude.ai` page loads, and the check loads from `challenges.cloudflare.com`.
+* If you use in-app Google sign-in, the developer's terminal can reach `oauth2.googleapis.com`, and the developer's browser can reach `accounts.google.com`
 
 Then follow these steps in order:
 
@@ -77,6 +78,7 @@ These fields can change what developers can do, or what you collect from them:
 * **Allowed plugin MCP servers**, on the **Connectors** page: if you filled this in, Claude Code ignores the MCP servers that developers or their projects set up themselves
 * **Block nonessential telemetry**, on the **Telemetry & updates** page: if this is on, Claude Code turns off its automatic updates
 * **Model list**, on the **Connection** page: developers can pick only the models on your list
+* **Credential kind**, on the **Connection** page: if your provider is **Vertex AI** and this field is **Interactive sign-in**, Claude Code 2.1.340 and later signs developers in with Google, like Claude Desktop's [in-app Google sign-in](https://claude.com/docs/third-party/claude-desktop/vertex.md#in-app-google-sign-in). Earlier versions use the developer's own Google Cloud credentials. Claude Code refuses each prompt until the developer signs in with `/login`. The developer's own Google Cloud credentials, such as a `gcloud` login or a key file, no longer sign model requests. While this field is **Interactive sign-in**, no other console setting lets those credentials sign model requests. Tell developers before they update. See [What developers see at sign-in](#what-developers-see-at-sign-in). For a computer that must keep its own credentials, such as a CI runner, set the credential in managed settings that also name your organization. Without your organization's ID, the computer ignores your console completely. See [Keep managed settings beside the console](#keep-managed-settings-beside-the-console) and [A Google Cloud credential beside in-app Google sign-in](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-that-conflict-with-the-console).
 * **Bedrock base URL**, or the same field for another cloud provider, on the **Connection** page: if you filled this in, Claude Code sends model requests to that address. See [Check the base URL of a cloud provider](#check-the-base-url-of-a-cloud-provider).
 
 For the full list of fields that Claude Code follows, see [Console settings that Claude Code follows](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#console-settings-that-claude-code-follows).
@@ -204,7 +206,7 @@ Check your managed settings for these before you remove them.
 Developers set these themselves from now on:
 
 * **Proxy and certificate variables**: ask developers to set `HTTPS_PROXY` or `NODE_EXTRA_CA_CERTS` in their shell or in their own settings file
-* **Cloud credentials in `env`**: each developer needs their own, unless they sign in to an Amazon Bedrock proxy through your identity provider. The **Connection** page can name an AWS profile, a credentials file, or a helper script, but these must already be on the computer.
+* **Cloud credentials in `env`**: each developer needs their own, unless they sign in to an Amazon Bedrock proxy through your identity provider, or to Google Cloud with in-app Google sign-in. The **Connection** page can name an AWS profile, a credentials file, or a helper script, but these must already be on the computer.
 * **Added directories, `claudeMdExcludes`, and `autoMemoryEnabled`**: the developer's own settings decide these, even if you keep managed settings
 
 These need managed settings on the computer. If you can't do without one, [keep managed settings beside the console](#keep-managed-settings-beside-the-console):
@@ -241,7 +243,7 @@ Remove the `managed-settings.json` file and any drop-in files, the MDM profile, 
 Send each developer a message with these items.
 
 * The name of the organization to select in the browser
-* How to get credentials for your provider, or how to sign in to your gateway or Amazon Bedrock proxy
+* How to get credentials for your provider, or how to sign in to your gateway, Amazon Bedrock proxy, or Google Cloud
 * How to set a proxy or a certificate, if your managed settings used to set one
 * What your OpenTelemetry collector gets from their sessions, if you set one
 * What your administrators can see when Claude Code downloads your settings, if [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console.md#claude-code-settings-downloads) is on
@@ -252,13 +254,13 @@ You can start from this text:
 ```text wrap theme={null}
 We now manage Claude Code from our admin console. Please sign in on each computer you use.
 
-1. Install or update the claude command to 2.1.336 or later. If the update stops at an earlier version, switch to the latest release channel (https://code.claude.com/docs/en/setup#configure-release-channel). If you use the VS Code extension, update it too.
+1. Install or update the claude command to 2.1.336 or later. <If we use in-app Google sign-in:> You need 2.1.340 or later. If the update stops at an earlier version, switch to the latest release channel (https://code.claude.com/docs/en/setup#configure-release-channel). If you use the VS Code extension, update it too.
 2. <How to get credentials for our provider. How to set our proxy or certificate, if you need one.>
 3. In your terminal, run: claude auth login
 4. The browser may ask you to sign in with your email. Select <organization name> and click Authorize. If the browser shows a code, paste it into the terminal.
 5. Check that the terminal prints "Signed in to the organization". If it also says that the settings won't apply on this computer, send us that message. If it prints "Login successful." instead, you picked another account, so run the command again.
 6. Close any open Claude Code sessions. Then run: claude <If we use a gateway or set a base URL:> Claude Code asks you to approve our address. Select: Yes, I trust these settings
-7. <If our gateway or Amazon Bedrock proxy has its own sign-in:> In Claude Code, run /login and follow the steps. <If that sign-in goes through our identity provider:> If you use VS Code, run this in a terminal instead: claude auth login --organization-gateway
+7. <If our gateway or Amazon Bedrock proxy has its own sign-in, or we use in-app Google sign-in:> In Claude Code, run /login and follow the steps. <If that sign-in goes through our identity provider or Google:> If you use VS Code, run this in a terminal instead: claude auth login --organization-gateway
 
 While you're signed in, every Claude Code session on this computer uses our provider and settings, in any project, in the terminal and in VS Code. Remote Control, cloud sessions, voice mode, and connectors from your claude.ai account aren't available.
 
@@ -266,7 +268,7 @@ While you're signed in, every Claude Code session on this computer uses our prov
 
 <If usage analytics is on:> Claude Code downloads our settings when you sign in, at each start, and every hour while a session is open. Anthropic records these downloads. A record includes your Claude account ID, the time, and your Claude Code version. Our administrators can see these records next to your name and email.
 
-The sign-in lasts up to about a month. When Claude Code says that your organization sign-in has ended, run claude auth login again.
+The sign-in lasts up to about a month. When Claude Code says that your organization sign-in has ended, run claude auth login again. <If step 7 applies to us:> Then do step 7 again.
 ```
 
 ### What developers see at sign-in
@@ -277,6 +279,8 @@ Developers may also see these, or ask you about them:
 * **Select login method**: the developer selects **Your organization** if it's listed, and otherwise **Claude account with subscription**. Then they select your organization in the browser again.
 * **`Could not load AWS credentials`, or the same for Google Cloud or Azure**: the developer has no working credentials for your cloud provider
 * **A gateway or Amazon Bedrock proxy that has its own sign-in**: the developer signs in a second time, with `/login` in Claude Code. Until they do, Claude Code refuses each prompt and tells them what to do. If the sign-in goes through your identity provider, developers who use VS Code run `claude auth login --organization-gateway` in a terminal instead. With an Amazon Bedrock proxy, developers who use VS Code then start the conversation again.
+* **`You are not signed in to Google Cloud`**: with in-app Google sign-in, the developer signs in a second time, with `/login` in Claude Code. `/login` opens Google's sign-in page in the browser. Until they sign in, Claude Code refuses each prompt with this message, also in `claude -p`. If the message is `Your sign-in to Google Cloud has ended`, the step is the same. Developers who use VS Code run `claude auth login --organization-gateway` in a terminal instead. Commands, hooks, and MCP servers don't use this sign-in. They use the developer's own Google Cloud credentials, if there are any.
+* **`one of these is missing, too long, or can't be used: clientId, clientSecret, scopes`**: on the **Connection** page, fill in **Vertex OAuth client ID** and **Vertex OAuth client secret**, and check **Vertex OAuth scopes**. Claude Code accepts a client ID of up to 128 characters and scopes of up to 512 characters. Until you correct the fields, Claude Code refuses each prompt.
 * **The VS Code panel stays on its sign-in screen, with a gateway**: the developer updates the VS Code extension to 2.1.336 or later
 * **How to get their own account back**: the developer runs `claude auth login` and selects their own account. To sign out of everything, they run `claude auth logout`. Developers who use VS Code run these commands in a terminal.
 
@@ -289,6 +293,7 @@ Ask one developer to start `claude` and run `/status` in Claude Code. Check thes
 * **Bedrock base URL**, or the same row for another cloud provider, if you set a base URL: the row shows your address
 * **Anthropic base URL**, if you use a gateway: the row shows your gateway's address, and no row says that your connection `isn't used`
 * **Gateway sign-in**, if developers sign in through your identity provider: the row shows the developer's sign-in name and your identity provider's host
+* **Google Cloud sign-in**, if you use in-app Google sign-in: the row shows `signed in`, `accounts.google.com`, and the developer's Google account. If you filled in **Vertex OAuth scopes**, the row shows the account if your scopes include `openid` and `email`.
 * **Telemetry**, if you filled in **OTLP endpoint**: the row shows your collector's host with `(set by your organization)` and the content that Claude Code sends
 * **Managed settings (remote)**: this row appears only if Claude Code has something to tell you. It gives the cause of any problem, and it names the settings in your JSON that Claude Code ignored. It also names which [settings that run commands](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#settings-that-run-commands) Claude Code took from your JSON. If it says that your connection `isn't used`, it names the cause. See [A gateway or base URL that Claude Code can't use](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#credentials-and-gateways), [Managed settings that conflict with the console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-that-conflict-with-the-console), or, if it names `hooks`, [Settings that run commands](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#settings-that-run-commands).
 
@@ -346,7 +351,7 @@ While a developer is signed in, Claude Code doesn't start if it can't reach Anth
 
 A sign-in lasts up to about a month. After the sign-in ends, Claude Code doesn't start. It prints a message that begins `Claude Code didn't start because your organization sign-in has ended`, and exits. The same thing happens at each later start until the developer takes one of these steps:
 
-* **Sign in to your organization again**: the developer runs `claude auth login` in their terminal and selects your organization. In VS Code, the developer clicks **Sign in again** in the chat tab and selects your organization. If VS Code doesn't show **Sign in again**, the developer uses the terminal.
+* **Sign in to your organization again**: the developer runs `claude auth login` in their terminal and selects your organization. In VS Code, the developer clicks **Sign in again** in the chat tab and selects your organization. If VS Code doesn't show **Sign in again**, the developer uses the terminal. When the sign-in ends, Claude Code also removes the developer's sign-in to your gateway or Amazon Bedrock proxy, or their in-app Google sign-in. To sign in there again, the developer runs `/login` in Claude Code. If that sign-in goes through your identity provider or Google, developers who use VS Code run `claude auth login --organization-gateway` in a terminal instead.
 * **Use their own account**: the developer runs `claude auth login` in their terminal and selects their own account, if the computer's managed settings allow that account
 * **Sign out**: the developer runs `claude auth logout` in their terminal. This command signs the developer out of all accounts and removes the developer's saved MCP server logins and plugin secrets.
 
@@ -355,7 +360,7 @@ After the developer uses their own account or signs out, your console settings d
 Plan for these cases:
 
 * **Computers with another provider**: after the sign-in ends, Claude Code doesn't switch to the developer's own cloud provider account, or to a provider or key in managed settings that name your organization. Claude Code doesn't start on these computers either.
-* **Scheduled jobs and CI jobs**: a job that runs under a developer's sign-in can't start Claude Code after the sign-in ends. The job gets the same message and exit code 1. To keep such a job running, run `claude auth login` again in the job's account about every three weeks. Or run `claude auth logout` in that account, and run the job without the sign-in, with a provider and managed settings on its computer.
+* **Scheduled jobs and CI jobs**: a job that runs under a developer's sign-in can't start Claude Code after the sign-in ends. The job gets the same message and exit code 1. To keep such a job running, run `claude auth login` again in the job's account about every three weeks. Or run `claude auth logout` in that account, and run the job without the sign-in, with a provider and managed settings on its computer. With in-app Google sign-in, the job's account also needs that sign-in, so run `/login` in Claude Code in the job's account. If `claude auth login` signs in the same Claude account to your organization again before the sign-in to your organization ends, in-app Google sign-in stays. After the sign-in to your organization has ended, run `/login` again.
 
 Versions before 2.1.336 refuse at most one start, and can then start without your connection. In Claude Code 2.1.336, the message begins `Claude Code did not start because your sign-in to your organization has ended`.
 

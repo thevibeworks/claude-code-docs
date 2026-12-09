@@ -3095,3 +3095,21 @@ print(message_tokens_count.input_tokens)
   "input_tokens": 2095
 }
 ```
+
+## Example (Amazon Bedrock)
+
+```python
+from anthropic import AnthropicBedrockMantle
+
+client = AnthropicBedrockMantle()
+message_tokens_count = client.messages.count_tokens(
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="anthropic.claude-opus-5-5",
+)
+print(message_tokens_count.input_tokens)
+```

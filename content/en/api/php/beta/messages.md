@@ -892,6 +892,10 @@ var_dump($betaMessage);
 }
 ```
 
+### Example (Amazon Bedrock)
+
+There's no PHP example for this platform. This method's HTTP page has a cURL one.
+
 ## Count tokens in a Message
 
 `$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
@@ -1314,6 +1318,10 @@ var_dump($betaMessageTokensCount);
   "input_tokens": 2095
 }
 ```
+
+### Example (Amazon Bedrock)
+
+There's no PHP example for this platform. This method's HTTP page has a cURL one.
 
 ## Domain types
 

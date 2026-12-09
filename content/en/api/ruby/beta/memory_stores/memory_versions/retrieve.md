@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/ruby/beta/memory_stores/memory_vers
 
 # Retrieve a Memory Version
 
+See the [Amazon Bedrock version](/docs/en/api/ruby/beta/bedrock/memory_stores/memory_versions/retrieve.md) of this page.
+
 `beta.memory_stores.memory_versions.retrieve(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
 
 **GET** `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}`
@@ -132,6 +134,8 @@ Retrieve a Memory Version
   - `:"analytics-usage-cost-2026-08-24"`
 
   - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 

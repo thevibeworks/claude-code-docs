@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/agents/update
 
 # Update Agent
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/agents/update.md) of this page.
+
 `$client->beta->agents->update(string agentID, ?string description, ?BetaManagedAgentsExecutionIdentityParams executionIdentity, ?list<BetaManagedAgentsURLMCPServerParams> mcpServers, ?array<string,string> metadata, ?Model model, ?BetaManagedAgentsMultiagentParams multiagent, ?string name, ?list<BetaManagedAgentsSkillParams> skills, ?string system, ?list<Tool> tools, ?int version, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsAgent`
 
 **POST** `/v1/agents/{agent_id}`

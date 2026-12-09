@@ -4046,6 +4046,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -4240,4 +4242,22 @@ print(beta_message_tokens_count.context_management)
   },
   "input_tokens": 2095
 }
+```
+
+## Example (Amazon Bedrock)
+
+```python
+from anthropic import AnthropicBedrockMantle
+
+client = AnthropicBedrockMantle()
+beta_message_tokens_count = client.beta.messages.count_tokens(
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="anthropic.claude-opus-5-5",
+)
+print(beta_message_tokens_count.context_management)
 ```

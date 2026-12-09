@@ -134,7 +134,7 @@ Usage credits purchased for Team and seat-based Enterprise plans expire 12 month
 
 ### What happens when I reach my spend limit?
 
-If your account is configured for usage credits and you exceed your set spend limit, you won't be able to use Claude, Cowork, or Claude Code again until the next billing period, or until your limits are adjusted.
+If your account is configured for usage credits and you exceed your set spend limit, your usage credits are paused until the end of the month, or until your limits are adjusted. You can keep using what your seat includes. If you reach your seat's usage limits, you can use Claude, Cowork, and Claude Code again once they reset.
 
 ### Why was I able to exceed my spend limit?
 
@@ -142,4 +142,4 @@ It's possible to slightly exceed your defined spend limit. Our system checks if 
 
 ### Can usage credits be disabled completely?
 
-Yes, Owners and Primary Owners can choose to disable usage credits entirely, which means that members of the organization will be unable to continue working once they reach their usage limits and will need to wait for them to reset.
+Yes, Owners and Primary Owners can choose to disable usage credits for members, which means that members of the organization will be unable to continue working once they reach their usage limits and will need to wait for them to reset. Turning off usage credits doesn't stop services billed to your organization, such as Code Review and Claude Tag. To stop a service's charges, set its spend limit to $0 in the Services section of **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**.

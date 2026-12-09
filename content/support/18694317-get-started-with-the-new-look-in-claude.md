@@ -26,7 +26,7 @@ The sidebar includes:
 
 - **Library:** Find your chats and artifacts, organized by day. To find a chat in a project, open the project.
 
-- **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan.
+- **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 
 ## Where features moved
 

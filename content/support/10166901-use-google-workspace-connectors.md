@@ -6,7 +6,7 @@ Google Workspace connectors (Gmail, Google Calendar, and Google Drive) are avail
 
 Claude can edit Google Docs, Sheets, and Slides live in a pane beside the chat, on Claude on the web and Claude Desktop. You and Claude can edit the same file at the same time. See **[Current limitations](#h_cbd94d5da5)** for what isn't supported.
 
-For Team and Enterprise plans, an Owner or Primary Owner must enable these connectors at the organization level before individual users can authenticate. For setup instructions, read **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#h_17dd443beb)**.
+For Team and Enterprise plans, many new organizations start with these connectors enabled. If they aren't enabled, an Owner or Primary Owner must enable them at the organization level before individual users can authenticate. For setup instructions, read **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#h_17dd443beb)**.
 
 ## What you can do
 
@@ -140,7 +140,7 @@ Live editing uses separate Google Docs, Google Sheets, and Google Slides connect
 
 - You must authenticate directly with your Google account before using these connectors.
 
-- On Team and Enterprise plans, an Owner or Primary Owner must enable connectors at the account level before individual users can authenticate.
+- On Team and Enterprise plans, these connectors may already be enabled for your organization. To check, navigate to **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**. If they aren't enabled, an Owner or Primary Owner must enable them at the account level before individual users can authenticate.
 
 - Claude can only access the Gmail, Calendar, and Drive data for the Google account you've connected.
 

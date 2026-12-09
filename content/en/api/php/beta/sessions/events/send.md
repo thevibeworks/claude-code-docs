@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/events/send
 
 # Send Events
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/events/send.md) of this page.
+
 `$client->beta->sessions->events->send(string sessionID, list<ManagedAgentsEventParams> events, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsSendSessionEvents`
 
 **POST** `/v1/sessions/{session_id}/events`

@@ -227,6 +227,58 @@ Unlike the file content endpoint, the artifact content endpoint returns a JSON o
 
 Claude Docs documents are listed separately, by [List code artifacts](https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list), with `artifact_type` set to `claude_docs`. A document’s `versions` list is empty and its `published_version_id` is `null`. To download a document’s current text, call `GET /v1/compliance/apps/code/artifacts/{artifact_id}/content?multi_file_format=zip`. It returns a ZIP archive with one Word (.docx) file for each tab that holds text. Comments, uploaded files, and edit history aren’t included. Downloading Claude Docs through the Compliance API is in beta.
 
+### Microsoft Purview sensitivity labels (MIP labels)
+
+These places in the Compliance API can return the sensitivity labels that a file had at upload:
+
+* [Get file metadata](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve), for files in chats
+* The `files` entries of [Get chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list)
+* `claude_file_uploaded`, `claude_project_file_uploaded`, and `claude_project_document_uploaded` activities in the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed)
+
+Organizations use Microsoft Purview Information Protection to classify files with [sensitivity labels](https://learn.microsoft.com/purview/sensitivity-labels) (MIP labels), such as Confidential. The Compliance API shows the sensitivity labels of Word, Excel, PowerPoint, and PDF files that members upload to a chat or project. Anthropic reads them from the file, so Microsoft Purview needs no setup.
+
+Labels are in beta for Claude Enterprise organizations, with nothing to turn on. Some organizations, such as those on a HIPAA-ready Enterprise plan or with zero data retention, don’t get them.
+
+Some content that reaches Claude only as text has no labels in these places. Examples are connector text, and Word and PowerPoint files in a project on claude.ai or a chat with code execution off.
+
+Each place can have this field:
+
+```json
+{
+  "purview_sensitivity_labels": {
+    "type": "found",
+    "labels": [
+      {
+        "label_id": "1e5447a7-0548-4856-b1af-4c253c3ad016",
+        "entra_tenant_id": "f44a5b26-9898-45b5-9cf1-e62a1a758d3c",
+        "set_at": "2026-09-30T14:02:11Z",
+        "has_protection": false
+      }
+    ]
+  }
+}
+```
+
+The `type` field says whether Anthropic read the labels:
+
+| `type` | What it means |
+| ----- | ----- |
+| `found` | `labels` lists up to 16 labels that Anthropic found. The list can be empty or incomplete. |
+| `unreadable` | Anthropic couldn’t read a label, for example from a damaged, password-protected, or older-format Office file. |
+| `not_applicable` | Anthropic doesn’t read labels from this kind of file, such as an image. |
+| `not_checked` | Anthropic didn’t read the labels, as with files over 30 MiB, or the read didn’t finish. |
+| No field, or `null` | Anthropic recorded no answer. Causes include an organization that doesn’t get labels, an upload from before labels were on, and some ways of adding a file. |
+
+Treat a `type` that isn’t in this table as `not_checked`.
+
+In file metadata and chat messages, the field is always absent or `null` for project files. A file without the field can still have a label, and the Activity Feed might show it.
+
+`label_id`, the label’s GUID, is always present. The other fields can be null or absent. Anyone who can edit the file can change or remove these values.
+
+The Compliance API returns no label names. To map GUIDs to names, [list your labels in Microsoft Purview](https://learn.microsoft.com/purview/create-sensitivity-labels).
+
+To allow or deny uploads by label, see [label checks in Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#check-labels-only).
+
 ## Retrieve projects and attachments
 
 Projects bundle related chats together with custom instructions, knowledge base content, and attached files or text documents. The Compliance API exposes project metadata, project details, and the list of attachments belonging to a project.

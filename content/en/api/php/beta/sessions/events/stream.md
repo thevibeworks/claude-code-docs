@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/events/stream
 
 # Stream Events
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/events/stream.md) of this page.
+
 `$client->beta->sessions->events->streamStream(string sessionID, ?list<BetaManagedAgentsDeltaType> eventDeltas, ?list<AnthropicBeta> betas, ?string workspaceID): BaseStream<ManagedAgentsStreamSessionEvents>`
 
 **GET** `/v1/sessions/{session_id}/events/stream`

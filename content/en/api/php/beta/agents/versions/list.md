@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/agents/versions/list
 
 # List Agent Versions
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/agents/versions/list.md) of this page.
+
 `$client->beta->agents->versions->list(string agentID, ?int limit, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<BetaManagedAgentsAgent>`
 
 **GET** `/v1/agents/{agent_id}/versions`

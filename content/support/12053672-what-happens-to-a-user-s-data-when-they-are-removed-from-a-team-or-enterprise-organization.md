@@ -46,6 +46,10 @@ Data exports don't include the new version of projects (beta) yet.
 
 Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear under **[Customize > Skills](https://claude.ai/new#settings/customize-skills)**, where they can download them.
 
+## Will a user’s artifacts still be accessible after removing them?
+
+Artifacts shared with your organization stay shared. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, they stay on Explore. An owner can remove them from Explore, stop sharing them, or delete them in **Organization settings > Artifacts**. Legacy artifacts aren’t listed there.
+
 ## What happens if a member is re-added to an organization?
 
 If a team member is removed and later added back to the same organization using the same email address, previous chats, projects, and skills will be restored. The Primary Owner can also always export the member's project data and chats (note that customer data retention settings may impact this, and data exports don’t include the new version of projects (beta) yet).

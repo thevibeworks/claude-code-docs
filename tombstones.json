@@ -1503,6 +1503,10 @@
       "since": "2026-08-25",
       "reason": "moved -> https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
     },
+    "https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it": {
+      "since": "2026-12-09",
+      "reason": "moved -> https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-how-do-i-report-it"
+    },
     "https://support.claude.com/en/articles/10366473-where-can-i-find-full-receipts-and-invoices-for-my-claude-api-and-console-payments": {
       "since": "2026-08-25",
       "reason": "HTTP 404"
@@ -1559,6 +1563,10 @@
       "since": "2026-08-25",
       "reason": "HTTP 404"
     },
+    "https://support.claude.com/en/articles/13124001-managing-your-active-sessions": {
+      "since": "2026-12-09",
+      "reason": "moved -> https://support.claude.com/en/articles/13124001-manage-your-active-sessions"
+    },
     "https://support.claude.com/en/articles/13163666-holiday-2025-usage-promotion": {
       "since": "2026-09-05",
       "reason": "HTTP 404"
@@ -1570,6 +1578,10 @@
     "https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account": {
       "since": "2026-08-25",
       "reason": "moved -> https://support.claude.com/en/articles/13371040-log-in-to-your-console-account"
+    },
+    "https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp": {
+      "since": "2026-12-09",
+      "reason": "moved -> https://support.claude.com/en/articles/13443687-switch-to-a-different-identity-provider-idp"
     },
     "https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console": {
       "since": "2026-10-19",

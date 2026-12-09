@@ -123,6 +123,8 @@ Create a Vault
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -370,6 +372,8 @@ List Vaults
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -613,6 +617,8 @@ Retrieve a Vault
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -864,6 +870,8 @@ Update a Vault
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -1104,6 +1112,8 @@ Delete a Vault
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -1310,6 +1320,8 @@ Archive a Vault
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -1781,6 +1793,8 @@ Create a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -2163,6 +2177,8 @@ List Credentials
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -2536,6 +2552,8 @@ Retrieve a Credential
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -3045,6 +3063,8 @@ Update a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -3413,6 +3433,8 @@ Delete a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -3624,6 +3646,8 @@ Archive a Credential
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -3992,6 +4016,8 @@ Validate an MCP OAuth Credential
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 

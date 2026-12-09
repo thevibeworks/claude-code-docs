@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/ruby/beta/agents/archive
 
 # Archive Agent
 
+See the [Amazon Bedrock version](/docs/en/api/ruby/beta/bedrock/agents/archive.md) of this page.
+
 `beta.agents.archive(agent_id, **kwargs) -> BetaManagedAgentsAgent`
 
 **POST** `/v1/agents/{agent_id}/archive`
@@ -114,6 +116,8 @@ Archive Agent
   - `:"analytics-usage-cost-2026-08-24"`
 
   - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 

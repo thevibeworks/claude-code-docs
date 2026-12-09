@@ -45,15 +45,15 @@ Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated
 
 ## Run the import
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/G8LW177rlshvdwBY/images/government/videos/user-02-bringing-your-chats-and-projects-over-v4.mp4?fit=max&auto=format&n=G8LW177rlshvdwBY&q=85&s=6e910cb7502932bbc23e9a0e43a5ae91" aria-label="Video walkthrough: Bringing your chats and projects over from Claude for Government Web" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/cpkOCsGvFnW6IhXr/images/government/videos/user-02-bringing-your-chats-and-projects-over-v5.mp4?fit=max&auto=format&n=cpkOCsGvFnW6IhXr&q=85&s=3641990523559ff9e451d24527b1c7a1" aria-label="Video walkthrough: Bringing your chats and projects over from Claude for Government Web" />
 
-Video: Bringing your chats and projects over from Claude for Government Web (2 min 9 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Bringing your chats and projects over from Claude for Government Web (1 min 56 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. You need an account on the web app, and it must use the same work email as your account in Claude Desktop.
+> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. Your work email in Claude Desktop must be the one you used on the web app.
 >
-> In Claude Desktop, open Settings from the account menu at the bottom of the sidebar, then Import and export, and select Import. Run it when you are ready.
+> In Claude Desktop, open Settings, then Import and export, and select Import.
 >
 > Select Sign in to Claude for Government Web, then Sign in. Claude shows a one-time code and opens a tab in your browser.
 >
@@ -65,11 +65,11 @@ Video: Bringing your chats and projects over from Claude for Government Web (2 m
 >
 > Your conversations appear in the sidebar, and your projects under Projects. Projects other people shared with you do not come over.
 >
-> Imported chats open in Chat. The first time you continue one, Claude asks whether to resume the imported session. Select Trust and resume to continue the conversation.
+> To continue an imported conversation, send a message. The first time in each one, Claude asks you to confirm. Select Trust and resume.
 >
-> A project that had instructions shows a notice. Claude won't follow imported instructions until you accept them: select Review instructions, check them, and save, or choose Use as is.
+> A project that had instructions shows a notice, and Claude won't follow them until you accept them. Select Review instructions to edit and save them, or select Use as is.
 >
-> The import only copies. You can run it again, and chats already imported are skipped. If the Import and export page says import isn't enabled, update Claude Desktop. If it still says so, ask your administrator.
+> The import only copies. If the import fails, try it again. If it keeps failing or something is missing, ask your administrator.
 
 You start the import yourself from **Settings**, whenever you are ready. If Claude Desktop's home screen shows a **Pick up where you left off in Claude for Government Web** banner, its **Start import** button takes you to the **Import & export** page in **Settings**. If you click **Skip for now** or close the banner, it can come back a few days later, until you run the import or have skipped it a few times. Claude Desktop versions earlier than 2.16120.0 hide the banner permanently after one skip.
 

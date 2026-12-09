@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/cli/beta/agents/create
 
 # Create Agent
 
+See the [Amazon Bedrock version](/docs/en/api/cli/beta/bedrock/agents/create.md) of this page.
+
 `$ ant beta:agents create`
 
 **POST** `/v1/agents`
@@ -1116,6 +1118,8 @@ Create Agent
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

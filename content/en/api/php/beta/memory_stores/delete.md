@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/delete
 
 # Delete a Memory Store
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/delete.md) of this page.
+
 `$client->beta->memoryStores->delete(string memoryStoreID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsDeletedMemoryStore`
 
 **DELETE** `/v1/memory_stores/{memory_store_id}`

@@ -386,8 +386,7 @@ To check whether this is the cause:
 
 ```
 POST https://graph.microsoft.com/v1.0/search/query
-{"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"
-(budget)"},"size":100,"sortProperties":
+{"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"(budget)"},"size":100,"sortProperties":
 [{"name":"LastModifiedTime","isDescending":true}]}]}
 ```
 
@@ -397,8 +396,7 @@ POST https://graph.microsoft.com/v1.0/search/query
 
 ```
 POST https://graph.microsoft.com/v1.0/search/query
-{"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"(budget) AND
-isDocument=true"},"size":100,"sortProperties":
+{"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"(budget) AND isDocument=true"},"size":100,"sortProperties":
 [{"name":"LastModifiedTime","isDescending":true}]}]}
 ```
 

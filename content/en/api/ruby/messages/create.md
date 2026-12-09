@@ -4532,3 +4532,19 @@ puts(message)
   }
 }
 ```
+
+## Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+message = anthropic.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(message)
+```

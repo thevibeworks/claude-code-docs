@@ -4275,6 +4275,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -8606,6 +8608,22 @@ puts(beta_message)
 }
 ```
 
+### Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+beta_message = anthropic.beta.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(beta_message)
+```
+
 ## Count tokens in a Message
 
 `beta.messages.count_tokens(**kwargs) -> BetaMessageTokensCount`
@@ -12649,6 +12667,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -12841,6 +12861,21 @@ puts(beta_message_tokens_count)
   },
   "input_tokens": 2095
 }
+```
+
+### Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(beta_message_tokens_count)
 ```
 
 ## Stream
@@ -17107,6 +17142,8 @@ Streams a message like `stream_raw` and returns a MessageStream, which accumulat
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -17362,6 +17399,22 @@ result = anthropic.beta.messages.stream(
   max_tokens: 1024,
   messages: [{content: "Hello, world", role: :user}],
   model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+### Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+result = anthropic.beta.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
 )
 
 puts(result)
@@ -97821,6 +97874,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -98165,6 +98220,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -98494,6 +98551,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -98820,6 +98879,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -99139,6 +99200,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -99359,6 +99422,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `:"analytics-usage-cost-2026-08-24"`
 
   - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 

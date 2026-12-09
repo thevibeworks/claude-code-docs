@@ -42,6 +42,8 @@ If you’re on a Team or Enterprise plan, you can export your own chats by follo
 
 Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
 
+Your export also includes your Claude profile, a list of the artifacts you added or asked to add to your profile or Explore, and your hearts. Each heart shows when you gave it, plus the artifact's link if it's still public.
+
 The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
 
 To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)**.

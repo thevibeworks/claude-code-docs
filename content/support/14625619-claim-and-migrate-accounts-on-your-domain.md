@@ -30,7 +30,7 @@ These prerequisites exist to prevent people from being locked out of Claude duri
 
 ### Review accounts on your domain
 
-After verifying your domain, you can view all existing personal accounts (Free, Pro, Max, and Ultra) on that domain that aren’t already in your organization. For each account, you’ll see the email address, plan type, account creation date, and last active date. You can also export this list as a CSV.
+After verifying your domain, you can view all existing personal accounts (Free, Pro, Max, and Ultra) on that domain that aren’t already in your organization. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**, then click Domain memberships in the Domains section to see a count of accounts by plan type. To see each account's email address and plan type, download the CSV or JSON file.
 
 Use this view to understand the scope of migration before initiating a claim. Check which accounts are in your identity provider (IdP) and which aren’t—people not in the IdP won’t be able to sign in after migration unless you add them.
 
@@ -46,7 +46,7 @@ When you enable domain capture, you’ll walk through a flow that shows you the 
 
 - A preview of all accounts that will be affected (with CSV export)
 
-- Which accounts are in your IdP and which aren’t
+- A warning that people who aren't in your IdP will be locked out. It doesn't list who they are, so check your IdP first.
 
 - Warnings about any potential issues
 

@@ -19,7 +19,7 @@ The Sheets and Whiteboards templates are in beta on Pro, Max, Ultra, Team, and E
 | Connect your apps to an artifact              |          | ✅       | ✅       | ✅         | ✅        | ✅              |
 | Store data in an artifact                     |          | ✅       | ✅       | ✅         | ✅        | ✅              |
 
-**Important:** Artifacts require **Cloud code execution and file creation** (called **Create and edit files** in the updated Settings layout) to be turned on in **Settings > Capabilities** (Free, Pro, Max, Ultra) or **Organization settings > Capabilities** (Team, Enterprise).
+**Important:** Claude needs **Cloud code execution and file creation** (called **Create and edit files** in the updated Settings layout) only to create or edit artifacts in chat. Turn it on in **Settings > Capabilities** (Free, Pro, Max, Ultra) or **Organization settings > Capabilities** (Team, Enterprise). Without it, you can still turn on artifacts, move projects from the standalone version of Claude Design, and open those projects.
 
 ---
 
@@ -74,6 +74,14 @@ Designs and decks can use a design system, so new work picks up your colors, fon
 Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
 
 On Pro, Max, and Ultra plans, this includes interactive animations (beta) that Claude shows in your chats. Learn more about **[interactive animations](https://support.claude.com/en/articles/18938497)**.
+
+## Find artifacts others made
+
+Explore (beta) is a page of artifacts people made with Claude that you can open, use, and make your own. It's on the web and Claude Desktop, and some regions get only part of it, or none. Anyone can browse the public collection on the web, signed in or out. On Team and Enterprise plans, users can also find artifacts shared within their organization if Explore is turned on. Learn more about **[using Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
+
+## Artifacts made by people outside Anthropic
+
+Some public artifacts, like apps and games, show a notice because they run code controlled by their creator, not Anthropic. This content is user-generated and unverified, and Anthropic is not responsible for it. The creator or other users may see what you submit, so don't use artifacts you don't trust. You should report artifacts that are suspicious or may violate laws or our policies.
 
 ## Work with artifacts
 

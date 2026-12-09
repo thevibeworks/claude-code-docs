@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/sessions/events
 
 # Events
 
+See the [Amazon Bedrock version](/docs/en/api/csharp/beta/bedrock/sessions/events.md) of this page.
+
 ## List Events
 
 `EventListPage Beta.Sessions.Events.List(parameters, cancellationToken = default)`
@@ -240,6 +242,8 @@ List Events
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -3977,6 +3981,8 @@ Send Events
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -4643,6 +4649,8 @@ Stream Events
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 

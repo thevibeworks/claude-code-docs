@@ -52,7 +52,7 @@ For Team and Enterprise plans, there's a separate organization-wide toggle in **
 
 - **Team plans:** on by default. An owner can turn it off any time from the "Run Cowork in the cloud" toggle.
 
-- **Enterprise plans:** off by default. An owner turns on "Run Cowork in the cloud," then grants the Cowork in the cloud capability to a group with custom roles. See **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. With the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode), Cowork in the cloud isn't available, and no setting turns it on.
+- **Enterprise plans:** off by default. When an owner turns on "Cowork in the cloud," it's on for every member with the User, Admin, Owner, or Primary Owner role. Members whose role is set to "Custom" get it only if one of their custom roles includes the Cowork in the cloud capability. See **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. With the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode), Cowork in the cloud isn't available, and no setting turns it on.
 
 ### Enable or disable the built-in browser
 
@@ -90,7 +90,7 @@ When the setting is off:
 
 - The "Allow for all tasks" option appears grayed out in Cowork's approval dialog, even when your organization-wide tool policies allow these tools.
 
-- Previously saved always-allow preferences for write tools aren't honored. Members approve these tools per task until the setting is turned on.
+- Previously saved always-allow preferences for write tools aren't honored. Members approve these tools per task until the setting is turned on. This setting doesn't apply to scheduled tasks. A scheduled run still uses a saved always-allow preference, and its approval dialog can still offer "Allow for all scheduled runs."
 
 Read-only tools are exempt only when the connector annotates them as read-only. Most custom connectors don't annotate their tools, so every tool on those connectors is gated.
 

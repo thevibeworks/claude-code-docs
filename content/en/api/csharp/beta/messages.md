@@ -3915,6 +3915,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -8273,6 +8275,31 @@ Console.WriteLine(betaMessage);
 }
 ```
 
+### Example (Amazon Bedrock)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+
+using Anthropic.Bedrock;
+
+var client = new AnthropicBedrockMantleClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages =
+    [
+        new BetaUserMessageParam("Hello, world")
+    ],
+    Model = "anthropic.claude-opus-5-5",
+};
+
+var betaMessage = await client.Beta.Messages.Create(parameters);
+
+Console.WriteLine(betaMessage);
+```
+
 ## Count tokens in a Message
 
 `BetaMessageTokensCount Beta.Messages.CountTokens(parameters, cancellationToken = default)`
@@ -12042,6 +12069,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -12240,6 +12269,30 @@ Console.WriteLine(betaMessageTokensCount);
   },
   "input_tokens": 2095
 }
+```
+
+### Example (Amazon Bedrock)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+
+using Anthropic.Bedrock;
+
+var client = new AnthropicBedrockMantleClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages =
+    [
+        new BetaUserMessageParam("Hello, world")
+    ],
+    Model = "anthropic.claude-opus-5-5",
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
 ```
 
 ## Domain types
@@ -92381,6 +92434,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -92916,6 +92971,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -93246,6 +93303,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -93575,6 +93634,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -93895,6 +93956,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -94116,6 +94179,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 

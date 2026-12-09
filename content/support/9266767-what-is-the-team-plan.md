@@ -16,7 +16,7 @@ Users with Standard seats on the Team plan can access the following:
 
 - **Advanced identity and access management:**
 
-  - **Single-Sign-On (SSO) and Domain Capture:** Enhance authentication security and user experience.
+  - **Single-Sign-On (SSO) and Domain Verification:** Enhance authentication security and user experience.
 
   - **Just-in-Time Provisioning (JIT):** Streamline user authentication and manage access across your organization.
 
@@ -48,7 +48,7 @@ Users with Standard seats on the Team plan can access the following:
 
   - Access to projects, knowledge bases, and collaboration features.
 
-  - 200k context window. Room to process long documents, discuss complex topics, and maintain multi-step conversations.
+  - Up to a 1M-token context window, **[depending on the model](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans)**. Room to process long documents, discuss complex topics, and maintain multi-step conversations.
 
   - Priority access during high-traffic periods, early access to new features, more usage, and more.
 

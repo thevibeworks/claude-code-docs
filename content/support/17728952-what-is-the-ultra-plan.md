@@ -18,6 +18,8 @@ This article is about paid Ultra plans for individual consumers. If you're part 
 
 - **Monthly API credits:** Ultra plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
+- **Claude profile (beta):** Choose a username and add artifacts you've made to your profile. Profiles can't be public in the EU or UK. Learn more about **[creating a Claude profile and choosing a username](https://support.claude.com/en/articles/18519800)**.
+
 ## What changed from Max 20x?
 
 The Max 20x plan is now called the Ultra plan. Existing Max 20x subscribers move to Ultra automatically, with no price change.

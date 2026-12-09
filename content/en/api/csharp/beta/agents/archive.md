@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/agents/archive
 
 # Archive Agent
 
+See the [Amazon Bedrock version](/docs/en/api/csharp/beta/bedrock/agents/archive.md) of this page.
+
 `BetaManagedAgentsAgent Beta.Agents.Archive(parameters, cancellationToken = default)`
 
 **POST** `/v1/agents/{agent_id}/archive`
@@ -114,6 +116,8 @@ Archive Agent
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 

@@ -39,8 +39,11 @@ This table below lists the beta and research preview features currently availabl
 | **[Claude Motion](https://support.claude.com/en/articles/17454997)**                                                                                             | Artifacts         | Beta       |
 | **[Claude Sheets](https://support.claude.com/en/articles/18324300)**                                                                                             | Artifacts         | Beta       |
 | **[Claude Whiteboards](https://support.claude.com/en/articles/18324319)**                                                                                        | Artifacts         | Beta       |
+| **[Explore](https://support.claude.com/en/articles/18944521)**                                                                                                   | Artifacts         | Beta       |
+| **[Claude profiles](https://support.claude.com/en/articles/18519800)**                                                                                           | Artifacts         | Beta       |
 | **[Install artifacts as apps](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)**                                                   | Artifacts         | Beta       |
-| **[Enterprise security center](https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center)**           | Enterprise admin  | Beta       |
+| **[File upload checks in inference hooks](https://support.claude.com/en/articles/16059458)**                                                                     | Enterprise admin  | Beta       |
+| **[Sensitivity labels in the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#sensitivity-labels)**                     | Enterprise admin  | Beta       |
 | **[Sign members out through the Admin API](https://platform.claude.com/docs/en/manage-claude/user-management#sign-a-member-out-everywhere)**                     | Enterprise admin  | Beta       |
 | **[Self-serve IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist)**                                                                    | Enterprise admin  | Beta       |
 | **[Claude Desktop settings in Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)** | Enterprise admin  | Beta       |

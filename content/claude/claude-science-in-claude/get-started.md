@@ -46,7 +46,7 @@ Setup usually turns on the settings that the plugins use, unless you turn them o
 
 Send a message in an open chat, or start a new chat. If lookups don't work yet, wait a few minutes and start a new chat.
 
-To add or manage plugins later, go to [claude.ai/science](https://claude.ai/science).
+After you add the plugins, you can also use Claude Science in chats on your phone. To add or manage plugins later, go to [claude.ai/science](https://claude.ai/science) on a computer.
 
 ## Run your first analysis
 

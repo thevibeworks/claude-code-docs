@@ -31,6 +31,21 @@ const messageTokensCount = await client.messages.countTokens({
 console.log(messageTokensCount.input_tokens);
 ```
 
+## Example request (Amazon Bedrock)
+
+```ts
+import { AnthropicBedrockMantle } from "@anthropic-ai/bedrock-sdk";
+
+const client = new AnthropicBedrockMantle();
+
+const messageTokensCount = await client.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "anthropic.claude-opus-5-5"
+});
+
+console.log(messageTokensCount.input_tokens);
+```
+
 ## Example response (200)
 
 ```json

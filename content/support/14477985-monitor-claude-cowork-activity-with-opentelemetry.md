@@ -60,7 +60,7 @@ You can route events to multiple destinations at once by configuring your collec
 
 To configure Cowork to export events to your collector:
 
-1. Go to **Organization settings > Cowork**.
+1. Go to **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** and find **Monitoring**.
 
 2. Enter your **OTLP endpoint** (your OpenTelemetry collector URL).
 

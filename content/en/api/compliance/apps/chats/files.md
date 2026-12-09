@@ -61,6 +61,64 @@ download the bytes.
 
   MIME type of the file's preferred downloadable variant (e.g. 'application/pdf'). May be null for files with no downloadable content (e.g. code-interpreter outputs).
 
+- `purview_sensitivity_labels: Found or NotApplicable or Unreadable or NotChecked or null`
+
+  The Microsoft Purview sensitivity labels that the file had when it was uploaded. Null when no answer is available, for example because Anthropic had not enabled this field for the organization when the file was uploaded, and always for a project file. Only `found` with an empty `labels` means that the file had no label. `found` alone does not mean that the file had one, so a rule that looks for labeled files must test the entries of `labels` and not only `type`. Treat a `type` that you do not recognize as an answer that is not known. The values come from unsigned text inside the file, so they are a signal to alert on and not proof of how the file is classified.
+
+  - `Found object`
+
+    The file's labels were read. If `labels` is empty, every place where a file of this type can store a label was read, and the file has no label other than ones marked disabled or removed.
+
+    - `type: optional "found"`
+
+      default: found
+
+    - `labels: optional array of object`
+
+      The labels that the file applies, in no particular order: at most 16, and no two with the same `label_id` and `entra_tenant_id`. If there is at least one, others may exist, because part of the file could not be read, the file names more than 16, or an ID in it is not a GUID.
+
+      - `label_id: string`
+
+        ID of the label in Microsoft Purview, a lowercase GUID.
+
+      - `entra_tenant_id: optional string or null`
+
+        Directory (tenant) ID of the Microsoft Entra tenant that the label belongs to, a lowercase GUID. Null or absent when the file does not name exactly one tenant for the label, or names something that is not a GUID.
+
+      - `has_protection: optional boolean or null`
+
+        Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+      - `set_at: optional string or null`
+
+        When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
+
+        format: date-time
+
+  - `NotApplicable object`
+
+    Labels are not read from files of this type, whether or not such a file could hold one.
+
+    - `type: optional "not_applicable"`
+
+      default: not_applicable
+
+  - `Unreadable object`
+
+    No label could be read because of the file itself, for example because it is damaged or in an older Office format such as .doc.
+
+    - `type: optional "unreadable"`
+
+      default: unreadable
+
+  - `NotChecked object`
+
+    The read was not made or not completed for a reason that has nothing to do with the file's content, such as a timeout.
+
+    - `type: optional "not_checked"`
+
+      default: not_checked
+
 - `size_bytes: number or null`
 
   Size in bytes of the file's preferred downloadable variant, if known
@@ -220,6 +278,64 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/files/$CLAUDE_FILE_ID/co
   - `mime_type: string or null`
 
     MIME type of the file's preferred downloadable variant (e.g. 'application/pdf'). May be null for files with no downloadable content (e.g. code-interpreter outputs).
+
+  - `purview_sensitivity_labels: Found or NotApplicable or Unreadable or NotChecked or null`
+
+    The Microsoft Purview sensitivity labels that the file had when it was uploaded. Null when no answer is available, for example because Anthropic had not enabled this field for the organization when the file was uploaded, and always for a project file. Only `found` with an empty `labels` means that the file had no label. `found` alone does not mean that the file had one, so a rule that looks for labeled files must test the entries of `labels` and not only `type`. Treat a `type` that you do not recognize as an answer that is not known. The values come from unsigned text inside the file, so they are a signal to alert on and not proof of how the file is classified.
+
+    - `Found object`
+
+      The file's labels were read. If `labels` is empty, every place where a file of this type can store a label was read, and the file has no label other than ones marked disabled or removed.
+
+      - `type: optional "found"`
+
+        default: found
+
+      - `labels: optional array of object`
+
+        The labels that the file applies, in no particular order: at most 16, and no two with the same `label_id` and `entra_tenant_id`. If there is at least one, others may exist, because part of the file could not be read, the file names more than 16, or an ID in it is not a GUID.
+
+        - `label_id: string`
+
+          ID of the label in Microsoft Purview, a lowercase GUID.
+
+        - `entra_tenant_id: optional string or null`
+
+          Directory (tenant) ID of the Microsoft Entra tenant that the label belongs to, a lowercase GUID. Null or absent when the file does not name exactly one tenant for the label, or names something that is not a GUID.
+
+        - `has_protection: optional boolean or null`
+
+          Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+        - `set_at: optional string or null`
+
+          When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
+
+          format: date-time
+
+    - `NotApplicable object`
+
+      Labels are not read from files of this type, whether or not such a file could hold one.
+
+      - `type: optional "not_applicable"`
+
+        default: not_applicable
+
+    - `Unreadable object`
+
+      No label could be read because of the file itself, for example because it is damaged or in an older Office format such as .doc.
+
+      - `type: optional "unreadable"`
+
+        default: unreadable
+
+    - `NotChecked object`
+
+      The read was not made or not completed for a reason that has nothing to do with the file's content, such as a timeout.
+
+      - `type: optional "not_checked"`
+
+        default: not_checked
 
   - `size_bytes: number or null`
 

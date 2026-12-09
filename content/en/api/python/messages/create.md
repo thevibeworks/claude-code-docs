@@ -4670,3 +4670,22 @@ print(message.id)
   }
 }
 ```
+
+## Example (Amazon Bedrock)
+
+```python
+from anthropic import AnthropicBedrockMantle
+
+client = AnthropicBedrockMantle()
+message = client.messages.create(
+    max_tokens=1024,
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="anthropic.claude-opus-5-5",
+)
+print(message.id)
+```

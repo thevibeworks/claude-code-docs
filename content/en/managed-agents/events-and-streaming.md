@@ -1766,7 +1766,7 @@ If the agent’s primary model does not support mid-conversation system injectio
 
 ### System messages while a tool call is pending
 
-While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. Sent on its own or with a `user.message`, it is rejected until the pending tool events are resolved.
+While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. If you send it on its own or with a `user.message`, the API rejects it until you resolve the pending tool events.
 
 ## Next steps
 

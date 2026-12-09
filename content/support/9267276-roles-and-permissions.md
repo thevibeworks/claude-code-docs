@@ -46,6 +46,9 @@ To learn more, refer to the following articles:
 | Enable public projects                     |      |       | ✅     | ✅             |
 | Enable project sharing                     |      |       | ✅     | ✅             |
 | Turn on the new version of projects (beta) |      |       | ✅     | ✅             |
+| Turn Explore (beta) on or off              |      |       | ✅     | ✅             |
+| Feature or remove artifacts on Explore     |      | ✅     | ✅     | ✅             |
+| View Explore usage                         |      |       | ✅     | ✅             |
 
 ## Membership management
 

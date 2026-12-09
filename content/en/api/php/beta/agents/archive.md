@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/agents/archive
 
 # Archive Agent
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/agents/archive.md) of this page.
+
 `$client->beta->agents->archive(string agentID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsAgent`
 
 **POST** `/v1/agents/{agent_id}/archive`

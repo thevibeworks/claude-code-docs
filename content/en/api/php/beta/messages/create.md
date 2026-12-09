@@ -889,3 +889,7 @@ var_dump($betaMessage);
   ]
 }
 ```
+
+## Example (Amazon Bedrock)
+
+There's no PHP example for this platform. This method's HTTP page has a cURL one.

@@ -34,6 +34,8 @@ If you want a copy, you can get one in two ways:
 
 Note that exported data can’t be imported into your organization’s workspace, and it’s for your personal records only. Neither copy includes the files in your artifacts or the original files you uploaded.
 
+Whichever option you pick, you keep your Claude username, and a public profile stays public. The artifacts on your profile come off it. If you won't have a seat in the organization, you may not be able to sign in to change your profile, so make it private first or contact Support.
+
 ## What happens if you don’t choose
 
 **If you don’t make a choice before the deadline, your personal account closes and will be deleted, along with its data**, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).** You’ll get an email with a link to download your data. The download doesn’t include your artifacts or the original files you uploaded.

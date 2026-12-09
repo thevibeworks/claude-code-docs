@@ -4304,6 +4304,36 @@ public final class Main {
 }
 ```
 
+### Example (Amazon Bedrock)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.bedrock.backends.BedrockMantleBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.messages.Message;
+import com.anthropic.models.messages.MessageCreateParams;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(BedrockMantleBackend.fromEnv())
+            .build();
+
+        MessageCreateParams params = MessageCreateParams.builder()
+            .maxTokens(1024L)
+            .addUserMessage("Hello, world")
+            .model(Model.of("anthropic.claude-opus-5-5"))
+            .build();
+        Message message = client.messages().create(params);
+    }
+}
+```
+
 ## Count tokens in a Message
 
 `MessageTokensCount messages().countTokens(params, requestOptions = RequestOptions.none())`
@@ -7207,6 +7237,35 @@ public final class Main {
 ```json
 {
   "input_tokens": 2095
+}
+```
+
+### Example (Amazon Bedrock)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.bedrock.backends.BedrockMantleBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.MessageTokensCount;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(BedrockMantleBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.of("anthropic.claude-opus-5-5"))
+            .build();
+        MessageTokensCount messageTokensCount = client.messages().countTokens(params);
+    }
 }
 ```
 

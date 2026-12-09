@@ -3068,3 +3068,7 @@ ant messages count-tokens \
   "input_tokens": 2095
 }
 ```
+
+## Example (Amazon Bedrock)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.

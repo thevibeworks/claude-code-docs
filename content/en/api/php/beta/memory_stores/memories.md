@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/memories
 
 # Memories
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/memories.md) of this page.
+
 ## Create a Memory
 
 `$client->beta->memoryStores->memories->create(string memoryStoreID, ?string content, string path, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsMemory`

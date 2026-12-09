@@ -161,7 +161,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.18.0")
+  implementation("com.anthropic:anthropic-java:3.19.0")
   ```
 
   ```java Java
@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
-  * December 8, 2026: [Centralized Management](https://platform.claude.com/docs/en/release-notes/overview#centralized-management) — Centralized Management is out of beta.
-  * December 8, 2026: [Compliance API sign-in and security setting activities for each organization](https://platform.claude.com/docs/en/release-notes/overview#compliance-organization-activity-copies) — Compliance API keys restricted to one organization can read more of the Activity Feed.
-  * December 8, 2026: [Workload authorization grants in Claude Managed Agents](https://platform.claude.com/docs/en/release-notes/overview#managed-agents-workload-authorization-grants) — We’ve launched workload authorization grants in beta for Claude Managed Agents on the Claude API, as part of agent identity.
-  * December 4, 2026: [File checks for Inference hooks](https://platform.claude.com/docs/en/release-notes/overview#inference-hooks-file-checks) — File checks for Inference hooks are in beta for Claude Enterprise organizations.
-  * December 3, 2026: [Terraform provider](https://platform.claude.com/docs/en/release-notes/overview#terraform-provider) — We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.
+  * December 9, 2026: [Admin API IP allowlist](https://platform.claude.com/docs/en/release-notes/overview#admin-api-ip-allowlist) — You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
+  * December 9, 2026: [Connectors and connector requests for Compliance Access Keys](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-connector-requests) — A Compliance Access Key with the read:compliance\_org\_data scope can now read your organization’s connectors and connector requests through the Admin API’s Connectors API.
+  * December 9, 2026: [Sensitivity labels in the Compliance API](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-sensitivity-labels) — The Compliance API Activity Feed now shows the Microsoft Purview sensitivity labels (MIP labels) of files that members upload to a chat or project.
+  * December 9, 2026: [Security posture out of beta](https://platform.claude.com/docs/en/release-notes/overview#security-posture-out-of-beta) — Security posture is out of beta for Claude Enterprise organizations.
+  * December 9, 2026: [Pausing agents in self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/release-notes/overview#self-hosted-pause-an-agent) — You can now pause an agent in self-hosted Claude Managed Agents.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

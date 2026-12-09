@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/go/beta/agents/list
 
 # List Agents
 
+See the [Amazon Bedrock version](/docs/en/api/go/beta/bedrock/agents/list.md) of this page.
+
 `client.Beta.Agents.List(ctx, params) (*PageCursor[BetaManagedAgentsAgent], error)`
 
 **GET** `/v1/agents`
@@ -136,6 +138,8 @@ List Agents
     - `const AnthropicBetaAnalyticsUsageCost2026_08_24 AnthropicBeta = "analytics-usage-cost-2026-08-24"`
 
     - `const AnthropicBetaExperimentalClaudeTag2026_10_21 AnthropicBeta = "experimental-claude-tag-2026-10-21"`
+
+    - `const AnthropicBetaAdminIPAllowlist2026_10_22 AnthropicBeta = "admin-ip-allowlist-2026-10-22"`
 
     - `const AnthropicBetaCEClaudeCodeManagedSettings2026_10_06 AnthropicBeta = "ce-claude-code-managed-settings-2026-10-06"`
 

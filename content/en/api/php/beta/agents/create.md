@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/agents/create
 
 # Create Agent
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/agents/create.md) of this page.
+
 `$client->beta->agents->create(Model model, string name, ?string description, ?BetaManagedAgentsExecutionIdentityParams executionIdentity, ?list<BetaManagedAgentsURLMCPServerParams> mcpServers, ?array<string,string> metadata, ?BetaManagedAgentsMultiagentParams multiagent, ?list<BetaManagedAgentsSkillParams> skills, ?string system, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsAgent`
 
 **POST** `/v1/agents`

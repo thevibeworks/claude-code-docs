@@ -11,3 +11,7 @@ In accordance with our obligations under Article 24(2) of the DSA, Anthropic pub
 Anthropic has calculated its average monthly active recipients in the EU for the six-month period ending 31 October 2026, and has concluded that it falls well below the 45 million threshold set out in Article 33(1) of the DSA.
 ​
 Anthropic will continue to monitor the number of average monthly active recipients of its services in the EU and will publish updated information at least every 6 months.
+
+## EU General-Purpose AI Code of Practice
+
+Under the Copyright Chapter of the EU General-Purpose AI Code of Practice, rightsholders and their authorised representatives can submit a complaint regarding Anthropic’s compliance with its commitments under that chapter. To do so, use our **[Code of Practice form](https://claude.com/form/anthropic-eu-code-of-practice)**. This route is for complaints about our copyright policy and practices under the Code of Practice — to report specific allegedly infringing content, use our **[content reporting form](https://claude.com/form/anthropic-content-reporting)**.

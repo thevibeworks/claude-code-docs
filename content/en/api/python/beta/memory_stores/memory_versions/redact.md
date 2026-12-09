@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/python/beta/memory_stores/memory_ve
 
 # Redact a Memory Version
 
+See the [Amazon Bedrock version](/docs/en/api/python/beta/bedrock/memory_stores/memory_versions/redact.md) of this page.
+
 `beta.memory_stores.memory_versions.redact(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
 
 **POST** `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
@@ -118,6 +120,8 @@ Redact a Memory Version
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
