@@ -10,7 +10,7 @@ The number of messages you can send will vary based on your Claude plan. For mor
 
 - **[Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan#h_cfd2904008)**
 
-- **[Ultra plan](https://support.claude.com/en/articles/17154008)**
+- **[Ultra plan](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)**
 
 - **[Team plan](https://support.claude.com/en/articles/9266767-what-is-the-team-plan#h_b59203dff2)**
 

@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/typescript/beta/sessions/update
 
 # Update Session
 
+See the [Amazon Bedrock version](/docs/en/api/typescript/beta/bedrock/sessions/update.md) of this page.
+
 - Signature: `client.beta.sessions.update(sessionID: string, params: SessionUpdateParams, options?: RequestOptions): BetaManagedAgentsSession`
 - Endpoint: `POST /v1/sessions/{session_id}`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
@@ -281,6 +283,7 @@ type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"

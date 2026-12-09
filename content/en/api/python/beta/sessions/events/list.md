@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/python/beta/sessions/events/list
 
 # List Events
 
+See the [Amazon Bedrock version](/docs/en/api/python/beta/bedrock/sessions/events/list.md) of this page.
+
 `beta.sessions.events.list(session_id, **kwargs) -> SyncPageCursor[BetaManagedAgentsSessionEvent]`
 
 **GET** `/v1/sessions/{session_id}/events`
@@ -238,6 +240,8 @@ List Events
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

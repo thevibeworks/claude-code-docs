@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/memory_stores/memories/
 
 # List Memories
 
+See the [Amazon Bedrock version](/docs/en/api/csharp/beta/bedrock/memory_stores/memories/list.md) of this page.
+
 `MemoryListPage Beta.MemoryStores.Memories.List(parameters, cancellationToken = default)`
 
 **GET** `/v1/memory_stores/{memory_store_id}/memories`
@@ -146,6 +148,8 @@ List Memories
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 

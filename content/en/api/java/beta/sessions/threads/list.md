@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/java/beta/sessions/threads/list
 
 # List Session Threads
 
+See the [Amazon Bedrock version](/docs/en/api/java/beta/bedrock/sessions/threads/list.md) of this page.
+
 `ThreadListPage beta().sessions().threads().list(params = ThreadListParams.none(), requestOptions = RequestOptions.none())`
 
 **GET** `/v1/sessions/{session_id}/threads`
@@ -136,6 +138,8 @@ List Session Threads
     - `ANALYTICS_USAGE_COST_2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `EXPERIMENTAL_CLAUDE_TAG_2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `ADMIN_IP_ALLOWLIST_2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 

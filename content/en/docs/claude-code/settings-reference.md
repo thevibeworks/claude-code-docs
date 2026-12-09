@@ -3650,6 +3650,15 @@ When you set it to `true`, Claude Code changes which hooks and hook-like command
 
 The [`/goal`](https://code.claude.com/docs/en/goal) command can't run while this key is set, because it depends on hooks.
 
+#### Make force-enabled plugin hooks harder to edit
+
+If your managed settings force-enable a plugin, developers can edit its hooks when Claude Code runs it from [a copy in their `~/.claude/plugins` directory](https://code.claude.com/docs/en/plugins/loading#in-place-and-copied-plugins). Plugins from a remote marketplace run from that copy. To make a hook harder to edit, choose one of these setups:
+
+* **Move the hook to the managed settings where you set `allowManagedHooksOnly`**: it's then as hard to edit as those settings, which a developer with admin rights on the machine [can still change](https://code.claude.com/docs/en/managed-settings.md#what-a-developer-can-change). If the hook runs a script, put the script on each machine in a directory that only an administrator can write to, parent directories included.
+* **Keep the hook in a plugin**: on each machine, deploy the plugin's marketplace to a directory that only an administrator can write to, parent directories included. [Declare that directory](https://code.claude.com/docs/en/plugins/mods/admin.md#install-your-organizations-mods) by absolute path in the managed [`extraKnownMarketplaces`](#extraknownmarketplaces) setting, and list the plugin in the marketplace by relative path so that Claude Code runs it from there.
+
+If you keep the hook in a plugin that needs [Node.js packages](https://code.claude.com/docs/en/plugins/loading.md#when-the-dependency-install-runs), install them yourself in the plugin's folder inside the marketplace directory. If you also restrict marketplaces with [`strictKnownMarketplaces`](#strictknownmarketplaces), add the marketplace directory to that list, or Claude Code refuses to register the marketplace.
+
 ### `disableAllHooks`
 
 Turn off [hooks](https://code.claude.com/docs/en/hooks.md#disable-or-remove-hooks), any custom [status line](https://code.claude.com/docs/en/statusline.md), and any custom [file suggestion](#filesuggestion) command. Use it to turn all of these off temporarily without deleting them from your settings.

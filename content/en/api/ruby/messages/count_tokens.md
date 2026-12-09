@@ -3087,3 +3087,18 @@ puts(message_tokens_count)
   "input_tokens": 2095
 }
 ```
+
+## Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+message_tokens_count = anthropic.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(message_tokens_count)
+```

@@ -737,7 +737,10 @@ Claude Code [passes hook input as JSON](https://code.claude.com/docs/en/hooks.md
 # ./scripts/validate-readonly-query.sh
 
 INPUT=$(cat)
-COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
+
+# Exit 2 if jq can't read the input.
+# A missing command becomes an empty string, so the script doesn't block the call.
+COMMAND=$(echo "$INPUT" | jq -er '.tool_input.command // ""') || { echo "Blocked: can't read hook input" >&2; exit 2; }
 
 # Block SQL write operations (case-insensitive)
 if echo "$COMMAND" | grep -iE '\b(INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|TRUNCATE)\b' > /dev/null; then
@@ -1478,7 +1481,9 @@ Create the validation script anywhere in your project. The path must match the `
 INPUT=$(cat)
 
 # Extract the command field from tool_input using jq
-COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
+# Exit 2 if jq can't read the input.
+# A missing command becomes an empty string, so the script doesn't block the call.
+COMMAND=$(echo "$INPUT" | jq -er '.tool_input.command // ""') || { echo "Blocked: can't read hook input" >&2; exit 2; }
 
 if [ -z "$COMMAND" ]; then
   exit 0

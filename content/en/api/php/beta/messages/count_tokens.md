@@ -425,3 +425,7 @@ var_dump($betaMessageTokensCount);
   "input_tokens": 2095
 }
 ```
+
+## Example (Amazon Bedrock)
+
+There's no PHP example for this platform. This method's HTTP page has a cURL one.

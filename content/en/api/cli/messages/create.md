@@ -4511,3 +4511,7 @@ ant messages create \
   }
 }
 ```
+
+## Example (Amazon Bedrock)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.

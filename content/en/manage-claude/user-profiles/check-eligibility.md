@@ -12,7 +12,8 @@ First, check your end customers against Anthropic’s criteria. One way to check
 
 You need the following:
 
-* **Accepted terms:** You get the list only after you accept the terms that cover your end customers’ traffic. Terms that you accepted earlier might not count. Look for the current terms in the [Verification Portal](https://portal.anthropic.com). If you don’t see them there, ask your account team.
+* **Accepted terms:** You get the list only after you accept the terms that cover your end customers’ traffic. Terms that you accepted earlier might not count. Look for **Platform Zero Data Retention terms** in the [Verification Portal](https://portal.anthropic.com). If you don’t see them there, ask your account team. If you signed ZDR terms outside the portal, ask your account team first, because you might have nothing new to accept. Before you accept, read [Separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
+* **An admin who can accept the terms:** This person must be an admin of every organization that your company has linked in the portal. Organizations on Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS don’t count.
 * **A list of your end customers:** Include the legal name and primary domain of each company.
 * **To mark end customers, a user profile for each one:** See [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
 * **Credentials:** On your own machine, use [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication). For a workload, use a [workload identity federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#set-up-federation) with the `workspace:developer` scope. The credential needs the [developer role or higher](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs).
@@ -21,9 +22,9 @@ You need the following:
 
 This section is for platforms whose eligibility criteria Anthropic has already approved in writing. If you don’t have approved criteria, use the list: see [Get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list).
 
-Apply your criteria to each end customer. Record the criteria, the date, and the result. When you [mark these end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), use the `policy` value. For end customers who don’t meet the criteria, [get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list) and check it too.
+Apply your criteria to each end customer. Record the criteria, the date, and the result. When you [mark these end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), set the type to `policy`. For end customers who don’t meet the criteria, [get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list) and check it too.
 
-End customers on the list are eligible. Treat end customers as not eligible if they don’t meet criteria that Anthropic approved in writing and aren’t on the list.
+End customers on the list are eligible if they have a direct agreement with you. Don’t start serving any others with ZDR unless they meet criteria that Anthropic approved in writing.
 
 ## Get the list
 
@@ -39,7 +40,7 @@ Download the list once for each version, not once for each end customer.
 
 Both requests need the `platform-efs-attestation-2026-11-05` beta, which you also send when you mark an end customer. For these two requests, the SDK and the CLI send it for you.
 
-First, find the newest version. In `policy`, send `efs_edc_20261119`, the name of the Anthropic policy that the list belongs to. You use the same name when you mark an end customer:
+First, [find the newest version](https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/list). In `policy`, send `efs_edc_20261119`, the name of the Anthropic policy that the list belongs to. You use the same name when you mark an end customer:
 
 <CodeGroup>
   <CodeGroupItem>
@@ -184,7 +185,7 @@ The response holds the newest version:
 
 If this request returns a 404 error, check that you accepted the terms. Also check that the credential belongs to the organization that serves your end customers. Access can take a few minutes. If the error continues, or if the `data` list is empty, ask your account team.
 
-Then, download that version’s file with the `id` from the response:
+Then, [download that version’s file](https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/download) with the `id` from the response:
 
 <CodeGroup>
   ```bash cURL
@@ -305,7 +306,7 @@ Compare the domain and legal name of each end customer with the list on your own
 | Result | Eligibility |
 | ----- | ----- |
 | The domain matches. | Eligible if the legal name on the list is the company that has the agreement with you. Otherwise, not eligible through the list. |
-| Only the legal name matches. | Eligible after you verify that it’s the same company. |
+| Only the legal name matches. | Eligible after you verify that it’s the company that has the agreement with you. |
 | Nothing matches. | Not eligible through the list. |
 
 Follow these rules when you match end customers:
@@ -316,13 +317,13 @@ Follow these rules when you match end customers:
 
 A match alone doesn’t turn on ZDR. To offer ZDR to an end customer, you also [mark them as eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer) and [separate their traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic). End customers don’t have to do anything.
 
-For end customers who don’t match, [apply any criteria that Anthropic approved in writing](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#if-you-check-without-the-list). Anthropic can remove companies from the list, so also see [When there’s a new version](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version).
+For end customers who don’t match, [apply any criteria that Anthropic approved in writing](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#if-you-check-without-the-list). Anthropic can add companies to the list, so also see [When there’s a new version](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version).
 
 ## Separate eligible traffic
 
 For the models that your terms cover, send requests for eligible end customers through a [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces) with ZDR. Send requests for end customers who aren’t eligible through a separate workspace with [30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
 
-Accepting the terms in the Verification Portal turns on access for your workspaces. When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
+Accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces. When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
 
 A workspace that you create for this doesn’t copy settings from your other workspaces. Before you send requests through it, check its [data residency settings](https://platform.claude.com/docs/en/manage-claude/data-residency#workspace-level-restrictions) if you use US-only inference. Also check its [spend and rate limits](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits).
 
@@ -343,7 +344,7 @@ To set up workspaces, follow these steps:
   </Step>
 
   <Step title="Turn on 30-day retention">
-    This step is only for organizations with a [Legacy ZDR arrangement](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). In other organizations, workspaces already have standard data retention, so skip this step. If you aren’t sure which applies to you, check the new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console.
+    This step is only for organizations with a [Legacy ZDR arrangement](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). In other organizations, workspaces have standard data retention, and accepting the terms doesn’t change that. Contact your account team to get ZDR, and then return to this step. If you aren’t sure which applies to you, check the new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console.
 
     Have an organization admin [turn on 30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) for the workspace that serves end customers who aren’t eligible.
   </Step>
@@ -375,9 +376,9 @@ When access is on, move eligible traffic to the workspace for eligible end custo
 
 To offer ZDR to an end customer, mark them as eligible on their user profile. A mark covers only the end customer you checked, so don’t reuse a user profile. A mark doesn’t move traffic, so you still need [separate workspaces](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
 
-By marking end customers, you tell Anthropic that you established their eligibility as your terms require. You also tell Anthropic that you hold the records that your terms require. Anthropic might audit those records. Before you [remove a mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark), stop sending that end customer’s requests with ZDR.
+By marking end customers, you tell Anthropic that you established their eligibility as your terms require. If your terms require records, you also tell Anthropic that you hold them, and Anthropic might audit them. Before you [remove a mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark), stop sending that end customer’s requests with ZDR.
 
-Update the user profile with `POST /v1/user_profiles/{id}`. In `policy_attestations`, set `efs_edc_20261119` to `{"type": "list", "eligibility_list_id": "elst_..."}`, with the ID of the version you matched against. Other keys in `policy_attestations` stay as they are.
+[Update the user profile](https://platform.claude.com/docs/en/api/beta/user_profiles/update) with `POST /v1/user_profiles/{id}`. In `policy_attestations`, set `efs_edc_20261119` to `{"type": "list", "eligibility_list_id": "elst_..."}`, with the ID of the version you matched against. Other keys in `policy_attestations` stay as they are.
 
 For an end customer who meets criteria that Anthropic approved in writing, set `efs_edc_20261119` to `{"type": "policy"}` instead.
 
@@ -564,12 +565,146 @@ End users are the people outside your company who use your product or service. I
 
 ### When there’s a new version
 
-Anthropic can add companies to the list and remove them, and each change is a new version. To find out whether there is one, repeat the first request in [Download the list with the API](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). Then, compare the ID with the one you hold. When the ID changes, download the new file.
+Anthropic can add companies to the list and remove them, and each change is a new version. To find out whether there is one, repeat the first request in [Download the list with the API](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). Then, compare the ID with the one you hold. When the ID changes, download the new file and use it for end customers you haven’t marked yet.
 
-When you get a new version, match your end customers again. If end customers you matched aren’t on it, ask your account team.
-
-Your earlier marks stay in place until you remove them. You don’t need to send them again for end customers who are still on the list. If an end customer is no longer eligible, [remove their mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark).
+A new version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible, even if they come off the list, unless Anthropic tells you otherwise. If the end customer should no longer have ZDR, [remove their mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark).
 
 ### If you need to remove a mark
 
-First, stop sending that end customer’s requests with ZDR. Removing the mark doesn’t do this for you. Then, send the update from [Mark each eligible end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer) with `efs_edc_20261119` set to `null`.
+First, stop sending that end customer’s requests with ZDR. Removing the mark doesn’t do this for you. Then, update the user profile with the same beta that you used to [mark the end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), and set `efs_edc_20261119` to `null`:
+
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/user_profiles/uprof_011CZkZCu8hGbp5mYRQgUmz9 \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: platform-efs-attestation-2026-11-05" \
+    -H "content-type: application/json" \
+    -d '{
+      "policy_attestations": {
+        "efs_edc_20261119": null
+      }
+    }'
+  ```
+
+  ```bash CLI
+  ant beta:user-profiles update \
+    --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9 \
+    --beta platform-efs-attestation-2026-11-05 <<YAML
+  policy_attestations:
+    efs_edc_20261119: null
+  YAML
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  profile = client.beta.user_profiles.update(
+      "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+      policy_attestations={"efs_edc_20261119": None},
+      betas=["platform-efs-attestation-2026-11-05"],
+  )
+
+  print(profile.policy_attestations)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const profile = await client.beta.userProfiles.update("uprof_011CZkZCu8hGbp5mYRQgUmz9", {
+    policy_attestations: { efs_edc_20261119: null },
+    betas: ["platform-efs-attestation-2026-11-05"]
+  });
+
+  console.log(profile.policy_attestations);
+  ```
+
+  ```csharp C#
+  using System.Text.Json;
+  using Anthropic.Models.Beta.UserProfiles;
+
+  AnthropicClient client = new();
+
+  var profile = await client.Beta.UserProfiles.Update(
+      "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+      new()
+      {
+          PolicyAttestations = new Dictionary<string, BetaUserProfilePolicyAttestationParams?>
+          {
+              ["efs_edc_20261119"] = null,
+          },
+          Betas = ["platform-efs-attestation-2026-11-05"],
+      }
+  );
+
+  Console.WriteLine(JsonSerializer.Serialize(profile.PolicyAttestations));
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  profile, err := client.Beta.UserProfiles.Update(
+  	context.Background(),
+  	"uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  	anthropic.BetaUserProfileUpdateParams{
+  		PolicyAttestations: map[string]anthropic.BetaUserProfilePolicyAttestationParamsUnion{
+  			"efs_edc_20261119": param.NullStruct[anthropic.BetaUserProfilePolicyAttestationParamsUnion](),
+  		},
+  		Betas: []anthropic.AnthropicBeta{"platform-efs-attestation-2026-11-05"},
+  	},
+  )
+  if err != nil {
+  	log.Fatal(err)
+  }
+
+  fmt.Println(profile.JSON.PolicyAttestations.Raw())
+  ```
+
+  ```java Java
+  import com.anthropic.core.JsonNull;
+  import com.anthropic.models.beta.userprofiles.UserProfileUpdateParams;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      var attestations = UserProfileUpdateParams.PolicyAttestations.builder()
+          .putAdditionalProperty("efs_edc_20261119", JsonNull.of())
+          .build();
+      var params = UserProfileUpdateParams.builder()
+          .policyAttestations(attestations)
+          .addBeta("platform-efs-attestation-2026-11-05")
+          .build();
+      var profile = client.beta().userProfiles().update("uprof_011CZkZCu8hGbp5mYRQgUmz9", params);
+
+      IO.println(profile.policyAttestations());
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $profile = $client->beta->userProfiles->update(
+      userProfileID: 'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+      policyAttestations: ['efs_edc_20261119' => null],
+      betas: ['platform-efs-attestation-2026-11-05'],
+  );
+
+  echo json_encode($profile->policyAttestations, JSON_PRETTY_PRINT), PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  profile = client.beta.user_profiles.update(
+    "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+    policy_attestations: {
+      efs_edc_20261119: nil
+    },
+    betas: ["platform-efs-attestation-2026-11-05"]
+  )
+
+  puts profile.policy_attestations
+  ```
+</CodeGroup>
+
+The response no longer shows `efs_edc_20261119` in `policy_attestations`.

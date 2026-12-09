@@ -31,12 +31,26 @@ Both scopes act on every project in your organization, private projects included
 
 Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use them. It also says how to set tags through the Admin API.
 
+### Admin API IP allowlist
+
+* `read:ip_allowlist`: Read your organization’s IP allowlist.
+* `write:ip_allowlist`: Read and replace your organization’s IP allowlist.
+
+The [IP allowlist endpoints](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api) are in beta.
+
 ### Plugins API
 
 * `read:plugins`: Read plugins and their settings, and download plugin files.
 * `write:plugins`: Upload plugins and versions, choose which version members are served, delete plugins (members’ personal plugins included), and change installation settings.
 
 For more on what each scope allows and which organizations it reads, see [Plugins API scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes).
+
+### Connectors API
+
+* `read:connectors`: Read your organization’s connectors, what each custom role allows on them, members’ connector requests, and blocks.
+* `write:connector_requests`: Approve and deny connector requests; set and remove blocks.
+
+The Connectors API is in beta. For what its read endpoints return, see [Read connectors and connector requests](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-connectors-and-connector-requests).
 
 ### Claude Tag API
 
@@ -97,6 +111,7 @@ For the endpoints these scopes cover, see [Spend Limits API](https://platform.cl
   * Effective settings
   * [Security posture](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference)
   * Every Plugins API `GET` endpoint
+  * Every [Connectors API](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-connectors-and-connector-requests) `GET` endpoint (in beta)
 
 For the endpoints these scopes cover, see [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api).
 
@@ -107,6 +122,8 @@ For the endpoints these scopes cover, see [Compliance API](https://platform.clau
   * Every read endpoint of Admin API user management
   * Every read endpoint of the Compliance API
   * Every Plugins API `GET` endpoint
+  * Every [Connectors API](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-connectors-and-connector-requests) `GET` endpoint (in beta)
+  * The [IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api) read endpoint (in beta)
 
 Where the Compliance API is enabled, this scope reads members’ chats, files, projects, artifacts, and session transcripts.
 
@@ -115,7 +132,7 @@ Where the Compliance API is enabled, this scope reads members’ chats, files, p
 ## Scopes that work together or have limits
 
 * **Scopes from several APIs:** One key can hold scopes from several APIs, such as `read:analytics` and `read:spend_limits`.
-* **Write and delete scopes:** The write and delete scopes on this page don’t cover read endpoints. To call those too, also select the read scope, such as `read:plugins` with `write:plugins`.
+* **Write and delete scopes:** The write and delete scopes on this page don’t cover read endpoints, except `write:ip_allowlist`. To call those too, also select the read scope, such as `read:plugins` with `write:plugins`.
 * **The `managed` role:** To assign the [`managed` role](https://platform.claude.com/docs/en/manage-claude/user-management#organization-roles) on a role change or an invite, select both `write:members` and `write:rbac_groups`. The same pair assigns groups on an invite.
 * **Security posture attestations:** With `read:org_audit` or with both `read:compliance_user_data` and `read:compliance_org_data`, a key also reads who made a [Security posture attestation](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#who-attested-and-comments) where the endpoint returns it for the organization.
 

@@ -28,7 +28,7 @@ To configure support contacts:
 
 1. Navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
-2. Find the **Support contacts** section and toggle the feature on.
+2. Find the **Message the Anthropic team** setting and make sure it is on.
 
 3. Select the groups whose members should receive human support.
 
@@ -36,7 +36,7 @@ To configure support contacts:
 
 5. Save your changes.
 
-To stop routing anyone to human support, turn the **Support contacts** toggle off. All users in your organization will receive AI support only.
+To stop routing anyone to human support, turn off the **Message the Anthropic team** setting. All users in your organization will receive AI support only.
 
 ## When changes take effect
 

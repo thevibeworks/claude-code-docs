@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/list
 
 # List Memory Stores
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/list.md) of this page.
+
 `$client->beta->memoryStores->list(?\Datetime createdAtGte, ?\Datetime createdAtLte, ?bool includeArchived, ?int limit, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<BetaManagedAgentsMemoryStore>`
 
 **GET** `/v1/memory_stores`

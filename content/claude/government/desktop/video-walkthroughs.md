@@ -48,15 +48,15 @@ Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated
 
 Copying your conversations and projects from Claude for Government Web into Claude Desktop. Read more: [Run the import](https://claude.com/docs/government/desktop/import.md#run-the-import).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/G8LW177rlshvdwBY/images/government/videos/user-02-bringing-your-chats-and-projects-over-v4.mp4?fit=max&auto=format&n=G8LW177rlshvdwBY&q=85&s=6e910cb7502932bbc23e9a0e43a5ae91" aria-label="Video walkthrough: Bringing your chats and projects over from Claude for Government Web" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/cpkOCsGvFnW6IhXr/images/government/videos/user-02-bringing-your-chats-and-projects-over-v5.mp4?fit=max&auto=format&n=cpkOCsGvFnW6IhXr&q=85&s=3641990523559ff9e451d24527b1c7a1" aria-label="Video walkthrough: Bringing your chats and projects over from Claude for Government Web" />
 
-Video: Bringing your chats and projects over from Claude for Government Web (2 min 9 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Bringing your chats and projects over from Claude for Government Web (1 min 56 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. You need an account on the web app, and it must use the same work email as your account in Claude Desktop.
+> If you used Claude for Government Web, you can copy your chats and projects into Claude Desktop. First, make sure Claude Desktop is up to date. Your work email in Claude Desktop must be the one you used on the web app.
 >
-> In Claude Desktop, open Settings from the account menu at the bottom of the sidebar, then Import and export, and select Import. Run it when you are ready.
+> In Claude Desktop, open Settings, then Import and export, and select Import.
 >
 > Select Sign in to Claude for Government Web, then Sign in. Claude shows a one-time code and opens a tab in your browser.
 >
@@ -68,11 +68,11 @@ Video: Bringing your chats and projects over from Claude for Government Web (2 m
 >
 > Your conversations appear in the sidebar, and your projects under Projects. Projects other people shared with you do not come over.
 >
-> Imported chats open in Chat. The first time you continue one, Claude asks whether to resume the imported session. Select Trust and resume to continue the conversation.
+> To continue an imported conversation, send a message. The first time in each one, Claude asks you to confirm. Select Trust and resume.
 >
-> A project that had instructions shows a notice. Claude won't follow imported instructions until you accept them: select Review instructions, check them, and save, or choose Use as is.
+> A project that had instructions shows a notice, and Claude won't follow them until you accept them. Select Review instructions to edit and save them, or select Use as is.
 >
-> The import only copies. You can run it again, and chats already imported are skipped. If the Import and export page says import isn't enabled, update Claude Desktop. If it still says so, ask your administrator.
+> The import only copies. If the import fails, try it again. If it keeps failing or something is missing, ask your administrator.
 
 ### Chat, Cowork, and Code
 
@@ -112,15 +112,15 @@ Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice,
 
 ### Connectors, plugins, and skills from your agency
 
-Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Customize** in the sidebar. Read more: [Plugins in Claude Desktop](https://claude.com/docs/government/desktop/plugins.md) and [Skills in Claude Desktop](https://claude.com/docs/government/desktop/skills.md).
+Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Plugins** in the sidebar. Read more: [Plugins in Claude Desktop](https://claude.com/docs/government/desktop/plugins.md) and [Skills in Claude Desktop](https://claude.com/docs/government/desktop/skills.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/cb9HrsHM0fQW4-E6/images/government/videos/user-04-connectors-plugins-and-skills-v3.mp4?fit=max&auto=format&n=cb9HrsHM0fQW4-E6&q=85&s=e719a5787f545afa1d289dbbf0e472b8" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/-7xJHroslSgwdzHm/images/government/videos/user-04-connectors-plugins-and-skills-v4.mp4?fit=max&auto=format&n=-7xJHroslSgwdzHm&q=85&s=ec2f0661a45bd7ccc524992a472196fd" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
-Video: Connectors, plugins, and skills from your agency (1 min 32 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors, plugins, and skills from your agency (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Open Customize in the sidebar for your skills, connectors, and plugins. A connector lets Claude reach another service.
+> Open Plugins in the sidebar for your plugins, connectors, and skills. Earlier versions call it Customize. A connector lets Claude reach another service.
 >
 > If your organization has set up Microsoft 365, select Connect and sign in with your Microsoft work account. Claude can then search your mail, calendar, and files, and can read your chats in Teams, reaching only what you can already open.
 >

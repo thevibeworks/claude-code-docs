@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/threads/events
 
 # Events
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/threads/events.md) of this page.
+
 ## List Session Thread Events
 
 `$client->beta->sessions->threads->events->list(string threadID, string sessionID, ?int limit, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<ManagedAgentsSessionEvent>`

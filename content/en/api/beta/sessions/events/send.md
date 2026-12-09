@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/events/send
 
 # Send Events
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/events/send.md) of this page.
+
 **POST** `/v1/sessions/{session_id}/events`
 
 Send Events
@@ -118,6 +120,8 @@ Send Events
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

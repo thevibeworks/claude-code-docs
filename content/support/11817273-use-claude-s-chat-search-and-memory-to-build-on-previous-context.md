@@ -196,6 +196,8 @@ Once Claude has used your linked accounts in Personal Finance in a chat, it's de
 
 - Enterprise data retention policies apply to chat search and incognito chats.
 
+- On Team and Enterprise plans, if memory is on, Claude may use it to pick artifacts for you on Explore. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
+
 **Important:** If your organization has set a custom data retention period that covers chats, it also applies to your memory, except project memory, while the new unified Claude experience is on for your organization. A memory entry that hasn’t been updated for longer than that period is deleted, and parts of an entry can be removed while the rest stays. This includes entries saved before the period was set, and it still applies while your memory is paused. Project memory is deleted when the project is deleted. As with chat, we may retain content flagged by our trust and safety systems or as required by law.
 
 ---

@@ -695,3 +695,88 @@ var_dump($message);
   }
 }
 ```
+
+## Example (Amazon Bedrock)
+
+```php
+<?php
+
+require_once dirname(__DIR__) . '/vendor/autoload.php';
+
+use Anthropic\Bedrock;
+
+$client = new Bedrock\MantleClient();
+
+$message = $client->messages->create(
+  maxTokens: 1024,
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: 'anthropic.claude-opus-5-5',
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  container: [
+    'id' => 'id',
+    'skills' => [
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest']
+    ],
+  ],
+  diagnostics: ['previousMessageID' => 'previous_message_id'],
+  inferenceGeo: 'inference_geo',
+  metadata: ['userID' => '13803d75-b4b5-4c3e-b2a2-6f21399b021b'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  serviceTier: 'auto',
+  speed: 'standard',
+  stopSequences: ['string'],
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($message);
+```

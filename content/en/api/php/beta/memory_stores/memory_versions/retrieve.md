@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/memory_versi
 
 # Retrieve a Memory Version
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/memory_versions/retrieve.md) of this page.
+
 `$client->beta->memoryStores->memoryVersions->retrieve(string memoryVersionID, string memoryStoreID, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsMemoryVersion`
 
 **GET** `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}`

@@ -4514,6 +4514,10 @@ ant messages create \
 }
 ```
 
+### Example (Amazon Bedrock)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.
+
 ## Count tokens in a Message
 
 `$ ant messages count-tokens`
@@ -7579,6 +7583,10 @@ ant messages count-tokens \
   "input_tokens": 2095
 }
 ```
+
+### Example (Amazon Bedrock)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.
 
 ## Domain types
 

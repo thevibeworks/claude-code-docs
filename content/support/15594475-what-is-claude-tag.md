@@ -4,7 +4,7 @@
 
 Claude Tag is a new way to work with Claude: tag @Claude into a conversation and it takes on real work, using your organization's tools and the shared context around it. Claude works under its own identity, builds context by remembering relevant information from the channels it’s in, and can follow up on its own.
 
-Claude Tag is available on Team and Enterprise plans in beta. Claude Tag works in Slack today.
+Claude Tag is available on Team and Enterprise plans. Claude Tag works in Slack today.
 
 It’s how we’ve brought Claude’s capabilities directly to Slack, bringing AI assistance into your team’s workspace. This integration allows you to work with Claude without leaving Slack through three convenient surfaces:
 
@@ -24,7 +24,7 @@ In direct messages and the assistant panel, Claude has the capabilities you've e
 
 After the Claude app is installed, a Primary Owner or Owner sets up Claude Tag: provision Claude's identity, connect your organization's tools and repositories, and choose which channels Claude Tag can work in. People on your team don't need to set up anything individually once a channel is ready. For the full walkthrough, see the **[Claude Tag setup guide](https://claude.com/docs/claude-tag/admins/setup-overview)**.
 
-**Important:** Only a Primary Owner or Owner can set up Claude Tag's access and channels. The Admin role can't.
+**Important:** By default, only a Primary Owner or Owner can set up Claude Tag's access and channels. The Admin role can't. On Enterprise plans, an Owner can delegate much of this setup to members whose custom role has the Claude Tag Admin permission. To learn how, see **[Delegate Claude Tag administration](https://claude.com/docs/claude-tag/admins/restrict-access#delegate-claude-tag-administration)**.
 
 ---
 
@@ -42,13 +42,13 @@ Claude Tag is consumption-based, so spend is based on usage rather than the numb
 
 - **Per-channel limits:** set a limit on any individual channel, on top of the organization-wide cap. New channels inherit a default limit.
 
-- **Threshold alerts:** admins are notified at 75% and 95% of any limit.
+- **Threshold alerts:** Claude posts a heads-up in Slack at 75% and 90% of the organization-wide limit and of any per-channel limit. For the organization-wide limit, people who manage billing also get an email at 75%, at 90%, and when the limit is reached. Per-channel limits don't send an email.
 
 - **Usage analytics:** a per-channel spend breakdown lives on the same page.
 
 **Note:** Work that would go over a limit is declined, never silently cut short. A blocked user can request more from their admin without leaving Slack, and the alert says whether the limit or the available balance caused the block.
 
-Tagging Claude in a channel is billed to your organization. Direct messages are billed to your own Claude account instead.
+Tagging Claude in a channel is billed to your organization. One-to-one direct messages are billed to your own Claude account instead. Group direct messages are billed to your organization. If someone in your Slack workspace hasn't connected a Claude account, their one-to-one direct messages can also be billed to your organization for a limited time. For the limits and how to stop this, see **[Direct messages from members without a Claude account](https://claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account)**.
 
 To set limits, see **[Set spend limits for Claude Tag](https://claude.com/docs/claude-tag/admins/restrict-access#set-spend-limits)**.
 
@@ -110,4 +110,4 @@ Claude Tag is the next generation of that experience, in the same place. The fam
 
 ### Who can set up Claude Tag, and who pays for it?
 
-Only an organization's Primary Owner or Owner can set up Claude Tag's access and channels. Tagging Claude in a channel is billed to your organization. Direct messages are billed to the person’s own Claude account instead.
+By default, only an organization's Primary Owner or Owner can set up Claude Tag's access and channels. On Enterprise plans, an Owner can delegate much of this setup to members whose custom role has the Claude Tag Admin permission. Tagging Claude in a channel is billed to your organization. One-to-one direct messages are billed to the person’s own Claude account instead. Group direct messages are billed to your organization. If someone in your Slack workspace hasn't connected a Claude account, their one-to-one direct messages can also be billed to your organization for a limited time. To learn more, see **[Who needs a Claude seat](https://claude.com/docs/claude-tag/overview#who-needs-a-claude-seat)**.

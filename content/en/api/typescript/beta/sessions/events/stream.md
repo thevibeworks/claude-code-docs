@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/typescript/beta/sessions/events/str
 
 # Stream Events
 
+See the [Amazon Bedrock version](/docs/en/api/typescript/beta/bedrock/sessions/events/stream.md) of this page.
+
 - Signature: `client.beta.sessions.events.stream(sessionID: string, params?: EventStreamParams, options?: RequestOptions): Stream<BetaManagedAgentsStreamSessionEvents>`
 - Endpoint: `GET /v1/sessions/{session_id}/events/stream`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
@@ -115,6 +117,7 @@ type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"

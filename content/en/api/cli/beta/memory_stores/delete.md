@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/cli/beta/memory_stores/delete
 
 # Delete a Memory Store
 
+See the [Amazon Bedrock version](/docs/en/api/cli/beta/bedrock/memory_stores/delete.md) of this page.
+
 `$ ant beta:memory-stores delete`
 
 **DELETE** `/v1/memory_stores/{memory_store_id}`
@@ -114,6 +116,8 @@ Delete a Memory Store
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

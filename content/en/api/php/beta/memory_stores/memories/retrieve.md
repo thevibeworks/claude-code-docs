@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/memories/ret
 
 # Retrieve a Memory
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/memories/retrieve.md) of this page.
+
 `$client->beta->memoryStores->memories->retrieve(string memoryID, string memoryStoreID, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsMemory`
 
 **GET** `/v1/memory_stores/{memory_store_id}/memories/{memory_id}`

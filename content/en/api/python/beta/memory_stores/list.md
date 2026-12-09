@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/python/beta/memory_stores/list
 
 # List Memory Stores
 
+See the [Amazon Bedrock version](/docs/en/api/python/beta/bedrock/memory_stores/list.md) of this page.
+
 `beta.memory_stores.list(**kwargs) -> SyncPageCursor[BetaManagedAgentsMemoryStore]`
 
 **GET** `/v1/memory_stores`
@@ -136,6 +138,8 @@ List Memory Stores
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

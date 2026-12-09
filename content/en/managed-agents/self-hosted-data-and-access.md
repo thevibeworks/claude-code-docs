@@ -21,6 +21,8 @@ The server connects only to these destinations:
 * The services that issue the server’s credential for model calls, if it gets that credential from a service
 * A cloud provider’s service for listing models, if your inference provider lists its models on a separate service
 * The MCP servers that you allow
+* The OAuth authorization servers that you list for [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants)
+* The token endpoints that those servers name, on hosts in `mcp.allowed_hostnames`
 * The Git hosts that you allow, for the repositories that sessions use
 * An OpenTelemetry collector, if you configure one
 * The identity providers that you list for single sign-on, if you configure any
@@ -77,7 +79,7 @@ The server records no traces or metrics until you turn them on with the standard
 
 Your log pipeline, your collector, and your tracing backend determine how long the log, traces, and metrics are kept. The server keeps no log files and stores no traces or metrics.
 
-The server stores everything else, such as agents, sessions, and session history, in your database. If you set up no database, which is the default, the server holds that data in memory, and a restart erases it. If you configure a secret manager, the server keeps the secret of each new [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults) there instead of in the database. Secrets that it stored earlier stay in the database.
+The server stores everything else, such as agents, sessions, and session history, in your database. If you set up no database, which is the default, the server holds that data in memory, and a restart erases it. If you configure a secret manager, the server keeps the secret of each new [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults) there instead of in the database. Secrets that it stored earlier stay in the database. The server also keeps a record of each model reply, by default for 45 days, even after you delete the session. An administrator can use it to find the session and the people behind a reply. The record holds no conversation content. It holds IDs and, with single sign-on, people’s identifiers, which can be email addresses. Setting `store.model_request_retention_days` to `0` stops the records, and it permanently deletes them from your database, usually within 2 hours of the last restart. Backups keep their copies. Without the records, the server can’t find the session behind a reply. An earlier release fails to start with the setting, so [upgrade every server](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade) to the latest release first. Then, set it and [restart your servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
 
 Sessions and their history stay in your database until you delete them. The server doesn’t delete a session because of its age, archived or not. Deleting a session through the API removes the session and its history from your database, though the server keeps the session’s ID. The server can refuse the delete while a session is running. The delete doesn’t reach copies elsewhere, such as database backups, exported logs and traces, or what the agent wrote to a [memory store](https://platform.claude.com/docs/en/managed-agents/memory). On Kubernetes, the session’s `/workspace` volume can stay after the delete, as [Free a session’s volume](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) describes.
 
@@ -87,6 +89,12 @@ The API and data retention page lists Claude Managed Agents as [not covered by Z
 
 * **Anthropic runs it:** Anthropic stores them. With [self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes), you host only the sandboxes, and Anthropic runs the rest.
 * **You run it, with self-hosted Managed Agents:** You store them yourself.
+
+### Grants and access tokens
+
+A [workload authorization grant](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants) identifies the agent, not a user. It carries the agent’s ID, a tenant ID, and a workspace ID. In the setup that the pages on grants describe, the tenant and workspace IDs are always `default`. The grant also carries any scope and authorization server tenant (`aud_tenant`) set on a `wag` vault credential.
+
+An MCP server can write an access token into an answer, such as a tool result, and your Managed Agents server doesn’t always remove it. A token left in an answer joins the session history. It then reaches your inference provider, workers, your database, its backups, and anyone who can read the session.
 
 ## Who can reach the server
 

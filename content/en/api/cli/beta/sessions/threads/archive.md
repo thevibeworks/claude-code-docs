@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/cli/beta/sessions/threads/archive
 
 # Archive Session Thread
 
+See the [Amazon Bedrock version](/docs/en/api/cli/beta/bedrock/sessions/threads/archive.md) of this page.
+
 `$ ant beta:sessions:threads archive`
 
 **POST** `/v1/sessions/{session_id}/threads/{thread_id}/archive`
@@ -112,6 +114,8 @@ Archive Session Thread
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

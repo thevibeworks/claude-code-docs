@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/ruby/beta/memory_stores/create
 
 # Create a Memory Store
 
+See the [Amazon Bedrock version](/docs/en/api/ruby/beta/bedrock/memory_stores/create.md) of this page.
+
 `beta.memory_stores.create(**kwargs) -> BetaManagedAgentsMemoryStore`
 
 **POST** `/v1/memory_stores`
@@ -132,6 +134,8 @@ Create a Memory Store
   - `:"analytics-usage-cost-2026-08-24"`
 
   - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 

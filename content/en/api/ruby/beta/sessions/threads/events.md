@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/ruby/beta/sessions/threads/events
 
 # Events
 
+See the [Amazon Bedrock version](/docs/en/api/ruby/beta/bedrock/sessions/threads/events.md) of this page.
+
 ## List Session Thread Events
 
 `beta.sessions.threads.events.list(thread_id, **kwargs) -> PageCursor<BetaManagedAgentsSessionEvent>`
@@ -122,6 +124,8 @@ List Session Thread Events
   - `:"analytics-usage-cost-2026-08-24"`
 
   - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
@@ -3505,6 +3509,8 @@ Stream Session Thread Events
   - `:"analytics-usage-cost-2026-08-24"`
 
   - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
 
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 

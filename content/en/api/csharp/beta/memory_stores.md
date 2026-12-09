@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/memory_stores
 
 # Memory Stores
 
+See the [Amazon Bedrock version](/docs/en/api/csharp/beta/bedrock/memory_stores.md) of this page.
+
 ## Create a Memory Store
 
 `BetaManagedAgentsMemoryStore Beta.MemoryStores.Create(parameters, cancellationToken = default)`
@@ -134,6 +136,8 @@ Create a Memory Store
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -407,6 +411,8 @@ List Memory Stores
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -661,6 +667,8 @@ Retrieve a Memory Store
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -937,6 +945,8 @@ Update a Memory Store
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -1192,6 +1202,8 @@ Delete a Memory Store
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -1400,6 +1412,8 @@ Archive a Memory Store
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -1740,6 +1754,8 @@ Create a Memory
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -2041,6 +2057,8 @@ List Memories
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -2338,6 +2356,8 @@ Retrieve a Memory
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -2634,6 +2654,8 @@ Update a Memory
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -2912,6 +2934,8 @@ Delete a Memory
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -3177,6 +3201,8 @@ List Memory Versions
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
@@ -3545,6 +3571,8 @@ Retrieve a Memory Version
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
@@ -3899,6 +3927,8 @@ Redact a Memory Version
     - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
 
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 

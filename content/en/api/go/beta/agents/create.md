@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/go/beta/agents/create
 
 # Create Agent
 
+See the [Amazon Bedrock version](/docs/en/api/go/beta/bedrock/agents/create.md) of this page.
+
 `client.Beta.Agents.New(ctx, params) (*BetaManagedAgentsAgent, error)`
 
 **POST** `/v1/agents`
@@ -874,6 +876,8 @@ Create Agent
     - `const AnthropicBetaAnalyticsUsageCost2026_08_24 AnthropicBeta = "analytics-usage-cost-2026-08-24"`
 
     - `const AnthropicBetaExperimentalClaudeTag2026_10_21 AnthropicBeta = "experimental-claude-tag-2026-10-21"`
+
+    - `const AnthropicBetaAdminIPAllowlist2026_10_22 AnthropicBeta = "admin-ip-allowlist-2026-10-22"`
 
     - `const AnthropicBetaCEClaudeCodeManagedSettings2026_10_06 AnthropicBeta = "ce-claude-code-managed-settings-2026-10-06"`
 

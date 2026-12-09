@@ -30,9 +30,9 @@ They don't see:
 
 - Files you attached to the chat (unless sharing was done within your organization)
 
-- Raw data from connectors or MCP tool calls, only Claude's final responses
+- Raw data from connectors or MCP tool calls
 
-Shared chats are view only. Recipients can't continue the chat, copy it to their account, or download files from it.
+Shared chats are view only. Recipients can't continue the chat, copy it to their account, or download files from it. On Team and Enterprise plans, members of your organization can download files that Claude created.
 
 ## If the person doesn't have a Claude account
 
@@ -87,6 +87,8 @@ Admins control chat sharing in **[Organization settings > Data and privacy](http
 ## Open a chat someone shared with you
 
 Click the link in the invite email and sign in with the email address the invite was sent to. If you see "You need access," check which account you're signed into. The page shows your current account so you can switch if needed.
+
+---
 
 ## Frequently asked questions
 

@@ -4261,6 +4261,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -8578,3 +8580,7 @@ ant beta:messages create \
   ]
 }
 ```
+
+## Example (Amazon Bedrock)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.

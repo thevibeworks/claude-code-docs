@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/archive
 
 # Archive Session
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/archive.md) of this page.
+
 `$client->beta->sessions->archive(string sessionID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsSession`
 
 **POST** `/v1/sessions/{session_id}/archive`

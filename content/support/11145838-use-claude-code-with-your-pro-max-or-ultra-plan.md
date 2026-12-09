@@ -140,9 +140,9 @@ To maintain usage strictly within your Pro, Max, or Ultra plan allocation:
 
 If you prefer to prevent the API credit option from appearing entirely:
 
-- Run claude logout in your terminal.
+- Run `claude auth logout` in your terminal.
 
-- Run claude login and authenticate using only your Pro, Max, or Ultra plan credentials.
+- Run `claude auth login` and authenticate using only your Pro, Max, or Ultra plan credentials.
 
 - Avoid adding any Claude Console credentials during the login process.
 

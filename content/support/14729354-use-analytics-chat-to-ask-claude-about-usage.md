@@ -10,7 +10,7 @@ If you can already see the **All activity** view under Analytics, you have acces
 
 1. Sign in to your Claude account.
 
-2. In the left sidebar, select “Analytics.”
+2. Click your name in the lower-left corner and select “Analytics.”
 
 3. Click the “Analytics Chat” tab.
 

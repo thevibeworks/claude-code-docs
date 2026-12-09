@@ -4535,6 +4535,22 @@ puts(message)
 }
 ```
 
+### Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+message = anthropic.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(message)
+```
+
 ## Count tokens in a Message
 
 `messages.count_tokens(**kwargs) -> MessageTokensCount`
@@ -7618,6 +7634,21 @@ puts(message_tokens_count)
 {
   "input_tokens": 2095
 }
+```
+
+### Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+message_tokens_count = anthropic.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(message_tokens_count)
 ```
 
 ## Stream
@@ -10867,6 +10898,22 @@ result = anthropic.messages.stream(
   max_tokens: 1024,
   messages: [{content: "Hello, world", role: :user}],
   model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+### Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+result = anthropic.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
 )
 
 puts(result)

@@ -62,6 +62,8 @@ The following capabilities are default-off for Enterprise plans:
 
 - Claude Design, Claude Slides, and Claude Docs (in Organization settings > Artifacts)
 
+- Explore (in Organization settings > Artifacts)
+
 - Standalone Claude Design at claude.ai/design
 
 - Claude in Chrome

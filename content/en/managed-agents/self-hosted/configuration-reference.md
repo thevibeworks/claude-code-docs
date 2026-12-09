@@ -32,7 +32,7 @@ After you edit the file, restart your servers and check that they started:
   </Tab>
 
   <Tab title="Kubernetes">
-    1. Run `helm upgrade` with every values file and `--set` value that your servers use now, because Helm can drop those that you leave out.
+    1. Use the installed release’s archive, not a newer one. Unless your values set `image.tag` or `image.reference`, the chart deploys its own release’s image. A newer archive can therefore upgrade your servers and your database without the backup that [Upgrade self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade) calls for. Helm can also drop any values file or `--set` value that you leave out. From the archive’s top directory, run `helm upgrade cma-server kubernetes/server/chart --namespace cma-server --wait` with every values file and `--set` value that your servers use now.
     2. Restart the servers with `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
     3. Check the result with `kubectl -n cma-server rollout status deployment -l anthropic.com/role=server --timeout=5m`, and fix a failure right away. If the new servers can’t start, the old ones keep the old settings only until they restart.
   </Tab>
@@ -255,6 +255,19 @@ See [MCP servers need an allowlist entry](https://platform.claude.com/docs/en/ma
 | `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | None | The exact hostnames of the MCP servers that the server can connect to. Without it, the server connects to none. |
 | `mcp.private_hostnames`<br />File only | None | The hostnames from `mcp.allowed_hostnames` that can resolve to a private address. |
 | `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `102400` (100 KiB) | The most bytes of one MCP tool result that the model sees. The minimum is `1024`. |
+
+## Workload authorization grant settings
+
+To set up grants, see [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants). They also need the [agent identity settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity) and entries in [`mcp.allowed_hostnames`](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#mcp-servers).
+
+The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth authorization servers to ask for an agent’s access token. Without it, your server accepts no new vault credential of type `wag`, and calls under a stored one fail. Each entry takes these fields:
+
+| Field | Default | Description |
+| ----- | ----- | ----- |
+| `issuer` | None | Required. The exact issuer URL in the authorization server’s metadata. |
+| `urls` | None | Required. The URL prefixes of the MCP servers that it protects. A prefix matches whole path segments on the same scheme, host, and port. A prefix with no path covers every path. |
+| `client_id` | None | The OAuth client ID, if the authorization server needs a registered client. The agent identity signing key authenticates the client, so there’s no client secret. |
+| `allowed_step_up_scopes` | None | A list of the values beyond the credential’s scope that an MCP server can request with an `insufficient_scope` error. If the authorization server allows it, any MCP server under the entry can then add them to any agent’s token with no person’s approval. |
 
 ## Git repositories
 

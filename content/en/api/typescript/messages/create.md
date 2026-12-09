@@ -32,6 +32,22 @@ const message = await client.messages.create({
 console.log(message.id);
 ```
 
+## Example request (Amazon Bedrock)
+
+```ts
+import { AnthropicBedrockMantle } from "@anthropic-ai/bedrock-sdk";
+
+const client = new AnthropicBedrockMantle();
+
+const message = await client.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "anthropic.claude-opus-5-5"
+});
+
+console.log(message.id);
+```
+
 ## Example response (200)
 
 ```json

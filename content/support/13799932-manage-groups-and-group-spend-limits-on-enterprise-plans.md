@@ -82,6 +82,8 @@ Visibility settings don't affect admin access. Owners, Primary Owners, and custo
 
 The **Visibility** column in the groups list shows each group's current state. New visibility settings can take a few minutes to appear in-app.
 
+To feature an artifact on Explore for a group, the person featuring needs to be able to discover the group and share resources with it. This can apply to Owners too. Empty groups don’t appear.
+
 **Important:** Visibility settings are configured per organization. Groups, group membership, and SCIM sync are managed at the parent organization level and shared across child organizations, but visibility settings aren't. An admin changing visibility settings in one organization doesn't affect any other organization.
 
 ### Remove a group's access to shared projects, skills, and plugins

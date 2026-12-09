@@ -156,6 +156,8 @@ If usage stops on your Enterprise plan, here's how Owners, Primary Owners, and c
 
 - **Sales-assisted plans:** If a spend limit is reached, you can raise the limit, or usage will resume at the start of the next billing period. Contact your account manager with questions.
 
+- **AWS Marketplace plans:** If your organization is new, you may not be able to raise or remove the organization spend limit yet. You can still lower it. To request a higher limit, contact support: select your name, then "Help," then "Get help."
+
 ---
 
 ## Chat and Chat + Claude Code seats

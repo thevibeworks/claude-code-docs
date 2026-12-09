@@ -14,7 +14,7 @@ We're working on making these safeguards more precise to help block only genuine
 
 ## What requests may fall back
 
-**Claude Fable 5.2, Fable 5.1, and Fable 5 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fallback from Fable models to Opus models when users submit requests in:**
+**Claude Fable 5.2, Fable 5.1, and Fable 5 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fallback from Fable models to another Claude model when users submit requests in:**
 
 - Offensive cybersecurity techniques, such as building exploits, malware, or attack tooling. Claude Fable 5.2, Fable 5.1, and Fable 5 can assist with routine cybersecurity tasks, but users should expect high fallback rates. The safeguards are designed to block access to Mythos-level capabilities.
 
@@ -24,7 +24,7 @@ We're working on making these safeguards more precise to help block only genuine
 
 - Research aimed at finding new and improved ways to break widely used cryptography in real-world systems, such as attacks on today's standard algorithms, their post-quantum replacements, or secure communication protocols. The safeguards may sometimes block legitimate work, especially in mathematical domains of computational complexity theory, number theory, or other areas that sometimes intersect with cryptography, as well as the design of new cryptography (Fable 5.2 only).
 
-These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to a non-Mythos model, currently Opus 5 for biology, chemistry, and life sciences requests, and for frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests.
+These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to a non-Mythos model, currently Opus 5 for biology, chemistry, and life sciences requests, and for frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests. Cryptanalysis requests on Fable 5.2 fall back to Fable 5.1.
 
 Requests that attempt to extract the model’s reasoning, such as attempts to expose its **[summarized thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#summarized-thinking)**, are blocked outright. They don’t fall back to another model.
 
@@ -32,9 +32,9 @@ The checks also review everything the model reads, not just your latest message�
 
 ## What happens after a fallback
 
-Automatic model switching is active by default in Claude apps and must be configured in the API. When your request falls back, Claude re-runs your blocked Fable request on an Opus model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
+Automatic model switching is active by default in Claude apps and must be configured in the API. When your request falls back, Claude re-runs your blocked Fable request on another Claude model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
 
-After the switch, the model picker stays on Opus for the rest of the conversation. You can switch back to Fable models anytime from the model picker.
+After the switch, the model picker stays on the fallback model for the rest of the conversation. You can switch back to Fable models anytime from the model picker.
 
 **Note:** If you switch back to Fable models after an automatic model switch, the same Fable safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
 
@@ -67,7 +67,7 @@ Blocked requests are billed differently depending on when the block happens:
 
 - **Blocked after Claude starts responding:** If a request is blocked midstream, the input tokens and those streamed before the block are charged at the rates of the model that produced them.
 
-- **Fallback requests:** If you are opted into automatic model switching, and the conversation switches to Opus after a block, the Opus response is charged separately, at the respective model’s rates. We provide a credit to compensate for the cache miss of the fallback request at the time of the request.
+- **Fallback requests:** If you are opted into automatic model switching, and the conversation switches to the fallback model after a block, the Opus response is charged separately, at the respective model’s rates. We provide a credit to compensate for the cache miss of the fallback request at the time of the request.
 
 Learn more about **[refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed)**.
 

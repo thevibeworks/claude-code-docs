@@ -48,7 +48,7 @@ On January 1 (the first day of your billing cycle), your Team plan has 10 standa
 
 On January 15th, you decide to upgrade five standard seats to premium seats. Since there are 16 days remaining in January, the prorated cost for the seat upgrades would be: ($100 × 5 seats × 16 days) ÷ 31 days in January = $258.06. Your payment method will be charged $258.06 on January 15th for the seat upgrades in January.
 
-You will be charged for the number of members on your team at the beginning of each billing cycle. If you remove members in the middle of a billing cycle, their seats will become available to assign to other team members.
+You will be charged for the number of seats on your plan at the beginning of each billing cycle. If you remove members in the middle of a billing cycle, their seats will become available to assign to other team members.
 
 Taxes are not included in this example.
 

@@ -36,6 +36,8 @@ When you [connect your own compute](https://claude.com/docs/claude-science-in-cl
 
 Some plugins look things up on public websites. On a Pro, Max, or Ultra plan, these lookups usually need both **Allow plugin-listed web requests** and **Use the internet while making files** (in some accounts, **Allow network egress**) to be on in **Settings > Capabilities**. On Team and Enterprise plans, an Owner controls these settings.
 
+To see the websites a plugin uses and the terms for its databases and software, open the plugin in **Plugins** or **Customize**, whichever your sidebar shows.
+
 ## Use a skill
 
 When your task matches a skill, Claude can load it. You can pick a life sciences plugin's skill yourself: type `/` in the message box and select it. The **Claude Science** plugin's skills aren't listed there, so ask for what you want in your message, such as "Use Claude Science to review the literature on this topic."

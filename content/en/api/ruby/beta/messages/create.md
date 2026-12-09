@@ -4273,6 +4273,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   - `:"experimental-claude-tag-2026-10-21"`
 
+  - `:"admin-ip-allowlist-2026-10-22"`
+
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
@@ -8602,4 +8604,20 @@ puts(beta_message)
     }
   ]
 }
+```
+
+## Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+beta_message = anthropic.beta.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(beta_message)
 ```

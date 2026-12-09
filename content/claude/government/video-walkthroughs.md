@@ -204,29 +204,29 @@ Video: Config essentials (1 min 44 s). Narrated with an AI-generated voice, with
 
 Setting up the Microsoft 365 connector, adding a connector of your own with a tool policy, and adding a plugin. Read more: [Connectors](https://claude.com/docs/government/connectors/overview.md) and [Manage plugins and connectors](https://claude.com/docs/government/config/plugins-and-connectors.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/gD-HYL0vu0KeXwJ7/images/government/videos/admin-07-connectors-and-plugins-v2.mp4?fit=max&auto=format&n=gD-HYL0vu0KeXwJ7&q=85&s=866ea1837528556e88cc16614105dc19" aria-label="Video walkthrough: Connectors and plugins" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/nKeXNVz8Bsg_XxoP/images/government/videos/admin-07-connectors-and-plugins-v3.mp4?fit=max&auto=format&n=nKeXNVz8Bsg_XxoP&q=85&s=27443705664550620b0e1e4c196d223f" aria-label="Video walkthrough: Connectors and plugins" />
 
-Video: Connectors and plugins (2 min 8 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors and plugins (1 min 45 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
 > A connector lets Claude reach another service, such as Microsoft 365 or a system of your own. A plugin packages skills and commands for Claude Desktop.
 >
-> Microsoft 365 setup starts in Microsoft Entra. An Entra administrator registers an application, approves its Microsoft Graph permissions, and sends you two values, the tenant ID and the client ID.
+> Microsoft 365 setup starts in Microsoft Entra. An Entra administrator registers an application, approves its permissions, and sends you the tenant ID and the client ID.
 >
-> On Config, under Integrations, expand Microsoft 365. Paste the Tenant ID and the Client ID, keep Azure cloud on Commercial unless your Microsoft tenant is in GCC High or DoD. Check that Access matches what Entra approved, and save.
+> On Config, under Integrations, expand Microsoft 365 and paste the two IDs. Keep Azure cloud on Commercial unless your Microsoft tenant is in GCC High or DoD. Check that Access matches what Entra approved, and save.
 >
 > Members then connect Microsoft 365 in Claude Desktop with their own work account, and Claude reaches only what each member can already open.
 >
-> For a system of your own, open Add connector on the Connectors card. Name it, enter the server's address, and choose how Claude authenticates, for example a shared secret or member sign-in. Select Next.
+> For a system of your own, select Add connector on the Connectors card. Name it, enter the server's address, and choose how Claude authenticates.
 >
 > Discover tools asks the server which tools it offers. If the server cannot be reached from your browser, add tool names by hand on the next step.
 >
 > Under Apply to, choose the products that receive it, here Claude Desktop only. Under Tool policy, switch off any tool you do not want, then save the connector. Members are still asked before Claude uses an allowed tool.
 >
-> On the Plugins card, select Add plugins and drop a zip file. The preview shows its name and version. Choose Auto-install for everyone, or Members choose, then add it.
+> On the Plugins card, select Add plugins and drop the plugin's file. Check the preview, choose how members get the plugin, and add it.
 >
-> You do not need to push anything. Claude Desktop picks up the connector and the plugin when it next checks for changes. Members find plugins under Customize, Plugins.
+> You do not need to push anything. Claude Desktop picks up the connector and the plugin when it next checks for changes.
 
 ### Pilot Claude Desktop on one machine
 

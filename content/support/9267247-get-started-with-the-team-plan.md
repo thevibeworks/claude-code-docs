@@ -36,6 +36,10 @@ What else happens during an in-place upgrade:
 
 - Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
 
+- If you upgrade in place from Pro, Max, or Ultra, artifacts you shared with "Anyone with the link" stay public. External sharing starts on for your Team, so these links keep working and members can also choose "Anyone with the link." An Owner or Primary Owner can turn off External sharing in **Organization settings > Artifacts**, which stops these links from working until it's turned back on, except for artifacts you allow individually. If you upgrade from Free, External sharing starts off. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+
+- Legacy artifacts (made in a chat) that you published also stay public, whichever plan you upgrade from, and turning off External sharing doesn't change that. A copy you made with "Make a copy to publish?" is different: it follows External sharing, like the artifacts in the item above. Only the person who published one can unpublish it, from the chat where it was made. Unpublishing can't be undone. Learn more in **[Share artifacts](https://support.claude.com/en/articles/9547008)**.
+
 - If you’ve claimed monthly API credits on your Max or Ultra plan, your Max or Ultra link ends. A Team Owner or Primary Owner can claim the team’s credits once the Team plan has been active for seven days.
 
 **Note:** If you'd rather keep your personal Claude account active alongside your new Team plan, check this box in the team-creation flow before completing your upgrade: **Keep your personal account separate**. We’ll set up a new workspace for this team and your existing chats and projects stay in your personal account. If you check this, your individual subscription stays active and your personal data stays in your individual account instead of moving into the Team org.

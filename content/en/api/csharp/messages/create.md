@@ -4295,3 +4295,28 @@ Console.WriteLine(message);
   }
 }
 ```
+
+## Example (Amazon Bedrock)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Bedrock;
+
+var client = new AnthropicBedrockMantleClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages =
+    [
+        new UserMessageParam("Hello, world")
+    ],
+    Model = "anthropic.claude-opus-5-5",
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```

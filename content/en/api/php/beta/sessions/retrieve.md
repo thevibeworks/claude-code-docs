@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/retrieve
 
 # Get Session
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/retrieve.md) of this page.
+
 `$client->beta->sessions->retrieve(string sessionID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsSession`
 
 **GET** `/v1/sessions/{session_id}`

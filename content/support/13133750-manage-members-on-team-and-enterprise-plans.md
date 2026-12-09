@@ -30,7 +30,7 @@ Admins and above can add members by following these steps:
 
 This sends an email invitation to the person. The invitation expires after 21 days, so you'll need to re-invite them if they don't accept within that time period.
 
-**Add multiple members at once:** You can invite multiple members by clicking "Bulk add" and typing or pasting email addresses separated by commas or new lines.
+**Add multiple members at once:** You can invite multiple members by typing or pasting email addresses in the Email field, separated by commas or new lines. You can also click "Upload CSV" to import a CSV file of email addresses.
 
 **Note:** The seat type selector only shows seat types your plan already owns. If all seats of the selected type are assigned, you'll be prompted to purchase one. See our guides for **[Team plans](https://support.claude.com/en/articles/12004354)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991)** for more information.
 
@@ -46,11 +46,11 @@ Admins and above can generate a shareable invite link and distribute it to teamm
 
 - **Team plans:** Invite links are enabled by default for new organizations.
 
-- **Enterprise plans (non-SSO):** Invite links are disabled by default. Admins can enable them in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
+- **Enterprise plans (non-SSO):** Invite links are disabled by default. To enable them, Admins can navigate to **[Organization settings > Members](https://claude.ai/admin-settings/members)**, click "Add member," and turn on Invite link in the "By invite link" tab. Owners and Primary Owners can also enable them in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
-- **SSO organizations:** Invite links are not available. Member provisioning is managed through your Identity Provider.
+- **SSO organizations:** Invite links are not available.
 
-To find and copy your invite link, navigate to **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**. New members who join via link are assigned to the lowest available seat tier, defaulting to a standard seat if none are available.
+To find and copy your invite link, navigate to **[Organization settings > Members](https://claude.ai/admin-settings/members)**, click "Add member," and select the "By invite link" tab. Owners and Primary Owners can also find it in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**. New members who join via link are assigned to the lowest available seat tier. If no seats are available on a self-serve Team or Enterprise plan, a seat is purchased automatically and charged to your organization. On sales-assisted plans and plans purchased through AWS Marketplace, no seat is purchased, and the person's request waits for an admin to review it.
 
 Admins can disable the link at any time—this immediately invalidates all existing links. Regenerating the link also invalidates the previous one.
 
@@ -86,19 +86,21 @@ Invites sent by members follow the same domain restrictions as other join method
 
 - **Team plans:** Member-to-member invites are enabled by default for new organizations.
 
-- **Enterprise plans:** Member-to-member invites are disabled by default. Admins can enable them from Admin settings.
+- **Enterprise plans (non-SSO):** Member-to-member invites are disabled by default. Owners and Primary Owners can enable them with the **Member invites** toggle in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
+
+- **SSO organizations:** Member-to-member invites are not available.
 
 ### Admin controls
 
-Admins can enable or disable member-to-member invites from the admin settings. When disabled, only admins can send invitations. Invitees added through member invites are assigned the default member role and placed in the lowest available seat tier.
+Owners and Primary Owners can enable or disable member-to-member invites with the Member invites toggle in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**. When disabled, only admins can send invitations. Invitees added through member invites are assigned the default member role and placed in the lowest available seat tier.
 
 ---
 
 ## Remove members
 
-You can remove a member by navigating to **[Organization settings > Members](https://claude.ai/admin-settings/members)**, clicking the menu button to the right of the member, then selecting "Remove from team." However, if you are an Owner or Primary Owner, you can't remove yourself from your organization. Another Primary Owner or Owner must remove you from the team.
+You can remove a member by navigating to **[Organization settings > Members](https://claude.ai/admin-settings/members)**, clicking the menu button to the right of the member, then selecting "Remove from team." However, if you are an Owner or Primary Owner, you can't remove yourself from your organization. If you're the Primary Owner, no one can remove you until you transfer the role to another member (see **[How do I change the Primary Owner?](#h_478c42af04)**). You then become an Owner. If you're an Owner, another Owner or the Primary Owner must remove you from the organization.
 
-For Enterprise organizations using SCIM provisioning, members are automatically removed from Claude when they are removed from your Identity Provider.
+For Enterprise organizations using SCIM provisioning, members other than the Primary Owner are automatically removed from Claude when they are removed from your Identity Provider.
 
 When a member is removed:
 
@@ -132,9 +134,9 @@ To export:
 
 ## Manage invitations
 
-### Resend an expired invitation
+### Resend a pending invitation
 
-You can resend an invite from **[Organization settings > Members](https://claude.ai/admin-settings/members)**. Click the “Pending” tab, find the member, and select to resend the invite.
+You can resend an invite from **[Organization settings > Members](https://claude.ai/admin-settings/members)**. Click the “Pending” tab, find the member, open the menu on the right side of their row, and select "Resend invite." This sends a new email and restarts the 21-day expiration period. An expired invitation no longer appears on the "Pending" tab. To invite that person again, click "Add member."
 
 ### Revoke a pending invitation
 

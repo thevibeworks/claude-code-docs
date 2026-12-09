@@ -64,6 +64,8 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Public links to artifacts you shared with anyone who has the link. These usually stop working. The artifact itself can still move, as a private copy.
 
+- Your Claude profile's list of artifacts. They come off your profile, and you can't add them back. You keep your username, and a public profile stays public. You can make it private, but making it public again requires a Pro, Max, or Ultra plan.
+
 - Pending share invites
 
 - Cowork tasks in the cloud, including scheduled tasks. On Pro, Max, and Ultra plans, tasks started since October 6, 2026 **[run in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_fd499216c4)**, even in Claude Desktop. They sit beside your chats, so they're easy to mistake for chats. Download any files or outputs you want to keep before you migrate.

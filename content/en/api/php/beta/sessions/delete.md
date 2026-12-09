@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/delete
 
 # Delete Session
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/delete.md) of this page.
+
 `$client->beta->sessions->delete(string sessionID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsDeletedSession`
 
 **DELETE** `/v1/sessions/{session_id}`

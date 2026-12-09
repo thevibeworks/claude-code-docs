@@ -42,7 +42,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > 3. Follow the steps to choose the **orgs** folder inside your Claude Science folder.
 > 4. Choose the projects to add, and review what comes with them.
 >
-> You can also add work from another account or organization you used if that work is stored on the same computer. Some organizations' work can't be added to another. The copy follows the settings of the account or organization you add it to, so make sure you're allowed to move it. Memories about you, websites you allowed, and skills you published don't come with it. To add your memories, and on Pro, Max, or Ultra the websites you allowed, sign in to the account and organization you used them with.
+> You can also add work from another account or organization you used if that work is stored on the same computer. Some organizations' work can't be added to another. You also may not be able to add work from a Team or Enterprise organization that you've left or that you use with a different login. The copy follows the settings of the account or organization you add it to, so make sure you're allowed to move it. Memories about you, websites you allowed, and skills you published don't come with it. To add your memories, and on Pro, Max, or Ultra the websites you allowed, sign in to the account and organization you used them with.
 >
 > How long it takes depends on how much you add. You can add more at any time, including after your access ends, and you don't need access to the app to do it.
 >
@@ -64,6 +64,8 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * Saved files, including figures and PDFs, with a record of how each was made where the app saved one. To use a file over 30 MB that came over, start a new chat in its project.
 > * Project instructions.
 > * Project memory. Claude uses it in new chats in the project, not in chats you moved.
+>
+> A project with more than about 2,000 files or 10 GB may come over as several projects, with "(older chats)" or "(more files)" after the name.
 >
 > **You can also choose to add:**
 >
@@ -99,7 +101,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * Other tools' results, helper agents' replies, and earlier versions of edited messages. Most code Claude ran comes as separate files in the project, with what it printed, and doesn't show in chats.
 > * Specialists and custom skills, if your admin blocks custom skills (Team and Enterprise). You can download or copy them from the app. See "How do I download my work from the app?"
 >
-> When you finish, you'll see any skipped skills, Specialists, or large files on the last screen, and you can download the full report. To keep older versions of files, see "How do I download my work from the app?"
+> When you finish, you'll see any skipped skills, Specialists, or large files on the last screen, and you can download the full report. On Pro, Max, and Ultra, that screen also has an **Add** button for some of your custom connectors, so you don't have to type them in again. To keep older versions of files, see "How do I download my work from the app?"
 
 > [accordion] What's changing?
 >

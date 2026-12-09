@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
 
 # List Agent Versions
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/agents/versions/list.md) of this page.
+
 **GET** `/v1/agents/{agent_id}/versions`
 
 List Agent Versions
@@ -132,6 +134,8 @@ List Agent Versions
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 

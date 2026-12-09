@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/memory_stores/memory_versi
 
 # Redact a Memory Version
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/memory_stores/memory_versions/redact.md) of this page.
+
 `$client->beta->memoryStores->memoryVersions->redact(string memoryVersionID, string memoryStoreID, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsMemoryVersion`
 
 **POST** `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`

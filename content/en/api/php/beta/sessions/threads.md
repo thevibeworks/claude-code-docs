@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/php/beta/sessions/threads
 
 # Threads
 
+See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions/threads.md) of this page.
+
 ## List Session Threads
 
 `$client->beta->sessions->threads->list(string sessionID, ?int limit, ?string page, ?list<ManagedAgentsSessionThreadStatus> statuses, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<ManagedAgentsSessionThread>`
