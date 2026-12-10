@@ -1,7 +1,7 @@
 ---
 title: Permission policies
 url: https://platform.claude.com/docs/en/managed-agents/permission-policies
-description: Control when agent and MCP tools run.
+description: Control which agent, MCP, and custom tool calls can run.
 featureMetadata:
   topic:
     title: Managed Agents
@@ -39,25 +39,27 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
-Permission policies apply to server-executed tools: the prebuilt agent toolset and MCP toolsets. A policy determines whether a tool’s calls run automatically, wait for your approval, or go to the server, which evaluates each call. Custom tools run in your application, under your control, so permission policies don’t apply to custom tools.
+Permission policies control which tool calls can run across the agent toolset, MCP toolsets, and custom tools. Your application runs custom tools itself, so check each call’s outcome before you run it.
 
 On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock).
 
 ## Permission policy types
 
+Use `auto` for most tools. On Anthropic-hosted Claude Managed Agents, its checks aren’t billed.
+
 | Policy | Behavior |
 | ----- | ----- |
-| `always_allow` | The tool executes automatically with no confirmation. |
-| `always_ask` | The session pauses and waits for your approval before executing. See [Respond to confirmation requests](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests) for the event flow. |
-| `auto` | The server evaluates each call and runs it, denies it, or pauses for your approval. See [Let the server evaluate each call with `auto`](https://platform.claude.com/docs/en/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto). |
+| `auto` | The server determines whether to allow the call, deny it, or ask you. |
+| `always_ask` | Each call waits for your approval. |
+| `always_allow` | Calls run without a check. |
 
-Each toolset kind has its own default: the agent toolset defaults to `always_allow`, and MCP toolsets default to `always_ask`.
+In the API, the agent toolset and custom tools default to `always_allow`, and MCP toolsets default to `always_ask`.
 
 A permission policy controls when an enabled tool runs. To remove a tool from the agent entirely, disable it instead. See [Disabling specific tools](https://platform.claude.com/docs/en/managed-agents/tools#disabling-specific-tools).
 
 ## Set a policy for a toolset
 
-You set permission policies in the agent’s `tools` (csharp, go: `Tools`) configuration when you create the agent, and you can change them later by [updating the agent](https://platform.claude.com/docs/en/managed-agents/agent-setup#update-an-agent). Running sessions keep the toolset configuration you created them with. Updates apply to sessions created afterward.
+You set permission policies in the agent’s `tools` (csharp, go: `Tools`) configuration when you create the agent, and you can change them later by [updating the agent](https://platform.claude.com/docs/en/managed-agents/agent-setup#update-an-agent). Running sessions keep the toolset configuration you created them with. Updates apply to sessions created afterward. To change an existing session’s policies, [update that session’s tools](https://platform.claude.com/docs/en/managed-agents/session-operations#updating-the-agent-configuration).
 
 ### Agent toolset permissions
 
@@ -721,11 +723,11 @@ Pass this `tools` (csharp, go: `Tools`) configuration when you create the agent.
 
 With the `auto` permission policy, the server evaluates each call before it runs. The evaluation considers context such as the tool, the call’s input, the agent’s earlier calls, and your intent, meaning what you have asked for. As a result, the server can treat two calls to the same tool differently. Each call has one of three outcomes:
 
-* **The call runs.** When the server determines that the call is safe, the tool runs as it would under `always_allow`.
-* **The call is denied.** When the server evaluates the call as high-risk, the tool does not run. The agent receives an error tool result with the content `Permission to use {tool_name} has been denied.` and `is_error` (java, php: `isError`; csharp, go: `IsError`) set to `true`. The session keeps running, and your client cannot override the denial.
-* **The call pauses for your approval.** When the server reaches no determination, the session pauses as it does under `always_ask`. See [Respond to confirmation requests](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests).
+* **The call is allowed.** When the server determines that the call is safe, it allows the call as it would under `always_allow`.
+* **The call is denied.** When the server evaluates the call as high-risk, it denies the call. The agent receives an error tool result with the content `Permission to use {tool_name} has been denied.` and `is_error` (java, php: `isError`; csharp, go: `IsError`) set to `true`. The session keeps running, and your client cannot override the denial.
+* **The call pauses for your approval.** When the server reaches no determination, the call waits as it does under `always_ask`. See [Respond to confirmation requests](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests).
 
-To turn on `auto`, set `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) to `{"type": "auto"}`. It goes in the same two places as the other policies: a [toolset’s `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`)](https://platform.claude.com/docs/en/managed-agents/permission-policies#set-a-policy-for-a-toolset) for the whole toolset or a [`configs` (csharp, go: `Configs`) entry](https://platform.claude.com/docs/en/managed-agents/permission-policies#override-an-individual-tool-policy) for one tool. The agent toolset and MCP toolsets both accept it. No toolset uses `auto` by default.
+To turn on `auto`, set `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) to `{"type": "auto"}`. It goes in the same places as the other policies: a [toolset’s `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`)](https://platform.claude.com/docs/en/managed-agents/permission-policies#set-a-policy-for-a-toolset) for the whole toolset or a [`configs` (csharp, go: `Configs`) entry](https://platform.claude.com/docs/en/managed-agents/permission-policies#override-an-individual-tool-policy) for one tool. The agent toolset and MCP toolsets both accept it. A custom tool takes it in its definition: see [Custom tools](https://platform.claude.com/docs/en/managed-agents/permission-policies#custom-tools). No toolset uses `auto` by default in the API.
 
 The following example sets `auto` as the default for the agent toolset and for the `github` MCP toolset, and overrides `bash` to `always_ask`:
 
@@ -1075,15 +1077,19 @@ The following example sets `auto` as the default for the agent toolset and for t
   ```
 </CodeGroup>
 
-What you post in `user.message` events counts as your intent, and it can lead the server to allow a call it would otherwise deny. The server does not read intent from a tool result, a fetched webpage, an MCP server’s response, or a message between [session threads](https://platform.claude.com/docs/en/managed-agents/session-threads#tool-permissions-and-custom-tools). The server evaluates some calls as high-risk no matter who asks. If you relay untrusted end-user input in `user.message` events, the server reads that input as your intent too, and it can get a call allowed. Configure `always_ask` on the tools you would not let that end user run without review.
+What you post in `user.message` events counts as your intent, and it can lead the server to allow a call it would otherwise deny. The server doesn’t count a tool result, a fetched webpage, an MCP server’s response, or a message between [session threads](https://platform.claude.com/docs/en/managed-agents/session-threads#tool-permissions-and-custom-tools) as your intent. The server can still read them as part of the session, and what they say can influence a later decision. The server evaluates some calls as high-risk no matter who asks.
+
+Untrusted end-user input that you relay in `user.message` events also counts as your intent, so it can lead the server to allow a call. Configure `always_ask` on the tools you would not let that end user run without review.
+
+If a `user.message` event sets a condition for a call, a tool result can still count as evidence that the condition is met. A false result can lead the server to allow the call.
 
 <Warning>
-  `auto` is not a human checkpoint. If the server determines that a call is safe, the call runs before anyone sees it, and its effects might not be reversible. If a person must review a tool’s calls before they run, configure `always_ask` on that tool.
+  `auto` is not a human checkpoint. No person reviews a call that the server allows, and its effects might not be reversible. If a person must review a tool’s calls before they run, configure `always_ask` on that tool. See [Approve risky actions](https://platform.claude.com/docs/en/managed-agents/secure-deployment#approve-risky-actions).
 </Warning>
 
 ## See how each call was evaluated
 
-Under any permission policy, each `agent.tool_use` and `agent.mcp_tool_use` event records the call’s permission check in two fields:
+Under any permission policy, each `agent.tool_use`, `agent.mcp_tool_use`, and `agent.custom_tool_use` event records the call’s permission check in two fields:
 
 * **`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`):** The outcome, which is `"allow"`, `"ask"`, or `"deny"`.
 * **`evaluation` (csharp, go: `Evaluation`):** An object whose `type` (csharp, go: `Type`) names the policy that produced the outcome. Under `auto`, it also records the server’s determination plus a `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) when the outcome is `ask` or `deny`.
@@ -1114,26 +1120,30 @@ The `evaluation` object takes one of the forms in the following table.
 
 | `evaluation` | Top-level `evaluated_permission` | Meaning |
 | ----- | ----- | ----- |
-| `{"type": "always_allow"}` | `"allow"` | The resolved policy is `always_allow`, so the call ran. |
+| `{"type": "always_allow"}` | `"allow"` | The resolved policy is `always_allow`, so it allowed the call. |
 | `{"type": "always_ask"}` | `"ask"` | The resolved policy is `always_ask`, so the call paused for your approval. |
-| `{"type": "auto", "evaluated_permission": {"type": "allow"}}` | `"allow"` | Under `auto`, the server determined that the call was safe, and it ran. |
+| `{"type": "auto", "evaluated_permission": {"type": "allow"}}` | `"allow"` | Under `auto`, the server allowed the call. |
 | `{"type": "auto", "evaluated_permission": {"type": "ask", "reason_code": "indeterminate"}}` | `"ask"` | Under `auto`, the server reached no determination, so the call paused for your approval. |
 | `{"type": "auto", "evaluated_permission": {"type": "deny", "reason_code": "high_risk"}}` | `"deny"` | Under `auto`, the server evaluated the call as high-risk and denied it. |
+| `{"type": "auto", "evaluated_permission": {"type": "deny", "reason_code": "indeterminate"}}` | `"deny"` | Under `auto`, the server denied the call without a determination, such as when the organization is out of credits or at a spend limit. |
 
 When `evaluation.type` is `"auto"`, its nested `evaluated_permission.type` repeats the event’s top-level `evaluated_permission`, so you can read the outcome from either field. A `reason_code` is a value for your client to branch on and keep in audit records, not text to display to end users.
 
-`evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`.
+`evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run) for which calls to a tool that is not enabled have an event.
 
-Write your client to tolerate a `type` (csharp, go: `Type`) in `evaluation` (csharp, go: `Evaluation`) or a `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) it does not recognize. `agent.custom_tool_use` events carry neither field, because permission policies do not govern [custom tools](https://platform.claude.com/docs/en/managed-agents/permission-policies#custom-tools).
+On [Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults) and [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-behave-differently), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
+
+Write your client to tolerate a `type` (csharp, go: `Type`) in `evaluation` (csharp, go: `Evaluation`) or a `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) it does not recognize.
 
 ## Respond to confirmation requests
 
 A tool call evaluates to `ask` under an `always_ask` policy, or under `auto` when the server reaches no determination. When that occurs:
 
-1. The session emits an `agent.tool_use` or `agent.mcp_tool_use` event.
-2. The session pauses with a `session.status_idle` event whose `stop_reason.type` is `requires_action`. The blocking event IDs are in the `stop_reason.event_ids` array. The session waits indefinitely for a response. A call from a thread of a [workflow run](https://platform.claude.com/docs/en/managed-agents/workflow-runs#while-a-run-is-open) reaches your client on the primary stream. While anything else in the session is working, the session can stay `running` and send no `session.status_idle`, so answer the tool-use event itself. The call waits only until the run finishes with that thread or the run ends. An interrupt might leave it waiting, so allow or deny it yourself.
-3. Send a `user.tool_confirmation` event for each blocking event, passing the event ID in the `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`) parameter. Set `result` (csharp, go: `Result`) to `"allow"` or `"deny"`. Use `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`) to explain a denial. You can send several confirmations in a single `events` request.
-4. Once all blocking events are resolved, the session transitions back to `running`. Allowed tools run. Denied tools do not run, and the agent receives a tool result saying the call was rejected, including your `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`).
+1. The session emits an `agent.tool_use`, `agent.mcp_tool_use`, or `agent.custom_tool_use` event.
+2. Send a `user.tool_confirmation` for each call whose `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) is `"ask"`, passing the event ID in the `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`) parameter. Set `result` (csharp, go: `Result`) to `"allow"` or `"deny"`. Use `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`) to explain a denial. You can send several confirmations in a single `events` request.
+3. Allowed tools run, and your application runs allowed custom tools and sends their results. Denied tools do not run, and the agent receives a tool result saying the call was rejected, including your `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`). Once you resolve all blocking calls, the session continues.
+
+If a call is still waiting when the session has nothing else to do, the session emits a `session.status_idle` event whose `stop_reason.type` is `requires_action`. Its `stop_reason.event_ids` lists the calls still waiting on you, including custom tool calls that need a [custom tool result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
 
 For example, a `bash` call paused under an `always_ask` policy appears on the stream as follows:
 
@@ -1157,7 +1167,9 @@ If you send a `user.tool_confirmation` for an event whose `evaluated_permission`
 
 To answer interactively instead, use `ant beta:sessions connect`, which shows the waiting call and sends this event when you allow or deny it. See [Connect to a Managed Agents session from your terminal](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect#follow-and-steer-the-session).
 
-In the following examples, the tool-use event IDs come from the `stop_reason.event_ids` array of the `session.status_idle` event. Learn more about [receiving events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#stream-events) in the Session event stream guide, or [subscribe to webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) to receive a notification when a session pauses for input.
+In a session with async tools, the agent’s other work can continue while a call waits for confirmation. A call that you allow can start while an earlier call still waits. The `session.status_idle` event might never come. When the call’s tool-use event arrives, answer the call with that event’s ID. See [how approvals work with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-safety#approvals-hold-one-call).
+
+In the following examples, the tool-use event IDs come from the `stop_reason.event_ids` array of the `session.status_idle` event for calls whose `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) is `ask`. Learn more about [receiving events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#stream-events) in the Session event stream guide, or [subscribe to webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) to receive a notification when a session pauses for input.
 
 <CodeGroup>
   ```bash cURL
@@ -1408,7 +1420,290 @@ In the following examples, the tool-use event IDs come from the `stop_reason.eve
 
 ## Custom tools
 
-Permission policies do not apply to custom tools. When the agent calls a custom tool, your application receives an `agent.custom_tool_use` event and is responsible for determining whether to run it before sending back a `user.custom_tool_result`. See [Answer tool calls that pause the session](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session) for the full flow.
+Before you set a policy on a custom tool, make sure your application acts on each call’s outcome. Otherwise, it can run denied calls or calls that are waiting for approval. Older tool runners and environment workers can run denied calls too, so update to the latest SDK version first.
+
+To set the policy, add `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) to the [custom tool definition](https://platform.claude.com/docs/en/managed-agents/tools#custom-tools). With `auto`, the server relies on the tool’s name and description, so describe what the tool changes.
+
+The following example sets `auto` on a tool that adds a note to a support ticket:
+
+<CodeGroup defaultLanguage="CLI">
+  ```bash cURL
+  curl -fsSL https://api.anthropic.com/v1/agents \
+    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: managed-agents-2026-04-01" \
+    -H "content-type: application/json" \
+    -d '{
+      "name": "Support Agent",
+      "model": "claude-opus-5-5",
+      "tools": [
+        {
+          "type": "custom",
+          "name": "add_ticket_note",
+          "description": "Add an internal note to one support ticket and return the note ID.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ticket_id": {"type": "string", "description": "The ticket ID"},
+              "note": {"type": "string", "description": "The text of the note"}
+            },
+            "required": ["ticket_id", "note"]
+          },
+          "permission_policy": {"type": "auto"}
+        }
+      ]
+    }'
+  ```
+
+  <CodeGroupItem>
+    ```bash CLI
+    ant apply agent.md
+    ```
+
+    <File filename="agent.md">
+      ```markdown
+      ---
+      name: Support Agent
+      model: claude-opus-5-5
+      tools:
+        - type: custom
+          name: add_ticket_note
+          description: Add an internal note to one support ticket and return the note ID.
+          input_schema:
+            type: object
+            properties:
+              ticket_id:
+                type: string
+                description: The ticket ID
+              note:
+                type: string
+                description: The text of the note
+            required:
+              - ticket_id
+              - note
+          permission_policy:
+            type: auto
+      ---
+      ```
+    </File>
+  </CodeGroupItem>
+
+  ```python Python
+  agent = client.beta.agents.create(
+      name="Support Agent",
+      model="claude-opus-5-5",
+      tools=[
+          {
+              "type": "custom",
+              "name": "add_ticket_note",
+              "description": "Add an internal note to one support ticket and return the note ID.",
+              "input_schema": {
+                  "type": "object",
+                  "properties": {
+                      "ticket_id": {"type": "string", "description": "The ticket ID"},
+                      "note": {"type": "string", "description": "The text of the note"},
+                  },
+                  "required": ["ticket_id", "note"],
+              },
+              "permission_policy": {"type": "auto"},
+          },
+      ],
+  )
+  ```
+
+  ```typescript TypeScript
+  const agent = await client.beta.agents.create({
+    name: "Support Agent",
+    model: "claude-opus-5-5",
+    tools: [
+      {
+        type: "custom",
+        name: "add_ticket_note",
+        description: "Add an internal note to one support ticket and return the note ID.",
+        input_schema: {
+          type: "object",
+          properties: {
+            ticket_id: { type: "string", description: "The ticket ID" },
+            note: { type: "string", description: "The text of the note" }
+          },
+          required: ["ticket_id", "note"]
+        },
+        permission_policy: { type: "auto" }
+      }
+    ]
+  });
+  ```
+
+  ```csharp C#
+  using System.Collections.Generic;
+  using System.Text.Json;
+  using Anthropic.Models.Beta.Agents;
+
+  var agent = await client.Beta.Agents.Create(new()
+  {
+      Name = "Support Agent",
+      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Tools =
+      [
+          new BetaManagedAgentsCustomToolParams
+          {
+              Name = "add_ticket_note",
+              Description = "Add an internal note to one support ticket and return the note ID.",
+              InputSchema = new()
+              {
+                  Properties = new Dictionary<string, JsonElement>
+                  {
+                      ["ticket_id"] = JsonSerializer.SerializeToElement(
+                          new { type = "string", description = "The ticket ID" }
+                      ),
+                      ["note"] = JsonSerializer.SerializeToElement(
+                          new { type = "string", description = "The text of the note" }
+                      ),
+                  },
+                  Required = ["ticket_id", "note"],
+              },
+              PermissionPolicy = new BetaManagedAgentsAutoPolicy(),
+          },
+      ],
+  });
+  ```
+
+  ```go Go
+  agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
+  	Name: "Support Agent",
+  	Model: anthropic.BetaManagedAgentsModelConfigParams{
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  	},
+  	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
+  		OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
+  			Name:        "add_ticket_note",
+  			Description: "Add an internal note to one support ticket and return the note ID.",
+  			InputSchema: anthropic.BetaManagedAgentsCustomToolInputSchemaParam{
+  				Properties: map[string]any{
+  					"ticket_id": map[string]any{
+  						"type":        "string",
+  						"description": "The ticket ID",
+  					},
+  					"note": map[string]any{
+  						"type":        "string",
+  						"description": "The text of the note",
+  					},
+  				},
+  				Required: []string{"ticket_id", "note"},
+  			},
+  			PermissionPolicy: anthropic.BetaManagedAgentsCustomToolParamsPermissionPolicyUnion{
+  				OfAuto: &anthropic.BetaManagedAgentsAutoPolicyParam{},
+  			},
+  		},
+  	}},
+  })
+  if err != nil {
+  	panic(err)
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.core.JsonValue;
+  import com.anthropic.models.beta.agents.*;
+  import java.util.Map;
+
+  void main() {
+      // ...
+      var agent = client.beta().agents().create(
+          AgentCreateParams.builder()
+              .name("Support Agent")
+              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+              .addTool(
+                  BetaManagedAgentsCustomToolParams.builder()
+                      .name("add_ticket_note")
+                      .description("Add an internal note to one support ticket and return the note ID.")
+                      .inputSchema(
+                          BetaManagedAgentsCustomToolInputSchema.builder()
+                              .properties(
+                                  BetaManagedAgentsCustomToolInputSchema.Properties.builder()
+                                      .putAdditionalProperty(
+                                          "ticket_id",
+                                          JsonValue.from(Map.of("type", "string", "description", "The ticket ID"))
+                                      )
+                                      .putAdditionalProperty(
+                                          "note",
+                                          JsonValue.from(Map.of("type", "string", "description", "The text of the note"))
+                                      )
+                                      .build()
+                              )
+                              .addRequired("ticket_id")
+                              .addRequired("note")
+                              .build()
+                      )
+                      .permissionPolicy(BetaManagedAgentsAutoPolicy.builder().build())
+                      .build()
+              )
+              .build()
+      );
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Beta\Agents\BetaManagedAgentsAutoPolicy;
+  use Anthropic\Beta\Agents\BetaManagedAgentsCustomToolInputSchema;
+  use Anthropic\Beta\Agents\BetaManagedAgentsCustomToolParams;
+  use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+
+  $agent = $client->beta->agents->create(
+      name: 'Support Agent',
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      tools: [
+          BetaManagedAgentsCustomToolParams::with(
+              name: 'add_ticket_note',
+              description: 'Add an internal note to one support ticket and return the note ID.',
+              inputSchema: BetaManagedAgentsCustomToolInputSchema::with(
+                  properties: [
+                      'ticket_id' => ['type' => 'string', 'description' => 'The ticket ID'],
+                      'note' => ['type' => 'string', 'description' => 'The text of the note'],
+                  ],
+                  required: ['ticket_id', 'note'],
+              ),
+              permissionPolicy: BetaManagedAgentsAutoPolicy::with(),
+          ),
+      ],
+  );
+  ```
+
+  ```ruby Ruby
+  agent = client.beta.agents.create(
+    name: "Support Agent",
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    tools: [
+      {
+        type: "custom",
+        name: "add_ticket_note",
+        description: "Add an internal note to one support ticket and return the note ID.",
+        input_schema: {
+          type: "object",
+          properties: {
+            ticket_id: { type: "string", description: "The ticket ID" },
+            note: { type: "string", description: "The text of the note" }
+          },
+          required: ["ticket_id", "note"]
+        },
+        permission_policy: { type: "auto" }
+      }
+    ]
+  )
+  ```
+</CodeGroup>
+
+### Act on the outcome of each call
+
+In your application, check the [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) value](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated) on each call before you run it:
+
+* **`allow`:** Run the tool and [send the result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
+* **`ask`:** [Approve or deny the call](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests) first, and run it only if you approved it.
+* **`deny`:** Skip the call. The agent receives a tool result saying the call was denied.
+
+Skip any call that closed before you ran it, such as after an interrupt. See [Return a custom tool result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
+
+You can use the [tool runners](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference#session-tool-runner) in Python SDK 2.16.0, TypeScript SDK 1.16.0, Go SDK 2.17.0, and later versions to handle this logic for you. [Environment workers](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference#sdk-helpers) in those versions handle it too. Your application still sends the confirmation for an `ask` call.
 
 ## Next steps
 

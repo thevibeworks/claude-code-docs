@@ -71,15 +71,15 @@ To learn more, refer to the following articles:
 | ----------------------------------- | ---- | ----- | ----- | ------------- |
 | Request data exports                |      |       |       | ✅             |
 | Request Primary Ownership transfers |      |       |       | ✅             |
+| Manage SSO / auth                   |      |       | ✅     | ✅             |
+| Manage<br>feedback settings         |      |       | ✅     | ✅             |
 
 ## Security and data controls (Enterprise plan only)
 
 |                                | User | Admin | Owner | Primary Owner |
 | ------------------------------ | ---- | ----- | ----- | ------------- |
-| Manage SSO / auth              |      |       | ✅     | ✅             |
 | Request audit logs             |      |       | ✅     | ✅             |
 | Manage data retention controls |      |       | ✅     | ✅             |
-| Manage<br>feedback settings    |      |       | ✅     | ✅             |
 
 ## Usage analytics (Enterprise plans)
 

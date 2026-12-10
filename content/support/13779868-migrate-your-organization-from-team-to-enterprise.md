@@ -56,17 +56,11 @@ Your underlying data is preserved even when a capability is turned off. For exam
 
 The following capabilities are default-off for Enterprise plans:
 
-- Skills and by dependency, Skill creation and Skill sharing (both public and within the organization)
+- Code execution and file creation (only for organizations created before April 3, 2026)
 
-- Code execution and file creation
-
-- Claude Design, Claude Slides, and Claude Docs (in Organization settings > Artifacts)
-
-- Explore (in Organization settings > Artifacts)
+- Explore (in **Organization settings > Artifacts**)
 
 - Standalone Claude Design at claude.ai/design
-
-- Claude in Chrome
 
 ### Per-user spend limits
 
@@ -100,7 +94,7 @@ Read more about groups, group spend limits, and custom roles:
 
 For detailed setup instructions, refer to **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885)** and **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195).**
 
-**Note:** Once you turn on SSO, existing users will be forced to log out and log back in.
+**Note:** Turning on SSO doesn't log anyone out. If you turn on **Require SSO for Claude**, it applies the next time each user logs in.
 
 ### Billing and usage configuration
 

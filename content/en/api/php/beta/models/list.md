@@ -150,6 +150,9 @@ var_dump($page);
         "string"
       ],
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },

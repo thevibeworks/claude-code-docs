@@ -39,7 +39,7 @@ Your primary owner [creates an Enterprise Admin API key](https://platform.claude
 
 A write replaces the whole list, so read the list first, and then send the full list that you want. If you’re replacing a range that is in use, follow the steps in [If you move traffic to a new range](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api#if-you-move-traffic-to-a-new-range) instead.
 
-Every request must include the [`anthropic-version` header](https://platform.claude.com/docs/en/api/versioning) and the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: admin-ip-allowlist-2026-10-22`. While the allowlist is on, send requests from an address that is on the list. IPv4 and IPv6 each need their own range.
+Every request must include the [`anthropic-version` header](https://platform.claude.com/docs/en/api/versioning) and the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: admin-ip-allowlist-2026-10-22`. While the allowlist is on, send requests from an address that is on the list. IPv4 and IPv6 each need their own range. The SDK and the `ant` CLI send the beta header for you. They read a token from `ANTHROPIC_AUTH_TOKEN` or a key from `ANTHROPIC_API_KEY`. When both are set, they send the key, so unset it to use a token.
 
 <Steps>
   <Step title="Read the current list">
@@ -56,6 +56,76 @@ Every request must include the [`anthropic-version` header](https://platform.cla
           -H "anthropic-beta: admin-ip-allowlist-2026-10-22"
         ```
       </CodeGroupItem>
+
+      ```bash CLI
+      ant beta:organization:ip-allowlist retrieve
+      ```
+
+      ```python Python
+      client = anthropic.Anthropic()
+
+      allowlist = client.beta.organization.ip_allowlist.retrieve()
+
+      print(f"ranges: {', '.join(allowlist.ip_ranges)}")
+      print(f"version: {allowlist.ip_ranges_version}")
+      ```
+
+      ```typescript TypeScript
+      const client = new Anthropic();
+
+      const allowlist = await client.beta.organization.ipAllowlist.retrieve();
+
+      console.log(`ranges: ${allowlist.ip_ranges.join(", ")}`);
+      console.log(`version: ${allowlist.ip_ranges_version}`);
+      ```
+
+      ```csharp C#
+      AnthropicClient client = new();
+
+      var allowlist = await client.Beta.Organization.IPAllowlist.Retrieve();
+
+      Console.WriteLine($"ranges: {string.Join(", ", allowlist.IPRanges)}");
+      Console.WriteLine($"version: {allowlist.IPRangesVersion}");
+      ```
+
+      ```go Go
+      client := anthropic.NewClient()
+
+      allowlist, err := client.Beta.Organization.IPAllowlist.Get(context.Background(), anthropic.BetaOrganizationIPAllowlistGetParams{})
+      if err != nil {
+      	log.Fatal(err)
+      }
+
+      fmt.Printf("ranges: %s\n", strings.Join(allowlist.IPRanges, ", "))
+      fmt.Printf("version: %s\n", allowlist.IPRangesVersion)
+      ```
+
+      ```java Java
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      var allowlist = client.beta().organization().ipAllowlist().retrieve();
+
+      IO.println("ranges: " + String.join(", ", allowlist.ipRanges()));
+      IO.println("version: " + allowlist.ipRangesVersion());
+      ```
+
+      ```php PHP
+      $client = new Client();
+
+      $allowlist = $client->beta->organization->ipAllowlist->retrieve();
+
+      echo 'ranges: ' . implode(', ', $allowlist->ipRanges) . "\n";
+      echo "version: {$allowlist->ipRangesVersion}\n";
+      ```
+
+      ```ruby Ruby
+      client = Anthropic::Client.new
+
+      allowlist = client.beta.organization.ip_allowlist.retrieve
+
+      puts "ranges: #{allowlist.ip_ranges.join(", ")}"
+      puts "version: #{allowlist.ip_ranges_version}"
+      ```
     </CodeGroup>
 
     The response has the ranges, a version that identifies this list, and the state of the allowlist:
@@ -95,6 +165,109 @@ Every request must include the [`anthropic-version` header](https://platform.cla
           "ip_ranges": ["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"],
           "ip_ranges_version": "09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8"
         }'
+      ```
+
+      ```bash CLI
+      ant beta:organization:ip-allowlist update \
+        --ip-range 198.51.100.0/24 \
+        --ip-range 203.0.113.0/24 \
+        --ip-range 2001:db8::/48 \
+        --ip-ranges-version 09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8
+      ```
+
+      ```python Python
+      client = anthropic.Anthropic()
+
+      allowlist = client.beta.organization.ip_allowlist.update(
+          ip_ranges=["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"],
+          ip_ranges_version="09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8",
+      )
+
+      print(f"ranges: {', '.join(allowlist.ip_ranges)}")
+      print(f"version: {allowlist.ip_ranges_version}")
+      ```
+
+      ```typescript TypeScript
+      const client = new Anthropic();
+
+      const allowlist = await client.beta.organization.ipAllowlist.update({
+        ip_ranges: ["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"],
+        ip_ranges_version: "09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8"
+      });
+
+      console.log(`ranges: ${allowlist.ip_ranges.join(", ")}`);
+      console.log(`version: ${allowlist.ip_ranges_version}`);
+      ```
+
+      ```csharp C#
+      AnthropicClient client = new();
+
+      var allowlist = await client.Beta.Organization.IPAllowlist.Update(new()
+      {
+          IPRanges = ["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"],
+          IPRangesVersion = "09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8"
+      });
+
+      Console.WriteLine($"ranges: {string.Join(", ", allowlist.IPRanges)}");
+      Console.WriteLine($"version: {allowlist.IPRangesVersion}");
+      ```
+
+      ```go Go
+      client := anthropic.NewClient()
+
+      allowlist, err := client.Beta.Organization.IPAllowlist.Update(context.Background(), anthropic.BetaOrganizationIPAllowlistUpdateParams{
+      	IPRanges:        []string{"198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"},
+      	IPRangesVersion: "09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8",
+      })
+      if err != nil {
+      	log.Fatal(err)
+      }
+
+      fmt.Printf("ranges: %s\n", strings.Join(allowlist.IPRanges, ", "))
+      fmt.Printf("version: %s\n", allowlist.IPRangesVersion)
+      ```
+
+      ```java Java
+      import com.anthropic.models.beta.organization.ipallowlist.IpAllowlistUpdateParams;
+
+      void main() {
+          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+          var params = IpAllowlistUpdateParams.builder()
+              .addIpRange("198.51.100.0/24")
+              .addIpRange("203.0.113.0/24")
+              .addIpRange("2001:db8::/48")
+              .ipRangesVersion("09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8")
+              .build();
+          var allowlist = client.beta().organization().ipAllowlist().update(params);
+
+          IO.println("ranges: " + String.join(", ", allowlist.ipRanges()));
+          IO.println("version: " + allowlist.ipRangesVersion());
+      }
+      ```
+
+      ```php PHP
+      $client = new Client();
+
+      $allowlist = $client->beta->organization->ipAllowlist->update(
+          ipRanges: ['198.51.100.0/24', '203.0.113.0/24', '2001:db8::/48'],
+          ipRangesVersion: '09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8',
+      );
+
+      echo 'ranges: ' . implode(', ', $allowlist->ipRanges) . "\n";
+      echo "version: {$allowlist->ipRangesVersion}\n";
+      ```
+
+      ```ruby Ruby
+      client = Anthropic::Client.new
+
+      allowlist = client.beta.organization.ip_allowlist.update(
+        ip_ranges: ["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"],
+        ip_ranges_version: "09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8"
+      )
+
+      puts "ranges: #{allowlist.ip_ranges.join(", ")}"
+      puts "version: #{allowlist.ip_ranges_version}"
       ```
     </CodeGroup>
 

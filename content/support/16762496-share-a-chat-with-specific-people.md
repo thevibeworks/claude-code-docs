@@ -74,9 +74,9 @@ On Team and Enterprise plans, sharing stays inside your organization unless an a
 
 - A coworker who isn't a member of your organization yet counts as outside it, so you can invite them only if an admin has turned on **Share chats externally**.
 
-- On Enterprise plans, admins can export audit logs that include sharing activity.
+- On Enterprise plans, Owners and Primary Owners can export audit logs that include sharing activity.
 
-Admins control chat sharing in **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in the **Sharing** section:
+Owners and Primary Owners control chat sharing in **[Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in the **Sharing** section:
 
 - **Share chats:** Turns chat sharing on or off for your organization. The two settings below apply only while this is on. Turning it off also turns off **Share chats externally**, and people outside your organization don't get access back.
 

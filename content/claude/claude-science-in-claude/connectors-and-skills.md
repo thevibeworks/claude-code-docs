@@ -10,7 +10,10 @@ Claude Science in Claude is a set of plugins. A plugin can bring [skills](https:
 
 > [!NOTE]
 >
-> For the Claude Science desktop app, see its [connectors and skills](https://claude.com/docs/claude-science/connectors-and-skills.md).
+> These cases are covered on other pages:
+>
+> * **You use the Claude Science desktop app**: see its [connectors and skills](https://claude.com/docs/claude-science/connectors-and-skills.md)
+> * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](https://claude.com/docs/claude-science/migration-faq.md) for dates and how to add your app work to Claude
 
 ## What each plugin covers
 
@@ -32,22 +35,22 @@ The **Claude Science** plugin is in the **Claude Science: Research and analysis*
 | Omics datasets | ArrayExpress, GEO, MetaboLights, MGnify, and PRIDE |
 | Drug research | ChEMBL, ClinicalTrials.gov, Drugs\@FDA, Open Targets, openFDA drug labels, and PubMed. Builds a dossier on a disease or condition |
 
-When you [connect your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) with an NVIDIA GPU, Claude can also run models such as AlphaFold2, Boltz-2, DiffDock-L, ESM-2, Borzoi, and scGPT.
+When you [connect your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) with an NVIDIA GPU, Claude can run AlphaFold2, Boltz-2, DiffDock-L, ESM-2, Borzoi, scGPT, and other models.
 
-Some plugins look things up on public websites. On a Pro, Max, or Ultra plan, these lookups usually need both **Allow plugin-listed web requests** and **Use the internet while making files** (in some accounts, **Allow network egress**) to be on in **Settings > Capabilities**. On Team and Enterprise plans, an Owner controls these settings.
+Some plugins look things up on public websites. To reach them on a Pro, Max, or Ultra plan, Claude usually needs both **Allow plugin-listed web requests** and **Use the internet while making files** (in some accounts, **Allow network egress**) to be on in **Settings > Capabilities**. On Team and Enterprise plans, an Owner controls these settings.
 
 To see the websites a plugin uses and the terms for its databases and software, open the plugin in **Plugins** or **Customize**, whichever your sidebar shows.
 
 ## Use a skill
 
-When your task matches a skill, Claude can load it. You can pick a life sciences plugin's skill yourself: type `/` in the message box and select it. The **Claude Science** plugin's skills aren't listed there, so ask for what you want in your message, such as "Use Claude Science to review the literature on this topic."
+Claude can load a skill when your task calls for it. To choose a skill yourself, type `/` in the message box and select it. To use one of the **Claude Science** plugin's skills, ask for what you want: "Use Claude Science to review the literature on this topic."
 
 ## Connectors that come with plugins
 
-Some of these plugins list connectors: PubMed, bioRxiv, Clinical Trials (for ClinicalTrials.gov), and ChEMBL. On a Pro, Max, or Ultra plan, Claude connects them when you add **Claude Science: Life sciences**, if **Create and edit files** and **Use the internet while making files** are on. On Team plans, when an Owner turns on **Claude Science: Life sciences**, it can also connect these.
+Some of these plugins list connectors: PubMed, bioRxiv, Clinical Trials (for ClinicalTrials.gov), and ChEMBL. On a Pro, Max, or Ultra plan, Claude connects them when you add **Claude Science: Life sciences**, if **Create and edit files** and **Use the internet while making files** are on. On Team and Enterprise plans, Claude can connect them for members when an Owner turns on **Claude Science: Life sciences**.
 
 When you look for papers, Claude may offer you connectors that search papers in your field.
 
-When you remove a plugin, you can also remove its connectors. A connector you keep stays connected until you disconnect it.
+When you remove a plugin, choose which of its connectors to remove too. Claude can still use the ones you keep.
 
 [Connectors](https://claude.com/docs/connectors/getting-started.md) explains how connectors work in Claude.

@@ -12,15 +12,15 @@ Admins and above can generate, copy, disable, and regenerate the invite link for
 
 - **Team plans:** Invite links are enabled by default for new organizations.
 
-- **Enterprise plans (non-SSO):** Invite links are disabled by default. Admins can enable them from **[Organization settings > Identity and access](https://claude.ai/admin-settings/identity)**.
+- **Enterprise plans (non-SSO):** Invite links are disabled by default. To enable them, Admins can navigate to **[Organization settings > Members](https://claude.ai/admin-settings/members)**, click "Add member," and turn on Invite link in the "By invite link" tab. Owners and Primary Owners can also enable them in **[Organization settings > Organization and access](https://claude.ai/admin-settings/organization)**.
 
-- **SSO organizations:** Invite links are not available. Member provisioning is managed through your Identity Provider.
+- **SSO organizations:** Invite links are not available.
 
 ### Find and share your invite link
 
-1. Navigate to **[Organization settings > Identity and access](https://claude.ai/admin-settings/identity)**.
+1. Navigate to **[Organization settings > Members](https://claude.ai/admin-settings/members)** and click "Add member."
 
-2. Find **Invite link** in the **Global access settings** section.
+2. Select the "By invite link" tab. If the **Invite link** toggle is off, turn it on.
 
 3. Click the button to the right of the link to copy it.
 
@@ -37,7 +37,7 @@ Admins and above can generate, copy, disable, and regenerate the invite link for
 
 ### How seat assignment works
 
-Members who join via link are assigned to the lowest available seat tier. If no seats are available, a standard seat is created automatically.
+Members who join via link are assigned to the lowest available seat tier. If no seats are available on a self-serve Team or Enterprise plan, a seat is purchased automatically and charged to your organization. On sales-assisted plans and plans purchased through AWS Marketplace, no seat is purchased, and the person's request waits for an admin to review it.
 
 ### Security
 
@@ -45,9 +45,9 @@ Invite link joins respect your organization's existing security controls:
 
 - **Allowed domains:** Only users with an email address on your organization's **[allowed domains list](https://support.claude.com/en/articles/13325567-account-management-faqs#h_b54c41c86c)** can join. Anyone else will see an error.
 
-- **Seat limits:** If your organization has reached the maximum number of seats its plan allows, link joiners will see an error prompting them to contact their admin. This is the plan's maximum, not the number of seats you've purchased.
+- **Seat limits:** If your organization has reached its seat limit, link joiners aren't added. They see a message that their request was sent to their admin, and an admin can approve it once a seat is free. On self-serve Team plans, the seat limit is the maximum number of seats the plan allows, not the number of seats you've purchased. On sales-assisted plans and plans purchased through AWS Marketplace, it's the number of seats you've purchased. Self-serve Enterprise plans have no seat limit once the plan is purchased.
 
-**Note:** Members who join via invite link are always added automatically, regardless of your organization's new member approval setting. If you need to review members before they join, share individual email invitations instead of the invite link.
+**Note:** Members who join via invite link are added automatically, regardless of your organization's new member approval setting. Two exceptions: On some plans, people with a university email address (such as .edu or .ac.uk) follow that setting, so they may need admin approval first. And if your organization has reached its seat limit, requests from anyone who uses the link wait for an admin (see "Seat limits"). If you need to review members before they join, share individual email invitations instead of the invite link.
 
 ---
 

@@ -68,6 +68,8 @@ The `clear_tool_uses_20250919` strategy clears tool results when conversation co
 
 When activated, the API automatically clears the oldest tool results in chronological order. The API replaces each cleared result with placeholder text indicating to Claude that it was removed. By default, only tool results are cleared. You can optionally clear both tool results and tool calls (the tool use parameters) by setting `clear_tool_inputs` to `true`.
 
+With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), you can answer a tool call with `status: "running"`. The strategy never clears such a call. It also never clears any of that call’s results even after the call has ended. The strategy doesn’t count such a call for `keep` or for a `trigger` in `tool_uses`, and the call’s tokens stay in the prompt.
+
 ### Thinking block clearing
 
 The `clear_thinking_20251015` strategy manages `thinking` blocks from earlier assistant turns. This strategy gives you control over thinking preservation: you can choose to keep more thinking blocks to maintain reasoning continuity, or clear them more aggressively to save context space.
@@ -1755,6 +1757,8 @@ You can use both thinking block clearing and tool result clearing together:
 </CodeGroup>
 
 ## Configuration options for tool result clearing
+
+None of these options clears a tool call that you answered with `status: "running"`. None clears that call’s results either: see [Tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing).
 
 | Configuration option | Default | Description |
 | ----- | ----- | ----- |

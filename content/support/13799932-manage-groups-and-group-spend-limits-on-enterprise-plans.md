@@ -168,7 +168,7 @@ A pooled budget only starts counting spend after it is created and resets each m
 
 5. Click "Save."
 
-The spend limit applies to all members of the group. Members who also have an individual spend limit set are governed by their individual limit instead.
+If the group isn't in the table, it doesn't have a spend limit yet. To add one, click the + button (Add spend limit) above the table, select the group, set a monthly spend limit, and click "Add spend limit." The spend limit applies to all members of the group. Members who also have an individual spend limit set are governed by their individual limit instead.
 
 ### Choose how multi-group spend limits resolve
 
@@ -190,6 +190,6 @@ When determining a member's effective spend limit, the system evaluates in this 
 
 2. **Group limit**—if the member has no individual limit, the system checks their group memberships. If the member belongs to multiple groups with spend limits, your **When members have more than one limit** setting determines whether the highest or lowest limit applies.
 
-3. **No limit**—if the member has no individual limit and belongs to no groups with spend limits, no spend limit is applied.
+3. **No individual or group limit**—if the member has no individual limit and belongs to no groups with spend limits or pooled budgets, the default limit for their seat type applies. If that default is "Unlimited," no spend limit is applied. No spend limit is applied if "Highest limit" is selected and one of their groups is set to "No member limit." If a member with no individual or group limit is blocked and **[Organization settings > Usage](https://claude.ai/admin-settings/usage)** shows "Not set" for their seat type, no default limit is saved for that seat type. To fix this, set a limit for that seat type, even "Unlimited."
 
 For a view of how spend limits are affecting your organization, see the **Blocked by a spend limit** section at the top of **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**. **Blocked by a spend limit** is built for usage-based Enterprise plans. Orgs without usage-based seats only see how many members are blocked or near their limit right now. Learn more about **[monitoring usage and spend on Enterprise plans](https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan#h_ae17ec8236)**.

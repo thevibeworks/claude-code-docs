@@ -46,7 +46,7 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 | [Keep credentials in vaults](https://platform.claude.com/docs/en/managed-agents/secure-deployment#keep-credentials-in-vaults) | `injection_location` (java, php: `injectionLocation`; csharp, go: `InjectionLocation`) and `networking` (csharp, go: `Networking`) on each environment variable credential | Request headers only, and `limited` networking with only the hosts the key is for |
 | [Keep credentials in vaults](https://platform.claude.com/docs/en/managed-agents/secure-deployment#keep-credentials-in-vaults) | How your application authenticates to the Claude API | Where you can, a Workload Identity Federation rule enabled in one workspace only, otherwise an API key scoped to one workspace |
 | [Restrict web search and web fetch](https://platform.claude.com/docs/en/managed-agents/secure-deployment#restrict-web-search-and-web-fetch) | `allowed_domains` (java, php: `allowedDomains`; csharp, go: `AllowedDomains`) on each web tool | An allowlist on each tool. On `web_fetch`, list only the sites the agent needs. On `web_search`, list the sites you want results from |
-| [Approve risky actions](https://platform.claude.com/docs/en/managed-agents/secure-deployment#approve-risky-actions) | `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) on each tool | `auto` on `bash`, `write`, `edit`, `web_fetch`, and MCP tools that only read data. `always_ask` instead on a tool if you cannot undo its changes outside the sandbox or if relayed end-user text alone should not make it run |
+| [Approve risky actions](https://platform.claude.com/docs/en/managed-agents/secure-deployment#approve-risky-actions) | `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) on each tool | `auto` on most tools, as that section’s table shows. `always_ask` instead on a tool if you cannot undo its changes outside the sandbox or if relayed end-user text alone should not make it run |
 | [Give the agent the smallest tool set](https://platform.claude.com/docs/en/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) | `default_config.enabled` (java, php: `defaultConfig.enabled`; csharp, go: `DefaultConfig.Enabled`) on the agent toolset | `false`, then enable the tools the agent needs |
 | [Keep untrusted input away from powerful tools](https://platform.claude.com/docs/en/managed-agents/secure-deployment#keep-untrusted-input-away-from-powerful-tools) | Which tools and credentials an agent holds when it reads untrusted input | No agent that reads untrusted input has a tool on `always_allow` that writes files, runs commands, or changes records |
 | [Set limits and a way to stop](https://platform.claude.com/docs/en/managed-agents/secure-deployment#set-limits-and-a-way-to-stop) | `budget` (csharp, go: `Budget`) on each session and deployment | A cap sized to what you expect a run to cost |
@@ -323,6 +323,8 @@ The `web_fetch` tool also opens only URLs that have already appeared in the sess
 | An MCP tool result | No |
 | A file attached to a user message | No |
 
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), Claude calls custom tools from scripts and not directly. A URL in a custom tool’s result can count only after two steps. First, Claude reads that the script has ended. Then, Claude writes the whole URL in a message or a later script. The URL can then count as if its source were marked Yes unless the result is marked `is_error: true`. This holds even if the tool only repeats input that a script built.
+
 In a multiagent session, `web_fetch` opens a URL from another agent only if it reached that agent through a source marked Yes. A custom tool’s result from a direct call counts as a source marked Yes. This holds even if Claude wrote its text, for example when the tool repeats its input. A URL can count even when it is written without `https://`, such as `example.com/docs`. The `web_fetch` tool cannot always open a link that shows words instead of its URL, such as “Contact support.” If the agent must fetch a URL that has not appeared in the session, send it in a user message.
 
 This rule reduces the chance that injected text builds a URL that carries private data. End-user text, search results, fetched pages, and custom tool results can still add URLs, so keep `allowed_domains` (java, php: `allowedDomains`; csharp, go: `AllowedDomains`) set. The Messages API applies a similar rule with a different list of sources. See [URL validation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#url-validation).
@@ -331,7 +333,7 @@ A domain list on `web_fetch` does not limit the `bash` tool. [Limit the network]
 
 ## Approve risky actions
 
-Set `auto` on `bash`, `write`, `edit`, `web_fetch`, and MCP tools that only read data. Use `always_ask` instead on a tool if you cannot undo its changes outside the sandbox. Also, use it if end-user text that you relay should not be enough to make the tool run. A [permission policy](https://platform.claude.com/docs/en/managed-agents/permission-policies) determines whether the server allows a tool call, holds it for your approval, or evaluates it.
+Set `auto` on most tools, as the following table shows. Use `always_ask` instead on a tool if you cannot undo its changes outside the sandbox. Also, use it if end-user text that you relay or text in a tool result should not be enough to make the tool run. A [permission policy](https://platform.claude.com/docs/en/managed-agents/permission-policies) determines whether the server allows a tool call, holds it for your approval, or evaluates it.
 
 | Tool | Recommended policy | Why |
 | ----- | ----- | ----- |
@@ -339,21 +341,23 @@ Set `auto` on `bash`, `write`, `edit`, `web_fetch`, and MCP tools that only read
 | `bash`, `write`, `edit` | `auto`. Use `always_ask` on a tool if you cannot undo its changes outside the sandbox. Use `always_ask` on `bash` if you relay end-user text | The agent toolset default is `always_allow`, which runs every call without approval |
 | `web_fetch` | `auto` | A URL the agent fetches can carry data to the site it points to |
 | `web_search` | `always_ask` if the agent handles data you would not want sent in a search query. Otherwise `always_allow` | `allowed_domains` (java, php: `allowedDomains`; csharp, go: `AllowedDomains`) limits which sites results come from, not what the query contains |
-| MCP tools that only read data | `auto`, set for each tool in the toolset’s `configs` (csharp, go: `Configs`) | The toolset default stays `always_ask`, so a tool the MCP server adds later still waits for approval |
-| MCP tools that change data | `always_ask` | This is the MCP toolset default. Keep it |
-| Custom tools | Your code determines whether each call runs | Permission policies do not apply |
+| MCP tools that only read data | `auto`, set for each tool in the toolset’s `configs` (csharp, go: `Configs`) | Set `always_ask` in the toolset’s `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`), so a tool the MCP server adds later still waits for approval |
+| MCP tools that change data | `auto`, set for each tool in the toolset’s `configs` (csharp, go: `Configs`). Use `always_ask` on a tool if you cannot undo its changes outside the sandbox | Set `always_ask` in the toolset’s `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`), so a tool without its own policy still waits for approval |
+| Custom tools | `auto`. Use `always_ask` on a tool if you cannot undo its effects or if relayed end-user text alone should not make it run | The default, `always_allow`, passes every call to your application without a check |
 
-The toolset in [Give the agent the smallest tool set](https://platform.claude.com/docs/en/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) applies these policies.
+The toolset in [Give the agent the smallest tool set](https://platform.claude.com/docs/en/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) applies these policies to the built-in tools.
 
-The [`auto` policy](https://platform.claude.com/docs/en/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto) lets the server run a call, deny it, or pause for approval. A person cannot approve every call in a long run, so the server checks each one instead. Pair `auto` with limited networking, a key with narrow permissions, a budget, and an alert on idle sessions. `auto` is not a human checkpoint, so if a person must review a tool’s calls before they run, use `always_ask` on that tool.
+The [`auto` policy](https://platform.claude.com/docs/en/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto) lets the server allow a call, deny it, or pause for approval. A person cannot approve every call in a long run, so the server checks each one instead. Pair `auto` with limited networking, a key with narrow permissions, a budget, and an alert on idle sessions. `auto` is not a human checkpoint, so if a person must review a tool’s calls before they run, use `always_ask` on that tool.
 
-`auto` treats text in `user.message` events and the description in a `user.define_outcome` event as your instruction, including end-user text you relay.
+`auto` treats text in `user.message` events and the description in a `user.define_outcome` event as your instruction, including end-user text you relay. `auto` can also read earlier tool results, and text in a result can influence how the server evaluates a later call. See [Let the server evaluate each call with `auto`](https://platform.claude.com/docs/en/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto).
 
-A paused session waits indefinitely, so an unattended session needs a client that answers paused calls or interrupts the session.
+A paused session waits indefinitely, so an unattended session needs a client that answers paused calls or interrupts the session. In a session with async tools, a call that waits for approval doesn’t stop the agent’s other work. See [Approvals hold one call](https://platform.claude.com/docs/en/managed-agents/async-tools-safety#approvals-hold-one-call).
 
 Review each paused call before you allow it. A client that allows every call without showing it to a person is the same as `always_allow`. See [Respond to confirmation requests](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests) and [See how each call was evaluated](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated).
 
-Have a person approve each call to a tool that can move money, such as a tool for payments, withdrawals, transfers, or payouts. If the tool takes a permission policy, set it to `always_ask`, not `always_allow` or `auto`. If it’s a custom tool, don’t run a call until a person has approved it. For text to add to the agent’s system prompt, see [Payments, account numbers, and financial records](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#payments-account-numbers-and-financial-records).
+Your application runs custom tools, so run only the calls that are allowed. See [Act on the outcome of each call](https://platform.claude.com/docs/en/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
+
+Have a person approve each call to a tool that can move money, such as a tool for payments, withdrawals, transfers, or payouts. Set the tool’s permission policy to `always_ask`, not `always_allow` or `auto`. If it’s a custom tool, don’t run a call until a person has approved it. For text to add to the agent’s system prompt, see [Payments, account numbers, and financial records](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#payments-account-numbers-and-financial-records).
 
 ## Give the agent the smallest tool set
 
@@ -791,6 +795,8 @@ The following sample limits `web_fetch` to `help.example.com` with `allowed_doma
   ```
 </CodeGroup>
 
+The sample leaves `lookup_order` on `always_allow` because the tool only reads and the application checks its calls.
+
 An [agent update](https://platform.claude.com/docs/en/managed-agents/agent-setup#update-semantics) replaces the whole `tools` (csharp, go: `Tools`) array, so send every entry you want to keep.
 
 An agent update reaches only new sessions, so also check deployments, agents that list this agent, and existing sessions:
@@ -802,13 +808,13 @@ An agent update reaches only new sessions, so also check deployments, agents tha
 Limit MCP servers and custom tools to what the agent needs, too:
 
 * **MCP servers:** An MCP toolset enables every tool the server exposes by default. Set `default_config.enabled` (java, php: `defaultConfig.enabled`; csharp, go: `DefaultConfig.Enabled`) to `false` and enable named tools, so tools a server adds later stay off. Remove servers the agent does not use. See [MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector#configure-which-mcp-tools-are-available).
-* **Custom tools:** Your application runs them, and permission policies do not apply. Validate each call’s input in your application and limit what the tool can touch.
+* **Custom tools:** Your application runs them. Validate each call’s input in your application and limit what the tool can touch.
 
 ## Keep untrusted input away from powerful tools
 
 Check which tools and credentials an agent holds whenever it reads untrusted input, which is text that someone outside your team can write. This section uses two terms:
 
-* **Untrusted input:** Webpages, search results, support tickets, emails, repository files, uploads, MCP server results, and end-user messages that you relay
+* **Untrusted input:** Webpages, search results, support tickets, emails, repository files, uploads, MCP server results, custom tool results that carry outside text, and end-user messages that you relay
 * **Powerful tools:** `bash`, `write`, `edit`, `web_fetch`, `web_search`, MCP tools and custom tools that write or send data, and any tool that uses a credential
 
 Text in untrusted input can tell the agent to use a powerful tool it holds. The support agent reads tickets, so it reaches your order API only through the custom tool `lookup_order`. Your application checks that the order belongs to the ticket’s sender.
@@ -817,7 +823,7 @@ Text in untrusted input can tell the agent to use a powerful tool it holds. The 
 | ----- | ----- | ----- |
 | Tickets, emails, or uploads | `bash` with a credential | Replace `bash` with a custom tool that does one thing. If the agent must keep `bash`, approve each call with `always_ask` |
 | Webpages or search results | Writing files or changing records | Turn off the web tools, or limit them to sites you operate or trust |
-| MCP results or repository files | MCP tools that write | Keep the MCP toolset on `always_ask`. Enable only the tools the agent needs |
+| MCP results or repository files | MCP tools that write | Use `always_ask` on an MCP tool that writes if you cannot undo its changes. Also, use it if text in a tool result should not be enough to make it run. Enable only the tools the agent needs |
 | A mounted GitHub repository | Any tool | Mount only repositories you trust. An agent with `read` loads skills from the repository’s `.claude/skills` directory as agent instructions, with no review step. See [Load skills from a GitHub repository](https://platform.claude.com/docs/en/managed-agents/skills#load-skills-from-a-github-repository) |
 | Any untrusted input | Writing to a [memory store](https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session) | Attach the store as `read_only` unless the agent must write. The default is `read_write`, and later sessions read saved text as trusted memory |
 

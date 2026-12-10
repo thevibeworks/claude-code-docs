@@ -156,9 +156,7 @@ A change you make in the `/plugin` menu goes through [`/reload-plugins`](https:/
 
 When `/reload-plugins` runs and the reload would trigger a full re-read, Claude Code shows a warning and doesn't apply the reload. Run `/reload-plugins --force` to apply it anyway.
 
-`/reload-plugins` also runs in sessions without an interactive terminal, such as the desktop app, the Agent SDK, and [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `-p`, when you type it into the session directly. Requires Claude Code v2.1.260 or later.
-
-In those sessions the reload applies everything except plugin MCP server changes, which [take effect in your next session](https://code.claude.com/docs/en/plugins/cli-reference.md#reload-plugins) and so never cost a full re-read mid-session.
+`/reload-plugins` also runs in sessions without an interactive terminal, such as the desktop app, the Agent SDK, and [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `-p`, when you type it into the session directly. Requires Claude Code v2.1.260 or later. In those sessions the reload applies everything except [plugin MCP server changes](https://code.claude.com/docs/en/plugins/cli-reference.md#reload-plugins).
 
 #### Plugins you enable and then disable in one session
 
@@ -335,6 +333,19 @@ For a per-session summary, run `/usage`. After the main conversation's first res
 The `Prompt cache (main)` line also names the likely cause of the last miss when Claude Code can identify one, for example `likely cause: tool definitions changed`. The likely-cause text requires Claude Code v2.1.260 or later.
 
 For visibility across an organization, the OpenTelemetry exporter reports cache read and creation tokens per user and session. See [Monitor usage](https://code.claude.com/docs/en/monitoring-usage.md) for the metric and event attribute reference.
+
+### Check the prompt cache in VS Code
+
+In the [VS Code extension](https://code.claude.com/docs/en/vs-code.md), the chat panel's prompt box tracks how much time the prompt cache has left.
+
+**Prompt cache clock**: a clock icon in the prompt box estimates how much time the conversation's [prompt cache](#how-the-cache-is-organized) has left before it expires. It counts down from the cache's five-minute or one-hour [lifetime](#cache-lifetime), and each response that uses the cache restarts the countdown. Apart from compaction, the [actions that invalidate the cache](#actions-that-invalidate-the-cache) don't reset the clock.
+
+Where you see the minutes left in the countdown depends on the **New Look** setting:
+
+* With the [**New Look** setting](https://code.claude.com/docs/en/vs-code-settings.md#turn-the-new-look-on-or-off) off, the icon shows the minutes left during the countdown, such as **12m**.
+* With the **New Look** setting on, the icon stays hidden during the countdown, so hover over the model name in the prompt box to see the minutes left. After you change the model, effort level, thinking, or fast mode, the countdown continues, but you don't see the minutes until the next response.
+
+When the countdown runs out, or right after the conversation is [compacted](#compacting-the-conversation), you see the icon without minutes until the next response. After the countdown, the cache has likely expired, so the response to your next message can be slower and more expensive while the cache rebuilds. If the five-minute lifetime keeps running out between your messages, see [Choose the TTL yourself](#choose-the-ttl-yourself).
 
 ## Subagents and the cache
 

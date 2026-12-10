@@ -115,6 +115,9 @@ var_dump($modelInfo);
 {
   "id": "claude-opus-5-5",
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },

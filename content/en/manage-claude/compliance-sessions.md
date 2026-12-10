@@ -326,7 +326,7 @@ Transcript content honors the retention period described under [Sessions on user
 
 Cowork sessions started on claude.ai web or mobile and Claude Tag sessions started in Slack run in the cloud in Anthropic-managed environments; Claude Tag sessions can also run on a self-hosted runner pool. The Compliance API exposes these remote sessions through two endpoints: `GET /v1/compliance/apps/sessions/remote` lists session metadata, and `GET /v1/compliance/apps/sessions/remote/{session_id}/messages` returns one session’s transcript. Both require the `read:compliance_user_data` scope, and both count against the shared Compliance API rate limit plus a second request budget specific to these endpoints; see [429 Too Many Requests](https://platform.claude.com/docs/en/manage-claude/compliance-errors#429-too-many-requests).
 
-The list endpoint defaults to organization-wide scope: leave off `organization_ids[]` to include every claude.ai organization your key can read, or pass up to 500 values to narrow the scope. To scope the list to specific users instead, pass 1–10 `user_ids[]` values. Obtain the IDs from [List organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users). The filter matches the session’s owning user, so agent-owned sessions, including agent-owned Claude Tag sessions, are excluded whenever `user_ids[]` is set. Bound the results in time with `created_at` range parameters (`gte`, `gt`, `lt`, `lte`, in RFC 3339 format). There is no `updated_at` or `scheduled_task_id` filter. The following request lists sessions created since a given date.
+The list endpoint defaults to organization-wide scope: leave off `organization_ids[]` to include every claude.ai organization your key can read, or pass up to 500 values to narrow the scope. To scope the list to specific users instead, pass 1–10 `user_ids[]` values. Obtain the IDs from [List organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users). The filter matches the session’s owning user, so agent-owned sessions, including agent-owned Claude Tag sessions, are excluded whenever `user_ids[]` is set. Bound the results in time with `created_at` range parameters (`gte`, `gt`, `lt`, `lte`, in RFC 3339 format). There is no `scheduled_task_id` filter. To list sessions by their latest activity instead, see [Poll for sessions with new activity](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#poll-for-sessions-with-new-activity). The following request lists sessions created since a given date.
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -377,7 +377,7 @@ curl --fail-with-body -sS -G \
 }
 ```
 
-Results are sorted in reverse chronological order (newest first) by `created_at` and capped at `limit` results for each response (default 100, max 500). The endpoint paginates with `page` and `next_page` tokens (see [Paginate results](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#paginate-results)): pass the response’s `next_page` value back as the `page` query parameter on the next request, and stop when `next_page` is `null`.
+By default (`order_by=created_at`), results are sorted in reverse chronological order (newest first) by `created_at`. Each response holds at most `limit` results (default 100, max 500). The endpoint paginates with `page` and `next_page` tokens (see [Paginate results](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#paginate-results)): pass the response’s `next_page` value back as the `page` query parameter on the next request, and stop when `next_page` is `null`.
 
 A session is owned by either a user or an agent, never both. For user-owned sessions, `user` carries the owner’s ID and email address (`email_address` is `null` when the user is no longer a member of an organization your key can read) and `agent_id` is `null`. For agent-owned sessions (for example, a Claude Tag session started by a Slack mention), `user` is `null` and `agent_id` carries the agent’s ID (prefix `cagt_`). On those sessions, `started_by_user` identifies the human who started the session when one is recorded, so it can be `null` on a Claude Tag session. On user-owned sessions, `started_by_user` is `null`.
 
@@ -439,6 +439,32 @@ curl --fail-with-body -sS -G \
 ```
 
 The filter returns scheduled task runs that take place in the project conversation or a thread. It does not return runs that have a session of their own. Apart from threads on a user’s machine, it does not return sessions that one of the project’s sessions starts for a user. The project’s `chats_count` does not count them either.
+
+### Poll for sessions with new activity
+
+To keep an export current, list every session once in the default order. Then, poll with `order_by=updated_at` and `updated_at.gte` (or `updated_at.gt`) to list the sessions that were active since a given time, least recently active first. On this endpoint, `updated_at` is the time of a session’s latest transcript activity. The list can include sessions that were last active shortly before the time you pass. The following request lists sessions with activity since a given time.
+
+```bash cURL
+curl --fail-with-body -sS -G \
+  "https://api.anthropic.com/v1/compliance/apps/sessions/remote" \
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  --data-urlencode "order_by=updated_at" \
+  --data-urlencode "updated_at.gte=2026-12-03T08:00:00Z" \
+  --data-urlencode "limit=500"
+```
+
+Each entry has the same fields as in the default order. Do the following on each run:
+
+* **Start about 2 hours before your last completed run started.** A run is complete when it reaches a `null` `next_page` and you have fetched its transcripts. Count the first listing in the default order as a run. Record when each run starts, and set the next run’s `updated_at.gte` to about 2 hours before the last completed run’s start. Don’t use the latest `updated_at` that you received: `updated_at` can trail the activity, in a long turn by 1 hour or more, and one session’s time can be stored after another session’s later time.
+* **Follow `next_page` until it is `null`,** with the same parameters on every page. The list follows new activity and ends when it reaches the present.
+* **Deduplicate on `id`.** Overlapping runs return a session more than once, and so can one run if the session is active during it. Keep the latest entry, fetch the session’s transcript again even if its `updated_at` has not changed, and deduplicate its messages on `id`.
+
+On the first page, `updated_at.gte` or `updated_at.gt` must be within the last 30 days. After a longer break, list every session in the default order once, then poll again.
+
+Also list every session in the default order from time to time. In rare cases, a session’s activity time is recorded late or not at all, and the poll misses that activity with no error. Fetching a session’s transcript does not depend on that time. A change of status and a deletion do not advance `updated_at`, so the poll does not report them either.
+
+With `order_by=updated_at`, the only other filter that you can use is `organization_ids[]`, and `updated_at.*` filters work only with `order_by=updated_at`. A request that breaks one of these rules returns a 400. See [Invalid remote session order or filter](https://platform.claude.com/docs/en/manage-claude/compliance-errors#invalid-remote-session-order-or-filter). These requests also have a rate limit of their own. See [429 Too Many Requests](https://platform.claude.com/docs/en/manage-claude/compliance-errors#429-too-many-requests).
 
 ### Retrieve a remote session transcript
 

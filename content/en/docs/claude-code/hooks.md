@@ -520,7 +520,7 @@ In addition to the [common fields](#common-fields), HTTP hooks accept these fiel
 
 | Field | Required | Description |
 | :- | :- | :- |
-| `url` | yes | URL to send the POST request to |
+| `url` | yes | URL to send the POST request to. If the [Bash sandbox](https://code.claude.com/docs/en/sandboxing.md) is on, add the URL's host to [`sandbox.network.allowedDomains`](https://code.claude.com/docs/en/settings-reference#sandbox-network-alloweddomains) |
 | `headers` | no | Additional HTTP headers as key-value pairs. Values support environment variable interpolation using `$VAR_NAME` or `${VAR_NAME}` syntax. Only variables listed in `allowedEnvVars` are resolved |
 | `allowedEnvVars` | no | List of environment variable names that may be interpolated into header values. References to unlisted variables are replaced with empty strings. Required for any env var interpolation to work |
 | `onFailure` | no | Whether the action that triggered the hook goes ahead when the hook fails: `"continue"` or `"block"`. See [Block the action when a hook fails](#block-the-action-when-a-hook-fails) for `"block"` and for leaving the field unset. Requires Claude Code v2.1.295 or later |

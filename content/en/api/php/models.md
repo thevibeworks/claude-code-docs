@@ -139,6 +139,9 @@ var_dump($page);
     {
       "id": "claude-opus-5-5",
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -343,6 +346,9 @@ var_dump($modelInfo);
 {
   "id": "claude-opus-5-5",
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },
@@ -491,6 +497,10 @@ var_dump($modelInfo);
 ### Model Capabilities
 
 - `class ModelCapabilities`
+
+  - `CapabilitySupport asyncTools`
+
+    Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
 
   - `CapabilitySupport batch`
 

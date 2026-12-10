@@ -42,7 +42,7 @@ Owners and Primary Owners select how join requests are handled:
 
 **Approve automatically:** Users are added to the organization’s lowest available seat tier automatically when they ask to join. Billing begins as soon as a user joins. If no seats are available on a self-serve Team or Enterprise plan, a seat is purchased automatically and charged to your organization. On sales-assisted plans and plans purchased through AWS Marketplace, no seat is purchased, and the person's request waits for an admin to review it.
 
-**Require admin approval:** The admin reviews and approves each join request individually. Users aren't added to the organization until the admin approves. Billing begins when the request is approved—if no seats are available at that point, a new seat is purchased.
+**Require admin approval:** The admin reviews and approves each join request individually. Users aren't added to the organization until the admin approves. Billing begins when the request is approved. If no seats are available, the admin is prompted to purchase one when they click "Approve," or to contact an Owner if they don't have billing access.
 
 This approval mode also applies to invitations sent by existing members of your organization. For additional details, see **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans)**.
 

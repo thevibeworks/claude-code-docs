@@ -199,6 +199,10 @@ Update Deployment
 
         format: int32
 
+  - `Optional<BetaManagedAgentsSessionAsyncToolsParams> asyncTools`
+
+    Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.
+
   - `Optional<BetaManagedAgentsBudgetLimit> budget`
 
     Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created afterwards are uncapped). The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
@@ -578,6 +582,22 @@ Update Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `class BetaManagedAgentsSessionAsyncToolsEnabled`
+
+      The agent can keep working while its tool calls run.
+
+      - `JsonValue type = "enabled"`
+
+    - `class BetaManagedAgentsSessionAsyncToolsDisabled`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `JsonValue type = "disabled"`
 
   - `OffsetDateTime createdAt`
 
@@ -1103,6 +1123,9 @@ public final class Main {
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

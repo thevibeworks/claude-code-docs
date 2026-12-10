@@ -9,7 +9,7 @@ See the [Amazon Bedrock version](/docs/en/api/php/beta/bedrock/sessions.md) of t
 
 ## Create Session
 
-`$client->beta->sessions->create(Agent agent, string environmentID, ?BetaManagedAgentsBudgetLimit budget, ?list<InitialEvent> initialEvents, ?array<string,string> metadata, ?list<Resource> resources, ?string title, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsSession`
+`$client->beta->sessions->create(Agent agent, string environmentID, ?BetaManagedAgentsSessionAsyncToolsParams asyncTools, ?BetaManagedAgentsBudgetLimit budget, ?list<InitialEvent> initialEvents, ?array<string,string> metadata, ?list<Resource> resources, ?string title, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsSession`
 
 **POST** `/v1/sessions`
 
@@ -24,6 +24,10 @@ Create Session
 - `environmentID: string`
 
   ID of the `environment` defining the container configuration for this session.
+
+- `asyncTools?: optional BetaManagedAgentsSessionAsyncToolsParams`
+
+  Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with `enabled`, session creation fails with an error if the model does not support async tools.
 
 - `budget?: optional BetaManagedAgentsBudgetLimit`
 
@@ -74,6 +78,10 @@ Create Session
   - `?\Datetime archivedAt`
 
     When the session was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
 
   - `?BetaManagedAgentsBudgetLimit budget`
 
@@ -133,6 +141,7 @@ $client = new Client(apiKey: 'my-anthropic-api-key');
 $betaManagedAgentsSession = $client->beta->sessions->create(
   agent: 'agent_011CZkYpogX7uDKUyvBTophP',
   environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  asyncTools: ['type' => 'enabled'],
   budget: [
     'maxListCost' => ['amount' => '2500', 'currency' => BetaCurrency::USD],
     'type' => 'limit',
@@ -217,6 +226,9 @@ var_dump($betaManagedAgentsSession);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -375,6 +387,10 @@ List Sessions
 
     When the session was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
+
   - `?BetaManagedAgentsBudgetLimit budget`
 
     The session's enforced spend ceiling, or null when no budget is set.
@@ -509,6 +525,9 @@ var_dump($page);
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "budget": null,
       "created_at": "2026-03-15T10:00:00Z",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -620,6 +639,10 @@ Get Session
   - `?\Datetime archivedAt`
 
     When the session was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
 
   - `?BetaManagedAgentsBudgetLimit budget`
 
@@ -741,6 +764,9 @@ var_dump($betaManagedAgentsSession);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -868,6 +894,10 @@ Update Session
   - `?\Datetime archivedAt`
 
     When the session was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
 
   - `?BetaManagedAgentsBudgetLimit budget`
 
@@ -1022,6 +1052,9 @@ var_dump($betaManagedAgentsSession);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1190,6 +1223,10 @@ Archive Session
 
     When the session was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
+
   - `?BetaManagedAgentsBudgetLimit budget`
 
     The session's enforced spend ceiling, or null when no budget is set.
@@ -1310,6 +1347,9 @@ var_dump($betaManagedAgentsSession);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1744,6 +1784,10 @@ var_dump($betaManagedAgentsSession);
 
     When the session was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
+
   - `?BetaManagedAgentsBudgetLimit budget`
 
     The session's enforced spend ceiling, or null when no budget is set.
@@ -1831,6 +1875,54 @@ var_dump($betaManagedAgentsSession);
   - `?list<Tool> tools`
 
     Replacement tool list. Full replacement: the provided array becomes the new value. Send an empty array to clear; omit to preserve.
+
+### Beta Managed Agents Session Async Tools
+
+- `class BetaManagedAgentsSessionAsyncTools`
+
+  - `class BetaManagedAgentsSessionAsyncToolsEnabled`
+
+    - `"enabled" type`
+
+  - `class BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    - `"disabled" type`
+
+### Beta Managed Agents Session Async Tools Disabled
+
+- `class BetaManagedAgentsSessionAsyncToolsDisabled`
+
+  - `"disabled" type`
+
+### Beta Managed Agents Session Async Tools Disabled Params
+
+- `class BetaManagedAgentsSessionAsyncToolsDisabledParams`
+
+  - `"disabled" type`
+
+### Beta Managed Agents Session Async Tools Enabled
+
+- `class BetaManagedAgentsSessionAsyncToolsEnabled`
+
+  - `"enabled" type`
+
+### Beta Managed Agents Session Async Tools Enabled Params
+
+- `class BetaManagedAgentsSessionAsyncToolsEnabledParams`
+
+  - `"enabled" type`
+
+### Beta Managed Agents Session Async Tools Params
+
+- `class BetaManagedAgentsSessionAsyncToolsParams`
+
+  - `class BetaManagedAgentsSessionAsyncToolsEnabledParams`
+
+    - `"enabled" type`
+
+  - `class BetaManagedAgentsSessionAsyncToolsDisabledParams`
+
+    - `"disabled" type`
 
 ### Beta Managed Agents Session Multiagent
 
@@ -2122,7 +2214,7 @@ var_dump($betaManagedAgentsSession);
 
   - `string toolUseID`
 
-    The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+    The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
   - `?list<Content> content`
 
@@ -2244,7 +2336,7 @@ List Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?string denyMessage`
 
@@ -2268,7 +2360,7 @@ List Events
 
     - `string customToolUseID`
 
-      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?list<Content> content`
 
@@ -2305,6 +2397,14 @@ List Events
     - `\Datetime processedAt`
 
       Timestamp when this tool use was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.
 
     - `?string sessionThreadID`
 
@@ -2834,7 +2934,7 @@ List Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
     - `?list<Content> content`
 
@@ -3299,7 +3399,7 @@ Stream Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?string denyMessage`
 
@@ -3323,7 +3423,7 @@ Stream Events
 
     - `string customToolUseID`
 
-      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?list<Content> content`
 
@@ -3360,6 +3460,14 @@ Stream Events
     - `\Datetime processedAt`
 
       Timestamp when this tool use was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.
 
     - `?string sessionThreadID`
 
@@ -3889,7 +3997,7 @@ Stream Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
     - `?list<Content> content`
 
@@ -5386,7 +5494,7 @@ List Session Thread Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?string denyMessage`
 
@@ -5410,7 +5518,7 @@ List Session Thread Events
 
     - `string customToolUseID`
 
-      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?list<Content> content`
 
@@ -5447,6 +5555,14 @@ List Session Thread Events
     - `\Datetime processedAt`
 
       Timestamp when this tool use was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.
 
     - `?string sessionThreadID`
 
@@ -5976,7 +6092,7 @@ List Session Thread Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
     - `?list<Content> content`
 
@@ -6356,7 +6472,7 @@ Stream Session Thread Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?string denyMessage`
 
@@ -6380,7 +6496,7 @@ Stream Session Thread Events
 
     - `string customToolUseID`
 
-      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `?list<Content> content`
 
@@ -6417,6 +6533,14 @@ Stream Session Thread Events
     - `\Datetime processedAt`
 
       Timestamp when this tool use was processed.
+
+    - `?ManagedAgentsAgentEvaluatedPermission evaluatedPermission`
+
+      The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.
+
+    - `?ManagedAgentsAgentToolEvaluation evaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.
 
     - `?string sessionThreadID`
 
@@ -6946,7 +7070,7 @@ Stream Session Thread Events
 
     - `string toolUseID`
 
-      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=php#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
     - `?list<Content> content`
 

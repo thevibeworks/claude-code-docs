@@ -6356,6 +6356,10 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     - `?bool isError`
 
+    - `?Status status`
+
+      The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
     - `?string toolsetName`
 
       For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -7829,6 +7833,10 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
       - `?Content content`
 
       - `?bool isError`
+
+      - `?Status status`
+
+        The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
 
       - `?string toolsetName`
 
@@ -9651,6 +9659,24 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
       The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response.
 
+  - `class BetaWaitTool20261101`
+
+    - `"wait_20261101" type`
+
+    - `"wait" name`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `?BetaCacheControlEphemeral cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `?int maxWaitSeconds`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
 ### Beta Search Result Block Param
 
 - `class BetaSearchResultBlockParam`
@@ -10819,6 +10845,10 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
   - `?bool isError`
 
+  - `?Status status`
+
+    The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
   - `?string toolsetName`
 
     For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -11963,6 +11993,24 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
       The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response.
 
+  - `class BetaWaitTool20261101`
+
+    - `"wait_20261101" type`
+
+    - `"wait" name`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `?BetaCacheControlEphemeral cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `?int maxWaitSeconds`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
 ### Beta Tool Use Block
 
 - `class BetaToolUseBlock`
@@ -13076,6 +13124,26 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
   - `BetaMessageContentParam content`
 
   - `"user" role`
+
+### Beta Wait Tool 20261101
+
+- `class BetaWaitTool20261101`
+
+  - `"wait_20261101" type`
+
+  - `"wait" name`
+
+    Name of the tool.
+
+    This is how the tool will be called by the model and in `tool_use` blocks.
+
+  - `?BetaCacheControlEphemeral cacheControl`
+
+    Create a cache control breakpoint at this content block.
+
+  - `?int maxWaitSeconds`
+
+    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
 
 ### Beta Web Fetch Block
 

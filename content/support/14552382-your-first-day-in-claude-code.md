@@ -10,12 +10,12 @@
 
 To use the terminal instead, pick the command that matches your machine and paste it into a terminal.
 
-| **Your setup**       | **Command**                                |
-| -------------------- | ------------------------------------------ |
-| macOS / Linux / WSL  | `curl -fsSL <https://claude.ai/install.sh> |
-| Windows (PowerShell) | `irm <https://claude.ai/install.ps1>       |
-| Homebrew             | `brew install --cask claude-code`          |
-| npm (Node 18+)       | `npm install -g @anthropic-ai/claude-code` |
+| **Your setup**       | **Command**                                      |
+| -------------------- | ------------------------------------------------ |
+| macOS / Linux / WSL  | `curl -fsSL https://claude.ai/install.sh | bash` |
+| Windows (PowerShell) | `irm https://claude.ai/install.ps1 | iex`        |
+| Homebrew             | `brew install --cask claude-code`                |
+| npm (Node 18+)       | `npm install -g @anthropic-ai/claude-code`       |
 
 **Tip:** Do not run the npm install with `sudo`, as this causes file-permission problems later.
 
@@ -59,7 +59,7 @@ Claude Code reads your files on demand, so there’s nothing to upload or attach
 
 ## Step 4: Understand the one safety rule (1 minute)
 
-Claude will **always ask before changing a file or running a command.** When it proposes a change, you will see a diff and three choices:
+In manual mode, Claude asks before changing a file or running most commands. By default, new terminal and VS Code sessions start in auto mode instead: Claude works without routine prompts, and a separate model, the classifier, checks actions such as shell commands and network requests. To be asked, press Shift+Tab until the status bar shows "manual mode on," or choose "Manual" in Claude Desktop's mode selector. When it proposes a change, you will see a diff and three choices:
 
 - **Yes** — apply this single change.
 
@@ -67,7 +67,7 @@ Claude will **always ask before changing a file or running a command.** When it 
 
 - **No** — reject the change and explain why.
 
-You can press **Shift+Tab** at any time to cycle between modes (Plan → Accept Edits → default). If a change produces an unexpected result, your git history remains untouched until you commit, so `git checkout` will undo it.
+You can press **Shift+Tab** at any time to cycle between modes (Auto → Manual → Accept edits → Plan). If a change produces an unexpected result, your git history remains untouched until you commit, so `git checkout` will undo it.
 
 ---
 

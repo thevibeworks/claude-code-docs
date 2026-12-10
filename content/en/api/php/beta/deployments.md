@@ -7,7 +7,7 @@ url: https://platform.claude.com/docs/en/api/php/beta/deployments
 
 ## Create Deployment
 
-`$client->beta->deployments->create(Agent agent, string environmentID, list<BetaManagedAgentsDeploymentInitialEventParams> initialEvents, string name, ?BetaManagedAgentsBudgetLimit budget, ?string description, ?array<string,string> metadata, ?list<Resource> resources, ?BetaManagedAgentsScheduleParams schedule, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsDeployment`
+`$client->beta->deployments->create(Agent agent, string environmentID, list<BetaManagedAgentsDeploymentInitialEventParams> initialEvents, string name, ?BetaManagedAgentsSessionAsyncToolsParams asyncTools, ?BetaManagedAgentsBudgetLimit budget, ?string description, ?array<string,string> metadata, ?list<Resource> resources, ?BetaManagedAgentsScheduleParams schedule, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsDeployment`
 
 **POST** `/v1/deployments`
 
@@ -30,6 +30,10 @@ Create Deployment
 - `name: string`
 
   Human-readable name for the deployment.
+
+- `asyncTools?: optional BetaManagedAgentsSessionAsyncToolsParams`
+
+  Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to `{"type": "disabled"}`.
 
 - `budget?: optional BetaManagedAgentsBudgetLimit`
 
@@ -82,6 +86,10 @@ Create Deployment
   - `?\Datetime archivedAt`
 
     Time the deployment was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
 
   - `\Datetime createdAt`
 
@@ -165,6 +173,7 @@ $betaManagedAgentsDeployment = $client->beta->deployments->create(
     ],
   ],
   name: 'Daily order report',
+  asyncTools: ['type' => 'enabled'],
   budget: [
     'maxListCost' => ['amount' => '2500', 'currency' => BetaCurrency::USD],
     'type' => 'limit',
@@ -202,6 +211,9 @@ var_dump($betaManagedAgentsDeployment);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -312,6 +324,10 @@ List Deployments
 
     Time the deployment was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
   - `\Datetime createdAt`
 
     Time the deployment was created.
@@ -405,6 +421,9 @@ var_dump($page);
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "created_at": "2026-03-15T10:00:00Z",
       "description": "Compiles yesterday's orders into a report every weekday morning.",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -494,6 +513,10 @@ Get Deployment
 
     Time the deployment was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
   - `\Datetime createdAt`
 
     Time the deployment was created.
@@ -578,6 +601,9 @@ var_dump($betaManagedAgentsDeployment);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -624,7 +650,7 @@ var_dump($betaManagedAgentsDeployment);
 
 ## Update Deployment
 
-`$client->beta->deployments->update(string deploymentID, ?Agent agent, ?BetaManagedAgentsBudgetLimit budget, ?string description, ?string environmentID, ?list<BetaManagedAgentsDeploymentInitialEventParams> initialEvents, ?array<string,string> metadata, ?string name, ?list<Resource> resources, ?BetaManagedAgentsScheduleParams schedule, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsDeployment`
+`$client->beta->deployments->update(string deploymentID, ?Agent agent, ?BetaManagedAgentsSessionAsyncToolsParams asyncTools, ?BetaManagedAgentsBudgetLimit budget, ?string description, ?string environmentID, ?list<BetaManagedAgentsDeploymentInitialEventParams> initialEvents, ?array<string,string> metadata, ?string name, ?list<Resource> resources, ?BetaManagedAgentsScheduleParams schedule, ?list<string> vaultIDs, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsDeployment`
 
 **POST** `/v1/deployments/{deployment_id}`
 
@@ -639,6 +665,10 @@ Update Deployment
 - `agent?: optional Agent`
 
   Agent to deploy. Accepts the `agent` ID string, which re-pins to the latest version, or an `agent` object with both id and version specified. Omit to preserve. Cannot be cleared.
+
+- `asyncTools?: optional BetaManagedAgentsSessionAsyncToolsParams`
+
+  Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.
 
 - `budget?: optional BetaManagedAgentsBudgetLimit`
 
@@ -703,6 +733,10 @@ Update Deployment
   - `?\Datetime archivedAt`
 
     Time the deployment was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
 
   - `\Datetime createdAt`
 
@@ -772,6 +806,7 @@ $client = new Client(apiKey: 'my-anthropic-api-key');
 $betaManagedAgentsDeployment = $client->beta->deployments->update(
   'depl_011CZkZcDH3vPqd7xnEfwTai',
   agent: 'string',
+  asyncTools: ['type' => 'enabled'],
   budget: [
     'maxListCost' => ['amount' => '2500', 'currency' => BetaCurrency::USD],
     'type' => 'limit',
@@ -817,6 +852,9 @@ var_dump($betaManagedAgentsDeployment);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -903,6 +941,10 @@ Archive Deployment
 
     Time the deployment was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
   - `\Datetime createdAt`
 
     Time the deployment was created.
@@ -987,6 +1029,9 @@ var_dump($betaManagedAgentsDeployment);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1177,6 +1222,10 @@ Pause Deployment
 
     Time the deployment was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
   - `\Datetime createdAt`
 
     Time the deployment was created.
@@ -1261,6 +1310,9 @@ var_dump($betaManagedAgentsDeployment);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1347,6 +1399,10 @@ Unpause Deployment
 
     Time the deployment was archived. Null if not archived.
 
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
   - `\Datetime createdAt`
 
     Time the deployment was created.
@@ -1431,6 +1487,9 @@ var_dump($betaManagedAgentsDeployment);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -1536,6 +1595,10 @@ var_dump($betaManagedAgentsDeployment);
   - `?\Datetime archivedAt`
 
     Time the deployment was archived. Null if not archived.
+
+  - `BetaManagedAgentsSessionAsyncTools asyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
 
   - `\Datetime createdAt`
 

@@ -6,21 +6,24 @@
 
 > Fix problems with finding, adding, or using Claude Science in Claude, and see how to contact support.
 
-When Claude Science in Claude doesn't work, find the problem you have and try its fixes.
+When Claude Science doesn't work, find the problem you have and try its fixes.
 
 > [!NOTE]
 >
-> For the Claude Science desktop app, see its [troubleshooting page](https://claude.com/docs/claude-science/troubleshooting.md).
+> These cases are covered on other pages:
+>
+> * **You use the Claude Science desktop app**: see its [troubleshooting page](https://claude.com/docs/claude-science/troubleshooting.md)
+> * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](https://claude.com/docs/claude-science/migration-faq.md) for dates and how to add your app work to Claude
 
 ## When you can't find the Claude Science plugin
 
-Try these on a computer:
+Try these in the Claude desktop app or on claude.ai:
 
 * Reload the page. In the Claude desktop app, select **View > Reload**. Do this too after you turn on Claude Science in a browser.
-* On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science). In the Claude desktop app, you can also go to **Settings > Capabilities > Claude Science**.
+* On a Pro, Max, or Ultra plan, go to [claude.ai/science](https://claude.ai/science) or, in the Claude desktop app, to **Settings > Capabilities > Claude Science**.
 * Check that you're signed in to the account you want.
 
-Claude Science in Claude is in beta, and isn't available to some Team and Enterprise organizations yet. It needs a paid Claude plan. On Team and Enterprise plans, an Owner turns it on for your organization, so ask an Owner whether it's on and whether **Artifacts** is on too.
+Claude Science needs a paid Claude plan. On a Team or Enterprise plan, ask an Owner whether Claude Science and **Artifacts** are on for your organization. Claude Science is in beta, and isn't available to some Team and Enterprise organizations yet.
 
 ## When adding the plugins doesn't work
 
@@ -35,7 +38,7 @@ Find what Claude shows you:
 
 Claude decides when to use the plugins. If it answers without them, try these:
 
-* Name Claude Science in your message, such as "Use Claude Science to compare these two groups."
+* Name Claude Science in your message: "Use Claude Science to compare these two groups."
 * If you added the **Claude Science** plugin, ask for it in a new chat. If you see **Science** when you select **+** in the message box, select it before you send your first message.
 * Start a new chat that isn't Incognito. In an Incognito chat, Claude can't create files or run code. Do the same if Claude says that some of Claude Science isn't available in the chat.
 * Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it. For now, start a new chat outside the project.
@@ -58,16 +61,17 @@ Then ask again. If Claude still can't reach the site, wait a few minutes and sta
 
 ## When a service needs an API key
 
-Saved credentials, like API keys and passwords, aren't available in Claude Science in Claude yet. Some services let you sign in through a connector instead.
+Saved credentials, like API keys and passwords, aren't available in Claude yet. Some services let you sign in through a connector instead.
 
 ## When your server, lab machine, or cluster doesn't connect
 
 Try these fixes for [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster):
 
-* **The machine isn't in the list, or stops responding**: run the **Add compute** command on it again. Check that you signed in there with the same Claude account and organization.
+* **The machine isn't in the list, or stops responding**: run the **Add compute** command on it again. Check that you signed in there with the same Claude account and organization. Signing out of Claude Code doesn't change the account, so to switch accounts, add `--switch-account` to the end of the **Add compute** command.
 * **Claude says the chat can't use the machine**: start a new chat on [claude.ai](https://claude.ai) in your browser.
+* **You're connecting Windows Subsystem for Linux (WSL)**: remote control doesn't work there yet, so [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows) instead. For smaller jobs, use the [virtual machine on your PC](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer).
 * **You need `sudo` and don't have it**: ask the machine's admin to run the line shown in the terminal. It installs bubblewrap, which sandboxes Claude's code. Then run the **Add compute** command again.
-* **The machine is behind a firewall**: allow outbound HTTPS to `api.anthropic.com`, `platform.claude.com`, `claude.ai`, and `downloads.claude.ai`. To install packages, also allow `pypi.org`, `files.pythonhosted.org`, `conda.anaconda.org`, `github.com`, and `*.githubusercontent.com`.
+* **The machine is behind a firewall**: allow outbound HTTPS to `api.anthropic.com`, `platform.claude.com`, `claude.ai`, and `downloads.claude.ai`. To install packages, also allow `pypi.org`, `files.pythonhosted.org`, `conda.anaconda.org`, `github.com`, and `*.githubusercontent.com`. If the firewall can't allow these sites, [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh) instead.
 * **Your cluster doesn't let programs keep running on the login node**: start a job with `srun --pty bash -l`, and run the command there. The compute node needs internet access, and the connection ends when the job does.
 
 ## When a figure or table doesn't open
@@ -76,7 +80,7 @@ If a figure, table, or other preview stays blank or won't open, your network, VP
 
 ## When Claude asks for approval often
 
-Use the permission setting in the message box to change how independently Claude works. With **Auto**, Claude keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. **Manual** asks before Claude uses new tools or opens new sites. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
+To have Claude ask less often, select **Auto** in the permission setting in the message box. Claude then keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
 
 If you have a custom role on an Enterprise plan and a connector's approval prompt doesn't offer **Always allow**, ask an Owner to set that connector to **Always allow** for your role in [**Organization settings > Roles**](https://claude.ai/admin-settings/roles).
 

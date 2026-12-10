@@ -642,6 +642,16 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
             - `IsError bool Optional`
 
+            - `Status ToolResultBlockParamStatus Optional`
+
+              The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+              - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+              - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+              - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
+
             - `ToolsetName string Optional`
 
               For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -2813,6 +2823,39 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         When true, guarantees schema validation on tool names and inputs
 
+    - `type WaitTool20261101Param`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
+      - `Type Wait20261101`
+
+      - `Name Wait`
+
+        Name of the tool.
+
+        This is how the tool will be called by the model and in `tool_use` blocks.
+
+      - `CacheControl CacheControlEphemeralParam Optional`
+
+        Create a cache control breakpoint at this content block.
+
+      - `MaxWaitSeconds int64 Optional`
+
+        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+        minimum: 1, maximum: 86400
+
   - `UserProfileID param.Opt[string] Optional` (header parameter)
 
     The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -3813,6 +3856,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
       - `const RefusalStopDetailsCategoryGeneralHarms RefusalStopDetailsCategory = "general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `Explanation string`
 
@@ -5092,6 +5139,16 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
                         maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
             - `IsError bool Optional`
+
+            - `Status ToolResultBlockParamStatus Optional`
+
+              The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+              - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+              - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+              - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
 
             - `ToolsetName string Optional`
 
@@ -7232,6 +7289,39 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
         When true, guarantees schema validation on tool names and inputs
 
+    - `type WaitTool20261101Param`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
+      - `Type Wait20261101`
+
+      - `Name Wait`
+
+        Name of the tool.
+
+        This is how the tool will be called by the model and in `tool_use` blocks.
+
+      - `CacheControl CacheControlEphemeralParam Optional`
+
+        Create a cache control breakpoint at this content block.
+
+      - `MaxWaitSeconds int64 Optional`
+
+        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+        minimum: 1, maximum: 86400
+
   - `UserProfileID param.Opt[string] Optional` (header parameter)
 
     The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -7976,6 +8066,16 @@ func main() {
                     maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
         - `IsError bool Optional`
+
+        - `Status ToolResultBlockParamStatus Optional`
+
+          The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+          - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+          - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+          - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
 
         - `ToolsetName string Optional`
 
@@ -19481,6 +19581,16 @@ func main() {
 
     - `IsError bool Optional`
 
+    - `Status ToolResultBlockParamStatus Optional`
+
+      The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+      - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+      - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+      - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
+
     - `ToolsetName string Optional`
 
       For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -21984,6 +22094,10 @@ func main() {
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+      - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
     - `Explanation string`
 
       Human-readable explanation of the refusal.
@@ -22694,6 +22808,16 @@ func main() {
                   maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
       - `IsError bool Optional`
+
+      - `Status ToolResultBlockParamStatus Optional`
+
+        The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+        - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+        - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+        - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
 
       - `ToolsetName string Optional`
 
@@ -24707,6 +24831,39 @@ func main() {
 
       When true, guarantees schema validation on tool names and inputs
 
+  - `type WaitTool20261101Param`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
+    - `Type Wait20261101`
+
+    - `Name Wait`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `CacheControl CacheControlEphemeralParam Optional`
+
+      Create a cache control breakpoint at this content block.
+
+    - `MaxWaitSeconds int64 Optional`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+      minimum: 1, maximum: 86400
+
 ### Message Create Params Container
 
 - `type MessageCreateParamsContainerUnion interface{…}`
@@ -25373,6 +25530,16 @@ func main() {
                       maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
           - `IsError bool Optional`
+
+          - `Status ToolResultBlockParamStatus Optional`
+
+            The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+            - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+            - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+            - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
 
           - `ToolsetName string Optional`
 
@@ -27129,6 +27296,10 @@ func main() {
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+        - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
       - `Explanation string`
 
         Human-readable explanation of the refusal.
@@ -28220,6 +28391,10 @@ func main() {
         - `const RefusalStopDetailsCategoryGeneralHarms RefusalStopDetailsCategory = "general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `Explanation string`
 
@@ -29381,6 +29556,10 @@ func main() {
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+          - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
         - `Explanation string`
 
           Human-readable explanation of the refusal.
@@ -29780,6 +29959,10 @@ func main() {
     - `const RefusalStopDetailsCategoryGeneralHarms RefusalStopDetailsCategory = "general_harms"`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `Explanation string`
 
@@ -32209,6 +32392,16 @@ func main() {
 
   - `IsError bool Optional`
 
+  - `Status ToolResultBlockParamStatus Optional`
+
+    The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+    - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+    - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+    - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
+
   - `ToolsetName string Optional`
 
     For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -34308,6 +34501,39 @@ func main() {
     - `Strict bool Optional`
 
       When true, guarantees schema validation on tool names and inputs
+
+  - `type WaitTool20261101Param`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
+    - `Type Wait20261101`
+
+    - `Name Wait`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `CacheControl CacheControlEphemeralParam Optional`
+
+      Create a cache control breakpoint at this content block.
+
+    - `MaxWaitSeconds int64 Optional`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+      minimum: 1, maximum: 86400
 
 ### Tool Use Block
 
@@ -36804,6 +37030,16 @@ func main() {
 
         - `IsError bool Optional`
 
+        - `Status ToolResultBlockParamStatus Optional`
+
+          The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+          - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+          - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+          - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
+
         - `ToolsetName string Optional`
 
           For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -37214,6 +37450,58 @@ func main() {
           Create a cache control breakpoint at this content block.
 
   - `Role User`
+
+### Wait Tool 20261101
+
+- `type WaitTool20261101Param`
+
+  The tool that the model calls when it has nothing to do until a running
+  tool call has a result.
+
+  Declare it from the first request of a conversation, so that `tools` does not
+  change midway. A request must declare it once `messages` holds a `tool_result`
+  whose `status` is `running`, or a later result for the same call.
+
+  The API does not wait. After a `wait` call, send your next request when a
+  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+  with a `tool_result` of its own, and send each ready result as a `tool_result`
+  with the `tool_use_id` of the call that it belongs to.
+
+  - `Type Wait20261101`
+
+  - `Name Wait`
+
+    Name of the tool.
+
+    This is how the tool will be called by the model and in `tool_use` blocks.
+
+  - `CacheControl CacheControlEphemeralParam Optional`
+
+    Create a cache control breakpoint at this content block.
+
+    - `Type Ephemeral`
+
+    - `TTL CacheControlEphemeralTTL Optional`
+
+      The time-to-live for the cache control breakpoint.
+
+      This may be one the following values:
+
+      - `5m`: 5 minutes
+      - `1h`: 1 hour
+
+      Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=go) for details.
+
+      - `const CacheControlEphemeralTTLTTL5m CacheControlEphemeralTTL = "5m"`
+
+      - `const CacheControlEphemeralTTLTTL1h CacheControlEphemeralTTL = "1h"`
+
+  - `MaxWaitSeconds int64 Optional`
+
+    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+    minimum: 1, maximum: 86400
 
 ### Web Fetch Block
 
@@ -40366,6 +40654,16 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `IsError bool Optional`
 
+                - `Status ToolResultBlockParamStatus Optional`
+
+                  The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+                  - `const ToolResultBlockParamStatusRunning ToolResultBlockParamStatus = "running"`
+
+                  - `const ToolResultBlockParamStatusCompleted ToolResultBlockParamStatus = "completed"`
+
+                  - `const ToolResultBlockParamStatusFailed ToolResultBlockParamStatus = "failed"`
+
                 - `ToolsetName string Optional`
 
                   For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -42783,6 +43081,39 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             When true, guarantees schema validation on tool names and inputs
 
+        - `type WaitTool20261101Param`
+
+          The tool that the model calls when it has nothing to do until a running
+          tool call has a result.
+
+          Declare it from the first request of a conversation, so that `tools` does not
+          change midway. A request must declare it once `messages` holds a `tool_result`
+          whose `status` is `running`, or a later result for the same call.
+
+          The API does not wait. After a `wait` call, send your next request when a
+          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+          with a `tool_result` of its own, and send each ready result as a `tool_result`
+          with the `tool_use_id` of the call that it belongs to.
+
+          - `Type Wait20261101`
+
+          - `Name Wait`
+
+            Name of the tool.
+
+            This is how the tool will be called by the model and in `tool_use` blocks.
+
+          - `CacheControl CacheControlEphemeralParam Optional`
+
+            Create a cache control breakpoint at this content block.
+
+          - `MaxWaitSeconds int64 Optional`
+
+            The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+            minimum: 1, maximum: 86400
+
   - `UserProfileID param.Opt[string] Optional` (header parameter)
 
     The user profile ID to attribute the requests in this batch to. Use when acting on behalf of a party other than your organization. Applies to every request in the batch; an individual request whose `user_profile_id` body field conflicts with this header is errored.
@@ -44737,6 +45068,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `const RefusalStopDetailsCategoryGeneralHarms RefusalStopDetailsCategory = "general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `Explanation string`
 

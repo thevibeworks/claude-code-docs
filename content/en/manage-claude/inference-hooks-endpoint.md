@@ -238,6 +238,8 @@ Document text can arrive in an `attachment`, `text`, or `tool_result` block, so 
 
 A turn whose every block is excluded is omitted entirely, so don’t assume strict user and assistant alternation.
 
+With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), an application can answer a tool call right away and send the tool’s output after the conversation has moved on from the call. Each of these arrives as a `tool_result` block, so several blocks can have the same `tool_use_id`. The API can add short text for Claude to the transcript (see [Text that the API adds](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#text-that-the-api-adds)). Examples are a header in a result and a prefix on each line of late output. A rule that depends on the start of a line or that spans lines can miss that output. Match inside a line where you can.
+
 Transcripts are sent untruncated, so a long conversation with large attachments produces a large request body. In practice the model’s context window keeps bodies under about 10 MB, but the protocol allows up to 64 MiB. Several common defaults are much smaller, including nginx `client_max_body_size` at 1 MB and Express `express.json()` at 100 kB, and a rejected body counts as a webhook failure, so under **Allow the request** failure handling an oversized prompt would reach the model uninspected.
 
 ### Source values

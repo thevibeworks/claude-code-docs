@@ -541,7 +541,7 @@ Update Session
 
     - `beta_managed_agents_custom_tool_params: object`
 
-      A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event.
+      A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`).
 
       - `type: "custom"`
 
@@ -566,6 +566,22 @@ Update Session
         Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
 
         minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
+
+      - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+        Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
+
+        - `beta_managed_agents_always_allow_policy: object`
+
+          Tool calls are automatically approved without user confirmation.
+
+        - `beta_managed_agents_always_ask_policy: object`
+
+          Tool calls require user confirmation before execution.
+
+        - `beta_managed_agents_auto_policy: object`
+
+          The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
 
 - `--budget: optional BetaManagedAgentsBudgetLimit`
 
@@ -1425,6 +1441,22 @@ Update Session
 
                 - `name: string`
 
+                - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+                  Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+                  - `beta_managed_agents_always_allow_policy: object`
+
+                    Tool calls are automatically approved without user confirmation.
+
+                  - `beta_managed_agents_always_ask_policy: object`
+
+                    Tool calls require user confirmation before execution.
+
+                  - `beta_managed_agents_auto_policy: object`
+
+                    The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
             - `version: number`
 
               format: int32
@@ -1614,6 +1646,22 @@ Update Session
     When the session was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncToolsEnabled or BetaManagedAgentsSessionAsyncToolsDisabled`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
+
+    - `beta_managed_agents_session_async_tools_enabled: object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `beta_managed_agents_session_async_tools_disabled: object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `budget: object`
 
@@ -1963,6 +2011,9 @@ ant beta:sessions update \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

@@ -5862,6 +5862,10 @@ var_dump($messageTokensCount);
 
     - `?bool isError`
 
+    - `?Status status`
+
+      The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
     - `?string toolsetName`
 
       For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -6444,6 +6448,10 @@ var_dump($messageTokensCount);
       - `?Content content`
 
       - `?bool isError`
+
+      - `?Status status`
+
+        The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
 
       - `?string toolsetName`
 
@@ -7226,6 +7234,24 @@ var_dump($messageTokensCount);
     - `?bool strict`
 
       When true, guarantees schema validation on tool names and inputs
+
+  - `class WaitTool20261101`
+
+    - `"wait_20261101" type`
+
+    - `"wait" name`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `?CacheControlEphemeral cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `?int maxWaitSeconds`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
 
 ### Message Create Params Container
 
@@ -8516,6 +8542,10 @@ var_dump($messageTokensCount);
 
   - `?bool isError`
 
+  - `?Status status`
+
+    The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
   - `?string toolsetName`
 
     For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -9407,6 +9437,24 @@ var_dump($messageTokensCount);
     - `?bool strict`
 
       When true, guarantees schema validation on tool names and inputs
+
+  - `class WaitTool20261101`
+
+    - `"wait_20261101" type`
+
+    - `"wait" name`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `?CacheControlEphemeral cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `?int maxWaitSeconds`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
 
 ### Tool Use Block
 
@@ -10486,6 +10534,26 @@ var_dump($messageTokensCount);
   - `MessageContentParam content`
 
   - `"user" role`
+
+### Wait Tool 20261101
+
+- `class WaitTool20261101`
+
+  - `"wait_20261101" type`
+
+  - `"wait" name`
+
+    Name of the tool.
+
+    This is how the tool will be called by the model and in `tool_use` blocks.
+
+  - `?CacheControlEphemeral cacheControl`
+
+    Create a cache control breakpoint at this content block.
+
+  - `?int maxWaitSeconds`
+
+    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
 
 ### Web Fetch Block
 

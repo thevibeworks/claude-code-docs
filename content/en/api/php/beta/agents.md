@@ -1626,6 +1626,10 @@ var_dump($betaManagedAgentsAgent);
 
   - `string name`
 
+  - `?PermissionPolicy permissionPolicy`
+
+    Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
 ### Beta Managed Agents Custom Tool Input Schema
 
 - `class BetaManagedAgentsCustomToolInputSchema`
@@ -1653,6 +1657,10 @@ var_dump($betaManagedAgentsAgent);
   - `string name`
 
     Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
+
+  - `?PermissionPolicy permissionPolicy`
+
+    Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
 
 ### Beta Managed Agents Edit Tool Config
 

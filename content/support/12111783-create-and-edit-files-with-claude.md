@@ -22,7 +22,7 @@ These capabilities make it easy to produce professional documents by simply chat
 
 - Organization owners can disable it in organization settings
 
-- Network access is disabled by default; owners can enable it in organization settings
+- Network access is enabled by default, with access to package managers only; owners can change or disable it in organization settings
 
 **Enterprise plan:**
 
@@ -181,8 +181,6 @@ In line with our **[safe and trustworthy agents framework](https://www.anthropic
 - Designed Claude to give you user-friendly summaries of its actions so you can see what it is doing. You can stop Claude's actions at any time and we recommend monitoring Claude's work while using the feature.
 
 - Given you the ability to review and audit actions taken by Claude within the sandbox environment.
-
-- Disabled public sharing of conversations that include any file artifacts from the code execution and file creation feature for Free, Pro, Max, and Ultra users.
 
 - Limited the duration of tasks that can be completed by Claude and the length of time you can use a single sandbox container to avoid loops of malicious activity.
 

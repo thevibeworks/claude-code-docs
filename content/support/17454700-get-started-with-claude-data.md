@@ -84,7 +84,7 @@ Claude refreshes a dashboard's data when someone opens it and the data is due fo
 
 Certified queries are the official queries your data team has approved. Claude can reuse them when it builds new dashboards. Charts built on certified queries carry a badge. To check a number, click it or open the data sidebar.
 
-Your data team can certify queries in directly Claude, or use the definitions it already has in dbt, Looker, or Cube (via existing MCP connectors).  Anyone with write access to a Data artifact can certify.
+Your data team can certify queries directly in Claude, or use the definitions it already has in dbt, Looker, or Cube (via existing MCP connectors).  To certify queries, you need write access to the Data artifact and permission to manage the plugin marketplace that stores them. By default, Owners and Primary Owners can manage marketplaces. On Enterprise plans, so can users with a custom role that has Libraries set to "Can manage." To let other people certify without giving them control of your other plugins, store your certified queries in their own marketplace. Then give those people the Marketplace manager role for that marketplace (Enterprise plans only).
 
 **To certify a query:**
 

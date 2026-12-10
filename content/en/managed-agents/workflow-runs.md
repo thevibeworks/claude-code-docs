@@ -118,6 +118,8 @@ Run events arrive on the session’s event stream, which is the primary thread�
 | `workflow_run.status_ended` | The run ended. Always the last of the run’s `workflow_run.*` events. Includes `result` (csharp, go: `Result`). | Read `result` (csharp, go: `Result`) (next table). The agent then gets a turn to read how the run ended. At the budget, or while the primary thread waits on your client, that turn comes later. After an interrupt, that turn might not come: send a `user.message`, or read `result` (csharp, go: `Result`) yourself. After an archive or termination, it doesn’t come. |
 | `workflow_run.error` | The server reports an error of a run, or a start that it refused. A run that ends in `error` gets this event, with the same error, before its `workflow_run.status_ended`. Includes `error` (csharp, go: `Error`): a `type` (csharp, go: `Type`) and a `message` (csharp, go: `Message`) that is safe to log. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) is `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) when no run was created. | Log it, and don’t take it as the run’s end. If `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) is `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`), no run started. Otherwise keep tracking the run until its `workflow_run.status_ended`. |
 
+With [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent can read how a run ended while a call waits on your client.
+
 | `result` | Meaning |
 | ----- | ----- |
 | `{"type": "completed"}` | The workflow finished running. The result doesn’t say whether the work passed. A run can end `completed` even though work on its threads failed, or a thread couldn’t be created. To find failed work, read the events of each of the [run’s threads](https://platform.claude.com/docs/en/managed-agents/workflow-runs#a-runs-threads). |
@@ -219,7 +221,7 @@ This sample follows a session from your message to the agent’s answer. It open
 
 * **Tracks each run** from its `workflow_run.created` to its `workflow_run.status_ended`, and prints each phase as it starts.
 
-* **Answers custom tool calls** when each `agent.custom_tool_use` arrives. A run’s thread can wait on your client while the session stays `running`. If your agent’s tools [ask for confirmation](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#tool-confirmation), add a branch that answers each `agent.tool_use` or `agent.mcp_tool_use` whose `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) is `ask`. The sample has none because a branch that allows every call would make `always_ask` behave like `always_allow`.
+* **Answers custom tool calls** when each `agent.custom_tool_use` arrives. A run’s thread can wait on your client while the session stays `running`. The sample runs only allowed calls. For an `ask` call, it sends your decision first and runs the tool only if you approved the call. If your agent’s built-in or MCP tools [ask for confirmation](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#tool-confirmation), add a branch that answers each `agent.tool_use` or `agent.mcp_tool_use` whose `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) is `ask`. The sample has none because a branch that allows every call would make `always_ask` behave like `always_allow`.
 
 * **Stops** when the [work is done](https://platform.claude.com/docs/en/managed-agents/workflow-runs#know-when-the-work-is-done): no run is open, and the session goes idle with `end_turn`. It also stops in these cases:
 
@@ -227,6 +229,8 @@ This sample follows a session from your message to the agent’s answer. It open
   * The session goes idle with any stop reason other than `end_turn` or `requires_action`, such as `budget_reached`, `retries_exhausted`, or `refusal`. The sample prints the reason and stops, so handle those in your own code. It stops on `retries_exhausted` even when the server is about to start a new turn by itself.
 
 * **Keeps waiting** on `requires_action`, and on `end_turn` while a run is open.
+
+This sample handles one call at a time, so other calls wait while someone approves one. If the call closes in that time, such as after an interrupt or when the server archives its thread, the sample still runs the tool.
 
 <CodeGroup exclude="shell">
   <CodeGroupItem language="cURL">
@@ -241,7 +245,7 @@ This sample follows a session from your message to the agent’s answer. It open
   open_runs: dict[str, str] = {}  # workflow_run_id -> run name
   phase_names: dict[tuple[str, str], str] = {}  # (run ID, phase ID) -> phase name
 
-  # Open the stream first, then send the user message
+  # Open the stream before sending.
   with client.beta.sessions.events.stream(session_id) as stream:
       client.beta.sessions.events.send(
           session_id,
@@ -273,33 +277,54 @@ This sample follows a session from your message to the agent’s answer. It open
                   name = open_runs.pop(event.workflow_run_id, event.workflow_run_id)
                   print(f"Run ended: {name} ({event.result.type})")
               case "agent.custom_tool_use":
-                  # Answer when the event arrives. A run's thread can wait on your
-                  # client while the session stays running.
-                  result = call_tool(event.name, event.input)
+                  # Answer on arrival.
                   try:
-                      client.beta.sessions.events.send(
-                          session_id,
-                          events=[
-                              {
-                                  "type": "user.custom_tool_result",
-                                  "custom_tool_use_id": event.id,
-                                  "content": [{"type": "text", "text": result}],
-                              },
-                          ],
-                      )
+                      match event.evaluated_permission:
+                          case "allow":
+                              allowed = True
+                          case "ask":
+                              allowed = approved_by_user(event.name, event.input)
+                              client.beta.sessions.events.send(
+                                  session_id,
+                                  events=[
+                                      {
+                                          "type": "user.tool_confirmation",
+                                          "tool_use_id": event.id,
+                                          "result": "allow" if allowed else "deny",
+                                      },
+                                  ],
+                              )
+                          case _:
+                              allowed = False
+                      # Run only allowed calls.
+                      if allowed:
+                          result = call_tool(event.name, event.input)
+                          client.beta.sessions.events.send(
+                              session_id,
+                              events=[
+                                  {
+                                      "type": "user.custom_tool_result",
+                                      "custom_tool_use_id": event.id,
+                                      "content": [{"type": "text", "text": result}],
+                                  },
+                              ],
+                          )
                   except anthropic.BadRequestError as error:
-                      # The server refuses a result that comes too late, after it
-                      # archived the call's thread. Keep following the run.
+                      # A late result can be refused.
                       print(f"  Answer to {event.name} refused: {error.message}")
               case "session.status_idle":
-                  # Done when every run has ended and the agent has finished its turn
-                  if not open_runs and event.stop_reason.type == "end_turn":
-                      break
-                  # An idle with requires_action waits on your client, so keep reading.
-                  # On any other stop reason, print it and stop.
-                  if event.stop_reason.type not in ("end_turn", "requires_action"):
-                      print(f"Session idle: {event.stop_reason.type}")
-                      break
+                  stop_reason = event.stop_reason
+                  match stop_reason.type:
+                      case "end_turn":
+                          if not open_runs:
+                              break
+                      # requires_action: keep reading.
+                      case "requires_action":
+                          pass
+                      # Any other stop reason: print it and stop.
+                      case _:
+                          print(f"Session idle: {stop_reason.type}")
+                          break
               case "session.status_terminated":
                   break
   ```
@@ -308,7 +333,7 @@ This sample follows a session from your message to the agent’s answer. It open
   const openRuns = new Map<string, string>(); // workflow_run_id -> run name
   const phaseNames = new Map<string, string>(); // "run ID:phase ID" -> phase name
 
-  // Open the stream first, then send the user message
+  // Open the stream before sending.
   const stream = await client.beta.sessions.events.stream(sessionId);
   await client.beta.sessions.events.send(sessionId, {
     events: [
@@ -346,22 +371,41 @@ This sample follows a session from your message to the agent’s answer. It open
         break;
       }
       case "agent.custom_tool_use": {
-        // Answer when the event arrives. A run's thread can wait on your
-        // client while the session stays running.
-        const result = await callTool(event.name, event.input);
+        // Answer on arrival.
         try {
-          await client.beta.sessions.events.send(sessionId, {
-            events: [
-              {
-                type: "user.custom_tool_result",
-                custom_tool_use_id: event.id,
-                content: [{ type: "text", text: result }]
-              }
-            ]
-          });
+          let allowed = false;
+          switch (event.evaluated_permission) {
+            case "allow":
+              allowed = true;
+              break;
+            case "ask":
+              allowed = await approvedByUser(event.name, event.input);
+              await client.beta.sessions.events.send(sessionId, {
+                events: [
+                  {
+                    type: "user.tool_confirmation",
+                    tool_use_id: event.id,
+                    result: allowed ? "allow" : "deny"
+                  }
+                ]
+              });
+              break;
+          }
+          // Run only allowed calls.
+          if (allowed) {
+            const result = await callTool(event.name, event.input);
+            await client.beta.sessions.events.send(sessionId, {
+              events: [
+                {
+                  type: "user.custom_tool_result",
+                  custom_tool_use_id: event.id,
+                  content: [{ type: "text", text: result }]
+                }
+              ]
+            });
+          }
         } catch (error) {
-          // The server refuses a result that comes too late, after it
-          // archived the call's thread. Keep following the run.
+          // A late result can be refused.
           if (!(error instanceof Anthropic.BadRequestError)) {
             throw error;
           }
@@ -369,20 +413,22 @@ This sample follows a session from your message to the agent’s answer. It open
         }
         break;
       }
-      case "session.status_idle": {
-        // Done when every run has ended and the agent has finished its turn
-        const reason = event.stop_reason.type;
-        if (openRuns.size === 0 && reason === "end_turn") {
-          break events;
-        }
-        // An idle with requires_action waits on your client, so keep reading.
-        // On any other stop reason, print it and stop.
-        if (reason !== "end_turn" && reason !== "requires_action") {
-          console.log(`Session idle: ${reason}`);
-          break events;
+      case "session.status_idle":
+        switch (event.stop_reason.type) {
+          case "end_turn":
+            if (openRuns.size === 0) {
+              break events;
+            }
+            break;
+          // requires_action: keep reading.
+          case "requires_action":
+            break;
+          // Any other stop reason: print it and stop.
+          default:
+            console.log(`Session idle: ${event.stop_reason.type}`);
+            break events;
         }
         break;
-      }
       case "session.status_terminated":
         break events;
     }
@@ -393,8 +439,8 @@ This sample follows a session from your message to the agent’s answer. It open
   var openRuns = new Dictionary<string, string>(); // workflow_run_id -> run name
   var phaseNames = new Dictionary<(string, string), string>(); // (run ID, phase ID) -> phase name
 
-  // Open the stream first, then send the user message. The raw-response call
-  // opens the stream now. The plain call would wait for the first read.
+  // Open the stream before sending. The raw-response call opens the stream now.
+  // The plain call would wait for the first read.
   using var stream = await client.Beta.Sessions.Events.WithRawResponse.StreamStreaming(sessionId);
   await client.Beta.Sessions.Events.Send(sessionId, new()
   {
@@ -445,40 +491,64 @@ This sample follows a session from your message to the agent’s answer. It open
       }
       else if (streamEvent.Value is BetaManagedAgentsAgentCustomToolUseEvent toolUse)
       {
-          // Answer when the event arrives. A run's thread can wait on your
-          // client while the session stays running.
-          var result = await CallTool(toolUse.Name, toolUse.Input);
+          // Answer on arrival.
           try
           {
-              await client.Beta.Sessions.Events.Send(sessionId, new()
+              var allowed = false;
+              switch (toolUse.EvaluatedPermission?.Value())
               {
-                  Events =
-                  [
-                      new BetaManagedAgentsUserCustomToolResultEventParams
+                  case BetaManagedAgentsAgentEvaluatedPermission.Allow:
+                      allowed = true;
+                      break;
+                  case BetaManagedAgentsAgentEvaluatedPermission.Ask:
+                      allowed = await ApprovedByUser(toolUse.Name, toolUse.Input);
+                      await client.Beta.Sessions.Events.Send(sessionId, new()
                       {
-                          CustomToolUseID = toolUse.ID,
-                          Content = [new BetaManagedAgentsTextBlock { Text = result }],
-                      },
-                  ],
-              });
+                          Events =
+                          [
+                              new BetaManagedAgentsUserToolConfirmationEventParams
+                              {
+                                  ToolUseID = toolUse.ID,
+                                  Result = allowed
+                                      ? BetaManagedAgentsUserToolConfirmationEventParamsResult.Allow
+                                      : BetaManagedAgentsUserToolConfirmationEventParamsResult.Deny,
+                              },
+                          ],
+                      });
+                      break;
+              }
+              // Run only allowed calls.
+              if (allowed)
+              {
+                  var result = await CallTool(toolUse.Name, toolUse.Input);
+                  await client.Beta.Sessions.Events.Send(sessionId, new()
+                  {
+                      Events =
+                      [
+                          new BetaManagedAgentsUserCustomToolResultEventParams
+                          {
+                              CustomToolUseID = toolUse.ID,
+                              Content = [new BetaManagedAgentsTextBlock { Text = result }],
+                          },
+                      ],
+                  });
+              }
           }
           catch (AnthropicBadRequestException error)
           {
-              // The server refuses a result that comes too late, after it
-              // archived the call's thread. Keep following the run.
+              // A late result can be refused.
               Console.WriteLine($"  Answer to {toolUse.Name} refused: {error.Message}");
           }
       }
       else if (streamEvent.Value is BetaManagedAgentsSessionStatusIdleEvent idle)
       {
-          // Done when every run has ended and the agent has finished its turn
           var finished = idle.StopReason?.Value is BetaManagedAgentsSessionEndTurn;
           if (openRuns.Count == 0 && finished)
           {
               break;
           }
-          // An idle with requires_action waits on your client, so keep reading.
-          // On any other stop reason, print it and stop.
+          // requires_action: keep reading.
+          // Any other stop reason: print it and stop.
           if (!finished && idle.StopReason?.Value is not BetaManagedAgentsSessionRequiresAction)
           {
               var reason = idle.StopReason?.Type.Raw();
@@ -497,7 +567,7 @@ This sample follows a session from your message to the agent’s answer. It open
   	openRuns := map[string]string{}      // workflow_run_id -> run name
   	phaseNames := map[[2]string]string{} // {run ID, phase ID} -> phase name
 
-  	// Open the stream first, then send the user message
+  	// Open the stream before sending.
   	stream := client.Beta.Sessions.Events.StreamEvents(ctx, sessionID, anthropic.BetaSessionEventStreamParams{})
   	defer stream.Close()
 
@@ -538,23 +608,45 @@ This sample follows a session from your message to the agent’s answer. It open
   			delete(openRuns, event.WorkflowRunID)
   			fmt.Printf("Run ended: %s (%s)\n", name, event.Result.Type)
   		case anthropic.BetaManagedAgentsAgentCustomToolUseEvent:
-  			// Answer when the event arrives. A run's thread can wait on your
-  			// client while the session stays running.
-  			result := callTool(event.Name, event.Input)
-  			if _, err := client.Beta.Sessions.Events.Send(ctx, sessionID, anthropic.BetaSessionEventSendParams{
-  				Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
-  					OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
-  						CustomToolUseID: event.ID,
-  						Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
-  							OfText: &anthropic.BetaManagedAgentsTextBlockParam{
-  								Text: result,
-  							},
-  						}},
-  					},
-  				}},
-  			}); err != nil {
-  				// The server refuses a result that comes too late, after it
-  				// archived the call's thread. Keep following the run.
+  			// Answer on arrival.
+  			var err error
+  			allowed := false
+  			switch event.EvaluatedPermission {
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAllow:
+  				allowed = true
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAsk:
+  				allowed = approvedByUser(event.Name, event.Input)
+  				decision := anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultDeny
+  				if allowed {
+  					decision = anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultAllow
+  				}
+  				_, err = client.Beta.Sessions.Events.Send(ctx, sessionID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserToolConfirmation: &anthropic.BetaManagedAgentsUserToolConfirmationEventParams{
+  							ToolUseID: event.ID,
+  							Result:    decision,
+  						},
+  					}},
+  				})
+  			}
+  			// Run only allowed calls.
+  			if allowed && err == nil {
+  				result := callTool(event.Name, event.Input)
+  				_, err = client.Beta.Sessions.Events.Send(ctx, sessionID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
+  							CustomToolUseID: event.ID,
+  							Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
+  								OfText: &anthropic.BetaManagedAgentsTextBlockParam{
+  									Text: result,
+  								},
+  							}},
+  						},
+  					}},
+  				})
+  			}
+  			if err != nil {
+  				// A late result can be refused.
   				var apiErr *anthropic.Error
   				if !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusBadRequest {
   					panic(err)
@@ -562,15 +654,14 @@ This sample follows a session from your message to the agent’s answer. It open
   				fmt.Printf("  Answer to %s refused: %v\n", event.Name, err)
   			}
   		case anthropic.BetaManagedAgentsSessionStatusIdleEvent:
-  			// Done when every run has ended and the agent has finished its turn
   			switch event.StopReason.AsAny().(type) {
   			case anthropic.BetaManagedAgentsSessionEndTurn:
   				if len(openRuns) == 0 {
   					break events
   				}
-  			// An idle with requires_action waits on your client, so keep reading.
-  			// On any other stop reason, print it and stop.
+  			// requires_action: keep reading.
   			case anthropic.BetaManagedAgentsSessionRequiresAction:
+  			// Any other stop reason: print it and stop.
   			default:
   				fmt.Printf("Session idle: %s\n", event.StopReason.Type)
   				break events
@@ -588,7 +679,7 @@ This sample follows a session from your message to the agent’s answer. It open
   var openRuns = new HashMap<String, String>(); // workflow_run_id -> run name
   var phaseNames = new HashMap<String, String>(); // "run ID:phase ID" -> phase name
 
-  // Open the stream first, then send the user message
+  // Open the stream before sending.
   try (var stream = client.beta().sessions().events().streamStreaming(sessionId)) {
       client.beta().sessions().events().send(
           sessionId,
@@ -620,43 +711,72 @@ This sample follows a session from your message to the agent’s answer. It open
                   var name = openRuns.getOrDefault(ended.workflowRunId(), ended.workflowRunId());
                   openRuns.remove(ended.workflowRunId());
                   var result = ended.result();
-                  var outcome = result.isCompleted() ? "completed"
-                      : result.isStopped() ? "stopped"
-                      : result.isError() ? "error"
-                      : "ended";
+                  var outcome = switch (result.type().value()) {
+                      case COMPLETED -> "completed";
+                      case STOPPED -> "stopped";
+                      case ERROR -> "error";
+                      default -> "ended";
+                  };
                   IO.println("Run ended: " + name + " (" + outcome + ")");
               }
               case AGENT_CUSTOM_TOOL_USE -> {
-                  // Answer when the event arrives. A run's thread can wait on your
-                  // client while the session stays running.
+                  // Answer on arrival.
                   var toolUse = event.asAgentCustomToolUse();
-                  var result = callTool(toolUse.name(), toolUse.input());
+                  var permission = toolUse.evaluatedPermission().orElse(null);
+                  if (permission == null) {
+                      continue;
+                  }
                   try {
-                      client.beta().sessions().events().send(
-                          sessionId,
-                          EventSendParams.builder()
-                              .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
-                                  .customToolUseId(toolUse.id())
-                                  .addTextContent(result)
-                                  .build())
-                              .build());
+                      var allowed = false;
+                      switch (permission.value()) {
+                          case ALLOW -> allowed = true;
+                          case ASK -> {
+                              allowed = approvedByUser(toolUse.name(), toolUse.input());
+                              client.beta().sessions().events().send(
+                                  sessionId,
+                                  EventSendParams.builder()
+                                      .addEvent(BetaManagedAgentsUserToolConfirmationEventParams.builder()
+                                          .toolUseId(toolUse.id())
+                                          .result(allowed
+                                              ? BetaManagedAgentsUserToolConfirmationEventParams.Result.ALLOW
+                                              : BetaManagedAgentsUserToolConfirmationEventParams.Result.DENY)
+                                          .build())
+                                      .build());
+                          }
+                          default -> {}
+                      }
+                      // Run only allowed calls.
+                      if (allowed) {
+                          var result = callTool(toolUse.name(), toolUse.input());
+                          client.beta().sessions().events().send(
+                              sessionId,
+                              EventSendParams.builder()
+                                  .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
+                                      .customToolUseId(toolUse.id())
+                                      .addTextContent(result)
+                                      .build())
+                                  .build());
+                      }
                   } catch (BadRequestException e) {
-                      // The server refuses a result that comes too late, after it
-                      // archived the call's thread. Keep following the run.
+                      // A late result can be refused.
                       IO.println("  Answer to " + toolUse.name() + " refused: " + e.getMessage());
                   }
               }
               case SESSION_STATUS_IDLE -> {
-                  // Done when every run has ended and the agent has finished its turn
                   var stopReason = event.asSessionStatusIdle().stopReason();
-                  if (openRuns.isEmpty() && stopReason.isEndTurn()) {
-                      break events;
-                  }
-                  // An idle with requires_action waits on your client, so keep reading.
-                  // On any other stop reason, print it and stop.
-                  if (!stopReason.isEndTurn() && !stopReason.isRequiresAction()) {
-                      IO.println("Session idle: " + stopReason.type().asString());
-                      break events;
+                  switch (stopReason.type().value()) {
+                      case END_TURN -> {
+                          if (openRuns.isEmpty()) {
+                              break events;
+                          }
+                      }
+                      // requires_action: keep reading.
+                      case REQUIRES_ACTION -> {}
+                      // Any other stop reason: print it and stop.
+                      default -> {
+                          IO.println("Session idle: " + stopReason.type().asString());
+                          break events;
+                      }
                   }
               }
               case SESSION_STATUS_TERMINATED -> {
@@ -672,7 +792,7 @@ This sample follows a session from your message to the agent’s answer. It open
   $openRuns = []; // workflow_run_id => run name
   $phaseNames = []; // run ID => [phase ID => phase name]
 
-  // Open the stream first, then send the user message
+  // Open the stream before sending.
   $stream = $client->beta->sessions->events->streamStream($sessionId);
   $client->beta->sessions->events->send(
       $sessionId,
@@ -705,41 +825,64 @@ This sample follows a session from your message to the agent’s answer. It open
               echo "Run ended: {$name} ({$event->result->type})", PHP_EOL;
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsAgentCustomToolUseEvent:
-              // Answer when the event arrives. A run's thread can wait on your
-              // client while the session stays running.
-              $result = callTool($event->name, $event->input);
+              // Answer on arrival.
               try {
-                  $client->beta->sessions->events->send(
-                      $sessionId,
-                      events: [
-                          [
-                              'type' => 'user.custom_tool_result',
-                              'custom_tool_use_id' => $event->id,
-                              'content' => [['type' => 'text', 'text' => $result]],
+                  $allowed = false;
+                  switch ($event->evaluatedPermission ?? null) {
+                      case 'allow':
+                          $allowed = true;
+                          break;
+                      case 'ask':
+                          $allowed = approvedByUser($event->name, $event->input);
+                          $client->beta->sessions->events->send(
+                              $sessionId,
+                              events: [
+                                  [
+                                      'type' => 'user.tool_confirmation',
+                                      'tool_use_id' => $event->id,
+                                      'result' => $allowed ? 'allow' : 'deny',
+                                  ],
+                              ],
+                          );
+                          break;
+                  }
+                  // Run only allowed calls.
+                  if ($allowed) {
+                      $result = callTool($event->name, $event->input);
+                      $client->beta->sessions->events->send(
+                          $sessionId,
+                          events: [
+                              [
+                                  'type' => 'user.custom_tool_result',
+                                  'custom_tool_use_id' => $event->id,
+                                  'content' => [['type' => 'text', 'text' => $result]],
+                              ],
                           ],
-                      ],
-                  );
+                      );
+                  }
               } catch (\Anthropic\Core\Exceptions\BadRequestException $error) {
-                  // The server refuses a result that comes too late, after it
-                  // archived the call's thread. Keep following the run.
+                  // A late result can be refused.
                   echo "  Answer to {$event->name} refused: {$error->getMessage()}", PHP_EOL;
               }
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionStatusIdleEvent:
-              // Done when every run has ended and the agent has finished its turn
-              $finished = $event->stopReason->type === 'end_turn';
-              if (!$openRuns && $finished) {
-                  break 2;
-              }
-              // An idle with requires_action waits on your client, so keep reading.
-              // On any other stop reason, print it and stop.
-              if (!$finished && $event->stopReason->type !== 'requires_action') {
-                  echo "Session idle: {$event->stopReason->type}", PHP_EOL;
-                  break 2;
+              switch ($event->stopReason->type) {
+                  case 'end_turn':
+                      if (!$openRuns) {
+                          break 3; // Break foreach loop
+                      }
+                      break;
+                  // requires_action: keep reading.
+                  case 'requires_action':
+                      break;
+                  // Any other stop reason: print it and stop.
+                  default:
+                      echo "Session idle: {$event->stopReason->type}", PHP_EOL;
+                      break 3; // Break foreach loop
               }
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionStatusTerminatedEvent:
-              break 2;
+              break 2; // Break foreach loop
       }
   }
   $stream->close();
@@ -749,14 +892,14 @@ This sample follows a session from your message to the agent’s answer. It open
   open_runs = {} # workflow_run_id => run name
   phase_names = {} # [run ID, phase ID] => phase name
 
-  # Open the stream first, then send the user message
+  # Open the stream before sending.
   stream = client.beta.sessions.events.stream_events(session_id)
 
   client.beta.sessions.events.send_(
     session_id,
     events: [{
       type: "user.message",
-      content: [{type: "text", text: "Which contracts in /contracts have a change-of-control clause?"}]
+      content: [{ type: "text", text: "Which contracts in /contracts have a change-of-control clause?" }]
     }]
   )
 
@@ -773,31 +916,49 @@ This sample follows a session from your message to the agent’s answer. It open
       name = open_runs.delete(event.workflow_run_id) || event.workflow_run_id
       puts "Run ended: #{name} (#{event.result.type})"
     when Anthropic::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent
-      # Answer when the event arrives. A run's thread can wait on your
-      # client while the session stays running.
-      result = call_tool.call(event.name, event.input)
+      # Answer on arrival.
       begin
-        client.beta.sessions.events.send_(
-          session_id,
-          events: [{
-            type: "user.custom_tool_result",
-            custom_tool_use_id: event.id,
-            content: [{type: "text", text: result}]
-          }]
-        )
+        allowed = false
+        case event.evaluated_permission
+        when :allow
+          allowed = true
+        when :ask
+          allowed = approved_by_user.call(event.name, event.input)
+          client.beta.sessions.events.send_(
+            session_id,
+            events: [{
+              type: "user.tool_confirmation",
+              tool_use_id: event.id,
+              result: allowed ? "allow" : "deny"
+            }]
+          )
+        end
+        # Run only allowed calls.
+        if allowed
+          result = call_tool.call(event.name, event.input)
+          client.beta.sessions.events.send_(
+            session_id,
+            events: [{
+              type: "user.custom_tool_result",
+              custom_tool_use_id: event.id,
+              content: [{ type: "text", text: result }]
+            }]
+          )
+        end
       rescue Anthropic::Errors::BadRequestError => error
-        # The server refuses a result that comes too late, after it archived
-        # the call's thread. Keep following the run.
+        # A late result can be refused.
         puts "  Answer to #{event.name} refused: #{error.message}"
       end
     when Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent
-      reason = event.stop_reason.type.to_sym
-      # Done when every run has ended and the agent has finished its turn
-      break if open_runs.empty? && reason == :end_turn
-      # An idle with requires_action waits on your client, so keep reading.
-      # On any other stop reason, print it and stop.
-      unless %i[end_turn requires_action].include?(reason)
-        puts "Session idle: #{reason}"
+      stop_reason = event.stop_reason
+      case stop_reason.type
+      when :end_turn
+        break if open_runs.empty?
+      when :requires_action
+        # requires_action: keep reading.
+      else
+        # Any other stop reason: print it and stop.
+        puts "Session idle: #{stop_reason.type}"
         break
       end
     when Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusTerminatedEvent
@@ -811,7 +972,7 @@ This sample follows a session from your message to the agent’s answer. It open
 
 Send [`user.interrupt`](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#interrupt-the-agent) with no `session_thread_id` (java: `sessionThreadId`; php: `sessionThreadID`; csharp, go: `SessionThreadID`), or with the primary thread’s ID. It stops the agent’s turn. It ends no run. The session’s runs might pause or keep running, and their events might not show which. A paused run’s lifetime keeps passing, so the run can end with `timeout_error` while it’s paused.
 
-* **Waiting tool calls:** After the interrupt, a run thread’s tool call might still wait on your client. Answer each one. To cancel a call that asks for confirmation, deny it. To cancel a custom tool call, send a result with `is_error` (java, php: `isError`; csharp, go: `IsError`) set to `true` and text in `content` (csharp, go: `Content`) that says why. While the session is `idle` with `requires_action`, a `user.message` returns 400, so answer the calls first.
+* **Waiting tool calls:** After the interrupt, a run thread’s tool call might still wait on your client. Answer each one. To cancel a call that asks for confirmation, deny it. To cancel an allowed custom tool call, send a result with `is_error` (java, php: `isError`; csharp, go: `IsError`) set to `true` and text in `content` (csharp, go: `Content`) that says why. While the session is `idle` with `requires_action`, a `user.message` returns 400, so answer the calls first. A session with async tools can accept it: see [Send a message while calls are open](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
 * **Stopping the runs:** Send a `user.message` asking the agent to stop its runs. A stopped run ends with `result` (csharp, go: `Result`) `{"type": "stopped"}`. While the session is `idle` with `budget_reached`, a `user.message` returns 400 until you raise or remove the budget. Raising or removing it also resumes the runs that the budget paused, unless the interrupt also paused them.
 * **Continuing the runs:** Send a `user.message` asking the agent to continue its runs. After an interrupt, the runs might wait for this message. If the session is `idle` with `budget_reached`, raise or remove the budget first.
 * **Run results:** A run that ends after the interrupt still sends `workflow_run.status_ended`.
@@ -875,7 +1036,7 @@ A thread’s own stream can get a `session.error` when one of its model requests
 * If its `retry_status.type` is `retrying`, the server is retrying the request, and the thread is still working.
 * If it’s `exhausted`, the thread has failed. If the workflow lets that failure end the run, the run ends with `program_error`, which doesn’t name the cause. Read the failed threads’ events to find it.
 
-The server also limits how much all of your organization’s sessions do each minute. A thread that meets this limit stops, with a `session.error` on its own stream whose message names a rate limit. Wait a minute before you ask the agent to continue.
+The server also limits how much all of your organization’s sessions do each minute. A thread that meets this limit stops, with a `session.error` on its own stream whose message names a rate limit. Wait a minute before you ask the agent to continue. With async tools, the server instead retries a tool call that meets this limit. See [how scripts run with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run).
 
 ## Availability
 

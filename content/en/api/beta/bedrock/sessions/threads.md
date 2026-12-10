@@ -837,6 +837,22 @@ List Session Threads
 
           - `name: string`
 
+          - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+            Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+            - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+              Tool calls are automatically approved without user confirmation.
+
+            - `BetaManagedAgentsAlwaysAskPolicy object`
+
+              Tool calls require user confirmation before execution.
+
+            - `BetaManagedAgentsAutoPolicy object`
+
+              The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
         - `BetaManagedAgentsMemoryToolset20261030 object`
 
           The memory toolset of an agent, with every default filled in.
@@ -1947,6 +1963,22 @@ Get Session Thread
 
           - `name: string`
 
+          - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+            Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+            - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+              Tool calls are automatically approved without user confirmation.
+
+            - `BetaManagedAgentsAlwaysAskPolicy object`
+
+              Tool calls require user confirmation before execution.
+
+            - `BetaManagedAgentsAutoPolicy object`
+
+              The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
         - `BetaManagedAgentsMemoryToolset20261030 object`
 
           The memory toolset of an agent, with every default filled in.
@@ -3046,6 +3078,22 @@ Archive Session Thread
 
           - `name: string`
 
+          - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+            Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+            - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+              Tool calls are automatically approved without user confirmation.
+
+            - `BetaManagedAgentsAlwaysAskPolicy object`
+
+              Tool calls require user confirmation before execution.
+
+            - `BetaManagedAgentsAutoPolicy object`
+
+              The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
         - `BetaManagedAgentsMemoryToolset20261030 object`
 
           The memory toolset of an agent, with every default filled in.
@@ -3972,6 +4020,22 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `name: string`
 
+          - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+            Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+            - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+              Tool calls are automatically approved without user confirmation.
+
+            - `BetaManagedAgentsAlwaysAskPolicy object`
+
+              Tool calls require user confirmation before execution.
+
+            - `BetaManagedAgentsAutoPolicy object`
+
+              The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
         - `BetaManagedAgentsMemoryToolset20261030 object`
 
           The memory toolset of an agent, with every default filled in.
@@ -4804,6 +4868,22 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
         - `name: string`
 
+        - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+          Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+          - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+            Tool calls are automatically approved without user confirmation.
+
+          - `BetaManagedAgentsAlwaysAskPolicy object`
+
+            Tool calls require user confirmation before execution.
+
+          - `BetaManagedAgentsAutoPolicy object`
+
+            The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
       - `BetaManagedAgentsMemoryToolset20261030 object`
 
         The memory toolset of an agent, with every default filled in.
@@ -5132,7 +5212,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
     - `tool_use_id: string`
 
-      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
+      The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` event's `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
       pattern: ^(sevt_|toolu_)[A-Za-z0-9_-]+$
 
@@ -5166,7 +5246,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
     - `custom_tool_use_id: string`
 
-      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event's `stop_reason.event_ids` field.
+      The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` event's `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `sent_by: BetaManagedAgentsCallerIdentity or null`
 
@@ -5316,7 +5396,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
     - `tool_use_id: string`
 
-      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=http#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=http#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
     - `content: optional array of BetaManagedAgentsTextBlock or BetaManagedAgentsImageBlock or BetaManagedAgentsDocumentBlock or BetaManagedAgentsSearchResultBlock`
 
@@ -5388,7 +5468,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
   - `BetaManagedAgentsAgentCustomToolUseEvent object`
 
-    Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`.
+    Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
 
     - `type: "agent.custom_tool_use"`
 
@@ -5409,6 +5489,72 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
       Timestamp when this tool use was processed.
 
       format: date-time
+
+    - `evaluated_permission: optional BetaManagedAgentsAgentEvaluatedPermission`
+
+      The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.
+
+      - `"allow"`
+
+      - `"ask"`
+
+      - `"deny"`
+
+    - `evaluation: optional BetaManagedAgentsAgentToolEvaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.
+
+      - `BetaManagedAgentsAgentToolEvaluationAlwaysAllow object`
+
+        The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
+
+        - `type: "always_allow"`
+
+      - `BetaManagedAgentsAgentToolEvaluationAlwaysAsk object`
+
+        The resolved permission_policy was always_ask; accompanies evaluated_permission "ask".
+
+        - `type: "always_ask"`
+
+      - `BetaManagedAgentsAgentToolEvaluationAuto object`
+
+        The resolved permission_policy was auto: the server judged this invocation individually.
+
+        - `type: "auto"`
+
+        - `evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission`
+
+          The server's judgement for this invocation.
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAllow object`
+
+            The server judged the invocation safe to execute without client approval.
+
+            - `type: "allow"`
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAsk object`
+
+            The server reached no judgement; the invocation is held for client approval.
+
+            - `type: "ask"`
+
+            - `reason_code: string`
+
+              The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set.
+
+              maxLength: 64
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionDeny object`
+
+            The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit): it is not executed, and an error tool result is appended in its place.
+
+            - `type: "deny"`
+
+            - `reason_code: string`
+
+              The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set.
+
+              maxLength: 64
 
     - `session_thread_id: optional string or null`
 
@@ -5490,67 +5636,9 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
       The evaluated permission policy for this tool invocation.
 
-      - `"allow"`
-
-      - `"ask"`
-
-      - `"deny"`
-
     - `evaluation: optional BetaManagedAgentsAgentToolEvaluation`
 
       Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
-
-      - `BetaManagedAgentsAgentToolEvaluationAlwaysAllow object`
-
-        The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
-
-        - `type: "always_allow"`
-
-      - `BetaManagedAgentsAgentToolEvaluationAlwaysAsk object`
-
-        The resolved permission_policy was always_ask; accompanies evaluated_permission "ask".
-
-        - `type: "always_ask"`
-
-      - `BetaManagedAgentsAgentToolEvaluationAuto object`
-
-        The resolved permission_policy was auto: the server judged this invocation individually.
-
-        - `type: "auto"`
-
-        - `evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission`
-
-          The server's judgement for this invocation.
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAllow object`
-
-            The server judged the invocation safe to execute without client approval.
-
-            - `type: "allow"`
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAsk object`
-
-            The server reached no judgement; the invocation is held for client approval.
-
-            - `type: "ask"`
-
-            - `reason_code: string`
-
-              The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set.
-
-              maxLength: 64
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionDeny object`
-
-            The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit); it does not execute and a synthetic error tool result is appended.
-
-            - `type: "deny"`
-
-            - `reason_code: string`
-
-              The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set.
-
-              maxLength: 64
 
     - `session_thread_id: optional string or null`
 
@@ -5828,7 +5916,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `type: "exhausted"`
 
@@ -5858,7 +5946,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -5884,7 +5972,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -5910,7 +5998,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -5940,7 +6028,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -5970,7 +6058,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -5978,7 +6066,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
       - `BetaManagedAgentsToolUseLimitReachedErrorObject object`
 
-        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.
 
         - `type: "tool_use_limit_reached_error"`
 
@@ -5996,7 +6084,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6004,7 +6092,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
       - `BetaManagedAgentsCompactionLimitReachedErrorObject object`
 
-        The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.
 
         - `type: "compaction_limit_reached_error"`
 
@@ -6022,7 +6110,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6052,7 +6140,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6082,7 +6170,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6112,7 +6200,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6142,7 +6230,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6172,7 +6260,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6202,7 +6290,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -6268,7 +6356,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
       - `type: "refusal"`
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
         The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time.
 
@@ -6281,6 +6369,8 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
         - `"reasoning_extraction"`
 
         - `"general_harms"`
+
+        - `"cryptanalysis"`
 
       - `explanation: string or null`
 
@@ -6296,13 +6386,13 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
       - `BetaManagedAgentsSessionRequiresAction object`
 
-        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
 
         - `type: "requires_action"`
 
         - `event_ids: array of string`
 
-          The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder.
+          The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once.
 
       - `BetaManagedAgentsSessionRetriesExhausted object`
 
@@ -6426,7 +6516,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
       - `BetaManagedAgentsSessionRequiresAction object`
 
-        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
 
       - `BetaManagedAgentsSessionRetriesExhausted object`
 
@@ -7179,6 +7269,22 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
                     - `required: optional array of string or null`
 
                   - `name: string`
+
+                  - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+                    Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+                    - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+                      Tool calls are automatically approved without user confirmation.
+
+                    - `BetaManagedAgentsAlwaysAskPolicy object`
+
+                      Tool calls require user confirmation before execution.
+
+                    - `BetaManagedAgentsAutoPolicy object`
+
+                      The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
 
                 - `BetaManagedAgentsMemoryToolset20261030 object`
 
@@ -8200,7 +8306,7 @@ List Session Thread Events
 
     - `tool_use_id: string`
 
-      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
+      The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` event's `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
       pattern: ^(sevt_|toolu_)[A-Za-z0-9_-]+$
 
@@ -8234,7 +8340,7 @@ List Session Thread Events
 
     - `custom_tool_use_id: string`
 
-      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event's `stop_reason.event_ids` field.
+      The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` event's `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `sent_by: BetaManagedAgentsCallerIdentity or null`
 
@@ -8384,7 +8490,7 @@ List Session Thread Events
 
     - `tool_use_id: string`
 
-      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=http#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=http#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
     - `content: optional array of BetaManagedAgentsTextBlock or BetaManagedAgentsImageBlock or BetaManagedAgentsDocumentBlock or BetaManagedAgentsSearchResultBlock`
 
@@ -8456,7 +8562,7 @@ List Session Thread Events
 
   - `BetaManagedAgentsAgentCustomToolUseEvent object`
 
-    Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`.
+    Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
 
     - `type: "agent.custom_tool_use"`
 
@@ -8477,6 +8583,72 @@ List Session Thread Events
       Timestamp when this tool use was processed.
 
       format: date-time
+
+    - `evaluated_permission: optional BetaManagedAgentsAgentEvaluatedPermission`
+
+      The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.
+
+      - `"allow"`
+
+      - `"ask"`
+
+      - `"deny"`
+
+    - `evaluation: optional BetaManagedAgentsAgentToolEvaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.
+
+      - `BetaManagedAgentsAgentToolEvaluationAlwaysAllow object`
+
+        The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
+
+        - `type: "always_allow"`
+
+      - `BetaManagedAgentsAgentToolEvaluationAlwaysAsk object`
+
+        The resolved permission_policy was always_ask; accompanies evaluated_permission "ask".
+
+        - `type: "always_ask"`
+
+      - `BetaManagedAgentsAgentToolEvaluationAuto object`
+
+        The resolved permission_policy was auto: the server judged this invocation individually.
+
+        - `type: "auto"`
+
+        - `evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission`
+
+          The server's judgement for this invocation.
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAllow object`
+
+            The server judged the invocation safe to execute without client approval.
+
+            - `type: "allow"`
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAsk object`
+
+            The server reached no judgement; the invocation is held for client approval.
+
+            - `type: "ask"`
+
+            - `reason_code: string`
+
+              The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set.
+
+              maxLength: 64
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionDeny object`
+
+            The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit): it is not executed, and an error tool result is appended in its place.
+
+            - `type: "deny"`
+
+            - `reason_code: string`
+
+              The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set.
+
+              maxLength: 64
 
     - `session_thread_id: optional string or null`
 
@@ -8558,67 +8730,9 @@ List Session Thread Events
 
       The evaluated permission policy for this tool invocation.
 
-      - `"allow"`
-
-      - `"ask"`
-
-      - `"deny"`
-
     - `evaluation: optional BetaManagedAgentsAgentToolEvaluation`
 
       Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
-
-      - `BetaManagedAgentsAgentToolEvaluationAlwaysAllow object`
-
-        The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
-
-        - `type: "always_allow"`
-
-      - `BetaManagedAgentsAgentToolEvaluationAlwaysAsk object`
-
-        The resolved permission_policy was always_ask; accompanies evaluated_permission "ask".
-
-        - `type: "always_ask"`
-
-      - `BetaManagedAgentsAgentToolEvaluationAuto object`
-
-        The resolved permission_policy was auto: the server judged this invocation individually.
-
-        - `type: "auto"`
-
-        - `evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission`
-
-          The server's judgement for this invocation.
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAllow object`
-
-            The server judged the invocation safe to execute without client approval.
-
-            - `type: "allow"`
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAsk object`
-
-            The server reached no judgement; the invocation is held for client approval.
-
-            - `type: "ask"`
-
-            - `reason_code: string`
-
-              The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set.
-
-              maxLength: 64
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionDeny object`
-
-            The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit); it does not execute and a synthetic error tool result is appended.
-
-            - `type: "deny"`
-
-            - `reason_code: string`
-
-              The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set.
-
-              maxLength: 64
 
     - `session_thread_id: optional string or null`
 
@@ -8896,7 +9010,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `type: "exhausted"`
 
@@ -8926,7 +9040,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -8952,7 +9066,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -8978,7 +9092,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9008,7 +9122,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9038,7 +9152,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9046,7 +9160,7 @@ List Session Thread Events
 
       - `BetaManagedAgentsToolUseLimitReachedErrorObject object`
 
-        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.
 
         - `type: "tool_use_limit_reached_error"`
 
@@ -9064,7 +9178,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9072,7 +9186,7 @@ List Session Thread Events
 
       - `BetaManagedAgentsCompactionLimitReachedErrorObject object`
 
-        The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.
 
         - `type: "compaction_limit_reached_error"`
 
@@ -9090,7 +9204,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9120,7 +9234,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9150,7 +9264,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9180,7 +9294,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9210,7 +9324,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9240,7 +9354,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9270,7 +9384,7 @@ List Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -9336,7 +9450,7 @@ List Session Thread Events
 
       - `type: "refusal"`
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
         The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time.
 
@@ -9349,6 +9463,8 @@ List Session Thread Events
         - `"reasoning_extraction"`
 
         - `"general_harms"`
+
+        - `"cryptanalysis"`
 
       - `explanation: string or null`
 
@@ -9364,13 +9480,13 @@ List Session Thread Events
 
       - `BetaManagedAgentsSessionRequiresAction object`
 
-        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
 
         - `type: "requires_action"`
 
         - `event_ids: array of string`
 
-          The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder.
+          The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once.
 
       - `BetaManagedAgentsSessionRetriesExhausted object`
 
@@ -9494,7 +9610,7 @@ List Session Thread Events
 
       - `BetaManagedAgentsSessionRequiresAction object`
 
-        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
 
       - `BetaManagedAgentsSessionRetriesExhausted object`
 
@@ -10247,6 +10363,22 @@ List Session Thread Events
                     - `required: optional array of string or null`
 
                   - `name: string`
+
+                  - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+                    Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+                    - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+                      Tool calls are automatically approved without user confirmation.
+
+                    - `BetaManagedAgentsAlwaysAskPolicy object`
+
+                      Tool calls require user confirmation before execution.
+
+                    - `BetaManagedAgentsAutoPolicy object`
+
+                      The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
 
                 - `BetaManagedAgentsMemoryToolset20261030 object`
 
@@ -11257,7 +11389,7 @@ Stream Session Thread Events
 
     - `tool_use_id: string`
 
-      The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` event's `stop_reason.event_ids` field.
+      The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` event's `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
       pattern: ^(sevt_|toolu_)[A-Za-z0-9_-]+$
 
@@ -11291,7 +11423,7 @@ Stream Session Thread Events
 
     - `custom_tool_use_id: string`
 
-      The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` event's `stop_reason.event_ids` field.
+      The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` event's `stop_reason.event_ids` field can also list the id, but that event can come much later, or never.
 
     - `sent_by: BetaManagedAgentsCallerIdentity or null`
 
@@ -11441,7 +11573,7 @@ Stream Session Thread Events
 
     - `tool_use_id: string`
 
-      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=http#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field.
+      The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list?sdk_languages=http#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it.
 
     - `content: optional array of BetaManagedAgentsTextBlock or BetaManagedAgentsImageBlock or BetaManagedAgentsDocumentBlock or BetaManagedAgentsSearchResultBlock`
 
@@ -11513,7 +11645,7 @@ Stream Session Thread Events
 
   - `BetaManagedAgentsAgentCustomToolUseEvent object`
 
-    Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`.
+    Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id.
 
     - `type: "agent.custom_tool_use"`
 
@@ -11534,6 +11666,72 @@ Stream Session Thread Events
       Timestamp when this tool use was processed.
 
       format: date-time
+
+    - `evaluated_permission: optional BetaManagedAgentsAgentEvaluatedPermission`
+
+      The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event.
+
+      - `"allow"`
+
+      - `"ask"`
+
+      - `"deny"`
+
+    - `evaluation: optional BetaManagedAgentsAgentToolEvaluation`
+
+      Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny.
+
+      - `BetaManagedAgentsAgentToolEvaluationAlwaysAllow object`
+
+        The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
+
+        - `type: "always_allow"`
+
+      - `BetaManagedAgentsAgentToolEvaluationAlwaysAsk object`
+
+        The resolved permission_policy was always_ask; accompanies evaluated_permission "ask".
+
+        - `type: "always_ask"`
+
+      - `BetaManagedAgentsAgentToolEvaluationAuto object`
+
+        The resolved permission_policy was auto: the server judged this invocation individually.
+
+        - `type: "auto"`
+
+        - `evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission`
+
+          The server's judgement for this invocation.
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAllow object`
+
+            The server judged the invocation safe to execute without client approval.
+
+            - `type: "allow"`
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAsk object`
+
+            The server reached no judgement; the invocation is held for client approval.
+
+            - `type: "ask"`
+
+            - `reason_code: string`
+
+              The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set.
+
+              maxLength: 64
+
+          - `BetaManagedAgentsAgentAutoEvaluatedPermissionDeny object`
+
+            The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit): it is not executed, and an error tool result is appended in its place.
+
+            - `type: "deny"`
+
+            - `reason_code: string`
+
+              The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set.
+
+              maxLength: 64
 
     - `session_thread_id: optional string or null`
 
@@ -11615,67 +11813,9 @@ Stream Session Thread Events
 
       The evaluated permission policy for this tool invocation.
 
-      - `"allow"`
-
-      - `"ask"`
-
-      - `"deny"`
-
     - `evaluation: optional BetaManagedAgentsAgentToolEvaluation`
 
       Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask).
-
-      - `BetaManagedAgentsAgentToolEvaluationAlwaysAllow object`
-
-        The resolved permission_policy was always_allow; accompanies evaluated_permission "allow".
-
-        - `type: "always_allow"`
-
-      - `BetaManagedAgentsAgentToolEvaluationAlwaysAsk object`
-
-        The resolved permission_policy was always_ask; accompanies evaluated_permission "ask".
-
-        - `type: "always_ask"`
-
-      - `BetaManagedAgentsAgentToolEvaluationAuto object`
-
-        The resolved permission_policy was auto: the server judged this invocation individually.
-
-        - `type: "auto"`
-
-        - `evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission`
-
-          The server's judgement for this invocation.
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAllow object`
-
-            The server judged the invocation safe to execute without client approval.
-
-            - `type: "allow"`
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionAsk object`
-
-            The server reached no judgement; the invocation is held for client approval.
-
-            - `type: "ask"`
-
-            - `reason_code: string`
-
-              The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set.
-
-              maxLength: 64
-
-          - `BetaManagedAgentsAgentAutoEvaluatedPermissionDeny object`
-
-            The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit); it does not execute and a synthetic error tool result is appended.
-
-            - `type: "deny"`
-
-            - `reason_code: string`
-
-              The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set.
-
-              maxLength: 64
 
     - `session_thread_id: optional string or null`
 
@@ -11953,7 +12093,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `type: "exhausted"`
 
@@ -11983,7 +12123,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12009,7 +12149,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12035,7 +12175,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12065,7 +12205,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12095,7 +12235,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12103,7 +12243,7 @@ Stream Session Thread Events
 
       - `BetaManagedAgentsToolUseLimitReachedErrorObject object`
 
-        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.
 
         - `type: "tool_use_limit_reached_error"`
 
@@ -12121,7 +12261,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12129,7 +12269,7 @@ Stream Session Thread Events
 
       - `BetaManagedAgentsCompactionLimitReachedErrorObject object`
 
-        The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn.
+        The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client.
 
         - `type: "compaction_limit_reached_error"`
 
@@ -12147,7 +12287,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12177,7 +12317,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12207,7 +12347,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12237,7 +12377,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12267,7 +12407,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12297,7 +12437,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12327,7 +12467,7 @@ Stream Session Thread Events
 
           - `BetaManagedAgentsRetryStatusExhausted object`
 
-            This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt.
+            This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
           - `BetaManagedAgentsRetryStatusTerminal object`
 
@@ -12393,7 +12533,7 @@ Stream Session Thread Events
 
       - `type: "refusal"`
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
         The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time.
 
@@ -12406,6 +12546,8 @@ Stream Session Thread Events
         - `"reasoning_extraction"`
 
         - `"general_harms"`
+
+        - `"cryptanalysis"`
 
       - `explanation: string or null`
 
@@ -12421,13 +12563,13 @@ Stream Session Thread Events
 
       - `BetaManagedAgentsSessionRequiresAction object`
 
-        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
 
         - `type: "requires_action"`
 
         - `event_ids: array of string`
 
-          The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder.
+          The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once.
 
       - `BetaManagedAgentsSessionRetriesExhausted object`
 
@@ -12551,7 +12693,7 @@ Stream Session Thread Events
 
       - `BetaManagedAgentsSessionRequiresAction object`
 
-        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
+        The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client.
 
       - `BetaManagedAgentsSessionRetriesExhausted object`
 
@@ -13304,6 +13446,22 @@ Stream Session Thread Events
                     - `required: optional array of string or null`
 
                   - `name: string`
+
+                  - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+                    Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+                    - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+                      Tool calls are automatically approved without user confirmation.
+
+                    - `BetaManagedAgentsAlwaysAskPolicy object`
+
+                      Tool calls require user confirmation before execution.
+
+                    - `BetaManagedAgentsAutoPolicy object`
+
+                      The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
 
                 - `BetaManagedAgentsMemoryToolset20261030 object`
 

@@ -249,6 +249,22 @@ List Deployments
 
     format: date-time
 
+  - `async_tools: BetaManagedAgentsSessionAsyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `BetaManagedAgentsSessionAsyncToolsEnabled object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `BetaManagedAgentsSessionAsyncToolsDisabled object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
+
   - `created_at: string`
 
     Time the deployment was created.
@@ -767,6 +783,9 @@ curl https://api.anthropic.com/v1/deployments \
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "created_at": "2026-03-15T10:00:00Z",
       "description": "Compiles yesterday's orders into a report every weekday morning.",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

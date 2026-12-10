@@ -56,6 +56,8 @@ EFS covers requests to the Messages API in a workspace configured for EFS regard
 
 ## Get access
 
+If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
+
 To get EFS, follow these steps:
 
 1. If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console already shows **Enterprise Frontier Safeguards**, skip to step 2. Otherwise, contact your Anthropic account team to request access. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).

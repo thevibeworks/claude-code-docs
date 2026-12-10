@@ -141,6 +141,8 @@ Model access settings are enforced across these products:
 
 **Note:** Members on Claude Code CLI versions earlier than 2.1.199 still see disabled models and effort levels in the picker, but requests using them are rejected.
 
+**Note:** When Claude Tag works in a Slack channel as your organization's agent, organization-level model access and effort limits apply, but custom role settings don't. A member whose custom roles don't grant a model can still get replies from that model in a channel. In one-to-one direct messages, the member's custom role applies too.
+
 ## Model access and Claude Code managed settings
 
 If your organization also configures Claude Code through `managed-settings.json`, the `availableModels` setting and model access work together. In Claude Code CLI and IDE, members see only models that appear in `availableModels` *and* are enabled by their model access settings—a model removed by either one is unavailable.

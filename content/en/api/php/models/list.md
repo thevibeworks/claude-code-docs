@@ -137,6 +137,9 @@ var_dump($page);
     {
       "id": "claude-opus-5-5",
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },

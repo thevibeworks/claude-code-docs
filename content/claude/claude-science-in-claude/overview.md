@@ -4,9 +4,9 @@
 
 # Claude Science in Claude
 
-> Claude Science in Claude adds tools for scientific research to Claude. See what it does, who can use it, and where to start.
+> Claude Science in Claude adds tools for scientific research to Claude. Learn what it does, who can use it, and where to start.
 
-[Claude Science in Claude](https://claude.ai/science) adds tools for scientific research to Claude. It comes as one or more plugins that you use in a chat on claude.ai or in the Claude desktop app.
+[Claude Science in Claude](https://claude.ai/science) adds tools for scientific research to Claude. Once it's turned on, you can use it in chat on the web, desktop, and mobile.
 
 > [!NOTE]
 >
@@ -18,18 +18,23 @@
 
 ## Turn on Claude Science
 
-* **Pro, Max, and Ultra:** On a computer, go to [claude.ai/science](https://claude.ai/science), select **Turn on Claude Science**, and follow the steps.
-* **Team and Enterprise:** An Owner goes to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), selects **Set up**, and follows the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
+* **Pro, Max, and Ultra:** Go to [claude.ai/science](https://claude.ai/science), select **Turn on Claude Science**, and follow the steps to set it up.
+* **Team and Enterprise:** If you're an Owner, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), select **Set up**, and follow the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
 
 ## What you can do with Claude Science in Claude
 
-Describe a research question or an analysis in plain language. Claude can help with the hard parts of research: forming hypotheses, designing experiments, and working through complex analyses. It can also review literature and draft manuscripts. When your data needs analyzing, Claude writes and runs the code, including on [your own compute clusters and your own computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). Then it sends you the files it made, such as figures and tables, in the chat.
+Point Claude at your raw data and work through your question together. You guide the analysis while Claude cleans the data, writes and runs the code, and makes the figures for your paper. Together, you can:
 
-To change a figure, tell Claude what you want in plain language, and keep refining it together. You can also explore your results in interactive scientific viewers for proteins, molecules, genome tracks, sequence alignments, and more.
+* **Decide what to test next:** Talk through your results with Claude. It checks papers and scientific databases, proposes hypotheses for you to refine, and designs the experiments with you.
+* **Get figures ready to publish:** Click part of a figure and tell Claude what to change. Explore proteins, molecules, and genome tracks in interactive viewers.
+* **Run large jobs where your data is:** Claude can work [on your lab machine or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), and run AlphaFold2, Boltz-2, and other models on your GPUs.
+* **Check how a result was made:** See [the code that produced it](https://claude.com/docs/claude-science-in-claude/artifacts.md), or download the analysis as a Jupyter notebook to explore in your own tools.
 
-You can use the **Claude Science** plugin in any field of research. The **Claude Science: Life sciences** plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
+Claude can review the literature and draft your manuscript, too.
 
-Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it. For now, use it in a chat outside a project. You can also use it in projects you add from the Claude Science desktop app, since those are classic projects.
+You can use the **Claude Science** plugin in any field of research. The [**Claude Science: Life sciences**](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#what-each-plugin-covers) plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
+
+Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. Use it in a chat outside a project, or in a project you added from the Claude Science desktop app.
 
 ## Who can use Claude Science in Claude
 
@@ -39,13 +44,13 @@ Claude Science in Claude is in beta. It isn't available to some Enterprise organ
 
 ## Compliance API coverage
 
-On Enterprise plans, Claude Science in Claude works with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api). With the API enabled, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls sessions from the standalone Claude Science desktop app, also pull chats.
+On Enterprise plans with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) turned on, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls only sessions from the standalone Claude Science desktop app, add the chat endpoints so it also includes Claude Science chats from Claude.
 
 For what these endpoints leave out, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
 
 ## Check Claude's work
 
-Claude can make mistakes. Check results before you rely on them in research, publication, or decisions. You can ask Claude to show how a number or figure was made. After Claude has run code with Claude Science, you can also run the Reviewer from the chat's activity panel to have Claude check its work.
+Claude can make mistakes. Check results before you rely on them in research, publication, or decisions. To see how a number or figure was made, ask Claude. To have Claude check its work after it has run code with Claude Science, run the Reviewer from the chat's activity panel.
 
 Claude Science in Claude is a research tool and isn't intended for clinical or diagnostic use.
 

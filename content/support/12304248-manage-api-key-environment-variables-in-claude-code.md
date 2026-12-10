@@ -125,11 +125,15 @@ sed -i '' '/ANTHROPIC_API_KEY/d' ~/.zshrc
 source ~/.zshrc
 ```
 
+If you use bash, run the same command on `~/.bash_profile` instead.
+
 Linux (permanent)
 
 ```
 sed -i '/ANTHROPIC_API_KEY/d' ~/.zshrc
 ```
+
+If you use bash, run the same command on `~/.bash_profile` instead.
 
 Windows CMD:
 

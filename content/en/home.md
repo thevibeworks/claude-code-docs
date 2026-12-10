@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 9, 2026: [Permission policies on custom tools](https://platform.claude.com/docs/en/release-notes/overview#custom-tool-permission-policies) — We’ve added permission policies to custom tools in Claude Managed Agents.
   * December 9, 2026: [Admin API IP allowlist](https://platform.claude.com/docs/en/release-notes/overview#admin-api-ip-allowlist) — You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
+  * December 9, 2026: [Async tools](https://platform.claude.com/docs/en/release-notes/overview#async-tools) — We’ve launched async tools on the Messages API.
   * December 9, 2026: [Connectors and connector requests for Compliance Access Keys](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-connector-requests) — A Compliance Access Key with the read:compliance\_org\_data scope can now read your organization’s connectors and connector requests through the Admin API’s Connectors API.
   * December 9, 2026: [Sensitivity labels in the Compliance API](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-sensitivity-labels) — The Compliance API Activity Feed now shows the Microsoft Purview sensitivity labels (MIP labels) of files that members upload to a chat or project.
-  * December 9, 2026: [Security posture out of beta](https://platform.claude.com/docs/en/release-notes/overview#security-posture-out-of-beta) — Security posture is out of beta for Claude Enterprise organizations.
-  * December 9, 2026: [Pausing agents in self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/release-notes/overview#self-hosted-pause-an-agent) — You can now pause an agent in self-hosted Claude Managed Agents.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

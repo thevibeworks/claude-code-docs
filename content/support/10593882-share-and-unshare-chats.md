@@ -18,11 +18,11 @@ Once a chat has been shared, anyone with the link can view the chat snapshot. Th
 
 When sharing chats that include uploaded files or MCP (Model Context Protocol) integrations, it's important to understand what information is included in the shared snapshot.
 
-**Attached files:** If you share a chat that contains an attached file, the file itself is not included in the shared snapshot and remains private. Only the conversation and Claude's responses will be visible to anyone with the link.
+**Attached files:** If you share a chat that contains an attached file, the file itself is not included in the shared snapshot and remains private, except for some files when you share the chat within your organization. On Team and Enterprise plans, members of your organization who open the shared chat can also see the contents of some attached files, such as text files.
 
-**MCP tool calls:** When sharing chats that use MCP integrations, the raw data retrieved from MCP tool calls remains hidden in the shared snapshot. Only the final chat output and conversation will be visible to viewers. The underlying tool call data stays private.
+**MCP tool calls:** When sharing chats that use MCP integrations, the raw data retrieved from MCP tool calls remains hidden in the shared snapshot. The underlying tool call data stays private.
 
-This keeps your attached files and raw tool data out of the snapshot.
+This keeps raw tool data out of the snapshot.
 
 If Claude used your linked accounts in Personal Finance, the snapshot shows your messages and Claude’s responses, including any figures from your accounts. It can also show a chart or artifact that Claude made, figures included. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 

@@ -111,7 +111,7 @@ An Owner can turn these back on. Turning a feature on doesn't change whether you
 | Cowork (local mode)                                                                                 | **Cowork**                                                                                             |
 | "Automatically approve" mode                                                                        | **Capabilities** > **Tool approvals**                                                                  |
 | The Code tab in Claude Desktop                                                                      | **Claude Code** > **Desktop**                                                                          |
-| Dynamic workflows                                                                                   | **Capabilities** > **Dynamic workflows**                                                               |
+| Dynamic workflows                                                                                   | **Claude Code** > **Dynamic workflows**                                                                |
 | Skills, skill creation, and skill sharing                                                           | **Plugins & skills** > **Policy**                                                                      |
 | Plugins that your organization distributes                                                          | **Plugins**. Distribute each one again                                                                 |
 | Claude in Chrome                                                                                    | **Claude in Chrome**                                                                                   |

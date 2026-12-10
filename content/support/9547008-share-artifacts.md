@@ -41,11 +41,11 @@ Legacy artifacts show "Publish" or "Share & copy link" instead of "Share." To sh
 
 ### Choose an access level
 
-| **Access**    | **What people can do**                                                                  |
-| ------------- | --------------------------------------------------------------------------------------- |
-| **Viewer**    | Open the artifact and read its comments.                                                |
-| **Commenter** | Everything in **Viewer**, plus add comments and download any files the artifact offers. |
-| **Editor**    | Everything in **Commenter**, plus make changes.                                         |
+| **Access**    | **What people can do**                                                                                                                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Viewer**    | Open the artifact and read its comments. People can also export most docs you share with them as Word, PDF, Markdown, HTML, or plain text. That includes people you invite from outside your organization. |
+| **Commenter** | Everything in **Viewer**, plus add comments and download any files the artifact offers.                                                                                                                    |
+| **Editor**    | Everything in **Commenter**, plus make changes.                                                                                                                                                            |
 
 ---
 

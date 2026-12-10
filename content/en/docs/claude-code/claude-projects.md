@@ -390,7 +390,7 @@ Cloud threads can load each repository's skills, agents, and commands. A cloud t
 A cloud thread doesn't load its repositories' skills, agents, or commands in cases such as these:
 
 * **Older thread**: if the thread started before October 1, 2026, ask Claude to start a new one
-* **Repository name that starts with a dot**: if any of the thread's repositories has one, such as `.github`, [run the thread as a Remote Control session](#run-a-thread-on-your-own-computer). For skills, you can also [enable them for your claude.ai account](#get-skills-plugins-connectors-and-tools-into-threads).
+* **Repository name that starts with a dot**: if the thread started before December 8, 2026 and a repository name other than `.github` or `.permissions` starts with a dot, ask Claude to start a new thread
 * **Self-hosted environment**: [add your skills, agents, and commands to the runner image](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#how-each-session’s-config-is-assembled)
 
 ### Choose an environment for threads

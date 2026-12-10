@@ -4,19 +4,20 @@
 
 # Find which Claude Science you have
 
-> Tell the Claude Science desktop app and Claude Science in Claude apart by how you got it and where you open it, then go to the right docs.
+> Find which Claude Science you have, the desktop app or Claude Science in Claude, by how you got it and where you open it.
 
-The Claude Science desktop app is a separate app that runs on your computer or on a Linux server. Claude Science in Claude is a set of plugins that you use in a chat in Claude, on claude.ai or in the Claude desktop app. Each has its own documentation.
+The Claude Science desktop app is a separate app that runs on your computer or on a Linux server. Claude Science in Claude adds tools for scientific research to your chats in Claude on web, desktop, and mobile. The Claude Science desktop app works until December 16, 2026 (January 8, 2027 for Enterprise plans). Each has its own documentation.
 
 On screen, both are called **Claude Science**, so check how you got it and where you open it.
 
-This table compares what you see with each one.
+This table compares the two and links to each one's docs.
 
 | What to check | The Claude Science desktop app | Claude Science in Claude |
 | - | - | - |
 | How you got it | You downloaded a separate app called Claude Science, or ran its install command on Linux | You or your organization added it to Claude, which you use on claude.ai or in the Claude desktop app |
-| Where you open it | The separate Claude Science app, or the `claude-science` command | A chat on claude.ai or in the Claude desktop app |
-| The address, if it opens in a browser | An address on your own computer, such as `http://localhost:8000` | claude.ai |
+| Where you open it | The separate Claude Science app, or the `claude-science` command | A chat in Claude on web, desktop, or mobile |
+| The address, if it opens in a browser | An address on your own computer that starts with `http://localhost` | claude.ai |
+| Docs to read | [Claude Science desktop app overview](https://claude.com/docs/claude-science/overview.md) | [Claude Science in Claude overview](https://claude.com/docs/claude-science-in-claude/overview.md), or [Get started](https://claude.com/docs/claude-science-in-claude/get-started.md) if you haven't added it |
 
 The Claude Science desktop app includes the version you run on a Linux server with the `claude-science` command.
 
@@ -24,16 +25,12 @@ The Claude Science desktop app includes the version you run on a Linux server wi
 
 Go to [claude.ai/science](https://claude.ai/science) to see whether Claude Science in Claude is on. On Team and Enterprise plans, ask an Owner if you can't add it.
 
-## The Claude Science desktop app and the Claude desktop app
+## Claude Science desktop app versus Claude desktop app
 
 The Claude Science desktop app is separate from the Claude desktop app. The Claude desktop app is the app for using Claude on your computer. If you opened Claude Science in a chat inside the Claude desktop app, you're using Claude Science in Claude.
 
-## Docs for each Claude Science
-
-Read the docs for the one you have:
-
-* **Claude Science desktop app**: [overview](https://claude.com/docs/claude-science/overview.md)
-* **Claude Science in Claude**: [overview](https://claude.com/docs/claude-science-in-claude/overview.md), or [get started](https://claude.com/docs/claude-science-in-claude/get-started.md) if you haven't added it
-* **Both**: [how Claude Science in Claude compares](https://claude.com/docs/claude-science-in-claude/whats-different-in-claude.md)
+## Move from the Claude Science desktop app to Claude
 
 If you used the Claude Science desktop app before, go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add a copy of your app work to Claude or to get answers about moving. On Team and Enterprise plans, an admin may need to allow it first.
+
+To see what changes when you work in Claude, read [how Claude Science in Claude compares](https://claude.com/docs/claude-science-in-claude/whats-different-in-claude.md).

@@ -75,7 +75,7 @@ If the repository is already listed under **Repositories**, skip this step. Othe
 
 Under the **Steward** switch, use **Runs for** to set whose pull requests PR Steward works on. Select **All eligible authors**, or select **Listed users only** to pilot with a few people, and enter their GitHub usernames.
 
-On GitHub Enterprise Server, select **All eligible authors**, because PR Steward doesn't start there with a list.
+If your repositories are on a GitHub Enterprise Server instance, enter the username that each person has on that instance. If a person also opens pull requests in your github.com repositories, enter both of their usernames.
 
 **3. Turn on PR Steward for the organization**
 
