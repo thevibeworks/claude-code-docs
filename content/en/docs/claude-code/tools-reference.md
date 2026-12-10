@@ -134,7 +134,7 @@ To [limit what a subagent can reach](https://code.claude.com/docs/en/sub-agents.
 
 ## AskUserQuestion tool behavior
 
-Claude uses `AskUserQuestion` to ask you multiple-choice questions when it needs a decision or a clarification. Answer by picking an option, or type your own text through the `Other` row or the notes field.
+Claude uses `AskUserQuestion` to ask you multiple-choice questions when it needs a decision or a clarification. Answer by picking an option, or type your own text through the `Other` row.
 
 ### Question auto-continue timeout
 

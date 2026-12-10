@@ -23,12 +23,7 @@ A [plugin](https://claude.com/docs/plugins/overview.md) packages skills, connect
 
 ## Files you attach and get back
 
-Attach the files you want Claude to use, and Claude sends you the figures, tables, and other files it makes. Anthropic stores these files on its servers with your chat.
-
-* **Encryption**: Anthropic [encrypts your files in transit and at rest](https://trust.anthropic.com/faq).
-* **Who can see them**: your files are private to you unless you [share them](https://support.claude.com/en/articles/10593882-share-and-unshare-chats).
-* **Team and Enterprise plans**: your files are stored in your organization's account and kept under its [retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data). Your organization may be able to access them through [data exports](https://support.claude.com/en/articles/13346720-export-your-organization-s-data).
-* **Your own compute**: if you [connect a server, lab machine, or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster), code can use files where they are. Anything Claude reads or copies into the chat is saved with it, along with what the code prints and figures and previews of new files.
+Attach the files you want Claude to use, and Claude sends you the figures, tables, and other files it makes.
 
 ## How Claude runs code
 

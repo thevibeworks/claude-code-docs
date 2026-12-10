@@ -149,7 +149,7 @@ Do the same for a session on your own machine if:
 
 ### Move a chat or cloud session into a project
 
-You can move a claude.ai chat or a cloud session into a project, where it continues as a thread. Open the chat's or session's menu, choose **Move to project**, pick a project, and confirm. **Move to project** is rolling out gradually on Pro and Max plans.
+You can move a claude.ai chat or a cloud session into a project, where it continues as a thread. Open the chat's or session's menu, choose **Move to project**, pick a project, and confirm. **Move to project** is rolling out gradually on Pro, Max, and Ultra plans.
 
 #### Find or delete a moved chat or session
 
@@ -288,7 +288,7 @@ Compared with a cloud thread, a thread on your computer:
 * Starts with the project's instructions, but not with its memory files loaded
 * Runs only while that computer is awake with Remote Control turned on
 
-On Team and Enterprise plans, an Owner needs to [turn on Remote Control for the organization](https://code.claude.com/docs/en/remote-control.md#requirements) first.
+On Team and Enterprise plans, [Remote Control must be on for the organization](https://code.claude.com/docs/en/remote-control.md#requirements), and an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) turns it on.
 
 **1. Connect the folder**
 
@@ -381,8 +381,8 @@ Cloud threads can load each repository's skills, agents, and commands. A cloud t
 | `CLAUDE.md`, `.claude/CLAUDE.md`, and `.claude/rules/` at the repository root | Loaded from every repository when the thread starts. [Path-specific rules](https://code.claude.com/docs/en/memory.md#path-specific-rules) don't load at the start |
 | Skills, agents, and commands under `.claude/` | Loaded from every repository, except in [threads that skip them](#threads-that-skip-repository-skills) |
 | MCP servers in `.mcp.json` | Not loaded. Use the connectors on your claude.ai account instead, as [Get skills, plugins, connectors, and tools into threads](#get-skills-plugins-connectors-and-tools-into-threads) describes |
-| Permission rules in `.claude/settings.json` | Not applied. Approve tool calls inside the thread, as [Unblock a thread waiting on approval](#unblock-a-thread-waiting-on-approval) describes, or [run the thread on your own computer](#run-a-thread-on-your-own-computer) |
-| Hooks in `.claude/settings.json` | Not run. To use your hooks, [run the thread on your own computer](#run-a-thread-on-your-own-computer) |
+| Permission rules in `.claude/settings.json` | Not applied. Approve tool calls inside the thread, as [Unblock a thread waiting on approval](#unblock-a-thread-waiting-on-approval) describes, or [run the thread as a Remote Control session](#run-a-thread-on-your-own-computer) |
+| Hooks in `.claude/settings.json` | Not run. To use your hooks, [run the thread as a Remote Control session](#run-a-thread-on-your-own-computer) |
 | `env` in `.claude/settings.json` | Not applied. Set environment variables in the [cloud environment](#choose-an-environment-for-threads) |
 
 #### Threads that skip repository skills
@@ -561,7 +561,7 @@ A classic project is the earlier kind of project in claude.ai chat and Cowork. I
 
 ## Limitations
 
-* Projects are available at claude.ai/code, in the desktop app, and in the Claude mobile app, not in the terminal CLI, the VS Code extension, or the JetBrains plugin, and not through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry.
+* With a Claude account, projects are available at claude.ai/code, in the desktop app, and in the Claude mobile app. They aren't available in the terminal CLI, the VS Code extension, or the JetBrains plugin.
 * Project threads are [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md), or sessions on your own machine connected through [Remote Control](https://code.claude.com/docs/en/remote-control.md). [Security](https://code.claude.com/docs/en/security.md) and [Data usage](https://code.claude.com/docs/en/data-usage.md) cover how cloud sessions are isolated and what's retained, and [Connection and security](https://code.claude.com/docs/en/remote-control.md#connection-and-security) covers how a thread on your machine connects and what's stored.
 * You can't add a session you started yourself on your machine to a project, though you can [bring its work into one](#start-from-an-existing-cloud-session).
 * A cloud thread's sandbox pauses between turns and resumes when the thread continues. If the sandbox can't be resumed, the thread continues from a fresh clone, so uncommitted changes can be lost. On long tasks, ask Claude to commit and push work in progress.

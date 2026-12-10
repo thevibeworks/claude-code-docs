@@ -175,6 +175,8 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 >
 > After access to the Claude Science app ends, members can use Claude Science in Claude once it's available for your organization and you turn it on. Their app work stays where it is, but they won't be able to use the app to access it.
 >
+> We're adding support for more organizations, some in the coming days. To check yours, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science).
+>
 > * **If you're waiting for access:** We'll email you when you can turn it on. In the meantime, members may be able to add their app work to Claude if **Allow members to add previous Claude Science app work** is on.
 > * **If your data and compliance configuration isn't supported yet:** As an Owner or Primary Owner, go to **Organization settings > Claude Science**. If **Allow members to add previous Claude Science app work** is available, you can turn it on so members can add their work to Claude. If you use custom roles, also turn on **Add previous Claude Science app work** in **Organization settings > Roles**. If it's unavailable or you leave it off, ask members to download their files and export any chats they need before their access to the app ends. See "How do I download my work from the app?"
 > * **If your organization has HIPAA compliance enabled:** Members can't add work after January 8, 2027.

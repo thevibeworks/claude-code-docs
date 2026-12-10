@@ -1749,7 +1749,7 @@ The `usage` dict covers the main agent loop only and excludes subagent and other
 | `cache_creation_input_tokens` | `int` | Tokens used to create new cache entries. |
 | `cache_read_input_tokens` | `int` | Tokens read from existing cache entries. |
 
-The `model_usage` dict maps model names to per-model usage. It covers every model call made through the query pipeline: the main loop, subagents, and internal calls such as compaction and Workflow agents. Helper calls outside that pipeline, such as the permission classifier and token-counting requests, are excluded from `model_usage`. Treat `model_usage` as an estimate, not a billing statement.
+The `model_usage` dict maps model names to per-model usage. It covers every model call made through the query pipeline: the main loop, subagents, and internal calls such as compaction and Workflow agents. Some helper calls outside that pipeline, such as token-counting requests, are excluded from `model_usage`. Treat `model_usage` as an [estimate](https://code.claude.com/docs/en/agent-sdk/cost-tracking.md#estimates-not-billing). For authoritative billing, see [Manage costs for your organization](https://code.claude.com/docs/en/costs.md#manage-costs-for-your-organization).
 
 In [streaming input mode](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode.md), `model_usage` and `total_cost_usd` are cumulative across turns, so read the latest result rather than summing across results. A call that resumes a session also counts the [totals restored from the session's earlier calls](https://code.claude.com/docs/en/agent-sdk/cost-tracking.md#accumulate-costs-across-multiple-calls). See [Track costs in streaming input mode](https://code.claude.com/docs/en/agent-sdk/cost-tracking.md#track-costs-in-streaming-input-mode) for resets and [Recover totals after a session crash](https://code.claude.com/docs/en/agent-sdk/cost-tracking.md#recover-totals-after-a-session-crash) for zeroed results.
 
@@ -3111,7 +3111,7 @@ Grep returns this dict shape in each output mode. Which optional keys are presen
     "cell_type": "code" | "markdown",  # The cell type
     "language": str,  # The notebook's programming language
     "edit_mode": str,  # The edit mode that was used
-    "error": str | None,  # Error message when the operation failed
+    "error": str | None,  # Empty string; check ToolResultBlock.is_error for failures
     "notebook_path": str,  # The notebook file
     "original_file": str,  # Notebook content before the edit
     "updated_file": str,  # Notebook content after the edit

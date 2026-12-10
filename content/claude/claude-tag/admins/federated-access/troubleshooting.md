@@ -291,7 +291,9 @@ Your rule accepts only specific agents. The connection check's **Control subject
 
 **How to resolve**
 
-If you pin exact subjects, keep the list current. Log the verified subject of each rejected request, add each new agent's full subject to your rule (and, for a gateway, the **Control subject** with no access), and update the rule whenever a channel is deleted and recreated. The console doesn't display agent IDs, so your own logs are where you learn them. If keeping the list current isn't practical, accept every subject that starts with your **Subject prefix**, `wimse://identity.anthropic.com/org/<your organization ID>/agent/`, instead, which is the minimum form of the subject check. In the sample gateway, that is an `organization_principals` entry in `config.yaml`.
+If you pin exact subjects, keep the list current. The console doesn't display agent IDs, so your own logs are where you learn them. Log the verified subject of each rejected request. Before you add a new agent's full subject to your rule, check that it starts with your **Subject prefix**, `wimse://identity.anthropic.com/org/<your organization ID>/agent/`. Don't add a subject that fails this check, and remove any listed subject that fails it.
+
+For a gateway, also add the **Control subject** with no access. Update the rule whenever a channel is deleted and recreated. If keeping the list current isn't practical, accept every subject that starts with your **Subject prefix** instead, which is the minimum form of the subject check. In the sample gateway, that is an `organization_principals` entry in `config.yaml`.
 
 ### AWS refuses AssumeRoleWithWebIdentity
 
@@ -308,7 +310,7 @@ STS refused to issue credentials for Claude's token. The trust relationship betw
 | CloudTrail error | What to confirm |
 | :- | :- |
 | `InvalidIdentityToken` | The IAM OIDC identity provider's URL is exactly `https://identity.anthropic.com/agents`, with the `/agents` path (AWS displays it without `https://`), and its audience list includes `sts.amazonaws.com`. |
-| `AccessDenied` | The trust policy's condition keys start with `identity.anthropic.com/agents:`; the `aud` condition is `StringEquals` on `sts.amazonaws.com`; the `sub` condition matches the token's subject, either `StringEquals` on this agent's full subject or `StringLike` on `wimse://identity.anthropic.com/org/<your organization ID>/agent/*`. `AccessDenied` also appears when the role was deleted or renamed. |
+| `AccessDenied` | The trust policy's condition keys start with `identity.anthropic.com/agents:`; the `aud` condition is `StringEquals` on `sts.amazonaws.com`; the `sub` condition matches the token's subject, either `StringEquals` on this agent's full subject or `StringLike` on `wimse://identity.anthropic.com/org/<your organization ID>/agent/*`. Before you add a full subject to the condition, check that it starts with your **Subject prefix**. `AccessDenied` also appears when the role was deleted or renamed. |
 | Any other code | AWS's STS documentation describes it. If the two rows above check out, the token itself is fine. |
 
 AWS credentials are reused for up to an hour for the same agent, so several threads' requests can appear under one CloudTrail session, and a trust policy change takes effect only when those credentials expire or AWS answers a request with 403.
@@ -329,7 +331,7 @@ Google records the reason in your Cloud Audit Logs. The Security Token Service A
 
 | Check | What to confirm |
 | :- | :- |
-| Attribute condition | The provider's attribute condition accepts this token. A condition that lists full subjects must include this agent's subject. A condition on your **Subject prefix**, `assertion.sub.startsWith("wimse://identity.anthropic.com/org/<your organization ID>/agent/")`, accepts every agent in your organization, as does `attribute.org == "<your organization ID>"` if you mapped `attribute.org` from `assertion.tenant`. Comparing the subject to the prefix with `==`, as in `assertion.sub == "wimse://identity.anthropic.com/org/<your organization ID>/agent/"`, never matches, because every subject continues past the prefix with an agent's ID. Use `startsWith` on the prefix, or `==` on a full subject. |
+| Attribute condition | The provider's attribute condition accepts this token. A condition that lists full subjects must include this agent's subject. Before you add a full subject to the condition, check that it starts with your **Subject prefix**. A condition on your **Subject prefix**, `assertion.sub.startsWith("wimse://identity.anthropic.com/org/<your organization ID>/agent/")`, accepts every agent in your organization, as does `attribute.org == "<your organization ID>"` if you mapped `attribute.org` from `assertion.tenant`. Comparing the subject to the prefix with `==`, as in `assertion.sub == "wimse://identity.anthropic.com/org/<your organization ID>/agent/"`, never matches, because every subject continues past the prefix with an agent's ID. Use `startsWith` on the prefix, or `==` on a full subject. |
 | Issuer, attribute mapping, and audience | The provider's issuer is `https://identity.anthropic.com/agents`, its attribute mapping sets `google.subject` to `assertion.sub` (and `attribute.org` to `assertion.tenant` if your condition or grants use it), and the **Workload identity provider** you entered in the console is the provider's full resource name, which is the token's audience. |
 | Service account grant | If you named a service account, the federated identity holds a role on it that allows `iam.serviceAccounts.getAccessToken`, such as `roles/iam.workloadIdentityUser`. |
 
