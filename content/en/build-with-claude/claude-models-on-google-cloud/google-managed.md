@@ -49,8 +49,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.19.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.19.0")
+        implementation("com.anthropic:anthropic-java:3.20.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.20.0")
         ```
       </Tab>
 
@@ -59,12 +59,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.19.0</version>
+            <version>3.20.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.19.0</version>
+            <version>3.20.0</version>
         </dependency>
         ```
       </Tab>
@@ -295,11 +295,11 @@ The following examples use the global endpoint. For the other endpoint types, se
 | Model | Agent Platform API model ID |
 | :---- | :---- |
 | Claude Fable 5.2 | `claude-fable-5-2` |
-| Claude Mythos 5.2 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |
+| Claude Mythos 5.2 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-2` |
 | Claude Fable 5.1 | `claude-fable-5-1` |
-| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
-| Claude Mythos 5 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |
+| Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |

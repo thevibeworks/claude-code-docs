@@ -14,7 +14,7 @@ When Claude Desktop is deployed on third-party inference, Claude can read your o
 
 ## Choose a connector
 
-Both connectors provide the same read and search tools; they differ in data path and authentication. Write actions (sending mail, managing drafts and calendar events, working with files, and sending Teams messages) depend on the write scopes approved in Microsoft Entra.
+Both connectors read and search Outlook, OneDrive, SharePoint, and Teams. They differ in data path and authentication. Only the local connector works with SharePoint lists, sharing links, HTML pages on SharePoint sites, and OneNote. Write actions (sending mail, managing drafts and calendar events, working with files, and sending Teams messages) depend on the write scopes approved in Microsoft Entra.
 
 | | Remote connector | Local connector |
 | - | - | - |
@@ -22,7 +22,7 @@ Both connectors provide the same read and search tools; they differ in data path
 | App registrations you own | One desktop client app, plus tenant consent to Anthropic's connector app | One dedicated public client app |
 | Token exchange | On-behalf-of exchange in Anthropic's infrastructure | Tokens acquired and stored on the device |
 | Allowlisting with Anthropic | Required (two to three business days) | Not needed |
-| Device egress | `login.microsoftonline.com` and the connector host | `login.microsoftonline.com`, `graph.microsoft.com`, and your tenant's SharePoint and OneDrive hosts |
+| Device egress | `login.microsoftonline.com` and the connector host | `login.microsoftonline.com`, `graph.microsoft.com`, your tenant's SharePoint and OneDrive hosts, and `*.svc.ms` |
 | Device-based Conditional Access | Not supported (the server-side exchange has no device identity) | Supported on managed Windows and Mac devices through brokered sign-in |
 | Write actions | Available with [write scopes on the Anthropic connector app](#control-write-actions-on-the-remote-connector) | Available with [write scopes](#grant-write-scopes) |
 | US Government clouds | Separate connector deployment; contact your Anthropic representative | Built in; set `azureCloud` for GCC High and DoD |
@@ -127,7 +127,7 @@ If you manage configuration through JSON or a plist directly instead of the in-a
 
 ### Sign in as a user
 
-After the configuration is deployed, each user opens **Plugins > Connectors** in Claude Desktop and selects **Connect** next to Microsoft 365. Their browser opens to your tenant's sign-in page; once they consent, the connector is ready to use in conversations.
+After the configuration is deployed, each user opens **Plugins > Your plugins > Show all** in Claude Desktop and selects **Connect** next to Microsoft 365. Their browser opens to your tenant's sign-in page; once they consent, the connector is ready to use in conversations.
 
 ### Allow the required network hosts
 
@@ -301,8 +301,9 @@ The local connector calls Microsoft directly from the device, so in addition to 
 | `login.microsoftonline.com` | Microsoft Entra sign-in |
 | `graph.microsoft.com` | Microsoft Graph data APIs |
 | Your tenant's SharePoint and OneDrive hosts | Downloads of OneDrive and SharePoint files |
+| `*.svc.ms` | PDF versions of Office documents, such as Word and PowerPoint files |
 
-To read Office documents, such as Word and PowerPoint files, the connector asks Microsoft Graph for a PDF version and follows the redirect Graph returns. Microsoft chooses the host in that redirect.
+To read Office documents, such as Word and PowerPoint files, the connector asks Microsoft Graph for a PDF version and follows the redirect Graph returns. Microsoft chooses the host in that redirect. On a commercial tenant, that host is under `*.svc.ms`. Allow `*.svc.ms` on every cloud, because Microsoft lists `*.svc.ms` with the SharePoint and OneDrive endpoints for [commercial and GCC](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges), [GCC High](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-u-s-government-gcc-high-endpoints), and [DoD](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-u-s-government-dod-endpoints) tenants. If Claude still can't read these files, see [Troubleshoot the local connector](#troubleshoot-the-local-connector).
 
 GCC High and DoD deployments use `login.microsoftonline.us` and `graph.microsoft.us` (or `dod-graph.microsoft.us` for `us-gov-dod`) instead of `login.microsoftonline.com` and `graph.microsoft.com`, matching the `azureCloud` setting. For a Microsoft 365 GCC tenant, leave `azureCloud` at `global`. No egress to any Anthropic host is needed for Microsoft 365 data with the local connector.
 
@@ -323,19 +324,21 @@ With no `scope` field, the connector requests the standard read set at sign-in:
 
 To request a different set, list scopes in the entry's `scope` field. The connector then requests exactly that list (plus `User.Read` and `offline_access`, which are always included). Use the list to request fewer read scopes, to add the optional read scopes, or to add [write scopes](#grant-write-scopes). Whatever you list must also be consented on the app registration from step 1; keep the two lists in sync.
 
-Six optional read scopes are not in the standard set:
+Nine optional read scopes are not in the standard set:
 
 * `ChannelMessage.Read.All` enables Teams message search (`chat_message_search`), including searches of 1:1 and group chats, and lets Claude list a channel's messages (`teams_list_channel_messages`). Requires tenant-admin consent.
 * `OnlineMeetingTranscript.Read.All` enables reading meeting transcripts. Requires tenant-admin consent.
 * `MailboxSettings.Read` lets the connector read the user's mailbox time zone so that dates in requests follow the user's local time rather than UTC.
-* `People.Read` enables people search (`search_people`), which resolves a name to a user before starting a Teams chat.
+* `People.Read` enables people search (`search_people`), which resolves a name to a user before starting a Teams chat. The results include each person's phone numbers, department, office, and company.
+* `User.Read.All` adds each person's manager to the results of `search_people`, and has no effect without `People.Read`. Requires tenant-admin consent.
+* `Notes.Read` lets Claude list the OneNote notebooks, sections, and pages in the user's own OneDrive (`onenote_list_notebooks`, `onenote_list_pages`) and read a page (`read_resource`). `Notes.Read.All` does the same for the notebooks of a team, a SharePoint site, or another user, where the user can open them. Claude finds a page by its notebook, section, title, and date, because OneNote has no search over page text. OneNote isn't available where `azureCloud` is `us-gov-high` or `us-gov-dod`. If the entry has a [`sensitivityLabels` list](#block-content-by-sensitivity-label), the connector refuses every OneNote page.
 * `Team.ReadBasic.All` and `Channel.ReadBasic.All` let Claude list the user's teams and their channels (`teams_list_teams`, `teams_list_channels`), which Claude uses to find the team and channel IDs that the channel-message tools take.
 
 Until `ChannelMessage.Read.All` is granted, Teams message search returns an error with an admin consent link, including for 1:1 and group chats. Claude can still list chats (`teams_list_chats`) and read their messages (`read_resource`) with `Chat.Read`. Until `OnlineMeetingTranscript.Read.All` is granted, transcript requests return a permission error.
 
-Grant admin consent for `ChannelMessage.Read.All` or `OnlineMeetingTranscript.Read.All` in Microsoft Entra before you list it in `scope`. While the connector requests one of these scopes without admin consent, Microsoft Entra refuses the whole token request (`AADSTS65001`) instead of leaving that scope out. If the entry has no `scope` field yet, list the standard read scopes as well, because `scope` replaces them.
+Grant admin consent for `ChannelMessage.Read.All`, `OnlineMeetingTranscript.Read.All`, `User.Read.All`, or a OneNote scope in Microsoft Entra before you list it in `scope`. While the connector requests one of these scopes without consent, Microsoft Entra refuses the whole token request (`AADSTS65001`) instead of leaving that scope out. If the entry has no `scope` field yet, list the standard read scopes as well, because `scope` replaces them.
 
-The `scope` field accepts only scopes the connector can use. An entry containing an unrecognized scope name is rejected as a whole at configuration load, with an error in the app's main log listing the valid names, and the connector does not appear.
+The `scope` field accepts only scopes the connector can use. An entry containing an unrecognized scope name is rejected as a whole at configuration load, with an error in the app's main log listing the valid names, and the connector does not appear. `User.Read.All` and the four OneNote scopes (`Notes.Read`, `Notes.Read.All`, `Notes.ReadWrite`, `Notes.ReadWrite.All`) require Claude Desktop 19.9903.0 or later. An earlier version rejects the whole entry, so add these scopes once every device has updated.
 
 > [!NOTE]
 >
@@ -351,11 +354,14 @@ The connector provides these read and search tools:
 | `outlook_find_available_time` | Find open time slots for a meeting between the user and specific participants |
 | `chat_message_search` | Search Teams messages in 1:1 chats, group chats, and channels (needs `ChannelMessage.Read.All` as well as `Chat.Read`) |
 | `sharepoint_search`, `sharepoint_folder_search` | Search SharePoint and OneDrive |
-| `read_resource` | Fetch a specific item, such as a message, event, or file |
+| `sharepoint_get_lists`, `sharepoint_get_list_items` | Find the lists and the pages library of a SharePoint site, and read a list's items |
+| `sharepoint_list_sharing_links` | List the sharing links that a file has: what each link allows, who it works for, and when it expires. The tool doesn't return a link's address |
+| `onenote_list_notebooks`, `onenote_list_pages` | List OneNote notebooks with their sections, and the pages of a section (need `Notes.Read` or `Notes.Read.All`) |
+| `read_resource` | Fetch a specific item, such as a message, event, file, or OneNote page |
 | `teams_list_chats` | List the user's Teams chats and their members, to find a chat to read or post in |
 | `get_me` | Return the signed-in user's own profile |
 | `get_granted_scopes` | List the scopes that Microsoft Entra grants the connector for the signed-in user |
-| `search_people` | Search for people by name or email address (needs `People.Read`) |
+| `search_people` | Search for people by name or email address, with their contact details (needs `People.Read`) |
 | `teams_list_teams`, `teams_list_channels` | List the user's teams and a team's channels (need `Team.ReadBasic.All` and `Channel.ReadBasic.All`) |
 | `teams_list_channel_messages` | List a channel's messages, or the replies in one conversation (needs `ChannelMessage.Read.All`) |
 
@@ -368,7 +374,9 @@ With only read scopes granted, the connector is read-only. To let Claude take ac
 | `Mail.Send` | Send mail, send drafts, and forward mail |
 | `Mail.ReadWrite` | Create, update, and delete drafts; trash, untrash, and delete messages; apply and remove categories on messages |
 | `Calendars.ReadWrite` | Create, update, delete, and respond to calendar events |
-| `Files.ReadWrite.All` | Create, update, rename, move, copy, and delete files and folders the user can edit in OneDrive and SharePoint |
+| `Files.ReadWrite.All` | Create, update, rename, move, copy, and delete files and folders the user can edit in OneDrive and SharePoint. Make a sharing link for a file. With `Sites.Read.All`, publish an HTML page on a SharePoint site and change the page later |
+| `Sites.ReadWrite.All` | Create, update, and delete items in SharePoint lists |
+| `Notes.ReadWrite`, `Notes.ReadWrite.All` | Create, update, and delete OneNote pages: `Notes.ReadWrite` in the user's own notebooks, and `Notes.ReadWrite.All` in the notebooks of a team, a SharePoint site, or another user |
 | `MailboxSettings.ReadWrite` | Create and delete mail filters, manage categories, and configure automatic replies |
 | `ChatMessage.Send` | Post messages in existing Teams chats |
 | `ChannelMessage.Send` | Post and reply to messages in Teams channels |
@@ -376,7 +384,13 @@ With only read scopes granted, the connector is read-only. To let Claude take ac
 
 Sending drafts and forwarding mail also require a mail read scope (one of `Mail.Read`, `Mail.ReadWrite`, or `Mail.Read.Shared`) for the pre-send checks; the standard read set already includes one.
 
+A sharing link (`sharepoint_create_sharing_link`) works only for people in your organization, after they sign in. The link is view-only unless the user asks for an edit link. Microsoft 365 refuses a link that your tenant's or the site's sharing settings don't allow. To publish an HTML page, Claude saves the file in the site's pages library with `sharepoint_upload_file` or `sharepoint_update_file`, so your `toolPolicy` for those two tools also decides whether Claude asks before it publishes. The site's owner may first have to allow HTML files in that library.
+
 By default, each call that Claude makes to a write tool needs approval. Administrators can change a tool's approval state with [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers).
+
+In Claude Desktop 19.9903.0 or later, Claude saves a file from the device to SharePoint or OneDrive by giving `sharepoint_upload_file` or `sharepoint_update_file` the file's path, and Claude Desktop sends the file's content. The file can be up to 7 MB. Claude can name a file in the session's folders, and in Cowork also a file that the user attached. Claude Desktop refuses to send this way a file whose name marks it as a credential file, such as `.env`, or a file that a `Read` deny rule covers. The check covers only this way of saving: Claude can still put content that it has read into the call. If your `toolPolicy` sets one of the two tools to `"allow"`, Claude saves the file without asking the user in Chat and Cowork, and can replace a shared file with content that Claude hasn't read. Code sessions on an SSH host or in WSL don't send files this way.
+
+Claude Desktop 19.9903.0 adds write tools under scopes that your entry may already list: `sharepoint_create_sharing_link` under `Files.ReadWrite.All`, and `sharepoint_create_list_item`, `sharepoint_update_list_item`, and `sharepoint_delete_list_item` under `Sites.ReadWrite.All`. The tools appear when a device updates. If the entry's `toolPolicy` sets `"*"` to `"allow"`, Claude calls them without asking the user in Chat and Cowork. To keep a tool off, set it to `"blocked"` before devices update. Publishing a page has no tool of its own. An `"allow"` for `sharepoint_upload_file` or `sharepoint_update_file`, by name or by `"*"`, also lets Claude publish without asking. To have Claude ask first, set both tools to `"ask"`. To stop publishing and keep saving files, set `sharepoint_get_lists` to `"blocked"`, which also takes away the SharePoint list tools.
 
 The send tools are `outlook_send_mail`, `outlook_send_draft`, `outlook_forward_mail`, `outlook_create_event`, `outlook_update_event`, `teams_send_chat_message`, `teams_send_channel_message`, `teams_reply_channel_message`. In Claude Desktop 18.57950.1 or later, these rules decide whether an `allow` for a send tool takes effect:
 
@@ -447,9 +461,9 @@ If the list isn't valid, the connector stays turned off until you fix it. If the
 The list doesn't block the following:
 
 * **Other file types**: such as text files, images, and archives, whether they're in SharePoint or OneDrive or attached to an email that isn't blocked
-* **Other Microsoft 365 content**: Teams messages, SharePoint site pages, meeting transcripts, and calendar events. A calendar event isn't blocked even when its invitation is blocked as an email.
+* **Other Microsoft 365 content**: Teams messages, SharePoint site pages and list items, meeting transcripts, and calendar events. A calendar event isn't blocked even when its invitation is blocked as an email.
 * **Quoted email**: a reply or forward that quotes a blocked email, unless it carries a listed label itself
-* **Names**: Claude can still see file and attachment names in listings, and file names and email headers, such as the subject and sender, in search results
+* **Names**: Claude can still see file and attachment names in listings, the names of OneNote notebooks and sections, and file names and email headers, such as the subject and sender, in search results
 * **Files inside a folder**: when Claude moves, copies, or deletes a folder, the files inside aren't checked
 * **Other routes to Claude**: files users upload, folders on the device, and other connectors
 * **The remote Microsoft 365 connector**: if a Claude Enterprise organization has connected your tenant, a remote connector entry follows the labels that organization blocks. See [Block files and email from Claude by sensitivity label](https://support.claude.com/en/articles/18549037)
@@ -460,7 +474,7 @@ When enabled, Claude is restricted from reaching files with specific Purview lab
 
 ### How users sign in
 
-After the configuration is deployed, the connector appears in **Plugins > Connectors** in Claude Desktop. Sign-in starts when the user selects **Connect**.
+After the configuration is deployed, the connector appears in **Plugins > Your plugins > Show all** in Claude Desktop. Sign-in starts when the user selects **Connect**.
 
 On both Windows and macOS, sign-in goes through the device's native authentication broker when the device is set up for it: a system account-picker dialog appears instead of the browser, and the issued tokens carry the device identity claim that device-based Conditional Access policies (such as *Require compliant device*) evaluate. When the broker is unavailable, sign-in opens the system browser instead.
 
@@ -492,7 +506,7 @@ After a brokered attempt falls back to the system browser, the connector stays o
 
 The connector's Entra tokens are stored on the device, encrypted by Claude Desktop using the operating system's secure storage. Each configured entry has its own token store, and tokens persist across app restarts so users are not asked to sign in again each session.
 
-Selecting **Disconnect** next to the connector signs the user out and deletes its stored tokens. Where the user signed in through the broker, the device's work or school account itself is managed by the operating system and remains after Disconnect. In that case, to end access entirely, remove the account in Windows Settings (**Accounts → Access work or school**) or macOS Company Portal, or revoke the user's sessions in Entra. With `continuousAccessEvaluation` at its default of `enabled` on Claude Desktop 1.49585.0 or later, Microsoft Graph rejects the connector's current access token within minutes of the revocation. With `continuousAccessEvaluation` set to `disabled`, or on earlier app versions, revocation takes effect once the current one-hour access token expires.
+Selecting **Disconnect** in the menu on the connector's row signs the user out and deletes its stored tokens. Where the user signed in through the broker, the device's work or school account itself is managed by the operating system and remains after Disconnect. In that case, to end access entirely, remove the account in Windows Settings (**Accounts → Access work or school**) or macOS Company Portal, or revoke the user's sessions in Entra. With `continuousAccessEvaluation` at its default of `enabled` on Claude Desktop 1.49585.0 or later, Microsoft Graph rejects the connector's current access token within minutes of the revocation. With `continuousAccessEvaluation` set to `disabled`, or on earlier app versions, revocation takes effect once the current one-hour access token expires.
 
 ### Audit local connector tool calls
 
@@ -520,6 +534,7 @@ A call that the user declines produces no `builtin_m365_call` event. It appears 
 | `AADSTS53003` blocked by Conditional Access | A device-compliance policy is evaluating a sign-in that carries no device claim | Meet the brokered sign-in requirements for the platform, then restart Claude Desktop |
 | `AADSTS7000218` request body must contain client\_assertion or client\_secret | **Allow public client flows** is set to No on the local-mode app registration, so brokered token requests are classified as confidential | Set **Allow public client flows** to **Yes** (step 1.3) |
 | Tools return a permission error or Graph `403` | A scope the tool needs is not consented on the app registration, or is excluded by an explicit `scope` list | Add the scope in both places and grant admin consent |
+| Claude can't read Word or PowerPoint files, but search, mail, calendar, and Teams work | A firewall or proxy blocks the host that serves the PDF version of the file | Allow `*.svc.ms`, which the network hosts step of [Set up the local connector](#set-up-the-local-connector) lists. If Claude still can't read the files, find the blocked host in the firewall's or proxy's log and allow that host |
 | Claude reads content that carries a listed sensitivity label | The list is inside `toolPolicy`, on another kind of entry, or under a misspelled field name. Or the device runs an earlier Claude Desktop version. Or Microsoft reported no label, or a different label, for the item. | Look in `main.log` for a line that names the list's field as you spelled it. Then find the `read_sensitivity_labels_observed` line (files) or the `mail_sensitivity_label_checked` line (email) in the connector's log, and compare its `observedLabelIds` with your list. If a file shows no label, check that [sensitivity labels are enabled for SharePoint and OneDrive files](https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files). |
 | Claude can't read content that carries no listed sensitivity label | The connector couldn't read the item's label | Find the `read_blocked_by_sensitivity_label` line (files) or the `mail_blocked_by_sensitivity_label` line (email) in the connector's log. Its `code` names the cause. |
 | Write tools are missing or fail | The matching write scope is not listed in the entry's `scope` field | Add the scope to the entry and consent it on the app registration (see [Grant write scopes](#grant-write-scopes)) |

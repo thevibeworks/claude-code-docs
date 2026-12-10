@@ -65,7 +65,7 @@ On the web and in the desktop apps, blocked users see a page titled **Your curre
   * Claude Design, Claude in Slack, and Claude Academy aren’t covered.
   * If Claude is working on a task in a chat when a user is blocked, the task can continue for up to 24 hours. The user can’t open or control that chat from outside the list.
   * A blocked user’s cloud scheduled tasks keep starting runs on schedule or on GitHub events, with no time limit. This applies to scheduled tasks in Cowork and in the unified Claude experience, and to [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines). The user can’t open or change these scheduled tasks in the Claude apps from outside the list.
-  * To stop new runs for one user, remove the user from the organization, or take away any custom roles that give them the scheduled tasks permission. To stop new runs for every member, an owner can turn off the **Scheduled tasks** setting under **Remote sessions** in [claude.ai > Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities). Scheduled tasks that belong to Claude in Slack can keep running.
+  * To stop new runs for one user, remove them from the organization or take away any custom roles that give them the scheduled tasks permission. To stop new runs for every member, an owner can turn off the **Scheduled tasks** setting. It’s in the **Remote sessions** section of the [Capabilities settings](https://claude.ai/admin-settings/capabilities) page under **Organization settings** in claude.ai. Scheduled tasks that belong to Claude in Slack can keep running.
 
 * **Key lifetime:** The allowlist limits where a key works, but not for how long. In a Claude Platform organization, set a short [key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration) or move to [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation), which uses short-lived tokens instead of keys. This is safer than allowlisting alone. In a Claude Enterprise organization, an Enterprise Admin API key doesn’t expire.
 
@@ -76,7 +76,7 @@ On the web and in the desktop apps, blocked users see a page titled **Your curre
     Go to your organization’s settings page:
 
     * **Claude Platform:** the [Security](https://platform.claude.com/settings/security) page in the Claude Console
-    * **Claude Enterprise:** the [Organization and access settings](https://claude.ai/admin-settings/organization#ip-allowlist) page in claude.ai (**Organization settings** > **Organization and access**)
+    * **Claude Enterprise:** the [Organization and access settings](https://claude.ai/admin-settings/organization#ip-allowlist) page in claude.ai (**Organization and access** under **Organization settings**)
 
     Turn on the **IP allowlist** toggle. Nothing changes until you save.
   </Step>

@@ -62,10 +62,10 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -148,10 +148,10 @@ Fetches a tunnel by ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -242,10 +242,10 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -335,10 +335,10 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -409,10 +409,10 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -484,10 +484,10 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -620,10 +620,10 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -716,10 +716,10 @@ Fetches a tunnel certificate by ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -820,10 +820,10 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -923,10 +923,10 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 

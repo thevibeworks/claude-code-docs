@@ -8,7 +8,7 @@
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.com/docs/claude-science/migration-faq.md) about how to add your Claude Science app work to Claude.
+> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 In the Claude Science desktop app, your projects, conversations, and artifacts stay in your data folder. Updating stops running sessions, so afterward select **Resume** in any session that shows it above the message box.
 

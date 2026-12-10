@@ -243,7 +243,7 @@ You can also place skills outside the default `skills/` directory:
 
 To include instructions in a plugin, write them as a skill. Claude Code doesn't load a `CLAUDE.md` at the plugin root, and `claude plugin validate` warns `CLAUDE.md at the plugin root is not loaded as project context`.
 
-If a rule must hold every time, such as [blocking edits to protected files](https://code.claude.com/docs/en/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks) rather than a skill. To choose between the two, see the Hook vs Skill tab under [Compare similar features](https://code.claude.com/docs/en/features-overview.md#compare-similar-features).
+If a rule must hold every time, such as [blocking edits to protected files](https://code.claude.com/docs/en/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks). To choose between a hook and a skill, see the Hook vs Skill tab under [Compare similar features](https://code.claude.com/docs/en/features-overview.md#compare-similar-features). If you also publish an MCP server, see [Choose between plugin skills and MCP skills](https://code.claude.com/docs/en/mcp.md#choose-between-plugin-skills-and-mcp-skills) to decide where each skill goes.
 
 For frontmatter fields and supporting files, see [Skills](https://code.claude.com/docs/en/skills.md).
 

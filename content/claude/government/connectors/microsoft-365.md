@@ -83,7 +83,7 @@ The connector calls Microsoft directly from each member's device, so devices nee
 | US Government GCC-High | `login.microsoftonline.us` | `graph.microsoft.us` |
 | US Government DoD | `login.microsoftonline.us` | `dod-graph.microsoft.us` |
 
-Downloads of OneDrive and SharePoint files also need access to your Microsoft tenant's SharePoint and OneDrive hosts. For Office documents, see the network hosts step of [Set up the local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md#set-up-the-local-connector) in the Claude Desktop documentation.
+Downloads of OneDrive and SharePoint files also need access to your Microsoft tenant's SharePoint and OneDrive hosts. For Office documents, such as Word and PowerPoint files, also allow `*.svc.ms`, which Microsoft lists with its SharePoint and OneDrive endpoints for each of these clouds. See the network hosts step of [Set up the local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md#set-up-the-local-connector) in the Claude Desktop documentation.
 
 No outbound access to any Anthropic host is needed for the connector's Microsoft 365 calls.
 
@@ -97,6 +97,7 @@ On the [Config](https://claude.com/docs/government/org-admin/configuration.md) p
 | **Client ID** | The **Application (client) ID** from the application's Overview page. |
 | **Azure cloud** | **Commercial** for most tenants, including Microsoft 365 GCC. Choose **US Government GCC-High** or **US Government DoD** only if your Microsoft tenant is in one of those clouds. |
 | **Access** | See [Choose which Microsoft 365 permissions to allow](#choose-which-microsoft-365-permissions-to-allow). |
+| **Optional tools** | Select **SharePoint lists and page publishing** or **Sharing links** to give Claude those tools, within the permissions you select under **Access**. Both are off by default and need Claude Desktop 19.9903.0 or later. |
 
 Save the card. The connector reaches each member's Claude Desktop the next time it starts or the member signs in to Claude for Government. To turn the connector off, clear both **Tenant ID** and **Client ID** and save the card at each level where it is set. Members who already have Claude Desktop open keep the connector until [the app relaunches](https://claude.com/docs/government/config/overview.md#when-changes-take-effect).
 
@@ -122,7 +123,7 @@ Whatever you select here must also be added and approved on the Entra app regist
 | `Chat.Read` (Default) | Read the member's Teams chats |
 | `OnlineMeetings.Read` (Default) | Read the member's online meetings |
 | `MailboxSettings.Read` | Read the member's mailbox time zone so that dates in requests follow the member's local time rather than UTC |
-| `People.Read` | Search for people by name or email address |
+| `People.Read` | Search for people by name or email address and, on Claude Desktop 19.9903.0 or later, see their contact details |
 | `Team.ReadBasic.All` | List the member's teams in Microsoft Teams |
 | `Channel.ReadBasic.All` | List the channels in the member's teams |
 
@@ -137,15 +138,15 @@ These two permissions always require the **Grant admin consent** step in Entra, 
 
 ### Write access
 
-Write permissions let Claude take actions in Microsoft 365 on the member's behalf, such as sending mail, creating calendar events, and editing files. The connector is read-only unless you select at least one of these.
+Write permissions let Claude take actions in Microsoft 365 on the member's behalf, such as sending mail, creating calendar events, and editing files. The connector is read-only unless you select at least one of these. Creating sharing links, publishing pages, and editing SharePoint lists also need the matching choice under [**Optional tools**](#optional-tools).
 
 | Permission | What it lets Claude do |
 | - | - |
 | `Mail.Send` | Send mail, send drafts, and forward mail on the member's behalf. Forwarding and sending drafts also use a mail read permission (any of `Mail.Read`, `Mail.Read.Shared`, or `Mail.ReadWrite`) for pre-send checks. |
 | `Mail.ReadWrite` | Create, edit, and delete drafts; trash, restore, and delete messages; apply and remove categories on messages |
 | `Calendars.ReadWrite` | Create, update, delete, and respond to calendar events |
-| `Files.ReadWrite.All` | Create, edit, rename, move, copy, and delete files and folders the member can edit in OneDrive and SharePoint |
-| `Sites.ReadWrite.All` | Additional SharePoint write access beyond files. No Claude action requires this permission; `Files.ReadWrite.All` covers file actions in both OneDrive and SharePoint. |
+| `Files.ReadWrite.All` | Create, edit, rename, move, copy, and delete files and folders the member can edit in OneDrive and SharePoint; create sharing links for people in your Microsoft tenant; publish pages on SharePoint sites |
+| `Sites.ReadWrite.All` | Add, edit, and delete items in SharePoint lists |
 | `ChatMessage.Send` | Send messages in the member's existing Teams chats |
 | `ChannelMessage.Send` | Post messages to Teams channels |
 | `Chat.Create` | Start new Teams chats |

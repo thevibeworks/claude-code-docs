@@ -68,10 +68,10 @@ Fetches a tunnel certificate by ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 

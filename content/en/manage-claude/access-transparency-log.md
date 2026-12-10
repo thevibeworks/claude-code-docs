@@ -102,12 +102,16 @@ Errors use the standard Compliance API JSON error envelope on every endpoint, in
 
 | Status | Meaning on this surface |
 | ----- | ----- |
-| `400` | One of these is true. The `anthropic-version` value is empty or is not an available version. `organization_id` is malformed, or is omitted with a parent-organization key. The Compliance API is not enabled. A query parameter is unknown. One of the endpoint’s own parameters is not valid |
-| `401` | The key is invalid, deactivated, or expired. See [401 Unauthorized](https://platform.claude.com/docs/en/manage-claude/compliance-errors#401-unauthorized) |
-| `403` | The key lacks the required scope |
-| `404` | No key was sent, or the key is not a Compliance Access Key or Admin API key ([Request not authenticated](https://platform.claude.com/docs/en/manage-claude/compliance-errors#request-not-authenticated)). With a valid key, no log is readable by it, or the requested position is not available |
-| `429` | Rate limited. These endpoints share the Compliance API’s [rate limit](https://platform.claude.com/docs/en/manage-claude/compliance-api) for each parent organization. Honor `retry-after` |
-| `503` | The log is temporarily unavailable. Retry with backoff |
+| `400` | One of these is true:- The `anthropic-version` value is empty or is not an available version.
+- `organization_id` is malformed, or is omitted with a parent-organization key.
+- A query parameter is unknown, or one of the endpoint’s own parameters is not valid.
+- The Compliance API is not enabled.
+- The Compliance API is enabled for your organization but not for its parent, and the key covers the whole parent organization. See [Key not restricted to the organization](https://platform.claude.com/docs/en/manage-claude/compliance-errors#key-not-restricted-to-the-organization). |
+| `401` | The key is invalid, deactivated, or expired. See [401 Unauthorized](https://platform.claude.com/docs/en/manage-claude/compliance-errors#401-unauthorized). |
+| `403` | The key lacks the required scope. See [Insufficient scope: Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-errors#insufficient-scope-activity-feed). |
+| `404` | No key was sent, or the key is not a Compliance Access Key or Console Admin API key. See [Request not authenticated](https://platform.claude.com/docs/en/manage-claude/compliance-errors#request-not-authenticated). A valid key gets this error if it has no log to read or the requested position is not available. |
+| `429` | Rate limited. These endpoints share the Compliance API’s rate limit for each parent organization. Honor `retry-after`. See [429 Too Many Requests](https://platform.claude.com/docs/en/manage-claude/compliance-errors#429-too-many-requests). |
+| `503` | The log is temporarily unavailable. Retry with backoff. |
 
 ### Caching
 

@@ -6,7 +6,7 @@
 
 > Migrate Claude Desktop from a cloud provider such as Amazon Bedrock to Claude Enterprise and keep each user's local chats, sessions, projects, tasks, and skills
 
-Move Claude Desktop from your cloud provider, where the app is named Claude (third-party), to Claude Enterprise. After one configuration change, each user's work migrates when they sign in to Claude Enterprise on the same computer. You choose one option: move everyone to Claude Enterprise, or let each user switch between your cloud provider and Claude Enterprise at sign-in.
+Move Claude Desktop from your cloud provider to Claude Enterprise. These steps call the app on your cloud provider Claude (third-party), and after the move Claude Desktop's own messages call it `your other Claude setup`. After a configuration change, each user's work migrates when they sign in to Claude Enterprise on the same computer. You choose one option: move everyone to Claude Enterprise, or let each user switch between your cloud provider and Claude Enterprise at sign-in.
 
 ![Flow diagram: IT updates Claude Desktop, turns on two skills settings, and changes the configuration. Cloud provider controls don't apply in Claude Enterprise. Each user signs in to Claude Enterprise. Claude Desktop migrates earlier work (chats, sessions, projects, scheduled tasks), then adds skills, plugins, extensions, and local MCP servers. The user approves tools in scheduled tasks, adds their instructions and Cowork memory, and checks their skills.](https://mintcdn.com/claude-ai/eCdSFVE2PxOkix1N/images/third-party/diagrams/move-to-claude-enterprise-flow.svg?fit=max\&auto=format\&n=eCdSFVE2PxOkix1N\&q=85\&s=f30d504bf82282211d88e1dc8492801b)
 
@@ -60,15 +60,17 @@ If a user can run Cowork tasks in the cloud, for example because [**Chat and Cow
 
 ## Before you begin
 
-1. **Update first.** Update every computer to Claude Desktop 4.16336.0 or later before the configuration change. Each user's work migrates on the version installed when they first open Claude Enterprise after the change. A computer that migrated on an earlier release writes the [status file](#check-whether-a-computer-has-finished-migrating) after it updates, if `importThirdPartyHistoryIntoOrgUUID` is still deployed. A computer that migrated before 3.1623.0 also adds plugin marketplaces after it updates, but doesn't add folders to the sessions and projects that it already migrated. If a user moved to a new computer with a [Claude Desktop export](https://claude.com/docs/third-party/claude-desktop/import.md#move-your-data-to-another-device), update the new computer to 5.11492.0 or later before the configuration change. Earlier releases don't migrate the export's scheduled tasks, its projects that have no sessions, or the project instructions that the user accepted.
-2. **Turn on the skills settings.** In [**Organization settings > Plugins & skills > Policy**](https://claude.ai/admin-settings/skills?tab=policy), turn on **User-created skills** and **Skill and plugin security scanning**. For custom roles, also give them the skills permissions in [**Organization settings > Roles**](https://claude.ai/admin-settings/roles). Skills need both settings. Plugins and plugin marketplaces need only **User-created skills**.
-3. **Turn on memory.** For Cowork to use each user's memory, turn on **Memory** and [**Chat and Cowork unified**](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Users turn on memory for themselves in the [steps for each user](#steps-for-each-user). When **Chat and Cowork unified** is on, Claude Desktop also moves each user's local projects to their Claude account and can move their [scheduled Cowork tasks to the cloud](#scheduled-cowork-tasks-that-move-to-the-cloud), as described under [What is migrated](#what-is-migrated).
-4. **Replace the controls** listed in [What changes for your security controls](#what-changes-for-your-security-controls).
-5. **Check the folder list.** If you set `allowedWorkspaceFolders`, follow [Check the `allowedWorkspaceFolders` list](#check-the-allowedworkspacefolders-list).
-6. **Export designs and slide decks.** If you move everyone to Claude Enterprise, have users [export the designs and decks they need](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#use-design-and-slides) to files before the configuration change.
+1. **Keep idle chats and sessions.** If you set `chatSessionRetentionDays`, `coworkSessionRetentionDays`, or `codeSessionRetentionDays`, Claude Desktop deletes chats and sessions that nobody has used for that many days. Deleted chats and sessions can't migrate. To keep idle chats and sessions so that they can migrate, set all three keys to `3650` before you update Claude Desktop. If your settings come from a bootstrap server or a Claude apps gateway, set the keys there. On a Claude apps gateway, set them in the catch-all policy and in every other policy that sets any of them, as described under [Keep sessions for some users](https://claude.com/docs/third-party/claude-desktop/data-storage.md#keep-sessions-for-some-users).
+2. **Update Claude Desktop.** Update every computer to Claude Desktop 4.16336.0 or later before the configuration change. Each user's work migrates on the version installed when they first open Claude Enterprise after the change. A computer that migrated on an earlier release writes the [status file](#check-whether-a-computer-has-finished-migrating) after it updates, if `importThirdPartyHistoryIntoOrgUUID` is still deployed. A computer that migrated before 3.1623.0 also adds plugin marketplaces after it updates, but doesn't add folders to the sessions and projects that it already migrated. If a user moved to a new computer with a [Claude Desktop export](https://claude.com/docs/third-party/claude-desktop/import.md#move-your-data-to-another-device), update the new computer to 5.11492.0 or later before the configuration change. Earlier releases don't migrate the export's scheduled tasks, its projects that have no sessions, or the project instructions that the user accepted.
+3. **Turn on the skills settings.** In [**Organization settings > Plugins & skills > Policy**](https://claude.ai/admin-settings/skills?tab=policy), turn on **User-created skills** and **Skill and plugin security scanning**. For custom roles, also give them the skills permissions in [**Organization settings > Roles**](https://claude.ai/admin-settings/roles). Skills need both settings. Plugins and plugin marketplaces need only **User-created skills**.
+4. **Turn on memory.** For Cowork to use each user's memory, turn on **Memory** and [**Chat and Cowork unified**](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Users turn on memory for themselves in the [steps for each user](#steps-for-each-user). When **Chat and Cowork unified** is on, Claude Desktop also moves each user's local projects to their Claude account and can move their [scheduled Cowork tasks to the cloud](#scheduled-cowork-tasks-that-move-to-the-cloud), as described under [What is migrated](#what-is-migrated).
+5. **Replace the controls** listed in [What changes for your security controls](#what-changes-for-your-security-controls).
+6. **Check the folder list.** If you set `allowedWorkspaceFolders`, follow [Check the `allowedWorkspaceFolders` list](#check-the-allowedworkspacefolders-list).
+7. **Export designs and slide decks.** If you move everyone to Claude Enterprise, have users [export the designs and decks they need](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#use-design-and-slides) to files before the configuration change.
 
 Special cases:
 
+* If you use a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), keep it running until every user has migrated and Claude Code no longer uses it on any computer. To stop Claude Code from using the gateway, follow the step for Claude Code's managed settings under [Migrate your fleet](#migrate-your-fleet).
 * If the policy or profile that carries your Claude settings sets [`requireCoworkFullVmSandbox`](https://claude.com/docs/third-party/claude-desktop/configuration#requirecoworkfullvmsandbox) to `true`, Claude Enterprise applies the key, although Claude (third-party) ignores it. Cowork then runs only in its VM sandbox, and the migration waits until you remove the key. Remove the key as part of the configuration change, and keep it removed afterward. If you set it again, users can't continue their migrated Cowork sessions. If your organization needs Cowork to run only in its VM sandbox in Claude Enterprise, ask your Anthropic account team before you migrate.
 * If your organization needs HIPAA, make it HIPAA-ready before users first sign in. A HIPAA-ready organization migrates no skills, local MCP servers, extensions, plugins, plugin marketplaces, instructions, or Cowork memory.
 * If your organization has the [HIPAA configuration](https://claude.com/docs/cowork/hipaa-setup.md#when-claude-desktop-deletes-cowork-tasks) applied, Claude Desktop deletes migrated chats, Cowork sessions, and Code sessions that are inactive for more than `cleanupPeriodDays` days (30 by default), starred ones included. For chats and Cowork sessions, the inactive days count from the migration. For a Code session, they count from its last activity in Claude (third-party), so Claude Desktop deletes Code sessions that were already inactive that long at its first check after the migration. Users see no message. The deletion removes only the copies in Claude Enterprise and doesn't touch the Claude (third-party) data on the computer.
@@ -93,7 +95,7 @@ When the migration leaves folders out, `gaps` in the [status file](#check-whethe
 
 Before the configuration change, make the list cover the folders that hold users' work, but don't list a home folder:
 
-* **Cowork files folder**: by default `~/Claude`, or `~/Documents/Claude` on older installs. **Settings > Cowork** shows it under **Cowork files**. If the list doesn't cover it, sessions open without the project folders inside it.
+* **Cowork files folder**: by default `~/Claude`, or `~/Documents/Claude` on older installs. In Claude (third-party), **Settings > Desktop app** shows it under **Storage folder**. If the list doesn't cover it, sessions open without the project folders inside it.
 * **Environment variables**: if the only entry uses a variable, such as `%OneDriveCommercial%`, that isn't set when Claude starts, Claude allows no folder, and the migration treats every folder as outside the list.
 
 If users' work is in folders that you won't list, or you can't tell, keep the key out of the policy or profile for now. Until you add the key, it limits no folders in Claude Enterprise and doesn't turn on the command sandbox in Code sessions. Add it to a computer after its users have [finished migrating](#check-whether-a-computer-has-finished-migrating). From then on, sessions that run on the computer open without folders that are outside the list, so first have users move that work into a listed folder and attach it.
@@ -114,7 +116,7 @@ The command sandbox in Code sessions stays on only where the policy or profile i
 
 ## Migrate your fleet
 
-Make one change to the policy or profile that carries your Claude settings: an `HKEY_LOCAL_MACHINE` policy on Windows (not `HKEY_CURRENT_USER`), a [configuration profile](https://claude.com/docs/third-party/claude-desktop/mdm.md) on macOS, or the root-owned [`/etc/claude-desktop/managed-settings.json`](https://claude.com/docs/third-party/claude-desktop/configuration-format#the-linux-configuration-file) on Linux.
+Update the policy or profile that carries your Claude settings: an `HKEY_LOCAL_MACHINE` policy on Windows (not `HKEY_CURRENT_USER`), a [configuration profile](https://claude.com/docs/third-party/claude-desktop/mdm.md) on macOS, or the root-owned [`/etc/claude-desktop/managed-settings.json`](https://claude.com/docs/third-party/claude-desktop/configuration-format#the-linux-configuration-file) on Linux.
 
 **1. Remove or keep the cloud provider keys**
 
@@ -158,13 +160,28 @@ On Linux, add these keys at the top level of the existing object in `/etc/claude
 }
 ```
 
-**3. Roll out in stages**
+**3. Check Claude Code's managed settings**
+
+Claude Code has its own [managed settings](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy), separate from Claude Desktop's configuration. On Windows, for example, they can be in the `Settings` value under `HKLM\SOFTWARE\Policies\ClaudeCode`, or in `managed-settings.json` and the `managed-settings.d` folder in `C:\Program Files\ClaudeCode\`.
+
+If you use a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), the Code tab in Claude Enterprise can go on using it. This happens if Claude Code's managed settings set `forceLoginMethod` to `"gateway"` or set `forceLoginGatewayUrl`. It also happens if the computer has no Claude Code managed settings and the user signed in to the Claude apps gateway in Claude Code.
+
+* **To move everyone to Claude Enterprise**, remove both keys from every place that sets them, and leave the other keys in place. If Claude Code then has no managed settings on the computer, add one: set `parentSettingsBehavior` to `"merge"`.
+* **To let each user switch**, keep both keys if your gateway policy puts its Claude Code settings under the [`code`](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab) key, because Code sessions with your cloud provider need them in that case. Code sessions in Claude Enterprise then also use the Claude apps gateway. If your gateway policy doesn't use the `code` key, remove both keys as for moving everyone.
+
+After you remove both keys, Claude Code in a terminal also stops using the Claude apps gateway and asks users to sign in again. This includes users who keep working with your cloud provider.
+
+If Claude Code's managed settings set [`allowedProviders`](https://code.claude.com/docs/en/settings-reference#allowedproviders), make sure the list includes `"anthropic"`. Cowork needs this value to start in Claude Enterprise, and so do Code sessions and Claude Code in a terminal that don't use the Claude apps gateway.
+
+After you remove both keys or add `"anthropic"` to the list, Claude Code in a terminal also accepts sign-ins from Anthropic accounts outside your organization. To limit these sign-ins, see [Restrict login to your organization](https://code.claude.com/docs/en/authentication#restrict-login-to-your-organization).
+
+**4. Roll out in stages**
 
 Deploy to a few computers on each operating system, then to the rest. If the policy or profile sets `allowedWorkspaceFolders`, first open a migrated project and a session in it on those few computers, and check that their files are there. Send users the [steps for each user](#steps-for-each-user).
 
 Afterward, keep `importThirdPartyHistoryIntoOrgUUID` deployed and keep the Claude (third-party) data. **Settings > Privacy > Import** needs both. Work done in Claude Enterprise stays there and doesn't appear in Claude (third-party).
 
-To roll everyone back, restore your earlier configuration. If users could switch, also set [`deploymentMode`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode) to `3p` and `disableDeploymentModeChooser` to `true` in the policy or profile. Claude then opens with your cloud provider for everyone.
+To roll everyone back, restore your earlier configuration, Claude Code's managed settings included. If users could switch, also set [`deploymentMode`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode) to `3p` and `disableDeploymentModeChooser` to `true` in the policy or profile. Claude then opens with your cloud provider for everyone.
 
 ### Nothing migrated
 
@@ -225,7 +242,7 @@ If you delete the file, Claude writes it again the next time Claude opens signed
 ## Steps for each user
 
 1. Quit Claude fully, including from the menu bar or system tray. Then open it again.
-2. If Claude opens as before instead of asking you to sign in to Claude Enterprise, choose **Sign out** from the account menu. Then, on the welcome screen, click **Or sign in with Claude.ai**. Claude restarts.
+2. If Claude opens as before instead of asking you to sign in to Claude Enterprise, choose **Log out** from the account menu. Then, on the welcome screen, click **Or sign in with Claude.ai**. Claude restarts.
 3. Sign in to your company's Claude Enterprise organization on this computer, in the same Windows, macOS, or Linux user account as before. If macOS asks for access to Documents, allow it, so that scheduled tasks can migrate.
 
 Your chats (now in Cowork), sessions, projects, and scheduled tasks appear. Your Claude (third-party) work doesn't change. Then:
@@ -239,7 +256,7 @@ Your chats (now in Cowork), sessions, projects, and scheduled tasks appear. Your
 If your IT team kept your cloud provider available, you can switch between it and Claude Enterprise:
 
 * **To go back to your cloud provider**, choose **Log out** from the account menu, then quit Claude and open it again. Claude opens with your cloud provider whenever you start it while logged out of Claude Enterprise. Sign in to your cloud provider again if Claude asks. Your Claude Enterprise work is kept for when you return.
-* **To return to Claude Enterprise**, choose **Sign out** from the account menu. Then click **Or sign in with Claude.ai** on the welcome screen. Claude restarts. Sign in, and your work is where you left it. Projects and scheduled tasks that you created with your cloud provider also appear. In **Settings > Privacy > Import**, click **Import…** to add chats and sessions that you started with your cloud provider, and click **Add to memory** until **Notes from Cowork** disappears.
+* **To return to Claude Enterprise**, choose **Log out** from the account menu. Then click **Or sign in with Claude.ai** on the welcome screen. Claude restarts. Sign in, and your work is where you left it. Projects and scheduled tasks that you created with your cloud provider also appear. In **Settings > Privacy > Import**, click **Import…** to add chats and sessions that you started with your cloud provider, and click **Add to memory** until **Notes from Cowork** disappears.
 
 > [!WARNING]
 >

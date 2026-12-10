@@ -121,6 +121,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -8216,7 +8218,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 

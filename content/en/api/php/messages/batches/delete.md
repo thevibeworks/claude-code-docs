@@ -58,14 +58,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $deletedMessageBatch = $client->messages->batches->delete(
-  'message_batch_id', workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy'
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
 );
 
 var_dump($deletedMessageBatch);

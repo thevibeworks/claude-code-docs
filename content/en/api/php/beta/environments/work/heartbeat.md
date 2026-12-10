@@ -68,10 +68,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -80,12 +80,13 @@ $betaSelfHostedWorkHeartbeatResponse = $client
   ->environments
   ->work
   ->heartbeat(
-  'work_id',
-  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
-  desiredTTLSeconds: 0,
-  expectedLastHeartbeat: 'expected_last_heartbeat',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'work_id',
+    environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+    desiredTTLSeconds: 0,
+    expectedLastHeartbeat: 'expected_last_heartbeat',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaSelfHostedWorkHeartbeatResponse);
 ```

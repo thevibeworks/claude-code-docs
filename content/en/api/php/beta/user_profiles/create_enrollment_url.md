@@ -50,10 +50,10 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -61,10 +61,11 @@ $betaUserProfileEnrollmentURL = $client
   ->beta
   ->userProfiles
   ->createEnrollmentURL(
-  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaUserProfileEnrollmentURL);
 ```

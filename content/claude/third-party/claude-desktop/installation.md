@@ -23,7 +23,7 @@ Cowork, the agent workspace at the center of Claude Desktop on 3P, has the follo
 Cowork runs a virtual machine on the device, so leave room for it:
 
 * **Memory**: the virtual machine uses up to 4 GB while it runs. On a device with 8 GB or less, Cowork can start, but tasks can run slowly.
-* **Disk space**: leave the space free on the drive that holds the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives). With less than about 16 GB free, the app can refuse to download the virtual machine.
+* **Disk space**: leave the space free on the drive that holds the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives). With less than about 16 GB free, the app can refuse to download the virtual machine. In Claude Desktop 19.9903.0 and later, [`coworkVmDiskSizeGB`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkvmdisksizegb) sets the size of each user's disk for Cowork's working files, from 10 GB (the default) to 100 GB. If you raise the size, add the increase to the recommended free disk space.
 * **Page file (Windows)**: make sure that memory and the page file together have at least 4 GB free when Cowork starts. The [readiness check](#check-device-readiness) warns when less is free. To free more, close other apps or increase the size of the page file.
 
 On Windows, Cowork requires the `.msix` package: fleets provisioned with the legacy `.exe` installer get Claude Desktop without Cowork, and migrating them to `.msix` enables it. Cowork also requires working hardware virtualization and, on Windows, the Virtual Machine Platform optional feature. The [readiness check](#check-device-readiness) verifies both along with the macOS and Windows requirements above.
@@ -215,6 +215,14 @@ The helper is Developer ID signed and notarized:
 * Signing ID: `com.anthropic.claude-code`
 
 For Santa, a `TEAMID` allow rule for `Q6L2SF6YDW` covers the helper across version updates. Standard (non-3P) installs use `~/Library/Application Support/Claude/` with the same subpath.
+
+A Code session on the Mac can start the helper from a copy at a second path. This path stays the same when the helper updates, so macOS doesn't ask the user to approve screen capture again after each update:
+
+```
+~/Library/Application Support/Claude-3p/claude-code-fixed/<a or b>/claude.app/Contents/MacOS/claude
+```
+
+The copy has the same Team ID and Signing ID as the helper, so a rule by signing identity covers the copy too. If you allow the helper by path, allow the whole `claude-code-fixed` folder, because Claude Desktop first runs a new copy from a subfolder of it. If your security software blocks the copy, one Code session can fail to start, and Claude Desktop then starts the helper from the first path until the user restarts the app. If the copy is still blocked when Claude Desktop next checks it, Claude Desktop uses no copy for 90 days, even if you allow the folder in that time.
 
 **Windows**
 

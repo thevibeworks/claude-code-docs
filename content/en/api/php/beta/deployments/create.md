@@ -146,17 +146,17 @@ Create Deployment
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\BetaCurrency;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\BetaCurrency;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaManagedAgentsDeployment = $client->beta->deployments->create(
   agent: [
-    'id' => 'agent_011CZkYpogX7uDKUyvBTophP', 'type' => 'agent', 'version' => 0
+    'id' => 'agent_011CZkYpogX7uDKUyvBTophP', 'type' => 'agent', 'version' => 0,
   ],
   environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
   initialEvents: [

@@ -280,7 +280,7 @@ Without a terminal, `ant apply` prints the plan and stops with `cannot ask for c
 * Run `ant apply --yes .` on your default branch after merge, naming the project directory. A bare `ant apply --yes` reconciles only files the lockfile already tracks and skips a newly added one.
 * On pull requests, run `ant apply --dry-run .` to print the plan for reviewers. It’s informational only and exits 0 even when the plan is blocked.
 * Commit the updated `claude-lock.json` at the end of the job, even when the apply step failed partway, because a partial apply still records what it created.
-* Run one apply at a time, because nothing locks the lockfile.
+* Run one apply at a time. `ant apply` stops a second run only when the same user runs both on the same machine with the same lockfile.
 * Authenticate with [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) rather than a stored API key, as an identity that reaches the organization and workspace recorded in `claude-lock.json`. `ant apply` refuses credentials that resolve to any other organization or workspace.
 
 This GitHub Actions workflow does all of that except the pull request plan. It applies on every push to `main`:
@@ -311,7 +311,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.18.0
+          VERSION=2.19.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token

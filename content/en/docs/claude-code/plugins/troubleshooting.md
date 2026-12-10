@@ -1182,7 +1182,7 @@ The same managed settings that block a [marketplace source](#marketplace-source-
 
 An install was refused with this line, an enable with the same line ending `cannot be enabled`, or an install or update with one naming the reason: `Plugin "<name>" is from marketplace "<marketplace>", which is blocked by your organization's policy`, or `Plugin "<name>" depends on "<dep>", which is blocked by your organization's policy`.
 
-Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies. A blocked dependency means the plugin can't install until the dependency's marketplace is allowed.
+Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies.
 
 When you install from `/plugin`, ask your administrator about other forms of the message too, such as:
 

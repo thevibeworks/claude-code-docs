@@ -6,7 +6,7 @@ Anthropic may designate certain models as “Covered Models” when they cross c
 
 ## What is a Covered Model?
 
-A Covered Model is a Claude model whose capabilities—for example in software engineering, agentic workflows, scientific reasoning, or cybersecurity — represent a substantial step up from prior generations and create elevated risk if misused. Because some forms of misuse only become detectable across many requests, these models require safeguards that operate over a retained window of usage data rather than on a single request at a time.
+A Covered Model is a Claude model whose capabilities—for example in software engineering, agentic workflows, scientific reasoning, or cybersecurity—represent a substantial step up from prior generations and create elevated risk if misused. Because some forms of misuse only become detectable across many requests, these models require safeguards that operate over a retained window of usage data rather than on a single request at a time.
 
 Anthropic may designate certain models as "Covered Models" when their capabilities warrant additional safeguards or other treatment. When a model is designated as a Covered Model, it will be added to the list below and the policies on this page take effect for that model on every surface where it is offered.
 
@@ -25,11 +25,15 @@ Anthropic may designate certain models as "Covered Models" when their capabiliti
 
 ## Policies that apply to Covered Models
 
-The following policies apply to every Covered Model listed above, on every platform where it is available (Claude apps, Claude Platform, Amazon Bedrock, Google Cloud Agent Platform, and Microsoft Foundry).
+The following policies apply to every Covered Model listed above, on every platform where it is available (Claude apps, Claude Platform, Amazon Bedrock, Google Cloud Agent Platform, and Microsoft Foundry). For eligible customers, some of these policies work differently. See**[Zero data retention and Enterprise Frontier Safeguards](#h_077fc48764)** below.
 
 ### Data retention
 
-- **30-day minimum retention by default.** Prompts and model completions are retained for at least 30 days and then automatically deleted, unless they are subject to a safety investigation or we are legally required to maintain them. Accordingly, zero data retention is not available in workspaces, Claude Enterprise organizations, or third-party platforms (e.g., Azure Subscriptions) where Covered Models can be accessed. Customers who are eligible for zero data retention can continue to use prior Claude models under their existing settings and agreements. Learn more about data retention practices for Covered Models here: **[Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996)**.
+- **30-day minimum retention by default.** Prompts and model completions are retained for at least 30 days and then automatically deleted, unless they are subject to a safety investigation or we are legally required to maintain them. Accordingly, zero data retention (ZDR) is not available in workspaces, Claude Enterprise organizations, or third party platforms (e.g. Azure Subscriptions) where Covered Models can be accessed, except as described in these policies.
+
+- Eligible organizations may be able to use ZDR with certain Covered Models. See **[Zero data retention and Enterprise Frontier Safeguards](#h_077fc48764)** below. Other customers with ZDR can continue to use Claude models not listed on this page under their existing settings and agreements.
+
+- Learn more about data retention practices for Covered Models here:[**Data retention practices for Covered Models**](https://support.claude.com/en/articles/15425996).
 
 ### Use and review of retained data
 
@@ -51,15 +55,17 @@ The following policies apply to every Covered Model listed above, on every platf
 
 - **Eligibility.** Some Covered Models (such as Claude Mythos 5) are available only to approved partners under limited access programs. See the table above for current availability.
 
-- **Enablement.** Contact your Anthropic account team to inquire about limited-availability models or grants or our security and privacy controls.
+- **Enablement.** Contact your Anthropic account team to inquire about limited-availability models, grants, or our security and privacy controls.
 
 - **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](https://support.claude.com/en/articles/15455031)** for which configurations can access Covered Models as Eligible Services.
 
 ## Zero data retention and Enterprise Frontier Safeguards
 
-All commercial customers can use Claude Fable 5.2, Fable 5.1, and Fable 5 today under the standard policies described above. For organizations whose privacy or regulatory obligations make Anthropic-held data retention difficult, we are introducing **[Enterprise Frontier Safeguards](https://www.anthropic.com/news/enterprise-frontier-safeguards)** (EFS), which combines automated safety monitoring with the option to keep retained monitoring data in cloud infrastructure the customer controls. EFS will roll out in phases beginning in Fall 2026.
+All commercial customers can use Claude Fable 5.2, Fable 5.1, and Fable 5 today under the standard policies described above. For organizations whose privacy or regulatory obligations make Anthropic-held data retention difficult, **[Enterprise Frontier Safeguards](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards)** (EFS) provides automated safety monitoring while remaining compatible with ZDR. With EFS, customers store the retained data for 30 days in cloud storage they control, and review and respond to any Safety Cases that monitoring creates.
 
-To make the transition smooth, eligible customers will receive the option to use ZDR with Fable 5.2, Fable 5.1, and Fable 5 for their own internal business applications. This arrangement is available for a limited time, and intended to be a transition to EFS. Anthropic or your cloud provider will contact eligible organizations directly; you can also request consideration using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
+EFS is now in public beta on the Claude Platform, Claude Platform on AWS, Amazon Bedrock, and Claude on Google Cloud. Support for EFS in Microsoft Foundry is coming soon. On Amazon Bedrock and Claude on Google Cloud (Google Managed), EFS is operated by your cloud provider, and some controls and data retention may differ during public beta. Eligible customers will be notified with instructions on how to get started. To learn more, see the **[developer docs](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview)** and **[security whitepaper](https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&name=enterprise-frontier-safeguards:-technical-overview)**.
+
+To make the transition smooth, eligible customers will receive the option to use Legacy ZDR with Fable 5.2, Fable 5.1, and Fable 5 for their own internal business applications. This arrangement is available for a limited time and is intended to be a transition to EFS. Anthropic or your cloud provider will contact eligible organizations directly; you can also request consideration using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
 
 Certain products built on Claude may extend the option to use ZDR with these models to their own eligible business customers under terms agreed with Anthropic, and we are working to broaden product support over time.
 

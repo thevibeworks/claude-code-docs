@@ -301,19 +301,19 @@ Since 1.6889.0
 >
 > **bearerTokenType** `enum` (default: id\_token)
 >
-> Which token to send as the bearer. Use access token for a gateway or proxy that validates as an OAuth resource server.
+> Which token to send as the bearer. Use access token for a gateway, proxy, or server that validates as an OAuth resource server.
 >
 > One of: `id_token` (default), `access_token`
 >
 > > [accordion] More detail
 > >
-> > An ID token's audience (`aud`) is `clientId`. An access token's audience must be your gateway or proxy.
+> > An ID token's audience (`aud`) is `clientId`. An access token's audience must be your gateway, proxy, or server.
 > >
-> > With Entra ID the scopes decide the audience, so add the gateway's API scope to `scopes`, such as `api://<gateway-app-id>/.default`.
+> > With Entra ID the scopes decide the audience, so add its API scope to `scopes`, such as `api://<server-app-id>/.default`.
 >
 > **scopes** `string`
 >
-> Space-separated. Access-token mode: add the gateway or proxy API scope, and the app adds offline\_access unless Append offline\_access is off.
+> Space-separated. Access-token mode: add your gateway, proxy, or server’s API scope, and the app adds offline\_access unless turned off below.
 >
 > > [accordion] More detail
 > >
@@ -388,13 +388,13 @@ Consent required (A value that a bootstrap server delivers applies only after th
 
 Since 2.7032.0
 
-**Identity provider (OIDC).** Your organization’s OpenID Connect identity provider. The user’s token is sent as the Bearer credential to the gateway or the Bedrock proxy.
+**Identity provider (OIDC).** Your organization’s OpenID Connect identity provider. The user’s token is sent as the Bearer credential to your gateway, proxy, or server.
 
 > [accordion] More detail
 >
 > Used when `inferenceCredentialKind` is `external-idp`. Register the redirect URI given under `inferenceIdpAuthFlow` with your identity provider.
 >
-> Your gateway or proxy must check the token's audience (`aud`). Otherwise it accepts any token from your tenant.
+> Your gateway, proxy, or server must check the token's audience (`aud`). Otherwise it accepts any token from your tenant.
 >
 > On Bedrock, set `inferenceBedrockBaseUrl` to a proxy that checks the token, because Amazon Bedrock itself does not accept it. Also list your models in `inferenceModels`.
 
@@ -422,19 +422,19 @@ Since 2.7032.0
 >
 > **bearerTokenType** `enum` (default: id\_token)
 >
-> Which token to send as the bearer. Use access token for a gateway or proxy that validates as an OAuth resource server.
+> Which token to send as the bearer. Use access token for a gateway, proxy, or server that validates as an OAuth resource server.
 >
 > One of: `id_token` (default), `access_token`
 >
 > > [accordion] More detail
 > >
-> > An ID token's audience (`aud`) is `clientId`. An access token's audience must be your gateway or proxy.
+> > An ID token's audience (`aud`) is `clientId`. An access token's audience must be your gateway, proxy, or server.
 > >
-> > With Entra ID the scopes decide the audience, so add the gateway's API scope to `scopes`, such as `api://<gateway-app-id>/.default`.
+> > With Entra ID the scopes decide the audience, so add its API scope to `scopes`, such as `api://<server-app-id>/.default`.
 >
 > **scopes** `string`
 >
-> Space-separated. Access-token mode: add the gateway or proxy API scope, and the app adds offline\_access unless Append offline\_access is off.
+> Space-separated. Access-token mode: add your gateway, proxy, or server’s API scope, and the app adds offline\_access unless turned off below.
 >
 > > [accordion] More detail
 > >
@@ -637,7 +637,7 @@ In [**Auto mode**](https://claude.com/docs/third-party/claude-desktop/configurat
 >
 > If one of these messages in Claude Desktop sent you here:
 >
-> * **Auto mode switched to its built-in safety check for this session**: you can keep working. In Code, select **Continue** on the card within five minutes, or the turn ends.
+> * **Auto mode switched to its built-in safety check for this session**: you can keep working. Where Code shows these words on a card, the turn waits until you select **Continue**.
 > * **Auto mode can't check actions in this session**: Claude Code's built-in safety check [has ended for your organization](#what-users-see-after-the-built-in-safety-check-ends), so Code asks you to approve the actions that the check used to review. No safety check has reviewed these actions, so read each one before you select **Allow once**. **Deny** ends the turn. In scheduled tasks, and where Auto mode block rules are set, Code refuses these actions instead of asking.
 >
 > Share this section with whoever manages Claude Desktop or the gateway for you.
@@ -681,14 +681,14 @@ If your gateway forwards requests to Amazon Bedrock, have your gateway send them
 
 In sessions that ask the provider for the review, users see one of the following when your gateway or provider doesn't meet the requirements.
 
-* **A card or notice, and the built-in safety check takes over**: no result comes back, or the provider answers that it doesn't run the review or has turned the review off. The same happens when the request gets one of these errors and then succeeds when the session sends it again without asking for the review: `400`, `403`, `422`, or a `500` or `502` whose response has no `request-id` header. Code shows a card titled **Auto mode switched to its built-in safety check for this session**, and Cowork shows the same words as a notice. In Code, the turn continues once the user selects **Continue**. Where the built-in safety check has ended, Code then [asks the user to approve actions or refuses them](#what-users-see-after-the-built-in-safety-check-ends), unless the provider itself answered that it doesn't run the review or has turned it off. If nobody answers the card within five minutes, the turn ends, and the action that waited reads `Stopped` and doesn't run.
+* **A card or notice, and the built-in safety check takes over**: no result comes back, or the provider answers that it doesn't run the review or has turned the review off. The same happens when the request gets one of these errors and then succeeds when the session sends it again without asking for the review: `400`, `403`, `422`, or a `500` or `502` whose response has no `request-id` header. A Code session on the device shows a card titled **Auto mode switched to its built-in safety check for this session**, and the turn waits until the user selects **Continue**. Cowork, a scheduled task in Code, and a Code session on an SSH host show the same words as a notice, and the turn continues. Where the built-in safety check has ended, Code then [asks the user to approve actions or refuses them](#what-users-see-after-the-built-in-safety-check-ends), unless the provider itself answered that it doesn't run the review or has turned it off.
 * **Nothing, and work continues**: the `tool_use` IDs are rewritten, or the provider answers that it couldn't run the review this time. The built-in safety check reviews actions. In Claude Desktop 18.57950.2 and later, where the provider refused to judge a call or found the conversation too long, Claude Code instead refuses an edit or a file command such as `touch` in the working directories, and asks nobody.
-* **Actions don't run**: the `safeguard_results` field arrives in a form the session can't read. Actions that need a review show as `Blocked`. The turn can stop with a card titled `Auto mode’s safety check was unavailable` in Code, and with a notice that begins `Auto mode is unavailable` in Cowork. As a temporary measure, [turn off **Server-side Auto mode checks**](#turn-off-server-side-auto-mode-checks).
+* **Actions don't run**: the `safeguard_results` field arrives in a form the session can't read. Actions that need a review show as `Blocked`. The turn can stop with a card titled `Auto mode’s safety check was unavailable`, and Cowork also shows a notice that begins `Auto mode is unavailable`. As a temporary measure, [turn off **Server-side Auto mode checks**](#turn-off-server-side-auto-mode-checks).
 * **Every Auto mode turn fails**: each request that asks for the review gets any other error, such as `401`, `404`, or `413`. The same happens after a `500` or `502` whose response has a `request-id` header, because the session treats it as the provider's own error. The session doesn't send the request again without asking for the review. See [Troubleshoot](#troubleshoot).
 
 To find out which of these a user saw, have the user select **Continue** on any card that offers it, then go to **Help > Troubleshooting > Generate Diagnostic Report** and select **Export to file** right away. Read the report as in [Test Auto mode checks on one device](#test-auto-mode-checks-on-one-device). A Code session on an SSH host doesn't write its Auto mode lines to this report.
 
-After a user selects **Continue**, the card stays hidden for 24 hours in that user's sessions on the same computer or the same SSH host, so rely on the diagnostic report when you test again.
+After a user selects **Continue**, the card stays hidden for 24 hours in that user's sessions on the same computer, so rely on the diagnostic report when you test again.
 
 #### What users see after the built-in safety check ends
 
@@ -794,7 +794,7 @@ Avoid phrases from the app's own error messages, such as "usage limit", "hit you
 
 With these status codes, users can see a general error or a card about a different problem, and Code's card can hide or drop your message.
 
-* **`429`**: Claude Desktop can retry for about three minutes or longer before it shows an error, unless the response carries `x-should-retry: false`. Code then shows **Server is temporarily limiting requests**, and Chat and Cowork show **Stopped by a limit**. In Claude Desktop 4.23118.0 or later, when a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) blocks a user at a spend limit, local Code sessions outside WSL show **Spend limit reached** with the gateway's message instead.
+* **`429`**: Claude Desktop can retry for about three minutes or longer before it shows an error, unless the response carries `x-should-retry: false`. Code then shows **Server is temporarily limiting requests**, and Chat and Cowork show **Stopped by a limit**. In Claude Desktop 4.23118.0 or later, when a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) blocks a user at a spend limit, local Code sessions outside WSL show **Spend limit reached** with the gateway's message instead. In Claude Desktop 19.9903.0 or later, other Code sessions show the same card with `Ask your admin for a higher limit.` in place of the gateway's message.
 * **`401` or `403`**: Code shows a card about credentials, sign-in, or permissions.
 * **`400`**: Code shows **Invalid request**.
 
@@ -835,7 +835,7 @@ A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) is 
 * **`401` with a static API key**: Code shows `Credentials rejected` right away.
 * **`401` where users sign in through an identity provider**: the session can first retry for a few minutes, and Code then shows `Authentication failed`.
 * **`404`**: Code shows `Model isn’t available`, and Cowork shows `This model isn’t available`.
-* **`500` with a `request-id` header**: the session retries for about three minutes, and Code and Cowork then show `Server error`.
+* **`500` with a `request-id` header**: the session retries for about three minutes. Code then shows `Server error`, and Cowork shows `Claude is temporarily unavailable. Try again in a moment.`
 
 Until the gateway meets [the requirements](#gateway-requirements-for-auto-mode-checks), either of these stops the failures:
 

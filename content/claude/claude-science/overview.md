@@ -8,7 +8,7 @@
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.com/docs/claude-science/migration-faq.md) about how to add your Claude Science app work to Claude.
+> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 The Claude Science desktop app pairs Claude with an analysis environment on your computer. It's in beta and runs on macOS, Windows, and Linux. It's separate from the Claude desktop app.
 
@@ -18,7 +18,7 @@ Go to the page you need:
 
 * **Move your work to Claude**: see [Migration FAQ](https://claude.com/docs/claude-science/migration-faq.md).
 * **Find your work**: it's in [artifacts](https://claude.com/docs/claude-science/artifacts.md), on the computer or server where you use the app. See [Use the Claude Science desktop app on more than one computer](https://claude.com/docs/claude-science/multiple-computers.md).
-* **Open the app, sign in, or uninstall**: see [Open, sign in, and uninstall](https://claude.com/docs/claude-science/get-started.md).
+* **Open the app, sign in, or uninstall**: see [Open and sign in](https://claude.com/docs/claude-science/get-started.md).
 * **Use a new computer, or your app won't open**: see [Reinstalling and new computers](https://claude.com/docs/claude-science/update-claude-science.md#reinstalling-and-new-computers).
 * **Update the app, or fix an update that fails**: see [Update Claude Science](https://claude.com/docs/claude-science/update-claude-science.md).
 * **Set up the Linux sandbox**: see [Run on a remote Linux server](https://claude.com/docs/claude-science/run-on-remote-linux-server.md#install-dependencies).

@@ -37,11 +37,13 @@ Set these keys in your [MDM configuration](https://claude.com/docs/third-party/c
 }
 ```
 
-The other two keys work only while `artifactsEnabled` is `true`. `artifactsEnabled` controls only Design and Slides artifacts. To turn off live artifacts (interactive pages), set [`liveArtifactsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#liveartifactsenabled) to `false`.
+The other two keys work only while `artifactsEnabled` is `true`. `artifactsEnabled` controls only Design and Slides artifacts.
+
+To turn off live artifacts (interactive pages), set [`liveArtifactsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#liveartifactsenabled) to `false`. To keep live artifacts and stop them from asking Claude, set [`artifactsClaudeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#artifactsclaudeenabled) to `false`. To stop them from calling users' connectors, set [`artifactsConnectorsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#artifactsconnectorsenabled) to `false`. These two keys require Claude Desktop 19.9903.0 or later.
 
 ## Use Design and Slides
 
-Design and Slides work in [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md), which is on by default. All of a user's designs and decks are listed under **Artifacts** in the sidebar. To export one, users open it, click its title, and click **Export**. To delete one, they right-click it in the list and click **Delete**. You don't need to allow any hosts for Design and Slides, other than your plugin marketplace if you provide design systems, and Design and Slides work with [`disableNonessentialServices`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialservices) on.
+Design and Slides work in [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md), which is on by default. All of a user's designs and decks are listed under **Artifacts** in the sidebar. To export one, users open it and click **Export**. To copy one, users open it, click its name, and click **Duplicate**. To delete one, they right-click it in the list and click **Delete**. You don't need to allow any hosts for Design and Slides, other than your plugin marketplace if you provide design systems, and Design and Slides work with [`disableNonessentialServices`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialservices) on.
 
 On the home screen, users can start a design or a deck by typing `/design` or `/slides` in the message box, followed by what they want to make. Claude's design and deck tools aren't available in Code sessions or in runs of [scheduled tasks](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md).
 
@@ -288,6 +290,16 @@ After you change the list of design systems, users see the new list once they re
 What users see in Settings.
 
 Users can choose their own default, but they can't update or remove your organization's design systems. When a user asks for a design or a deck, Claude uses the default or the one the user requests.
+
+### Turn off design systems
+
+To keep Design and Slides on without design systems, set [`artifactsDesignSystemsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#artifactsdesignsystemsenabled) to `false`. Design systems are on while the key is unset. The key requires Claude Desktop 19.9903.0 or later.
+
+While design systems are off:
+
+* **Settings**: Claude Desktop hides **Settings > Design systems**, so users can't add, update, or remove a design system, or change their default.
+* **Conversations**: users can't pick a design system for a conversation, and Claude applies neither your organization's default nor the user's own.
+* **Earlier work**: Claude Desktop deletes nothing, and a conversation keeps the design system that it already uses.
 
 ### If a design system doesn't appear
 

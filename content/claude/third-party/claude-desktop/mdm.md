@@ -93,7 +93,7 @@ Push the exported configuration through your MDM. On macOS and Windows, put all 
 >
 > > [!WARNING]
 > >
-> > Values must sit directly under `HKLM\SOFTWARE\Policies\Claude` or `HKCU\SOFTWARE\Policies\Claude`. The app never reads values nested in a subkey, as some ADMX-based and Policy CSP tooling writes them. Write values as `REG_SZ`, or as `REG_DWORD` for boolean and integer keys. The app can't see `REG_QWORD`, `REG_MULTI_SZ`, or `REG_BINARY` values. Avoid `REG_EXPAND_SZ`: a single value of that type under `HKLM` disables user policy without supplying any configuration. For more on value types, see [Value types in a profile or registry policy](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#value-types-in-a-profile-or-registry-policy).
+> > Values must sit directly under `HKLM\SOFTWARE\Policies\Claude` or `HKCU\SOFTWARE\Policies\Claude`. The app never reads values nested in a subkey, as some ADMX-based and Policy CSP tooling writes them. Write values as `REG_SZ`, or as `REG_DWORD` for boolean and integer keys. The app doesn't read `REG_QWORD`, `REG_MULTI_SZ`, or `REG_BINARY` values, and a configuration key written as one of those value types counts as unset. The app's log and `managed-config.txt` in the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation.md#verifying-the-deployment) warn of each such value that has the name of a configuration key. Avoid `REG_EXPAND_SZ`: a single value of that type under `HKLM` disables user policy without supplying any configuration. For more on value types, see [Value types in a profile or registry policy](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#value-types-in-a-profile-or-registry-policy).
 
 > [tab] Linux
 >

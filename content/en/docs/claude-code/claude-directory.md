@@ -495,6 +495,12 @@ You can also delete any of the application-data paths above yourself, apart from
 
 Don't delete `~/.claude.json`, `~/.claude/settings.json`, or `~/.claude/plugins/`: those hold your account details, preferences, and installed plugins.
 
+#### Finish a failed `claude purge`
+
+If `claude purge` prints `Couldn't delete`, fix the cause or follow the instructions shown for each listed item. Then run the same command again, adding the project's path if you picked the project from the interactive list.
+
+If the failed purge ran on a version before v2.1.339, also manually delete any paths in its `Couldn't delete` list that are inside `~/.claude/projects/`, `~/.claude/tasks/`, `~/.claude/debug/`, or `~/.claude/file-history/`.
+
 ## Related resources
 
 * [Manage Claude's memory](https://code.claude.com/docs/en/memory.md): write and organize CLAUDE.md, rules, and auto memory

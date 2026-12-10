@@ -127,6 +127,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`

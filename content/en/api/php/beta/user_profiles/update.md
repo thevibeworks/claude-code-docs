@@ -106,10 +106,10 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -128,7 +128,7 @@ $betaUserProfile = $client->beta->userProfiles->update(
   metadata: ['foo' => 'string'],
   name: 'x',
   policyAttestations: [
-    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
   ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',

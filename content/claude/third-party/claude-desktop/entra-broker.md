@@ -80,13 +80,19 @@ On macOS, the broker is provided by Intune Company Portal. Each device needs:
 
 The operating system's broker holds the credential and renews it silently from the device's primary refresh token. The app stores only a reference to the signed-in account, not a refresh token. When the broker can no longer renew silently (for example, the device falls out of compliance or the user's sessions are revoked in Entra), the app prompts the user to sign in again.
 
-Claude Code in the terminal doesn't use the broker. If you let it sign in to your gateway or Amazon Bedrock proxy with the browser, it can store a refresh token on the computer. See [Allow browser sign-in where your gateway uses the Entra broker](#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker).
+Claude Code in the terminal doesn't use the broker. If you let Claude Code sign in with the browser instead of the broker, for your gateway, your Amazon Bedrock proxy, in-app Workforce Identity sign-in, or in-app Entra ID sign-in, Claude Code can store a refresh token on the computer. See [Allow browser sign-in where your gateway uses the Entra broker](#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker).
 
 ## Allow browser sign-in where your gateway uses the Entra broker
 
-This section also applies to an [Amazon Bedrock proxy](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#prepare-your-gateway) whose sign-in flow is `broker`. The steps and the redirect URI are the same as for a gateway.
+This section also applies to these sign-ins when their sign-in flow is `broker`. The steps and the redirect URI are the same as for a gateway.
 
-Claude Code in the terminal can't use the OS identity broker. If you [manage Claude Code in the terminal from the Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md) and your gateway's sign-in flow is `broker`, Claude Code can't use your gateway. In that case, after a developer signs in to your organization, Claude Code doesn't start unless the developer's computer sets a provider itself. You can turn on a switch so that Claude Code signs in with the browser instead, while Claude Desktop still uses the broker. The switch changes the following:
+* **An [Amazon Bedrock proxy](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#prepare-your-gateway)**: Claude Code can't use the proxy until you turn on the **Allow Claude Code to sign in with the browser instead of the Entra broker** switch
+* **[In-app Workforce Identity sign-in](https://claude.com/docs/third-party/claude-desktop/vertex.md#in-app-workforce-identity-sign-in) and [in-app Entra ID sign-in](https://claude.com/docs/third-party/claude-desktop/foundry.md#in-app-entra-id-sign-in)**: for these two sign-ins, the **Allow Claude Code to sign in with the browser instead of the Entra broker** switch is optional, and Claude Code 2.1.345 or later follows it
+  * **While that switch is off**: Claude Code starts and uses your connection, and the developer's own Google Cloud or Azure credentials sign model requests
+  * **After you turn on that switch**: the developer's own credentials don't sign model requests, and Claude Code refuses each prompt until the developer signs in with `/login` in Claude Code. A computer whose managed settings set a cloud credential keeps that credential, as described in [A cloud credential beside an in-app sign-in](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-that-conflict-with-the-console).
+  * **More on these two sign-ins**: see [Prepare in-app sign-in to your cloud provider](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#prepare-in-app-sign-in-to-your-cloud-provider) for what else changes, [Where data goes](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#where-data-goes) for how Claude Code stores the sign-in, and [Check that your settings apply](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#check-that-your-settings-apply) to confirm the sign-in
+
+Claude Code in the terminal can't use the OS identity broker. If you [manage Claude Code in the terminal from the Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md) and your gateway's sign-in flow is `broker`, Claude Code can't use your gateway. In that case, after a developer signs in to your organization, Claude Code doesn't start unless the developer's computer sets a provider itself. You can turn on a switch so that Claude Code signs in with the browser instead, while Claude Desktop still uses the broker. With a gateway or an Amazon Bedrock proxy, the switch changes the following:
 
 * **Provider settings**: the next time a signed-in developer starts Claude Code, your gateway replaces their own provider settings and `apiKeyHelper`
 * **Gateway sign-in**: the developer approves the gateway's address and then signs in to the gateway, with `/login` in Claude Code. Until then, Claude Code refuses each prompt.
@@ -94,7 +100,7 @@ Claude Code in the terminal can't use the OS identity broker. If you [manage Cla
 
 **1. Add the redirect URI**
 
-In your Entra app registration, add `http://127.0.0.1/gateway-sign-in/callback` under **Mobile and desktop applications**. If your **Redirect host** is `localhost`, add the `localhost` form. If the portal refuses the address, add it in the app manifest as a redirect URI for a public client (mobile and desktop).
+In the Entra app registration whose client ID is on your **Connection** page, add `http://127.0.0.1/gateway-sign-in/callback` under **Mobile and desktop applications**. If your **Redirect host** is `localhost`, add the `localhost` form. If the portal refuses the address, add it in the app manifest as a redirect URI for a public client (mobile and desktop).
 
 **2. Check consent and Conditional Access**
 
@@ -104,9 +110,13 @@ If your tenant requires it, grant consent for `offline_access`. If your Conditio
 
 Go to **Organization settings > Products > Claude Code**, and turn on the **Allow sign-in from Claude Code in terminals and IDEs** switch. Then turn on the **Allow Claude Code to sign in with the browser instead of the Entra broker** switch, which appears when the first switch is on, and click **Save changes**. To test with one group first, if your organization has a parent organization, turn on both switches in the **Claude Code** section of that group's policy instead.
 
-To store no refresh token, fill in **Scopes** without `offline_access`. If **Bearer token** is **Access token**, also turn off **Append offline\_access**. Developers then sign in again each time the token expires. **Scopes** also applies to Claude Desktop.
+To store no refresh token, change these fields on the **Connection** page. Developers then sign in again each time the token expires.
 
-If you turn the browser sign-in switch off, the change applies the next time each developer starts Claude Code. Turning the switch off revokes nothing. The token stays on the computer until the developer runs `claude auth logout` in their terminal. To stop the stored refresh tokens from working, revoke the developers' sessions in Entra. Revoking the sessions also ends the developers' other Microsoft sign-ins, and Claude Desktop asks the developers to sign in again.
+* **A gateway or an Amazon Bedrock proxy**: fill in **Scopes** without `offline_access`. If **Bearer token** is **Access token**, also turn off **Append offline\_access**. **Scopes** also applies to Claude Desktop.
+* **In-app Workforce Identity sign-in**: turn on **Omit offline\_access**. If you filled in **Scopes**, leave out `offline_access`. **Scopes** also applies to Claude Desktop. While the sign-in flow is `broker`, **Omit offline\_access** doesn't change Claude Desktop's sign-in.
+* **In-app Entra ID sign-in**: no field changes this. The scopes are fixed and include `offline_access`, so Claude Code stores the refresh token that Entra returns.
+
+If you turn the browser sign-in switch off, the change applies the next time each developer starts Claude Code. Claude Code then can't use a gateway or an Amazon Bedrock proxy whose sign-in flow is `broker`. With in-app Workforce Identity or Entra ID sign-in, the developers' own Google Cloud or Azure credentials then sign model requests. Turning the switch off revokes nothing, and the stored sign-in stays on the computer. To delete the stored sign-in, the developer runs `claude auth logout` in their terminal. To stop the stored refresh tokens from working, revoke the developers' sessions in Entra. Revoking the sessions also ends the developers' other Microsoft sign-ins, and Claude Desktop asks the developers to sign in again.
 
 ## Troubleshoot
 

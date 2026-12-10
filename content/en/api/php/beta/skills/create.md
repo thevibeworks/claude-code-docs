@@ -109,17 +109,20 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 use Anthropic\Core\FileParam;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaSkill = $client->beta->skills->create(
   files: [
-    FileParam::fromString('Example data', filename: uniqid('file-upload-', true)),
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
   ],
   displayName: 'display_name',
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],

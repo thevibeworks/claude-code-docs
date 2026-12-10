@@ -1,17 +1,16 @@
 ---
 title: "Privacy Policy"
 source: https://www.anthropic.com/legal/privacy
-archive: https://www.anthropic.com/legal/archive/baeb68ac-c81c-4931-9539-58f46b6f090c
-version: baeb68ac-c81c-4931-9539-58f46b6f090c
-effective: 2026-09-10T08:00:00.000Z
+archive: https://www.anthropic.com/legal/archive/136f2304-a91a-4795-b0e1-6cbb699d5ec8
+version: 136f2304-a91a-4795-b0e1-6cbb699d5ec8
+effective: 2026-12-10T09:00:00.000Z
 latest: true
-previous: 21d66aa9-68f6-4356-ba01-2825b0f81805
-pdf: https://assets.claude.com/693a25036936f7e7bf4dd0c299a2e654f14fac01.pdf
+previous: baeb68ac-c81c-4931-9539-58f46b6f090c
 ---
 
 # Privacy Policy
 
-Effective 2026-09-10
+Effective 2026-12-10
 
 Anthropic is an AI safety and research company working to build reliable, interpretable, and steerable AI systems.
 
@@ -31,11 +30,11 @@ We collect the following categories of personal data:
 
 ### Personal data you provide to us directly
 
-* Identity and Contact Data: Anthropic collects identifiers, including your name, email address, and phone number when you sign up for an Anthropic account, or to receive information on our Services. We may also collect or generate indirect identifiers (e.g., “USER12345”).
+* Identity and Contact Data: Anthropic collects identifiers, including your name, email address, and phone number when you sign up for an Anthropic account, or to receive information on our Services. We may also collect or generate indirect identifiers (e.g., “USER12345”). Some of our Services may also allow you to create a username, upload a profile picture, or share other information as part of a profile, which may be visible to other users or the public depending on the Service and your settings.
 
 * Payment Information: We shall collect your payment information if you choose to purchase access to Anthropic’s Services.
 
-* Inputs and Outputs: You are able to interact with our Services in a variety of formats, including but not limited to chat, coding, agentic sessions (where Claude performs multi-step tasks or takes actions on your behalf), and connected services. The content you submit to the Services through these interactions, including via third-party applications, services, and content you choose to upload, integrate or interact with using our Services, are your “Inputs”. Inputs generate responses and actions (“Outputs”). If you include personal data or reference external content in your Inputs, we will collect that information and it may be reproduced in your Outputs. Depending on the permissions you grant Claude, some Outputs may result in actions with effects outside the Services, such as sending communications, modifying files, or interacting with third-party services on your behalf.
+* Inputs and Outputs: You are able to interact with our Services in a variety of formats, including but not limited to chat, coding, agentic sessions (where Claude performs multi-step tasks or takes actions on your behalf), and connected services. The content you submit to the Services through these interactions, including via third-party applications, services, and content you choose to upload, integrate or interact with using our Services, are your “Inputs”. Inputs generate responses and actions (“Outputs”). If you include personal data or reference external content in your Inputs, we will collect that information and it may be reproduced in your Outputs. Depending on the permissions you grant Claude, some Outputs may result in actions with effects outside the Services, such as sending communications, modifying files, or interacting with third-party services on your behalf. If you interact with audio features, such as dictation, your speech is converted to a text Input. By default, we don’t keep your audio and delete the recording after converting the speech to text. You can choose to share the audio recordings and voice chat data from your dictation sessions with Anthropic to improve Anthropic AI models. Audio sharing is off unless you turn it on.
 
 * Feedback on your use of our Services: We appreciate feedback, including ideas and suggestions for improvement or rating an Output in response to an Input ("Feedback"). If you rate an Output in response to an Input—for example, by using the thumbs up/thumbs down icon—we may store the entire related conversation as part of your Feedback. You can learn more about how we use Feedback [here](https://privacy.anthropic.com/en/articles/10023565-how-does-anthropic-use-submitted-feedback).
 
@@ -45,7 +44,7 @@ We collect the following categories of personal data:
 
 * Verification Data: In certain circumstances, we may ask you to verify your age or identity. If you choose to do so, data we will collect includes, depending on the method: an image of your government-issued identity document and the information appearing on it (such as your ID number and date of birth); your image in photo or video form, facial geometry templates (which may be considered ‘biometric data’ in some jurisdictions); and the result of the verification (for example, whether your age meets the applicable threshold).
 
-When you provide Inputs—including by uploading files, granting Claude access to third-party services, or instructing Claude to retrieve or act on information—you are responsible for ensuring you have the necessary rights, permissions, or authority to do so.
+When you provide Inputs—including by uploading files, granting Claude access to third-party services, sharing audio, or enabling Claude to retrieve or act on information—you are responsible for ensuring you have the necessary rights, permissions, or authority to do so.
 
 ### Personal data we receive automatically from your use of the Services
 
@@ -103,7 +102,7 @@ We use your personal data for the following purposes:
 
 * To enforce our [Terms of Service](https://anthropic.com/terms) and similar terms and agreements, including our [Usage Policy](https://anthropic.com/aup).
 
-We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings. Even if you opt-out, we will use Inputs and Outputs for model improvement when: (i) your conversations are flagged for safety review to improve our ability to detect harmful content, enforce our policies, or advance AI safety research, or (ii) you've explicitly reported the materials to us (for example via our feedback mechanisms).
+We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings. Even if you opt-out, we will use Inputs and Outputs for model improvement when: (i) your conversations or account are flagged for safety review to improve our ability to detect harmful content, enforce our policies, or advance AI safety research, or (ii) you've explicitly reported the materials to us (for example via our feedback mechanisms). We may use automated systems, including AI models, to review activity across your conversations and account for potential harm.
 
 Please see Section 10 below for details of our legal bases for processing your personal data.
 
@@ -125,7 +124,7 @@ Anthropic may also receive or disclose personal data in the following circumstan
 
   * Claude may send your Inputs, Outputs, and instructions to Third-Party Services to perform actions on your behalf (such as reading files, sending messages, or retrieving information). The Third-Party Service receives this data directly and processes it according to its own privacy policy.
 
-  * Claude may retrieve content and data from Third-Party Services you interact with. This data becomes part of your Inputs.
+  * Claude may retrieve content and data from Third-Party Services you connect or interact with. This data becomes part of your Inputs.
 
   * Some integrations or features may allow Claude to access Third-Party Services on an ongoing basis until you disable the feature or disconnect the integration in your settings.
 
@@ -353,7 +352,8 @@ Email: anthropic_privacy@kimchang.com
 
 From the page's own version list.
 
-- 2026-09-10 (this version): [privacy/2026-09-10.md](privacy/2026-09-10.md)
+- 2026-12-10 (this version): [privacy/2026-12-10.md](privacy/2026-12-10.md)
+- 2026-09-10: [privacy/2026-09-10.md](privacy/2026-09-10.md)
 - 2026-07-08: [privacy/2026-07-08.md](privacy/2026-07-08.md)
 - 2026-01-12: [privacy/2026-01-12.md](privacy/2026-01-12.md)
 - 2025-10-08: [privacy/2025-10-08.md](privacy/2025-10-08.md)

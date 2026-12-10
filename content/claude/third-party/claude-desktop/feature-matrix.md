@@ -62,6 +62,7 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 > * [Code](https://claude.com/docs/third-party/claude-desktop/code.md)
 > * [Auto mode in Code](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled)
 > * [SSH remote Code sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md)
+> * [iOS Simulator](https://claude.com/docs/third-party/claude-desktop/code.md#ios-simulator)
 
 > [card] Administration
 >

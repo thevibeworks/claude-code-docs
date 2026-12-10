@@ -8,6 +8,14 @@
 
 For changes to the apps themselves, see the [Claude Desktop changelog](https://claude.com/docs/cowork/changelog.md), its [configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog.md), and the [Claude Code changelog](https://code.claude.com/docs/en/changelog).
 
+**2026.12.09.1**
+
+* Added the **Inline visualizations** setting under **Config > Product availability**, off by default. It lets Claude draw charts, diagrams, and question forms. Claude Desktop 18.57950 and earlier versions don't draw them.
+* Added **SharePoint lists and page publishing** and **Sharing links** to the **Microsoft 365** card under **Config > Integrations**, off by default. Claude Desktop 18.57950 and earlier versions don't have these tools.
+* Changed the Claude for Government service to record the Claude Desktop version, operating system, and installer type that each member runs, and to count them by organization. It also counts the names, but not the values, of any device settings that the app reports.
+* Fixed a new [Admin API key](https://claude.com/docs/government/org-admin/admin-api-keys.md#create-a-key) disappearing when a tenant administrator chose another organization in a second browser tab.
+* Fixed the **Final value** column hiding the setting names under [**Compare config across levels**](https://claude.com/docs/government/config/overview.md#comparing-settings-across-levels) at high zoom, in narrow windows, and with long banner text.
+
 **2026.12.07.1**
 
 * Added **Ask Claude** to the Admin Console, where administrators can ask Claude about settings, members, usage, and credits, and have it draft a support case.

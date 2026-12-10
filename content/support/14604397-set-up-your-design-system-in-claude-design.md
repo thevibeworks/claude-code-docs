@@ -40,6 +40,8 @@ To move a design system you own:
 
 3. Choose "Move to Claude," and follow the review.
 
+With the HIPAA-ready configuration, these steps don't apply. Design systems move only when an Owner or Primary Owner uses "Move everything."
+
 The design system becomes an artifact Claude can use in any chat, including in Claude Code. To preview and edit its sections, click "Finish setting up" on its page. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 If your organization has a retention period that covers artifacts, a design system you moved can be permanently deleted if nobody opens it for that period. Opening a design or deck that uses the design system doesn't count as opening it.
@@ -50,7 +52,7 @@ Manage your design systems in **Settings > Capabilities** by selecting "Manage" 
 
 On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. This applies only to the standalone version of Claude Design, which closes on December 14, 2026. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
-While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 ---
 

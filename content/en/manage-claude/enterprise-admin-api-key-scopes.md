@@ -27,9 +27,11 @@ For the endpoints these scopes cover, see [User management](https://platform.cla
 * `read:project_tags`: Read your organization’s tags, each tag’s list of values, and the tags set on each project.
 * `write:project_tags`: Add values to a tag’s list; set or remove the tags on each project.
 
-Both scopes act on every project in your organization, private projects included.
+Both scopes act on projects across your organization, private projects included.
 
-Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use them. It also says how to set tags through the Admin API.
+The Admin API for project tags is in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use project tags.
+
+For the endpoints these scopes cover, see [Classify Claude Enterprise usage and cost with project tags](https://platform.claude.com/docs/en/manage-claude/project-tags).
 
 ### Admin API IP allowlist
 

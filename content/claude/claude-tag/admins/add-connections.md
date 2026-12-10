@@ -253,7 +253,7 @@ For a custom connector, choose the **Credential type** that matches how the serv
 | GCP IAP (with Service Account Key) | Google Cloud services behind Identity-Aware Proxy. |
 | OAuth 2.0 JWT bearer | Server-to-server OAuth. |
 | OAuth 2.0 client credentials | Server-to-server OAuth. Salesforce uses this. |
-| MCP Connector | Sign in once as an admin; the agent acts as that account. The picker offers a fixed set of providers plus the [remote MCP connectors](https://claude.com/docs/connectors/custom/add-unlisted.md) your organization has added on claude.ai. Other OAuth APIs can't be connected this way. |
+| MCP Connector | Sign in once as an admin; the agent acts as that account. The picker offers a fixed set of providers plus the [remote MCP connectors](https://claude.com/docs/connectors/custom/add-unlisted.md) your organization has added on claude.ai, which can use [fixed headers](https://claude.com/docs/claude-tag/admins/connections/custom.md#connect-an-mcp-server-with-a-sign-in-or-fixed-headers) instead of a sign-in. The **MCP Connector** type can't connect other OAuth APIs. |
 
 For GitHub repositories, use the Claude GitHub App at [Configure GitHub access](https://claude.com/docs/claude-tag/admins/configure-github.md) rather than a credential from this table.
 

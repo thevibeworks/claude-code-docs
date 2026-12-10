@@ -10,7 +10,7 @@ Track Cowork usage and activity across your organization by exporting events thr
 
 > [!NOTE]
 >
-> Monitoring is available for Team and Enterprise plans. OTel monitoring requires Claude desktop app version 1.1.4173 or later.
+> Monitoring is available for Team and Enterprise plans. For sessions that run on a user's computer, OTel monitoring requires Claude desktop app version 1.1.4173 or later.
 
 See [Retrieve session transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-sessions) in the Compliance API documentation to retrieve the transcripts of Cowork sessions on request. Requires an Enterprise plan.
 
@@ -20,7 +20,7 @@ Configure monitoring from **Organization settings > Data and privacy**:
 
 1. Go to **Organization settings > Data and privacy**
 
-2. Under **Monitoring**, find the **Cowork and Cowork in the cloud** item
+2. Under **Monitoring**, find the item for Cowork, such as **Cowork and Cowork in the cloud**
 
 3. Configure the following fields:
 
@@ -30,10 +30,11 @@ Configure monitoring from **Organization settings > Data and privacy**:
    | **OTLP protocol** | Transport protocol | `http/json` or `http/protobuf` |
    | **OTLP headers** | Authentication headers for your collector | `Authorization=Bearer your-token` |
    | **Resource attributes** | OTel resource attributes attached to exported events | `deployment.environment=prod,team=platform` |
+   | **Content capture** | Optional. Content that events carry in addition to metadata. See [Set content capture for your organization](#set-content-capture-for-your-organization). | **Tool inputs** |
 
 4. Save your settings
 
-5. Start a new Cowork session. Cowork loads settings when a session starts, so sessions that are already running keep the old configuration.
+5. Start a new Cowork session. Cowork loads settings when a session starts, so sessions that are already running can keep the old configuration.
 
 > [!NOTE]
 >
@@ -59,19 +60,52 @@ For cloud sessions, make your collector available on port 443, the port that an 
 >
 > Because your collector is reachable from the public internet, configure it to require authentication. Use a credential that can only send events, and enter it as a header in the **OTLP headers** field in **Organization settings > Data and privacy**.
 
-To find out whether events from cloud sessions carry content, see [Monitor Claude Cowork activity with OpenTelemetry](https://support.claude.com/en/articles/14477985) in the Help Center.
+To find out whether events from cloud sessions carry content, see [Content capture settings by session type](#content-capture-settings-by-session-type).
 
-## Events
+## Content capture
 
-Cowork exports the following events to your OTel collector. The collector settings in [Setup](#setup) apply to every Cowork session that runs on a user's computer in Claude Desktop, including Cowork tasks that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts. They don't apply to Code tab sessions, including Code sessions that Dispatch starts. Whether events include user prompt text, model response text, and tool inputs depends on the [`otlpContentCapture`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpcontentcapture) managed configuration key on each user's device. When the key isn't set, current versions of Claude Desktop send metadata only, and [some older versions](#content-capture) on first-party deployments send content.
+Events can carry content, such as user prompt text, model response text, and tool inputs, in addition to metadata. You choose which content your collector receives with these settings:
 
-### Content capture
+* **Content capture**: checkboxes in **Organization settings > Data and privacy** that you set once for your organization
+* **`otlpContentCapture`**: a [managed configuration key](https://claude.com/docs/third-party/claude-desktop/configuration.md#otlpcontentcapture), also called a device policy, that you deploy to each user's device. Cowork sessions that run on that device follow the key. Cowork sessions that run in the cloud and start from Claude Desktop on that device [can follow it too](#content-capture-settings-by-session-type). A chat in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) follows the checkboxes and not the key.
 
-Events can carry user prompt text, model response text, and tool inputs in addition to metadata. You set which of these the events carry with the `otlpContentCapture` managed configuration key on each user's device.
+Find the settings that a session follows under [Content capture settings by session type](#content-capture-settings-by-session-type), and what a change does to sessions that already started under [When a content capture change takes effect](#when-a-content-capture-change-takes-effect). To keep content out of events, see [Send metadata only](#send-metadata-only).
 
-To set the key, deploy it with your device management tool to the [managed configuration location for each operating system](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#how-keys-are-read). To export metadata only, set `otlpContentCapture` to an empty list, written as the two characters `[]`. Claude Desktop reads an empty string as if the key weren't set. The key takes effect when Claude Desktop restarts.
+With neither setting, events carry metadata only on current versions of Claude Desktop, on the web, and in the mobile app. [Some older versions](#set-content-capture-on-a-device) of Claude Desktop send content.
 
-The table shows what events carry on current versions of Claude Desktop, for a Cowork session that runs on the user's computer.
+Metadata includes `workspace.host_paths` and, on first-party deployments, `user.email`. Neither content capture setting controls them. See [Security and privacy](#security-and-privacy).
+
+### Set content capture for your organization
+
+To choose content for your organization, select the **Content capture** checkboxes. You need a role that can change **Data and privacy** settings, such as Owner.
+
+> [!NOTE]
+>
+> The **Content capture** checkboxes aren't available to every organization yet. If your organization's settings don't show them, [set content capture on each device](#set-content-capture-on-a-device).
+
+1. Go to **Organization settings > Data and privacy**
+2. Under **Monitoring**, open the item for Cowork, such as **Cowork and Cowork in the cloud**
+3. Under **Content capture**, select a checkbox for each kind of content that you want your collector to receive
+4. Save your settings
+
+The table shows what each checkbox adds.
+
+| Checkbox | What it adds | Matching `otlpContentCapture` category |
+| - | - | - |
+| **User prompts** | User prompt text. Selecting this checkbox also selects **Claude's responses**, and once saved, clearing it leaves **Claude's responses** selected. | `userPrompts` |
+| **Claude's responses** | Model response text | `assistantResponses` |
+| **Tool inputs** | The [`toolDetails` content](#security-and-privacy), such as the arguments a tool was called with | `toolDetails` |
+| **Full model API traffic** | The request and response bodies of calls to the model. The bodies include prompts, responses, tool inputs, and tool results, whichever other checkboxes you select. | `rawApiBodies` |
+
+Cowork sessions that run on the user's computer carry the **Full model API traffic** content, and so do some Cowork sessions that run in the cloud. Don't count on it being present or absent in the cloud. Chats don't carry it.
+
+**Content capture** shows a **Set by admin** badge once your organization has a saved selection. With no saved selection, the `otlpContentCapture` key alone decides for the Cowork sessions that [follow the key](#content-capture-settings-by-session-type).
+
+### Set content capture on a device
+
+To set the [`otlpContentCapture`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpcontentcapture) key, deploy it with your device management tool to the [managed configuration location for each operating system](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#how-keys-are-read). To list no content in the key, set `otlpContentCapture` to an empty list, written as the two characters `[]`. Claude Desktop reads an empty string as if the key weren't set. The key takes effect when Claude Desktop restarts.
+
+The table shows what events carry on current versions of Claude Desktop, for a Cowork session that runs on the user's computer, when your organization has no saved [**Content capture**](#set-content-capture-for-your-organization) selection.
 
 | `otlpContentCapture` on the device | Content that events carry |
 | - | - |
@@ -79,9 +113,69 @@ The table shows what events carry on current versions of Claude Desktop, for a C
 | Set to a list of [categories](https://claude.com/docs/third-party/claude-desktop/telemetry.md#content-capture) | By default, the content in the listed categories, and model response text when `userPrompts` is listed |
 | Set to an empty list, `[]` | No content. Events carry metadata only |
 
-On first-party deployments, some older versions of Claude Desktop send user prompt text, model response text, and the [`toolDetails` content](#security-and-privacy) when the key isn't set. To make sure a device sends metadata only, set the key to `[]`, which works on every version that supports the key.
+On first-party deployments, some older versions of Claude Desktop send user prompt text, model response text, and the [`toolDetails` content](#security-and-privacy) when the key isn't set.
 
-Metadata includes `workspace.host_paths` and, on first-party deployments, `user.email`. The key doesn't control either one. See [Security and privacy](#security-and-privacy).
+### Content capture settings by session type
+
+The table shows whether these kinds of session follow the [**Content capture**](#set-content-capture-for-your-organization) checkboxes, the [`otlpContentCapture`](#set-content-capture-on-a-device) key, or both.
+
+| Session | Settings that the session follows |
+| - | - |
+| Cowork session that runs on the user's computer, including a Cowork task that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts | The checkboxes and the key |
+| Cowork session that runs in the cloud and starts from Claude Desktop | The checkboxes, and the key when Claude Desktop sends the key's list as the session starts. A session that starts without the list follows the checkboxes alone. |
+| Cowork session that runs in the cloud and starts on the web or in the mobile app | The checkboxes |
+| Chat in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) | The checkboxes. A chat can carry the content that you select from its first message. |
+| Scheduled task that runs in the cloud | Neither. A run that starts its own session carries metadata only, and a run that continues an existing session carries what that session carries. |
+| Session on a [third-party deployment](https://claude.com/docs/third-party/claude-desktop/overview.md) | The key |
+
+Sessions that run in the cloud, and chats, send events only to a collector that meets the [collector requirements for cloud sessions](#collector-requirements-for-cloud-sessions).
+
+A session that follows both combines them:
+
+* **You set both**: events carry only the content that both include. For example, you select **User prompts** and **Tool inputs**, and a device's key lists only `toolDetails`. Cowork sessions that run on that device then carry tool inputs and no prompt text.
+* **You set one**: events carry the content that it includes
+
+When your saved selection includes a kind of content, don't rely on the key alone to hold that content back from a session that runs in the cloud. Save a [selection](#set-content-capture-for-your-organization) that leaves it out.
+
+A saved selection counts as set even when every checkbox is clear. To save an empty selection when the checkboxes show and your organization has [none saved](#set-content-capture-for-your-organization), go to **Organization settings > Data and privacy**. Under **Monitoring**, click the **Save with none selected** button, which shows once your other changes are saved.
+
+When you save a selection, include each category that your devices' keys list, or Cowork sessions from those devices carry less content than before. The key's `toolContent` category has no checkbox, so a saved selection leaves it out.
+
+Each setting requires a minimum Claude Desktop version, and an earlier version ignores that setting:
+
+* **The key, for a session that runs on the user's computer**: 1.15962.0
+* **The key, for a session that runs in the cloud**: 1.22209.3
+* **The checkboxes, for a session that runs on the user's computer**: 1.26832.0
+
+In the unified Claude experience, some chats, including Incognito chats, send no events, so don't rely on events as a record of chats. For that, use the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api), which requires an Enterprise plan.
+
+### When a content capture change takes effect
+
+* **Content capture checkboxes, new chats and sessions**: Cowork sessions follow the selection that is saved when they start, and chats can follow it too. A Cowork session that runs on the user's computer reads your selection when it starts, and carries no content if it can't read it.
+* **Content capture checkboxes, chats and cloud sessions that already started**: a later save reaches a session or chat only after it next stops running, not while it stays in use. From then on it carries only content that your saved selection still includes. Clearing a checkbox removes that content, and selecting the checkbox again brings it back. To get content from a checkbox that was clear when a session or chat started, start a new one.
+* **Content capture checkboxes, sessions on a user's computer that already started**: these sessions can keep the selection that they started with, and so can Cowork tasks that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts from them.
+* **Clear**: the **Clear** button under **Monitoring** removes the collector settings and, if the checkboxes show, your selection. New chats, and new sessions in the cloud, then send no events. New Cowork sessions on a user's computer send none once Claude Desktop has loaded the change, and until then they can still send events to the removed collector. Chats, and sessions in the cloud, that are already running can keep sending events, with content, until they stop running, even to a collector that you save in the meantime. Cowork sessions that already started on a user's computer can keep sending events to the removed collector, and so can Cowork tasks that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts from them.
+* **Collector settings saved again after Clear**: until you save a selection again, a Cowork session in the cloud that started while a checkbox was selected can carry that content again, even though every checkbox is clear. An empty selection, saved with the **Save with none selected** button, removes the content after the session next stops running.
+* **`otlpContentCapture` key**: a change takes effect when Claude Desktop restarts. A change doesn't reach a Cowork session that already runs in the cloud.
+
+### Send metadata only
+
+To keep content out of events, use the [**Content capture**](#set-content-capture-for-your-organization) checkboxes and the [`otlpContentCapture`](#set-content-capture-on-a-device) key together:
+
+* **Save an empty selection**: if your organization's settings show the checkboxes, go to **Organization settings > Data and privacy**, clear every **Content capture** checkbox and save. If they show the checkboxes and your organization has [no saved selection](#set-content-capture-for-your-organization), click the **Save with none selected** button instead. New chats, and new Cowork sessions that [follow the checkboxes](#content-capture-settings-by-session-type), then carry no content. Chats and sessions that already started, and Cowork tasks that Dispatch starts from them, [can carry content for longer](#when-a-content-capture-change-takes-effect).
+* **Set the key to `[]`**: deploy `otlpContentCapture` with the value `[]` to each device. Cowork sessions that run on that device then carry no content.
+* **Update Claude Desktop**: keep each device on version 1.26832.0 or later, which follows both settings. Versions before 1.15962.0 ignore both settings and can send content.
+
+## Events
+
+Cowork exports the following events to your OTel collector. Whether events include user prompt text, model response text, and tool inputs depends on your [content capture](#content-capture) settings.
+
+The collector settings in [Setup](#setup) apply to these sessions:
+
+* **Sessions on a user's computer**: every Cowork session that runs on a user's computer in Claude Desktop, including Cowork tasks that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts
+* **Sessions in the cloud**: Cowork sessions that run in the cloud, and chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude), can also send events to the collector, if it meets the [collector requirements for cloud sessions](#collector-requirements-for-cloud-sessions). Under some compliance configurations, such as the HIPAA configuration, neither these sessions nor these chats send events.
+
+The collector settings don't apply to Code tab sessions, including Code sessions that Dispatch starts.
 
 ### Event correlation
 
@@ -162,7 +256,7 @@ All [standard attributes](#standard-attributes), plus:
 | `response` | Model response text. Includes text output only; thinking content is excluded. Truncated to 60 KB. When model response capture is disabled, the value is the literal string `<REDACTED>`. |
 | `tool_use_id` | Present when Claude sent the text by calling a message tool. The [tool result event](#tool-result-event) for that call has the same value. |
 
-By default, model responses are captured when [`otlpContentCapture`](https://claude.com/docs/third-party/claude-desktop/telemetry#content-capture) includes `assistantResponses`, and also whenever user prompts are captured.
+By default, model responses are captured when [content capture](#content-capture) includes `assistantResponses`, and also whenever user prompts are captured.
 
 ### Tool result event
 
@@ -311,12 +405,12 @@ All events are exported with the following resource attributes:
 ## Security and privacy
 
 * Events are only exported when an admin configures the OTLP endpoint
-* The [`otlpContentCapture`](#content-capture) key on each device sets which content events carry. Each category you list in the key adds its content. The [full category list](https://claude.com/docs/third-party/claude-desktop/telemetry.md#content-capture) has two more than these three:
+* You choose which content events carry with your [content capture](#content-capture) settings. The [full category list](https://claude.com/docs/third-party/claude-desktop/telemetry.md#content-capture) has two more categories than these three:
   * `userPrompts`: user prompt text
   * `assistantResponses`: model response text
   * `toolDetails`: the arguments a tool was called with, in `tool_input` and `tool_parameters`, such as shell commands, file paths, URLs, and search patterns. It also covers the text of a failed tool's error message, in `error` on the [tool result event](#tool-result-event), and the classifier's rule name in `classifier_category` on the [tool decision event](#tool-decision-event)
-* On Claude Desktop version 1.17377 or later, events that carry user prompt text also carry model response text by default, even when the key doesn't list `assistantResponses`
-* When `otlpContentCapture` isn't set, current versions of Claude Desktop send metadata only. To make sure a device sends metadata only, set the key to `[]`
-* Metadata includes `workspace.host_paths`, the paths of the folders a user connects to a task. `otlpContentCapture` doesn't control this attribute, so events carry the paths even when the key is `[]`. If folder names can be sensitive, configure your telemetry backend to filter or redact it
+* On Claude Desktop version 1.17377 or later, events that carry user prompt text also carry model response text by default, even when content capture doesn't include `assistantResponses`
+* With neither content capture setting, current versions of Claude Desktop send metadata only. To keep content out of events, follow [Send metadata only](#send-metadata-only)
+* Metadata includes `workspace.host_paths`, the paths of the folders a user connects to a task. Neither content capture setting controls this attribute, so events carry the paths even when the `otlpContentCapture` key is `[]`. If folder names can be sensitive, configure your telemetry backend to filter or redact it
 * On first-party deployments, `user.email` is included in event attributes, so configure your telemetry backend to filter or redact it if this is a concern
 * On third-party deployments, `user.email` is absent; the export identifies users with the `enduser.id` resource attribute, controlled by the [`endUserAttribution`](https://claude.com/docs/third-party/claude-desktop/configuration#enduserattribution) setting

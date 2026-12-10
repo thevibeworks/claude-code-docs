@@ -8,6 +8,63 @@
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v19.9903.0**
+
+2026-12-10
+
+| MDM key | Type | Description |
+| - | - | - |
+| [`inferenceAnthropicAwsRegion`](https://claude.com/docs/third-party/claude-desktop/configuration#inferenceanthropicawsregion) | `string` | Workspace region |
+| [`inferenceAnthropicAwsWorkspaceId`](https://claude.com/docs/third-party/claude-desktop/configuration#inferenceanthropicawsworkspaceid) | `string` | Workspace ID |
+| [`inferenceAnthropicAwsApiKey`](https://claude.com/docs/third-party/claude-desktop/configuration#inferenceanthropicawsapikey) | `string` | AWS API key |
+| [`inferenceAnthropicGoogleCloudProjectId`](https://claude.com/docs/third-party/claude-desktop/configuration#inferenceanthropicgooglecloudprojectid) | `string` | Google Cloud project ID |
+| [`inferenceAnthropicGoogleCloudWorkspaceId`](https://claude.com/docs/third-party/claude-desktop/configuration#inferenceanthropicgooglecloudworkspaceid) | `string` | Claude workspace ID |
+| [`iosSimulatorEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#iossimulatorenabled) | `boolean` | Allow the iOS Simulator |
+| [`mcpWriteToolsAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpwritetoolsalwaysallowenabled) | `boolean` | Allow persistent approvals for write tools |
+| [`coworkVmDiskSizeGB`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkvmdisksizegb) | `integer` | Workspace VM disk size |
+| [`artifactsDesignSystemsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#artifactsdesignsystemsenabled) · Beta | `boolean` | Allow design systems |
+| [`artifactsClaudeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#artifactsclaudeenabled) | `boolean` | Allow Claude in artifacts |
+| [`artifactsConnectorsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#artifactsconnectorsenabled) | `boolean` | Allow artifact connectors |
+
+**JSON (e.g. for non-MDM users or Bootstrap):**
+
+```json theme={null}
+{
+  "inference": {
+    "region": "<string>",
+    "workspace": "<string>",
+    "credential": {
+      "apiKey": "<string>"
+    },
+    "projectId": "<string>"
+  },
+  "codeSurface": {
+    "iosSimulatorEnabled": "<boolean>"
+  },
+  "mcp": {
+    "writeToolsAlwaysAllowEnabled": "<boolean>"
+  },
+  "workspace": {
+    "vmDiskSizeGB": "<integer>"
+  },
+  "artifacts": {
+    "designSystems": {
+      "enabled": "<boolean>"
+    },
+    "claudeEnabled": "<boolean>",
+    "connectorsEnabled": "<boolean>"
+  }
+}
+```
+
+**Changed:**
+
+* `inferenceProvider`: new values `anthropicAws` (Claude Platform on AWS) and `anthropicGoogleCloud` (Claude Models on Google Cloud, Anthropic managed).
+* `disabledBuiltinTools`: an entry for `WebSearch` or `WebFetch` can now be an object with `tool` and `surfaces`, to cover only Code, or everything except Code. An entry `mcp__memory` turns off Claude's memory outside Code.
+* `allowedPluginMarketplaces`: automatic entries on your own server, and for four of Anthropic's marketplaces, install without a commit SHA and follow the newest version. Set `installationPreference` to `available` to keep one from installing.
+* `inferenceMaxTokensPerWindow`: it now counts all output of each model call while Claude is working, subagents' calls too.
+* `builtinBrowserBlockedDomains`: it now also applies when `builtinBrowserDefaultDomainPolicy` is `block`.
+
 **v18.57950.1**
 
 2026-12-08
