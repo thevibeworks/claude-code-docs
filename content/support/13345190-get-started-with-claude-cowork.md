@@ -164,7 +164,7 @@ Auto mode applies to all of your existing connectors, plugins, the built-in brow
 
 "Always ask" is rolling out gradually on Pro, Max, Ultra, Team, and Enterprise plans. On Team and Enterprise plans, your organization's settings come first, so you may not see this option.
 
-To approve a specific connector tool yourself, such as one that sends email, set it to "Always ask." Claude is built to ask before each use of that tool, in chat and Cowork, in every mode. It isn't fully supported in Dispatch or research yet.
+To approve a specific connector tool yourself, such as one that sends email, set it to "Always ask." Claude is built to ask before each use of that tool, in chat and Cowork, in every mode. It isn't fully supported in research yet.
 
 1. On the web or in Claude Desktop, navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
 

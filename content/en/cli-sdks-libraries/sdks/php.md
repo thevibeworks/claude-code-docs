@@ -103,6 +103,28 @@ $result = $client->messages->create(
 );
 ```
 
+## Timeouts
+
+By default, non-streaming requests time out after 10 minutes. Use the `timeout` request option (in seconds) to configure this:
+
+```php
+use Anthropic\Messages\Model;
+use Anthropic\RequestOptions;
+// ...
+// Configure the default for all requests:
+$client = new Client(requestOptions: RequestOptions::with(timeout: 20));
+
+// Or, configure per-request:
+$result = $client->messages->create(
+    maxTokens: 1024,
+    messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+    model: Model::CLAUDE_OPUS_5_5,
+    requestOptions: RequestOptions::with(timeout: 60),
+);
+```
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, set the `streamIdleTimeout` request option (in seconds) in the same way.
+
 ## Pagination
 
 List methods in the Claude API are paginated.

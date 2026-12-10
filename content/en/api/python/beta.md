@@ -10713,7 +10713,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `LinkedBillingRequiredError` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedError` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -19759,7 +19759,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `LinkedBillingRequiredError` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `EnforcedSpendLimitReachedError` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
@@ -124424,7 +124424,7 @@ the `read:analytics` scope.
 
       - `distinct_conversation_count: Optional[int]`
 
-        Same measure as `chat_metrics.distinct_conversation_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `distinct_files_uploaded_count: Optional[int]`
 
@@ -124448,7 +124448,11 @@ the `read:analytics` scope.
 
       - `message_count: int`
 
-        Same measure as `chat_metrics.message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages sent while members had Chat and Cowork unified
+        turned on. A chat can start counting as a Cowork session, for example when
+        Claude runs code or edits a file in it. Later messages in that chat can then
+        count in `sessions.message_count` instead of here. So don't compare this
+        count directly with `chat_metrics.message_count`.
 
       - `shared_conversations_viewed_count: int`
 
@@ -124456,7 +124460,9 @@ the `read:analytics` scope.
 
       - `thinking_message_count: int`
 
-        Same measure as `chat_metrics.thinking_message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages that used extended thinking while members had
+        Chat and Cowork unified turned on. It leaves out messages that count in
+        `sessions.message_count`, and `sessions` has no thinking count.
 
     - `sessions: BetaAnalyticsChatCoworkUnifiedSessionsMetrics`
 
@@ -125416,15 +125422,30 @@ print(page.individual_auth_distinct_user_count)
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude
-Code, sorted by plugin name. The `plugin_name` value `third-party` is
-an aggregate bucket, not a plugin: it collects plugin activity, from
-either surface, for which the reporting client did not provide a plugin
-name — so an organization's own plugins can contribute both to their own
-named rows and to this bucket. Use `group_by[]` to break usage out per
-member, per RBAC group, or per product surface (Cowork / Claude Code),
-and `filter[]` to scope results; the parameter descriptions list the
-supported dimensions. Requires an API key with the
+Returns plugin usage metrics for the organization across Claude Code,
+Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai
+chat), sorted by plugin name. The `plugin_name` value `third-party` is an
+aggregate bucket, not a plugin: it collects plugin activity, from any
+surface, for which the reporting client did not provide a plugin name — so
+an organization's own plugins can contribute both to their own named rows
+and to this bucket.
+
+The `plugin_name` value `anthropic-skills` is usually not a plugin that
+members installed. It collects use of skills that the Claude desktop app
+adds to some of the Cowork and Claude Code sessions it runs, such as
+Anthropic's built-in skills and skills enabled on a member's account.
+Skills used in chat or in cloud sessions almost never add to this row. So
+it can fall even when skill use does not, for example when work moves to
+chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no `/plugins` row.
+`third-party` does not collect it, because that row is for plugins whose
+name was not provided. Outside those desktop sessions, this can include
+skills enabled on a member's account. Use `/skills` to track skill use.
+
+Use `group_by[]` to break usage out per member, per RBAC group, or per
+product surface, and `filter[]` to scope results; the parameter
+descriptions list the supported dimensions. Requires an API key with the
 `read:analytics` scope. `starting_date` / `ending_date` select
 range-rollup mode like `/skills`.
 

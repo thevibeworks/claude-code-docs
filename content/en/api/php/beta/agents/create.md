@@ -120,11 +120,11 @@ Create Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -138,7 +138,7 @@ $betaManagedAgentsAgent = $client->beta->agents->create(
   name: 'My First Agent',
   description: 'A general-purpose starter agent.',
   executionIdentity: [
-    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role'
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
   ],
   mcpServers: [
     [
@@ -182,7 +182,7 @@ $betaManagedAgentsAgent = $client->beta->agents->create(
         ],
       ],
       'defaultConfig' => [
-        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
       ],
     ],
   ],

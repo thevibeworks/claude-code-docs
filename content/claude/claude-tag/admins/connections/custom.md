@@ -48,11 +48,11 @@ After saving, where the credential has an allow rule, you can narrow it by HTTP 
 | **GCP IAP (with Service Account Key)** | Google Cloud services behind Identity-Aware Proxy |
 | **OAuth 2.0 JWT bearer** | APIs that accept a JWT signed with your private key in exchange for an access token (DocuSign, for example) |
 | **OAuth 2.0 client credentials** | Machine-to-machine OAuth with a client ID and secret |
-| **MCP Connector** | OAuth sign-in to one of the providers in the picker or to a [remote MCP connector](https://claude.com/docs/connectors/custom/add-unlisted.md) your organization has added on claude.ai. Sign in once as an admin; the agent acts as that account. Other OAuth APIs can't be connected this way. |
+| **MCP Connector** | OAuth sign-in to one of the providers in the picker or to a [remote MCP connector](https://claude.com/docs/connectors/custom/add-unlisted.md) your organization has added on claude.ai. Sign in once as an admin; the agent acts as that account. For a remote MCP connector, you can send [fixed headers](#connect-an-mcp-server-with-a-sign-in-or-fixed-headers) instead of signing in. The **MCP Connector** type can't connect other OAuth APIs. |
 
 > [!NOTE]
 >
-> The **MCP Connector** type signs in to a connector from your organization's connector library. If you register a new connector from this form with **Add custom connector…**, that connector is added to the library on the **Connectors** page at [`claude.ai/admin-settings/connectors`](https://claude.ai/admin-settings/connectors), not only to Claude Tag. Removing the Claude Tag connector later leaves the library entry in place.
+> The **MCP Connector** type connects Claude to a connector from your organization's connector library. If you register a new connector from this form with **Add custom connector…**, that connector is added to the library on the **Connectors** page at [`claude.ai/admin-settings/connectors`](https://claude.ai/admin-settings/connectors), not only to Claude Tag. Removing the Claude Tag connector later leaves the library entry in place.
 
 For GitHub repositories, use the Claude GitHub App at [Configure GitHub access](https://claude.com/docs/claude-tag/admins/configure-github.md) rather than a credential from this table.
 
@@ -108,9 +108,37 @@ Saving the custom connector form can fail with the error "Failed to create egres
 
 ## Add a custom MCP server
 
-The server must be a remote endpoint that Claude can reach at a URL over the internet. An MCP server that runs on a person's machine over stdio, including one packaged as a [desktop extension](https://claude.com/docs/connectors/custom/add-unlisted.md#install-a-local-connector-in-the-desktop-app), can't be connected, because [sessions](https://claude.com/docs/claude-tag/concepts/glossary.md#session) run in a cloud sandbox that Anthropic hosts, not on anyone's machine. Host the server as a remote endpoint first, then follow the steps below.
+The server must be a remote endpoint that Claude can reach at a URL over the internet. An MCP server that runs on a person's machine over stdio, including one packaged as a [desktop extension](https://claude.com/docs/connectors/custom/add-unlisted.md#install-a-local-connector-in-the-desktop-app), can't be connected, because [sessions](https://claude.com/docs/claude-tag/concepts/glossary.md#session) run in a cloud sandbox that Anthropic hosts, not on anyone's machine. Host the server as a remote endpoint first.
 
-To give Claude an MCP server (one you run, or a vendor's hosted MCP endpoint), the pattern is a plugin plus a credential:
+Choose how Claude authenticates to the server:
+
+* **Sign in**: an admin signs in to the server once, and Claude acts as that account
+* **Fixed headers**: Claude sends an API key or token in a request header, and nobody signs in
+* **Plugin and credential**: a plugin declares the server, and a custom connector holds a credential of another type, such as **OAuth 2.0 client credentials**
+
+### Connect an MCP server with a sign-in or fixed headers
+
+The **MCP Connector** credential type connects the server without a plugin. Adding a server from the **Claude's connectors** tab turns it on in every workspace and channel unless its host is already listed there. For narrower reach, [add it to a new bundle](https://claude.com/docs/claude-tag/admins/add-connections.md#create-a-bundle) or [connect it for one workspace or channel](https://claude.com/docs/claude-tag/admins/add-connections.md#connect-a-service-for-one-workspace-or-channel). To connect the server:
+
+**1. Choose the server**
+
+Go to [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag). Under **Claude's access**, select the **Claude's connectors** tab and click **Add**.
+
+* **If the server is in the list with a Custom badge**: select it. Your organization has already added it on claude.ai.
+* **If it isn't**: select **Custom connector** and set **Credential type** to **MCP Connector**. Choose the server if the picker lists it. Otherwise, select **Add custom connector…**, enter the server's URL, and click **Verify connector**. This also adds the server to your organization's **Connectors** page. If **Register anyway** appears, check the URL before you click it.
+
+If you don't see **Add custom connector…**, ask an Owner to [add the server for your organization](https://claude.com/docs/connectors/custom/add-unlisted.md#add-the-connector-for-the-organization).
+
+**2. Sign in or enter the headers**
+
+* **To sign in**: on the **Sign in** tab, click the sign-in button and sign in with an account made for Claude, such as a service account. The account needs access to the MCP server, not to Claude. Finish the sign-in in the browser where you started it.
+* **To use fixed headers**: select **Fixed headers** and enter the header, using a key or token from an account made for Claude. If Claude detects that the server needs no sign-in, the tab is called **No sign-in**, and the header goes under **Additional headers (optional)**. For a bearer token, enter `Authorization` as the header name, `Bearer` as the prefix, and the token itself in the last field. Click **Connect**.
+
+Claude can use the server's tools in new threads wherever the connector applies. If you used fixed headers and the key or token expires, replace the value yourself.
+
+### Connect an MCP server with a plugin and a credential
+
+Use a plugin when the server needs a credential type other than a sign-in or fixed headers. To connect the server with a plugin:
 
 **1. Add a plugin that declares the MCP server**
 
@@ -118,7 +146,7 @@ Add a plugin whose `.mcp.json` points at the server URL, from your organization'
 
 **2. Add a credential for the server's host**
 
-Add a custom connector for the MCP server's host (for example, a Bearer token with **Allowed websites** set to `your-mcp-host.example.com`), where the plugin applies. This lets the call leave the sandbox with auth attached.
+Add a custom connector for the MCP server's host (for example, **OAuth 2.0 client credentials** with **Allowed websites** set to `your-mcp-host.example.com`), where the plugin applies. This lets the call leave the sandbox with auth attached.
 
 The plugin's `.mcp.json` is loaded because it's part of an attached plugin; an `.mcp.json` checked into a repository Claude clones is not loaded.
 

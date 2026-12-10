@@ -38,7 +38,7 @@ If you've set a connector tool to "Always ask," or your organization requires ap
 
 Scheduled tasks run remotely, so they run on their cadence even when your computer is asleep or the Claude Desktop app is closed. Review upcoming and past runs by clicking "Scheduled" in the left sidebar on any surface. If you don't see it, go to your scheduled tasks (**[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**).
 
-**Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, and on Team and Enterprise plans with Cowork in the cloud turned on, scheduled tasks you created on your computer move to the cloud automatically. Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
+**Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, and on Team and Enterprise plans with Cowork in the cloud turned on, scheduled tasks you created on your computer move to the cloud automatically.
 
 For Team and Enterprise organizations, admins control Cowork access through the admin toggle. For more details, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 

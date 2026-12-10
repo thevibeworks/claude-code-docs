@@ -108,11 +108,11 @@ The Batches API offers significant cost savings. All usage is charged at 50 perc
 | Model | Batch input | Batch output |
 | :---- | :---- | :---- |
 | Claude Fable 5.2 | $4 / MTok | $20 / MTok |
-| Claude Mythos 5.2 ([limited availability](https://support.claude.com/en/articles/14604842)) | $4 / MTok | $20 / MTok |
+| Claude Mythos 5.2 ([limited availability](https://support.claude.com/articles/14604842)) | $4 / MTok | $20 / MTok |
 | Claude Fable 5.1 | $5 / MTok | $25 / MTok |
-| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | $5 / MTok | $25 / MTok |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
 | Claude Fable 5 | $5 / MTok | $25 / MTok |
-| Claude Mythos 5 ([limited availability](https://support.claude.com/en/articles/14604842)) | $5 / MTok | $25 / MTok |
+| Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
 | Claude Opus 5.5 | $2 / MTok | $10 / MTok |
 | Claude Opus 5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.8 | $2.50 / MTok | $12.50 / MTok |
@@ -131,7 +131,7 @@ The Batches API offers significant cost savings. All usage is charged at 50 perc
 | Claude Haiku 4.5 | $0.50 / MTok | $2.50 / MTok |
 
 * **MTok:** Million tokens. $5 / MTok is $5 for every million tokens.
-* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). To request access, apply to the program that covers your use case.
+* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/articles/14604842). To request access, apply to the program that covers your use case.
 * **Retired:** May still be available on other cloud platforms. See [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) for more.
 
 ## How to use the Message Batches API

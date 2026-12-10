@@ -632,7 +632,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -683,12 +683,12 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -703,7 +703,7 @@ $betaMessage = $client->beta->messages->create(
   container: [
     'id' => 'id',
     'skills' => [
-      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest']
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
     ],
   ],
   contextManagement: [
@@ -761,7 +761,7 @@ $betaMessage = $client->beta->messages->create(
   thinking: [
     'type' => 'adaptive',
     'blockBinding' => [
-      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
     ],
     'display' => 'summarized',
   ],

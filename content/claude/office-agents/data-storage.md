@@ -122,28 +122,28 @@ stores them in the file together with a reference to the add-in, so they travel
 with the document if it is shared, and the file shows that the add-in was used
 with it.
 
-Once the user has signed in or connected and the chat has opened, the
-**Auto-open Claude** checkbox at the top of the task pane shows the value of
-`Office.AutoShowTaskpaneWithDocument` in the open file. Clearing the checkbox
-stores `false` in the file, which is Microsoft's documented way to turn
-automatic opening off, and it stays off until someone selects the checkbox
+Once the user has signed in or connected and the chat has opened, the **In
+this file** switch, under **Auto-open Claude** in the add-in's settings, shows
+the value of `Office.AutoShowTaskpaneWithDocument` in the open file. Turning the
+switch off stores `false` in the file, which is Microsoft's documented way to
+turn automatic opening off, and it stays off until someone turns the switch on
 again, which stores `true`. Any change to this setting takes effect once the
 file is saved. The setting applies to anyone who opens the file with an add-in
 that has the same add-in ID; add-ins with different IDs each keep their own
-value. The add-in writes the value and shows the checkbox on every install,
+value. The add-in writes the value and shows the switch in every install,
 including those where Office does not support automatic opening. In a file that
-is open read-only, the add-in shows no checkbox and leaves this setting
-unchanged.
+is open read-only, the add-in does not show **In this file** and leaves this
+setting unchanged.
 
 In a file where `Office.AutoShowTaskpaneWithDocument` has no value yet, the
-user's **Auto-open Claude in files you use** setting decides what the add-in
-does when the chat first opens in that file. While that setting is on, the
-add-in stores `true` and the checkbox starts selected. While it is off, the
-add-in leaves this value unset and the checkbox starts cleared; the add-in still
-writes `claude.fileId`. A file that already holds a value keeps it whatever this
-setting says.
+user's **In files where you've opened Claude** switch, under **Auto-open
+Claude** in the add-in's settings, decides what the add-in does when the chat
+first opens in that file. While that switch is on, the add-in stores `true` and
+**In this file** starts on. While it is off, the add-in leaves this value unset
+and **In this file** starts off; the add-in still writes `claude.fileId`. A file
+that already holds a value keeps it whatever this switch says.
 
-The add-in saves the **Auto-open Claude in files you use** setting in local
+The add-in saves the **In files where you've opened Claude** setting in local
 storage with its other settings, so it applies only in the storage the add-in is
 using. It does not follow the user to another device or browser, and it can
 differ between Office apps on one device: on macOS each Office app has its own

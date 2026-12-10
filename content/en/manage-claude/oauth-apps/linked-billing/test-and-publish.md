@@ -57,7 +57,7 @@ Until your app is live, its **Who can link** setting reads **Test users only**, 
 
 ### Add test users
 
-Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) where they have the Admin or Billing role. That organization can’t be the one that owns the app. To test the app yourself, add your own address and link a second Claude organization of yours.
+Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) where they have the Admin or Billing role. Until the app is live, that can be the organization that owns the app. To test the app yourself, see [what a test customer needs](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#before-you-begin).
 
 1. Open the app from the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console.
 2. On the **Settings** tab, find the **Test users** list under **Who can link**.

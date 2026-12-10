@@ -41,7 +41,7 @@ Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated
 * **Claude Desktop is up to date.** Update Claude Desktop to 4.29.0 or later and restart it, or ask your IT administrator to update it.
 * **You had an account on the web app.** Its work email address must match the one on your account in Claude Desktop.
 
-> **For administrators:** If a member's **Import & export** page says import is not enabled and their app is up to date, contact your Anthropic representative. The import needs Claude Desktop to download a component, so on a network that blocks `downloads.claude.ai`, deploy the offline installer described under [Installer and packaging](https://claude.com/docs/government/deploy-desktop/windows-checklist.md#installer-and-packaging) in the Windows fleet checklist.
+> **For administrators:** If a member's app is up to date, and its **Import & export** page is missing or says import is off, contact your Anthropic representative. The import needs Claude Desktop to download a component, so on a network that blocks `downloads.claude.ai`, deploy the offline installer described under [Installer and packaging](https://claude.com/docs/government/deploy-desktop/windows-checklist.md#installer-and-packaging) in the Windows fleet checklist.
 
 ## Run the import
 
@@ -105,7 +105,7 @@ The first time you send a message in an imported conversation, Claude Desktop sh
 
 ## Review imported project instructions
 
-If a project had instructions, open it after the import. Its page shows a notice that the instructions came from an import, and Claude doesn't follow them until you accept them. Click **Review instructions** to edit and save them, or **Use as is** to accept them unchanged. They then appear under **Instructions** on the project's page. Claude Desktop versions earlier than 1.25927.0 follow imported instructions straight away.
+If a project had instructions, open it after the import. Its page shows a notice that the instructions came from an import, and Claude doesn't follow them until you accept them. Click **Review instructions** to edit and save them, or **Use as is** to accept them unchanged. Claude Desktop versions earlier than 1.25927.0 follow imported instructions straight away.
 
 ## Remove an import
 
@@ -184,7 +184,7 @@ The zip file holds the Claude Desktop data of the Windows, macOS, or Linux accou
 | - | - | - |
 | Chats and Cowork tasks | The ones in the date range you select, archived tasks included, with their attached files, output files, and what Claude read from files and connectors | [Trust each one](#continue-an-imported-conversation) the first time you continue it |
 | Code sessions | The history of the ones in the date range, archived ones included, without their folders | [Copy and trust each folder](https://claude.com/docs/third-party/claude-desktop/import.md#import-your-data-on-the-new-device) before you import |
-| Projects | Your projects, their instructions, and the files in each project's own folder, by default under `Claude/Projects` in your home folder | [Accept the instructions](#review-imported-project-instructions). To use the files in Chat, [add the folder again and start a new chat](https://claude.com/docs/third-party/claude-desktop/import.md#make-an-imported-project-folder-readable-in-chat). |
+| Projects | Your projects, their instructions, and a project's files if its folder is directly inside Claude Desktop's `Projects` folder, by default `Claude/Projects` in your home folder | [Accept the instructions](#review-imported-project-instructions). To use the files in Chat, [add the folder again and start a new chat](https://claude.com/docs/third-party/claude-desktop/import.md#make-an-imported-project-folder-readable-in-chat). |
 | Memory and preferences | Your memory and some app preferences | None |
 | Skills, plugins, and scheduled tasks | Skills you saved, plugins you uploaded, and your scheduled tasks | [Turn on the ones you want](https://claude.com/docs/third-party/claude-desktop/import.md#turn-on-imported-plugins-skills-and-scheduled-tasks). Each kind imports only if your organization allows it. |
 | Local MCP servers | The commands and arguments of servers you added under **Settings > Developer**, if your organization allows them | Click **Add** only if you recognize every command, because the servers start right away. Then [enter their environment variable values again](https://claude.com/docs/third-party/claude-desktop/import.md#set-up-imported-local-mcp-servers). |
@@ -218,9 +218,9 @@ You can run the web app import on the new computer as well. If you clicked **Imp
 | - | - | - |
 | Your export exceeds the import size limit | You have more data than the import can bring over | Update Claude Desktop to 4.29.0 or later, then run the import again. If you still see this message, contact your administrator, who can ask Anthropic for help |
 | The account does not match your organization | You signed in with a different account or organization | Click **Sign in** in the dialog again and use your work account in the browser tab |
-| **Settings** has no **Import & export** page, or the page says import isn't enabled for this deployment | Your app is out of date, or Anthropic has not yet enabled the import for your organization | Update Claude Desktop to the latest version. If the page still says import isn't enabled, contact your administrator, who can ask Anthropic to enable it |
+| **Settings** has no **Import & export** page, or the page says import is off | Your app is out of date, or Anthropic has not yet enabled the import for your organization | Update Claude Desktop to the latest version. If that doesn't fix it, contact your administrator, who can ask Anthropic to enable it |
 | The import dialog has no **Sign in to Claude for Government Web…** button | Anthropic hasn't enabled the web app import for your organization | Contact your administrator, who can ask Anthropic to enable it |
-| The **Import & export** page has no **Export…** button | Your app is out of date, or your organization hasn't turned on export and import | Update Claude Desktop to the latest version. If the button is still missing, ask your administrator to turn on **Export and import between computers** |
+| You want to export, but the **Import & export** page or its **Export…** button is missing | Your app is out of date, or your organization hasn't turned on export and import | Update Claude Desktop to the latest version. If it's still missing, ask your administrator to turn on **Export and import between computers** |
 | That export was made in another organization | The zip file wasn't exported in the tenant you're signed in to | Choose a zip file that was exported in your tenant |
 | Not allowed by your organization | Your organization doesn't allow that kind of data | If you need that data, ask your administrator to allow it. Then restart Claude Desktop, import the same zip file again, and click **Import as my own** |
 | Your local MCP servers are missing, and the import's last screen doesn't mention them | Your organization didn't allow them when you exported | After your administrator allows them, restart Claude Desktop on both computers, export again, and import the new zip file |

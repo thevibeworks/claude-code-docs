@@ -311,12 +311,12 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -375,7 +375,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
   thinking: [
     'type' => 'adaptive',
     'blockBinding' => [
-      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
     ],
     'display' => 'summarized',
   ],

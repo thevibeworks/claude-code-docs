@@ -29,7 +29,7 @@ The following steps take a new configuration from off to enforcing.
 
 <Steps>
   <Step title="Allow Inference hooks for your organization">
-    Go to claude.ai > **Organization settings** > **Data and privacy** and find the **Inference hooks** section. Turn on **Allow for your organization**.
+    In claude.ai, open the **Data and privacy** page under **Organization settings** and find the **Inference hooks** section. Turn on **Allow for your organization**.
 
     Turning this on unlocks the Inference hooks settings page and always forces **Enforce verdicts** off, so allowing the feature never starts inspection by itself: even a configuration that previously had enforcement on stays uninspected until you turn **Enforce verdicts** back on in the final step.
   </Step>

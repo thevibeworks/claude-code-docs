@@ -30,7 +30,7 @@ When you move a design system, the original stays in the standalone version. You
 
 ## Move your design systems
 
-**Note:** Design systems move the same way as projects. Each design system's owner can move it, or an owner of your organization can move everything at once. See **[What happens to your projects](#h_1d425b60a1)**.
+**Note:** Design systems move the same way as projects. Each design system's owner can move it, or an owner of your organization can move everything at once. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." See **[What happens to your projects](#h_1d425b60a1)**.
 
 - Each design system keeps its owner and the people it's shared with. If the owner has left your organization, the Primary Owner becomes its owner.
 
@@ -113,6 +113,8 @@ A later move doesn't update a design system that has already moved. Moving many 
 - **Artifacts**, **Design systems**, or **Claude Design** is off for your organization or for the owner's role, or a payment is past due.
 
 - You're on the Free plan.
+
+- Your organization has the HIPAA-ready configuration.
 
 If you're not sure, contact us before you delete anything.
 
@@ -283,7 +285,7 @@ Your files come with a moved project, but some things work differently in Claude
 
 - **Local folders:** You can't attach a local folder on the web. Use Claude for Mac, Claude for Windows, or Claude Code instead.
 
-- **Videos from other websites:** Videos embedded with the Google Drive, Vimeo, or Loom player can play on the page for people signed in to Claude who can open the video. Other embedded content, such as YouTube videos or Google Slides, doesn't. In most cases, a link shows in its place and opens it in a new tab. Pictures linked from other websites don't show, so add them to the project. Video files up to 32 MB move with the project.
+- **Videos from other websites:** Videos embedded with the Google Drive, Vimeo, or Loom player can play on the page for people signed in to Claude who can open the video. Other embedded content, such as YouTube videos or Google Slides, doesn't. In most cases, a link shows in its place and opens it in a new tab. With the HIPAA-ready configuration, videos from other websites, including YouTube, don't play on the page. Videos uploaded to the project aren't affected. Pictures linked from other websites don't show, so add them to the project. Video files up to 32 MB move with the project.
 
 - **Exports:** To export every page in one file, choose "All pages (.pdf)" or "All pages (.png)" in the **Export** menu. Keep the tab on screen until it finishes. HTML exports include only the page you have open. To get every file, choose "Entire project (.zip)."
 
@@ -328,7 +330,7 @@ While **Design systems** is off, design systems don't move. "Move everything" st
 
 After an Owner turns on **Design systems**, go to the Artifacts page. Click "Move what's left" in the banner, or choose it from the Claude Design menu.
 
-While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 If your organization's default design system moves and is shared with everyone, it also becomes the default in Claude. This doesn't apply if you've already set a default there.
 
@@ -340,7 +342,7 @@ Organizations with the HIPAA-ready configuration can move projects once an owner
 
 A move can't be undone. Check these first:
 
-- **Roles:** On Enterprise plans with custom roles, each project owner's role needs **Artifacts**. If they own a design system, their role also needs **Design systems**. If a role is missing something, that person's projects and design systems stay in the standalone version until the role is fixed.
+- **Roles:** On Enterprise plans with custom roles, each project owner's role needs **Artifacts**. If they own a design system, their role also needs **Design systems**. With the HIPAA-ready configuration, each project owner's role needs **Design** too. If a role is missing something, that person's projects and design systems stay in the standalone version until the role is fixed.
 
 - **Design systems:** Turn on **Design systems** if you want design systems to move.
 

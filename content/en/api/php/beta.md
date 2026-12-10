@@ -808,10 +808,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1040,10 +1040,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -1792,7 +1792,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -1843,12 +1843,12 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -1863,7 +1863,7 @@ $betaMessage = $client->beta->messages->create(
   container: [
     'id' => 'id',
     'skills' => [
-      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest']
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
     ],
   ],
   contextManagement: [
@@ -1921,7 +1921,7 @@ $betaMessage = $client->beta->messages->create(
   thinking: [
     'type' => 'adaptive',
     'blockBinding' => [
-      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
     ],
     'display' => 'summarized',
   ],
@@ -2362,12 +2362,12 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -2426,7 +2426,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
   thinking: [
     'type' => 'adaptive',
     'blockBinding' => [
-      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
     ],
     'display' => 'summarized',
   ],
@@ -2591,7 +2591,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `EnforcedSpendLimitReachedException` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
@@ -2602,12 +2602,12 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -2621,16 +2621,16 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'messages' => [['content' => 'Hello, world', 'role' => 'user']],
         'model' => Model::CLAUDE_OPUS_5_5,
         'billingPolicy' => [
-          'type' => 'billing_policy', 'billTo' => BetaBillTo::SELF
+          'type' => 'billing_policy', 'billTo' => BetaBillTo::SELF,
         ],
         'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
         'compaction' => [
-          'type' => 'summarize', 'instructions' => 'instructions'
+          'type' => 'summarize', 'instructions' => 'instructions',
         ],
         'container' => [
           'id' => 'id',
           'skills' => [
-            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest']
+            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
           ],
         ],
         'contextManagement' => [
@@ -2656,7 +2656,7 @@ $betaMessageBatch = $client->beta->messages->batches->create(
             'url' => 'url',
             'authorizationToken' => 'authorization_token',
             'toolConfiguration' => [
-              'allowedTools' => ['string'], 'enabled' => true
+              'allowedTools' => ['string'], 'enabled' => true,
             ],
           ],
         ],
@@ -2665,11 +2665,11 @@ $betaMessageBatch = $client->beta->messages->batches->create(
           'effort' => 'low',
           'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
           'taskBudget' => [
-            'total' => 1024, 'type' => 'tokens', 'remaining' => 0
+            'total' => 1024, 'type' => 'tokens', 'remaining' => 0,
           ],
         ],
         'outputFormat' => [
-          'schema' => ['foo' => 'bar'], 'type' => 'json_schema'
+          'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
         'serviceTier' => 'auto',
         'speed' => 'standard',
@@ -2859,10 +2859,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -3007,10 +3007,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -3154,10 +3154,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -3252,10 +3252,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -3342,10 +3342,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -3354,10 +3354,11 @@ $betaMessageBatchIndividualResponse = $client
   ->messages
   ->batches
   ->resultsStream(
-  'message_batch_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'message_batch_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaMessageBatchIndividualResponse);
 ```
@@ -3479,11 +3480,11 @@ Create Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -3497,7 +3498,7 @@ $betaManagedAgentsAgent = $client->beta->agents->create(
   name: 'My First Agent',
   description: 'A general-purpose starter agent.',
   executionIdentity: [
-    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role'
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
   ],
   mcpServers: [
     [
@@ -3541,7 +3542,7 @@ $betaManagedAgentsAgent = $client->beta->agents->create(
         ],
       ],
       'defaultConfig' => [
-        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
       ],
     ],
   ],
@@ -3709,10 +3710,10 @@ List Agents
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -3879,10 +3880,10 @@ Get Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -4081,11 +4082,11 @@ Update Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -4093,7 +4094,7 @@ $betaManagedAgentsAgent = $client->beta->agents->update(
   'agent_011CZkYpogX7uDKUyvBTophP',
   description: 'updated',
   executionIdentity: [
-    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role'
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
   ],
   mcpServers: [
     [
@@ -4128,7 +4129,7 @@ $betaManagedAgentsAgent = $client->beta->agents->update(
         ],
       ],
       'defaultConfig' => [
-        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
       ],
     ],
   ],
@@ -4281,10 +4282,10 @@ Archive Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -4448,10 +4449,10 @@ List Agent Versions
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -4640,10 +4641,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -4813,10 +4814,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -4958,10 +4959,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5128,10 +5129,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5256,10 +5257,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5364,10 +5365,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5520,10 +5521,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5653,10 +5654,10 @@ Long poll for work items in the queue.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5777,10 +5778,10 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5883,10 +5884,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -5895,12 +5896,13 @@ $betaSelfHostedWorkHeartbeatResponse = $client
   ->environments
   ->work
   ->heartbeat(
-  'work_id',
-  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
-  desiredTTLSeconds: 0,
-  expectedLastHeartbeat: 'expected_last_heartbeat',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'work_id',
+    environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+    desiredTTLSeconds: 0,
+    expectedLastHeartbeat: 'expected_last_heartbeat',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaSelfHostedWorkHeartbeatResponse);
 ```
@@ -6020,10 +6022,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -6152,10 +6154,10 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -6306,10 +6308,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -6412,10 +6414,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -6565,11 +6567,11 @@ Create Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\BetaCurrency;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\BetaCurrency;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -6873,10 +6875,10 @@ List Sessions
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -7126,10 +7128,10 @@ Get Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -7381,11 +7383,11 @@ Update Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\BetaCurrency;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\BetaCurrency;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -7411,7 +7413,7 @@ $betaManagedAgentsSession = $client->beta->sessions->update(
           ],
         ],
         'defaultConfig' => [
-          'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+          'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
         ],
       ],
     ],
@@ -7595,10 +7597,10 @@ Delete Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -7709,10 +7711,10 @@ Archive Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -8808,11 +8810,11 @@ List Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Sessions\Events\ManagedAgentsSessionEventType;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -8904,10 +8906,10 @@ Send Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -9891,11 +9893,11 @@ Stream Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Sessions\BetaManagedAgentsDeltaType;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -9904,11 +9906,12 @@ $betaManagedAgentsStreamSessionEvents = $client
   ->sessions
   ->events
   ->streamStream(
-  'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  eventDeltas: [BetaManagedAgentsDeltaType::AGENT_MESSAGE],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    eventDeltas: [BetaManagedAgentsDeltaType::AGENT_MESSAGE],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsStreamSessionEvents);
 ```
@@ -9988,10 +9991,10 @@ Add Session Resource
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -10125,10 +10128,10 @@ List Session Resources
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -10272,10 +10275,10 @@ Get Session Resource
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -10409,10 +10412,10 @@ Update Session Resource
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -10481,10 +10484,10 @@ Delete Session Resource
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -10493,11 +10496,12 @@ $betaManagedAgentsDeleteSessionResource = $client
   ->sessions
   ->resources
   ->delete(
-  'sesrsc_011CZkZBJq5dWxk9fVLNcPht',
-  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'sesrsc_011CZkZBJq5dWxk9fVLNcPht',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsDeleteSessionResource);
 ```
@@ -10604,11 +10608,11 @@ List Session Threads
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Sessions\Threads\ManagedAgentsSessionThreadStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -10780,10 +10784,10 @@ Get Session Thread
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -10948,10 +10952,10 @@ Archive Session Thread
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -11966,10 +11970,10 @@ List Session Thread Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -12964,11 +12968,11 @@ Stream Session Thread Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Sessions\BetaManagedAgentsDeltaType;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -12978,12 +12982,13 @@ $betaManagedAgentsStreamSessionThreadEvents = $client
   ->threads
   ->events
   ->streamStream(
-  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
-  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  eventDeltas: [BetaManagedAgentsDeltaType::AGENT_MESSAGE],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    eventDeltas: [BetaManagedAgentsDeltaType::AGENT_MESSAGE],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsStreamSessionThreadEvents);
 ```
@@ -13149,17 +13154,17 @@ Create Deployment
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\BetaCurrency;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\BetaCurrency;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaManagedAgentsDeployment = $client->beta->deployments->create(
   agent: [
-    'id' => 'agent_011CZkYpogX7uDKUyvBTophP', 'type' => 'agent', 'version' => 0
+    'id' => 'agent_011CZkYpogX7uDKUyvBTophP', 'type' => 'agent', 'version' => 0,
   ],
   environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
   initialEvents: [
@@ -13386,11 +13391,11 @@ List Deployments
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Deployments\BetaManagedAgentsDeploymentStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -13575,10 +13580,10 @@ Get Deployment
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -13796,11 +13801,11 @@ Update Deployment
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\BetaCurrency;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\BetaCurrency;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14003,10 +14008,10 @@ Archive Deployment
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14140,10 +14145,10 @@ Run Deployment Now
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14284,10 +14289,10 @@ Pause Deployment
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14461,10 +14466,10 @@ Unpause Deployment
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14632,11 +14637,11 @@ List Deployment Runs
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\DeploymentRuns\BetaManagedAgentsTriggerType;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14750,10 +14755,10 @@ Get Deployment Run
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14856,10 +14861,10 @@ Create a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14956,10 +14961,10 @@ List Vaults
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15054,10 +15059,10 @@ Retrieve a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15153,10 +15158,10 @@ Update a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15226,10 +15231,10 @@ Delete a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15310,10 +15315,10 @@ Archive a Vault
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15423,10 +15428,10 @@ Create a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15546,10 +15551,10 @@ List Credentials
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15662,10 +15667,10 @@ Retrieve a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15783,10 +15788,10 @@ Update a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15801,7 +15806,7 @@ $betaManagedAgentsCredential = $client->beta->vaults->credentials->update(
       'refreshToken' => 'x',
       'scope' => 'scope',
       'tokenEndpointAuth' => [
-        'type' => 'client_secret_basic', 'clientSecret' => 'x'
+        'type' => 'client_secret_basic', 'clientSecret' => 'x',
       ],
     ],
   ],
@@ -15878,10 +15883,10 @@ Delete a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -15890,11 +15895,12 @@ $betaManagedAgentsDeletedCredential = $client
   ->vaults
   ->credentials
   ->delete(
-  'vcrd_011CZkZEMt8gZan2iYPQfSkw',
-  vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'vcrd_011CZkZEMt8gZan2iYPQfSkw',
+    vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsDeletedCredential);
 ```
@@ -15979,10 +15985,10 @@ Archive a Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16084,10 +16090,10 @@ Validate an MCP OAuth Credential
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16096,11 +16102,12 @@ $betaManagedAgentsCredentialValidation = $client
   ->vaults
   ->credentials
   ->mcpOAuthValidate(
-  'vcrd_011CZkZEMt8gZan2iYPQfSkw',
-  vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'vcrd_011CZkZEMt8gZan2iYPQfSkw',
+    vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsCredentialValidation);
 ```
@@ -16207,10 +16214,10 @@ Create a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16329,10 +16336,10 @@ List Memory Stores
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16440,10 +16447,10 @@ Retrieve a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16562,10 +16569,10 @@ Update a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16639,10 +16646,10 @@ Delete a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16737,10 +16744,10 @@ Archive a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -16871,11 +16878,11 @@ Create a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17027,11 +17034,11 @@ List Memories
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17162,11 +17169,11 @@ Retrieve a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17305,11 +17312,11 @@ Update a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17396,10 +17403,10 @@ Delete a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17564,12 +17571,12 @@ List Memory Versions
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
 use Anthropic\Beta\MemoryStores\MemoryVersions\ManagedAgentsMemoryVersionOperation;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17726,11 +17733,11 @@ Retrieve a Memory Version
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17739,12 +17746,13 @@ $betaManagedAgentsMemoryVersion = $client
   ->memoryStores
   ->memoryVersions
   ->retrieve(
-  'memory_version_id',
-  memoryStoreID: 'memory_store_id',
-  view: ManagedAgentsMemoryView::BASIC,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'memory_version_id',
+    memoryStoreID: 'memory_store_id',
+    view: ManagedAgentsMemoryView::BASIC,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsMemoryVersion);
 ```
@@ -17872,10 +17880,10 @@ Redact a Memory Version
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -17884,11 +17892,12 @@ $betaManagedAgentsMemoryVersion = $client
   ->memoryStores
   ->memoryVersions
   ->redact(
-  'memory_version_id',
-  memoryStoreID: 'memory_store_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'memory_version_id',
+    memoryStoreID: 'memory_store_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaManagedAgentsMemoryVersion);
 ```
@@ -18022,16 +18031,19 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 use Anthropic\Core\FileParam;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaFileMetadata = $client->beta->files->upload(
-  file: FileParam::fromString('Example data', filename: uniqid('file-upload-', true)),
+  file: FileParam::fromString(
+    'Example data',
+    filename: uniqid('file-upload-', true),
+  ),
   expiresInSeconds: 3600,
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -18168,10 +18180,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -18272,10 +18284,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -18381,10 +18393,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -18479,10 +18491,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -18612,17 +18624,20 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 use Anthropic\Core\FileParam;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaSkill = $client->beta->skills->create(
   files: [
-    FileParam::fromString('Example data', filename: uniqid('file-upload-', true)),
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
   ],
   displayName: 'display_name',
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
@@ -18753,10 +18768,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -18880,10 +18895,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -18971,10 +18986,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -19097,10 +19112,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 use Anthropic\Core\FileParam;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -19108,7 +19123,10 @@ $client = new Client(apiKey: 'my-anthropic-api-key');
 $betaSkillVersion = $client->beta->skills->versions->create(
   'skill_id',
   files: [
-    FileParam::fromString('Example data', filename: uniqid('file-upload-', true)),
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
   ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -19223,10 +19241,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -19300,10 +19318,10 @@ Download a skill version's content as a zip archive.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -19404,10 +19422,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -19498,10 +19516,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -19571,7 +19589,7 @@ signature is missing or invalid.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -19625,7 +19643,7 @@ you have already verified the signature yourself.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -19741,10 +19759,10 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -19762,7 +19780,7 @@ $betaUserProfile = $client->beta->userProfiles->create(
   metadata: [],
   name: 'Example User',
   policyAttestations: [
-    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
   ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -19916,11 +19934,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\UserProfiles\BetaUserProfileEnforcementStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20059,10 +20077,10 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20222,10 +20240,10 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20244,7 +20262,7 @@ $betaUserProfile = $client->beta->userProfiles->update(
   metadata: ['foo' => 'string'],
   name: 'x',
   policyAttestations: [
-    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list']
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
   ],
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
   workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
@@ -20340,10 +20358,10 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20412,10 +20430,10 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20423,10 +20441,11 @@ $betaUserProfileEnrollmentURL = $client
   ->beta
   ->userProfiles
   ->createEnrollmentURL(
-  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaUserProfileEnrollmentURL);
 ```
@@ -20494,10 +20513,10 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20594,10 +20613,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20697,10 +20716,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20777,10 +20796,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20852,10 +20871,10 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20866,10 +20885,11 @@ $betaGoogleManagedDataControls = $client
   ->google
   ->dataControls
   ->retrieve(
-  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaGoogleManagedDataControls);
 ```
@@ -20964,10 +20984,10 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -20978,15 +20998,16 @@ $betaGoogleManagedDataControls = $client
   ->google
   ->dataControls
   ->update(
-  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
-  cmek: [
-    'type' => 'enabled',
-    'externalKeyIDs' => ['us' => 'ekey_01SDCCSbTxrXDpWc1phhtcfK'],
-  ],
-  storage: ['type' => 'disabled'],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    cmek: [
+      'type' => 'enabled',
+      'externalKeyIDs' => ['us' => 'ekey_01SDCCSbTxrXDpWc1phhtcfK'],
+    ],
+    storage: ['type' => 'disabled'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaGoogleManagedDataControls);
 ```
@@ -21143,10 +21164,10 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -21337,11 +21358,11 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Dreams\BetaDreamStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -21515,10 +21536,10 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -21682,10 +21703,10 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -21849,10 +21870,10 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -21968,10 +21989,10 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22054,10 +22075,10 @@ Fetches a tunnel by ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22148,10 +22169,10 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22241,10 +22262,10 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22315,10 +22336,10 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22390,10 +22411,10 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22484,10 +22505,10 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22580,10 +22601,10 @@ Fetches a tunnel certificate by ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22684,10 +22705,10 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22787,10 +22808,10 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -22945,13 +22966,13 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
-use Anthropic\Beta\Compliance\Review\ComplianceReviewOrder;
 use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewCaseOrderBy;
 use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewCaseStatusFilter;
+use Anthropic\Beta\Compliance\Review\ComplianceReviewOrder;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -23080,15 +23101,16 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaComplianceReviewCase = $client->beta->compliance->review->cases->retrieve(
-  'case_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'case_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaComplianceReviewCase);
@@ -23207,12 +23229,12 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewDetermination;
 use Anthropic\Beta\Compliance\Review\Cases\BetaComplianceReviewViolatedPolicyCategory;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -23354,11 +23376,11 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Compliance\Review\ComplianceReviewOrder;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -23480,10 +23502,10 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -23647,7 +23669,7 @@ Retrieve information about the organization associated with the authenticated AP
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -23761,7 +23783,7 @@ List API Keys
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -23879,7 +23901,7 @@ Retrieve information about a single API key in your organization, looked up by i
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -24011,14 +24033,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaAPIKey = $client->beta->organization->apiKeys->update(
-  'api_key_id', name: 'x', status: 'active'
+  'api_key_id',
+  name: 'x',
+  status: 'active',
 );
 
 var_dump($betaAPIKey);
@@ -24129,7 +24153,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -24235,7 +24259,7 @@ Results are ordered by creation time (newest first). Use the
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -24327,7 +24351,7 @@ Retrieve a single external key config in the caller's organization by ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -24444,7 +24468,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -24531,7 +24555,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -24599,7 +24623,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -24745,10 +24769,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -24758,17 +24782,18 @@ $betaFederationIssuer = $client
   ->federation
   ->issuers
   ->create(
-  issuerURL: 'https://token.actions.githubusercontent.com',
-  name: 'github-actions',
-  checkJTI: true,
-  jwks: [
-    'type' => 'discovery',
-    'caCertPEM' => 'ca_cert_pem',
-    'discoveryBase' => 'discovery_base',
-  ],
-  maxJWTLifetimeSeconds: 1,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    issuerURL: 'https://token.actions.githubusercontent.com',
+    name: 'github-actions',
+    checkJTI: true,
+    jwks: [
+      'type' => 'discovery',
+      'caCertPEM' => 'ca_cert_pem',
+      'discoveryBase' => 'discovery_base',
+    ],
+    maxJWTLifetimeSeconds: 1,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaFederationIssuer);
 ```
@@ -24904,10 +24929,10 @@ Archived issuers are excluded unless `include_archived=true`.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -25043,10 +25068,10 @@ Retrieve a federation issuer by its ID (`fdis_...`).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -25056,8 +25081,10 @@ $betaFederationIssuer = $client
   ->federation
   ->issuers
   ->retrieve(
-  'federation_issuer_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'federation_issuer_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaFederationIssuer);
 ```
@@ -25218,10 +25245,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -25231,19 +25258,20 @@ $betaFederationIssuer = $client
   ->federation
   ->issuers
   ->update(
-  'federation_issuer_id',
-  checkJTI: true,
-  issuerURL: 'x',
-  jwks: [
-    'type' => 'discovery',
-    'caCertPEM' => 'ca_cert_pem',
-    'discoveryBase' => 'discovery_base',
-  ],
-  jwksPollingDisabled: true,
-  maxJWTLifetimeSeconds: 1,
-  name: 'x',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'federation_issuer_id',
+    checkJTI: true,
+    issuerURL: 'x',
+    jwks: [
+      'type' => 'discovery',
+      'caCertPEM' => 'ca_cert_pem',
+      'discoveryBase' => 'discovery_base',
+    ],
+    jwksPollingDisabled: true,
+    maxJWTLifetimeSeconds: 1,
+    name: 'x',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaFederationIssuer);
 ```
@@ -25378,10 +25406,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -25391,8 +25419,10 @@ $betaFederationIssuer = $client
   ->federation
   ->issuers
   ->archive(
-  'federation_issuer_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'federation_issuer_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaFederationIssuer);
 ```
@@ -25594,10 +25624,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -25800,10 +25830,10 @@ unless `include_archived=true`.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -25972,15 +26002,16 @@ Retrieve a federation rule by its ID (`fdrl_...`).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaFederationRule = $client->beta->organization->federation->rules->retrieve(
-  'federation_rule_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'federation_rule_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaFederationRule);
@@ -26195,10 +26226,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -26393,15 +26424,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaFederationRule = $client->beta->organization->federation->rules->archive(
-  'federation_rule_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'federation_rule_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaFederationRule);
@@ -26523,10 +26555,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -26537,10 +26569,11 @@ $betaFederationRuleWorkspace = $client
   ->rules
   ->workspaces
   ->add(
-  'federation_rule_id',
-  workspaceID: 'wrkspc_01AbCdEfGhJkLmNpQrStUvWx',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'federation_rule_id',
+    workspaceID: 'wrkspc_01AbCdEfGhJkLmNpQrStUvWx',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaFederationRuleWorkspace);
 ```
@@ -26625,10 +26658,10 @@ rules with `applies_to_all_workspaces` or a legacy single
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -26716,10 +26749,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -26853,14 +26886,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaOrganizationInvite = $client->beta->organization->invites->create(
-  email: 'user@example.com', role: 'user', rbacGroupIDs: ['string']
+  email: 'user@example.com',
+  role: 'user',
+  rbacGroupIDs: ['string'],
 );
 
 var_dump($betaOrganizationInvite);
@@ -26971,7 +27006,7 @@ List the organization's invites.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -27075,7 +27110,7 @@ Retrieve an invite by ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -27147,7 +27182,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -27263,10 +27298,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -27385,10 +27420,10 @@ archived service accounts.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -27496,15 +27531,16 @@ Retrieve a service account by its ID (`svac_...`).
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaServiceAccount = $client->beta->organization->serviceAccounts->retrieve(
-  'service_account_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'service_account_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaServiceAccount);
@@ -27620,10 +27656,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -27743,15 +27779,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaServiceAccount = $client->beta->organization->serviceAccounts->archive(
-  'service_account_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'service_account_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaServiceAccount);
@@ -27851,11 +27888,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\Workspaces\NoBillingWorkspaceRole;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -27865,11 +27902,12 @@ $betaServiceAccountWorkspaceMember = $client
   ->serviceAccounts
   ->workspaces
   ->add(
-  'service_account_id',
-  workspaceID: 'workspace_id',
-  workspaceRole: NoBillingWorkspaceRole::WORKSPACE_ADMIN,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'service_account_id',
+    workspaceID: 'workspace_id',
+    workspaceRole: NoBillingWorkspaceRole::WORKSPACE_ADMIN,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaServiceAccountWorkspaceMember);
 ```
@@ -27962,10 +28000,10 @@ page to recover.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28056,10 +28094,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28180,10 +28218,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28288,10 +28326,10 @@ List the organization's External Storage, newest first.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28394,15 +28432,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaExternalStorage = $client->beta->organization->externalStorage->retrieve(
-  'external_storage_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'external_storage_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaExternalStorage);
@@ -28500,10 +28539,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28596,10 +28635,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28608,8 +28647,10 @@ $betaDeletedExternalStorage = $client
   ->organization
   ->externalStorage
   ->delete(
-  'external_storage_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'external_storage_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaDeletedExternalStorage);
 ```
@@ -28714,15 +28755,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaExternalStorage = $client->beta->organization->externalStorage->activate(
-  'external_storage_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'external_storage_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaExternalStorage);
@@ -28802,10 +28844,10 @@ Your organization must have proved that it owns the project.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28816,7 +28858,8 @@ $betaGoogleManagedProjectDataControls = $client
   ->google
   ->projects
   ->dataControls
-  ->retrieve('123456789012', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->retrieve('123456789012', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaGoogleManagedProjectDataControls);
 ```
@@ -28963,10 +29006,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -28978,11 +29021,12 @@ $betaGoogleManagedProjectDataControls = $client
   ->projects
   ->dataControls
   ->update(
-  '123456789012',
-  cmek: ['type' => 'disabled'],
-  storage: ['type' => 'disabled'],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    '123456789012',
+    cmek: ['type' => 'disabled'],
+    storage: ['type' => 'disabled'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaGoogleManagedProjectDataControls);
 ```
@@ -29091,7 +29135,7 @@ List the organization's members.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -29177,7 +29221,7 @@ Retrieve a member of the organization by user ID.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -29264,14 +29308,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaOrganizationUser = $client->beta->organization->users->update(
-  'user_id', role: 'user'
+  'user_id',
+  role: 'user',
 );
 
 var_dump($betaOrganizationUser);
@@ -29343,7 +29388,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -29458,15 +29503,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaOrganizationUser = $client->beta->organization->users->signOut(
-  'user_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'user_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaOrganizationUser);
@@ -29617,10 +29663,10 @@ List Workspaces
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -29906,10 +29952,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -30069,15 +30115,16 @@ Get Workspace
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaWorkspace = $client->beta->organization->workspaces->retrieve(
-  'workspace_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'workspace_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaWorkspace);
@@ -30366,17 +30413,17 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaWorkspace = $client->beta->organization->workspaces->update(
   'workspace_id',
   dataResidency: [
-    'allowedInferenceGeos' => 'unrestricted', 'defaultInferenceGeo' => 'global'
+    'allowedInferenceGeos' => 'unrestricted', 'defaultInferenceGeo' => 'global',
   ],
   displayColor: '#6C5BB9',
   externalKeyID: 'ekey_01SDCCSbTxrXDpWc1phhtcfK',
@@ -30538,15 +30585,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaWorkspace = $client->beta->organization->workspaces->archive(
-  'workspace_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'workspace_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaWorkspace);
@@ -30667,7 +30715,7 @@ the remaining entries.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -30790,10 +30838,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Workspaces\RateLimits\BetaWorkspaceRateLimitType;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -30803,10 +30851,11 @@ $betaWorkspaceRateLimit = $client
   ->workspaces
   ->rateLimits
   ->update(
-  'rate_limit_id',
-  workspaceID: 'workspace_id',
-  limits: [['type' => BetaWorkspaceRateLimitType::FAST_ITPMCA, 'value' => 0]],
-);
+    'rate_limit_id',
+    workspaceID: 'workspace_id',
+    limits: [['type' => BetaWorkspaceRateLimitType::FAST_ITPMCA, 'value' => 0]],
+  )
+;
 
 var_dump($betaWorkspaceRateLimit);
 ```
@@ -30898,14 +30947,17 @@ List Workspace Members
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->workspaces->members->list(
-  'workspace_id', afterID: 'after_id', beforeID: 'before_id', limit: 1
+  'workspace_id',
+  afterID: 'after_id',
+  beforeID: 'before_id',
+  limit: 1,
 );
 
 var_dump($page);
@@ -30990,10 +31042,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Workspaces\NoBillingWorkspaceRole;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31062,7 +31114,7 @@ Get Workspace Member
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -31073,7 +31125,8 @@ $betaWorkspaceMember = $client
   ->organization
   ->workspaces
   ->members
-  ->retrieve('user_id', workspaceID: 'workspace_id');
+  ->retrieve('user_id', workspaceID: 'workspace_id')
+;
 
 var_dump($betaWorkspaceMember);
 ```
@@ -31150,10 +31203,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Workspaces\WorkspaceRole;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31226,14 +31279,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $member = $client->beta->organization->workspaces->members->remove(
-  'user_id', workspaceID: 'workspace_id'
+  'user_id',
+  workspaceID: 'workspace_id',
 );
 
 var_dump($member);
@@ -31319,10 +31373,10 @@ omitted from the results.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31430,11 +31484,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\Workspaces\NoBillingWorkspaceRole;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31444,11 +31498,12 @@ $betaServiceAccountWorkspaceMember = $client
   ->workspaces
   ->serviceAccounts
   ->add(
-  'workspace_id',
-  serviceAccountID: 'svac_01SDCCSbTxrXDpWc1phhtcfK',
-  workspaceRole: NoBillingWorkspaceRole::WORKSPACE_ADMIN,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'workspace_id',
+    serviceAccountID: 'svac_01SDCCSbTxrXDpWc1phhtcfK',
+    workspaceRole: NoBillingWorkspaceRole::WORKSPACE_ADMIN,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaServiceAccountWorkspaceMember);
 ```
@@ -31528,10 +31583,10 @@ account returns 404.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31541,10 +31596,11 @@ $betaServiceAccountWorkspaceMember = $client
   ->workspaces
   ->serviceAccounts
   ->retrieve(
-  'service_account_id',
-  workspaceID: 'workspace_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'service_account_id',
+    workspaceID: 'workspace_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaServiceAccountWorkspaceMember);
 ```
@@ -31636,11 +31692,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\Workspaces\NoBillingWorkspaceRole;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31650,11 +31706,12 @@ $betaServiceAccountWorkspaceMember = $client
   ->workspaces
   ->serviceAccounts
   ->update(
-  'service_account_id',
-  workspaceID: 'workspace_id',
-  workspaceRole: NoBillingWorkspaceRole::WORKSPACE_ADMIN,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'service_account_id',
+    workspaceID: 'workspace_id',
+    workspaceRole: NoBillingWorkspaceRole::WORKSPACE_ADMIN,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaServiceAccountWorkspaceMember);
 ```
@@ -31729,10 +31786,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31742,10 +31799,11 @@ $serviceAccount = $client
   ->workspaces
   ->serviceAccounts
   ->remove(
-  'service_account_id',
-  workspaceID: 'workspace_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'service_account_id',
+    workspaceID: 'workspace_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($serviceAccount);
 ```
@@ -31827,14 +31885,17 @@ the remaining entries.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->rateLimits->list(
-  groupType: 'batch', limit: 1, model: 'model', page: 'page'
+  groupType: 'batch',
+  limit: 1,
+  model: 'model',
+  page: 'page',
 );
 
 var_dump($page);
@@ -31908,10 +31969,10 @@ organization reads the state inherited from the parent's configuration.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -31919,7 +31980,8 @@ $betaComplianceSettings = $client
   ->beta
   ->organization
   ->complianceSettings
-  ->retrieve(betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->retrieve(betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaComplianceSettings);
 ```
@@ -32002,10 +32064,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -32014,8 +32076,10 @@ $betaComplianceSettings = $client
   ->organization
   ->complianceSettings
   ->update(
-  state: ['type' => 'enabled'], betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    state: ['type' => 'enabled'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaComplianceSettings);
 ```
@@ -32095,10 +32159,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -32239,10 +32303,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -32466,7 +32530,7 @@ Enterprise plan. Requires an API key with the `read:analytics` scope.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -32649,11 +32713,11 @@ the `read:analytics` scope.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\Organization\Analytics\AnalyticsUserGroupBy;
 use Anthropic\Beta\Organization\Analytics\AnalyticsOrder;
+use Anthropic\Beta\Organization\Analytics\AnalyticsUserGroupBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -32946,11 +33010,11 @@ plan. Requires an API key with the `read:analytics` scope.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\Organization\Analytics\AnalyticsProjectGroupBy;
 use Anthropic\Beta\Organization\Analytics\AnalyticsOrder;
+use Anthropic\Beta\Organization\Analytics\AnalyticsProjectGroupBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -33120,11 +33184,11 @@ scope.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\Organization\Analytics\AnalyticsSessionProjectGroupBy;
 use Anthropic\Beta\Organization\Analytics\AnalyticsOrder;
+use Anthropic\Beta\Organization\Analytics\AnalyticsSessionProjectGroupBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -33308,11 +33372,11 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Analytics\AnalyticsConnectorGroupBy;
 use Anthropic\Beta\Organization\Analytics\AnalyticsOrder;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -33396,15 +33460,30 @@ var_dump($page);
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude
-Code, sorted by plugin name. The `plugin_name` value `third-party` is
-an aggregate bucket, not a plugin: it collects plugin activity, from
-either surface, for which the reporting client did not provide a plugin
-name — so an organization's own plugins can contribute both to their own
-named rows and to this bucket. Use `group_by[]` to break usage out per
-member, per RBAC group, or per product surface (Cowork / Claude Code),
-and `filter[]` to scope results; the parameter descriptions list the
-supported dimensions. Requires an API key with the
+Returns plugin usage metrics for the organization across Claude Code,
+Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai
+chat), sorted by plugin name. The `plugin_name` value `third-party` is an
+aggregate bucket, not a plugin: it collects plugin activity, from any
+surface, for which the reporting client did not provide a plugin name — so
+an organization's own plugins can contribute both to their own named rows
+and to this bucket.
+
+The `plugin_name` value `anthropic-skills` is usually not a plugin that
+members installed. It collects use of skills that the Claude desktop app
+adds to some of the Cowork and Claude Code sessions it runs, such as
+Anthropic's built-in skills and skills enabled on a member's account.
+Skills used in chat or in cloud sessions almost never add to this row. So
+it can fall even when skill use does not, for example when work moves to
+chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no `/plugins` row.
+`third-party` does not collect it, because that row is for plugins whose
+name was not provided. Outside those desktop sessions, this can include
+skills enabled on a member's account. Use `/skills` to track skill use.
+
+Use `group_by[]` to break usage out per member, per RBAC group, or per
+product surface, and `filter[]` to scope results; the parameter
+descriptions list the supported dimensions. Requires an API key with the
 `read:analytics` scope. `starting_date` / `ending_date` select
 range-rollup mode like `/skills`.
 
@@ -33503,11 +33582,11 @@ range-rollup mode like `/skills`.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\Organization\Analytics\AnalyticsPluginGroupBy;
 use Anthropic\Beta\Organization\Analytics\AnalyticsOrder;
+use Anthropic\Beta\Organization\Analytics\AnalyticsPluginGroupBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -33696,11 +33775,11 @@ on a Claude Enterprise plan. Requires an API key with the
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
-use Anthropic\Beta\Organization\Analytics\AnalyticsSkillGroupBy;
 use Anthropic\Beta\Organization\Analytics\AnalyticsOrder;
+use Anthropic\Beta\Organization\Analytics\AnalyticsSkillGroupBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -33859,10 +33938,10 @@ can be broken out per product, per member, or per RBAC group via
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Analytics\AnalyticsArtifactGroupBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -34073,21 +34152,21 @@ returns a 400 error.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\Analytics\AnalyticsActorType;
 use Anthropic\Beta\Organization\Analytics\AnalyticsClaudeTagCategory;
 use Anthropic\Beta\Organization\Analytics\AnalyticsContextWindow;
 use Anthropic\Beta\Organization\Analytics\AnalyticsInferenceGeoFilter;
-use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostSortOrder;
-use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostProductFilter;
 use Anthropic\Beta\Organization\Analytics\AnalyticsServiceTier;
 use Anthropic\Beta\Organization\Analytics\AnalyticsSpeed;
 use Anthropic\Beta\Organization\Analytics\AnalyticsTimeBucketWidth;
+use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostProductFilter;
+use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostSortOrder;
 use Anthropic\Beta\Organization\Analytics\Usage\BetaAnalyticsUsageGroupBy;
 use Anthropic\Beta\Organization\Analytics\Usage\BetaAnalyticsUsageOrderBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -34360,21 +34439,21 @@ returns a 400 error.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\Analytics\AnalyticsActorType;
 use Anthropic\Beta\Organization\Analytics\AnalyticsClaudeTagCategory;
 use Anthropic\Beta\Organization\Analytics\AnalyticsContextWindow;
 use Anthropic\Beta\Organization\Analytics\AnalyticsInferenceGeoFilter;
-use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostSortOrder;
-use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostProductFilter;
 use Anthropic\Beta\Organization\Analytics\AnalyticsServiceTier;
 use Anthropic\Beta\Organization\Analytics\AnalyticsSpeed;
 use Anthropic\Beta\Organization\Analytics\AnalyticsTimeBucketWidth;
+use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostProductFilter;
+use Anthropic\Beta\Organization\Analytics\AnalyticsUsageCostSortOrder;
 use Anthropic\Beta\Organization\Analytics\Cost\BetaAnalyticsCostGroupBy;
 use Anthropic\Beta\Organization\Analytics\Cost\BetaAnalyticsCostOrderBy;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -34569,13 +34648,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Analytics\AnalyticsClaudeTagCategory;
 use Anthropic\Beta\Organization\Analytics\AnalyticsContextWindow;
 use Anthropic\Beta\Organization\Analytics\AnalyticsInferenceGeoFilter;
 use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -34827,13 +34906,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Analytics\AnalyticsClaudeTagCategory;
 use Anthropic\Beta\Organization\Analytics\AnalyticsContextWindow;
 use Anthropic\Beta\Organization\Analytics\AnalyticsInferenceGeoFilter;
 use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -35010,13 +35089,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Analytics\AnalyticsClaudeTagCategory;
 use Anthropic\Beta\Organization\Analytics\AnalyticsContextWindow;
 use Anthropic\Beta\Organization\Analytics\AnalyticsInferenceGeoFilter;
 use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -35259,13 +35338,13 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\Analytics\AnalyticsClaudeTagCategory;
 use Anthropic\Beta\Organization\Analytics\AnalyticsContextWindow;
 use Anthropic\Beta\Organization\Analytics\AnalyticsInferenceGeoFilter;
 use Anthropic\Beta\Organization\Analytics\AnalyticsProductFilter;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -35424,11 +35503,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\SpendLimits\SpendLimitPeriod;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -35528,7 +35607,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -35606,7 +35685,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -35720,10 +35799,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -35839,15 +35918,18 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\SpendLimits\SpendLimitPeriod;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->spendLimits->effective->list(
-  limit: 1, page: 'page', period: [SpendLimitPeriod::DAILY], userIDs: ['string']
+  limit: 1,
+  page: 'page',
+  period: [SpendLimitPeriod::DAILY],
+  userIDs: ['string'],
 );
 
 var_dump($page);
@@ -35949,10 +36031,10 @@ Requests whose requester is no longer a member are excluded.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\SpendLimits\IncreaseRequests\BetaSpendLimitIncreaseRequestStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -36070,7 +36152,7 @@ requester at the request's period.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -36081,7 +36163,8 @@ $betaSpendLimitIncreaseRequest = $client
   ->organization
   ->spendLimits
   ->increaseRequests
-  ->retrieve('spend_limit_increase_request_id');
+  ->retrieve('spend_limit_increase_request_id')
+;
 
 var_dump($betaSpendLimitIncreaseRequest);
 ```
@@ -36207,10 +36290,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\Organization\SpendLimits\SpendLimitPeriod;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -36347,7 +36430,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -36358,7 +36441,8 @@ $betaSpendLimitIncreaseRequest = $client
   ->organization
   ->spendLimits
   ->increaseRequests
-  ->deny('spend_limit_increase_request_id', suppressNotification: true);
+  ->deny('spend_limit_increase_request_id', suppressNotification: true)
+;
 
 var_dump($betaSpendLimitIncreaseRequest);
 ```
@@ -36477,7 +36561,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -36569,14 +36653,15 @@ The RBAC Groups API is available to Claude Enterprise organizations only.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->rbacGroups->list(
-  limit: 1, page: 'eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9'
+  limit: 1,
+  page: 'eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9',
 );
 
 var_dump($page);
@@ -36659,7 +36744,7 @@ The RBAC Groups API is available to Claude Enterprise organizations only.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -36755,14 +36840,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaRBACGroup = $client->beta->organization->rbacGroups->update(
-  'rbac_group_id', name: 'Engineering'
+  'rbac_group_id',
+  name: 'Engineering',
 );
 
 var_dump($betaRBACGroup);
@@ -36835,7 +36921,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -36918,14 +37004,16 @@ The RBAC Groups API is available to Claude Enterprise organizations only.
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->rbacGroups->members->list(
-  'rbac_group_id', limit: 1, page: 'eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9'
+  'rbac_group_id',
+  limit: 1,
+  page: 'eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9',
 );
 
 var_dump($page);
@@ -37016,14 +37104,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaRBACGroupMember = $client->beta->organization->rbacGroups->members->add(
-  'rbac_group_id', userID: 'user_01WxYzAbCdEfGhJkMnPqRsTu'
+  'rbac_group_id',
+  userID: 'user_01WxYzAbCdEfGhJkMnPqRsTu',
 );
 
 var_dump($betaRBACGroupMember);
@@ -37098,7 +37187,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -37109,7 +37198,8 @@ $betaDeletedRBACGroupMember = $client
   ->organization
   ->rbacGroups
   ->members
-  ->remove('user_id', rbacGroupID: 'rbac_group_id');
+  ->remove('user_id', rbacGroupID: 'rbac_group_id')
+;
 
 var_dump($betaDeletedRBACGroupMember);
 ```
@@ -37197,14 +37287,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->rbacRoles->list(
-  limit: 1, page: 'eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0'
+  limit: 1,
+  page: 'eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0',
 );
 
 var_dump($page);
@@ -37298,7 +37389,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
@@ -37414,14 +37505,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->rbacRoles->permissions->list(
-  'rbac_role_id', limit: 1, page: 'eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0'
+  'rbac_role_id',
+  limit: 1,
+  page: 'eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0',
 );
 
 var_dump($page);
@@ -37624,17 +37717,20 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 use Anthropic\Core\FileParam;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaPlugin = $client->beta->organization->plugins->create(
   files: [
-    FileParam::fromString('Example data', filename: uniqid('file-upload-', true)),
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
   ],
   marketplaceID: 'marketplace_id',
   releaseNotes: 'release_notes',
@@ -37801,10 +37897,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -38027,10 +38123,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -38243,10 +38339,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -38378,15 +38474,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaDeletedPlugin = $client->beta->organization->plugins->delete(
-  'plugin_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'plugin_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaDeletedPlugin);
@@ -38536,10 +38633,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 use Anthropic\Core\FileParam;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -38547,7 +38644,10 @@ $client = new Client(apiKey: 'my-anthropic-api-key');
 $betaPluginVersion = $client->beta->organization->plugins->versions->create(
   'plugin_id',
   files: [
-    FileParam::fromString('Example data', filename: uniqid('file-upload-', true)),
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
   ],
   releaseNotes: 'release_notes',
   betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
@@ -38687,10 +38787,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -38830,10 +38930,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -38953,10 +39053,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39052,10 +39152,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39174,10 +39274,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39187,11 +39287,12 @@ $betaPluginInstallationSetting = $client
   ->plugins
   ->installationSettings
   ->set(
-  'target',
-  pluginID: 'plugin_id',
-  installationPreference: 'required',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'target',
+    pluginID: 'plugin_id',
+    installationPreference: 'required',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaPluginInstallationSetting);
 ```
@@ -39282,10 +39383,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39295,10 +39396,11 @@ $betaDeletedPluginInstallationSetting = $client
   ->plugins
   ->installationSettings
   ->remove(
-  'target',
-  pluginID: 'plugin_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'target',
+    pluginID: 'plugin_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaDeletedPluginInstallationSetting);
 ```
@@ -39390,10 +39492,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39526,10 +39628,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39644,10 +39746,10 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39656,10 +39758,11 @@ $betaPluginMarketplace = $client
   ->organization
   ->pluginMarketplaces
   ->retrieve(
-  'marketplace_id',
-  organizationID: 'organization_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'marketplace_id',
+    organizationID: 'organization_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaPluginMarketplace);
 ```
@@ -39771,10 +39874,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39783,10 +39886,11 @@ $betaPluginMarketplace = $client
   ->organization
   ->pluginMarketplaces
   ->update(
-  'marketplace_id',
-  defaultInstallationPreference: 'available',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'marketplace_id',
+    defaultInstallationPreference: 'available',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaPluginMarketplace);
 ```
@@ -39904,10 +40008,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -39916,10 +40020,11 @@ $betaPluginMarketplaceValidationReport = $client
   ->organization
   ->pluginMarketplaces
   ->validateRepository(
-  repositoryURL: 'https://github.com/example-org/example-marketplace',
-  ref: 'main',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    repositoryURL: 'https://github.com/example-org/example-marketplace',
+    ref: 'main',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaPluginMarketplaceValidationReport);
 ```
@@ -40050,10 +40155,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 use Anthropic\Core\FileParam;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -40063,9 +40168,13 @@ $betaPluginMarketplaceValidationReport = $client
   ->organization
   ->pluginMarketplaces
   ->validateArchive(
-  archive: FileParam::fromString('Example data', filename: uniqid('file-upload-', true)),
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    archive: FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaPluginMarketplaceValidationReport);
 ```
@@ -40240,10 +40349,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -40400,10 +40509,10 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -40540,10 +40649,10 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -40693,11 +40802,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\ConnectorRequests\ConnectorRequestStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -40833,10 +40942,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -40845,10 +40954,11 @@ $betaConnectorRequest = $client
   ->organization
   ->connectorRequests
   ->retrieve(
-  'directory_connector_id',
-  organizationID: 'organization_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'directory_connector_id',
+    organizationID: 'organization_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaConnectorRequest);
 ```
@@ -41027,15 +41137,16 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $betaConnectorRequest = $client->beta->organization->connectorRequests->approve(
-  'directory_connector_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  'directory_connector_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($betaConnectorRequest);
@@ -41179,10 +41290,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -41330,11 +41441,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\ConnectorRequests\ConnectorRequestStatus;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -41446,10 +41557,10 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -41534,10 +41645,10 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -41546,10 +41657,11 @@ $betaConnectorRequestBlock = $client
   ->organization
   ->connectorRequestBlocks
   ->retrieve(
-  'directory_connector_id',
-  organizationID: 'organization_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'directory_connector_id',
+    organizationID: 'organization_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaConnectorRequestBlock);
 ```
@@ -41643,10 +41755,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -41655,8 +41767,10 @@ $betaConnectorRequestBlock = $client
   ->organization
   ->connectorRequestBlocks
   ->set(
-  'directory_connector_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'directory_connector_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaConnectorRequestBlock);
 ```
@@ -41730,10 +41844,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -41742,8 +41856,10 @@ $betaDeletedConnectorRequestBlock = $client
   ->organization
   ->connectorRequestBlocks
   ->delete(
-  'directory_connector_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'directory_connector_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaDeletedConnectorRequestBlock);
 ```
@@ -41862,11 +41978,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\TelemetryDestinations\TelemetryDestinationContentMode;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -41875,18 +41991,19 @@ $betaTelemetryDestination = $client
   ->organization
   ->telemetryDestinations
   ->create(
-  endpointURL: 'https://gateway.example.com',
-  workspaces: ['type' => 'all'],
-  displayName: 'display_name',
-  headers: ['foo' => 'string'],
-  traces: [
-    'contentMode' => TelemetryDestinationContentMode::METADATA_ONLY,
-    'enabled' => true,
-    'endpointURL' => 'endpoint_url',
-    'maxContentBytes' => 0,
-  ],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    endpointURL: 'https://gateway.example.com',
+    workspaces: ['type' => 'all'],
+    displayName: 'display_name',
+    headers: ['foo' => 'string'],
+    traces: [
+      'contentMode' => TelemetryDestinationContentMode::METADATA_ONLY,
+      'enabled' => true,
+      'endpointURL' => 'endpoint_url',
+      'maxContentBytes' => 0,
+    ],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaTelemetryDestination);
 ```
@@ -42009,10 +42126,10 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42139,10 +42256,10 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42150,7 +42267,8 @@ $betaTelemetryDestination = $client
   ->beta
   ->organization
   ->telemetryDestinations
-  ->retrieve('destination_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->retrieve('destination_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaTelemetryDestination);
 ```
@@ -42303,11 +42421,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Organization\TelemetryDestinations\TelemetryDestinationContentMode;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42316,20 +42434,21 @@ $betaTelemetryDestination = $client
   ->organization
   ->telemetryDestinations
   ->update(
-  'destination_id',
-  displayName: 'display_name',
-  endpointURL: 'endpoint_url',
-  headers: ['foo' => 'string'],
-  state: ['type' => 'enabled'],
-  traces: [
-    'contentMode' => TelemetryDestinationContentMode::METADATA_ONLY,
-    'enabled' => true,
-    'endpointURL' => 'endpoint_url',
-    'maxContentBytes' => 0,
-  ],
-  workspaces: ['type' => 'all'],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'destination_id',
+    displayName: 'display_name',
+    endpointURL: 'endpoint_url',
+    headers: ['foo' => 'string'],
+    state: ['type' => 'enabled'],
+    traces: [
+      'contentMode' => TelemetryDestinationContentMode::METADATA_ONLY,
+      'enabled' => true,
+      'endpointURL' => 'endpoint_url',
+      'maxContentBytes' => 0,
+    ],
+    workspaces: ['type' => 'all'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaTelemetryDestination);
 ```
@@ -42404,10 +42523,10 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42415,7 +42534,8 @@ $betaDeletedTelemetryDestination = $client
   ->beta
   ->organization
   ->telemetryDestinations
-  ->delete('destination_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->delete('destination_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaDeletedTelemetryDestination);
 ```
@@ -42462,10 +42582,10 @@ Send one test span, named `anthropic.test`, to the destination with its register
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42473,7 +42593,8 @@ $betaTelemetryDestinationTestResponse = $client
   ->beta
   ->organization
   ->telemetryDestinations
-  ->test('destination_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->test('destination_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaTelemetryDestinationTestResponse);
 ```
@@ -42544,10 +42665,10 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42628,10 +42749,10 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42641,10 +42762,11 @@ $betaTelemetryDestinationWorkspace = $client
   ->telemetryDestinations
   ->workspaces
   ->add(
-  'workspace_id',
-  destinationID: 'destination_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'workspace_id',
+    destinationID: 'destination_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaTelemetryDestinationWorkspace);
 ```
@@ -42707,10 +42829,10 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42720,10 +42842,11 @@ $betaDeletedTelemetryDestinationWorkspace = $client
   ->telemetryDestinations
   ->workspaces
   ->remove(
-  'workspace_id',
-  destinationID: 'destination_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'workspace_id',
+    destinationID: 'destination_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaDeletedTelemetryDestinationWorkspace);
 ```
@@ -42827,10 +42950,10 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -42839,15 +42962,16 @@ $betaNewOrganizationWebhookEndpoint = $client
   ->organization
   ->webhooks
   ->create(
-  enabledEvents: [
-    'user_profile.enforcement_action_opened',
-    'user_profile.enforcement_action_resolved',
-  ],
-  url: 'https://example.com/anthropic-webhooks',
-  description: 'description',
-  name: 'Enforcement actions',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    enabledEvents: [
+      'user_profile.enforcement_action_opened',
+      'user_profile.enforcement_action_resolved',
+    ],
+    url: 'https://example.com/anthropic-webhooks',
+    description: 'description',
+    name: 'Enforcement actions',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaNewOrganizationWebhookEndpoint);
 ```
@@ -42953,10 +43077,10 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43061,10 +43185,10 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43073,8 +43197,10 @@ $betaOrganizationWebhookEndpoint = $client
   ->organization
   ->webhooks
   ->retrieve(
-  'webhook_endpoint_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'webhook_endpoint_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaOrganizationWebhookEndpoint);
 ```
@@ -43182,10 +43308,10 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43194,14 +43320,15 @@ $betaOrganizationWebhookEndpoint = $client
   ->organization
   ->webhooks
   ->update(
-  'webhook_endpoint_id',
-  description: 'description',
-  enabledEvents: ['external_key.failed'],
-  name: 'name',
-  state: 'disabled',
-  url: 'x',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'webhook_endpoint_id',
+    description: 'description',
+    enabledEvents: ['external_key.failed'],
+    name: 'name',
+    state: 'disabled',
+    url: 'x',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaOrganizationWebhookEndpoint);
 ```
@@ -43269,10 +43396,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43281,8 +43408,10 @@ $betaDeletedOrganizationWebhookEndpoint = $client
   ->organization
   ->webhooks
   ->delete(
-  'webhook_endpoint_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'webhook_endpoint_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaDeletedOrganizationWebhookEndpoint);
 ```
@@ -43338,10 +43467,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43350,8 +43479,10 @@ $betaOrganizationWebhookEndpointSigningSecret = $client
   ->organization
   ->webhooks
   ->regenerateSigningSecret(
-  'webhook_endpoint_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    'webhook_endpoint_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaOrganizationWebhookEndpointSigningSecret);
 ```
@@ -43413,10 +43544,10 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43426,7 +43557,8 @@ $betaClaudeCodeManagedSettingsConfiguration = $client
   ->claudeCode
   ->managedSettings
   ->configuration
-  ->retrieve(betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->retrieve(betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaClaudeCodeManagedSettingsConfiguration);
 ```
@@ -43538,10 +43670,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43552,11 +43684,12 @@ $betaClaudeCodeManagedSettingsConfiguration = $client
   ->managedSettings
   ->configuration
   ->update(
-  mode: ['type' => 'organization'],
-  rbacGroupOrder: ['string'],
-  rbacGroupOrderVersion: 'rbac_group_order_version',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    mode: ['type' => 'organization'],
+    rbacGroupOrder: ['string'],
+    rbacGroupOrderVersion: 'rbac_group_order_version',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeCodeManagedSettingsConfiguration);
 ```
@@ -43638,10 +43771,10 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43652,8 +43785,11 @@ $page = $client
   ->managedSettings
   ->rbacGroups
   ->list(
-  limit: 1, page: 'page', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    limit: 1,
+    page: 'page',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($page);
 ```
@@ -43748,10 +43884,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43761,7 +43897,8 @@ $betaClaudeCodeRBACGroupManagedSettings = $client
   ->claudeCode
   ->managedSettings
   ->rbacGroups
-  ->retrieve('rbac_group_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->retrieve('rbac_group_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaClaudeCodeRBACGroupManagedSettings);
 ```
@@ -43884,10 +44021,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43898,10 +44035,11 @@ $betaClaudeCodeRBACGroupManagedSettings = $client
   ->managedSettings
   ->rbacGroups
   ->set(
-  'rbac_group_id',
-  settings: ['foo' => 'bar'],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'rbac_group_id',
+    settings: ['foo' => 'bar'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeCodeRBACGroupManagedSettings);
 ```
@@ -43986,10 +44124,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -43999,7 +44137,8 @@ $betaDeletedClaudeCodeRBACGroupManagedSettings = $client
   ->claudeCode
   ->managedSettings
   ->rbacGroups
-  ->delete('rbac_group_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->delete('rbac_group_id', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaDeletedClaudeCodeRBACGroupManagedSettings);
 ```
@@ -44066,10 +44205,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -44079,7 +44218,8 @@ $betaClaudeCodeRBACGroupDefaultManagedSettings = $client
   ->claudeCode
   ->managedSettings
   ->rbacGroupDefault
-  ->retrieve(betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]);
+  ->retrieve(betas: [AnthropicBeta::COMPUTER_USE_2024_10_22])
+;
 
 var_dump($betaClaudeCodeRBACGroupDefaultManagedSettings);
 ```
@@ -44169,10 +44309,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -44183,8 +44323,10 @@ $betaClaudeCodeRBACGroupDefaultManagedSettings = $client
   ->managedSettings
   ->rbacGroupDefault
   ->update(
-  settings: ['foo' => 'bar'], betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
-);
+    settings: ['foo' => 'bar'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeCodeRBACGroupDefaultManagedSettings);
 ```
@@ -44296,10 +44438,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -44309,17 +44451,18 @@ $betaClaudeTagSlackChannel = $client
   ->claudeTag
   ->slackChannels
   ->create(
-  slack: ['channelID' => 'C0456EFGH', 'workspaceID' => 'T0123ABCD'],
-  settings: [
-    'enabled' => true,
-    'environmentID' => 'x',
-    'guestPolicy' => ['type' => 'allow'],
-    'instructions' => 'Keep replies short.',
-    'model' => 'x',
-    'replyMode' => ['type' => 'automatic'],
-  ],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    slack: ['channelID' => 'C0456EFGH', 'workspaceID' => 'T0123ABCD'],
+    settings: [
+      'enabled' => true,
+      'environmentID' => 'x',
+      'guestPolicy' => ['type' => 'allow'],
+      'instructions' => 'Keep replies short.',
+      'model' => 'x',
+      'replyMode' => ['type' => 'automatic'],
+    ],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagSlackChannel);
 ```
@@ -44468,10 +44611,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -44624,10 +44767,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -44637,10 +44780,11 @@ $betaClaudeTagSlackChannel = $client
   ->claudeTag
   ->slackChannels
   ->retrieve(
-  'slch_01SvpyRQK3nN6eH9uhRA7n1q',
-  includeInherited: true,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'slch_01SvpyRQK3nN6eH9uhRA7n1q',
+    includeInherited: true,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagSlackChannel);
 ```
@@ -44789,10 +44933,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -44802,17 +44946,18 @@ $betaClaudeTagSlackChannel = $client
   ->claudeTag
   ->slackChannels
   ->update(
-  'slch_01SvpyRQK3nN6eH9uhRA7n1q',
-  settings: [
-    'enabled' => true,
-    'environmentID' => 'x',
-    'guestPolicy' => ['type' => 'allow'],
-    'instructions' => 'instructions',
-    'model' => 'x',
-    'replyMode' => ['type' => 'automatic'],
-  ],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'slch_01SvpyRQK3nN6eH9uhRA7n1q',
+    settings: [
+      'enabled' => true,
+      'environmentID' => 'x',
+      'guestPolicy' => ['type' => 'allow'],
+      'instructions' => 'instructions',
+      'model' => 'x',
+      'replyMode' => ['type' => 'automatic'],
+    ],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagSlackChannel);
 ```
@@ -44929,10 +45074,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -44942,9 +45087,10 @@ $betaClaudeTagDeletedSlackChannel = $client
   ->claudeTag
   ->slackChannels
   ->delete(
-  'slch_01SvpyRQK3nN6eH9uhRA7n1q',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'slch_01SvpyRQK3nN6eH9uhRA7n1q',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagDeletedSlackChannel);
 ```
@@ -45045,10 +45191,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -45199,10 +45345,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -45212,10 +45358,11 @@ $betaClaudeTagSlackWorkspace = $client
   ->claudeTag
   ->slackWorkspaces
   ->retrieve(
-  'slws_01Hq8TzW5mKc2YbX7vNd4RfJ',
-  includeInherited: true,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'slws_01Hq8TzW5mKc2YbX7vNd4RfJ',
+    includeInherited: true,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagSlackWorkspace);
 ```
@@ -45363,10 +45510,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -45376,17 +45523,18 @@ $betaClaudeTagSlackWorkspace = $client
   ->claudeTag
   ->slackWorkspaces
   ->update(
-  'slws_01Hq8TzW5mKc2YbX7vNd4RfJ',
-  settings: [
-    'enabled' => true,
-    'environmentID' => 'x',
-    'guestPolicy' => ['type' => 'allow'],
-    'instructions' => 'Keep replies short.',
-    'model' => 'x',
-    'replyMode' => ['type' => 'automatic'],
-  ],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'slws_01Hq8TzW5mKc2YbX7vNd4RfJ',
+    settings: [
+      'enabled' => true,
+      'environmentID' => 'x',
+      'guestPolicy' => ['type' => 'allow'],
+      'instructions' => 'Keep replies short.',
+      'model' => 'x',
+      'replyMode' => ['type' => 'automatic'],
+    ],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagSlackWorkspace);
 ```
@@ -45524,15 +45672,17 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
 $page = $client->beta->organization->claudeTag->bundles->list(
-  limit: 0, page: 'page', betas: [AnthropicBeta::COMPUTER_USE_2024_10_22]
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
 );
 
 var_dump($page);
@@ -45630,10 +45780,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -45643,9 +45793,10 @@ $betaClaudeTagBundle = $client
   ->claudeTag
   ->bundles
   ->retrieve(
-  'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagBundle);
 ```
@@ -45753,10 +45904,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -45842,10 +45993,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -45856,9 +46007,10 @@ $betaClaudeTagBundlePlugins = $client
   ->bundles
   ->plugins
   ->retrieve(
-  'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagBundlePlugins);
 ```
@@ -45968,10 +46120,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -45982,10 +46134,11 @@ $betaClaudeTagBundlePlugins = $client
   ->bundles
   ->plugins
   ->update(
-  'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  pluginIDs: ['plugin_01JyHfbRkZvD1gW7oTqXc3Ne'],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    pluginIDs: ['plugin_01JyHfbRkZvD1gW7oTqXc3Ne'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagBundlePlugins);
 ```
@@ -46061,10 +46214,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -46075,9 +46228,10 @@ $betaClaudeTagBundleRepositories = $client
   ->bundles
   ->repositories
   ->retrieve(
-  'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagBundleRepositories);
 ```
@@ -46196,10 +46350,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -46210,10 +46364,11 @@ $betaClaudeTagBundleRepositories = $client
   ->bundles
   ->repositories
   ->update(
-  'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  repositories: ['acme/api', 'acme-labs/*'],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    repositories: ['acme/api', 'acme-labs/*'],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagBundleRepositories);
 ```
@@ -46320,10 +46475,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -46434,10 +46589,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -46448,13 +46603,14 @@ $betaClaudeTagBundleTarget = $client
   ->bundles
   ->targets
   ->create(
-  'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  target: [
-    'slackChannelID' => 'slch_01SvpyRQK3nN6eH9uhRA7n1q',
-    'type' => 'slack_channel',
-  ],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    target: [
+      'slackChannelID' => 'slch_01SvpyRQK3nN6eH9uhRA7n1q',
+      'type' => 'slack_channel',
+    ],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagBundleTarget);
 ```
@@ -46553,10 +46709,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -46567,10 +46723,11 @@ $betaClaudeTagBundleTarget = $client
   ->bundles
   ->targets
   ->retrieve(
-  'btgt_01SvpyRQK3nN6eH9uhRA7n1qHq8TzW5mKc2YbX7vNd4RfJ',
-  bundleID: 'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'btgt_01SvpyRQK3nN6eH9uhRA7n1qHq8TzW5mKc2YbX7vNd4RfJ',
+    bundleID: 'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagBundleTarget);
 ```
@@ -46643,10 +46800,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -46657,10 +46814,11 @@ $betaClaudeTagDeletedBundleTarget = $client
   ->bundles
   ->targets
   ->delete(
-  'btgt_01SvpyRQK3nN6eH9uhRA7n1qHq8TzW5mKc2YbX7vNd4RfJ',
-  bundleID: 'capp_011CZkZjLP1cWxj5EtMmdgbq',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'btgt_01SvpyRQK3nN6eH9uhRA7n1qHq8TzW5mKc2YbX7vNd4RfJ',
+    bundleID: 'capp_011CZkZjLP1cWxj5EtMmdgbq',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaClaudeTagDeletedBundleTarget);
 ```
@@ -46811,7 +46969,7 @@ Create Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -46853,7 +47011,7 @@ $betaManagedAgentsBedrockAgent = $client->beta->agents->create(
         ],
       ],
       'defaultConfig' => [
-        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
       ],
     ],
   ],
@@ -47014,7 +47172,7 @@ List Agents
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -47158,7 +47316,7 @@ Get Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -47386,7 +47544,7 @@ Update Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -47425,7 +47583,7 @@ $betaManagedAgentsBedrockAgent = $client->beta->agents->update(
         ],
       ],
       'defaultConfig' => [
-        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
       ],
     ],
   ],
@@ -47607,7 +47765,7 @@ Archive Agent
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -47768,7 +47926,7 @@ List Agent Versions
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -47954,10 +48112,10 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Beta\BetaCurrency;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\BetaCurrency;
 
 use Anthropic\Bedrock;
 
@@ -48227,7 +48385,7 @@ List Sessions
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -48393,7 +48551,7 @@ Get Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -48630,10 +48788,10 @@ Update Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Beta\BetaCurrency;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\BetaCurrency;
 
 use Anthropic\Bedrock;
 
@@ -48661,7 +48819,7 @@ $betaManagedAgentsBedrockSession = $client->beta->sessions->update(
           ],
         ],
         'defaultConfig' => [
-          'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow']
+          'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
         ],
       ],
     ],
@@ -48813,7 +48971,7 @@ Delete Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -48939,7 +49097,7 @@ Archive Session
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -49950,7 +50108,7 @@ List Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Bedrock\Sessions\Events\BetaManagedAgentsBedrockSessionEventType;
@@ -50036,7 +50194,7 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -50049,15 +50207,16 @@ $betaManagedAgentsSendBedrockSessionEvents = $client
   ->sessions
   ->events
   ->send(
-  'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  events: [
-    [
-      'content' => [['text' => 'Summarize claim 2291.', 'type' => 'text']],
-      'type' => 'user.message',
+    'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    events: [
+      [
+        'content' => [['text' => 'Summarize claim 2291.', 'type' => 'text']],
+        'type' => 'user.message',
+      ],
     ],
-  ],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaManagedAgentsSendBedrockSessionEvents);
 ```
@@ -50968,7 +51127,7 @@ Stream Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Bedrock\Sessions\ManagedAgentsBedrockDeltaType;
@@ -50982,10 +51141,11 @@ $betaManagedAgentsStreamBedrockSessionEvents = $client
   ->sessions
   ->events
   ->streamStream(
-  'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  eventDeltas: [ManagedAgentsBedrockDeltaType::AGENT_MESSAGE],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    eventDeltas: [ManagedAgentsBedrockDeltaType::AGENT_MESSAGE],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaManagedAgentsStreamBedrockSessionEvents);
 ```
@@ -51090,7 +51250,7 @@ List Session Threads
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -51254,7 +51414,7 @@ Get Session Thread
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -51267,10 +51427,11 @@ $betaManagedAgentsBedrockSessionThread = $client
   ->sessions
   ->threads
   ->retrieve(
-  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
-  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaManagedAgentsBedrockSessionThread);
 ```
@@ -51416,7 +51577,7 @@ Archive Session Thread
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -51429,10 +51590,11 @@ $betaManagedAgentsBedrockSessionThread = $client
   ->sessions
   ->threads
   ->archive(
-  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
-  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaManagedAgentsBedrockSessionThread);
 ```
@@ -52376,7 +52538,7 @@ List Session Thread Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -53306,7 +53468,7 @@ Stream Session Thread Events
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Bedrock\Sessions\ManagedAgentsBedrockDeltaType;
@@ -53321,11 +53483,12 @@ $betaManagedAgentsStreamBedrockSessionThreadEvents = $client
   ->threads
   ->events
   ->streamStream(
-  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
-  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
-  eventDeltas: [ManagedAgentsBedrockDeltaType::AGENT_MESSAGE],
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    eventDeltas: [ManagedAgentsBedrockDeltaType::AGENT_MESSAGE],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaManagedAgentsStreamBedrockSessionThreadEvents);
 ```
@@ -53436,7 +53599,7 @@ Create a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -53556,7 +53719,7 @@ List Memory Stores
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -53666,7 +53829,7 @@ Retrieve a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -53791,7 +53954,7 @@ Update a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -53867,7 +54030,7 @@ Delete a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -53961,7 +54124,7 @@ Archive a Memory Store
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -54096,7 +54259,7 @@ Create a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
@@ -54246,7 +54409,7 @@ List Memories
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
@@ -54375,7 +54538,7 @@ Retrieve a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
@@ -54512,7 +54675,7 @@ Update a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
@@ -54595,7 +54758,7 @@ Delete a Memory
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -54747,7 +54910,7 @@ List Memory Versions
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
@@ -54893,7 +55056,7 @@ Retrieve a Memory Version
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
@@ -54907,11 +55070,12 @@ $betaManagedAgentsBedrockMemoryVersion = $client
   ->memoryStores
   ->memoryVersions
   ->retrieve(
-  'memver_011CZkZBJq5dWxk9fVLNcPht',
-  memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
-  view: ManagedAgentsMemoryView::BASIC,
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'memver_011CZkZBJq5dWxk9fVLNcPht',
+    memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+    view: ManagedAgentsMemoryView::BASIC,
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaManagedAgentsBedrockMemoryVersion);
 ```
@@ -55022,7 +55186,7 @@ Redact a Memory Version
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
 use Anthropic\Beta\AnthropicBeta;
 
@@ -55035,10 +55199,11 @@ $betaManagedAgentsBedrockMemoryVersion = $client
   ->memoryStores
   ->memoryVersions
   ->redact(
-  'memver_011CZkZBJq5dWxk9fVLNcPht',
-  memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-);
+    'memver_011CZkZBJq5dWxk9fVLNcPht',
+    memoryStoreID: 'memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  )
+;
 
 var_dump($betaManagedAgentsBedrockMemoryVersion);
 ```

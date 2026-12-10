@@ -31,15 +31,15 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 | Feature | What people see |
 | ----- | ----- |
 | Claude Code on the web | Off. Members can’t start new sessions, even if an owner turns the product on. |
-| Claude Code Desktop | Off by default. An owner can turn Claude Code Desktop on for local sessions under [claude.ai > Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code). |
+| Claude Code Desktop | Off by default. An owner can turn Claude Code Desktop on for local sessions on the [Claude Code](https://claude.ai/admin-settings/claude-code) page under **Organization settings** in claude.ai. |
 | [Code Review](https://code.claude.com/docs/en/code-review) | Off. Code Review doesn’t run on pull requests. |
 | Artifact publishing and sharing | Changed. Artifacts can be shared within your organization, but not publicly. |
 | Analytics: skills and connectors | Changed. Admin analytics for skills and connectors don’t include usage in chat, including chat in the unified Claude experience. They also hide the names of custom connectors and replace the names of custom skills and custom plugins with a placeholder. These changes apply in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api). |
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
 | [Skill and plugin security scanning](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise#skill-content-scanning) | Off. You can’t turn the setting on, and skills and plugins are installed without a scan. |
 | [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
-| Computer access | Off. You can’t turn the setting on. It lets Claude use a member’s computer in cloud runs of scheduled tasks and in chats on the web or in the mobile apps. The setting doesn’t govern chats in Claude Desktop on that computer. Claude in Chrome lets Claude use a member’s browser and has its own setting under [claude.ai > Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension). |
-| Claude in Slack (beta) | Off. Claude declines requests, even if an admin turns the product on. |
+| Computer access | Off. You can’t turn the setting on. It lets Claude use a member’s computer in cloud runs of scheduled tasks and in chats on the web or in the mobile apps. The setting doesn’t govern chats in Claude Desktop on that computer. Claude in Chrome lets Claude use a member’s browser. You reach its setting from the [Claude in Chrome](https://claude.ai/admin-settings/browser-extension) item under **Organization settings** in claude.ai. |
+| Claude in Slack | Off. Claude declines requests, even if an admin turns the product on. |
 | Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
 | Claude Security (beta) | Off, regardless of your organization’s settings. |
 | Standalone Claude Design app (being deprecated) | Not supported. See [Encrypted with Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key). |

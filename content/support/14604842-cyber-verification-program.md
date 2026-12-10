@@ -107,6 +107,8 @@ Ensure your organization can attest it has the following security controls in pl
 
 **Important:** Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)** now.
 
+**Action required**: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We'll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
+
 You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
 
 **Red Team Access**
@@ -280,6 +282,8 @@ We may review, narrow, or withdraw program access at any time in our sole discre
 | Third-party platforms                                                          | Open the Cyber Verification Program page in the Verification Portal. Under **[Access on linked accounts](https://portal.anthropic.com/linked-accounts)**, turn on your tier for that platform.                                                                                                                                                                                                                                                          |
 
 #### Claude Console
+
+**Action required**: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We'll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
 
 To turn on access to CVP in Claude Console:
 

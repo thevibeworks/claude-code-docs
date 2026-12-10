@@ -8,7 +8,7 @@
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.com/docs/claude-science/migration-faq.md) about how to add your Claude Science app work to Claude.
+> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 The Claude Science desktop app runs on a remote Linux server (a cloud VM or a lab machine) the same way it runs on a workstation: the application and your data stay on the server, and you use the web app from your computer's browser through an SSH tunnel.
 
@@ -125,6 +125,6 @@ Sign in with your Claude account. If the sign-in redirect can't find its way bac
 | A message mentioning `port 8000 is in use by another app — using port 8001 instead` | Claude Science started on the port it names. `claude-science url` prints both ports. Forward each one with that number on both sides. Or stop Claude Science and start it again with `--port`. |
 | A message mentioning `daemon already running on port 8000` | Claude Science is already running. Run `claude-science url` for a fresh sign-in link, or `claude-science stop` to stop it. |
 | The sign-in link shows an expired-link page | Links are single-use and valid for about three minutes. Run `claude-science url` on the server and open the fresh link; restarting with `claude-science stop` then `claude-science serve --no-browser` also prints one. |
-| Sign-in stops at claude.ai | The redirect couldn't return through the tunnel (choose **Paste code instead**), your account can't use the Claude Science desktop app (see [Requirements](https://claude.com/docs/claude-science/overview.md#requirements)), or your Team or Enterprise organization hasn't [enabled Claude Science](https://claude.com/docs/claude-science/enable-claude-science.md) yet. |
+| Sign-in stops at claude.ai | [Access to the app has ended](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends) for your plan, the redirect couldn't return through the tunnel (choose **Paste code instead**), your account can't use the Claude Science desktop app (see [Requirements](https://claude.com/docs/claude-science/overview.md#requirements)), or your Team or Enterprise organization hasn't [enabled Claude Science](https://claude.com/docs/claude-science/enable-claude-science.md) yet. |
 | Interactive HTML previews render as static snapshots after a short delay (charts don't respond) | The tunnel isn't forwarding the preview port. Add the second `-L` forward for the preview port that `claude-science url` prints (8001 by default), with that number on both sides. |
 | The browser can't reach `localhost:8000` | The tunnel isn't up; rerun the `ssh -L` command. If the tunnel is up, confirm Claude Science is running on the server with `claude-science status`. |

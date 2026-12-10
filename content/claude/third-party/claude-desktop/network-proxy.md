@@ -27,6 +27,7 @@ On macOS and Windows, Cowork's sandboxed shell also follows the OS proxy setting
 A few limits apply to the agent regardless of how the proxy is chosen:
 
 * Only `http://` and `https://` proxies are handed to the agent. If the OS or PAC answer is a SOCKS proxy, the app skips it, and the agent connects directly or through the last `http://` or `https://` proxy named for the inference endpoint since Claude Desktop started.
+* A local Code session can run with no proxy. If a PAC script answers with one proxy and `DIRECT` for both the inference endpoint and an ordinary website, that proxy accepts no connection, and the inference endpoint accepts a direct one, the session connects directly to every host. That includes hosts that the script sends only through the proxy. To keep Code sessions behind the proxy, leave `DIRECT` out of the script's answer for the inference endpoint.
 * There is no interactive proxy sign-in. If your proxy requires a username and password, neither the app, the agent, nor the built-in GitHub connector's server can prompt for them and requests fail. The connector's server gets the proxy's address and no credential, so a proxy that signs devices in with NTLM or Kerberos refuses it too. On the device, run a local forwarding proxy that authenticates to your proxy (for example, Cntlm or Px), and point the OS proxy settings or the `egressProxyUrl` key at that local proxy.
 * If your proxy intercepts TLS, see [TLS-intercepting proxies](#tls-intercepting-proxies) below.
 
@@ -70,7 +71,7 @@ In a macOS configuration profile the same key is a `<key>egressProxyUrl</key><st
 
 Plan for these behaviors:
 
-* If the pinned proxy is unreachable, requests fail. The app does not fall back to a direct connection.
+* If the proxy in `egressProxyUrl` is unreachable, requests fail. The app does not fall back to a direct connection.
 * If a pinned PAC script cannot be downloaded, the app connects directly and the agent gets no proxy. Cowork's sandboxed shell gets its own copy of the script through a separate download when the sandbox starts. If that download fails or returns something other than a PAC script, such as a sign-in page, the shell connects directly. The download isn't tried again until the sandbox next starts, so quit and reopen Claude Desktop on the affected device once the script is reachable. Combine the key with network-layer egress rules if a silent fallback to direct is not acceptable (see the warning below).
 * Inside Cowork's sandboxed shell, a pinned PAC script's `myIpAddress()` returns the sandbox's internal address rather than the device's, so a script that chooses a proxy by client subnet can give the shell a different answer than it gives the device.
 
@@ -104,7 +105,7 @@ Plan for these behaviors:
 
 ## Traffic that bypasses the app proxy
 
-Some traffic doesn't follow the pinned key or the proxy the app resolved, or follows them only in some cases. Update downloads, the Cowork virtual machine's own update checks, SSH remote Code sessions, brokered Microsoft Entra sign-in, pages in the system browser, and the inference, bootstrap, and MCP helper scripts don't follow them at all. [What is and is not routed](#what-is-and-is-not-routed) says what each follows instead.
+Some traffic doesn't follow the pinned key or the proxy the app resolved, or follows them only in some cases. Update downloads that the platform's updater makes, the Cowork virtual machine's own update checks, SSH remote Code sessions, brokered Microsoft Entra sign-in, pages in the system browser, and the inference, bootstrap, and MCP helper scripts don't follow them at all. [What is and is not routed](#what-is-and-is-not-routed) says what each follows instead.
 
 * **Commands in Cowork's sandboxed shell.** On Linux, these commands (`curl`, `pip`, `npm`, `git`, and the like) connect directly. On macOS and Windows, they follow a PAC script only while the sandbox has [its copy of the script](#pac-script-for-the-sandboxed-shell). On every platform, [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/web-tools) still applies inside the sandbox and sits in front of any proxy.
 * **SOCKS proxies in Cowork's sandboxed shell.** On macOS and Windows, the sandboxed shell skips SOCKS proxies. Its commands connect directly to a host for which a PAC script returns only SOCKS proxies, and to every host when the OS proxy settings name only a SOCKS proxy. Have the script return a `PROXY` or `HTTPS` entry for each host that must go through a proxy, or [pin a proxy from managed configuration](#pin-a-proxy-from-managed-configuration).
@@ -204,7 +205,7 @@ On macOS, `curl` and `git` commands in a local Code session don't read `NODE_EXT
 * **Key pinned**: at startup, `[egress-proxy] pinned to fixed proxy at proxy.example.com:8080; OS proxy settings ignored` (or `pinned to PAC script at …`)
 * **Proxy handed to the agent**: logged the first time and whenever it changes, for example `Resolved system proxy for Code sessions: http://proxy.example.com:8080`
 * **Last proxy reused**: a `Keeping system proxy` line, when the OS answer was direct, SOCKS, or missing
-* **Last proxy not handed to a local Code session**: a `Kept system proxy` line that contains `handing out no proxy`
+* **Proxy not handed to a local Code session**: a line that contains `handing out no proxy`
 * **SOCKS answer from the OS**: a `Skipping SOCKS proxy entry` line
 * **Proxy variables from Claude Code managed settings**: a line that names the variables set or replaced, and the settings file they came from
 * **Proxy handed to the built-in GitHub connector**: a `[github-mcp] bundled server connected` line that lists `HTTPS_PROXY` under `envKeys`
@@ -214,7 +215,7 @@ For Cowork's sandboxed shell, open `cowork_vm_node.log` in the same directory an
 * **Key pinned when the sandbox starts**: `[VM:start] guest egress pinned to fixed proxy at …` (or `PAC script at …`)
 * **Sandbox's copy of the script not downloaded**: `[VM:start] PAC fetch from … failed (…); guest connects directly`
 
-**Agent connects directly while the app is proxied.** The OS or PAC answer for the inference endpoint was `DIRECT` or SOCKS-only. Adjust the PAC rule for the inference host, or pin `egressProxyUrl`.
+**Agent connects directly while the app is proxied.** The OS or PAC answer for the inference endpoint was `DIRECT` or SOCKS-only, or it allowed `DIRECT` beside a proxy that accepted no connection when a local Code session started. Adjust the PAC rule for the inference host, or pin `egressProxyUrl`.
 
 **New sessions keep using a proxy after the device leaves its network.** Once the app has been given a proxy for the inference endpoint, it keeps handing that proxy to new sessions while the OS or PAC answer is a direct connection, a SOCKS proxy, or no answer. To clear the proxy, quit and reopen Claude Desktop. Local Code sessions are an exception: before one starts while the OS or PAC answer is a direct connection, the app skips that proxy if the inference endpoint accepts a connection and the proxy doesn't. A session that a [corporate launcher](https://claude.com/docs/third-party/claude-desktop/code.md#start-code-sessions-through-a-corporate-launcher) starts doesn't get this check.
 

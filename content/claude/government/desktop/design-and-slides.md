@@ -22,7 +22,7 @@ Start from one of these places:
 
 * **The Artifacts page**: click **Artifacts** in the sidebar. Under **Make something new**, click the **Design** or **Slides** card. A blank design or deck opens beside a message box, where you tell Claude what to make.
 * **The home screen**: in the message box, type `/design` or `/slides`, then what you want, and send the message.
-* **An open chat or task, or a project's page**: in Claude Desktop 7.37095.0 or later, type `/design` or `/slides` in the message box of that chat, task, or page, then what you want, and send the message. To get to a project's page, go to **Projects** and click **Folders and tasks** under the project's card, or the card itself if that link isn't there.
+* **An open chat or task, or a project's page**: in Claude Desktop 7.37095.0 or later, type `/design` or `/slides` in the message box of that chat, task, or page, then what you want, and send the message. To get to a project's page, go to **Projects** and click the project's card.
 
 You see the card and the command for each one your administrators turned on.
 
@@ -38,16 +38,16 @@ With Cowork, the **Artifacts** page also lists your other artifacts, the interac
 
 ## Export a design or deck
 
-Open the design or deck, click its title, and select **Export**. You can export a design as a web page (HTML) or a PDF, and a deck as either of those or as a PowerPoint file.
+Open the design or deck and click **Export**. On Claude Desktop versions earlier than 19.9903.0, click its title first. You can export a design as a web page (HTML) or a PDF, and a deck as either of those or as a PowerPoint file.
 
 ## Delete a design or deck
 
 Click **Artifacts** in the sidebar, open the menu on the design or deck, select **Delete**, and confirm.
 
-When you delete the conversation where you made a design or deck, the title of the confirmation tells you what happens to it:
+When you delete the conversation where you made a design or deck, read the confirmation first:
 
-* **Delete chat**: the designs and decks made in the chat are deleted too.
-* **Delete task**: the designs and decks made in the task stay on the **Artifacts** page.
+* If it mentions artifacts or is titled **Delete chat**, the designs and decks made in the conversation are deleted too.
+* Otherwise, they stay on the **Artifacts** page.
 
 ## Turn on Design and Slides
 

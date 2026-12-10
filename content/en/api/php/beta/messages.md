@@ -634,7 +634,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -685,12 +685,12 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -705,7 +705,7 @@ $betaMessage = $client->beta->messages->create(
   container: [
     'id' => 'id',
     'skills' => [
-      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest']
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
     ],
   ],
   contextManagement: [
@@ -763,7 +763,7 @@ $betaMessage = $client->beta->messages->create(
   thinking: [
     'type' => 'adaptive',
     'blockBinding' => [
-      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
     ],
     'display' => 'summarized',
   ],
@@ -1204,12 +1204,12 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -1268,7 +1268,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
   thinking: [
     'type' => 'adaptive',
     'blockBinding' => [
-      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
     ],
     'display' => 'summarized',
   ],
@@ -13881,7 +13881,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `LinkedBillingRequiredException` (HTTP status 403, error code `linked_billing_required`)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `EnforcedSpendLimitReachedException` (HTTP status 429, error code `enforced_spend_limit_reached`)
 
@@ -13892,12 +13892,12 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Beta\Messages\BetaBillTo;
 use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Client;
 use Anthropic\Messages\Model;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
@@ -13911,16 +13911,16 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'messages' => [['content' => 'Hello, world', 'role' => 'user']],
         'model' => Model::CLAUDE_OPUS_5_5,
         'billingPolicy' => [
-          'type' => 'billing_policy', 'billTo' => BetaBillTo::SELF
+          'type' => 'billing_policy', 'billTo' => BetaBillTo::SELF,
         ],
         'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
         'compaction' => [
-          'type' => 'summarize', 'instructions' => 'instructions'
+          'type' => 'summarize', 'instructions' => 'instructions',
         ],
         'container' => [
           'id' => 'id',
           'skills' => [
-            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest']
+            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
           ],
         ],
         'contextManagement' => [
@@ -13946,7 +13946,7 @@ $betaMessageBatch = $client->beta->messages->batches->create(
             'url' => 'url',
             'authorizationToken' => 'authorization_token',
             'toolConfiguration' => [
-              'allowedTools' => ['string'], 'enabled' => true
+              'allowedTools' => ['string'], 'enabled' => true,
             ],
           ],
         ],
@@ -13955,11 +13955,11 @@ $betaMessageBatch = $client->beta->messages->batches->create(
           'effort' => 'low',
           'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
           'taskBudget' => [
-            'total' => 1024, 'type' => 'tokens', 'remaining' => 0
+            'total' => 1024, 'type' => 'tokens', 'remaining' => 0,
           ],
         ],
         'outputFormat' => [
-          'schema' => ['foo' => 'bar'], 'type' => 'json_schema'
+          'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
         'serviceTier' => 'auto',
         'speed' => 'standard',
@@ -14149,10 +14149,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14297,10 +14297,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14444,10 +14444,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14542,10 +14542,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14632,10 +14632,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```php
 <?php
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+require_once dirname(__DIR__).'/vendor/autoload.php';
 
-use Anthropic\Client;
 use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
 
@@ -14644,10 +14644,11 @@ $betaMessageBatchIndividualResponse = $client
   ->messages
   ->batches
   ->resultsStream(
-  'message_batch_id',
-  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
-  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
-);
+    'message_batch_id',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
 
 var_dump($betaMessageBatchIndividualResponse);
 ```

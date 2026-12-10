@@ -19,7 +19,7 @@ Claude Desktop can automatically copy into your history the Cowork, Chat, and Co
 Along with the sessions, the automatic copy brings over other things you had under the earlier configuration. Claude Desktop 5.11492.0 or later brings these items, and [earlier versions bring less](#if-the-automatic-copy-ran-on-an-earlier-version):
 
 * **Projects**: your Cowork projects, with their descriptions, folders, and sidebar pins. New tasks use a project's instructions only after you accept them. A project's links aren't copied. Add them again.
-* **Memory and instructions**: your Cowork memory, unless you paused it, and your global instructions. New tasks use them right away. Your **Instructions for Claude** (**Settings > Appearance**) come over too. Instructions you already set under the new configuration are kept.
+* **Memory and instructions**: your Cowork memory, unless you paused it, and your global instructions. New tasks use them right away. Your **Instructions for Claude** (**Settings > Your Claude**) come over too. Instructions you already set under the new configuration are kept.
 * **Scheduled tasks**: your scheduled tasks from Cowork and Code. Each stays on or off as it was. A task arrives with **Default model**. Set the model again. A task that ran on **Auto** or in bypass permissions mode arrives on **Auto** if the app offers that mode. Any other task arrives without its permission mode. Until you set the mode again, a run waits for you each time it needs an approval. A task's **History** lists its earlier runs, which are also listed as ordinary sessions.
 * **Uploaded plugins**: plugins you uploaded, unless your administrator has turned off plugin uploads ([`userPluginUploadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#userpluginuploadsenabled)). Each stays on or off as it was.
 * **Saved skills**: skills you saved, unless your administrator has turned off skill creation ([`skillCreationEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#skillcreationenabled)).
@@ -49,7 +49,7 @@ If the copy ran on a Claude Desktop version before 5.11492.0, it left out some i
 
 ### Add the original folder to a copied project
 
-If a copied project's folder shows **Empty folder** when you expand it under **Context**, the copy didn't keep the original folder. The original folder and its files stay where they were. Add the original folder once for each of these projects.
+To check a copied project, open [the copied project's page](#open-the-page-of-a-project) and click the **Folder** row. In the **Folder** dialog, click the project's folder to expand it. If the folder shows **Empty folder**, the copy didn't keep the original folder. The original folder and its files stay where they were. Close the dialog, then add the original folder once for each copied project whose folder shows **Empty folder**.
 
 **1. Open the project**
 
@@ -57,17 +57,17 @@ Open [the copied project's page](#open-the-page-of-a-project).
 
 **2. Add the original folder**
 
-Next to **Context**, click **+**, select **Choose a folder**, then select **Choose a different folder** in the submenu. In the folder dialog, select the project's original folder.
+Next to **Folder**, click **Add**, select **Choose a folder**, then select **Choose a different folder** in the submenu. In the folder dialog, select the project's original folder.
 
 **3. Remove the empty folder**
 
-**Context** now lists both folders, which can have the same name. Click each folder to expand it. Click the **x** on the row of the one that shows **Empty folder**.
+Click the **Folder** row. The **Folder** dialog lists both folders, which can have the same name. Click each folder to expand it. Click the **x** on the row of the one that shows **Empty folder**.
 
 New tasks in the project now work in the original folder. Sessions that were copied with the project still use the empty folder. Start a new task to work with your files.
 
 ## Before you open the import wizard
 
-* Your administrator has turned import on by setting [`claudeAiImport`](https://claude.com/docs/third-party/claude-desktop/configuration#claudeaiimport) with `enabled` set to `true` in the managed configuration. The import wizard is off by default; until then, **Settings → Import & export** has no **Import…** button and reports that import isn't enabled for this deployment. The [automatic import of earlier third-party sessions](#automatic-import-of-earlier-third-party-sessions) doesn't depend on this setting.
+* Your administrator has turned import on by setting [`claudeAiImport`](https://claude.com/docs/third-party/claude-desktop/configuration#claudeaiimport) with `enabled` set to `true` in the managed configuration. The import wizard is off by default. Until then, Settings has no **Import & export** page, unless your administrator turned on export or the page lists an earlier import under **Import history**. Where Settings has the page, the page has no **Import…** button and reports that import is turned off. The [automatic import of earlier third-party sessions](#automatic-import-of-earlier-third-party-sessions) doesn't depend on this setting.
 * If your administrator lists the claude.ai organizations you may import from, with `allowedOrganizationUuids` under [`claudeAiImport`](https://claude.com/docs/third-party/claude-desktop/configuration#claudeaiimport), you can import only by signing in to claude.ai, and only from a listed organization. A sign-in to any other organization or to a personal account is refused, and the wizard's options to import from a file or from earlier sessions on this computer are turned off. The [automatic import of earlier third-party sessions](#automatic-import-of-earlier-third-party-sessions) isn't affected by this list.
 * Claude Desktop is installed and running in third-party mode. See [Installation and setup](https://claude.com/docs/third-party/claude-desktop/installation.md).
 * To bring history over from a claude.ai Team or Enterprise workspace, an owner of that workspace has [enabled member data export](#enable-member-data-export-admins), which isn't possible in a HIPAA-ready organization. Personal claude.ai accounts can always export.
@@ -168,7 +168,7 @@ The Duplicates step, listing imported projects that match ones you already have.
 
 * **Merge into existing** moves the imported chats and sessions into your existing project and removes the duplicate. Folders that you attached to the duplicate move too, if they're outside the **Projects** folder of your [Cowork files folder](https://claude.com/docs/third-party/claude-desktop/data-storage.md#data-shared-with-standard-claude-desktop). If your existing project has no instructions of its own, the imported project's instructions are shown there for you to review and accept. Later imports from the same source go into the existing project as well, except from a folder you added, where Claude Desktop asks again. For a [Claude Desktop export](#move-your-data-to-another-device), Claude Desktop also asks again unless you click **Import as my own** each time.
   * **Memory**: the merge copies the duplicate's [memory notes](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-memory) into your existing project, where new tasks and scheduled tasks use them right away. If both projects have a note with the same file name, your existing project keeps its own note. On Claude Desktop versions before 6.6395.0, or when the disk is nearly full, the merge doesn't copy the notes. Notes that the merge doesn't copy stay on the computer, but the app doesn't show them. Ask your administrator to restore them.
-  * **Files**: the files that the import brought for the duplicate stay in its folder, which is in `~/Claude/Projects` by default. The folder has the project's name. If a folder with that name already exists, the import adds a number such as `(1)`. The merge doesn't add that folder to your existing project. To use the files there, open [your existing project's page](#open-the-page-of-a-project). Next to **Context**, click **+**, select **Choose a folder**, and select the duplicate's folder. If the menu doesn't list it, select **Choose a different folder**. After a merge, later imports don't bring files for the duplicate.
+  * **Files**: the files that the import brought for the duplicate stay in its folder, which is in `~/Claude/Projects` by default. The folder has the project's name. If a folder with that name already exists, the import adds a number such as `(1)`. The merge doesn't add that folder to your existing project. To use the files there, open [your existing project's page](#open-the-page-of-a-project). Next to **Folder**, click **Add**, select **Choose a folder**, and select the duplicate's folder. If the menu doesn't list it, select **Choose a different folder**. After a merge, later imports don't bring files for the duplicate.
 * **Keep separate** leaves both projects in place. The imported one keeps a numbered name, such as **Northwind (1)**, and Claude Desktop stops offering to merge it.
 
 ### Merge or keep a duplicate on the Projects page
@@ -181,10 +181,12 @@ The **Projects** page offers **Merge into existing** and **Keep separate** in a 
 
 ## Open the page of a project
 
-A project's page lists the project's folders, tasks, and chats, and has the **Context** and **Memory** headings. To open it, go to the **Projects** page:
+A project's page lists the project's tasks and chats, and has the **Instructions**, **Memory**, **Scheduled**, and **Folder** rows. To open it, go to the **Projects** page:
 
 * **The project's card has a Folders and tasks link under it**: click the link. The card itself opens the project's chat
 * **The card has no such link**: click the card
+
+Before Claude Desktop 19.9903.0, the page has **Context** and **Memory** headings in place of the rows. The project's folders are listed under **Context**, and the **+** next to **Context** does what **Add** next to **Folder** does.
 
 ## Continue an imported conversation
 
@@ -208,7 +210,7 @@ Open [the imported project's page](#open-the-page-of-a-project).
 
 **2. Note the folder path**
 
-Next to **Context**, click **+**, then select **Choose a folder**. Under **Recent**, find the project's folder, which is dimmed and can't be selected, and note the path shown under its name.
+Next to **Folder**, click **Add**, then select **Choose a folder**. Under **Recent**, find the project's folder, which is dimmed and can't be selected, and note the path shown under its name.
 
 **3. Add the folder again**
 
@@ -218,7 +220,7 @@ Select **Choose a different folder**. In the folder dialog, go to the path you n
 
 Start a new conversation in the project. In the new conversation, Claude can read the files in the folder.
 
-Importing the project again doesn't make its folder readable. If you remove the import under **Import history** in **Settings > Import & export**, or archive the project, and then import from claude.ai again, the new project uses the same folder. Add the folder to the new project again.
+Importing the project again doesn't make its folder readable. If you remove the import under **Import history** in **Settings > Import & export**, or delete the project, and then import from claude.ai again, the new project uses the same folder. Add the folder to the new project again.
 
 Your administrator can also limit which folders Claude reads. See [Project folders in Chat](https://claude.com/docs/third-party/claude-desktop/chat.md#project-folders-in-chat).
 
@@ -243,7 +245,7 @@ An export holds up to 20 GB of data and 5,000,000 files. Past either limit, it l
 **Moves, but needs a step from you:**
 
 * Projects. Accept each project's instructions on [the project's page](#open-the-page-of-a-project).
-* Each project's files, if the project's folder is directly inside the **Projects** folder of your [Cowork files folder](https://claude.com/docs/third-party/claude-desktop/data-storage.md#data-shared-with-standard-claude-desktop) and holds no more than 10,000 files and folders. By default, the **Projects** folder is `~/Claude/Projects`. To use the files in Chat, [add the project's folder again](#make-an-imported-project-folder-readable-in-chat). Hidden files and symbolic links don't move, and some files arrive under another name, such as `CLAUDE.md.txt`.
+* Each project's files, if the project's folder is directly inside the **Projects** folder of your [Cowork files folder](https://claude.com/docs/third-party/claude-desktop/data-storage.md#data-shared-with-standard-claude-desktop) and holds no more than 10,000 files and folders. By default, the **Projects** folder is `~/Claude/Projects`. A project that you create in Claude Desktop 19.9903.0 or later has only the folders that you choose, so its files move only if you chose a folder that is directly inside the **Projects** folder. To use the files in Chat, [add the project's folder again](#make-an-imported-project-folder-readable-in-chat). Hidden files and symbolic links don't move, and some files arrive under another name, such as `CLAUDE.md.txt`.
 * Code sessions and Code scheduled tasks. [Copy and trust their folders](#import-your-data-on-the-new-device) before you import.
 * Skills you saved, plugins you uploaded, and scheduled tasks. [Turn on the ones you want](#turn-on-imported-plugins-skills-and-scheduled-tasks).
 * Local MCP servers that you added, if your organization allows them. [Enter the values of their environment variables again](#set-up-imported-local-mcp-servers).
@@ -251,7 +253,7 @@ An export holds up to 20 GB of data and 5,000,000 files. Past either limit, it l
 **Doesn't move:**
 
 * Other folders that your projects, Cowork tasks, and Cowork scheduled tasks use. Copy them yourself, then choose them again, or ask your administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#copy-the-data-to-the-new-device).
-* The settings **Global instructions** (**Settings > Cowork**) and **Instructions for Claude** (**Settings > Appearance**). Copy their text to the new device yourself.
+* Your **Instructions for Claude** (**Settings > Your Claude**). Copy the text to the new device yourself. Before Claude Desktop 19.9903.0, the old device has the text under **Instructions for Claude** (**Settings > Appearance**) and **Global instructions** (**Settings > Cowork**).
 * Live artifacts (interactive pages). To move them, ask your administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#copy-the-data-to-the-new-device).
 * Design systems that you added on the computer. Copy their folders and [add them again](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#add-a-design-system-on-one-computer).
 * Sign-ins, saved API keys, connectors, and tool permissions such as **Always allow** and **Blocked**
@@ -274,7 +276,7 @@ An export holds up to 20 GB of data and 5,000,000 files. Past either limit, it l
 4. Check the last screen, which lists what the export left out.
 5. Copy the zip file to the new device in a way that your organization allows.
 
-![Export your data dialog with the date ranges Last 30 days, Last 90 days, and Everything, a count of 7 sessions, a list headed Export will include, a paragraph on what is not included, and Cancel and Export buttons.](https://mintcdn.com/claude-ai/A0kYd517j4596_Uo/images/third-party/import/export-dialog.png?fit=max\&auto=format\&n=A0kYd517j4596_Uo\&q=85\&s=af8c4344bbacd1e326970477c0115d25)
+![Export your data dialog with the date ranges Last 30 days, Last 90 days, and Everything, a count of 7 sessions, a list headed Export will include, a paragraph on what is not included, and Cancel and Export buttons.](https://mintcdn.com/claude-ai/N1iPOvc6aWC33eM5/images/third-party/import/export-dialog.png?fit=max\&auto=format\&n=N1iPOvc6aWC33eM5\&q=85\&s=55012d77e1e63bf4868f58bd7cbc6f71)
 
 The export dialog, with the date range and what the export includes.
 
@@ -294,7 +296,7 @@ If a design or slide deck is already on the new device, importing again doesn't 
 6. Note the folders that the last screen lists. If it lists **Local MCP servers not imported yet**, import the same file again. If it lists **Folders with Code sessions not imported yet**, repeat step 1 for those folders, then import the same file again. If it lists **Artifacts not imported yet**, the sessions in which you made those designs and decks weren't imported. Import the same file again, and where the import asks how far back to include sessions, include those sessions. If it lists **Artifacts already on this computer**, those designs and decks may have changes on the old device that weren't imported. To replace one, delete it under **Artifacts** on the new device, then import the same file again. The delete also removes its comments and any changes that you made on the new device.
 7. Finish the setup:
    * Accept each project's instructions on [the project's page](#open-the-page-of-a-project).
-   * Copy your folders, and add them again under **Context** on the same page.
+   * Copy your folders, and add them again with **Add** next to **Folder** on the same page.
    * [Turn on the plugins, skills, and scheduled tasks that you want](#turn-on-imported-plugins-skills-and-scheduled-tasks).
    * [Set up your local MCP servers](#set-up-imported-local-mcp-servers).
    * Reconnect your connectors.
@@ -307,14 +309,13 @@ Plugins, skills, and scheduled tasks from an export file are turned off, even if
 
 Turn on the ones you want:
 
-* **Plugins**: go to **Plugins**. Enter any keys or settings the plugin needs.
-* **Skills**: go to **Plugins > Skills**
+* **Plugins and skills**: go to **Plugins > Your plugins > Show all**. The ones that are turned off are under **Not active**. Enter any keys or settings a plugin needs.
 * **Cowork scheduled tasks**: go to **Scheduled** in Cowork. If a task used folders or files, choose them again.
 * **Code scheduled tasks**: go to **Scheduled** in the **Code** tab
 
 ### Set up imported local MCP servers
 
-The programs that the servers run don't move, and each server's command keeps the paths of the old device. Install the programs at the same paths, or change the paths in the config file. Tools that you blocked on the old device aren't blocked on the new one. To block them again, go to **Plugins > Connectors**.
+The programs that the servers run don't move, and each server's command keeps the paths of the old device. Install the programs at the same paths, or change the paths in the config file. Tools that you blocked on the old device aren't blocked on the new one. To block them again, go to **Plugins > Your plugins > Show all**, select the server, and open the **Permissions** tab.
 
 The export leaves the values of these servers' environment variables empty. Until you enter the values, a server might not work, or might run without a limit that you set in a variable. To enter the values or change a path:
 
@@ -370,7 +371,7 @@ If the message is still there, ask your administrator to follow [Cowork workspac
 
 If a [move to another device](#move-your-data-to-another-device) goes wrong, find the message or the problem that you see:
 
-* **Settings > Import & export has no Export… button.** Ask your administrator to [turn on export and import](https://claude.com/docs/third-party/claude-desktop/data-storage.md#turn-on-export-and-import).
+* **Settings has no Import & export page, or the page has no Export… button.** Ask your administrator to [turn on export and import](https://claude.com/docs/third-party/claude-desktop/data-storage.md#turn-on-export-and-import).
 * **This export is over the import limit of 20 GB or 5,000,000 files.** If the dialog offers **Shorten date range**, click it, select a shorter range, and click **Export**. If it doesn't, delete sessions from the last 30 days that you no longer need and export again. Deleting a chat also deletes the live artifacts, designs, and slide decks made in that chat, so first, on the old device, save a copy of each live artifact, design, or deck that you need, in the way that step 2 of [Get files that an earlier export left out](#get-files-that-an-earlier-export-left-out) explains. To move all your sessions, ask your administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#copy-the-data-to-the-new-device).
 * **The export stopped before it finished, and no file was saved.** Click **Try again**. If it stops again, ask your administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#copy-the-data-to-the-new-device).
 * **The export's last screen lists Code sessions resumed from an SSH host.** Each of these sessions continues a conversation that you selected with `/resume`. An export doesn't move these sessions, but their conversations are saved on the SSH host. To continue one of these sessions on the new device, see [Resume a session that is saved on the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#resume-a-session-that-is-saved-on-the-host). Your other sessions on an SSH host [don't move](#what-a-claude-desktop-export-moves) either.
@@ -384,7 +385,7 @@ If a [move to another device](#move-your-data-to-another-device) goes wrong, fin
 * **Chats or Cowork tasks are missing their attached files, and the new device had little free disk space.** Claude Desktop 5.11492.0 and later don't copy an attached file if free disk space would fall below 512 MB during the import. Until the import ends, the unzipped export also takes up space on the same disk. Free up disk space, then import the same file again and click **Import as my own**. The import adds a second copy of each of those sessions, with its attached files, and the first copy stays. Keep both imports under **Import history** in **Settings > Import & export**. **Remove** next to the first import deletes every session that it brought, not only the copies without files. **Remove** next to the newer import deletes the copies that have the files.
 * **A project is missing files or folders, and the export is from a version before 6.28899.2.** Those versions can leave out some of a project's files. What to do depends on whether you merged the project into another project:
   * **You didn't merge the project**: update the old device and [export again](#export-your-data-from-the-old-device). If a chat or Cowork task is missing files too, [delete it on the new device before you import](#get-files-that-an-earlier-export-left-out). Then import the new file on the new device. On the **Review** step, click **Import** even if it shows **Nothing new to import**, then click **Import as my own**. The import adds the missing files to the project's folder.
-  * **You merged the project**: a later import doesn't bring its files, so copy the project's folder from the old device yourself. To find the folder, go to **Settings > Cowork** on the old device and read the path under **Cowork files**. By default, the project's folder is in the **Projects** folder there. Don't let the copy replace a folder with the same name on the new device. Then [add the copied folder](#if-a-project-already-exists) under **Context** in the project that you merged it into.
+  * **You merged the project**: a later import doesn't bring its files, so copy the project's folder from the old device yourself. To find the folder, go to **Settings > Desktop app** on the old device and read the path under **Storage folder**. Before Claude Desktop 19.9903.0, the path is under **Cowork files** in **Settings > Cowork**. By default, the project's folder is in the **Projects** folder there. Don't let the copy replace a folder with the same name on the new device. Then [add the copied folder](#if-a-project-already-exists) to the project that you merged it into.
 * **A Code session that was imported before the move is missing, and the export is from a version before 7.37095.0.** An export from a version before 7.37095.0 leaves out a Code session that the [import wizard](#open-the-import-wizard) or the [automatic copy](#automatic-import-of-earlier-third-party-sessions) added, unless you [sent a message in it](#continue-an-imported-conversation) afterward. The export's last screen doesn't list the session. Update the old device to 7.37095.0 or later and export again, with a date range that covers the session. Then [import the new file](#import-your-data-on-the-new-device).
 * **A Code session is missing.** A session that ran on an SSH host or in WSL [doesn't move](#what-a-claude-desktop-export-moves). Otherwise, first [copy and trust its folder](#import-your-data-on-the-new-device), then import the same file again and click **Import as my own**. On the last screen, Claude Desktop 5.1231.0 and later list the folders that you still need to copy and trust, under **Folders with Code sessions not imported yet**. If the last screen lists the folder under **Folders with Code sessions that can’t be imported**, or on Windows the folder is on a mapped network drive, the session doesn't move. A Code session that you started without choosing a folder doesn't move either, and the last screen doesn't list a folder for that session. Ask your administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#copy-the-data-to-the-new-device).
 * **Folders with Code sessions on an SSH host or in WSL that weren’t imported.** These sessions [don't move](#what-a-claude-desktop-export-moves). They stay on the old device, where you can still open them. An SSH session's conversation is also saved on the host. If your organization uses Amazon Bedrock, see [Resume a session that is saved on the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#resume-a-session-that-is-saved-on-the-host) to continue an SSH session on the new device.

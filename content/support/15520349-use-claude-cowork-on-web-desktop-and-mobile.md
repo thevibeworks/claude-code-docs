@@ -64,8 +64,6 @@ Your folders stay on your computer. Claude reaches only the folders you've conne
 
 Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
-Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. See **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
-
 ### If you want tasks to run on your computer
 
 For new tasks that run only on your computer, use Claude Code in the desktop app. It runs on your computer and keeps your folders and history there. **[Get Claude Code desktop](https://claude.com/download)**. To bring a Cowork task with you:

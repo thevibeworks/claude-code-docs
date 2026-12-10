@@ -12,18 +12,20 @@ Claude can run code in three places:
 | - | - | - | - |
 | **Best for** | Quick analyses and small datasets | Keeping data loaded longer | Large or long-running jobs |
 | **What you need** | Nothing to set up | Apple silicon Mac, or Windows PC with an Intel or AMD processor | Linux machine or Apple silicon Mac |
-| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat, and on a Mac, folders you add | Files you attach to the chat, and files in folders you name |
+| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat, and folders you add | Files you attach to the chat, and files in folders you name |
 | **GPUs** | No | Only on a Mac you connect as a lab machine | NVIDIA and Apple silicon GPUs |
 
 ## On your own computer
 
 In the [Claude desktop app](https://claude.com/download), go to **Settings > Capabilities** and turn on **Let Claude Science run code on this computer**. If you don't see it, update the app. If it still isn't there, ask for an analysis in a Claude Science chat, then pick your computer from the menu at the top that shows **Cloud computer** or your computer's name.
 
-To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. It can use up to 4 processor cores and 4 GB of memory, or up to 8 GB if your computer has more than 16 GB. If you need more, connect [a server, lab machine, or cluster](#on-a-server-lab-machine-or-cluster), or tell us what you need at [claude-science-feedback@anthropic.com](mailto:claude-science-feedback@anthropic.com).
+To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. By default, it can use up to 4 processor cores and 4 GB of memory, or up to 8 GB if your computer has more than 16 GB.
 
-On a Mac, select **+** in the message box, then **Add folder**, to let code in the virtual machine read a folder. This needs desktop app version 18.57950 or later.
+To raise these limits, open a chat that uses your computer in the desktop app. Select the computer icon (**Compute**) at the top, then select your computer. Choose a **Memory limit** and **Processor limit**, then restart the app. If you need more, connect [a server, lab machine, or cluster](#on-a-server-lab-machine-or-cluster), or tell us what you need at [claude-science-feedback@anthropic.com](mailto:claude-science-feedback@anthropic.com).
 
-To use your computer's GPU or read large files from your folders, connect your Apple silicon Mac or Linux computer with [remote control](#connect-with-remote-control), and on Linux, answer yes when setup asks about an NVIDIA GPU. Code then runs in a sandbox instead of a virtual machine. The sandbox helps keep your computer and data safe by limiting which files and sites the code can reach.
+Select **+** in the message box, then **Add folder**, to let code in the virtual machine read a folder. This needs desktop app version 18.57950 or later.
+
+To use all of your computer's cores and memory, use its GPU, or read large files from your folders, connect your Apple silicon Mac or Linux computer with [remote control](#connect-with-remote-control), and on Linux, answer yes when setup asks about an NVIDIA GPU. Code then runs in a sandbox instead of a virtual machine. The sandbox helps keep your computer and data safe by limiting which files and sites the code can reach.
 
 On Windows, [connect to WSL over SSH](#connect-to-wsl-on-windows) for large files and jobs. For GPUs, connect a separate Linux machine.
 

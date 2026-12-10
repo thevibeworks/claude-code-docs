@@ -135,5 +135,3 @@ Not sure where to start? Ask Claude what it can help with.
 - **Incognito chats** still work, but Claude can't create files or run code in them.
 
 - **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **[Recents](https://claude.ai/chats)**. If you have the new look, you can find them in **Library**.
-
-- **Dispatch** is being retired and isn't available to new users. If you already use Dispatch, you can keep using it until it turns off for your account. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.

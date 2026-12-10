@@ -4,11 +4,11 @@
 
 # Claude Science migration FAQ
 
-> Get dates for the Claude Science desktop app, add your app work to Claude, and see what happens to your work.
+> Get your Claude Science desktop app work after access ends. It isn't deleted. See the dates, and add your work to Claude.
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). [Learn more](https://claude.ai/move-claude-science) about how to add your Claude Science app work to Claude.
+> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science).
 
 Claude Science (beta) isn't going away. In Claude, you can still analyze data, connect to remote compute, search scientific databases, review the literature, and create reproducible figures. Your work stays on your computer or server, and you can bring it into Claude even after access to the standalone app ends. On Team and Enterprise, your admin may need to allow it first. If it isn't available to you yet, see [What if I can't use Claude Science in Claude, or add my work, yet?](#what-if-i-cant-use-claude-science-in-claude-or-add-my-work-yet)
 
@@ -17,7 +17,24 @@ You can use the app where it's already installed until:
 * **Pro, Max, Ultra, and Team:** December 16, 2026
 * **Enterprise:** January 8, 2027
 
-These dates apply even if Claude Science in Claude isn't available to you by then. The app is no longer available to download, including to reinstall it or use it on another computer. People who haven't used the app before may not be able to sign in to it.
+These dates apply even if Claude Science in Claude isn't available to you by then. Older versions of the app may need an [update](https://claude.com/docs/claude-science/update-claude-science.md) to keep working. If you can't update, you don't need the app to [add your work to Claude](#how-do-i-move-my-app-work-to-claude). The app is no longer available to download, including to reinstall it or use it on another computer. People who haven't used the app before may not be able to sign in to it.
+
+## Get your work after app access ends
+
+If you can't sign in to the standalone Claude Science desktop app, **your projects, chats, and saved files are still on the computer or server where you used it.** You don't need the app to add them to Claude.
+
+On Team and Enterprise, your admin may need to allow adding your work first. Organizations with HIPAA compliance enabled can't add work after January 8, 2027.
+
+1. On that computer, quit the standalone Claude Science app if it's open. Closing its window isn't enough.
+2. Go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science).
+3. Follow the steps to choose the projects to add.
+
+> [!WARNING]
+>
+> Don't erase that computer or delete the `.claude-science` folder (or any other data location you chose). It may have the only copy of your app work.
+
+* **You used a server or uninstalled the app:** You can [still add your work](#what-if-i-used-another-computer-or-a-server-or-uninstalled-the-app).
+* **You need a file now, or can't add your work:** [Copy your files without the app](#how-do-i-get-my-files-without-the-app).
 
 ## Member FAQs
 
@@ -50,7 +67,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 
 > [accordion] What if I used another computer or a server, or uninstalled the app?
 >
-> The app keeps your work in a folder called `.claude-science` in your home folder, unless you chose another location, which the app shows in Settings > Storage > Data location. Don't delete the folder.
+> The standalone Claude Science app keeps your work in a folder called `.claude-science` in your home folder, unless you chose another location, which the app shows in Settings > Storage > Data location. A location you chose in Settings is also on the line that starts with `data_dir =` in `.claude-science/config.toml`. Don't delete the folder.
 >
 > * **Another computer:** Repeat the steps on each computer where you used the app. You can't add app work from a phone.
 > * **Uninstalled:** Uninstalling keeps your work in that folder. You can't reinstall the app, but you don't need it to add your work to Claude. On Windows, don't uninstall with `--purge`, which permanently deletes your work.
@@ -111,11 +128,12 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * **Your own compute:** You can [connect remote compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), like your HPC cluster, for GPU and other large jobs. For smaller jobs, you can run code on your own computer through the Claude desktop app (on Enterprise, once your admin turns it on), which keeps data loaded longer. To help protect your computer, code runs there in a virtual machine, separate from your other software and from files you haven't added.
 > * **Websites:** In the cloud, code can reach the sites your plugins and settings allow. To add one, go to Settings > Capabilities (on Team and Enterprise, ask your admin), wait a few minutes, then start a new chat.
 > * **Side chats, including `/btw`:** Not available yet. We're exploring ways to let you break in without stopping Claude's work.
+> * **Molecule sketcher:** Not available yet. You can view molecules, but not draw them.
 > * **Projects:** Projects you add from the app become classic projects, where you can use Claude Science. It doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it.
 
 > [accordion] Can Claude Science run code on my own computer?
 >
-> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. On a Mac, Claude can read folders you add to the chat. For large files, large jobs, or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. When you connect your own Mac or Linux computer the same way, Claude works with large files where they are and uses the computer's GPU. The connection command doesn't work in Windows Subsystem for Linux (WSL) yet. Instead, [connect to WSL over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows), where shell commands run without a sandbox.
+> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. Claude can read folders you add to the chat. For large files, large jobs, or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. When you connect your own Mac or Linux computer the same way, Claude works with large files where they are and uses the computer's GPU. The connection command doesn't work in Windows Subsystem for Linux (WSL) yet. Instead, [connect to WSL over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows), where shell commands run without a sandbox.
 
 > [accordion] Can I connect my lab's server or cluster?
 >
@@ -136,7 +154,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > Your app work won't be deleted. It stays on the computer or server where you used the app, but you won't be able to open it in the app after December 16, 2026 (January 8, 2027 for Enterprise).
 >
 > 1. **Ask your admin if they can allow it.** A small number of organizations don't have this option yet because of their data and compliance configuration.
-> 2. **Download what you need before your access ends.** See [How do I download my work from the app?](#how-do-i-download-my-work-from-the-app)
+> 2. **Download what you need before your access ends.** See [How do I download my work from the app?](#how-do-i-download-my-work-from-the-app) After access ends, you can [copy your files without the app](#how-do-i-get-my-files-without-the-app).
 > 3. **Keep your [Claude Science folder](#what-if-i-used-another-computer-or-a-server-or-uninstalled-the-app).** If your organization allows you to add your app work to Claude later, you can still add your work, even after your access to the app ends. Organizations with HIPAA compliance enabled can't add work after January 8, 2027.
 
 > [accordion] How do I download my work from the app?
@@ -149,6 +167,17 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * **Chats:** Open the chat's menu, choose **Export session**, then select **Download**. You get a JSON file of the chat. It doesn't include files, so download those too. Repeat for each chat.
 > * **Custom skills:** Open **Settings > Skills**, select a skill, then choose **Download skill** from its menu. Repeat for each skill. Skills marked **Draft** can't be downloaded, but you can copy their folders from the **skills** folder inside your **orgs** folder.
 > * **Specialists:** Open **Settings > Specialists**, select one, and copy its **Instructions**. Note its description, skills, and connectors, too. Repeat for each Specialist.
+
+> [accordion] How do I get my files without the app?
+>
+> Files that the standalone Claude Science app saved to your projects, like figures and reports, are ordinary files on the computer or server where you used the app.
+>
+> 1. Search the **orgs** folder for one word from the file's name, such as "figure". If you [chose another location](#what-if-i-used-another-computer-or-a-server-or-uninstalled-the-app), search its **orgs** folder too.
+>    * **Mac or Linux:** In a terminal, run `find ~/.claude-science/orgs -iname "*figure*"` to list each match's path. On a Mac, paste a path in **Go > Go to Folder** in Finder.
+>    * **Windows:** Paste `%USERPROFILE%\.claude-science\orgs` in File Explorer's address bar, then search for `*figure*`.
+> 2. Copy the files you need. Each version is a separate file, with a name like `v1a2b3c4d_Figure2.png`. Don't move, rename, or edit the originals, so you can still add them to Claude.
+>
+> These steps don't include chats. If you can't add your chats to Claude, see [What if my organization doesn't allow adding my app work to Claude?](#what-if-my-organization-doesnt-allow-adding-my-app-work-to-claude)
 
 > [accordion] Do Claude Science plugins work in Claude Code?
 >
@@ -201,7 +230,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 
 > [accordion] Do my organization's app settings carry over automatically?
 >
-> Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. SSH, Modal, NVIDIA BioNeMo NIM, package mirror, and custom connector settings don't come over.
+> Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. Modal, NVIDIA BioNeMo NIM, package mirror, and custom connector settings don't come over.
 
 > [accordion] Which data and reporting controls apply?
 >
@@ -222,7 +251,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 
 > [accordion] Does Life Sciences Verification Program (LSVP) access carry over?
 >
-> Yes. On Team and Enterprise, your organization's approval stays in place. If you have one approved use case, it applies in Claude chats. If you have more than one, you may be able to choose which one to use in Claude, and some may not apply. Ask your admin if you're not sure what you have. On Enterprise, access still follows the custom roles the program is assigned to.
+> Yes, [LSVP](https://support.claude.com/en/articles/16975617) access carries over. On Team and Enterprise, your organization's approval stays in place. If your admin has assigned you one approved use case, it applies in Claude chats. If you have more than one, counting High-risk use cases, see [how to choose a use case for each chat](https://support.claude.com/en/articles/16975617). Ask your admin if you're not sure what you have. On Enterprise, access still follows the custom roles the program is assigned to.
 
 > [accordion] I have more questions. Where do I go?
 >

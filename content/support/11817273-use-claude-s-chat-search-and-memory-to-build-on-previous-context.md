@@ -82,21 +82,21 @@ As with other deleted data, copies can remain in our systems for up to 30 more d
 
 Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
 
-### One memory across chat and Claude Cowork
+### One memory across chat, Claude Duet, and Claude Cowork
 
 What Claude remembers from your chats is available when you hand it a task in Cowork in the cloud, and what comes up in a Cowork task carries back to chat. For example, ask Cowork to draft an update for your manager, and it already knows who that is and how they like updates written.
 
-Claude Duet, a research preview for Pro, Max, and Ultra plans, also uses and adds to your memory, so what Claude knows about you is there from your first message.
+Claude Duet also uses and adds to your memory, so what Claude knows about you is there from your first message. It also keeps some working notes that don't appear in Settings.
 
 To run a single chat or Cowork task without memory, open a new chat, click the “+” menu, and turn off "Memory." Claude won't use or add to your memory in that chat or task, and your other chats and tasks aren't affected. Your memory setting is set when the task starts and can't be changed later.
 
-**Note:** Memory across Cowork and chat only works when Cowork runs in the cloud. It isn't available in Cowork sessions that run locally on your computer. Learn more about **Cowork in the cloud**.
+**Note:** Memory across Cowork and chat only works when Cowork runs in the cloud. It isn't available in Cowork sessions that run locally on your computer. Learn more about **[Cowork in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)**.
 
 ## Turn memory on or off for your account
 
 **Note:** Members of Team and Enterprise plans can turn memory on or off for themselves unless it's turned off for their organization. On Enterprise plans, members whose role is set to Custom also need memory in one of their custom roles. For more information, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**.
 
-You can toggle Claude's memory on by navigating to **[Settings > Your Claude](https://claude.ai/settings/personalization)** (or **Settings > Memory** in the older Settings layout) and turning on Generate memory from chats.
+You can toggle Claude's memory on by navigating to **[Settings > Your Claude](https://claude.ai/settings/personalization)** (or **Settings > Memory** in the older Settings layout) and turning on **Generate memory from chats**.
 
 If you want to disable Claude’s memory, click the toggle and you'll see two options:
 
@@ -168,7 +168,7 @@ Once the setting is on:
 
 - Each time Claude saves something on one of these topics, a notice appears above the message box so you can review it or update your settings.
 
-  - If you’re using Claude for iOS or Android, this notice will only appear if you’re on the latest version of the mobile app. If you’re using an older version or the mobile app, you will not see this notice, and Claude won't save the sensitive topic to its memory.
+  - If you’re using Claude for iOS or Android, this notice will only appear if you’re on the latest version of the mobile app. If you’re using an older version of the mobile app, you will not see this notice, and Claude won't save the sensitive topic to its memory.
 
 If you decline the notice, or turn the setting off later, Claude removes any sensitive items already saved to memory.
 
@@ -198,7 +198,7 @@ Once Claude has used your linked accounts in Personal Finance in a chat, it's de
 
 - When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but you can delete individual memories while memory is on.
 
-- When Claude uses something from your memory in a chat, that text becomes part of the chat. Editing, deleting or resetting memory, or resetting sensitive topics, removes it from Claude's memory and from future chats, but not from chats where it was already used. To remove it from a chat, delete that chat. Deleted chats follow our usual retention periods, and stored copies of Claude's requests and replies in chats you rated can be kept longer, up to five years.
+- When Claude uses something from your memory in a chat, that text becomes part of the chat. Editing, deleting, or resetting memory, or resetting sensitive topics, removes it from Claude's memory and from future chats, but not from chats where it was already used. To remove it from a chat, delete that chat. Deleted chats follow our usual retention periods, and stored copies of Claude's requests and replies in chats you rated can be kept longer, up to five years.
 
 - Your saved memory is included in data exports.
 

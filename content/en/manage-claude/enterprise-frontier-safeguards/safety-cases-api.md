@@ -24,6 +24,7 @@ To test the key, [list your Safety Cases](https://platform.claude.com/docs/en/ma
 | 200, even with an empty list | Your key can list Safety Cases. You get Safety Cases only for workspaces without Anthropic Human Review. |
 | 401, 403, or 404 | Your key can’t list Safety Cases. Check that you sent the whole key, then create another Console Admin API key and try again. |
 | 403 or 404 with the new key | The API isn’t available to your organization. |
+| 403, after your organization joins a parent organization | Keys that you created before then lose access. Create another Console Admin API key. |
 
 Delete any Console Admin API keys that you don’t need.
 

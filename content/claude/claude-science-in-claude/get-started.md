@@ -50,7 +50,7 @@ To run an analysis, you need the **Claude Science: Research and analysis** set.
 
 **1. Attach a file**
 
-Start a new chat and [attach your data](https://support.claude.com/en/articles/8241126). To use a whole folder on a Mac, open the Claude desktop app, select **+** in the message box, and then select **Add folder**.
+Start a new chat and [attach your data](https://support.claude.com/en/articles/8241126). To use a whole folder, open the Claude desktop app, select **+** in the message box, and then select **Add folder**.
 
 **2. Ask your question**
 

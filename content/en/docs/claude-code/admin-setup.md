@@ -225,7 +225,7 @@ For login issues, point developers to [authentication troubleshooting](https://c
 * Run `claude update` if the enterprise auth option is missing
 * Restart the terminal after updating
 
-If a developer sees "You haven't been added to your organization yet," their seat doesn't include Claude Code access and needs to be updated in the admin console.
+If a developer sees "You haven't been added to your organization yet," confirm that you added them the way your [provisioning mode](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning) requires and that a seat is available.
 
 ## Next steps
 

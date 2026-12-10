@@ -1607,6 +1607,10 @@
       "since": "2026-08-25",
       "reason": "soft-404 (HTML shell)"
     },
+    "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork": {
+      "since": "2026-12-10",
+      "reason": "moved -> https://support.claude.com/en/articles/13947068-what-happened-to-dispatch-in-claude-cowork"
+    },
     "https://support.claude.com/en/articles/14465370-use-claude-for-word": {
       "since": "2026-08-25",
       "reason": "soft-404 (HTML shell)"

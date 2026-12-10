@@ -261,7 +261,7 @@ When a customer adds your server by URL as a custom connector, Claude identifies
 
 ## Network reference
 
-Anthropic's outbound traffic to your server originates from `160.79.104.0/21`. See the [IP address reference](https://platform.claude.com/docs/en/api/ip-addresses) if you need to allowlist Anthropic for conditional access or firewall rules.
+If you need to allowlist Anthropic for conditional access or firewall rules, see [Anthropic's list of outbound IP addresses](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses).
 
 ## Next steps
 

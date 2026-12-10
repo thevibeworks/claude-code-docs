@@ -6,11 +6,68 @@
 
 > Release notes for Claude Desktop
 
-**Coming soon: Code Mode on third-party installs that you manage**
+**v19.9903.0**
 
-2026-12-08
+2026-12-10
 
-From the first release after 18.57950, people can also turn on the experimental [Code Mode](https://code.claude.com/docs/en/code-mode) where you configure Claude Desktop by a device profile, a policy or a configuration server. This applies if `coworkEgressAllowedHosts` is `*` and you don't limit folders or built-in tools. It covers SSH hosts too. To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) before your computers update.
+Bundled Claude Code version: 2.1.341.
+
+For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Changed Cowork to get Ubuntu package updates over HTTPS. If you let Cowork reach Ubuntu's servers through a firewall, allow HTTPS to `archive.ubuntu.com` and `security.ubuntu.com`, and on Arm computers `ports.ubuntu.com`.
+* Reverted the Edit button on messages that wait for Claude's reply in a chat.
+* Fixed "Wait for Claude" never closing the app when a Cowork task was waiting for your answer.
+* Fixed a crash on Windows when the computer runs out of memory.
+* Fixed a crash on Mac when macOS put in a text replacement late.
+* Fixed Claude on Windows not updating where Windows can't download the update, such as when Delivery Optimization is off.
+* Fixed the Windows installer failing, or leaving Claude unable to start, when run again on an Arm PC that has the x64 version.
+* Fixed some cases where Claude did not fully close after you quit, which on macOS kept Claude from opening again.
+* Fixed Cowork tasks failing to start or resume on computers that keep many thousands of tasks.
+* Fixed Claude failing to open a Cowork task's own files on Windows when the task began before an update moved the app's data folder.
+* Fixed MCP servers that you add to `claude_desktop_config.json` by hand being deleted at the next save when a comma is missing or extra.
+
+**Code**
+
+* Added Undo clear and Redo clear to Code sessions, to bring back messages from before a `/clear`, also after a restart.
+* Changed Claude Code on macOS to apply settings under `Settings` in a `com.anthropic.claudecode` profile. A `cleanupPeriodDays` there permanently deletes older Code conversations, so remove it before computers update.
+* Fixed Auto-archive deleting files saved in a session's worktree after its pull request was merged, and SSH and WSL sessions losing ignored files from their worktree when unarchived right after being archived.
+* Fixed Code sessions and worktrees failing on Macs where an organization limits which apps can run.
+* Fixed scheduled tasks asking about the same website in Chrome at every run after you chose to always allow it.
+* Fixed a cause of the app freezing on Windows when a mapped network drive stops responding.
+
+**3P**
+
+* Added Claude Platform on AWS as an inference provider: set `inferenceProvider` to `anthropicAws`, with `inferenceAnthropicAwsRegion` and `inferenceAnthropicAwsWorkspaceId`.
+* Added Claude Models on Google Cloud (Anthropic managed) as an inference provider: set `inferenceProvider` to `anthropicGoogleCloud`, with `inferenceAnthropicGoogleCloudProjectId` and `inferenceAnthropicGoogleCloudWorkspaceId`.
+* Added `coworkVmDiskSizeGB`: the size of each user's disk for Cowork's working files, from 10 to 100 GB (10 if unset). An existing disk keeps its files and grows at the next start if the computer has 5 GB free.
+* Added `iosSimulatorEnabled`, off by default: shows the iOS Simulator in Code on macOS 15 or later with Xcode. Claude's simulator tools run outside Code's sandbox.
+* Added `mcpWriteToolsAlwaysAllowEnabled`: set it to `false` so people can't choose "Always allow" outside Code for connector tools that aren't marked read-only. Approvals that they saved for those tools stop applying there, except in scheduled tasks.
+* Added `artifactsClaudeEnabled` and `artifactsConnectorsEnabled`: set the first to `false` to stop live artifacts from asking Claude, and the second to stop them from calling people's connectors.
+* Added `artifactsDesignSystemsEnabled` (beta): set it to `false` so people can't add or pick a design system for Design and Slides.
+* Added Code Mode (experimental) to installs that you manage, for people who turn it on in `settings.json`, if `coworkEgressAllowedHosts` is `*` and you don't limit folders or built-in tools. To keep it off, add `REPL` to `disabledBuiltinTools`.
+* Added interactive pages from MCP servers to Code sessions. A page can load from the websites that it names, if `coworkEgressAllowedHosts` allows them.
+* Added SharePoint lists and HTML pages to the built-in Microsoft 365 connector, where `scope` allows them. By default, Claude asks before it changes or publishes anything. To turn both off, set `sharepoint_get_lists` to `blocked` in `toolPolicy`.
+* Added OneNote, sharing links, and contact details in people search to the built-in Microsoft 365 connector, where `scope` allows them. Add new permissions to `scope` only once every computer has this version.
+* Changed `disabledBuiltinTools`: an entry for `WebSearch` or `WebFetch` can now cover only Code, or everything except Code. Keep at least one plain entry in the list, or older versions turn off every built-in tool.
+* Changed `disabledBuiltinTools`: an entry `mcp__memory` now turns off Claude's memory outside Code. An entry that you already have, to block an MCP server named `memory`, does too.
+* Changed `allowedPluginMarketplaces`: automatic entries on your own server, and for four of Anthropic's marketplaces, now install without a commit SHA and follow the newest version. To keep one off, set `installationPreference` to `available` before computers update.
+* Changed plugins marked `required` in a `marketplace.json` on your gateway or configuration server: the app reinstalls them at each sync, and people can't remove them. To let people remove one, mark it `auto_install`.
+* Changed plugin marketplaces that set `metadata.pluginRoot`: a plugin stored there loads only if its `source` starts with `./` and gives its full path from the marketplace's root. Correct other entries before computers update.
+* Changed how `inferenceMaxTokensPerWindow` counts: it now includes all output of each model call while Claude is working, subagents' calls too. People reach the limit sooner in long tasks.
+* Changed web search through your organization's own search provider to run without asking in Cowork and Chat. To keep the question, set `WebSearch` to `ask` in `builtinToolPolicy`.
+* Changed `builtinBrowserBlockedDomains`: it now also applies when `builtinBrowserDefaultDomainPolicy` is `block`. If Claude can't open a site that you allow, remove it from the blocked list.
+* Changed archiving in Code: after a session's pull request merges, archiving by Auto-archive or by Claude deletes its worktree's untracked files in more cases. To keep such files, commit them or move them out of the worktree.
+* Removed the Cowork page from Settings. Its settings are now under Desktop app, and your Global instructions are in Your Claude.
+* Removed the Quick task button, "Open as quick task," and its keyboard shortcut.
+* Fixed the Setup window's firewall allowlist leaving out hosts that browser sign-in to claude.ai or Claude Console needs, such as `challenges.cloudflare.com`. If you use either sign-in, copy the list again.
+* Fixed automatic SSH reconnects on Mac and Linux giving empty answers to a jump host that asks for a password or code, which could lock an account.
+* Fixed a scheduled task that hadn't run yet losing its working folder a week after the session that created it was deleted, where `codeSessionRetentionDays` is set.
+* Fixed archiving a Cowork project deleting its name, instructions, links, and folders.
+* Fixed sign-in to the organization's configuration server showing "Sign-in did not complete" though it worked, and the Code window asking for sign-in with no button to press.
+* Fixed macOS asking to install the command line developer tools each time Claude starts or syncs plugins, where `allowedPluginMarketplaces` lists a Git marketplace.
+* Fixed Bedrock requests failing on networks that need a proxy when your AWS profile assumes a role.
 
 **v18.57950.2**
 
