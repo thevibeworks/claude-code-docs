@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-10T06:10:11.092798Z",
+    "fetch_date": "2026-12-10T15:02:57.350273Z",
     "section": "all"
   },
   "items": [
@@ -205,8 +205,8 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
       "status": "success",
       "path": "en/build-with-claude/search-results.md",
-      "sha256": "f842783a5c7750978eede138d3838d15da9107591f6106e9e4c7b7f3011375c7",
-      "size": 84397
+      "sha256": "2ab97025031c47256231845d8018fa8243dd23c0283b7b0f2da2830c9dd16ab2",
+      "size": 84576
     },
     {
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
@@ -8409,8 +8409,8 @@
       "url": "https://code.claude.com/docs/en/plugin-evals",
       "status": "success",
       "path": "en/docs/claude-code/plugin-evals.md",
-      "sha256": "af4454593d0c13b5ee94a0798365d3655858092ee320eda1f073333e1688fd3e",
-      "size": 66488
+      "sha256": "72b135bf1d33f4f2a18b3720348c1027692e6a9e8cb610ef1fb689a3b1583a6a",
+      "size": 66547
     },
     {
       "url": "https://code.claude.com/docs/en/plugins/publish",
