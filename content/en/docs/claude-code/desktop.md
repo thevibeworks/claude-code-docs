@@ -2326,7 +2326,7 @@ Managed settings override project and user settings and apply to Claude Code ses
 | `sshHostCommands` | give users [SSH connections whose host comes from a command](#distribute-commands-to-your-team), alongside their own. Desktop reads it from the managed settings file or MDM policy on the computer, and ignores it in [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md). Requires Claude Desktop v3.6556.0 or later on macOS or Linux, or v4.16336.0 or later on Windows, signed in with a Claude account. On Windows, Desktop also has to [connect through the OpenSSH client](#use-your-ssh-configuration). |
 | `sshHostAllowlist` | restrict [SSH sessions](#restrict-which-ssh-hosts-users-can-connect-to) to hosts whose resolved hostname matches one of these patterns. Read from managed settings only. With server-managed settings, [set the same list in both places](#which-ssh-host-allowlists-apply). |
 | `disableDesktopLocalSessions` | set to `true` to turn off [Code sessions that run on the device](#local-sessions-on-managed-devices), leaving SSH sessions to other hosts and cloud sessions available. Use the JSON boolean `true`. Read from managed settings only. Requires Claude Desktop v1.37937.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
-| `disableSshSavedPasswords` | set to the JSON boolean `true` to stop Desktop from offering to remember SSH passwords and from using or showing the ones it saved earlier. Turning it on doesn't delete them. Read from managed settings only. Requires Claude Desktop v1.49585.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
+| `disableSshSavedPasswords` | set to the JSON boolean `true` to stop Desktop from offering to remember SSH passwords and from using saved ones when it connects. Turning it on doesn't delete them. Read from managed settings only. Requires Claude Desktop v1.49585.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
 | `desktopMcpServersListScope` | choose where your managed `allowedMcpServers` and `deniedMcpServers` lists apply to the [MCP servers that users add to the desktop app](https://code.claude.com/docs/en/managed-mcp.md#local-servers-in-claude-desktop). Requires Claude Desktop v6.28899.2 or later. |
 | `managedMcpServers` | push MCP server configurations to all users. Available in third-party (3P) Desktop deployments only. In each entry, set a transport of `"http"`, `"sse"`, or `"stdio"`, connection details, and optionally a `toolPolicy` map to restrict which of that server's tools users can invoke. Deliver it through the managed settings file, MDM, or a Claude apps gateway policy's [`desktop` block](https://code.claude.com/docs/en/claude-apps-gateway-config#claude-desktop-overlay), since 3P deployments don't receive admin-console settings. To deliver it through the gateway, you need Claude Code v2.1.232 or later on the gateway server. This is the desktop app's own key; Claude Code reads a [same-named managed setting](https://code.claude.com/docs/en/managed-mcp.md#provide-servers-through-managed-settings) of its own, with a different entry shape. |
 
@@ -2524,7 +2524,10 @@ sso.claude.com
 *.claudemcpcontent.com
 ```
 
-With either list, also allow `hcaptcha.com` and `*.hcaptcha.com` for the [hCaptcha](https://www.hcaptcha.com) check at sign-in. If you block the hCaptcha hosts, sign-in can fail with a "couldn't verify your browser" message.
+With either list, also allow these third-party hosts for browser checks:
+
+* **`hcaptcha.com` and `*.hcaptcha.com`**: the [hCaptcha](https://www.hcaptcha.com) check at sign-in. If you block these hosts, sign-in can fail with a "couldn't verify your browser" message.
+* **`challenges.cloudflare.com`**: the Cloudflare checks that claude.ai can show before a page loads, including the sign-in page. If you block this host, the check doesn't finish.
 
 [Artifacts](https://code.claude.com/docs/en/artifacts.md) can also load fonts and JavaScript libraries from [third-party hosts](https://code.claude.com/docs/en/network-config.md#third-party-hosts-for-artifact-fonts-and-libraries).
 
@@ -2642,7 +2645,7 @@ The Desktop app loads MCP servers from `claude_desktop_config.json` into local C
 
 > [!NOTE]
 >
-> The standalone CLI does not read `claude_desktop_config.json`. On macOS and WSL, run `claude mcp add-from-claude-desktop` to copy those servers into `~/.claude.json`. See [Import MCP servers from Claude Desktop](https://code.claude.com/docs/en/mcp.md#import-mcp-servers-from-claude-desktop) for the import flow and scope options.
+> The standalone CLI doesn't load MCP servers from `claude_desktop_config.json`. On macOS and WSL, run `claude mcp add-from-claude-desktop` to copy those servers into `~/.claude.json`. See [Import MCP servers from Claude Desktop](https://code.claude.com/docs/en/mcp.md#import-mcp-servers-from-claude-desktop) for the import flow and scope options.
 
 ### Feature comparison
 

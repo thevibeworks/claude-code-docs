@@ -240,7 +240,11 @@ This applies to every worktree Claude Code creates with git: `--worktree` worktr
 
 If a worktree with the name you pass to `--worktree` already exists, Claude Code opens it instead of creating a new one. If Claude Code stops with an error containing `belongs to a different repository` or `is a leftover worktree`, see [The worktree directory `belongs to a different repository`](#belongs-to-a-different-repository).
 
-Claude Code reopens the worktree at its old tip or resets it to the repository's default branch. A reset needs the default `"fresh"` [base](#choose-the-base-branch) and all of these conditions:
+> [!WARNING]
+>
+> If you remove a worktree with `git worktree remove` and later reuse its name, Claude Code overwrites the `worktree-<name>` branch without checking for unmerged commits. Push or merge them first. If you've already lost commits, ask Claude to look for them with `git fsck --no-reflogs`.
+
+Claude Code reopens an existing worktree at its old tip or resets it to the repository's default branch. That reset needs the default `"fresh"` [base](#choose-the-base-branch) and all of these conditions:
 
 * The [sandbox](https://code.claude.com/docs/en/sandboxing.md#filesystem-isolation) isn't restricting file writes in your session, and neither the worktree's nor the main checkout's `.claude` settings files enable the sandbox.
 * The worktree has no uncommitted changes or untracked files that git reports. Gitignored files don't count.

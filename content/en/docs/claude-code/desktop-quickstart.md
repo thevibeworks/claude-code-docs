@@ -8,7 +8,7 @@
 
 The desktop app gives you Claude Code with a graphical interface. You can ask Claude to work on the code in a folder on your computer, then review the changes yourself, without using a terminal.
 
-Claude Code is in the **Code** tab at the top of the app's sidebar. This page walks through installing the app and starting your first session there. Claude Code requires a [Pro, Max, Ultra, Team, or Enterprise subscription](https://claude.com/pricing?utm_source=claude_code\&utm_medium=docs\&utm_content=desktop_quickstart_pricing).
+Claude Code is in the **Code** tab at the top of the app's sidebar. This page walks through installing the app and starting your first session there. You need a [Pro, Max, Ultra, Team, or Enterprise subscription](https://claude.com/pricing?utm_source=claude_code\&utm_medium=docs\&utm_content=desktop_quickstart_pricing) to follow along.
 
 > [card] [Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac\&utm_source=claude_code\&utm_medium=docs)
 >
@@ -30,6 +30,7 @@ To install on Windows 10 with an ARM64 processor, download the [ARM64 installer]
 >
 > * **Already set up**: see [Use Claude Code Desktop](https://code.claude.com/docs/en/desktop.md) for everything the Code tab can do
 > * **Want `claude` in your terminal**: [install the CLI](https://code.claude.com/docs/en/quickstart.md) separately
+> * **Using an Anthropic Console API key or a third-party provider**: see [the exception for the desktop app](https://code.claude.com/docs/en/feature-availability.md#features-that-require-a-claude-subscription) in features that require a Claude subscription
 > * **Using chat or Cowork**: see the [Claude Help Center](https://support.claude.com/)
 > * **Need more on installing or deploying the desktop app**: see the [Claude Desktop support articles](https://support.claude.com/en/collections/16163169-claude-desktop)
 
@@ -81,7 +82,7 @@ Type what you want Claude to do:
 * `Add tests for the main function`
 * `Create a CLAUDE.md with instructions for this codebase`
 
-A [session](https://code.claude.com/docs/en/desktop.md#work-in-parallel-with-sessions) is a conversation with Claude about your code. Each session tracks its own context and changes.
+A [session](https://code.claude.com/docs/en/desktop.md#work-in-parallel-with-sessions) is a conversation with Claude about your code.
 
 **4. Review and accept changes**
 

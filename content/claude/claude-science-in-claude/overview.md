@@ -42,6 +42,12 @@ You need a Pro, Max, Ultra, Team, or Enterprise plan. On Team and Enterprise pla
 
 Claude Science in Claude is in beta. It isn't available to some Enterprise organizations yet, or to organizations whose data and compliance configuration isn't supported yet.
 
+## HIPAA organizations
+
+Claude Science is not HIPAA eligible and isn't covered under your Business Associate Agreement (BAA), including the files you add and the code Claude runs on Anthropic's servers. You must keep protected health information out of Claude Science.
+
+Where it's available, an Owner can still choose to turn on Claude Science, at your organization's own risk, by accepting this notice during setup.
+
 ## Compliance API coverage
 
 On Enterprise plans with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) turned on, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls only sessions from the standalone Claude Science desktop app, add the chat endpoints so it also includes Claude Science chats from Claude.

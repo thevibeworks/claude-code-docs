@@ -3056,6 +3056,8 @@ When your `Stop` hook returns the following JSON, you see `Stop hook says: Pleas
 }
 ```
 
+When Claude returns [structured output](https://code.claude.com/docs/en/headless.md#get-structured-output) that matches your JSON schema, the turn ends. Your `Stop` hook runs, but it can't keep Claude working.
+
 ### StopFailure
 
 Runs instead of [Stop](#stop) when the turn ends due to an API error. Claude Code ignores the hook's output and exit code, apart from [`terminalSequence`](#emit-terminal-notifications). Use this to log failures, send alerts, or take recovery actions.
