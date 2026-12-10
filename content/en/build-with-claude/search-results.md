@@ -39,7 +39,7 @@ featureMetadata:
 **API support**: Usage differs by product.
 
 * **Messages API**: Send `search_result` blocks in a tool result or directly in a user message.
-* **Managed Agents**: Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events.
+* **Managed Agents**: Accepted only in tool results. Set `citations.enabled` to `true` in each `search_result` block. `agent.message` events don’t include citations.
 
 Search result content blocks let Claude cite your own content the same way it cites web search results: each citation carries the source and title you provided. Use them in RAG (Retrieval-Augmented Generation) applications where Claude needs to attribute answers to your documents.
 
@@ -2227,7 +2227,7 @@ Search results are available on every model and eligible for zero data retention
 #### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 
 * Availability: Available
-* Usage: Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events.
+* Usage: Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events. Each `search_result` block must include `citations`. Set `enabled` to `true`. Even so, `agent.message` events don’t include citations.
 
 | Status | Cloud platforms |
 | ----- | ----- |
