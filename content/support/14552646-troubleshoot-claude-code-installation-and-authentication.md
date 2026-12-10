@@ -8,7 +8,7 @@ These ten issues account for the large majority of installation and authenticati
 
 The installer added `claude` to your PATH, but your current shell has not picked it up yet. Open a new terminal, or run `source ~/.zshrc` (or `~/.bashrc`). On Windows, close and reopen PowerShell.
 
-## 2. npm install fails with `EACCES` / permission denied.
+## 2. npm install fails with EACCES / permission denied.
 
 This usually means the install was run with `sudo`, or your global npm directory is root-owned. Do not use sudo. Instead, use the native installer (`curl -fsSL https://claude.ai/install.sh | bash`), or fix npm's prefix with `npm config set prefix ~/.npm-global` and add that `bin` directory to your PATH.
 
@@ -22,7 +22,7 @@ Windows PATH leaks into WSL and overrides nvm. Prepend your Linux node to PATH i
 
 ## 5. Installer hangs or fails behind a corporate network.
 
-The download host (`storage.googleapis.com`) is likely blocked. Set your proxy first with `export HTTPS_PROXY=http://proxy.example.com:port`, then re-run the installer. If that is not possible, ask your IT team for the offline package.
+The download host (`downloads.claude.ai`) is likely blocked. Set your proxy first with `export HTTPS_PROXY=http://proxy.example.com:port`, then re-run the installer. If that is not possible, ask your IT team for the offline package.
 
 ## 6. **SELF_SIGNED_CERT_IN_CHAIN** or other TLS errors.
 
@@ -32,7 +32,7 @@ Your company injects its own certificate. Point Node at the corporate CA bundle:
 
 This usually means the localhost callback is blocked, which is common over remote SSH, in devcontainers, or behind a strict firewall. Use the manual flow instead: copy the URL printed in the terminal, complete login in any browser, then paste the returned code back into the terminal.
 
-## 8. "Not authenticated" even though you set `ANTHROPIC_API_KEY`.
+## 8. "Not authenticated" even though you set ANTHROPIC_API_KEY.
 
 There are three common causes: the key was exported in a different shell (run `echo` `$ANTHROPIC_API_KEY` to check), Claude Code has not yet been told to trust this key (it prompts once on first use; until you approve, `ANTHROPIC_API_KEY` takes precedence over any OAuth session only after that approval), or the key is a Console key but your organization requires SSO login instead.
 

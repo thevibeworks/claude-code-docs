@@ -92,7 +92,7 @@ Want to create something from scratch? The "Plugin Create" plugin walks you thro
 
 ## Turn on plugin sharing for your organization
 
-Owners and Primary Owners of Team and Enterprise organizations can turn on skill and plugin sharing for members of the organization. Plugin sharing uses the same settings and toggles as skill sharing.
+Owners and Primary Owners of Team and Enterprise organizations can turn skill and plugin sharing on or off for members of the organization. Plugin sharing uses the same settings and toggles as skill sharing. Sharing with specific people is on by default for Team plans and for Enterprise organizations that haven't changed this setting. It's off by default for HIPAA-ready organizations. Sharing with groups (Enterprise plans) is off by default.
 
 To enable plugin sharing:
 
@@ -108,7 +108,7 @@ To let users publish plugins to the organization library, use the **Publishing**
 
 ## Share a plugin
 
-After an Owner or Primary Owner turns on plugin sharing, you can share a plugin you uploaded or created in Customize with specific colleagues (Team and Enterprise plans) or with a group (Enterprise plans). The people you share with get your current version, and you can stop sharing at any time. Plugins you added from a marketplace can't be shared.
+When plugin sharing is on for your organization, you can share a plugin you uploaded or created in Customize with specific colleagues (Team and Enterprise plans) or with a group (Enterprise plans). The people you share with get your current version, and you can stop sharing at any time. Plugins you added from a marketplace can't be shared.
 
 **Note:** If you don't see the option to share, check with your organization owner.
 

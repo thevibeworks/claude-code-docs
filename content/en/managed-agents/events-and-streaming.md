@@ -305,6 +305,8 @@ To reconnect to an existing session without missing events, combine a new stream
 2. [List the full event history](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#list-past-events) to seed a set of seen event IDs.
 3. Tail the live stream, skipping any events already returned by the history list.
 
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), also answer the calls in the history that still wait for your answer. See [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
+
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
     This workflow needs more logic than a single shell command. Use the [Anthropic SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) to run it.
@@ -676,24 +678,29 @@ No event you send resumes a session paused at its budget. The work that the budg
 
 ## Answer tool calls that pause the session
 
-A session pauses when the agent calls a [custom tool](https://platform.claude.com/docs/en/managed-agents/tools#custom-tools) or when a tool call needs your confirmation under a [permission policy](https://platform.claude.com/docs/en/managed-agents/permission-policies). Both pauses follow the same sequence:
+A session can pause when the agent calls a [custom tool](https://platform.claude.com/docs/en/managed-agents/tools#custom-tools) or when a tool call needs your confirmation under a [permission policy](https://platform.claude.com/docs/en/managed-agents/permission-policies). Both pauses follow the same sequence:
 
 1. The session emits the tool call as an `agent.custom_tool_use`, `agent.tool_use`, or `agent.mcp_tool_use` event.
-2. The session pauses with a `session.status_idle` event whose `stop_reason.type` is `requires_action`. The blocking event IDs are in the `stop_reason.event_ids` array.
-3. For each blocking event ID, send a [`user.custom_tool_result`](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result) or a [`user.tool_confirmation`](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#confirm-a-tool-call) event. A custom tool result doesn’t have to wait for step 2.
-4. Once all blocking events are resolved, the session transitions back to `running`.
+2. Check the call’s [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) value](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated). If it’s `ask`, send a [`user.tool_confirmation` event](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#confirm-a-tool-call). Once a custom tool call is allowed, run the tool and send a [`user.custom_tool_result` event](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
+3. Once you resolve every blocking call, the session continues.
+
+If a call is still waiting when the session has nothing else to do, the session emits a `session.status_idle` event whose `stop_reason.type` is `requires_action`. Its `stop_reason.event_ids` lists the calls still waiting on you.
+
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent can continue while a call waits for your answer. The idle event can come much later or never. Answer each call when its event arrives, as step 2 says. Several idle events can list the same call, so run each call only once.
 
 In a multiagent session, the server cross-posts a subagent’s blocking events to the primary thread. See [Tool permissions and custom tools](https://platform.claude.com/docs/en/managed-agents/session-threads#tool-permissions-and-custom-tools).
 
 ### Return a custom tool result
 
-The `agent.custom_tool_use` event contains the tool name and input. Run the tool in your system. Then, send a `user.custom_tool_result` event, passing the event ID in the `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`) parameter along with the result content.
+The `agent.custom_tool_use` event contains the tool’s name, input, and [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) outcome](https://platform.claude.com/docs/en/managed-agents/permission-policies#act-on-the-outcome-of-each-call). If the call is allowed, run the tool in your system. Then, send a `user.custom_tool_result` event, passing the event ID in the `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`) parameter along with the result content.
 
-Without waiting for `session.status_idle`, you can send the result as soon as the `agent.custom_tool_use` event arrives. The session still emits `session.status_idle` with a `requires_action` stop reason for the call, and your client can ignore it. The server accepts a second result for the same call, but that result has no effect.
+Without waiting for `session.status_idle`, you can send the result for an allowed call as soon as the `agent.custom_tool_use` event arrives. Without async tools, the session still emits `session.status_idle` with a `requires_action` stop reason for the call, and your client can ignore it. The server accepts a second result for the same call, but that result has no effect.
 
-When you [reconnect to a paused session](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#reconnect-without-missing-events), `stop_reason.event_ids` on the latest `session.status_idle` event lists the calls to answer.
+When you [reconnect to a paused session](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#reconnect-without-missing-events), `stop_reason.event_ids` on the latest `session.status_idle` event lists the calls to answer. A call that you already approved still shows `ask`, so check the session’s events for your confirmation before you send another. Skip a call if its [session thread](https://platform.claude.com/docs/en/managed-agents/session-threads#session-thread-events) has terminated or already shows an `agent.tool_result` or `user.custom_tool_result` for it that you didn’t send.
 
-The following example answers each call as it arrives:
+In a session with async tools, the idle event’s list can be incomplete. See [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
+
+The following example handles each custom tool call by its `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`):
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -709,21 +716,56 @@ The following example answers each call as it arrives:
       for event in stream:
           match event.type:
               case "agent.custom_tool_use":
-                  result = call_tool(event.name, event.input)
-
-                  client.beta.sessions.events.send(
-                      session.id,
-                      events=[
-                          {
-                              "type": "user.custom_tool_result",
-                              "custom_tool_use_id": event.id,
-                              "content": [{"type": "text", "text": result}],
-                          },
-                      ],
-                  )
-              case "session.status_idle":
-                  if event.stop_reason and event.stop_reason.type == "end_turn":
-                      break
+                  match event.evaluated_permission:
+                      case "allow":
+                          client.beta.sessions.events.send(
+                              session.id,
+                              events=[
+                                  {
+                                      "type": "user.custom_tool_result",
+                                      "custom_tool_use_id": event.id,
+                                      "content": [
+                                          {
+                                              "type": "text",
+                                              "text": call_tool(event.name, event.input),
+                                          }
+                                      ],
+                                  },
+                              ],
+                          )
+                      case "ask":
+                          approved = approved_by_user(event.name, event.input)
+                          client.beta.sessions.events.send(
+                              session.id,
+                              events=[
+                                  {
+                                      "type": "user.tool_confirmation",
+                                      "tool_use_id": event.id,
+                                      "result": "allow" if approved else "deny",
+                                  },
+                              ],
+                          )
+                          if approved:
+                              client.beta.sessions.events.send(
+                                  session.id,
+                                  events=[
+                                      {
+                                          "type": "user.custom_tool_result",
+                                          "custom_tool_use_id": event.id,
+                                          "content": [
+                                              {
+                                                  "type": "text",
+                                                  "text": call_tool(
+                                                      event.name, event.input
+                                                  ),
+                                              }
+                                          ],
+                                      },
+                                  ],
+                              )
+                  # On deny, do nothing: the server answers the call itself.
+              case "session.status_idle" if event.stop_reason.type != "requires_action":
+                  break
   ```
 
   ```typescript TypeScript
@@ -731,22 +773,49 @@ The following example answers each call as it arrives:
 
   loop: for await (const event of stream) {
     switch (event.type) {
-      case "agent.custom_tool_use": {
-        const result = await callTool(event.name, event.input);
-
-        await client.beta.sessions.events.send(session.id, {
-          events: [
-            {
-              type: "user.custom_tool_result",
-              custom_tool_use_id: event.id,
-              content: [{ type: "text", text: result }]
+      case "agent.custom_tool_use":
+        switch (event.evaluated_permission) {
+          case "allow": {
+            await client.beta.sessions.events.send(session.id, {
+              events: [
+                {
+                  type: "user.custom_tool_result",
+                  custom_tool_use_id: event.id,
+                  content: [{ type: "text", text: await callTool(event.name, event.input) }]
+                }
+              ]
+            });
+            break;
+          }
+          case "ask": {
+            const approved = await approvedByUser(event.name, event.input);
+            await client.beta.sessions.events.send(session.id, {
+              events: [
+                {
+                  type: "user.tool_confirmation",
+                  tool_use_id: event.id,
+                  result: approved ? "allow" : "deny"
+                }
+              ]
+            });
+            if (approved) {
+              await client.beta.sessions.events.send(session.id, {
+                events: [
+                  {
+                    type: "user.custom_tool_result",
+                    custom_tool_use_id: event.id,
+                    content: [{ type: "text", text: await callTool(event.name, event.input) }]
+                  }
+                ]
+              });
             }
-          ]
-        });
+            break;
+          }
+        }
+        // On deny, do nothing: the server answers the call itself.
         break;
-      }
       case "session.status_idle":
-        if (event.stop_reason.type === "end_turn") {
+        if (event.stop_reason.type !== "requires_action") {
           break loop;
         }
         break;
@@ -759,24 +828,60 @@ The following example answers each call as it arrives:
   {
       if (streamEvent.Value is BetaManagedAgentsAgentCustomToolUseEvent toolUse)
       {
-          var result = await CallTool(toolUse.Name, toolUse.Input);
-
-          await client.Beta.Sessions.Events.Send(session.ID, new()
+          var permission = toolUse.EvaluatedPermission?.Value();
+          if (permission == BetaManagedAgentsAgentEvaluatedPermission.Allow)
           {
-              Events =
-              [
-                  new BetaManagedAgentsUserCustomToolResultEventParams
+              await client.Beta.Sessions.Events.Send(session.ID, new()
+              {
+                  Events =
+                  [
+                      new BetaManagedAgentsUserCustomToolResultEventParams
+                      {
+                          CustomToolUseID = toolUse.ID,
+                          Content = [new BetaManagedAgentsTextBlock { Text = await CallTool(toolUse.Name, toolUse.Input) }],
+                      },
+                  ],
+              });
+          }
+          else if (permission == BetaManagedAgentsAgentEvaluatedPermission.Ask)
+          {
+              var approved = await ApprovedByUser(toolUse.Name, toolUse.Input);
+              await client.Beta.Sessions.Events.Send(session.ID, new()
+              {
+                  Events =
+                  [
+                      new BetaManagedAgentsUserToolConfirmationEventParams
+                      {
+                          ToolUseID = toolUse.ID,
+                          Result = approved
+                              ? BetaManagedAgentsUserToolConfirmationEventParamsResult.Allow
+                              : BetaManagedAgentsUserToolConfirmationEventParamsResult.Deny,
+                      },
+                  ],
+              });
+              if (approved)
+              {
+                  await client.Beta.Sessions.Events.Send(session.ID, new()
                   {
-                      CustomToolUseID = toolUse.ID,
-                      Content = [new BetaManagedAgentsTextBlock { Text = result }],
-                  },
-              ],
-          });
+                      Events =
+                      [
+                          new BetaManagedAgentsUserCustomToolResultEventParams
+                          {
+                              CustomToolUseID = toolUse.ID,
+                              Content = [new BetaManagedAgentsTextBlock { Text = await CallTool(toolUse.Name, toolUse.Input) }],
+                          },
+                      ],
+                  });
+              }
+          }
+          // On deny, do nothing: the server answers the call itself.
       }
-      else if (streamEvent.Value is BetaManagedAgentsSessionStatusIdleEvent idle
-          && idle.StopReason?.Value is BetaManagedAgentsSessionEndTurn)
+      else if (streamEvent.Value is BetaManagedAgentsSessionStatusIdleEvent idle)
       {
-          break;
+          if (idle.StopReason.Value is not BetaManagedAgentsSessionRequiresAction)
+          {
+              break;
+          }
       }
   }
   ```
@@ -789,23 +894,59 @@ The following example answers each call as it arrives:
   	for stream.Next() {
   		switch event := stream.Current().AsAny().(type) {
   		case anthropic.BetaManagedAgentsAgentCustomToolUseEvent:
-  			result := callTool(event.Name, event.Input)
-  			if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
-  				Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
-  					OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
-  						CustomToolUseID: event.ID,
-  						Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
-  							OfText: &anthropic.BetaManagedAgentsTextBlockParam{
-  								Text: result,
+  			switch event.EvaluatedPermission {
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAllow:
+  				if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
+  							CustomToolUseID: event.ID,
+  							Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
+  								OfText: &anthropic.BetaManagedAgentsTextBlockParam{
+  									Text: callTool(event.Name, event.Input),
+  								},
+  							}},
+  						},
+  					}},
+  				}); err != nil {
+  					panic(err)
+  				}
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAsk:
+  				approved := approvedByUser(event.Name, event.Input)
+  				result := anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultDeny
+  				if approved {
+  					result = anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultAllow
+  				}
+  				if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserToolConfirmation: &anthropic.BetaManagedAgentsUserToolConfirmationEventParams{
+  							ToolUseID: event.ID,
+  							Result:    result,
+  						},
+  					}},
+  				}); err != nil {
+  					panic(err)
+  				}
+  				if approved {
+  					if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
+  						Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  							OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
+  								CustomToolUseID: event.ID,
+  								Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
+  									OfText: &anthropic.BetaManagedAgentsTextBlockParam{
+  										Text: callTool(event.Name, event.Input),
+  									},
+  								}},
   							},
   						}},
-  					},
-  				}},
-  			}); err != nil {
-  				panic(err)
+  					}); err != nil {
+  						panic(err)
+  					}
+  				}
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionDeny:
+  				// Do nothing: the server answers the call itself.
   			}
   		case anthropic.BetaManagedAgentsSessionStatusIdleEvent:
-  			if _, ok := event.StopReason.AsAny().(anthropic.BetaManagedAgentsSessionEndTurn); ok {
+  			if event.StopReason.Type != "requires_action" {
   				break loop
   			}
   		}
@@ -822,22 +963,52 @@ The following example answers each call as it arrives:
           switch (event.type().value()) {
               case AGENT_CUSTOM_TOOL_USE -> {
                   var toolUse = event.asAgentCustomToolUse();
-                  var result = callTool(toolUse.name(), toolUse.input());
-
-                  client.beta().sessions().events().send(
-                      session.id(),
-                      EventSendParams.builder()
-                          .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
-                              .customToolUseId(toolUse.id())
-                              .addTextContent(result)
-                              .build())
-                          .build());
+                  var permission = toolUse.evaluatedPermission().orElse(null);
+                  if (permission == null) {
+                      continue loop;
+                  }
+                  switch (permission.value()) {
+                      case ALLOW -> client.beta().sessions().events().send(
+                          session.id(),
+                          EventSendParams.builder()
+                              .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
+                                  .customToolUseId(toolUse.id())
+                                  .addTextContent(callTool(toolUse.name(), toolUse.input()))
+                                  .build())
+                              .build());
+                      case ASK -> {
+                          var approved = approvedByUser(toolUse.name(), toolUse.input());
+                          client.beta().sessions().events().send(
+                              session.id(),
+                              EventSendParams.builder()
+                                  .addEvent(BetaManagedAgentsUserToolConfirmationEventParams.builder()
+                                      .toolUseId(toolUse.id())
+                                      .result(approved
+                                          ? BetaManagedAgentsUserToolConfirmationEventParams.Result.ALLOW
+                                          : BetaManagedAgentsUserToolConfirmationEventParams.Result.DENY)
+                                      .build())
+                                  .build());
+                          if (approved) {
+                              client.beta().sessions().events().send(
+                                  session.id(),
+                                  EventSendParams.builder()
+                                      .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
+                                          .customToolUseId(toolUse.id())
+                                          .addTextContent(callTool(toolUse.name(), toolUse.input()))
+                                          .build())
+                                      .build());
+                          }
+                      }
+                      // On deny, do nothing: the server answers the call itself.
+                      default -> {}
+                  }
               }
               case SESSION_STATUS_IDLE -> {
-                  if (event.asSessionStatusIdle().stopReason().isEndTurn()) {
+                  if (!event.asSessionStatusIdle().stopReason().isRequiresAction()) {
                       break loop;
                   }
               }
+              default -> {}
           }
       }
   }
@@ -849,22 +1020,50 @@ The following example answers each call as it arrives:
   foreach ($stream as $event) {
       switch (true) {
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsAgentCustomToolUseEvent:
-              $result = callTool($event->name, $event->input);
-
-              $client->beta->sessions->events->send(
-                  $session->id,
-                  events: [
-                      [
-                          'type' => 'user.custom_tool_result',
-                          'custom_tool_use_id' => $event->id,
-                          'content' => [['type' => 'text', 'text' => $result]],
-                      ],
-                  ],
-              );
+              switch ($event->evaluatedPermission ?? null) {
+                  case 'allow':
+                      $client->beta->sessions->events->send(
+                          $session->id,
+                          events: [
+                              [
+                                  'type' => 'user.custom_tool_result',
+                                  'custom_tool_use_id' => $event->id,
+                                  'content' => [['type' => 'text', 'text' => callTool($event->name, $event->input)]],
+                              ],
+                          ],
+                      );
+                      break;
+                  case 'ask':
+                      $approved = approvedByUser($event->name, $event->input);
+                      $client->beta->sessions->events->send(
+                          $session->id,
+                          events: [
+                              [
+                                  'type' => 'user.tool_confirmation',
+                                  'tool_use_id' => $event->id,
+                                  'result' => $approved ? 'allow' : 'deny',
+                              ],
+                          ],
+                      );
+                      if ($approved) {
+                          $client->beta->sessions->events->send(
+                              $session->id,
+                              events: [
+                                  [
+                                      'type' => 'user.custom_tool_result',
+                                      'custom_tool_use_id' => $event->id,
+                                      'content' => [['type' => 'text', 'text' => callTool($event->name, $event->input)]],
+                                  ],
+                              ],
+                          );
+                      }
+                      break;
+              }
+              // On deny, do nothing: the server answers the call itself.
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionStatusIdleEvent:
-              if ($event->stopReason instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionEndTurn) {
-                  break 2;
+              if (!$event->stopReason instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionRequiresAction) {
+                  break 2; // Break foreach loop
               }
               break;
       }
@@ -875,31 +1074,57 @@ The following example answers each call as it arrives:
   client.beta.sessions.events.stream_events(session.id).each do |event|
     case event
     when Anthropic::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent
-      result = call_tool.call(event.name, event.input)
-      client.beta.sessions.events.send_(
-        session.id,
-        events: [
-          {
-            type: "user.custom_tool_result",
-            custom_tool_use_id: event.id,
-            content: [{type: "text", text: result}]
-          }
-        ]
-      )
+      case event.evaluated_permission
+      when :allow
+        client.beta.sessions.events.send_(
+          session.id,
+          events: [
+            {
+              type: "user.custom_tool_result",
+              custom_tool_use_id: event.id,
+              content: [{ type: "text", text: call_tool.call(event.name, event.input) }]
+            }
+          ]
+        )
+      when :ask
+        approved = approved_by_user.call(event.name, event.input)
+        client.beta.sessions.events.send_(
+          session.id,
+          events: [
+            { type: "user.tool_confirmation", tool_use_id: event.id, result: approved ? "allow" : "deny" }
+          ]
+        )
+        if approved
+          client.beta.sessions.events.send_(
+            session.id,
+            events: [
+              {
+                type: "user.custom_tool_result",
+                custom_tool_use_id: event.id,
+                content: [{ type: "text", text: call_tool.call(event.name, event.input) }]
+              }
+            ]
+          )
+        end
+      when :deny
+        # Do nothing: the server answers the call itself.
+      end
     when Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent
-      break if event.stop_reason.is_a?(Anthropic::Beta::Sessions::BetaManagedAgentsSessionEndTurn)
+      break unless event.stop_reason.is_a?(Anthropic::Beta::Sessions::BetaManagedAgentsSessionRequiresAction)
     end
   end
   ```
 </CodeGroup>
 
-If the agent has [workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) open, a custom tool call can arrive while the session stays `running`. The `requires_action` idle event arrives only when none of the [session’s threads](https://platform.claude.com/docs/en/managed-agents/session-threads) is working. Don’t wait for it: answer each call when its `agent.custom_tool_use` event arrives. The sample in [Follow a run](https://platform.claude.com/docs/en/managed-agents/workflow-runs#follow-a-run) shows how.
+This example doesn’t handle dropped streams or restarts. If a call closes while someone is approving it, such as after an interrupt or another client’s denial, the example still runs the tool. It also doesn’t answer confirmations for built-in or MCP tools. For production in Python, TypeScript, or Go, consider the SDK’s [tool runners](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference#session-tool-runner), which reconnect for you. To reconnect in your own code, see [Reconnect without missing events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#reconnect-without-missing-events).
 
 ### Confirm a tool call
 
 Send a `user.tool_confirmation` event, passing the event ID in the `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`) parameter. Set `result` (csharp, go: `Result`) to `"allow"` or `"deny"`. See [Respond to confirmation requests](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests) for which calls wait for a confirmation and how to explain a denial.
 
-The following example approves every pending call:
+A custom tool call whose `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) is `ask` takes the same `user.tool_confirmation`. Once you allow it, run the tool and [return a custom tool result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
+
+The following example approves every pending call. Use it only in a session that has no custom tools and doesn’t run in a self-hosted sandbox.
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -1090,7 +1315,7 @@ The following example approves every pending call:
   ```
 </CodeGroup>
 
-The previous example approves each call after the session goes idle. If the agent has [workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) open, a tool call can wait for your confirmation while the session stays `running`. Don’t wait for the idle event: when an `agent.tool_use` or `agent.mcp_tool_use` event arrives whose [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) value](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated) is `ask`, answer it. The sample in [Follow a run](https://platform.claude.com/docs/en/managed-agents/workflow-runs#follow-a-run) answers custom tool calls this way, and its introduction says how to add confirmations.
+The previous example approves each call after the session goes idle. If the agent has [workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) open or the session has async tools, a tool call can wait for your confirmation while the session stays `running`. Don’t wait for the idle event: when an `agent.tool_use`, `agent.mcp_tool_use`, or `agent.custom_tool_use` event arrives whose [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) value](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated) is `ask`, answer it. For custom tool calls, see [Act on the outcome of each call](https://platform.claude.com/docs/en/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
 
 ## Resume an idle session
 
@@ -1439,6 +1664,8 @@ The call returns as soon as the events are queued. The interrupt then takes effe
 
 The idle event’s `stop_reason.type` is `end_turn`, the same value as a turn that completes on its own. If workflow runs are open, the interrupt ends none of them. A run that’s running can keep the session `running`, so the `session.status_idle` event in step 2 might not arrive. See [Interrupt a session with runs open](https://platform.claude.com/docs/en/managed-agents/workflow-runs#interrupt-a-session-with-runs-open).
 
+In a session with async tools, the agent calls its tools from scripts that it writes. The interrupt also ends the unfinished scripts on the threads that it reaches and closes their calls. See [how an interrupt works with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#interrupt-the-agent).
+
 ## List past events
 
 Retrieve the full event history for a session:
@@ -1766,7 +1993,7 @@ If the agent’s primary model does not support mid-conversation system injectio
 
 ### System messages while a tool call is pending
 
-While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. If you send it on its own or with a `user.message`, the API rejects it until you resolve the pending tool events.
+While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. If you send it on its own or with a `user.message`, the API rejects it until you resolve the pending tool events. In this state, a session with async tools can accept a `user.message` with a `system.message` after it. See [Send a message while calls are open](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
 
 ## Next steps
 

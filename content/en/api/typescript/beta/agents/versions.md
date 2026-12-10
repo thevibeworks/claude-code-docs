@@ -283,6 +283,8 @@ interface BetaManagedAgentsCustomTool {
   /** JSON Schema for custom tool input parameters. */
   input_schema: BetaManagedAgentsCustomToolInputSchema;
   name: string;
+  /** Permission policy for this tool. Can be absent when none was set, which means always_allow. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy;
 }
 
 /** An AWS IAM role principal as returned in API responses. */

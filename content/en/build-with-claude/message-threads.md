@@ -657,7 +657,7 @@ A continue request returns a 404 error with `error.details.error_code` set to `t
 * The previous response is still generating.
 * The request comes from a different organization or workspace.
 * The request comes from a different user or service account from the one that created the thread. A thread created with a [workspace key (legacy)](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) stays with that key, so use the same key for the whole thread.
-* The new messages add something that the stored conversation can’t take. For example, the first image in a conversation that had none can return this error.
+* The new messages add something that the stored conversation can’t take. For example, the first image in a conversation that had none can return this error. With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), so can a `tool_result` block with `status: "running"` or a later `tool_result` block for such a call. [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
 * The previous response contains a `compaction` block, or the new messages contain one that has a summary. See [Message threads in Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#message-threads).
 
 To recover, follow these steps:
@@ -669,6 +669,8 @@ To recover, follow these steps:
 The SDK thread helper sends this create request once by itself. When it does, it leaves out the `cache_control` breakpoints of earlier turns.
 
 If a fallback model wrote the previous response, see [Use fallbacks with a thread](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks).
+
+With async tools, the new messages might have a `tool_result` block with `status: "running"` or a later block for such a call. If so, send them with the conversation in step 2 because a create request accepts every result that a request without `thread` accepts. Such a block in a later request can return the error again even right after a replay. That doesn’t always mean that the API couldn’t store the conversation: [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
 
 Some of these causes depend on who sends the request. To rule them out, use the same workspace and the same API key, user, or service account for every request of a thread. On Claude Platform on AWS, sign every request of a thread with credentials for the IAM role or IAM user that created the thread.
 
@@ -728,6 +730,7 @@ What you handle yourself:
 * **Dropped streams.** If a stream ends partway through a response, the helper keeps the finished blocks and any text that arrived, and the next turn sends the full conversation in a new create request. The helper doesn’t retry by itself: to re-send the interrupted turn instead, call `send()` (go, csharp: `Send()`; ruby: `send_message()`) with no messages. If the kept part ends in tool calls, answer them in your next message. If you stop reading a stream after it shows `stop_reason: "refusal"`, the helper treats that turn as a refusal.
 * **Compaction at a token threshold.** After a response with `stop_reason: "compaction"`, the helper’s next turn gets a 404 error. It then replays the full conversation, including the block, in a new create request, or stops using `thread` (see **Other errors**). A replay has messages before the block, so the API might not store it. If it doesn’t, the helper replays on every turn or stops using `thread`. To send only the summary, start a new thread from the params, with `messages` set to an `assistant` message that contains only the block. First, check that the block’s `content` is not `null`. If `stop_reason` is `"refusal"`, the helper takes back the messages that you gave to that call, so include them in your next request. See [Message threads in Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#message-threads).
 * **Other errors.** `thread_fingerprint_mismatch` and `thread_unsupported_request` errors reach your code. To carry on without `thread` after a `thread_unsupported_request` error, create the helper with `unsupported_request_behavior` (typescript, java, php: `unsupportedRequestBehavior`; go, csharp: `UnsupportedRequestBehavior`) set to `continue_unthreaded` (ruby: `:continue_unthreaded`; java: `CONTINUE_UNTHREADED`; csharp: `ContinueUnthreaded`; go: `BetaMessageThreadUnsupportedRequestBehaviorContinueUnthreaded`). With that setting, the helper also stops using `thread` when the first continue request after a replay returns `thread_not_found` again. The API might be unable to store that conversation. Without that setting, the helper replays on every turn. A tool runner that creates its own thread uses that setting by default.
+* **Async tools.** The helper’s replay resends two kinds of block as you sent them: a `tool_result` block with `status: "running"` and a later block for such a call. A call to the helper can fail before a response starts, for example, with an API error. The helper then drops the messages you gave to that call, so send them again.
 
 The SDK’s beta tool runner also uses a thread by default. You can turn off this default when you create the runner.
 
@@ -816,6 +819,7 @@ Threads don’t support these features:
 * [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) except `clear_thinking_20251015` with `keep: "all"`. A request that includes `thread` returns a 400 error if it uses `clear_tool_uses_20250919`, or `clear_thinking_20251015` with another `keep` value or without `keep`.
 * Organizations that have [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) enabled.
 * Organizations that have [Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks) turned on.
+* [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) in some cases. A continue request that sends a `tool_result` block with `status: "running"` or a later block for such a call can return a 404 error. [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
 
 The API rejects most requests that threads don’t support with a 400 error and the code `thread_unsupported_request`. When `error.details.unsupported` is present, it holds one of these values:
 

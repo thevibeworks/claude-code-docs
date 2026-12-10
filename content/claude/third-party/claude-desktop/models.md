@@ -60,7 +60,7 @@ Declare a larger window only for a model that accepts the larger requests. If th
 
 An effort level sets how much thinking Claude puts into each response. Higher levels give more thorough answers but take longer and use more tokens. Users choose the level with the **Effort** control in the model picker.
 
-Each model starts at Anthropic's recommended level unless you configure otherwise. The **Effort** control marks the recommended level **Default**.
+Each model starts at Anthropic's recommended level unless you configure otherwise. The **Effort** control marks the recommended level **Default**. For a model that Claude Desktop can't identify from its ID, see [Map an unrecognized model ID to a Claude model](#map-an-unrecognized-model-id-to-a-claude-model).
 
 ### Per-model effort cap
 
@@ -100,7 +100,10 @@ To check a value, go to **Help > Troubleshooting > Generate Diagnostic Report**,
 * **`model-selection.txt`**: the entry's `behavesAs` line says whether the picker uses the value. `(the picker offers that model's options)` means it does.
 * **`managed-config.txt`**: `behavesAs dropped: not an accepted value` under `Parse errors` means the value isn't a model ID. Enter a full ID such as `claude-sonnet-5`, not a family name such as `sonnet`.
 
-Without `behavesAs`, users can't change an unrecognized model's effort level. Its conversations and sessions never run above the `maxEffort` on its entry. When it's the default model, its new conversations and sessions start at [`defaultModelEffort`](https://claude.com/docs/third-party/claude-desktop/configuration#defaultmodeleffort), up to that cap. With only `maxEffort` set, they run at that cap.
+Without `behavesAs`, users can't change an unrecognized model's effort level. What `maxEffort` and [`defaultModelEffort`](https://claude.com/docs/third-party/claude-desktop/configuration#defaultmodeleffort) do for the model differs by provider:
+
+* **Amazon Bedrock and Google Cloud's Agent Platform**: Claude Desktop might not send an effort level for the model, and then neither setting has any effect. To make both settings apply, set `behavesAs`.
+* **Other providers**: the model's conversations and sessions never run above the `maxEffort` on its entry. When it's the default model, its new conversations and sessions start at `defaultModelEffort`, up to that cap. With only `maxEffort` set, they run at that cap.
 
 ## Start every conversation on the default model
 

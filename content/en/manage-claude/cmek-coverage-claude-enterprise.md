@@ -13,7 +13,7 @@ For Claude Platform, see [What CMEK covers on Claude Platform](https://platform.
 * Artifact content in conversations and the **Artifacts** tab. This includes Claude Design, Claude Slides, Claude Docs, and Claude Data. It also includes four types that are in beta: design systems, Claude Motion, Claude Sheets, and Claude Whiteboards. For the standalone Claude Design app, see [Encrypted with Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key).
 * Claude Code on the CLI, including message content.
 * Cowork in Claude Desktop.
-* Chats in the unified Claude experience, on the web only. **Computer access** is off.
+* Chats in the unified Claude experience on the web, in Claude Desktop, and in the mobile apps. The unified Claude experience brings chat and Cowork together.
 * Office agents, including Claude for Outlook.
 * Scheduled tasks in the unified Claude experience: each task’s name and instructions, and the content of its runs.
 * Claude in Chrome.
@@ -38,6 +38,7 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
 | [Skill and plugin security scanning](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise#skill-content-scanning) | Off. You can’t turn the setting on, and skills and plugins are installed without a scan. |
 | [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
+| Computer access | Off. You can’t turn the setting on. It lets Claude use a member’s computer in cloud runs of scheduled tasks and in chats on the web or in the mobile apps. The setting doesn’t govern chats in Claude Desktop on that computer. Claude in Chrome lets Claude use a member’s browser and has its own setting under [claude.ai > Organization settings > Claude in Chrome](https://claude.ai/admin-settings/browser-extension). |
 | Claude in Slack (beta) | Off. Claude declines requests, even if an admin turns the product on. |
 | Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
 | Claude Security (beta) | Off, regardless of your organization’s settings. |
@@ -52,6 +53,6 @@ The features that store this data stay available, but the data isn’t encrypted
 | Existing data before key setup | Written before [your key takes effect](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). |
 | Standalone Claude Design app (being deprecated) | The standalone Claude Design app at claude.ai/design is not supported with CMEK, and its data might not be encrypted under your key. The standalone app is closing. Claude Design content in conversations and the **Artifacts** tab is encrypted under your key, as listed under [Encrypted with your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
 | Personal preferences and Cowork Global instructions | Cowork **Global instructions** and the **Instructions for Claude** section of [Personal preferences](https://claude.ai/new#settings/account). These are set at the account level and shared across all of a user’s organizations. |
-| Account data for users in your organization | Includes names, email addresses, and profile pictures. |
+| Account data for users in your organization | Includes names, email addresses, profile pictures, and device names. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
 | Claude Code telemetry | When Claude Code connects through an LLM gateway or proxy (a custom `ANTHROPIC_BASE_URL`), CMEK does not apply to Claude Code’s operational telemetry. To turn this telemetry off, set the `DISABLE_TELEMETRY` environment variable to `1`, as described under [Telemetry services](https://code.claude.com/docs/en/data-usage#telemetry-services) in the Claude Code documentation. |

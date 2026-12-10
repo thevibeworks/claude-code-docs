@@ -843,6 +843,22 @@ Archive Session
 
                 - `Name string`
 
+                - `PermissionPolicy BetaManagedAgentsCustomToolPermissionPolicyUnion Optional`
+
+                  Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+                  - `type BetaManagedAgentsAlwaysAllowPolicy`
+
+                    Tool calls are automatically approved without user confirmation.
+
+                  - `type BetaManagedAgentsAlwaysAskPolicy`
+
+                    Tool calls require user confirmation before execution.
+
+                  - `type BetaManagedAgentsAutoPolicy`
+
+                    The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
             - `Version int64`
 
               format: int32
@@ -1032,6 +1048,22 @@ Archive Session
     When the session was archived. Null if not archived.
 
     format: date-time
+
+  - `AsyncTools BetaManagedAgentsSessionAsyncToolsUnion`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
+
+    - `type BetaManagedAgentsSessionAsyncToolsEnabled`
+
+      The agent can keep working while its tool calls run.
+
+      - `Type Enabled`
+
+    - `type BetaManagedAgentsSessionAsyncToolsDisabled`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `Type Disabled`
 
   - `Budget BetaManagedAgentsBudgetLimit`
 
@@ -1403,6 +1435,9 @@ func main() {
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

@@ -6,7 +6,7 @@ Claude Code usage analytics are available to:
 
 - **Team plans:** Owners and Primary Owners
 
-- **Enterprise plans:** Owners, Primary Owners, and Admins (requires a Chat + Claude Code seat for usage-based plans or Premium seat for seat-based plans)
+- **Enterprise plans:** Owners, Primary Owners, and Admins
 
 - **API Console:** Admin, Billing, and Developer roles
 

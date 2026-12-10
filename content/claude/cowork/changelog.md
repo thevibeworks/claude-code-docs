@@ -10,7 +10,25 @@
 
 2026-12-08
 
-From the next release, people can also turn on the experimental [Code Mode](https://code.claude.com/docs/en/code-mode) where you configure Claude Desktop by a device profile, a policy or a configuration server. This applies if `coworkEgressAllowedHosts` is `*` and you don't limit folders or built-in tools. It covers SSH hosts too. To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) before your computers update.
+From the first release after 18.57950, people can also turn on the experimental [Code Mode](https://code.claude.com/docs/en/code-mode) where you configure Claude Desktop by a device profile, a policy or a configuration server. This applies if `coworkEgressAllowedHosts` is `*` and you don't limit folders or built-in tools. It covers SSH hosts too. To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) before your computers update.
+
+**v18.57950.2**
+
+2026-12-09
+
+Bundled Claude Code version: 2.1.341.
+
+For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.341. The SSH helper is unchanged. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Otherwise, sessions there might not start.
+* Changed Accept edits mode to ask before running `mv`, unless an allow rule such as `Bash(mv *)` approves it.
+* Changed Bash commands on Windows to keep double backslashes as written. Check saved commands and skills that doubled them.
+
+**3P**
+
+* Changed sandboxed commands in the Code tab: where Claude Code's own settings turn on the sandbox, these commands can no longer read saved SSH and cloud logins. To keep access, set `sandbox.credentials.preset` to `"none"` and `parentSettingsBehavior` to `"merge"` in Claude Code's managed settings.
 
 **v18.57950.1**
 

@@ -267,6 +267,8 @@ Running `ant apply` with no arguments reconciles every file the lockfile tracks.
 
 If a resource was edited, archived, or deleted outside these files (in the Claude Console, for example), the plan ends with `This plan cannot be applied:` and the reason. The command then exits with `refusing to apply`. Pass `--force` to overwrite the edit or create a replacement.
 
+`ant apply` can also refuse a deployment that nobody edited, because some older versions read the `async_tools` field in the deployment response as an edit. To avoid this, update to CLI version 2.18.0 or later. From that version on, the command refuses a deployment that was paused or unpaused since its last apply, even if the server paused it after a failed run. Each time, check that nobody made other changes to your resources, and then pass `--force` for that apply only.
+
 Deleting a file leaves its resource in place with a warning, and `--prune` removes it (archiving it, or deleting it for a skill). Renaming a file therefore declares a new resource and leaves the old one in place until you prune.
 
 `ant apply` can’t adopt a resource you created in the Console or with `ant beta:agents create`. Only what’s in the lockfile is managed, and applying a file that describes an existing agent creates a second one. If you downloaded your agent from the Console with **Export as code**, the download includes its own `claude-lock.json`, so applying it updates the resources you built there.

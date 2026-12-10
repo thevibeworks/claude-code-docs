@@ -88,6 +88,9 @@ console.log(betaManagedAgentsSession.id);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -166,6 +169,8 @@ interface SessionCreateParams {
   agent: string | BetaManagedAgentsAgentParams | BetaManagedAgentsAgentWithOverridesParams;
   /** ID of the `environment` defining the container configuration for this session. */
   environment_id: string; // minLength: 1, maxLength: 128
+  /** Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with `enabled`, session creation fails with an error if the model does not support async tools. */
+  async_tools?: BetaManagedAgentsSessionAsyncToolsParams;
   /** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run — the agent's model and each callable agent's model — must have a public list price, or the request is rejected with reason `model_not_budgetable`. */
   budget?: BetaManagedAgentsBudgetLimit;
   /** Initial events to send to the `session` at creation, processed in order. Supports `user.message` and `user.define_outcome` events. Maximum 50 events. */
@@ -196,6 +201,8 @@ interface BetaManagedAgentsSession {
   agent: BetaManagedAgentsSessionAgent;
   /** When the session was archived. Null if not archived. */
   archived_at: string | null; // format: date-time
+  /** Whether the agent can keep working and respond to messages while its tool calls run. */
+  async_tools: BetaManagedAgentsSessionAsyncTools;
   /** The session's enforced spend ceiling, or null when no budget is set. */
   budget: BetaManagedAgentsBudgetLimit | null;
   /** A timestamp in RFC 3339 format */
@@ -256,6 +263,8 @@ interface BetaManagedAgentsAgentWithOverridesParams {
   /** The specific `agent` version to use. Omit to use the latest version. */
   version?: number; // format: int32
 }
+
+type BetaManagedAgentsSessionAsyncToolsParams = BetaManagedAgentsSessionAsyncToolsEnabledParams | BetaManagedAgentsSessionAsyncToolsDisabledParams;
 
 interface BetaManagedAgentsBudgetLimit {
   type: "limit";
@@ -408,6 +417,8 @@ interface BetaManagedAgentsSessionAgent {
   version: number; // format: int32
 }
 
+type BetaManagedAgentsSessionAsyncTools = BetaManagedAgentsSessionAsyncToolsEnabled | BetaManagedAgentsSessionAsyncToolsDisabled;
+
 interface BetaManagedAgentsOutcomeEvaluationResource {
   type: "outcome_evaluation";
   /** When the outcome reached a terminal result. Null while `pending`/`running`/`evaluating`. */
@@ -539,7 +550,7 @@ interface BetaManagedAgentsMCPToolsetParams {
   default_config?: BetaManagedAgentsMCPToolsetDefaultConfigParams | null;
 }
 
-/** A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event. */
+/** A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`). */
 interface BetaManagedAgentsCustomToolParams {
   type: "custom";
   /** Description of what the tool does, shown to the agent to help it decide when to use the tool. */
@@ -548,6 +559,8 @@ interface BetaManagedAgentsCustomToolParams {
   input_schema: BetaManagedAgentsCustomToolInputSchema;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
   name: string; // minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
+  /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
 }
 
 /** Low effort. Favors latency over reasoning depth. */
@@ -807,6 +820,16 @@ interface BetaManagedAgentsWebFetchURLSourceToolReference {
   name: string; // minLength: 1, maxLength: 128
 }
 
+/** The agent can keep working while its tool calls run. */
+interface BetaManagedAgentsSessionAsyncToolsEnabledParams {
+  type: "enabled";
+}
+
+/** The agent waits for the results of its tool calls before resuming work. */
+interface BetaManagedAgentsSessionAsyncToolsDisabledParams {
+  type: "disabled";
+}
+
 interface BetaMonetaryAmount {
   /** Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied. */
   amount: string; // maxLength: 19, pattern: ^(0|[1-9]\d*)$
@@ -927,6 +950,16 @@ interface BetaManagedAgentsCommitCheckout {
   sha: string; // minLength: 7, maxLength: 64, pattern: ^[0-9a-fA-F]+$
 }
 
+/** The agent can keep working while its tool calls run. */
+interface BetaManagedAgentsSessionAsyncToolsEnabled {
+  type: "enabled";
+}
+
+/** The agent waits for the results of its tool calls before resuming work. */
+interface BetaManagedAgentsSessionAsyncToolsDisabled {
+  type: "disabled";
+}
+
 interface BetaManagedAgentsGitHubRepositoryResource {
   type: "github_repository";
   id: string;
@@ -1039,6 +1072,8 @@ interface BetaManagedAgentsCustomTool {
   /** JSON Schema for custom tool input parameters. */
   input_schema: BetaManagedAgentsCustomToolInputSchema;
   name: string;
+  /** Permission policy for this tool. Can be absent when none was set, which means always_allow. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy;
 }
 
 /** An AWS IAM role principal as returned in API responses. */

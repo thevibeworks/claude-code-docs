@@ -131,7 +131,7 @@ After correcting the attribute mapping and completing the full sync:
 
 3. Confirm people aren't creating free accounts.
 
-4. If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4. If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ---
 
@@ -148,7 +148,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ---
 
-## **When to contact Support**
+## When to contact Support
 
 Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 

@@ -375,7 +375,7 @@ Where a memory store failure shows up depends on its kind:
 
 ### A custom tool call never returns
 
-If the session sits `idle` with a `requires_action` stop reason, no worker or client serves that tool. See [Serve a custom tool](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-custom-tools#serve-a-custom-tool).
+If the session sits `idle` with a `requires_action` stop reason, the call needs your [tool confirmation](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests), or no worker or client serves that tool. See [Serve a custom tool](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-custom-tools#serve-a-custom-tool).
 
 ### A wrapped MCP tool call hangs
 

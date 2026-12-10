@@ -235,6 +235,22 @@ List Deployments
 
     format: date-time
 
+  - `required BetaManagedAgentsSessionAsyncTools AsyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `class BetaManagedAgentsSessionAsyncToolsEnabled`
+
+      The agent can keep working while its tool calls run.
+
+      - `JsonElement Type = "enabled"`
+
+    - `class BetaManagedAgentsSessionAsyncToolsDisabled`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `JsonElement Type = "disabled"`
+
   - `required DateTimeOffset CreatedAt`
 
     Time the deployment was created.
@@ -755,6 +771,9 @@ await foreach (var item in page.Paginate())
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "created_at": "2026-03-15T10:00:00Z",
       "description": "Compiles yesterday's orders into a report every weekday morning.",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

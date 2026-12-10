@@ -121,6 +121,7 @@ This example shows the decoded payload of a Claude-issued assertion:
   "email": "alex@example.com",
   "aud": ["https://auth.example.com"],
   "client_id": "your-registered-client-id",
+  "resource": "https://mcp.example.com",
   "scope": "read write",
   "aud_tenant": "your-tenant-id",
   "iat": 1790000000,
@@ -129,10 +130,11 @@ This example shows the decoded payload of a Claude-issued assertion:
 }
 ```
 
-An identity provider can leave out `email` and set a different lifetime. Either kind of assertion can leave out `scope` and `aud_tenant`. These claims need extra handling:
+An identity provider can leave out `email` and `resource`, and set a different lifetime. Either kind of assertion can leave out `scope` and `aud_tenant`. These claims need extra handling:
 
 * **`aud_tenant`**: your ID for the customer's workspace, for when `iss` alone doesn't identify one. Administrators enter it in Claude for Claude-issued assertions, and otherwise in their identity provider if it has the field. Claude doesn't check the value, so use it only to choose the workspace.
 * **`client_id`**: for identity provider-issued assertions, the customer's identity provider sets this claim, and it must match the client ID that Claude presents to you. Name that client ID in your [setup documentation](#provide-setup-documentation). Adding or removing `private_key_jwt` can change that client ID and stop these sign-ins until administrators update it, so tell them first.
+* **`resource`**: the MCP server the access token is for. In Claude-issued assertions, it's the `resource` from that server's Protected Resource Metadata. If Claude can't fetch that metadata, or the value has a query or names another server, Claude sends the origin of the server's URL. An origin that you don't publish fails the **Resource** check. An identity provider can send an array or a value that the administrator entered. Name your `resource` in your [setup documentation](#provide-setup-documentation), and tell administrators before you start checking the claim.
 * **`auth_time`, `amr`, and `acr`**: optional in Claude-issued assertions. `auth_time` is when the identity provider authenticated the user, or otherwise when they signed in to Claude. Claude passes on `amr` and `acr` unchanged from the identity provider, and a missing `amr` doesn't mean the user skipped multi-factor authentication.
 
 ### Validate the identity assertion
@@ -143,7 +145,7 @@ An identity provider can leave out `email` and set a different lifetime. Either 
 
 First, find the one workspace the assertion is for. If you use tenant IDs and the assertion carries `aud_tenant`, take the workspace it names. Otherwise, take the workspace that registered `iss`, and reject the assertion if no workspace or more than one did.
 
-Then run these checks in order on every token request. Reject a failed **Resource** check with `invalid_target` and any other failure with `invalid_grant`:
+Then run these checks in order on every token request. Reject a failed `resource` parameter with `invalid_target` and any other failure with `invalid_grant`:
 
 1. **Issuer**: `iss` is an exact string match for a trusted issuer of that workspace. **Match the entire issuer URL, including its path, not just the host.** Claude issuer URLs differ only in the path, so a prefix or host match admits other customers' users. Check this before you fetch any keys.
 2. **Keys**: fetch `<iss>/.well-known/openid-configuration`, confirm that its `issuer` equals `iss`, and fetch the key set from its `jwks_uri`. A Claude issuer's document isn't a full OpenID Connect configuration, so read `issuer` and `jwks_uri` from it yourself. Ignore any key or key URL in the assertion's header, and don't pin a key. Cache keys as the response headers allow, and fetch them again when you see an unknown `kid`.
@@ -154,7 +156,7 @@ Then run these checks in order on every token request. Reject a failed **Resourc
 7. **Subject**: a `sub` claim is present.
 8. **Time**: `exp` hasn't passed and `iat` isn't in the future. Allow at most 60 seconds of clock skew.
 9. **Replay**: accept each `jti` from an issuer once, and remember it until `exp` plus your clock skew. Reject the request if `jti` is missing or you can't check it.
-10. **Resource**: if the request has a `resource` parameter ([RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)), the whole value matches the `resource` that one of your MCP servers publishes, staging included, ignoring a trailing slash, host letter case, and a default port. Issue the token for that server only. A request without `resource` passes this check.
+10. **Resource**: each value in the `resource` claim fully matches the `resource` that one of your MCP servers publishes, staging included. The request's `resource` parameter ([RFC 8707](https://www.rfc-editor.org/rfc/rfc8707)) fully matches a server the claim names, or any of your servers if there's no claim. Ignore a trailing slash, host letter case, and a default port. Issue the token only for the parameter's server, or for a server the claim names if there's no parameter. A request with neither passes this check.
 
 ### Find the user
 
@@ -300,7 +302,7 @@ Check that an assertion from a registered issuer signs the right user in, both w
 * An `aud_tenant` that names a workspace that hasn't registered the `iss`
 * An assertion presented a second time
 * An `aud` that isn't your authorization server's issuer
-* A `resource` that isn't one of your servers
+* A `resource` claim or parameter that isn't one of your servers, even when the other one is
 * A Claude-issued assertion for an address your service hasn't verified, on a domain the workspace hasn't verified
 
 For express admin setup, check that an administrator gets a passing connection test with each kind of issuer, and that every redirect back to Claude carries `iss` as your metadata advertises. Check that a run with a different issuer replaces the current ones. Then check that your server refuses:

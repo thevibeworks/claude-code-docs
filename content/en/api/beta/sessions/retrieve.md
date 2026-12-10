@@ -851,6 +851,22 @@ Get Session
 
                 - `name: string`
 
+                - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+                  Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+                  - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+                    Tool calls are automatically approved without user confirmation.
+
+                  - `BetaManagedAgentsAlwaysAskPolicy object`
+
+                    Tool calls require user confirmation before execution.
+
+                  - `BetaManagedAgentsAutoPolicy object`
+
+                    The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
+
             - `version: number`
 
               format: int32
@@ -1040,6 +1056,22 @@ Get Session
     When the session was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run.
+
+    - `BetaManagedAgentsSessionAsyncToolsEnabled object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `BetaManagedAgentsSessionAsyncToolsDisabled object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `budget: BetaManagedAgentsBudgetLimit or null`
 
@@ -1391,6 +1423,9 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

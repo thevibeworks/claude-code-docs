@@ -223,13 +223,17 @@ The Models API response can be used to determine which models are available for 
 
     Object mapping capability names to their support details. Keys are always present for all known capabilities.
 
-    - `BetaCapabilitySupport batch`
+    - `BetaCapabilitySupport asyncTools`
 
-      Whether the model supports the Batch API.
+      Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
 
       - `boolean supported`
 
         Whether this capability is supported by the model.
+
+    - `BetaCapabilitySupport batch`
+
+      Whether the model supports the Batch API.
 
     - `BetaCapabilitySupport citations`
 
@@ -457,6 +461,9 @@ public final class Main {
         "string"
       ],
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },

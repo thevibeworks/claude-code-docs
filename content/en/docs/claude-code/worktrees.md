@@ -101,6 +101,10 @@ Where you launch from, and how you resume, change what Claude Code re-enters:
 >
 > Before v2.1.212, a non-interactive resume stayed in the starting directory and `ExitWorktree` reported that there was no active worktree session to exit.
 
+### Resume a worktree session in VS Code
+
+To resume a worktree session in the VS Code extension, [reopen the conversation](https://code.claude.com/docs/en/vs-code-guide.md#resume-past-conversations). When you reopen it, or the extension [reopens it after a window reload](https://code.claude.com/docs/en/vs-code-guide.md#continue-conversations-after-a-reload), it resumes in the worktree if Claude Code created the worktree under `.claude/worktrees/` and it still exists. To open the worktree in a new VS Code window, click the **Open** or **Open worktree** button on the worktree banner in the chat panel.
+
 ### Transcript location
 
 When Claude enters or exits a worktree that Claude Code created with git, the transcript follows. Claude Code records the session under the session's new working directory, the same way [`/cd`](https://code.claude.com/docs/en/commands) does, so `/desktop` and `--resume` find it there. Exiting moves it back the same way. A worktree created by a [`WorktreeCreate` hook](#non-git-version-control) keeps its transcript at the launch directory.

@@ -46,7 +46,7 @@ Enterprise includes everything in the Team plan, plus the following:
 
 - **HIPAA-readiness**
 
-  - Eligible organizations can enable a HIPAA-ready configuration and accept a BAA from organization settings. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans).**
+  - Eligible organizations can enable a HIPAA-ready configuration and accept a BAA from organization settings. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
 
 ---
 
@@ -68,7 +68,7 @@ If your organization is on a seat-based plan with Standard and Premium seats, us
 
 ### How does usage apply across the team?
 
-On usage-based Enterprise plans, there's no token allowance to divide up. Instead, every team member's usage is metered and billed to the organization at API rates. One person's heavy usage doesn't reduce what's available to anyone else, because nothing is allocated in the first place. If you need cost predictability, admins can set spend limits at the organization or user level.
+On usage-based Enterprise plans, there's no token allowance to divide up. Instead, every team member's usage is metered and billed to the organization at API rates. On sales-assisted plans, one person's heavy usage doesn't reduce what's available to anyone else, because nothing is allocated in the first place. On self-serve plans, everyone's usage draws from the same credit balance, so one person's heavy usage depletes credits faster for everyone. When the balance hits zero, usage stops for the whole organization. If you need cost predictability, admins can set spend limits at the organization or user level.
 
 ---
 

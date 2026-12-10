@@ -1,6 +1,6 @@
 # Set organization instructions
 
-Organization instructions let owners of Team and Enterprise plans set custom instructions that Claude follows in every conversation across your organization. Use them to apply communication standards, formatting requirements, compliance guidance, or domain-specific context that should show up everywhere your team works with Claude.
+Organization instructions let owners of Team and Enterprise plans set custom instructions that Claude follows in chat, Claude Cowork, and Claude Code across your organization. Use them to apply communication standards, formatting requirements, compliance guidance, or domain-specific context that should show up in those products. They don't apply in Claude for Excel, Claude for PowerPoint, Claude for Word, or Claude for Outlook.
 
 Organization instructions are available to Owners and Primary Owners on Team and Enterprise plans.
 
@@ -8,10 +8,10 @@ Organization instructions are available to Owners and Primary Owners on Team and
 
 Claude supports two levels of instructions. Understanding how they interact helps owners and the people on your team get the most out of both.
 
-| **Level**                    | **Set by**                | **Scope**                                           | **Visibility**                         |
-| ---------------------------- | ------------------------- | --------------------------------------------------- | -------------------------------------- |
-| Organization instructions    | Owners and Primary Owners | All people in your organization, every conversation | Only Owners and above can view or edit |
-| Individual user instructions | Each user                 | That individual’s conversations only                | Only that user can view or edit        |
+| **Level**                    | **Set by**                | **Scope**                                                                | **Visibility**                         |
+| ---------------------------- | ------------------------- | ------------------------------------------------------------------------ | -------------------------------------- |
+| Organization instructions    | Owners and Primary Owners | All people in your organization, in chat, Claude Cowork, and Claude Code | Only Owners and above can view or edit |
+| Individual user instructions | Each user                 | That individual’s conversations only                                     | Only that user can view or edit        |
 
 When both are set, organization instructions take precedence. If an individual instruction directly contradicts an organization instruction, Claude favors the organization-level instruction. For example, if an organization instruction says “Always respond in formal English” but an individual instruction says “use a casual tone,” Claude responds formally.
 

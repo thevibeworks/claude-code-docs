@@ -45,9 +45,9 @@ Here’s what your identity team needs to do:
 
 1. **Update IdP group mappings** — Create or repurpose IdP groups to map users to the Claude Enterprise organization. Enable group mappings to assign seats automatically.
 
-2. **Ensure sufficient seats are purchased** — Before triggering a SCIM sync, verify the Claude Enterprise org has enough seats available. Users without available seats will be set to “Unassigned” status.
+2. **Ensure sufficient seats are purchased** — Before triggering a SCIM sync, verify the Claude Enterprise org has enough seats available. New users without available seats aren't added by the sync. Existing members whose mapped seat types are all full can be set to “Unassigned” status.
 
-3. **Confirm Claude Code access is enabled** — Confirm Claude Code is enabled for the Enterprise organization in admin settings, and — if you scope features with custom roles or groups — that your developer groups are granted Claude Code access.
+3. **Confirm Claude Code access is enabled** — Confirm that the seat type your developers will use includes Claude Code, and—if you scope features with custom roles or groups—that your developer groups are granted Claude Code access.
 
 4. **Trigger a sync** — Navigate to **[Organization settings → Organization and access](https://claude.ai/admin-settings/organization)**, find **Directory sync (SCIM)**, and click “Sync.” Note that this may be slow as this can trigger a big sync.
 

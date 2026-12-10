@@ -53,15 +53,15 @@ Subscribe to the webhooks that tell you when a session needs attention, and dele
 | Sessions that reach a budget or terminate | The `session.budget_reached` and `session.status_terminated` webhooks |
 | Scheduled runs that fail to start a session | The `deployment_run.failed` and `deployment.paused` webhooks |
 | MCP OAuth credentials that cannot refresh | The `vault_credential.refresh_failed` webhook |
-| Tool calls the server denied or paused | `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) on `agent.tool_use` and `agent.mcp_tool_use` events. In a multiagent session, also list each thread’s events |
+| Tool calls the server denied or paused | `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) on `agent.tool_use`, `agent.mcp_tool_use`, and `agent.custom_tool_use` events. In a multiagent session, also list each thread’s events |
 | What an agent did in a session | The Claude Console session viewer |
 | Behavior beyond what you granted the agent | An optional offline review job you run that reads each session’s events. See [Optionally have an offline reviewer read every transcript](https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring#optionally-have-an-offline-reviewer-read-every-transcript) |
 
 To see why a session went idle, list its events with `types` (curl: `types[]`; cli: `--type`; csharp, go: `Types`) set to `session.status_idle`, `order` (cli: `--order`; csharp, go: `Order`) set to `desc`, and `limit` (cli: `--max-items`; csharp, go: `Limit`) set to `1`. The event is named `session.status_idle`, and the webhook is named `session.status_idled`. If `stop_reason.type` is `requires_action`, the session is waiting on you, and `stop_reason.event_ids` lists the events it is waiting on. To answer them, see [Answer tool calls that pause the session](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session).
 
-In a self-hosted sandbox, an `agent.tool_use` event can be waiting for your sandbox to return the tool’s result. With workflow runs open, a tool call can wait for your answer while the session stays `running`. Answer each call when its event arrives. See [While a run is open](https://platform.claude.com/docs/en/managed-agents/workflow-runs#while-a-run-is-open).
+In a self-hosted sandbox, an `agent.tool_use` event can be waiting for your sandbox to return the tool’s result. With workflow runs open or in a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), a tool call can wait for your answer while the session stays `running`. Answer each call when its event arrives. See [While a run is open](https://platform.claude.com/docs/en/managed-agents/workflow-runs#while-a-run-is-open).
 
-You can miss a webhook delivery, so also list your sessions on a schedule and check the idle ones.
+You can miss a webhook delivery, so also list your sessions on a schedule and check the idle ones. With async tools, also check `running` sessions for calls that wait for your answer. To find those calls, see [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
 
 See [Subscribe to webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) and [Inspect sessions and track usage](https://platform.claude.com/docs/en/managed-agents/session-observability#inspect-a-session-in-the-console).
 

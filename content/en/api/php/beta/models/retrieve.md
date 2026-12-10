@@ -129,6 +129,9 @@ var_dump($betaModelInfo);
     "string"
   ],
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },

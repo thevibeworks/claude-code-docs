@@ -73,12 +73,17 @@ The API emits spans for your Messages API requests and Managed Agents sessions. 
 
 ### Admin API and CLI
 
-You can also add a destination with the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) instead of the Console. Sign in to the CLI as an admin, or use another [Admin API credential](https://platform.claude.com/docs/en/manage-claude/admin-api#authentication), such as an [Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys) or a service account key in `ANTHROPIC_API_KEY`. On Claude Platform on AWS, send the requests to `https://aws-external-anthropic.{region}.api.aws` instead, signed with your AWS credentials as in [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#making-requests). There, your [IAM policy](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions) determines who can manage destinations. A request can include only the workspaces of your AWS account in that Region.
+You can also add a destination with the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) instead of the Console. Sign in to the CLI as an admin, or use an [`org:admin` token](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#workload-ci-and-automation) for a service account with the admin role. An API key from the Claude Console, including an Admin API key, can only view and test destinations. Leave `ANTHROPIC_API_KEY` unset, because the SDK and the CLI send it instead of your sign-in or token.
+
+On Claude Platform on AWS, send the requests to `https://aws-external-anthropic.{region}.api.aws` instead, signed with your AWS credentials as in [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#making-requests). There, your [IAM policy](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions) determines who can manage destinations. A request can include only the workspaces of your AWS account in that Region.
 
 <CodeGroup>
   ```bash cURL
+  # Sign in once as an admin, which opens a browser.
+  ant auth login --profile admin --admin
+
   curl --fail-with-body -sS "https://api.anthropic.com/v1/organizations/telemetry_destinations" \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "authorization: Bearer $(ant auth print-credentials --profile admin --access-token)" \
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: telemetry-destinations-2026-08-11" \
     -H "content-type: application/json" \

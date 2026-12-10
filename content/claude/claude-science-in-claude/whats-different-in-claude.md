@@ -6,7 +6,7 @@
 
 > Compare Claude Science in Claude with the Claude Science desktop app: how you set up each one and where code runs.
 
-Claude Science in Claude and the separate Claude Science desktop app both give Claude tools for scientific work. If you used the separate Claude Science desktop app, see what changes when you work in Claude.
+Claude Science is moving from its own desktop app into Claude, and the app works until December 16, 2026 (January 8, 2027 on Enterprise plans). If you've used the app, see what changes when you work in Claude.
 
 > [!NOTE]
 >
@@ -18,8 +18,8 @@ This table compares the two in a few areas.
 
 | | The Claude Science desktop app | Claude Science in Claude |
 | - | - | - |
-| How you set it up | You installed it on macOS, Windows, or Linux | You use Claude Science plugins in Claude. On a Pro, Max, or Ultra plan, you add them yourself. On Team and Enterprise plans, an Owner turns on Claude Science in Claude |
-| Where code runs | On your computer or a Linux server, and on remote compute you connected | In the cloud by default, or on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) |
+| How you set it up | You installed it on macOS, Windows, or Linux | You turn it on in Claude. On Team and Enterprise plans, an Owner turns it on first |
+| Where code runs | On your computer or a Linux server, and on remote compute you connected | In the cloud by default, or on [your own computer, server, lab machine, or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) |
 | Scientific databases | Featured connectors, on by default | Skills and connectors in the Claude Science plugins |
 | The Reviewer | Runs by itself after responses, except on Pro | You run it from the chat's activity panel |
 
@@ -27,11 +27,11 @@ This table compares the two in a few areas.
 
 Some Claude Science desktop app features work differently in Claude.
 
-* **Specialists you made**: your Specialists come over as plugins if you use [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your app work to Claude. You can also make a new [plugin](https://claude.com/docs/plugins/create-with-claude.md) with the same skills and instructions. Claude uses them when they match the task or when you pick a skill.
-* **SSH hosts**: [connect each server or cluster again](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) by running one command on it. Remote compute connects over HTTPS instead of SSH. Code there runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default.
+* **Specialists**: the Specialists you made come over as plugins if you use [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your app work to Claude. To recreate one yourself, make a new [plugin](https://claude.com/docs/plugins/create-with-claude.md) with the same skills and instructions. Claude uses them when they match the task or when you pick a skill.
+* **SSH hosts**: [connect each server or cluster again](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) with remote control (recommended) or SSH. With remote control, code runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default. Over SSH, shell commands run without one.
 * **Modal**: connections don't come over. New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. You keep your Modal account, images, and data.
-* **BioNeMo NIM**: connections don't come over. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the [Claude Directory](https://claude.ai/directory) for updates.
+* **BioNeMo NIM**: connections don't come over. NVIDIA is building a plugin for BioNeMo NIM that will appear in the [Claude Directory](https://claude.ai/directory).
 
 ## Add work from the Claude Science desktop app to Claude
 
-If you used the separate Claude Science desktop app before, go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your work to Claude or to get answers about moving. On Team and Enterprise plans, an admin may need to allow it first.
+Go to [claude.ai/move-claude-science](https://claude.ai/move-claude-science) to add your work to Claude or to get answers about moving. On Team and Enterprise plans, an admin may need to allow it first.

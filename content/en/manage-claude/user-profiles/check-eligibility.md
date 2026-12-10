@@ -18,6 +18,14 @@ You need the following:
 * **To mark end customers, a user profile for each one:** See [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
 * **Credentials:** On your own machine, use [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication). For a workload, use a [workload identity federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#set-up-federation) with the `workspace:developer` scope. The credential needs the [developer role or higher](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs).
 
+To have Claude Code write the code for this check, run `claude update`. Then, run this prompt in the repository that builds your requests. It doesn’t work when Claude Code runs through a cloud platform or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) or when telemetry is off. Don’t paste end-customer names or the list into Claude Code.
+
+Let Claude Code write the code for the eligibility check
+
+```text
+/claude-api customer-zdr-eligibility
+```
+
 ## Check against the criteria
 
 This section is for platforms whose eligibility criteria Anthropic has already approved in writing. If you don’t have approved criteria, use the list: see [Get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list).
@@ -334,6 +342,8 @@ Where you separate these two groups depends on your platform:
 * **Claude Models on Google Cloud (Google managed):** Ask your account team.
 * **Microsoft Foundry:** Ask your account team.
 
+On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, accepting the terms doesn’t turn on access with ZDR by itself. Before you move eligible traffic to any cloud platform, wait for your Anthropic account team to confirm that access with ZDR is on.
+
 If your own usage is in the same organization as end-customer traffic, send it through a third workspace. If you plan to adopt [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), use a separate organization for your own usage instead. That way, you move your traffic only once.
 
 To set up workspaces, follow these steps:
@@ -366,7 +376,7 @@ Before you move eligible traffic, check your setup:
 
 1. Have an organization admin open the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console. If the page has a dropdown menu at the top, select each workspace there.
 2. Confirm that the workspace for end customers who aren’t eligible has standard data retention, and that the one for eligible end customers doesn’t. A wrong setting doesn’t return an error.
-3. Send one request through the workspace for eligible end customers to a model that your terms cover. The request [returns a `400` error](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) until access is on.
+3. Send one request through the workspace for eligible end customers to a model that your terms cover. Until access is on, the request returns a `404` or `400` error. For the `400` error, see [Model-specific data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 
 Don’t turn on 30-day retention in that workspace to clear the error. If the error continues, or if that workspace has standard data retention, contact your account team. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ask your account team how to check.
 

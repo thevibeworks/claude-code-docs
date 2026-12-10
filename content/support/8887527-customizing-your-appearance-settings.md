@@ -18,7 +18,7 @@
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2854377515/06694b9c7bf6e19499a882400cc7/fonts.png)
 
-In the refreshed look on Claude for iOS, open the side menu, tap the gear (or your initials or photo) to open Settings, then tap “Response font” and choose “Anthropic Sans” or “Anthropic Serif.”
+In the refreshed look on Claude for iOS, open the side menu, tap the gear (or your initials or photo) to open Settings, then tap “Appearance.” Tap “Response font” and choose “Anthropic Sans” or “Anthropic Serif.” If you don't see Appearance, “Response font” is on the main Settings list.
 
 ## Can I disable the sidebar?
 

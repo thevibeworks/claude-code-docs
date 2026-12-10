@@ -30,7 +30,13 @@ After the Claude app is installed, a Primary Owner or Owner sets up Claude Tag: 
 
 ## Control who can use Claude Tag
 
-In **Organization settings > Claude Tag**, Member Access has three modes: open to anyone in the Slack workspace, open to any member of your Claude organization, or only members whose role allows it. The third option is role-based access and is available on the Claude Enterprise plan. To restrict by role, set Member Access to "Only members whose role allows it" and grant the "Claude Tag in Slack" capability to a custom role. This setting applies to both channel mentions and direct messages. To set member access, see **[Restrict where Claude Tag operates](https://claude.com/docs/claude-tag/admins/restrict-access)**.
+In **Organization settings > Claude Tag**, find **Who can tag Claude** and click "Edit." When it's set to "Anyone in your connected Slack workspaces," anyone there can tag Claude in a channel, even without a Claude account.
+
+On Team plans, the other choice is "Only members of your organization." Only people with a connected Claude account in your organization can use Claude Tag.
+
+On Enterprise plans, the other choice is "Only roles with Claude Tag access." Only people with a connected Claude account and a role that grants the "Claude Tag in Slack" capability can use Claude Tag. Built-in roles (User, Admin, Owner, and Primary Owner) grant it automatically. Custom roles have it only if you grant it.
+
+Some organizations also see an option marked "(legacy)," because they saved a choice earlier that their plan no longer offers. This setting applies to both channel mentions and direct messages. To limit where Claude Tag works, see **[Restrict where Claude Tag operates](https://claude.com/docs/claude-tag/admins/restrict-access)**.
 
 [https://www.youtube.com/embed/JhipXUs1Y98?rel=0](https://www.youtube.com/embed/JhipXUs1Y98?rel=0)
 

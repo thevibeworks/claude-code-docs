@@ -50,7 +50,7 @@ Persisted event type strings follow a `{domain}.{action}` naming convention; the
     | `user.message` | A user message with text, image, or document content. |
     | `user.interrupt` | Stop the agent while it runs. It ends no [workflow run](https://platform.claude.com/docs/en/managed-agents/workflow-runs#interrupt-a-session-with-runs-open). |
     | `user.custom_tool_result` | Response to a custom tool call from the agent. |
-    | `user.tool_confirmation` | Approve or deny an agent or MCP tool call when a permission policy requires confirmation. |
+    | `user.tool_confirmation` | Approve or deny an agent, MCP, or custom tool call when a permission policy requires confirmation. |
     | `user.define_outcome` | Define an [outcome](https://platform.claude.com/docs/en/managed-agents/define-outcomes) for the agent to work toward. |
     | `user.tool_result` | For sessions with `self_hosted` [environments](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes) only, your integration is responsible for providing `agent_toolset` results. The SDK helpers and CLI do this automatically. |
   </Tab>
@@ -64,7 +64,7 @@ Persisted event type strings follow a `{domain}.{action}` naming convention; the
     | `agent.tool_result` | Result of running a prebuilt agent tool. |
     | `agent.mcp_tool_use` | Agent calls an MCP server tool. Carries `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) and, usually, `evaluation` (csharp, go: `Evaluation`) (see [how each call was evaluated](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated)). |
     | `agent.mcp_tool_result` | Result of running an MCP tool. |
-    | `agent.custom_tool_use` | Agent calls one of your custom tools. Respond with a `user.custom_tool_result` event. |
+    | `agent.custom_tool_use` | Agent calls one of your custom tools. If the call is allowed, respond with a `user.custom_tool_result` event. |
     | `agent.thread_context_compacted` | Conversation history was compacted to fit the context window. |
     | `agent.thread_message_received` | In a [multiagent](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) session, a message from another thread arrived on the thread whose stream carries this event. On the primary thread, an agent sent a report or question to the agent that the session runs. |
     | `agent.thread_message_sent` | In a [multiagent](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) session, the thread whose stream carries this event sent a message to another thread. On the primary thread, the agent that the session runs sent a task or follow-up message to another agent. |

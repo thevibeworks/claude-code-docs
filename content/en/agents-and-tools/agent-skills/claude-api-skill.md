@@ -29,8 +29,11 @@ When triggered, the skill equips Claude with:
 * **Model migration:** Step-by-step guidance for migrating to newer Claude models (including the breaking changes and behavior shifts on [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-5), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-5), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), and [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide))
 * **Preserved thinking migration:** Finding, measuring, and fixing the history edits that invalidate `thinking` blocks, available through the `/claude-api preserved-thinking-migration` subcommand
 * **User profile setup:** Changing your code to [create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests) for the end customers who use Claude through your product, available through the `/claude-api user-profiles` subcommand of the skill bundled with the latest version of Claude Code
+* **Customer ZDR eligibility:** Writing code to [check which end customers are eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility) for zero data retention (ZDR), available through the `/claude-api customer-zdr-eligibility` subcommand
 * **Current model information:** Model IDs, context window sizes, and pricing
 * **Common pitfalls:** Detailed guidance on avoiding frequent mistakes when integrating with the API
+
+The `customer-zdr-eligibility` subcommand needs the latest version of Claude Code. It isn’t available when Claude Code runs through a cloud platform or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) or when telemetry is off.
 
 **For Managed Agents (beta):**
 
