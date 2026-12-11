@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -45,6 +53,9 @@ Claude for PowerPoint runs on the following PowerPoint builds.
 * PowerPoint on the web
 * PowerPoint on Windows with a Microsoft 365 subscription, build 16.0.13127.20296 or later
 * PowerPoint on Mac, version 16.46 or later
+
+Claude for PowerPoint on Mac also needs macOS 13.3 or later. On earlier versions
+of macOS, use PowerPoint on the web in a current browser.
 
 ### Install for yourself
 
@@ -284,7 +295,8 @@ attached files that Anthropic keeps.
 
 Claude for PowerPoint does not inherit custom data retention settings
 your organization might have set. Activity is not included in Enterprise
-audit logs. For Enterprise organizations with the
+audit logs. Enterprise audit logs and the Compliance API are separate
+features. For Enterprise organizations with the
 [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api)
 enabled, Claude for PowerPoint sessions are included in the Compliance
 API. This coverage requires no additional setup: the same Compliance

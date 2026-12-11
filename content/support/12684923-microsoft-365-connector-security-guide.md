@@ -125,7 +125,7 @@ Owners and Primary Owners can connect a Microsoft Entra tenant and choose Micros
 
 - **The user who requested the Claude chat** can see the tool call results and Claude’s response incorporating the data
 
-- **Other users shared on the chat** can only see Claude’s response incorporating the result of the tool call
+- **Other users shared on the chat** can only see Claude’s response incorporating the result of the tool call. Members of your organization may also be able to open Microsoft 365 files that Claude gave you in the chat.
 
 - Each request creates a fresh data flow which is cleaned up after the response is returned. This doesn't remove a copy of a file that Claude has saved.
 

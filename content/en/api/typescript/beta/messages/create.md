@@ -126,13 +126,7 @@ console.log(betaMessage.id);
     "service_tier": "standard",
     "speed": "standard"
   },
-  "input_transformations": [
-    {
-      "path": "path",
-      "reason": "model_binding_mismatch",
-      "type": "thinking_dropped"
-    }
-  ]
+  "input_transformations": []
 }
 ```
 

@@ -149,7 +149,7 @@ In Google Docs, you also prompt Claude to propose text changes as cards you acce
 
 Regardless of mode, Claude stops and asks before it inserts an image from a web address, adds a link, or removes anyone's access. These show a "Security review" label and there is no "always allow" option for them.
 
-Claude cannot share the file, give anyone access, or change who owns it. It is also designed not to load arbitrary web pages into your file, or to create menus or scheduled automations. Claude is designed to refuse these requests.
+Claude cannot share the file, give anyone access, or change who owns it. It is also designed not to load arbitrary web pages into your file, or to create menus or scheduled automations, apart from the auto-open setting you turn on. Claude is designed to refuse these requests.
 
 ### What else is in the sidebar
 
@@ -173,7 +173,7 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 - Works only in Google Docs, Sheets, and Slides files. Google doesn’t support extensions in Word, Excel, or PowerPoint files, even when you open them in Docs, Sheets, or Slides. To use Claude on one, convert it first (**File > Save as Google Docs**, **Save as Google Sheets**, or **Save as Google Slides**) and open Claude in the new file.
 
-- Claude is designed to work only on the file it’s opened in. If you or your admin grants the Sheets permission for native Google charts, that permission lets Claude create spreadsheets, and read, change and delete any spreadsheet you can open, from all three apps. Claude can’t open, create, or copy other kinds of files in Drive, and can’t export the file as a PDF or download.
+- Claude is designed to work only on the file it’s opened in, apart from spreadsheets it creates for native Google charts in Slides. If you or your admin grants the Sheets permission for native Google charts, that permission lets Claude create spreadsheets, and read, change and delete any spreadsheet you can open, from all three apps. Claude can’t open, create, or copy other kinds of files in Drive, and can’t export the file as a PDF or download.
 
 - Keep the sidebar open while Claude is working. Closing it stops the current task.
 
@@ -197,13 +197,13 @@ Claude for Google Workspace is in beta. These are the limits people ask about mo
 
 - Connected Sheets tabs (live BigQuery data) cannot be read or edited. Use Data, Data connectors, Extract to pull the rows into a regular tab first.
 
-- Claude is designed not to create triggers, custom menus, or scheduled refreshes.
+- Apart from the auto-open setting you turn on, Claude is designed not to create triggers, custom menus, or scheduled refreshes.
 
 ### Google Slides
 
-- Charts Claude creates are inserted as images, not linked Sheets charts, so they do not update when numbers change. Ask Claude to regenerate the chart instead.
+- Unless native Google charts are available to you and you or your admin has granted the Sheets permission for them, charts Claude creates are inserted as images. These images don’t update when numbers change. Ask Claude to regenerate the chart instead.
 
-- Claude cannot refresh an existing linked chart. Click “Update” on the chart yourself after changing the source sheet.
+- Claude can refresh only the linked charts it created for you in the same presentation. For any other linked chart, click “Update” on the chart yourself after changing the source sheet.
 
 - Claude cannot insert images from a web address without your approval each time.
 
@@ -219,7 +219,7 @@ Claude needs two Google permissions to show a sidebar and edit the file it is op
 
 - Native Google charts in Slides: read, change and delete any spreadsheet you can open, and create new ones.
 
-- Auto-open in Docs and Sheets: create triggers, which run code without you starting it.
+- Auto-open in Docs and Sheets: create triggers, which run code without you starting it. Auto-open is off until you turn it on.
 
 Treat a permission granted in one app as granted in all three. Google may ask you to review these permissions before Claude opens. If you cancel that screen, Claude doesn’t open. If your admin installed Claude for you and has already granted these permissions, you shouldn’t see it.
 

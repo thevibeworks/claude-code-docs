@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -61,6 +69,20 @@ To save **Allow** or **Allow with review** for future tasks in every channel, se
 
 To change a saved answer, open the Claude app in Slack and select its **Home** tab. The **Home** tab offers **Auto mode**, **Ask every time**, and **Allow with review**. **Ask every time** is the setting before you save a choice.
 
+### Tool permissions for personal connectors
+
+Once you've allowed a task, with **Allow** or **Allow with review**, Claude doesn't ask you about every tool it uses.
+
+This table shows what Claude does with a connector's tool in a channel thread, for each permission the tool can have:
+
+| Permission | Who sets it | What Claude does in a channel thread |
+| :- | :- | :- |
+| **Always allow** | You, under [**Tool permissions**](https://claude.com/docs/connectors/getting-started.md#manage-or-disconnect-a-connector) | Uses the tool without asking you. |
+| **Needs approval** | You | Uses the tool without asking you when it helps with what you asked for. Auto mode stops actions that look risky or uninvited, such as creating a ticket you didn't ask for. [Auto mode in Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) treats this setting the same way. |
+| **Always ask** | You | Doesn't use the tool. |
+| **Always ask** (previously **Needs approval**) | An Owner, for the whole organization | Asks you before each use, in a prompt only you can see. |
+| **Blocked** | You, or an Owner for the whole organization | Doesn't use the tool. |
+
 ### Review results before posting
 
 Claude can hold a result and show it to you before anything posts to the channel. When you chose **Allow with review**, Claude holds every result. When you chose **Allow**, Claude holds a result when the content looks sensitive and posts the rest directly.
@@ -88,6 +110,8 @@ To manage personal connectors for the whole organization, an admin goes to [`cla
 
 * **Require human review of every message that uses personal connectors.** On the Enterprise plan, an admin can turn this switch on so that Claude holds every result for the requester's review, not only the ones the [sensitive-content check](#review-results-before-posting) flags. With it on, the prompt no longer offers **Allow** and the **Home** tab no longer offers **Auto mode**. With it off, and on the Team plan, which has no such switch, each member's own [choice](#approve-connector-use) decides which results Claude holds.
 * **Sensitive information requiring review.** Shows examples of what the check looks for. An Owner can add topics of their own under **Additional topics**, for example "Board meeting notes are confidential", and Claude holds results that touch them.
+
+Reviewing a result doesn't undo what Claude already did, such as creating a ticket. To have Claude ask before each use of a tool, an Owner sets that tool to **Always ask** in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors). The setting applies wherever members use the connector in Claude, as well as in Slack. For the steps, see [Restrict actions within connected services](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 There is no setting that turns personal connectors in channels off for an organization. To keep a service out of channels entirely, manage the connector itself in your organization's [connector settings](https://claude.com/docs/connectors/getting-started.md).
 

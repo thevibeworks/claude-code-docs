@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -97,7 +105,7 @@ inference goes to `api.anthropic.com`.
 | `claude.ai` | Always | Anthropic OAuth sign-in and feature-flag evaluation. |
 | `hcaptcha.com`, `*.hcaptcha.com` | Always | hCaptcha browser check on the `claude.ai` sign-in and approval pages, which open in the user's web browser. If these domains are blocked, the sign-in approval can fail with a message that the browser couldn't be verified. |
 | `assets-proxy.anthropic.com` | Always | Scripts and stylesheets for the `claude.ai` sign-in and approval pages, which open in the user's web browser. If this domain is blocked, the approval page can't finish loading, and the sign-in can't be approved. |
-| `api.anthropic.com` | Always | Claude inference API, file uploads, code-execution containers, and each user's list of MCP connectors. |
+| `api.anthropic.com` | Always | Claude inference API, file uploads, code-execution containers, each user's list of MCP connectors, and [diagnostic traces](https://claude.com/docs/office-agents/data-storage.md#what-leaves-the-device). |
 | `appsforoffice.microsoft.com` | Always | Microsoft Office.js runtime script (required by all Office add-ins). |
 | `ajax.aspnetcdn.com` | Always | Microsoft Ajax JavaScript Library, which Office and Office add-ins use. Microsoft lists this domain as required for Microsoft 365. |
 | `login.microsoftonline.com` | If using Outlook | Microsoft Entra ID sign-in via Nested App Auth for the Graph token. |
@@ -1745,7 +1753,7 @@ to members of an organization that
 | Skills | Yes | Yes: built-in skills, skills your admin provides, and skills users upload. |
 | File uploads | Yes | Yes, but uploaded files aren't available to code execution. |
 | Web search | Yes | Vertex AI direct, Foundry direct, and gateways the add-in detects as routing to Vertex AI, Foundry, or the Anthropic API, where the provider allows it. The add-in checks when it connects and when you change models. Not available on Bedrock. |
-| Code execution | Yes | Foundry direct, and gateways the add-in detects as routing to Foundry or the Anthropic API, where the provider allows it, checked the same way. Not available on Bedrock or Vertex AI. |
+| Code execution | Yes | Foundry direct, and gateways the add-in detects as routing to Foundry or the Anthropic API, where the provider allows it, checked the same way. On Foundry, code execution needs a deployment hosted on Anthropic and isn't available on deployments hosted on Azure. Not available on Bedrock or Vertex AI. |
 
 On a gateway using `gateway_api_format: anthropic`, the add-in tells
 where requests go from the `id` in the gateway's response, so the gateway

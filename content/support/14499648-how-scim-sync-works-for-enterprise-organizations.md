@@ -26,7 +26,7 @@ Some actions trigger a manual sync immediately, and you can also run one on dema
 
 ### Actions that trigger a manual sync
 
-- **Changing the provisioning mode to SCIM.** Any member not in your IdP directory is removed, and any member in your IdP directory is added. If you save with **Enable group mappings** off, wait for this initial resync before configuring group mappings. To have the resync follow your group mappings instead, set them up before you save. The exception is if you plan to map any group to "Custom." **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)** gives the steps for both.
+- **Changing the provisioning mode to SCIM.** Any member not in your IdP directory, or whose email isn't on one of your verified domains, is removed. Any member in your IdP directory is added if their email is on a verified domain and, if your organization has a seat limit, a seat is available. If **Enable group mappings** is on, only members of a mapped group are added, and existing members who aren't in a mapped group are removed. The Primary Owner is never removed. If you save with **Enable group mappings** off, wait for this initial resync before configuring group mappings. To have the resync follow your group mappings instead, set them up before you save. The exception is if you plan to map any group to "Custom." **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)** gives the steps for both.
 
 - **Enabling group mappings.** The full list of members and groups updates. New and existing members' roles are enforced by the group mapping and can't be overridden manually. If you also map groups to seat types, a member's seat type follows the group mapping too. You can still change a seat type manually, but it may be reset the next time that member is synced. After saving a new mapping, click "Sync."
 
@@ -52,7 +52,7 @@ You can trigger a manual sync from two places in your admin settings.
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2312613548/44cd5970ee3c3b2c7f8dcd592d71/image+%2824%29.png)
 
-3. Select whether to sync members, groups, or both.
+3. In the dialog that opens, review the preview, which shows changes to members but not groups. Then click "Sync."
 
 **From the Manage SCIM page**
 
@@ -60,9 +60,7 @@ You can trigger a manual sync from two places in your admin settings.
 
 2. Click "Sync."
 
-3. Select whether to sync members, groups, or both:
-
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2312608119/e4b0ef4f309f3c4eac8311a6ef47/image.png)
+3. In the dialog that opens, review the preview, which shows changes to members but not groups. Then click "Sync."
 
 **Note:** If you trigger a manual sync while background changes are processing, your organization takes the most recent change for each member or group. If multiple changes are queued for the same member or group, you may need to resync again to make sure everything applies correctly.
 
@@ -76,7 +74,7 @@ If a sync would remove an unusually large share of your members, the preview sho
 
 ## Member sync vs. group sync
 
-When you trigger a manual sync, you can choose to sync members, groups, or both. Here's what each does:
+A manual sync always covers both members and groups. Here's what each part does:
 
 - **Member sync** updates your organization's record of which members are mapped to seats, seat tiers, and seat roles (Custom, User, Admin, Owner). This can affect members' login access to Claude.
 
@@ -98,7 +96,7 @@ To check whether your organization's membership and groups are current, you have
 
 Before you trigger a manual resync, keep these in mind:
 
-- **Changing the provisioning mode to SCIM removes members not in your IdP directory.** Confirm that all existing members are in your IdP directory before changing provisioning mode.
+- **Changing the provisioning mode to SCIM removes members not in your IdP directory.** Confirm that all existing members are in your IdP directory, and that their emails are on your verified domains, before changing provisioning mode.
 
 - **Updating a member's email creates a new member record.** The member with the old email is removed, and a new member with the new email is created.
 

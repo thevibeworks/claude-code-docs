@@ -131,6 +131,8 @@ Create Skill
 
   - `:"ce-connectors-2026-09-16"`
 
+  - `:"ce-project-tags-2026-10-09"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -442,6 +444,8 @@ List Skills
 
   - `:"ce-connectors-2026-09-16"`
 
+  - `:"ce-project-tags-2026-10-09"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -729,6 +733,8 @@ Get Skill
 
   - `:"ce-connectors-2026-09-16"`
 
+  - `:"ce-project-tags-2026-10-09"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -1010,6 +1016,8 @@ Delete Skill
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
 
   - `:"efs-2026-10-01"`
 
@@ -1351,6 +1359,8 @@ Create Skill Version
 
   - `:"ce-connectors-2026-09-16"`
 
+  - `:"ce-project-tags-2026-10-09"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -1626,6 +1636,8 @@ List Skill Versions
 
   - `:"ce-connectors-2026-09-16"`
 
+  - `:"ce-project-tags-2026-10-09"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -1888,6 +1900,8 @@ Download a skill version's content as a zip archive.
 
   - `:"ce-connectors-2026-09-16"`
 
+  - `:"ce-project-tags-2026-10-09"`
+
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
@@ -2083,6 +2097,8 @@ Get Skill Version
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
 
   - `:"efs-2026-10-01"`
 
@@ -2340,6 +2356,8 @@ Delete Skill Version
   - `:"ce-claude-code-managed-settings-2026-10-06"`
 
   - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
 
   - `:"efs-2026-10-01"`
 

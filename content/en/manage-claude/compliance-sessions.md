@@ -401,7 +401,10 @@ To retrieve a chat in the unified Claude experience, including the part that ran
 
 In the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience), a project’s conversation and each of its threads run as one or more remote sessions. On each one, `product_surface` is `claude_projects` and `claude_project_id` is the project’s ID. `user` identifies the project’s owner, and `agent_id` is `null`. A thread that runs on a user’s machine can also be returned as a local session, and no field links the two.
 
-The remote session list returns these sessions. Without a project filter, it leaves out sessions that started before the Compliance API covered these projects for your organization, so use the filter to list those. With or without the filter, the list does not return a session that started before November 12, 2026.
+The remote session list returns these sessions, but it can leave some out:
+
+* With or without a project filter, the list does not return a session that started before November 12, 2026.
+* Without the filter, the list also leaves out sessions that started before the Compliance API covered these projects for your organization. Use the filter to list those.
 
 To list only the sessions of specific projects, pass 1–10 `project_ids[]` values. The filter takes only the IDs of projects in the new projects experience (`is_coordinated` is `true`), which you can get from [List projects](https://platform.claude.com/docs/en/api/compliance/apps/projects/list). The request must cover exactly one organization: if your key can read several, pass the project’s `organization_uuid` as the only `organization_ids[]` value. You cannot combine the filter with `user_ids[]`. The filter accepts projects that together hold up to 5,000 sessions. A request that breaks one of these rules returns a 400. See [Invalid project filter](https://platform.claude.com/docs/en/manage-claude/compliance-errors#invalid-project-filter). The following request lists one project’s sessions.
 
@@ -438,7 +441,9 @@ curl --fail-with-body -sS -G \
 }
 ```
 
-The filter returns scheduled task runs that take place in the project conversation or a thread. It does not return runs that have a session of their own. Apart from threads on a user’s machine, it does not return sessions that one of the project’s sessions starts for a user. The project’s `chats_count` does not count them either.
+The filter returns scheduled task runs that take place in the project conversation or a thread. It does not return runs that have a session of their own.
+
+Apart from threads on a user’s machine, the filter does not return sessions that one of the project’s sessions starts for a user. The project’s `chats_count` does not count them either.
 
 ### Poll for sessions with new activity
 
@@ -569,7 +574,7 @@ The remote session endpoints do not return a session after it is deleted, and it
 
 The remote session list returns cloud runs of Cowork scheduled tasks, including tasks that users create in the unified Claude experience. These limits apply:
 
-* **Claude Code tasks:** The list does not return runs of [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines), unless the run takes place in the conversation or a thread of a project in the new projects experience. See [List a project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions). A user creates one, for example, by adding a repository, a GitHub event trigger, or an API trigger in the scheduled task form.
+* **Claude Code tasks:** The list returns runs of [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines) only when they take place in the conversation or a thread of a project in the new projects experience. See [List a project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions). A user creates a Claude Code cloud scheduled task, for example, by adding a repository, a GitHub event trigger, or an API trigger in the scheduled task form.
 * **Managing tasks:** No Compliance API endpoint lists, retrieves, or deletes scheduled tasks.
 * **Changes to tasks:** The [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) does not record when a user creates, edits, or deletes a task.
 * **Deleted tasks:** When a user deletes a task, the sessions that its runs started are deleted and cannot be recovered through the Compliance API. The Activity Feed does not record those deletions.

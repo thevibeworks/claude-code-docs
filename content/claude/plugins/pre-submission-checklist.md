@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -61,6 +69,7 @@ The report covers only the commit that validation read, so it doesn't change whe
 Validation produces a report in the submission form, and the scan's results appear on the plugin's page in the developer portal. Each finding has one of these results:
 
 * **Blocks:** the report marks the finding **Blocking**. You can't submit the plugin until you fix the problem and validate again
+* **Refused after you submit:** the report marks the finding **Will be refused**. You can submit, but the scan refuses the version until you fix the problem or win an appeal
 * **Held for a reviewer:** the report marks the finding **Policy hold**. You can submit, and an Anthropic reviewer reads the held version before it can go live. A hold isn't a rejection. The scan can raise the same hold again on each new version.
 * **Warning:** the report shows the finding, and you can submit without fixing it. The plugin still has to follow the Anthropic Software Directory Policy
 * **Note:** the report gives information, and nothing needs fixing
@@ -137,7 +146,7 @@ A package launcher is a command that downloads a package and runs it: `npx`, `bu
 
 | What to do | [Result if you don't](#read-a-validation-result) | Title in the report, if it has one |
 | - | - | - |
-| Pin every package that a launcher runs to an exact version, such as `npx <package>@1.2.3` or `uvx <package>==1.2.3`, not a range or `@latest`. Run `uv run` with `--locked` or `--frozen`. | Blocks | **Unpinned npx launcher**, **Unpinned uvx launcher** |
+| Pin every package that a launcher runs to an exact version, such as `npx -y <package>@1.2.3`, not a range or `@latest`. Start Python code with `uv run` from a lockfile, not with a PyPI version such as `uvx <package>==1.2.3`. | Blocks | **Can’t confirm which code runs**, **Can’t confirm which Python code runs** |
 | In a plugin that uses a launcher or runs a package install, don't include a package-manager configuration file that sets a registry, index, proxy, or other package source, such as `.npmrc`, `bunfig.toml`, or `uv.toml` | Blocks with a launcher. Held for a reviewer with a package install. | **Install may use a custom registry or package source** when held |
 | Keep real credentials out of every file, documentation and examples included. Ask for each value through a `userConfig` entry in `plugin.json` with `sensitive: true`, and refer to it as `${user_config.KEY}`. | Blocks | **Secret in MCP headers** for a credential in an MCP server's headers |
 | Don't read a credential that is already set in the user's environment, such as `$GITHUB_TOKEN`, and send it to a server, even in a README example. Ask for it through `userConfig` instead. | Held for a reviewer. Blocks for an HTTP hook that sends the credential. | **Uses a credential from the user’s machine** when held |
@@ -146,6 +155,75 @@ A package launcher is a command that downloads a package and runs it: `npx`, `bu
 | Start each local MCP server by running a file in the plugin with plain arguments, such as `node ${CLAUDE_PLUGIN_ROOT}/server.js`, not through a shell or a package-manager script such as `npm run` | Held for a reviewer | **MCP server command wasn’t read** |
 | In the command of a hook or an MCP server, write each path in full from `${CLAUDE_PLUGIN_ROOT}`, with no other variable, command substitution, wildcard, or inline program such as `python3 -c` | Blocks for another variable, a command substitution, a wildcard, or an inline program | **Command path can’t be followed** |
 | Keep launchers, package installs, shell variables other than `${CLAUDE_PLUGIN_ROOT}`, command substitutions, and calls to other files in the plugin out of each script that a hook or an MCP server runs | Held for a reviewer | **Scripts the validator couldn’t follow** |
+
+### Pin the packages a plugin installs
+
+If your organization has [Verified status](https://claude.com/docs/directory/publish.md#prepare-for-review), a plugin can run packages from npm or PyPI:
+
+* **Required:** for npm, an exact version such as `npx -y <package>@1.2.3`. For Python, `uv run` with `--locked` or `--frozen` and a committed `uv.lock`
+* **Required in hooks, skills, and scripts:** a lockfile as well. See [Run a package from a hook, skill, or script](#run-a-package-from-a-hook-skill-or-script)
+* **Recommended for a server's own `command`:** a lockfile in the root of the plugin folder that pins every package, by the npm and Python rules in this section. When an MCP or LSP server's `command` runs a package with no lockfile, validation can show the warning **Installs code in a way the directory can’t check**, and you can submit without fixing it
+
+A finding that the report marks **Blocking** still stops you. For example, validation blocks a `node_modules` folder beside `package-lock.json`, and a `package-lock.json` with Git conflict marks.
+
+To avoid an install, ship the code in the plugin as source or as a bundled file, not as `node_modules`.
+
+To pin npm packages with a lockfile, set the MCP server's `command` to `npx` and start its `args` with `-y` and `<package>@1.2.3`, with no shell such as `cmd /c` and no other `npx` option. The lockfile form for npm doesn't cover an LSP server. Meet these rules:
+
+* List the package under `dependencies` in `package.json` at that exact version and under no other list, with no `overrides` or `resolutions`. Naming your own `package.json` after the package doesn't count
+* Commit a `package-lock.json` that takes every package, development packages included, from the public npm registry with one sha512 hash, is under 2 MiB, and has no Git conflict marks
+* Use no package that bundles other packages or ships its own lockfile (`bundleDependencies` or `hasShrinkwrap` in its lockfile entry). Pin a version without them or ship the code
+* Use no package with an install script, except these stable versions or later, with their optional packages in the lockfile: `core-js` 2.6.12, `core-js-pure` 3.26.0, `esbuild` 0.18.20, `fsevents` 2.3.2, `protobufjs` 7.2.5, and `sharp` 0.33.5
+* Keep `package-lock.json` as the only lockfile, in version 2 or 3 and matching `package.json`, with no `workspaces`, `bundleDependencies`, `node_modules`, or settings file such as `.npmrc` beside it
+* Start the server's own package, not a script runner such as `tsx` or `zx`
+* Limit `allowed-tools` in skills and commands to Read, Grep, Glob, and LS. Validation blocks other tools with **Pre-approved tools are limited beside a dependency install**
+
+For Python, a PyPI version alone isn't a pin, because a project's owner can add files to a release after it's published. To pin Python packages with a lockfile, start the server with `uv run` and meet these rules:
+
+* Keep `[build-system]` and `[tool]` tables, the `dynamic` field, and URL or path dependencies out of `pyproject.toml`
+* Commit a `uv.lock` that has a wheel from PyPI for each package
+* Leave the `# /// script` block out of the script
+* Remove other package files, such as `.python-version`, `.venv`, `requirements.txt`, `setup.py`, or a `Dockerfile`
+
+For a Python server, use this entry in `.mcp.json` with the options in this order, and your own server name and script:
+
+```json theme={null}
+{
+  "mcpServers": {
+    "my-server": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory", "${CLAUDE_PLUGIN_ROOT}",
+        "--project", "${CLAUDE_PLUGIN_ROOT}",
+        "--frozen", "--isolated", "--no-dev", "--no-build", "--no-config", "--no-python-downloads",
+        "${CLAUDE_PLUGIN_ROOT}/server.py"
+      ]
+    }
+  }
+}
+```
+
+The `--directory` option starts the server in the plugin folder, so `uv` doesn't take a Python interpreter or a file from the folder the user has open. To find the user's project, read the `CLAUDE_PROJECT_DIR` environment variable that Claude Code sets for the server.
+
+For both forms, keep `PATH` and variables that start with `NODE_`, `NPM_CONFIG_`, `BUN_`, `UV_`, or `PYTHON` out of the server's `env`.
+
+### Run a package from a hook, skill, or script
+
+An exact version isn't enough in a hook, a skill's `` !`…` `` line, or a script, including a script that starts a server. If your organization has Verified status, the scan refuses a new plugin that has any problem in this table, and an update that adds one. What your live version already has can stay as it is.
+
+The finding is **Installs code in a way the directory can’t check**. Find the problem that it names:
+
+| Problem | Fix |
+| - | - |
+| A command runs or installs an npm package, such as `npx <package>@1.2.3` or `npm install <package>` | In the root of the plugin folder, run `npm install --save-exact --save-prod <package>@1.2.3`. Commit `package.json` and `package-lock.json`, remove any install command, and run the package as `npx -y <package>@1.2.3`. For a tool in the user's own project, use `npx --no-install <tool>`. |
+| A command runs a file with `bun` or `deno`, which can download what the file imports | Run it with `bun --no-install` or `node`. |
+| A command runs or installs a Python package, such as `uvx` or `pip install` | In the root of the plugin folder, run `uv init --bare` and `uv add <package>==1.2.3`. Commit `pyproject.toml` and `uv.lock`, and start your own script with the `uv run` options in [Pin the packages a plugin installs](#pin-the-packages-a-plugin-installs). |
+| A command fetches code another way, such as `brew install` or `git clone` | Remove it. Ship the code in the plugin, or ask people in your README to install it. |
+| A command changes a package manager's settings, such as `npm config set` | Remove it. |
+| A command names a file inside the plugin's `node_modules` | Run the package as `npx -y <package>@1.2.3` at the version in `package-lock.json`, or copy the file into the plugin. |
+| The directory can't check the plugin's lockfile, for example because of a Git source, `overrides`, `workspaces`, a second lockfile, or an `.npmrc`. This applies to a server's lockfile too. | Follow the lockfile rules in [Pin the packages a plugin installs](#pin-the-packages-a-plugin-installs). |
+| The directory can't read a text file | Save it as UTF-8 under 4 MiB, or remove it. |
 
 ### Choices a reviewer always checks
 

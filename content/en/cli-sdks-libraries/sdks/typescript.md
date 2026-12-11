@@ -425,17 +425,7 @@ await client.messages.create(
 
 ## Timeouts
 
-By default requests time out after 10 minutes. However, if you have specified a large `max_tokens` value and are *not* streaming, the default timeout will be calculated dynamically using the formula:
-
-```typescript
-const minimum = 10 * 60;
-const calculated = (60 * 60 * maxTokens) / 128_000;
-return calculated < minimum ? minimum * 1000 : calculated * 1000;
-```
-
-which will result in a timeout up to 60 minutes, scaled by the `max_tokens` parameter, unless overridden at the request or client level.
-
-You can configure this with a `timeout` option:
+By default, requests time out after 10 minutes. You can configure this with a `timeout` option:
 
 ```typescript
 // Configure the default for all requests:
@@ -457,6 +447,19 @@ await client.messages.create(
 On timeout, an `APIConnectionTimeoutError` is thrown.
 
 Note that requests that time out are [retried twice by default](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries).
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, set `streamIdleTimeout` (in milliseconds, or `null` for no limit) on the client or a request.
+
+On Node.js, `fetch` has its own 5-minute limit, so this raises both:
+
+```typescript
+import { Agent } from "undici"; // version 7
+
+const client = new Anthropic({
+  streamIdleTimeout: 15 * 60 * 1000, // 15 minutes
+  fetchOptions: { dispatcher: new Agent({ bodyTimeout: 15 * 60 * 1000 }) } // Node's own limit
+});
+```
 
 ## Long requests
 

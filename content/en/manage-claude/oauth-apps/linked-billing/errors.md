@@ -149,7 +149,7 @@ Outside Go, each class covers every error with its status. Go has one type, `*an
 
 Log the whole `error.message` and the request ID of each refused request.
 
-To serve a refused customer at your own cost, send the request again [as one that you pay for](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#you-pay), with `bill_to: "self"` in `billing_policy`. Send it as your [operator service account](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#service-account), not with a customer’s access token.
+To serve a refused customer at your own cost, send the request again [as one that you pay for](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#you-pay), with `bill_to: "self"` in `billing_policy`. Send it as your [operator service account](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#service-account), not with a customer’s access token. An organization that Anthropic has [limited to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) can’t pay for requests itself.
 
 For a `402` or `403`, sending the same request again doesn’t help while the cause lasts. A new connection’s first seconds are an exception: see [`user_profile_billing_not_authorized`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#user-profile-billing-not-authorized).
 
@@ -192,6 +192,20 @@ Check these causes in order:
    * **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](https://platform.claude.com/spending/billing) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached), try again later.
 
 4. **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
+
+### 403 `linked_billing_required`
+
+Send the request [as one that your customer pays for](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#your-customer-pays).
+
+Anthropic has [limited your organization to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), so you can’t pay for requests yourself.
+
+Check these causes in order:
+
+1. **The request doesn’t bill a customer.** It neither sets `bill_to: "user_profile"` in `billing_policy` nor uses a [customer’s access token](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/credential-for-each-customer#call-claude-with-a-token).
+2. **The user profile is linked to the organization that owns your app.** That link works only while the app’s status is **Testing**. Bill a customer’s profile instead.
+3. **The user profile’s `access_type` isn’t `passthrough`.** Update the profile with `"access_type": "passthrough"`. The change can take about 10 minutes to take effect.
+
+Where this page says to send a request billed to you, that fix doesn’t work for your organization.
 
 ### 402 `linked_organization_spend_limit_reached`
 
@@ -239,7 +253,7 @@ Your organization reached your usage tier’s monthly spend cap. The customer’
 
 ### 503 `overloaded_error`
 
-Retry with backoff. If the response has a `retry-after` header, wait at least that long. The Claude API couldn’t confirm whether it can bill the customer, so it didn’t serve or bill the request.
+Retry with backoff. If the response has a `retry-after` header, wait at least that long. The Claude API couldn’t confirm whether it can bill the customer, so it didn’t serve or bill the request. A request that doesn’t bill a customer gets this error if the Claude API can’t read your organization’s billing settings.
 
 ### Other errors with no code
 
@@ -254,3 +268,5 @@ Retry with backoff. If the response has a `retry-after` header, wait at least th
 | `400 invalid_request_error` | The request uses a customer’s access token and names another user profile | Name only that customer’s profile |
 | `403 permission_error` | The request uses a customer’s access token on an endpoint that doesn’t take it, such as [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing) | Send it as your operator service account |
 | `403 permission_error` | Anthropic doesn’t bill your organization directly, so it can’t bill customers on your behalf | Bill customers from an organization that pays Anthropic directly |
+
+An organization that Anthropic has [limited to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) can’t use Message Batches. Creating a batch returns a `403 permission_error` with no error code.

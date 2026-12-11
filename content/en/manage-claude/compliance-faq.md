@@ -88,7 +88,7 @@ description: Answers to common questions about Compliance API access, scopes, re
     It depends on the product:
 
     * **Cowork:** Runs appear as [remote sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions) with the same owner as the task. A session’s `scheduled_task_id` field identifies the task whose run started the session.
-    * **Claude Code:** Each run of a [cloud scheduled task](https://code.claude.com/docs/en/routines) is a Claude Code cloud session, so the session endpoints do not return it, unless it takes place in the conversation or a thread of a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience).
+    * **Claude Code:** Each run of a [cloud scheduled task](https://code.claude.com/docs/en/routines) is a Claude Code cloud session, so the session endpoints don’t return it, unless it takes place in the conversation or a thread of a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience).
 
     See [Limits for scheduled tasks](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
   </Accordion>
@@ -121,7 +121,7 @@ description: Answers to common questions about Compliance API access, scopes, re
   </Accordion>
 
   <Accordion title="Is deleted content recoverable through the Compliance API?">
-    No. Deletes performed through the Compliance API are immediate, permanent, and not recoverable. The content of a chat that a user deletes in claude.ai is not recoverable either: the Compliance API still returns the chat and its messages, with `deleted_at` populated, but not their content. A remote session that has been deleted, including a Claude Tag session deleted with its channel or Slack workspace, is likewise not recoverable, and the remote session endpoints no longer return it. Pull any content you need to retain (for legal hold or archival) while it is still available. See [Plan content retention](https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns#plan-content-retention) for when to export content to your own archive.
+    No. You cannot recover content deleted through the Compliance API, chat content deleted by users in claude.ai, or deleted remote sessions. Export anything you need to retain before it’s deleted. See [Plan content retention](https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns#plan-content-retention).
   </Accordion>
 
   <Accordion title="What does the Compliance API not capture?">

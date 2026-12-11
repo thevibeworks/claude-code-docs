@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -63,11 +71,11 @@ Some scheduled tasks can run in **Skip all approvals**. In that mode, Claude ask
 >
 > **Legacy:** If your message box shows **Chat** and **Cowork**, Manual is **Manually approve** and Auto is **Automatically approve**.
 
-Before you schedule a task, check the connector tools it needs. If you've set a connector tool to **Always ask**, or your organization requires approval for it, a scheduled task that uses it may wait for your answer or finish without the tool. When your organization requires approval for a tool, you can't allow it for all scheduled runs. Check [Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a) for the steps.
+Before you schedule a task, check the connector tools it needs. If you've set a connector tool to **Always ask**, or your organization requires approval for it, a scheduled task that uses it may wait for your answer or finish without the tool. When your organization requires approval for a tool, you can't allow it for all scheduled runs. Check [Have Claude always ask before using a connector tool](https://claude.com/docs/cowork/safety.md#have-claude-always-ask-before-using-a-connector-tool) for the steps.
 
 > [!WARNING]
 >
-> Scheduled tasks run when you're not watching. Don't schedule tasks that access sensitive files, send messages on your behalf, or make purchases. Check [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135) for more best practices.
+> Scheduled tasks run when you're not watching. Don't schedule tasks that access sensitive files, send messages on your behalf, make purchases, or take other actions that are difficult to undo. Check [Use Cowork safely](https://claude.com/docs/cowork/safety.md) for more best practices.
 
 ## Where tasks run
 
@@ -90,7 +98,7 @@ If your tasks don't move on a Team or Enterprise plan, ask an admin to check tha
 
 > [!NOTE]
 >
-> **Legacy:** Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Check [Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068) for what you can keep.
+> **Legacy:** Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Check [What happened to Dispatch in Claude Cowork](https://support.claude.com/en/articles/13947068) for what you can keep.
 
 ## Tools a task can use
 
@@ -117,4 +125,4 @@ Select **Scheduled** in the left sidebar or under **Explore**, or go to [claude.
 >
 > Deleting a scheduled task may also remove the sessions it started, so save any results you want to keep first ([changelog, November 17](https://claude.com/docs/cowork/changelog.md#v6-6395-0)).
 
-On Team and Enterprise plans, admins control access to Cowork. Check [Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879) for the settings.
+On Team and Enterprise plans, admins control access to Cowork. Check [Manage Cowork on Team and Enterprise plans (Legacy)](https://claude.com/docs/cowork/team-enterprise-legacy.md) for the settings.

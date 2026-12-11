@@ -123,6 +123,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -736,6 +738,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -1253,6 +1257,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -1776,6 +1782,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -2346,6 +2354,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -2561,6 +2571,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -3719,6 +3731,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -3964,6 +3978,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -4227,6 +4243,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -4485,6 +4503,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -4695,6 +4715,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -5303,6 +5325,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 

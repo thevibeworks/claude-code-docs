@@ -178,7 +178,7 @@ Console.WriteLine(message);
 
 ## Timeouts
 
-Requests time out after 10 minutes by default.
+By default, non-streaming requests time out after 10 minutes. If `MaxTokens` is below 20,000, the timeout is shorter, down to 30 seconds.
 
 To set a custom timeout, configure the client using the `Timeout` option:
 
@@ -202,6 +202,8 @@ var message = await client
 
 Console.WriteLine(message);
 ```
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, set `StreamIdleTimeout` on the client or in `WithOptions` (`Timeout.InfiniteTimeSpan` for no limit).
 
 ## Pagination
 

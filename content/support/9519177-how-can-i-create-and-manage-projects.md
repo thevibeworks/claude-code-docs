@@ -180,7 +180,7 @@ There are two ways to make archived project active again:
 
 ## Delete projects
 
-**Note:** It's not possible to delete archived projects. To see the option to delete an archived project, you must unarchive it first.
+**Important:** Deleting a project is permanent. You can't restore a deleted project or its chats, files, and instructions. If you might need the project again, **[archive it instead](#h_b7ab8bdcf4)**. It's not possible to delete archived projects. To see the option to delete an archived project, you must unarchive it first.
 
 ### From the “Projects” page
 

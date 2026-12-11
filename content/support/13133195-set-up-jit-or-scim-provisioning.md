@@ -66,7 +66,7 @@ If you chose SCIM as your provisioning mode, you need to establish the connectio
 
 1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**)
 
-2. In the **User provisioning** section, click “Setup SCIM” (or “Manage SCIM”)next to **SCIM directory sync**.
+2. In the **User provisioning** section, click “Setup SCIM” (or “Manage SCIM”) next to **SCIM directory sync**.
 
 3. Follow the WorkOS setup guide to configure SCIM in your Identity Provider. You'll need to copy values from WorkOS into your IdP's Anthropic application.
 
@@ -106,7 +106,7 @@ Once your IdP is connected, continue to Step 3.
 
 4. Once you’ve confirmed all users are assigned in your IdP, choose one:
 
-  1. Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
+  1. Click "Save changes" to complete the setup and trigger the initial provisioning. If you selected "SCIM directory sync" with **Enable group mappings** off, this sync adds every user assigned to your Anthropic application in your IdP to this organization, and to any other organization under the same parent that uses SCIM directory sync with group mappings off, as long as their email is on a verified domain and, if the organization has a seat limit, a seat is available. Later syncs add users the same way. In Claude organizations, each new member also gets the welcome email described in Step 1, unless you turn it off first in each organization the sync affects. Where it's available, the admin console shows a preview of what the sync will change before it applies, including how many users will be added and removed. Review it before you confirm, and cancel if either count is higher than you expect. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
 
   2. Turn on **Enable group mappings** and move to Step 4. If you’re on an Enterprise plan and plan to map any IdP group to the “Custom” role with SCIM, follow the steps in the next section first.
 
@@ -114,9 +114,9 @@ Once your IdP is connected, continue to Step 3.
 
 Your IdP groups appear in Claude only after the first SCIM sync runs, so you can’t assign them to custom roles ahead of time. Until a synced group is assigned to a custom role, users in a group mapped to “Custom” have no permissions: features that require permissions are greyed out or hidden, and Claude Code sign-in fails. To avoid this, set up SCIM in two passes:
 
-1. Click “Save changes” with **Enable group mappings** off, and let the initial sync finish.
+1. Click "Save changes" with **Enable group mappings** off, and let the initial sync finish. This sync adds users as described earlier in Step 3. Where the admin console shows a preview, review it before you confirm.
 
-2. Go to **[Organization settings > Roles](https://claude.ai/admin-settings/roles)** and assign the synced groups to your custom roles. If the groups aren’t listed yet, click “Check for updates” in **[Organization settings > Groups](https://claude.ai/admin-settings/groups)** and sync Groups only.
+2. Go to **[Organization settings > Roles](https://claude.ai/admin-settings/roles)** and assign the synced groups to your custom roles. If the groups aren't listed yet, click "Check for updates" in **[Organization settings > Groups](https://claude.ai/admin-settings/groups)**. This sync covers members as well as groups. Where the admin console shows a preview, review it before you confirm. The preview shows changes to members but not groups.
 
 3. Return to **User provisioning**, turn on **Enable group mappings**, and move to Step 4.
 

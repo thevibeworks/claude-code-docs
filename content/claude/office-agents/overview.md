@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -10,6 +18,9 @@ Claude for M365 is a set of Claude-powered add-ins that work inside your Microso
 365 apps. Chat with Claude about the file or email you have open, ask it
 to read or edit content, and move work between Excel, PowerPoint, Word,
 and Outlook without leaving the app.
+
+For Google Docs, Google Sheets, and Google Slides, see
+[Use Claude in Google Docs, Sheets, and Slides](https://support.claude.com/en/articles/16951679).
 
 ## What's available today
 
@@ -48,3 +59,6 @@ These pages cover enterprise admin setup and observability.
 * [Configure a custom OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md):
   route the audit trail to a collector you operate, with the
   configuration keys and span reference.
+* [Data storage and retention](https://claude.com/docs/office-agents/data-storage.md):
+  what the add-ins store on each device, what leaves the device, and how
+  long it is kept.

@@ -135,7 +135,7 @@ Beyond guiding users toward the right model, you can set the model that new conv
 
 You have two options:
 
-- **Anthropic recommended** — automatically updates as new models ship, so your org always starts on our current recommended model for each product with no manual upkeep. Today, that's Sonnet in chat and the unified Claude experience, and Opus in Claude Code and Claude Cowork.
+- **Anthropic recommended** — automatically updates as new models ship, so your org always starts on our current recommended model for each product with no manual upkeep. Today, that's Opus in Claude Code and Claude Cowork, and Sonnet in chat and the unified Claude experience.
 
 - **Choose your own** — sets a specific model as the org default. When a newer version of that model is released, the default may move to it, unless your org opts out of that update. Use this when you want to standardize on a known model for consumption predictability (for example, defaulting to Opus and giving Fable to the roles that do the hardest work).
 
@@ -179,11 +179,13 @@ Model access and effort restrictions are enforced across most Claude products, i
 
 ### What to tell your users about model choice
 
-**Sonnet is** **for everyday work.** It's fast, highly capable, and is designed for well-scoped tasks—writing, analysis, and Q&A.
+**In Claude Code, start with Opus for most coding.** Switch up to Fable for your hardest work if your organization gives you access, or down to Sonnet for lighter, well-scoped tasks.
 
-**Opus is for the harder, more complex work, including coding and agentic tasks.** Use it when you're working on a genuinely complex multi-step problem, or when quality matters more than speed.
+**Opus is your daily driver for coding and other multi-step work, including agentic tasks.** Use it for most tasks in Claude Code and Claude Cowork, or when quality matters more than speed.
 
-**When in doubt, start with** **your organization's default.** The Anthropic recommended default is Sonnet in chat and the unified Claude experience, and Opus in Claude Code and Claude Cowork**.** You can always switch the model mid conversation if you need more depth.
+**Sonnet is for lighter work.** It's fast, highly capable, and is designed for well-scoped tasks—writing, analysis, and Q&A.
+
+**When in doubt, start with Opus in Claude Code and Claude Cowork, our recommended default there.** In chat and the unified Claude experience, start with your organization's default; the Anthropic recommended default is Sonnet. You can always switch the model mid conversation if you need more depth.
 
 ---
 
@@ -319,7 +321,7 @@ When you onboard users, share the following:
 
 **How to choose a model**
 
-- Sonnet handles most everyday tasks well. Use Opus for complex, multi-step work, such as coding.
+- Start with Opus for most coding and other multi-step work. Sonnet handles most everyday chat tasks well.
 
 - Your org has a default model set for new conversations; you can still pick a different model. Choose it at the start of a task.
 

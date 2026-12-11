@@ -146,7 +146,7 @@ anthropic.messages.create(
 
 ## Timeouts
 
-By default, requests time out after 10 minutes. You can use the `timeout` option to configure this:
+By default, non-streaming requests time out after 10 minutes. You can use the `timeout` option to configure this:
 
 ```ruby
 # Configure the default for all requests:
@@ -166,6 +166,8 @@ anthropic.messages.create(
 On timeout, `Anthropic::Errors::APITimeoutError` is raised.
 
 Note that requests that time out are retried by default.
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, set `stream_idle_timeout` (in seconds, or `nil` for no limit) on the client or in `request_options`. A `timeout` set either way also ends any stream that runs longer than that.
 
 ## Pagination
 

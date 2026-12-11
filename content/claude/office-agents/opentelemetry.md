@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -25,12 +33,21 @@ has a span of its own, outside that tree.
 Each span is sent when it ends. The prompt is on the turn's root span,
 `agent.query`, which ends when the turn ends: when Claude finishes, the
 user presses Stop, an error ends the turn, or the user starts a new chat.
-A prompt therefore reaches the collector at the end of its turn. If the
-task pane is closed or reloaded before then, the prompt is not sent, and
-neither is a tool call that is still running. Any button in the pane that
-reloads or closes it has the same effect, such as Reload and Close
-Claude on Outlook's notice about a switched email, and Refresh, even
-when Refresh first asks to stop the current chat.
+A prompt therefore reaches the collector at the end of its turn.
+
+If the task pane closes or reloads before then, the add-in ends the
+turn's open spans with an error status and sends them, the prompt's span
+first. Delivery is best effort:
+
+* Some Office apps close the task pane without notifying the add-in.
+  Nothing is sent then.
+* Browsers limit the requests sent as a task pane closes to 64 KB in
+  total. A span or log record that does not fit is not sent. A prompt
+  can pass that limit by itself if you raise the
+  [attribute size cap](#attribute-size-cap).
+* The `agent.subagent_stream` span of a model call that a tool makes and
+  the `file.upload` span of an upload in progress are not ended, so they
+  are not sent.
 
 For the setups described under [Set up the collector](#set-up-the-collector),
 all span attributes are included. They carry user-generated content:
@@ -107,8 +124,10 @@ Tool inputs can include:
 
 A tool input is recorded when the tool starts and sent when the tool's
 span ends, so it reaches the collector even if the user then declines a
-change the tool asks to make, or never sends the draft. It does not
-reach the collector if the pane closes while the tool is still running.
+change the tool asks to make, or never sends the draft. If the pane
+closes while the tool is still running, the add-in tries to send the
+span, as [What the collector receives](#what-the-collector-receives)
+describes. That span and its log record have no `tool.success`.
 
 Without Microsoft Graph consent, the add-in's own tools read the email
 or event the user has open. With
@@ -290,12 +309,13 @@ Configuration differs by how your users sign in.
 ### Claude Enterprise organizations
 
 An organization administrator sets the collector endpoint in the
-Claude admin console under Organization settings, Office agents. Two
-settings are available:
+Claude admin console under Organization settings, Data and privacy,
+Monitoring, Office Agents. Three settings are available:
 
 | Setting | Description |
 | - | - |
 | `otlp_endpoint` | Base URL of your OTLP collector. The add-in appends `/v1/traces` |
+| `otlp_protocol` | Required: `http/json` or `http/protobuf`. Unless Anthropic has turned on Protobuf export for your organization, the add-in sends OTLP/JSON with either choice |
 | `otlp_headers` | Optional authentication headers in OpenTelemetry `key1=value1,key2=value2` format |
 
 The add-in reads these settings when it loads and when a user signs in,
@@ -574,7 +594,7 @@ is saved, have no span.
 | `request_id` | The `id` field of the message the provider returned for this call. It is not the `request-id` response header. Absent when the call fails |
 | `response` *content, managed settings document only* | Text of Claude's reply (its text blocks), truncated per the attribute cap |
 | `response_chars` *managed settings document only* | Full reply length in characters, sent with `response` |
-| `error.name` | On failure, the exception class name (`APIUserAbortError` when the user stops the call; `Aborted` when the add-in abandons the call to retry it or because the conversation was reset) |
+| `error.name` | On failure, the exception class name (`APIUserAbortError` when the user stops the call; `Aborted` when the add-in abandons the call to retry it, because the conversation was reset, or because the task pane closed or reloaded) |
 
 The add-in requests prompt caching on every call. Cache token attributes
 are set from the provider's response and omitted when the provider does
@@ -781,8 +801,10 @@ not appear on spans.
 The span tree produces an ordered record of each turn's prompt and of
 the tool calls that have `agent.tool_execution` spans, in both
 deployment modes. When closing or reloading the pane cuts a turn off,
-the turn has no `agent.query` span, so its prompt is missing and its
-other spans name a parent that never arrives. For the setups described under
+its `agent.query` span usually still arrives, with an error status. If it
+does not, as [What the collector receives](#what-the-collector-receives)
+explains, the prompt is missing and the turn's other spans name a parent
+that never arrives. For the setups described under
 [Set up the collector](#set-up-the-collector), it does not include the
 text of Claude's replies. It also leaves out the clarifying questions
 that Claude asks the user with answer choices, and the user's answers.

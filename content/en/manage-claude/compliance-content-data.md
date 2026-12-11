@@ -352,15 +352,15 @@ A project in the new projects experience differs from a classic project as follo
 ## Delete content
 
 <Warning>
-  Every successful delete is permanent and immediate. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
+  Every successful delete is permanent. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
 </Warning>
 
-The Compliance API exposes hard-delete endpoints for chats, files, project documents, and entire projects. A hard-deleted chat cannot be restored, and it stops appearing in list responses afterward. These endpoints cannot delete a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) or its files.
+The Compliance API has delete endpoints for chats, files, project documents, and entire projects. A chat deleted with Delete chat cannot be restored, and it stops appearing in list responses afterward. These endpoints cannot delete a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) or its files.
 
 * [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete): also deletes the chat’s messages and any files attached to those messages.
 * [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete): handles both chat files and project files.
 * [Delete project document](https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/delete): deletes a single project document by ID.
-* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete): see [Detach chats before deleting a project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project).
+* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete): for a classic project, see [Detach chats before deleting a project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project).
 
 For a chat in the unified Claude experience, [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete) also deletes the sessions in the cloud that were started for the chat. It does not delete sessions that those sessions started.
 
@@ -370,8 +370,8 @@ The following request deletes one chat. The same pattern applies to the other de
 
 ```bash cURL
 # WARNING: This operation PERMANENTLY deletes the chat, all of its messages,
-# and any attached files. Deletion is immediate and cannot be undone. It
-# requires the `delete:compliance_user_data` scope, which is granted separately
+# and any attached files. Deletion cannot be undone. It requires the
+# `delete:compliance_user_data` scope, which is granted separately
 # from `read:compliance_user_data` when the Compliance Access Key is created.
 # Ensure you have explicit authorization before running this.
 
@@ -398,7 +398,7 @@ Some content can remain after a delete:
 * **Code artifacts:** Deleting a chat does not delete the code artifacts that Claude created in it. Delete them with [Delete code artifact](https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/delete).
 * **File copies in the cloud:** [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) does not delete a copy of the file in a chat’s session in the cloud. Deleting the chat deletes the sessions that were started for it, but not sessions that those sessions started.
 * **File copies for code execution:** For a file uploaded to a chat with code execution on, [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) does not delete the copy that the chat keeps for running code. To delete that copy, delete each chat that uses the file.
-* **Scheduled tasks:** [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) does not delete the Cowork scheduled tasks in the project, and no Compliance API endpoint deletes them. The user who owns a task can delete it in claude.ai.
+* **Scheduled tasks:** [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) does not delete the Cowork scheduled tasks in a classic project, and no Compliance API endpoint deletes them. The user who owns a task can delete it in claude.ai.
 
 After a chat is deleted, no endpoint lists the remaining files by chat. To delete files that Claude gave a user:
 
@@ -407,7 +407,7 @@ After a chat is deleted, no endpoint lists the remaining files by chat. To delet
 
 ### Detach chats before deleting a project
 
-A project cannot be deleted while any chats remain attached to it. The API returns 409 with this body:
+A classic project cannot be deleted while any chats remain attached to it. The API returns 409 with this body:
 
 ```json
 {

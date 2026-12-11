@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -14,11 +22,12 @@ Artifacts are the figures, tables, and other files that Claude makes from your a
 >
 > * **Artifacts in the Claude Science desktop app**: see [Artifacts](https://claude.com/docs/claude-science/artifacts.md)
 > * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](https://claude.com/docs/claude-science/migration-faq.md) for dates and how to add your app work to Claude
+> * **Sharing results or writing them up together**: see [Work with your team](https://claude.com/docs/claude-science-in-claude/work-with-your-team.md)
 > * **Artifacts in Claude in general**: see [What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)
 
-## Comment on a result
+## Question or refine a result with Claude
 
-Open a figure or table, click the part you want to ask about or change, and write a comment. Select **Send** to send it to Claude now, or **Queue** to collect several comments and send them together.
+Open a figure or table and click the part you want to ask about or change, or drag across an area of a figure. Then write a comment. Select **Send** to send it to Claude now, or **Queue** to collect several comments and send them together.
 
 ## Get a report or export an analysis
 
@@ -38,4 +47,4 @@ To see how a number or figure was made, ask Claude. To have Claude check its wor
 
 ## Share results with teammates
 
-When you [share a chat](https://support.claude.com/en/articles/16762496), teammates get a view-only copy of the conversation so far. As your work continues, update the shared chat to include new messages. On Team and Enterprise plans, people in your organization can explore figures, tables, protein structures, and other results in interactive viewers. They don't need to add the **Claude Science** plugin, as long as your organization makes it available to them.
+When you [share a chat](https://support.claude.com/en/articles/16762496), teammates get a view-only copy of the conversation so far. To include newer messages, click **Share** in the chat, then click **Update**. On Team and Enterprise plans, people in your organization can explore figures, tables, protein structures, and other results in interactive viewers. They don't need to add the **Claude Science** plugin, as long as your organization makes it available to them. If they [continue the chat](https://claude.com/docs/claude-science-in-claude/work-with-your-team.md#continue-a-shared-analysis), they keep a copy of its messages and files.

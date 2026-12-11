@@ -129,6 +129,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -412,6 +414,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

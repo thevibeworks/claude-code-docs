@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -53,6 +61,9 @@ Claude for Outlook runs on the following Outlook clients.
 * Outlook on Windows, both new Outlook and classic Outlook, with a
   Microsoft 365 subscription
 * Outlook on Mac with a Microsoft 365 subscription
+
+Claude for Outlook on Mac also needs macOS 13.3 or later. On earlier versions of
+macOS, use Outlook on the web in a current browser.
 
 In Outlook on the web with Chrome or Microsoft Edge at version 137 or
 earlier, Claude may not be able to search your mailbox, read attachments, or
@@ -873,7 +884,8 @@ or observability platform. See
 for setup. On Pro, Max, and Team plans, observability and audit
 export are not available. Claude for Outlook does not inherit custom
 data retention settings your organization may have configured and is not
-included in Enterprise audit logs. For Enterprise organizations with the
+included in Enterprise audit logs. Enterprise audit logs and the Compliance
+API are separate features. For Enterprise organizations with the
 [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api)
 enabled, Claude for Outlook sessions are included in the Compliance API.
 This coverage requires no additional setup: the same Compliance Access

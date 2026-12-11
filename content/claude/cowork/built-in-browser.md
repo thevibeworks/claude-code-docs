@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -129,5 +137,5 @@ Any AI agent that acts in a browser can be targeted by prompt injection, where i
 
 ## Next steps
 
-* Check [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135) to limit what Claude can reach
+* Check [Use Cowork safely](https://claude.com/docs/cowork/safety.md) to limit what Claude can reach
 * Check [Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428) before you hand off work in your own browser

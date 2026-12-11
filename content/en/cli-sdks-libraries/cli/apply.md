@@ -85,13 +85,15 @@ The first `ant apply` writes `claude-lock.json`, the lockfile, in the directory 
       "id": "agent_011CYm1BLqPXpQRk5khsSXrs",
       "version": "1",
       "hash": "d23251c8d99b3613a64f3f8d87f5fad4",
-      "remote_hash": "1b771bee5bdbf600a5ad972fdac32d94"
+      "stamp": "1"
     }
   }
 }
 ```
 
-Commit it with your files. It’s how the next run, on your machine or in CI, finds these resources instead of creating them again, and it’s where you read an agent’s ID to [start a session](https://platform.claude.com/docs/en/managed-agents/sessions). The two hashes fingerprint what was last sent and what the API returned. That’s how a later run detects an edited file, or a resource changed outside these files.
+Commit it with your files. It’s how the next run, on your machine or in CI, finds these resources instead of creating them again, and it’s where you read an agent’s ID to [start a session](https://platform.claude.com/docs/en/managed-agents/sessions).
+
+The `hash` field fingerprints what `ant apply` last sent, so a later run can detect an edited file. To detect an edit made outside these files, the command compares an agent’s or skill’s recorded version with the current one. For any other resource, it compares the `updated_at` timestamp recorded in `stamp`.
 
 ## Grow it into a project
 
@@ -266,6 +268,8 @@ It skips files that match none of these, such as READMEs and CI configuration, u
 Running `ant apply` with no arguments reconciles every file the lockfile tracks. At a terminal, it also lists untracked resource files under the lockfile’s directory and offers to add them. Deleting a field from a file clears it on the resource if the API allows that field to be cleared. A field you never set, or one the API can’t clear, keeps its current value.
 
 If a resource was edited, archived, or deleted outside these files (in the Claude Console, for example), the plan ends with `This plan cannot be applied:` and the reason. The command then exits with `refusing to apply`. Pass `--force` to overwrite the edit or create a replacement.
+
+[Pausing or unpausing a deployment](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments#managing-deployment-lifecycle) counts as an edit outside these files. This includes an [automatic pause after a failed run](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments#failure-behavior). Before you pass `--force` to clear the refusal, check that nobody made other changes, because the flag overwrites those too. It doesn’t unpause the deployment.
 
 `ant apply` can also refuse a deployment that nobody edited, because some older versions read the `async_tools` field in the deployment response as an edit. To avoid this, update to CLI version 2.18.0 or later. From that version on, the command refuses a deployment that was paused or unpaused since its last apply, even if the server paused it after a failed run. Each time, check that nobody made other changes to your resources, and then pass `--force` for that apply only.
 
