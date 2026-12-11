@@ -9,27 +9,18 @@ featureMetadata:
 
 This page lists the rules and limits that apply when you manage [project tags](https://platform.claude.com/docs/en/manage-claude/project-tags) through the Admin API.
 
-## Other project tag endpoints
+## Project tag endpoints
 
-Besides the endpoints in the [project tags](https://platform.claude.com/docs/en/manage-claude/project-tags) samples, two more are under `https://api.anthropic.com/v1/organizations/apps`:
+The API reference has each endpoint’s parameters and response. All paths are under `https://api.anthropic.com/v1/organizations/apps`:
 
-* **`GET /project_tag_keys/{project_tag_key_id}`:** Gets one tag key, archived or not, as the same object that `GET /project_tag_keys` returns.
-* **`GET /project_tag_keys/{project_tag_key_id}/values`:** Lists the values on a tag key’s list, as the same objects that adding a value returns.
-
-For each endpoint’s parameters and response, see **Apps** > **Project Tag Keys** and **Apps** > **Projects** > **Tags** in the [Admin API reference](https://platform.claude.com/docs/en/api/beta/organization).
-
-## List parameters and pagination
-
-The two list endpoints take these query parameters:
-
-| Parameter | Lists | Default | What it does |
-| ----- | ----- | ----- | ----- |
-| `include_archived` | Both | `false` | Also returns archived tag keys or values |
-| `prefix` | Values | None | Returns only values that start with these 1–256 characters, ignoring case |
-| `limit` | Both | 20 | Sets the page size: 1–1,000 for tag keys, 1–100 for values |
-| `page` | Both | None | Gets the next page: send the previous response’s `next_page`, which is `null` on the last page |
-
-A `next_page` cursor works only with the query that returned it, so changing `include_archived` or `prefix` between pages returns a `400` error.
+| Endpoint | Request |
+| ----- | ----- |
+| [List Project Tag Keys](https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/list) | `GET /project_tag_keys` |
+| [Get Project Tag Key](https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/retrieve) | `GET /project_tag_keys/{project_tag_key_id}` |
+| [List Project Tag Values](https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values/list) | `GET /project_tag_keys/{project_tag_key_id}/values` |
+| [Add Project Tag Value](https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values/create) | `POST /project_tag_keys/{project_tag_key_id}/values` |
+| [Get Project Tags](https://platform.claude.com/docs/en/api/beta/organization/apps/projects/tags/retrieve) | `GET /projects/{claude_project_id}/tags` |
+| [Update Project Tags](https://platform.claude.com/docs/en/api/beta/organization/apps/projects/tags/update) | `POST /projects/{claude_project_id}/tags` |
 
 ## Limits
 

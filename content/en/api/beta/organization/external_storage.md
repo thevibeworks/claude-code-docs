@@ -124,6 +124,8 @@ as `pending_configuration` and verified when activated.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -587,6 +589,8 @@ List the organization's External Storage, newest first.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -945,6 +949,8 @@ Get one External Storage in the organization.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1308,6 +1314,8 @@ Rename External Storage or clear its name, in any status.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1692,6 +1700,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1918,6 +1928,8 @@ check.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

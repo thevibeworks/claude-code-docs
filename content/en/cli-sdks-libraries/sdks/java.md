@@ -15,7 +15,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.20.0")
+    implementation("com.anthropic:anthropic-java:3.21.0")
     ```
   </Tab>
 
@@ -24,7 +24,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.20.0</version>
+        <version>3.21.0</version>
     </dependency>
     ```
   </Tab>
@@ -37,8 +37,8 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.20.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.20.0")
+    implementation("com.anthropic:anthropic-java:3.21.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.21.0")
     ```
   </Tab>
 
@@ -47,12 +47,12 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.20.0</version>
+        <version>3.21.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.20.0</version>
+        <version>3.21.0</version>
     </dependency>
     ```
   </Tab>
@@ -672,25 +672,7 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
 
 ## Timeouts
 
-Requests time out after 10 minutes by default.
-
-However, for methods that accept `maxTokens`, if you specify a large `maxTokens` value and are streaming, then the default timeout will be calculated dynamically using this formula:
-
-```java
-Duration.ofSeconds(
-    Math.min(
-        60 * 60, // 1 hour max
-        Math.max(
-            10 * 60, // 10 minute minimum
-            60 * 60 * maxTokens / 128_000
-        )
-    )
-)
-```
-
-This results in a timeout of up to 60 minutes, scaled by the `maxTokens` parameter, unless overridden.
-
-For non-streaming requests, the dynamic timeout scales from a 30-second minimum up to a 10-minute maximum based on `maxTokens`.
+Non-streaming requests time out after 10 minutes by default.
 
 To set a custom timeout per-request:
 
@@ -715,6 +697,8 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
     .timeout(Duration.ofSeconds(30))
     .build();
 ```
+
+A stream that has started fails after 5 minutes with no data. To change that limit, pass `Timeout.builder().read(Duration.ofMinutes(15)).build()` as the `timeout` of the streaming request (`Duration.ZERO` means no limit). A `timeout` for the whole request, such as `Duration.ofSeconds(30)`, also ends any stream that runs longer than that.
 
 ## Long requests
 

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -10,7 +18,7 @@ With Claude, you can move between devices and pick up your work where you left o
 
 ## Where you can use Cowork
 
-Cowork is available on [Pro, Max, Ultra, Team, and Enterprise plans](https://claude.com/pricing). If your message box has no separate Chat and Cowork options, the [two are combined](https://support.claude.com/en/articles/16761823) and this page applies to every conversation. You can use it in these places:
+Cowork is available on [Pro, Max, Ultra, Team, and Enterprise plans](https://claude.com/pricing). If your message box has no separate Chat and Cowork options, the [two are combined](https://claude.com/docs/cowork/overview.md) and this page applies to every conversation. You can use it in these places:
 
 * **Claude Desktop for macOS, Windows, and Linux (beta)**: [download or update the app](https://claude.com/download).
 * **Web and mobile**: go to [claude.ai](https://claude.ai), or open the Claude app for iOS or Android.
@@ -65,10 +73,10 @@ For example, ask about a dashboard in the Chrome side panel, then open the conve
 
 These features have limits the table doesn't show:
 
-* **Computer use**: available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's in beta and works once an owner turns it on. Check [Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542) for setup.
+* **Computer use**: works on macOS and Windows, not Linux, and is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's in beta and works once an owner turns it on. Some of these organizations don't have it. Check [Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542) for setup.
 * **Projects**: if you created a project from a folder on your computer, it moves to your Claude account automatically. The files themselves aren't uploaded. Check [Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274) for what moves.
 * **Artifacts**: check [Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249) for how the older kind works.
-* **Incognito chats**: Claude can't create files or run code in them.
+* [**Incognito chats**](https://support.claude.com/en/articles/12260368-use-incognito-chats): if you have the unified Claude experience, Claude can't create files or run code in them.
 
 > [!NOTE]
 >
@@ -80,14 +88,14 @@ Cloud tasks that you've started can keep running when you close your laptop, but
 
 * **Local files**: Claude reads and writes files in folders you've connected on your computer. A session in the cloud reaches these files only while the desktop app is open, only for folders you've connected, and with the permissions you've already set.
 * **Local connectors**: this includes plugins that use them.
-* **Browser use**: the built-in browser needs the app open, but Claude in Chrome can work without it. Check [Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400) for how to choose.
+* **Browser use**: the built-in browser needs the app open, but Claude in Chrome can work without it. Check [Use the built-in browser](https://claude.com/docs/cowork/built-in-browser.md) for how to choose.
 * **Computer use**: Claude clicks, types, and navigates your screen directly.
 
 If the app is closed, the task keeps running but can't reach your local files.
 
 ## Tasks that stayed on your computer
 
-Where chat and Cowork are combined, tasks you start in a conversation run in the cloud on every device. Earlier tasks that ran on your computer stay there so you can finish them. On Enterprise plans, they open read-only if an admin turns off Cowork for your role or organization. To save a transcript before then, type `/export` in the task.
+Where chat and Cowork are combined, tasks you start in a conversation run in the cloud on every device. There's no setting to choose where a task runs on Pro, Max, and Ultra plans. Earlier tasks that ran on your computer stay there so you can finish them. On Enterprise plans, they open read-only if an admin turns off Cowork for your role or organization. To save a transcript before then, type `/export` in the task.
 
 Your folders stay on your computer. Claude reaches only the folders you've connected, through the desktop app, and only while it's open. Computer use, desktop extensions, and local MCP servers aren't limited to those folders. When a task needs a file in the cloud, Claude fetches a copy of just that file. On Pro, Max, and Ultra plans, when you delete a session, the copies Claude fetched are deleted too, per our [data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data). On those plans, whether your conversations are used to improve Claude follows the **Help improve our AI models** setting in [**Settings > Privacy**](https://claude.ai/settings/data-privacy-controls).
 
@@ -101,9 +109,9 @@ If the Claude Desktop home shows a card about these tasks, you can keep a copy o
 
 > [!NOTE]
 >
-> **Legacy:** On Team and Enterprise plans with separate **Chat** and **Cowork** options, sessions can run in the cloud or on a member's computer. Check [Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879) for the settings.
+> **Legacy:** On Team and Enterprise plans with separate **Chat** and **Cowork** options, sessions can run in the cloud or on a member's computer. Check [Manage Cowork on Team and Enterprise plans (Legacy)](https://claude.com/docs/cowork/team-enterprise-legacy.md) for the settings.
 
 ## Next steps
 
 * Check [Use Cowork safely](https://claude.com/docs/cowork/safety.md) to limit what Claude can reach
-* Check [Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387) to run work with no device online
+* Check [Schedule recurring tasks](https://claude.com/docs/cowork/scheduled-tasks.md) to run work with no device online

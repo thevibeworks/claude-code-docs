@@ -517,7 +517,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.20.0")
+                implementation("com.anthropic:anthropic-java:3.21.0")
             }
 
             application {
@@ -543,7 +543,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.20.0</version>
+                  <version>3.21.0</version>
                 </dependency>
               </dependencies>
             </project>

@@ -131,6 +131,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -377,6 +379,8 @@ Fetches a tunnel certificate by ID.
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -635,6 +639,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -884,6 +890,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 

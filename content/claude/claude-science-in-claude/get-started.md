@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -14,7 +22,7 @@ Claude Science in Claude is a set of plugins and interactive viewers for analyzi
 
 ## Add Claude Science in Claude
 
-On a Pro, Max, or Ultra plan, add the plugins at [claude.ai/science](https://claude.ai/science) on a computer. After you add them, you can use them on your phone or tablet too.
+On a Pro, Max, or Ultra plan, add the plugins at [claude.ai/science](https://claude.ai/science) on a computer. After you add them, you can use them on your phone or tablet, too.
 
 On Team and Enterprise plans, an Owner turns on Claude Science in Claude first, in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science). If an Owner hasn't already installed the plugins for you, add them at [claude.ai/science](https://claude.ai/science).
 
@@ -68,7 +76,7 @@ If Claude asks before it runs code, check the code and approve it. To have Claud
 
 **4. Review your results**
 
-Claude runs the analysis and sends you figures, tables, and other files in the chat. Open a figure or table, click the part you want to question or change, and [write a comment](https://claude.com/docs/claude-science-in-claude/artifacts.md#comment-on-a-result) for Claude.
+Claude runs the analysis and sends you figures, tables, and other files in the chat. Open a figure or table, click the part you want to question or change, and [write a comment](https://claude.com/docs/claude-science-in-claude/artifacts.md#question-or-refine-a-result-with-claude) for Claude.
 
 When a chat is idle, data loaded in memory may be cleared. Claude can load it again when you continue.
 

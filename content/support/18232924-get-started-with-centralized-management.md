@@ -198,7 +198,7 @@ Select a key's actions menu to disable, re-enable, or delete it. On this page, o
 
 - In Claude Enterprise organizations, primary owners can also create keys with read:org_audit or group scopes for their own organization. These keys still reach all of the parent's groups.
 
-- Keys scoped to one organization can't read sign-ins or other parent-level events, such as changes to Require SSO. To read those, use a key that works across every organization.
+- Keys scoped to one organization can read sign-ins, sign-outs, and failed sign-ins for that organization's users, and some parent security changes, such as changes to Require SSO. To read other parent-level events, use a key that works across every organization. Learn more about **[activities copied to each organization](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#activities-copied-to-each-organization)**.
 
 ### Security
 

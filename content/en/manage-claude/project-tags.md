@@ -20,7 +20,7 @@ Use project tags when you:
 
 Use something else when you:
 
-* Want to cap what each member can spend: [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api)
+* Want to set a spend limit on each member: [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api)
 * Want to change Claude’s settings in Slack, which aren’t related to project tags: [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api)
 
 Project tags are for Claude Enterprise organizations. In a Claude Console organization, break down cost by workspace with the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api).
@@ -32,17 +32,15 @@ A project tag has two parts:
 * **Tag key:** The category that you report on, such as `cost_code`. In claude.ai, a tag key is called a tag.
 * **Value:** The code itself, such as `CC-4410`. A tag key takes either any valid value or only the values on a list that it keeps.
 
-A project can have several project tags, with one value for each tag key:
+A project can have several project tags, with one value for each tag key.
 
-| Project | `cost_code` | `team` |
-| ----- | ----- | ----- |
-| Market analysis | `CC-4410` | `research` |
-| Contract review | `CC-4410` | `legal` |
-| Hiring plans | `CC-2075` | `people` |
+<Frame>
+  ![An owner creates tag keys, your system sets each project's values, and a report adds up usage and cost by value](https://platform.claude.com/docs/images/project-tags-how-they-work.svg)
 
-Reports add up usage and cost by value. Grouped by `cost_code`, Market analysis and Contract review count toward one total. Usage in a project counts toward the value that the project had when the usage occurred.
+  The diagram runs from left to right in three columns. In the first column, an organization owner creates the tag keys cost\_code and team in claude.ai. An arrow leads down to your system, which sets each project's values through the Admin API. Arrows lead from your system to three projects in the second column. Market analysis has cost\_code CC-4410 and team research. Contract review has cost\_code CC-4410 and team legal. Hiring plans has cost\_code CC-2075 and team people. The third column is a report grouped by cost\_code. Arrows from Market analysis and Contract review lead to one total, CC-4410. An arrow from Hiring plans leads to a second total, CC-2075.
+</Frame>
 
-People and your systems share the work. An organization owner creates tag keys in claude.ai. Your systems then add values and set project tags through the Admin API, so nobody has to edit each project by hand. For the tasks that the Admin API can’t do, see [What stays in claude.ai](https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits#what-stays-in-claude-ai).
+Usage in a project counts toward the value that the project had when the usage occurred. For the tasks that the Admin API can’t do, see [What stays in claude.ai](https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits#what-stays-in-claude-ai).
 
 ## Before you begin
 
@@ -189,7 +187,7 @@ You use three of these fields in the other tasks:
 * **`id`:** The ID that you send when you add a value to the tag key’s list.
 * **`allow_any_value`:** The values that a project can take. `false` allows only those on the tag key’s list (**Predefined values only** in claude.ai). `true` allows any valid value except [archived values](https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits#if-a-tag-key-or-a-value-is-archived) (**Any value** in claude.ai).
 
-A response holds up to 20 tag keys unless you ask for more. See [List parameters and pagination](https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits#list-parameters-and-pagination).
+A response holds up to 20 tag keys unless you ask for more. See [List Project Tag Keys](https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/list).
 
 ### Add a value to a tag key’s list
 

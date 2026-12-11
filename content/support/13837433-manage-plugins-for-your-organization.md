@@ -104,7 +104,7 @@ GitHub-synced marketplaces support a narrower set of `source` types in `marketpl
 
 A plugin source can be private in three cases:
 
-- A github.com source that shares your marketplace repository's owner, which organization sync fetches through the Claude GitHub App.
+- A github.com source that shares your marketplace repository's owner, which organization sync fetches through the Claude GitHub App. If that owner is a personal GitHub account and the marketplace was added on or after December 10, 2026, the source must also be in the marketplace repository itself.
 
 - A source on your organization's GitHub Enterprise host with your organization's GitHub Enterprise App installed on that repository.
 
@@ -470,7 +470,7 @@ One or more plugins in your repo is likely formatted incorrectly. Fix the format
 
 ### Sync fails with "External plugin source type is not supported. Supported types: git-subdir, github, url" or plugins are skipped with "Repository not found on gitlab.com. Check the URL and make sure the repository is public."
 
-One or more plugin entries in your `marketplace.json` use a `source` that points outside the connected repository (a `github`, `url`, or `git-subdir` source), and organization sync can't fetch it. A private source only works in three cases: a github.com repository shares your marketplace repository's owner, a repository on your organization's GitHub Enterprise host with your GitHub Enterprise App installed on it, or a url or git-subdir source on the same GitLab host as your marketplace repository (on gitlab.com, also under the same top-level group or user namespace).
+One or more plugin entries in your `marketplace.json` use a `source` that points outside the connected repository (a `github`, `url`, or `git-subdir` source), and organization sync can't fetch it. A private source only works in three cases: a github.com repository shares your marketplace repository's owner, a repository on your organization's GitHub Enterprise host with your GitHub Enterprise App installed on it, or a url or git-subdir source on the same GitLab host as your marketplace repository (on gitlab.com, also under the same top-level group or user namespace). If your marketplace is on a personal GitHub account and was added on or after December 10, 2026, a private github.com source must also be in the marketplace repository itself. Otherwise, the plugin is skipped with an error that begins "This plugin is in a private repository of a personal GitHub account."
 
 For any other private source, move the plugin folders into the marketplace repository and change each entry's `source` to a relative path (for example, `"./plugins/my-plugin"`), then push and re-sync. Alternatively, upload the affected plugins individually via **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** Click “Add,” “Upload a plugin,” then select "Add to an existing marketplace." Plugins uploaded through a member's own Customize menu are installed only for that member and aren't distributed to your organization, although members can share plugins with specific colleagues or groups if sharing is turned on.
 

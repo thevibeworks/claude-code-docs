@@ -69,6 +69,8 @@ The list has these rules:
 * It holds up to 10 people.
 * An address must match the account’s address exactly, but letter case doesn’t matter. `name+test@example.com` is a different address from `name@example.com`.
 
+If Anthropic has [limited your organization to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), a link to the organization that owns the app works only in the **Testing** status. After you publish the app, requests billed through that link get [`linked_billing_required`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-billing-required).
+
 ### Remove a test user
 
 <Warning>

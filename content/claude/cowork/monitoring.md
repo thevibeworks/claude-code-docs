@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -60,6 +68,8 @@ For cloud sessions, make your collector available on port 443, the port that an 
 >
 > Because your collector is reachable from the public internet, configure it to require authentication. Use a credential that can only send events, and enter it as a header in the **OTLP headers** field in **Organization settings > Data and privacy**.
 
+With customer-managed encryption keys (CMEK), cloud sessions send no events. See [What CMEK covers on Claude Enterprise](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise).
+
 To find out whether events from cloud sessions carry content, see [Content capture settings by session type](#content-capture-settings-by-session-type).
 
 ## Content capture
@@ -121,7 +131,7 @@ The table shows whether these kinds of session follow the [**Content capture**](
 
 | Session | Settings that the session follows |
 | - | - |
-| Cowork session that runs on the user's computer, including a Cowork task that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts | The checkboxes and the key |
+| Cowork session that runs on the user's computer | The checkboxes and the key |
 | Cowork session that runs in the cloud and starts from Claude Desktop | The checkboxes, and the key when Claude Desktop sends the key's list as the session starts. A session that starts without the list follows the checkboxes alone. |
 | Cowork session that runs in the cloud and starts on the web or in the mobile app | The checkboxes |
 | Chat in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) | The checkboxes. A chat can carry the content that you select from its first message. |
@@ -153,8 +163,8 @@ In the unified Claude experience, some chats, including Incognito chats, send no
 
 * **Content capture checkboxes, new chats and sessions**: Cowork sessions follow the selection that is saved when they start, and chats can follow it too. A Cowork session that runs on the user's computer reads your selection when it starts, and carries no content if it can't read it.
 * **Content capture checkboxes, chats and cloud sessions that already started**: a later save reaches a session or chat only after it next stops running, not while it stays in use. From then on it carries only content that your saved selection still includes. Clearing a checkbox removes that content, and selecting the checkbox again brings it back. To get content from a checkbox that was clear when a session or chat started, start a new one.
-* **Content capture checkboxes, sessions on a user's computer that already started**: these sessions can keep the selection that they started with, and so can Cowork tasks that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts from them.
-* **Clear**: the **Clear** button under **Monitoring** removes the collector settings and, if the checkboxes show, your selection. New chats, and new sessions in the cloud, then send no events. New Cowork sessions on a user's computer send none once Claude Desktop has loaded the change, and until then they can still send events to the removed collector. Chats, and sessions in the cloud, that are already running can keep sending events, with content, until they stop running, even to a collector that you save in the meantime. Cowork sessions that already started on a user's computer can keep sending events to the removed collector, and so can Cowork tasks that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts from them.
+* **Content capture checkboxes, sessions on a user's computer that already started**: these sessions can keep the selection that they started with.
+* **Clear**: the **Clear** button under **Monitoring** removes the collector settings and, if the checkboxes show, your selection. New chats, and new sessions in the cloud, then send no events. New Cowork sessions on a user's computer send none once Claude Desktop has loaded the change, and until then they can still send events to the removed collector. Chats, and sessions in the cloud, that are already running can keep sending events, with content, until they stop running, even to a collector that you save in the meantime. Cowork sessions that already started on a user's computer can keep sending events to the removed collector.
 * **Collector settings saved again after Clear**: until you save a selection again, a Cowork session in the cloud that started while a checkbox was selected can carry that content again, even though every checkbox is clear. An empty selection, saved with the **Save with none selected** button, removes the content after the session next stops running.
 * **`otlpContentCapture` key**: a change takes effect when Claude Desktop restarts. A change doesn't reach a Cowork session that already runs in the cloud.
 
@@ -162,7 +172,7 @@ In the unified Claude experience, some chats, including Incognito chats, send no
 
 To keep content out of events, use the [**Content capture**](#set-content-capture-for-your-organization) checkboxes and the [`otlpContentCapture`](#set-content-capture-on-a-device) key together:
 
-* **Save an empty selection**: if your organization's settings show the checkboxes, go to **Organization settings > Data and privacy**, clear every **Content capture** checkbox and save. If they show the checkboxes and your organization has [no saved selection](#set-content-capture-for-your-organization), click the **Save with none selected** button instead. New chats, and new Cowork sessions that [follow the checkboxes](#content-capture-settings-by-session-type), then carry no content. Chats and sessions that already started, and Cowork tasks that Dispatch starts from them, [can carry content for longer](#when-a-content-capture-change-takes-effect).
+* **Save an empty selection**: if your organization's settings show the checkboxes, go to **Organization settings > Data and privacy**, clear every **Content capture** checkbox and save. If they show the checkboxes and your organization has [no saved selection](#set-content-capture-for-your-organization), click the **Save with none selected** button instead. New chats, and new Cowork sessions that [follow the checkboxes](#content-capture-settings-by-session-type), then carry no content. Chats and sessions that already started [can carry content for longer](#when-a-content-capture-change-takes-effect).
 * **Set the key to `[]`**: deploy `otlpContentCapture` with the value `[]` to each device. Cowork sessions that run on that device then carry no content.
 * **Update Claude Desktop**: keep each device on version 1.26832.0 or later, which follows both settings. Versions before 1.15962.0 ignore both settings and can send content.
 
@@ -172,10 +182,10 @@ Cowork exports the following events to your OTel collector. Whether events inclu
 
 The collector settings in [Setup](#setup) apply to these sessions:
 
-* **Sessions on a user's computer**: every Cowork session that runs on a user's computer in Claude Desktop, including Cowork tasks that [Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) starts
+* **Sessions on a user's computer**: every Cowork session that runs on a user's computer in Claude Desktop
 * **Sessions in the cloud**: Cowork sessions that run in the cloud, and chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude), can also send events to the collector, if it meets the [collector requirements for cloud sessions](#collector-requirements-for-cloud-sessions). Under some compliance configurations, such as the HIPAA configuration, neither these sessions nor these chats send events.
 
-The collector settings don't apply to Code tab sessions, including Code sessions that Dispatch starts.
+The collector settings don't apply to Code tab sessions.
 
 ### Event correlation
 

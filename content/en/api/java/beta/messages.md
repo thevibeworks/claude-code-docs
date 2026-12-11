@@ -123,6 +123,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -8369,13 +8371,7 @@ public final class Main {
     "service_tier": "standard",
     "speed": "standard"
   },
-  "input_transformations": [
-    {
-      "path": "path",
-      "reason": "model_binding_mismatch",
-      "type": "thinking_dropped"
-    }
-  ]
+  "input_transformations": []
 }
 ```
 
@@ -8526,6 +8522,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
@@ -89216,6 +89214,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -93821,6 +93821,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -94161,6 +94163,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -94498,6 +94502,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -94828,6 +94834,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
 
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
+
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
@@ -95059,6 +95067,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `CE_CLAUDE_CODE_MANAGED_SETTINGS_2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
 
     - `CE_CONNECTORS_2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CE_PROJECT_TAGS_2026_10_09("ce-project-tags-2026-10-09")`
 
     - `EFS_2026_10_01("efs-2026-10-01")`
 

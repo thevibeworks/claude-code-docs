@@ -134,7 +134,7 @@ Each row in the CSV represents a specific person's usage of a specific model, wi
 
 - Net spend (`total_net_spend_usd`)
 
-  - Your cost (in USD) after any discounts, credits, or negotiated rates are applied. This is what you actually spent.
+  - Your usage charges (in USD) after any discounts or negotiated rates, but before any credits are applied.
 
 - Gross spend (`total_gross_spend_usd`)
 

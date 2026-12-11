@@ -36,7 +36,9 @@ In Claude Enterprise, Programs and Grants are issued to your organization and ap
 
   2. If your organization has no groups yet, name a new group and choose its members.
 
-5. If you're giving a use case, check the list under **Use cases**. The use case you started from is already on. Give each person only one use case of a program, because in chat the program works only for people with exactly one.
+5. If you're giving a use case, check the list under **Use cases**. The use case you started from is already on.
+
+  1. Members with more than one assigned use case can **[choose one](https://support.claude.com/en/articles/16975617-what-is-the-life-sciences-verification-program#h_c4e36b51c5)** in Claude on the web and in the Claude desktop app, when **[Chat and Cowork unified](https://support.claude.com/en/articles/16761823)** is on for them. They choose in each chat, or they can select a default use case that applies to new chats, except in the places below. They can't choose their use case in incognito chats, voice conversations, scheduled tasks, Cowork tasks, Claude Code, projects with **Project coordinator** on, or chats started in the Claude mobile apps. In these places, their access usually applies automatically. If they have more than one use case and their work is blocked there, they can start a regular chat on the web or in the desktop app and choose their use case. To avoid that, give each person at most one regular use case and one High-risk use case.
 
 6. Select "Give access."
 

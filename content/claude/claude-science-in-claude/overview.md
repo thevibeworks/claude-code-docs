@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -30,7 +38,7 @@ Point Claude at your raw data and work through your question together. You guide
 * **Run large jobs where your data is:** Claude can work [on your lab machine or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), and run AlphaFold2, Boltz-2, and other models on your GPUs.
 * **Check how a result was made:** See [the code that produced it](https://claude.com/docs/claude-science-in-claude/artifacts.md), or download the analysis as a Jupyter notebook to explore in your own tools.
 
-Claude can review the literature and draft your manuscript, too.
+Claude can review the literature and draft your manuscript, too. To [work with your team](https://claude.com/docs/claude-science-in-claude/work-with-your-team.md), share an analysis or write up results together.
 
 You can use the **Claude Science** plugin in any field of research. The [**Claude Science: Life sciences**](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#what-each-plugin-covers) plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
 

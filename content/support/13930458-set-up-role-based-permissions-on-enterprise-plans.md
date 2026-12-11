@@ -398,15 +398,15 @@ Role changes may take up to 15 minutes to take effect across the platform. Membe
 
 SCIM connects to your role-based capabilities through two mechanisms that work together.
 
-**Important:** Set these up in this order. Members in groups mapped to “Custom” have no permissions until their groups are assigned to custom roles.
+**Important:** Set these up in this order. Members in groups mapped to "Custom" have no permissions until their groups are assigned to custom roles.
 
 1. Save SCIM directory sync with **Enable group mappings** off and let the initial sync finish.
 
-2. In **[Organization settings > Groups](https://claude.ai/admin-settings/groups)**, click “Check for updates” and sync Groups only.
+2. In **[Organization settings > Groups](https://claude.ai/admin-settings/groups)**, click "Check for updates" and confirm the sync.
 
 3. Assign the synced groups to your custom roles, and to group spend limits if you use them.
 
-4. Turn on **Enable group mappings** and map the groups to “Custom.”
+4. Turn on **Enable group mappings** and map the groups to "Custom."
 
 ### IdP group-to-role mapping
 
@@ -424,7 +424,7 @@ This pulls your IdP groups into Claude so they can be assigned to custom roles.
 
 2. Click “Check for updates” in the **SCIM sync** section.
 
-3. When prompted to sync Groups, Members, or Both, select Groups only. Syncing Members can affect provisioning and member access.
+3. In the dialog that opens, review the preview, which shows changes to members but not groups. Then click "Sync." The sync covers both, so it can affect provisioning and member access.
 
 4. Your IdP groups appear as SCIM-sourced groups in the list.
 

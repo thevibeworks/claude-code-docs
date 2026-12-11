@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -22,7 +30,7 @@ On Team and Enterprise plans, Cowork sessions can run in two places:
 * **Sessions in the cloud**: Running Cowork in the cloud lets members run tasks on Anthropic's infrastructure instead of their own machines. This means work continues across desktop, web, and mobile and scheduled tasks run when the laptop closes and no device is online.
 * **Local sessions**: Claude's work runs on the user's computer, with code in an isolated virtual machine.
 
-Check [Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349) for what members can use on each device.
+Check [Use Cowork on web, desktop, and mobile](https://claude.com/docs/cowork/surfaces.md) for what members can use on each device.
 
 ## Turn Cowork on or off
 
@@ -39,7 +47,7 @@ This setting applies to your whole organization. On Enterprise plans, you can us
 Sessions that run remotely have their own switch, **Cowork in the cloud**, in [**Organization settings > Cowork**](https://claude.ai/admin-settings/cowork):
 
 * **Team plans**: on by default. An owner can turn it off at any time.
-* **Enterprise plans**: off by default. An owner turns it on, then grants the Cowork in the cloud capability to a group with [custom roles](https://support.claude.com/en/articles/13930452).
+* **Enterprise plans**: off by default. When an owner turns it on, it's on for every member with the User, Admin, Owner, or Primary Owner role. Members whose role is set to **Custom** get it only if one of their [custom roles](https://support.claude.com/en/articles/13930452) includes the Cowork in the cloud capability.
 
 In organizations that have enabled HIPAA, check [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731) for whether Cowork in the cloud is available.
 
@@ -62,7 +70,7 @@ Computer use doesn't work in tasks started with the **Cowork** option. Check [Se
 
 In this mode, Claude keeps working without stopping to ask about each step. Two settings in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities) control it:
 
-* **Allow "Automatically approve" mode**: controls whether members can use the mode. It's on by default. When it's off, the mode doesn't appear in their selector.
+* **Allow "Automatically approve" mode**: controls whether members can use the mode. It's on by default. When it's off, the mode doesn't appear in their selector. In organizations that have enabled HIPAA, check [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
 * **Start new tasks in "Automatically approve" mode**: controls whether new chats and tasks can start in that mode. It's on unless you turn it off or the first setting is off. On Enterprise plans, new tasks outside the Cowork side panel in Chrome still start in **Manually approve**.
 
 Turning off the second setting doesn't affect scheduled tasks or members who have already picked a mode. Members can switch within any session. Check [Get started with Cowork (Legacy)](https://claude.com/docs/cowork/get-started-legacy.md#choose-when-claude-asks-for-approval) for how the modes differ.
@@ -139,4 +147,4 @@ Users should:
 * Limit browser and web access to trusted sources
 * Report suspicious behavior immediately
 
-Check [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135) for guidance you can share with members.
+Check [Use Cowork safely](https://claude.com/docs/cowork/safety.md) for guidance you can share with members.

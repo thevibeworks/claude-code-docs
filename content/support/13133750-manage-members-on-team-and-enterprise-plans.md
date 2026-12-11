@@ -160,7 +160,13 @@ Before you use it:
 
 - Scheduled Claude Code routines keep running. It also doesn't unlink computers connected to Cowork.
 
-- The member can sign in again right after. To keep them out, also remove them from your organization or from your identity provider.
+- The member can sign in again right after. To keep them out, also do the following:
+
+  - **SCIM directory sync:** Remove them from your identity provider.
+
+  - **Just-in-time (JIT):** Remove them from both your organization and your identity provider.
+
+  - **Invite only:** Remove them from your organization. If you don't use SSO, also turn off any invite link they could use to rejoin, and if your organization is discoverable, set the approval mode to "Require admin approval."
 
 - You can't use it on yourself or on the Primary Owner, and only Owners can sign out other Owners.
 

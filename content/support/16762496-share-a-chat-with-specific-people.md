@@ -1,6 +1,6 @@
 # Share a chat with specific people
 
-You can share a chat with specific people by inviting them by email. This is the default way to share a chat and keeps it private to the people you choose. Invited people can view a snapshot of the chat but can't reply, copy it into their own account, or continue the conversation.
+You can share a chat with specific people by inviting them by email. This is the default way to share a chat and keeps it private to the people you choose. Invited people can view a snapshot of the chat but can't change it.
 
 Sharing with specific people is available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on claude.ai. If you want anyone with the link to be able to view a chat instead, see **[Public links for shared chats](https://support.claude.com/en/articles/16762437)**.
 
@@ -32,7 +32,7 @@ They don't see:
 
 - Raw data from connectors or MCP tool calls
 
-Shared chats are view only. Recipients can't continue the chat, copy it to their account, or download files from it. On Team and Enterprise plans, members of your organization can download files that Claude created.
+Recipients can't change a shared chat. They also can't continue it, copy it to their account, or download files from it, with one exception: on Team and Enterprise plans, members of your organization may be able to open the chat's files and continue the chat on their own. If they continue it, they keep a copy of its files.
 
 ## If the person doesn't have a Claude account
 
@@ -98,7 +98,7 @@ No. The link only opens for the invited email. They'd need to ask you to add the
 
 ### Can I give someone edit access or let them continue the chat?
 
-No. Shared chats are view only.
+No one else can edit your chat. On Team and Enterprise plans, members of your organization may be able to continue it on their own.
 
 ### Does the person I invite know I checked whether they have an account?
 
