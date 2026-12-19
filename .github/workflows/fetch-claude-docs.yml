@@ -98,6 +98,7 @@ jobs:
       # else. Every real side effect (branch/commit/push/PR/merge/notify) lives
       # in the deterministic Publish step below - plain bash, no agent.
       - name: Claude decides
+        id: claude
         if: steps.diff.outputs.changed == 'true'
         # Pinned: @main changed claude_args parsing in June 2026 and silently
         # broke 'Bash(gh pr:*)' -> 3 weeks of pushed branches with no PRs.
@@ -314,6 +315,7 @@ jobs:
             done
             if [ "$SENT" -eq 0 ]; then
               echo "::error::bark: no device got the ping for $PR_URL; check BARK_SERVER and BARK_DEVICES"
+              echo "ALERT_NOTE=Bark reached no device; the PR landed: $PR_URL" >> "$GITHUB_ENV"
               exit 1
             fi
           fi
@@ -341,7 +343,62 @@ jobs:
             fi
           fi
 
-      - name: Alert on failure
+      # Quota and defect get separate issues (see ci-alert.sh). The final
+      # result object decides, never the whole execution file: the transcript
+      # quotes docs text, and a docs page about rate limits must not file a
+      # real defect under "quota".
+      - name: Classify the failure
+        id: why
+        if: failure()
+        run: |
+          reason=defect
+          note="${ALERT_NOTE:-}"
+          f="${{ steps.claude.outputs.execution_file }}"
+          if [ -n "$f" ] && [ -f "$f" ]; then
+            last_result=$(grep -Eo '"result": *"[^"]{0,300}' "$f" | tail -1 || true)
+            api_status=$(grep -Eo '"api_error_status": *[0-9]+' "$f" | tail -1 || true)
+            echo "final result: ${last_result:-<none>}"
+            if echo "$last_result" | grep -Eqi '(spending cap|session limit|usage limit|rate limit)' \
+               || echo "$api_status" | grep -Eq '429'; then
+              reason=quota
+              echo "::warning::out of Claude quota -- capacity, not a defect"
+            fi
+            # 2026-12-11..19: 30+ red runs on "401 OAuth access token has
+            # expired" with no alert anyone received. Name it on the run page.
+            if echo "$api_status" | grep -Eq '401'; then
+              note="Claude rejected the org CLAUDE_CODE_OAUTH_TOKEN (401): run \`claude setup-token\` and update the org secret"
+              echo "::error::$note"
+            fi
+          fi
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          { echo "note<<EOF_NOTE"; echo "$note"; echo "EOF_NOTE"; } >> "$GITHUB_OUTPUT"
+
+      # The issue is the alert that cannot die quietly: it needs only the
+      # built-in token. If the job failed before checkout, fetch the script.
+      - name: Alert on failure (tracking issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REASON: ${{ steps.why.outputs.reason }}
+          NOTE: ${{ steps.why.outputs.note }}
+        run: |
+          s=.github/scripts/ci-alert.sh
+          if [ ! -f "$s" ]; then
+            s=$RUNNER_TEMP/ci-alert.sh
+            gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/ci-alert.sh" \
+              -H 'Accept: application/vnd.github.raw' > "$s"
+          fi
+          bash "$s" open "${{ github.run_id }}" "${REASON:-defect}" "$NOTE"
+
+      # A clean tree never runs Claude, so its green proves nothing about the
+      # token. Only a run that published may close the issue.
+      - name: Clear alert on success
+        if: success() && steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/ci-alert.sh close
+
+      - name: Alert on failure (Bark)
         if: failure()
         env:
           BARK_SERVER: ${{ secrets.BARK_SERVER }}
