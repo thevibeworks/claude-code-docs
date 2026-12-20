@@ -1,8 +1,8 @@
 ---
 title: "Consumer Terms of Service"
 source: https://www.anthropic.com/legal/consumer-terms
-archive: https://www.anthropic.com/legal/archive/79dbc8c6-7f64-43d6-8101-207cede59a4d
-version: 79dbc8c6-7f64-43d6-8101-207cede59a4d
+archive: https://www.anthropic.com/legal/archive/17c53e48-57b3-4760-a7d5-58a05b0736a9
+version: 17c53e48-57b3-4760-a7d5-58a05b0736a9
 effective: 2025-10-08T07:00:00.000Z
 latest: true
 previous: 80e847ae-5c9e-4a7b-b2cb-88895aa972d5
@@ -138,7 +138,7 @@ Our Services may use or be used in connection with third-party content ("Third-P
 
 ### 8. Content Moderation
 
-Third-Party Content is the responsibility of the person or entity that provides it to our Services. Anthropic is under no obligation to host or serve Third-Party Content. Third-Party Content may appear in Inputs or Outputs and become part of Materials. If you see any Third-Party Content you believe does not comply with these Terms, including by violating the Acceptable Use Policy or the law, you can [report](https://docs.google.com/forms/d/e/1FAIpQLSeDGdVzv9XYm0eNaI88Aqm8fXO63UhbvFB9_4t-8CMlfUPewQ/viewform) it to us.
+Third-Party Content is the responsibility of the person or entity that provides it to our Services. Anthropic is under no obligation to host or serve Third-Party Content. Third-Party Content may appear in Inputs or Outputs and become part of Materials. If you see any Third-Party Content you believe does not comply with these Terms, including by violating the Acceptable Use Policy or the law, you can [report](https://claude.com/form/anthropic-content-reporting) it to us.
 
 If we become aware that any Third-Party Content (1) infringes another’s copyright or any other intellectual property or related or neighboring right, (2) is in breach of these Terms or our Acceptable Use Policy, or (3) may cause harm to Anthropic, our users, or third parties, we reserve the right to remove or take down some or all of such Third-Party Content using, where appropriate, algorithmic and human review.
 

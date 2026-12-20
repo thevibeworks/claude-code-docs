@@ -135,8 +135,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.25.0")
         ```
       </Tab>
 
@@ -145,12 +145,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.21.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -169,13 +169,20 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     bundle add aws-sdk-core
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features bedrock
+    cargo add tokio --features macros,rt-multi-thread
+    ```
+  </Tab>
 </Tabs>
 
 ## Making your first request
 
 The endpoint follows the pattern `https://bedrock-mantle.{region}.api.aws/anthropic/v1/messages`. It uses standard SSE streaming and the same request body shape as the Claude API.
 
-Pass the region when you create the client, or set the `AWS_REGION` environment variable. If you do neither, the Python, TypeScript, C#, Go, PHP, and Ruby SDKs try `AWS_DEFAULT_REGION`. The Java SDK reads the environment only when you call `BedrockMantleBackend.fromEnv()`, which uses the [default AWS Region provider chain](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). That chain also checks your AWS config file and EC2 instance metadata.
+Pass the region when you create the client, or set the `AWS_REGION` environment variable. If you do neither, every SDK except Java tries `AWS_DEFAULT_REGION`. The Java SDK reads the environment only when you call `BedrockMantleBackend.fromEnv()`, which uses the [default AWS Region provider chain](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). That chain also checks your AWS config file and EC2 instance metadata.
 
 For credentials, the client uses what you pass when you create it. Otherwise, the `AWS_BEARER_TOKEN_BEDROCK` environment variable takes priority over the client’s AWS credential chain, which includes the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN` environment variables.
 
@@ -368,15 +375,33 @@ For credentials, the client uses what you pass when you create it. Otherwise, th
     puts text_block.text if text_block
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock_mantle,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock_mantle::ClientBuilder::from_env()
+        .region("us-east-1")
+        .build()?;
+
+    let question = MessageParam::user("Hello, Claude");
+    let params = MessageCreateParams::new("anthropic.claude-opus-5-5", [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    ```
+  </Tab>
 </Tabs>
 
 <Tip>
-  You can also create the standard client with `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`): set `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`) to `https://bedrock-mantle.{region}.api.aws/anthropic` and pass your bearer token as `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`). This path supports bearer-token authentication only. SigV4 signing requires `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`).
+  With the SDK, you can also create the standard client with `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`; rust: `Client::builder()`): set `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`; rust: `.base_url()`) to `https://bedrock-mantle.{region}.api.aws/anthropic` and pass your bearer token as `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`; rust: `.api_key()`). This path supports bearer-token authentication only. To sign with SigV4, the SDK requires `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`; rust: `bedrock_mantle::Client`).
 </Tip>
 
 ## Supported models
 
-Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For model capabilities and behaviors, see [Models overview](https://platform.claude.com/docs/en/models/overview). Claude Fable 5.2 and Claude Mythos 5.2 aren’t available in Claude in Amazon Bedrock. Amazon Bedrock serves them on the `bedrock-runtime` endpoint only. For their model IDs, see [API model IDs](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). To see which endpoint serves each model, see [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) in the AWS documentation.
+Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For model capabilities and behaviors, see [Models overview](https://platform.claude.com/docs/en/models/overview).
 
 | Model | Model ID | Access |
 | :---- | :---- | :---- |
@@ -393,6 +418,8 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | [See Access](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#access) |
 | Claude Haiku 4.5 | `anthropic.claude-haiku-4-5` | Open |
 
+If the table doesn’t list your model, check the [models on the `bedrock-runtime` endpoint](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). For example, Amazon Bedrock serves Claude Fable 5.2 and Claude Mythos 5.2 on that endpoint only. To see which endpoint serves each model, see [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) in the AWS documentation.
+
 Use the latest version of Claude Code with Claude in Amazon Bedrock; run `claude update` to upgrade.
 
 Let Claude Code migrate your code to a newer model
@@ -403,7 +430,7 @@ Let Claude Code migrate your code to a newer model
 
 ## Feature support
 
-For the full feature list with Amazon Bedrock availability, see [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview).
+To check a feature that isn’t listed here, find it in [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) and read the Availability section on its page. That section calls this endpoint Amazon Bedrock.
 
 ### Supported feature highlights
 
@@ -422,11 +449,15 @@ The table under [Regions](https://platform.claude.com/docs/en/build-with-claude/
 
 ### Features not supported
 
+On `bedrock-mantle`, these features are not available:
+
 * Input sources (URL sources for images and documents, Files API)
 * Server-side tools (code execution, web search, web fetch, advisor)
-* Agent infrastructure (Agent Skills, MCP connector, programmatic tool calling)
+* Agent infrastructure ([Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), programmatic tool calling)
 * API endpoints (Message Batches, Models, Admin, Compliance, Usage and Cost)
 * Server-side fallback (the [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback); use the [client-side fallback pattern](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) instead)
+
+This list doesn’t cover Claude Managed Agents, which has its own endpoint. For what is not available there, see [what differs for Claude Managed Agents on Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides).
 
 ## Regions
 

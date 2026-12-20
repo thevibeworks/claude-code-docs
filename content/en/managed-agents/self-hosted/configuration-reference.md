@@ -130,7 +130,7 @@ These settings apply only with `inference.provider: gateway`. See [Model gateway
 | `inference.gateway.url`<br />`CMA_INFERENCE__GATEWAY__URL` | None | Required. The URL that receives model calls. With `bedrock-invoke` and `vertex-raw-predict`, `{model}` marks where the model ID goes. With `vertex-raw-predict`, the URL must end in `/{model}:rawPredict`. |
 | `inference.gateway.format`<br />`CMA_INFERENCE__GATEWAY__FORMAT` | None | Required. The request format that the gateway accepts: `bedrock-invoke`, `anthropic-messages`, or `vertex-raw-predict`. |
 | `inference.gateway.model_map`<br />File only | None | Required. A map of each model ID that agents can name to the ID that the gateway expects. Quote every value, as for `inference.headers`. |
-| `inference.gateway.streaming`<br />`CMA_INFERENCE__GATEWAY__STREAMING` | `false` | Whether the server sends the format’s streamed call, so that replies arrive as the model produces them. With `bedrock-invoke`, that call goes to the same URL with `-with-response-stream` appended. With `vertex-raw-predict`, that call goes to the same URL with `:streamRawPredict` in place of `:rawPredict`. Leave `:rawPredict` in `inference.gateway.url`. |
+| `inference.gateway.streaming`<br />`CMA_INFERENCE__GATEWAY__STREAMING` | `true` with `anthropic-messages` and `false` with other formats | Whether the server sends the format’s streamed call, so that replies arrive as the model produces them. With `bedrock-invoke`, that call goes to the same URL with `-with-response-stream` appended. With `vertex-raw-predict`, that call goes to the same URL with `:streamRawPredict` in place of `:rawPredict`. Leave `:rawPredict` in `inference.gateway.url`. |
 | `inference.credentials.supplier`<br />`CMA_INFERENCE__CREDENTIALS__SUPPLIER` | None | Required. Where the gateway’s credential comes from. `env` means one long-lived key, `oauth_exchange` means short-lived tokens, and `azure` means Microsoft Entra ID tokens issued to the server’s own Azure identity. |
 | `inference.credentials.env.var`<br />`CMA_INFERENCE__CREDENTIALS__ENV__VAR` | None | Required with `env`. The name of the environment variable that holds the key. |
 | `inference.credentials.azure.scope`<br />`CMA_INFERENCE__CREDENTIALS__AZURE__SCOPE` | None | Required with `azure`. The scope that the server requests tokens for: the application ID URI or the application ID of your gateway’s app registration, followed by `/.default`. |
@@ -248,13 +248,13 @@ To set up the gateway, see [Environment variable credentials](https://platform.c
 
 ## MCP servers
 
-See [MCP servers need an allowlist entry](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry).
+To allow an MCP server, see [MCP servers for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers).
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
 | `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | None | The exact hostnames of the MCP servers that the server can connect to. Without it, the server connects to none. |
 | `mcp.private_hostnames`<br />File only | None | The hostnames from `mcp.allowed_hostnames` that can resolve to a private address. |
-| `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `102400` (100 KiB) | The most bytes of one MCP tool result that the model sees. The minimum is `1024`. |
+| `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `8388608` (8 MiB) | The most bytes of one MCP tool result that a session keeps. The server drops the rest. The minimum is `1024`. Even with a higher value, the server refuses a response over 8 MiB. |
 
 ## Workload authorization grant settings
 
@@ -271,7 +271,7 @@ The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth
 
 ## Git repositories
 
-See [Git repositories need an allowlist entry](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#git-repositories-need-an-allowlist-entry).
+To allow a Git host, see [Git repositories for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories).
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
@@ -292,9 +292,17 @@ These limits apply to Git repositories:
 * **Hosts:** For a URL on a host that `git.allowed_hostnames` doesn’t list, the server returns a `400`. The error message says that the URL must be on `github.com`, even if you list other hosts.
 * **Pushes:** The server always refuses a push that deletes a branch, or that changes anything other than a branch, such as a tag.
 
+### Skills in repositories
+
+An agent can follow skills in the `.claude/skills` directory of its session’s repositories, so anyone who can commit there can instruct the agent.
+
+| Setting<br />Environment variable | Default | Description |
+| ----- | ----- | ----- |
+| `git.repository_skills`<br />`CMA_GIT__REPOSITORY_SKILLS` | `true` | Whether the server tells a session’s agent to look for skills in that directory. With `false`, an agent that lists the repository’s files can still find a skill and follow it. |
+
 ## Web tools and skills
 
-See [Web tools need a server setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#web-tools-need-a-server-setting).
+To turn on the web tools, see [Web tools for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools).
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
@@ -305,13 +313,39 @@ See [Web tools need a server setting](https://platform.claude.com/docs/en/manage
 | `skills.max_name_chars`<br />`CMA_SKILLS__MAX_NAME_CHARS` | `64` | The longest `name` that a `SKILL.md` file can have. The maximum is `255`. |
 | `skills.max_description_chars`<br />`CMA_SKILLS__MAX_DESCRIPTION_CHARS` | `1024` | The longest `description` that a `SKILL.md` file can have. |
 
+## Dynamic workflows
+
+To limit, end, or turn off workflow runs, see [Dynamic workflows for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows).
+
+| Setting<br />Environment variable | Default | Description |
+| ----- | ----- | ----- |
+| `workflows.enabled`<br />`CMA_WORKFLOWS__ENABLED` | `true` | Whether agents can start workflow runs. Before you set `false`, read [Turn off dynamic workflows](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows#turn-off), because agents that have workflows then can’t start sessions. |
+| `workflows.max_agents_per_run`<br />`CMA_WORKFLOWS__MAX_AGENTS_PER_RUN` | `1000` | The most agents that one run can start in total. A run that requests more ends in an error. The minimum is `1`. The maximum is `10000` with `store.backend: postgres` and `2000` with `memory`. |
+| `workflows.max_live_threads_per_run`<br />`CMA_WORKFLOWS__MAX_LIVE_THREADS_PER_RUN` | `64` | The most agents that one run can have at once. The others wait. The minimum is `1`. The maximum is `2000` with `store.backend: postgres` and `128` with `memory`. |
+| `workflows.max_live_threads`<br />`CMA_WORKFLOWS__MAX_LIVE_THREADS` | `128` | The most agents that all of one session’s runs can have at once. They don’t count toward `limits.max_live_subagent_threads`. The range is the same as for `workflows.max_live_threads_per_run`. |
+| `workflows.max_open_runs`<br />`CMA_WORKFLOWS__MAX_OPEN_RUNS` | `10` | The most runs that one session can have open. At the limit, the server refuses to start another. The minimum is `1`, and the maximum is `10`. |
+
+## File store
+
+To set up a file store, see [Files API for self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/files).
+
+| Setting<br />Environment variable | Default | Description |
+| ----- | ----- | ----- |
+| `files.store.backend`<br />`CMA_FILES__STORE__BACKEND` | None | Where the server keeps the contents of files. Without it, the Files API is off. The values are `azure`, `gcs`, `s3`, and `directory`. The first three need `store.backend: postgres`, and `directory` is for servers on one host. |
+| `files.store.azure.account`<br />`CMA_FILES__STORE__AZURE__ACCOUNT` | None | `azure` only. The storage account. |
+| `files.store.azure.container`<br />`CMA_FILES__STORE__AZURE__CONTAINER` | None | `azure` only. The container in that storage account. |
+| `files.store.gcs.bucket`<br />`CMA_FILES__STORE__GCS__BUCKET` | None | `gcs` only. The name of the bucket. |
+| `files.store.s3.bucket`<br />`CMA_FILES__STORE__S3__BUCKET` | None | `s3` only. The name of the bucket. |
+| `files.store.s3.region`<br />`CMA_FILES__STORE__S3__REGION` | The value of `AWS_REGION` | `s3` only. The bucket’s AWS Region. Required unless `AWS_REGION` is set. |
+| `files.store.directory.path`<br />`CMA_FILES__STORE__DIRECTORY__PATH` | None | `directory` only. The path of an existing directory. |
+
 ## Limits, timeouts, and scheduling
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
 | `limits.max_active_sessions`<br />`CMA_LIMITS__MAX_ACTIVE_SESSIONS` | `64` | `store.backend: memory` only. The most sessions that run a turn at once. `0` means no limit. |
 | `limits.max_live_subagent_threads`<br />`CMA_LIMITS__MAX_LIVE_SUBAGENT_THREADS` | `25` | The most subagent threads that one session can hold at once. A thread counts until it’s archived or terminated, so an idle thread counts. At the limit, the agent can’t start another subagent. The minimum is `1`, and the maximum is `4000`. |
-| `scheduler.max_concurrent_turns`<br />`CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `64` | `store.backend: postgres` only. The most turns that one server runs at once. The minimum is `1`. The server keeps extra slots for subagent turns alone. Their number is a quarter of this value, and at least `4`. With the default, one server can run 64 turns plus 16 subagent turns. |
+| `scheduler.max_concurrent_turns`<br />`CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `128` | `store.backend: postgres` only. The most turns that one server runs at once. The minimum is `1`. The server keeps extra slots for subagent turns alone. Their number is a quarter of this value, and at least `4`. With the default, one server can run 128 turns plus 32 subagent turns. Workflow agents have a separate limit of the same size as this setting. |
 | `scheduler.claim_poll_interval`<br />`CMA_SCHEDULER__CLAIM_POLL_INTERVAL` | `1s` | `store.backend: postgres` only. How often a server with a free turn slot looks in the database for waiting work. The minimum is `50ms`. |
 | `scheduler.sandbox_claim`<br />`CMA_SCHEDULER__SANDBOX_CLAIM` | `immediate` | When a worker can start a session’s sandbox. `immediate` means as soon as the session is created, so the first tool call waits least. `tool_call` means at the session’s first tool call that needs the sandbox, so a session that makes none uses no sandbox. |
 | `limits.model_call_timeout`<br />`CMA_LIMITS__MODEL_CALL_TIMEOUT` | `20m` | How long one model call can run, retries included, before the server cancels it. |
@@ -331,9 +365,10 @@ Each entry of `models.settings` changes a model in the catalog or adds one. For 
 
 | Field | Description |
 | ----- | ----- |
-| `fast_supported` | Whether the model accepts `speed: "fast"`. Required for a model that you add. |
+| `fast_supported` | Whether the model accepts `speed: "fast"`. Required for a model that you add, unless its ID is a known model’s ID followed by a hyphen and more text. |
 | `inference_geo_supported` | Whether the model accepts `inference_geo`. |
-| `forced_tool_choice_supported` | Whether the model accepts a request that forces it to call one tool. The server sends such a request only to run a `web_search` or `web_fetch` call that was approved. With `false`, it never forces a tool on this model. |
+| `forced_tool_choice_supported` | Whether the model accepts a request that forces it to call one tool. The server sends such a request only to run a `web_search` or `web_fetch` call. With `false`, it never forces a tool on this model. |
+| `system_message_supported` | Whether sessions on the model accept `system.message` events. Set `true` only after you confirm that your inference provider accepts a message with the `system` role on this model. If the provider refuses it, every later turn of a session that received the event fails, even after you set `false`. |
 | `effort_supported` | Whether the model accepts an effort level. |
 | `effort_levels` | The effort levels that the model accepts, from `low`, `medium`, `high`, `xhigh`, and `max`. Required with `effort_supported: true` on a model with no built-in levels. |
 | `effort_default` | The effort level of a session whose agent names none. It must be one of `effort_levels`. Required with `effort_supported: true` on a model with no built-in default. |

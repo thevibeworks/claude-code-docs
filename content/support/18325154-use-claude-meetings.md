@@ -20,6 +20,8 @@ On Team plans, Claude Meetings is on by default, and an owner can turn it off. O
 
 Claude joins a meeting when someone adds it or has auto-join on. To change your auto-join setting, go to **[Settings > Capabilities](https://claude.ai/meetings#settings/capabilities) > Meetings > Auto-join**. You can add Claude to all your meetings or all your meetings except one-on-ones. Owners can't set auto-join for you.
 
+When an invite lists only people from your organization, Claude may add these to the invite: a link to the meeting page before the call, if auto-join is on, and links to the notes and any whiteboard afterward.
+
 Claude usually joins without having to ask. If it does ask, the host can let it in. If the host declines, Claude doesn't try that call again unless someone adds it, and you'll see that it was declined.
 
 ## During the call

@@ -36,11 +36,12 @@ The [setup wizard](https://claude.com/docs/government/tenant-admin/setup-wizard.
 
 * **[Organizations](https://claude.com/docs/government/tenant-admin/organizations.md)**: see every organization in your tenant, open any organization's admin view, and create new organizations
 * **[Identity and access](https://claude.com/docs/government/tenant-admin/identity-and-access.md)**: connect [single sign-on](https://claude.com/docs/government/tenant-admin/identity-and-access.md#single-sign-on), manage the [SCIM provisioning](https://claude.com/docs/government/tenant-admin/identity-and-access.md#scim-provisioning) token, write the [routing rules](https://claude.com/docs/government/tenant-admin/identity-and-access.md#routing-rules) that place users into organizations, and find out [why someone cannot sign in](https://claude.com/docs/government/tenant-admin/identity-and-access.md#when-someone-cannot-sign-in)
+* **[Analytics](https://claude.com/docs/government/tenant-admin/analytics.md)**: see usage and estimated spend by organization, member, product, or model, and download the figures as CSV files
 * **[Seats](https://claude.com/docs/government/tenant-admin/seats.md)**: distribute the seats in each billing account's pool to the organizations that account funds
 * **[Billing](https://claude.com/docs/government/tenant-admin/credits.md)**: see each billing account's balance and set spend caps that limit how much each organization can draw from it
 * **[Readiness](https://claude.com/docs/government/tenant-admin/readiness.md)**: see what is blocking your organizations from using Claude and where each item is resolved
 * **[Config](https://claude.com/docs/government/tenant-admin/configuration.md)**: set product settings that apply to every organization, and optionally lock them so organizations can't override them
 * **[Admins](https://claude.com/docs/government/tenant-admin/admins.md)**: manage who has access to this tenant admin portal
-* **[Compliance API keys](https://claude.com/docs/government/org-admin/compliance-api.md)**: create and revoke API keys that stream audit events for every organization in your tenant, together with tenant-level activity, to a SIEM or log management system
+* **Admin API keys**: create and revoke API keys that [stream audit events](https://claude.com/docs/government/org-admin/compliance-api.md) for every organization in your tenant, together with tenant-level activity, to a SIEM or log management system, or that [read usage and estimated cost](https://claude.com/docs/government/tenant-admin/usage-keys.md) across organizations. Where this tab is **Compliance API keys**, its keys stream audit events only
 
-Some tabs, such as **Billing** and **Compliance API keys**, appear in the navigation only when they are available to your tenant.
+Some tabs, such as **Billing**, appear in the navigation only when they are available to your tenant.

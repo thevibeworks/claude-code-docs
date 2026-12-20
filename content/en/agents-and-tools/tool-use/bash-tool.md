@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool run in your environment.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool run in your environment.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -205,6 +205,20 @@ The current version of the tool is `bash_20250124`. For model support, beta head
 
   puts response
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("List all Python files in the current directory.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ToolBash20250124::new())
+      .build();
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Claude responds with `stop_reason: "tool_use"` and a `tool_use` block that contains the command for your application to run:
@@ -324,8 +338,11 @@ Claude determines which command to run. Your application owns everything else: t
           """A bash process that stays alive between commands so state persists."""
 
           def __init__(self):
+              # Unset the API key and tokens so Claude's commands don't inherit them
+              keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN"]
+              unset = [arg for key in keys for arg in ("-u", key)]
               self.process = subprocess.Popen(
-                  ["/bin/bash"],
+                  ["/usr/bin/env", *unset, "/bin/bash"],
                   stdin=subprocess.PIPE,
                   stdout=subprocess.PIPE,
                   stderr=subprocess.STDOUT,  # interleave errors with output, in order
@@ -372,7 +389,10 @@ Claude determines which command to run. Your application owns everything else: t
         }
 
         private start(): void {
-          this.process = spawn("/bin/bash", {
+          // Unset the API key and tokens so Claude's commands don't inherit them
+          const keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN"];
+          const unset = keys.flatMap((key) => ["-u", key]);
+          this.process = spawn("/usr/bin/env", [...unset, "/bin/bash"], {
             detached: true // own process group: a timeout can kill every child
           });
           this.process.stdin.write("exec 2>&1\n"); // interleave errors with output, in order
@@ -432,8 +452,14 @@ Claude determines which command to run. Your application owns everything else: t
 
           static Process Start()
           {
-              var process = Process.Start(new ProcessStartInfo("/bin/bash")
+              // Unset the API key and tokens so Claude's commands don't inherit them
+              var process = Process.Start(new ProcessStartInfo("/usr/bin/env")
               {
+                  ArgumentList =
+                  {
+                      "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                      "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash"
+                  },
                   RedirectStandardInput = true,
                   RedirectStandardOutput = true
               })!;
@@ -491,7 +517,9 @@ Claude determines which command to run. Your application owns everything else: t
       }
 
       func NewBashSession() (*BashSession, error) {
-      	cmd := exec.Command("/bin/bash")
+      	// Unset the API key and tokens so Claude's commands don't inherit them
+      	cmd := exec.Command("/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+      		"-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash")
       	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true} // own process group: a timeout can kill every child
       	stdin, err := cmd.StdinPipe()
       	if err != nil {
@@ -567,7 +595,10 @@ Claude determines which command to run. Your application owns everything else: t
           }
 
           void start() throws IOException {
-              ProcessBuilder builder = new ProcessBuilder("/bin/bash");
+              // Unset the API key and tokens so Claude's commands don't inherit them
+              ProcessBuilder builder = new ProcessBuilder(
+                  "/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                  "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash");
               builder.redirectErrorStream(true); // interleave errors with output, in order
               process = builder.start();
               stdin = new BufferedWriter(new OutputStreamWriter(process.getOutputStream()));
@@ -622,7 +653,11 @@ Claude determines which command to run. Your application owns everything else: t
           {
               // setsid gives the shell its own process group: a timeout can kill every child
               $this->process = proc_open(
-                  ['setsid', '/bin/bash'],
+                  // Unset the API key and tokens so Claude's commands don't inherit them
+                  [
+                      'setsid', '/usr/bin/env', '-u', 'ANTHROPIC_API_KEY', '-u', 'ANTHROPIC_AUTH_TOKEN',
+                      '-u', 'ANTHROPIC_IDENTITY_TOKEN', '/bin/bash',
+                  ],
                   [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['redirect', 1]], // interleave errors with output
                   $pipes
               );
@@ -698,13 +733,101 @@ Claude determines which command to run. Your application owns everything else: t
         def start
           # popen2e interleaves errors with output, in order; pgroup gives the shell its
           # own process group so a timeout can kill every child
-          @stdin, @output, @wait_thread = Open3.popen2e("/bin/bash", pgroup: true)
+          @stdin, @output, @wait_thread = Open3.popen2e(
+            # Unset the API key and tokens so Claude's commands don't inherit them
+            "/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+            "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash", pgroup: true
+          )
         end
       end
 
       session = BashSession.new
       puts session.execute_command("cd /tmp && pwd")
       puts session.execute_command("pwd") # still /tmp: the session kept its state
+      ```
+
+      ```rust Rust
+      // cargo add nix uuid tokio --features nix/signal,uuid/v4,tokio/full
+      use std::{io, process::Stdio};
+
+      use nix::{
+          sys::signal::{Signal, killpg},
+          unistd::Pid,
+      };
+      use tokio::{
+          io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
+          process::{Child, ChildStdin, ChildStdout, Command},
+      };
+      use uuid::Uuid;
+
+      /// A bash process that stays alive between commands so state persists.
+      struct BashSession {
+          process: Child,
+          stdin: ChildStdin,
+          stdout: BufReader<ChildStdout>,
+      }
+
+      impl BashSession {
+          fn new() -> io::Result<Self> {
+              let mut process = Command::new("/bin/bash")
+                  .args(["-c", "exec /bin/bash 2>&1"]) // interleave errors with output, in order
+                  // Remove the API key and tokens so Claude's commands don't inherit them
+                  .env_remove("ANTHROPIC_API_KEY")
+                  .env_remove("ANTHROPIC_AUTH_TOKEN")
+                  .env_remove("ANTHROPIC_IDENTITY_TOKEN")
+                  .process_group(0) // own process group: a timeout can kill every child
+                  .stdin(Stdio::piped())
+                  .stdout(Stdio::piped())
+                  .spawn()?;
+              let stdin = process.stdin.take().ok_or(io::ErrorKind::BrokenPipe)?;
+              let stdout = process.stdout.take().ok_or(io::ErrorKind::BrokenPipe)?;
+              Ok(Self {
+                  process,
+                  stdin,
+                  stdout: BufReader::new(stdout),
+              })
+          }
+
+          /// Runs a command in the session and returns its output.
+          async fn execute_command(&mut self, command: &str) -> io::Result<String> {
+              let sentinel = format!("__CLAUDE_BASH_DONE_{}__", Uuid::new_v4()); // unique for each call
+              let script = format!("{command}\necho {sentinel}\n");
+              self.stdin.write_all(script.as_bytes()).await?;
+
+              let mut output = String::new();
+              let mut lines = (&mut self.stdout).split(b'\n');
+              while let Some(line) = lines.next_segment().await? {
+                  let line = String::from_utf8_lossy(&line);
+                  if let Some((rest, _)) = line.split_once(&sentinel) {
+                      output.push_str(rest);
+                      break; // this command's output is complete
+                  }
+                  output.push_str(&line);
+                  output.push('\n');
+              }
+              Ok(output)
+          }
+
+          /// Kills the shell and every process it started, then starts a new one.
+          async fn restart(&mut self) -> io::Result<()> {
+              if let Some(pid) = self.process.id() {
+                  // The whole group might have exited already
+                  let _ = killpg(Pid::from_raw(pid.cast_signed()), Signal::SIGKILL);
+              }
+              self.process.wait().await?;
+              *self = Self::new()?;
+              Ok(())
+          }
+      }
+
+      #[tokio::main]
+      async fn main() -> io::Result<()> {
+          let mut bash_session = BashSession::new()?;
+          print!("{}", bash_session.execute_command("cd /tmp && pwd").await?);
+          // Still /tmp: the session kept its state
+          print!("{}", bash_session.execute_command("pwd").await?);
+          Ok(())
+      }
       ```
     </CodeGroup>
 
@@ -852,6 +975,33 @@ Claude determines which command to run. Your application owns everything else: t
         # One tool_result for each tool_use block, all returned in the next user message
         tool_results << {type: "tool_result", tool_use_id: block.id, content: result}
       end
+      ```
+
+      ```rust Rust
+      #[derive(Deserialize)]
+      struct BashInput {
+          command: Option<String>,
+          #[serde(default)]
+          restart: bool,
+      }
+
+      async fn process(response: &Message, bash_session: &mut BashSession) -> anyhow::Result<()> {
+          let mut tool_results = Vec::new();
+          for call in response.tool_uses().filter(|call| call.name == "bash") {
+              let BashInput { command, restart } = call.parse_input()?;
+              let result = if restart {
+                  bash_session.restart().await?;
+                  "Bash session restarted".to_string()
+              } else {
+                  let command = command.context("missing command")?;
+                  bash_session.execute_command(&command).await?
+              };
+
+              // One tool_result for each tool_use block, all returned in the next user message
+              tool_results.push(call.result(result));
+          }
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Step>
@@ -1208,6 +1358,31 @@ Claude determines which command to run. Your application owns everything else: t
 
       puts response.content
       ```
+
+      ```rust Rust
+      let client = Client::from_env()?;
+
+      let call = ToolUseBlockParam::builder()
+          .id("toolu_01A09q90qw90lq917835lq9")
+          .name("bash")
+          .input(json!({ "command": "ls *.py" }))
+          .build();
+      let result = ContentBlockParam::tool_result(&call.id, "analysis.py\nprocess_data.py\n");
+      let messages = [
+          MessageParam::user("List all Python files in the current directory."),
+          MessageParam::assistant([call]),
+          MessageParam::user([result]),
+      ];
+
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_tool(ToolBash20250124::new())
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{:#?}", response.content);
+      ```
     </CodeGroup>
 
     Repeat the run-and-return cycle while `stop_reason` is `tool_use`. For the full loop, see [Handling results from client tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-results-from-client-tools).
@@ -1454,6 +1629,36 @@ Claude determines which command to run. Your application owns everything else: t
         [true, nil]
       end
       ```
+
+      ```rust Rust
+      const ALLOWED_COMMANDS: &[&str] = &[
+          "ls", "cat", "echo", "pwd", "grep", "find", "wc", "head", "tail",
+      ];
+
+      const SHELL_OPERATORS: &[&str] = &["&&", "||", "|", ";", "&", ">", "<", ">>"];
+
+      fn validate_command(command: &str) -> Result<(), String> {
+          // Split on whitespace: enough for a tripwire check
+          let mut tokens = command.split_whitespace();
+
+          // Allow only commands from an explicit allowlist
+          let executable = tokens.next().ok_or("Empty command")?;
+          if !ALLOWED_COMMANDS.contains(&executable) {
+              return Err(format!("Command '{executable}' is not in the allowlist"));
+          }
+
+          // Reject shell operators written as separate words
+          for token in tokens {
+              // A quoted token can still smuggle an expansion
+              let bare = token.trim_start_matches(['"', '\'']);
+              if SHELL_OPERATORS.contains(&token) || bare.starts_with(['$', '`']) {
+                  return Err(format!("Shell operator '{token}' is not allowed"));
+              }
+          }
+
+          Ok(())
+      }
+      ```
     </CodeGroup>
 
     This check is a tripwire for obvious mistakes, not an enforcement boundary. It rejects the spaced chaining (`&&`), pipes, and redirection that the other examples on this page use. It does not catch an operator glued to a word, such as `cat data.txt|grep x`, because the tokenizer keeps `data.txt|grep` inside one token. Decide which commands and operators your application allows. The real control is isolation: run the whole session inside a container or a virtual machine (see [Security](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool#security)).
@@ -1674,6 +1879,28 @@ When a command fails or the session breaks, tell Claude what occurred. Return th
         "Error: command did not finish within #{timeout} seconds"
       end
       ```
+
+      ```rust Rust
+      use std::{io, time::Duration};
+
+      /// Runs a command in the session, replacing the session if the command hangs.
+      async fn execute_with_timeout(
+          session: &mut BashSession,
+          command: &str,
+          timeout: Duration,
+      ) -> io::Result<String> {
+          if let Ok(output) = tokio::time::timeout(timeout, session.execute_command(command)).await {
+              return output;
+          }
+
+          // Kills the shell and every process the command started, then starts a new shell
+          session.restart().await?;
+          Ok(format!(
+              "Error: command did not finish within {} seconds",
+              timeout.as_secs()
+          ))
+      }
+      ```
     </CodeGroup>
 
     The kill stops the hung command and everything it started. Return the message as an error `tool_result` (see [Handle errors](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool#handle-errors)), which marks the tool call as failed.
@@ -1745,6 +1972,15 @@ When a command fails or the session breaks, tell Claude what occurred. Return th
         "echo 'Hello' > test.txt",
         "cat test.txt" # The session is still in /tmp
       ]
+      ```
+
+      ```rust Rust
+      // Commands run in the same session maintain state
+      let commands = [
+          "cd /tmp",
+          "echo 'Hello' > test.txt",
+          "cat test.txt", // The session is still in /tmp
+      ];
       ```
     </CodeGroup>
   </Accordion>
@@ -1828,6 +2064,19 @@ When a command fails or the session breaks, tell Claude what occurred. Return th
         truncated = lines.first(max_lines).join("\n")
         "#{truncated}\n\n... Output truncated (#{lines.length} total lines) ..."
       end
+      ```
+
+      ```rust Rust
+      fn truncate_output(output: &str, max_lines: usize) -> String {
+          let lines: Vec<_> = output.lines().collect();
+          let total = lines.len();
+          if total > max_lines {
+              let truncated = lines[..max_lines].join("\n");
+              format!("{truncated}\n\n... Output truncated ({total} total lines) ...")
+          } else {
+              output.to_string()
+          }
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -1916,6 +2165,17 @@ When a command fails or the session breaks, tell Claude what occurred. Return th
         AUDIT.info("output=#{output[0, 200].inspect}") # first 200 characters
         output
       end
+      ```
+
+      ```rust Rust
+      /// Runs a command in the session and keeps an audit record of it.
+      async fn execute_and_log(session: &mut BashSession, command: &str) -> std::io::Result<String> {
+          eprintln!("command={command:?}");
+          let output = session.execute_command(command).await?;
+          let start = format!("{output:.200}"); // first 200 characters
+          eprintln!("output={start:?}");
+          Ok(output)
+      }
       ```
     </CodeGroup>
 
@@ -2009,13 +2269,11 @@ Bash tool is available on every model and eligible for zero data retention and H
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 
@@ -2023,7 +2281,7 @@ Bash tool is available on every model and eligible for zero data retention and H
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side tool run in your environment. | — |
 
 Applicable endpoints:

@@ -132,6 +132,20 @@ Here’s a minimal example using a server tool, the [Web search tool](https://pl
   )
   puts message.content
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("What is the latest on the Mars rover?");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20260209::new())
+      .build();
+  let response = client.messages().create(params).await?;
+  println!("{:#?}", response.content);
+  ```
 </CodeGroup>
 
 Claude runs the search on Anthropic’s infrastructure and returns the cited results in the same response. To have Claude call a function that you define, pass a tool with an `input_schema`, then run the call when Claude returns a `tool_use` block. The [client tool example](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview#how-tool-use-works) shows that round trip end to end. Learn more about [defining tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) and [handling tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).
@@ -619,6 +633,51 @@ Here’s that round trip in full for a client tool. The first request defines a 
   # Claude uses the result to answer the original question.
   final_text = followup.content.find { |block| block.type == :text }
   puts final_text.text
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// City and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather for a given location.");
+      let question = MessageParam::user("What's the weather in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(tool)
+          // Ask for at most one tool call in each turn.
+          .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true))
+          .build();
+
+      // Claude replies with a tool_use block naming the tool and its arguments.
+      let response = client.messages().create(&params).await?;
+      let mut results = Vec::new();
+      for tool_use in response.tool_uses() {
+          println!("Claude called {} with {}", tool_use.name, tool_use.input);
+
+          // Run the tool, then send the result back in a tool_result block.
+          let weather = "15 degrees Celsius, partly cloudy"; // your weather lookup goes here
+          results.push(tool_use.result(weather));
+      }
+      let params = params
+          .add_message(response)
+          .add_message(MessageParam::user(results));
+      let followup = client.messages().create(params).await?;
+
+      // Claude uses the result to answer the original question.
+      println!("{}", followup.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

@@ -24,9 +24,9 @@ If your Claude Console sidebar doesn’t show **Account managed by AWS**, follow
 
   To scope them, see [IAM actions](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions#encryption-keys).
 
-* If you got access through [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), you also need the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) turned on and a workspace other than the Default Workspace. Otherwise, Anthropic can refuse to attach the key.
+* The [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) is on, and Anthropic has [approved your organization for Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Otherwise, Anthropic can refuse to attach the key.
 
-* You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). You need its compartment ID for the sample key policy.
+* You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). The workspace can’t be the Default Workspace. You need your workspace’s compartment ID for the sample key policy.
 
 In the Claude Console, open the [Data retention](https://platform.claude.com/data-controls/retention) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](https://platform.claude.com/docs/en/api/organization/workspaces/retrieve) endpoint returns it as `compartment_id`.
 

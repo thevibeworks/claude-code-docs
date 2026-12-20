@@ -18,6 +18,8 @@ The benefits of the Pro plan are:
 
 - **[Longer, multi-step tasks](https://support.claude.com/en/articles/16761823)**
 
+- Create a Claude profile (beta), choose a username, and add artifacts you've made to your profile. Public profiles aren't available in all regions. Learn more about **[creating a Claude profile and choosing a username](https://support.claude.com/en/articles/18519800)**.
+
 Learn how to **[sign up for the Pro plan](https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan)**.
 
 **Note:**  The Pro plan does not include API usage through the Claude Console. If you're interested in both enhanced Claude features and the Claude API, you'll need to **[set up Console access](https://support.claude.com/en/articles/8114521-how-can-i-access-the-claude-api)** to pay for API usage separately.

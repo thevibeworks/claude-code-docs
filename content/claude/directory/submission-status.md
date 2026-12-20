@@ -46,15 +46,17 @@ Open the plugin from **Submissions** in the developer portal. The status appears
 
 Open the connector from the developer portal's list of submissions. A card at the top of the connector's page shows the status, one sentence about it, and the next step when there is one.
 
-A submission doesn't pass through every status in the table. Anthropic scans each connector submission automatically and, by default, lists it as a Community connector with no action from you. Some submissions also get a review from a person, and the statuses that mention a reviewer apply to those. [How Anthropic reviews directory submissions](https://claude.com/docs/directory/publish.md#prepare-for-review) describes both.
+A submission doesn't pass through every status in the table. Anthropic scans each connector submission automatically and, by default, approves it as a Community connector, which you then [publish](https://claude.com/docs/connectors/building/submission.md#after-you-submit).
+
+Some submissions also get a review from a person. Either the scan or a person can ask for changes or decline a listing. [How Anthropic reviews directory submissions](https://claude.com/docs/directory/publish.md#prepare-for-review) describes the scan and Verified review.
 
 | Status | What it means | Who acts next |
 | :- | :- | :- |
-| **Draft** | Nothing has been sent to Anthropic yet. A draft can have a reviewer's note if it was sent back and saved again. | You |
-| **In review** | A reviewer is checking the listing. Anthropic emails your primary contact if it needs anything. | Anthropic |
-| **Changes requested** | The reviewer left a note. Select **View feedback** on the card to read it, then address it and resubmit. | You |
-| **Not approved** | The reviewer's notes say why. Select **View feedback** to read them. You can edit the listing and resubmit. | You |
-| **Approved** | The review team cleared the listing, and it isn't in the directory yet. It goes live when someone who can edit the listing publishes it. If you edit the listing before you publish, it returns to draft for another review. | You. Select **Publish**. |
+| **Draft** | Nothing has been sent to Anthropic yet. A draft can have a note from Anthropic if it was sent back and saved again. | You |
+| **In review** | Anthropic is checking the listing. A reviewer who needs anything emails your primary contact. | Anthropic |
+| **Changes requested** | Anthropic left a note. Select **View feedback** on the card to read it, then address it and resubmit. | You |
+| **Not approved** | Anthropic's notes say why. Select **View feedback** to read them. You can edit the listing and resubmit. | You |
+| **Approved** | Anthropic approved the listing, and it isn't in the directory yet. It goes live when someone who can edit the listing publishes it. If you edit the listing before you publish, it returns to draft for another review. | You. Select **Publish**. |
 | **Published** | The connector is live in the directory. If you submitted an edit, the card says whether that edit is in review, and the live listing stays until the edit is approved. | Nobody |
 
 [Manage your directory listing](https://claude.com/docs/connectors/building/managing-your-listing.md) covers reviewer feedback, listing edits, and the health and usage metrics for a published connector.

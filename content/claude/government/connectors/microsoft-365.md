@@ -28,7 +28,7 @@ You need someone with the **Cloud Application Administrator**, **Application Adm
 
 ## Register an application in Microsoft Entra
 
-For the portal screens in more detail, see the first step of [Set up the local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md#set-up-the-local-connector) in the Claude Desktop documentation.
+For the portal screens in more detail, see the first step of [Set up the local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md#set-up-the-local-connector) in the Claude Desktop documentation.
 
 Microsoft 365 GCC (the standard Government Community Cloud) uses the commercial Microsoft Entra service, so follow the steps below unchanged and leave **Azure cloud** set to **Commercial** when you [configure the connector on the Config page](#configure-the-connector-on-the-config-page).
 
@@ -91,7 +91,7 @@ The connector calls Microsoft directly from each member's device, so devices nee
 | US Government GCC-High | `login.microsoftonline.us` | `graph.microsoft.us` |
 | US Government DoD | `login.microsoftonline.us` | `dod-graph.microsoft.us` |
 
-Downloads of OneDrive and SharePoint files also need access to your Microsoft tenant's SharePoint and OneDrive hosts. For Office documents, such as Word and PowerPoint files, also allow `*.svc.ms`, which Microsoft lists with its SharePoint and OneDrive endpoints for each of these clouds. See the network hosts step of [Set up the local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md#set-up-the-local-connector) in the Claude Desktop documentation.
+Downloads of OneDrive and SharePoint files also need access to your Microsoft tenant's SharePoint and OneDrive hosts. For Office documents, such as Word and PowerPoint files, also allow `*.svc.ms`, which Microsoft lists with its SharePoint and OneDrive endpoints for each of these clouds. See the network hosts step of [Set up the local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md#set-up-the-local-connector) in the Claude Desktop documentation.
 
 No outbound access to any Anthropic host is needed for the connector's Microsoft 365 calls.
 

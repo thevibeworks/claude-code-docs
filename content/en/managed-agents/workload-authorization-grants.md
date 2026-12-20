@@ -136,6 +136,12 @@ You need the following:
       puts vault.id
       ```
 
+      ```rust Rust
+      let params = VaultCreateParams::new("Service accounts");
+      let vault = client.beta().vaults().create(params).await?;
+      println!("{}", vault.id);
+      ```
+
       ```hcl Terraform
       resource "anthropic_beta_vault" "service_accounts" {
         display_name = "Service accounts"
@@ -232,7 +238,7 @@ Creating a credential doesn’t contact the server, so run a session to test the
 
 The [validation endpoint for OAuth credentials](https://platform.claude.com/docs/en/managed-agents/vaults#diagnose-an-o-auth-refresh-failure) doesn’t support `wag` credentials.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 ### How tokens are shared and renewed
 
@@ -283,13 +289,11 @@ Workload authorization grants are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

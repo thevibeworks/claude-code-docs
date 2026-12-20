@@ -84,7 +84,7 @@ When Claude finishes a task or pauses for a permission prompt, and you appear to
 By default, Claude Code sends a desktop notification in some terminals, and a bell character or nothing in others:
 
 * **Ghostty, Kitty, and iTerm2, when Claude Code detects them**: a desktop notification, which iTerm2 shows only after you turn on its alert settings.
-* **Apple Terminal**: no sound; a silent bell character when Claude Code finds "Audible bell" off in the front Terminal window's profile, otherwise nothing. That bell character shows as a window flash, or a Dock bounce while Terminal is in the background, if that profile's "Visual bell" or Dock bounce option is on.
+* **Apple Terminal**: no sound. When Claude Code finds "Audible bell" off in your Terminal profile, it sends a bell character, and otherwise nothing. That bell character shows as a window flash, or a Dock bounce while Terminal is in the background, if that profile's "Visual bell" or Dock bounce option is on.
 * **Other terminals**: nothing.
 
 To make Claude Code send the bell character whatever the terminal or profile, set [`preferredNotifChannel`](https://code.claude.com/docs/en/settings-reference#preferrednotifchannel) to `"terminal_bell"`. In Apple Terminal, also turn on **Audible bell** under **Settings > Profiles > Advanced** to hear it. The following settings entry sets the channel:
@@ -193,7 +193,7 @@ The following example defines a theme that keeps the dark preset but recolors th
 }
 ```
 
-Claude Code watches `~/.claude/themes/` and reloads when a file is added or changed, so edits made in your editor apply to a running session without a restart. If the `~/.claude/themes/` folder itself didn't exist when Claude Code started, restart once after creating your first theme file.
+Claude Code watches `~/.claude/themes/` and reloads when a file is added or changed, so edits made in your editor apply to a running session without a restart. If your first theme file doesn't appear in `/theme`, restart Claude Code once.
 
 The reference below covers the tokens you can set in `overrides`. The interactive editor in `/theme` shows the same tokens with a live preview, plus a few single-purpose accents such as onboarding screen colors that are omitted here.
 
@@ -253,7 +253,7 @@ The reference below covers the tokens you can set in `overrides`. The interactiv
 > | `bashBorder` | Input box border when entering a `!` shell command |
 > | `ide` | IDE connection indicator |
 > | `fastMode` | Fast mode indicator |
-> | `effortUltra` | The `ultracode` tag on the input box border while [ultracode](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) is on. Your override of this color takes effect on Claude Code v2.1.239 or later |
+> | `effortUltra` | The `ultracode` tag on the input box border while [ultracode](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) is on |
 >
 > #### Diff rendering
 >
@@ -373,7 +373,7 @@ Pressing Enter still submits your prompt in INSERT mode, unlike standard Vim. Us
 ## Related resources
 
 * [Interactive mode](https://code.claude.com/docs/en/interactive-mode.md): full keyboard shortcut reference and the Vim key table
-* [Keybindings](https://code.claude.com/docs/en/keybindings.md): remap any Claude Code shortcut, including Enter and Shift+Enter
+* [Keybindings](https://code.claude.com/docs/en/keybindings.md): remap Claude Code shortcuts, including Enter and Shift+Enter
 * [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen.md): details on scrolling, search, and copy in fullscreen mode
 * [Hooks guide](https://code.claude.com/docs/en/hooks-guide.md): more Notification hook examples for Linux and Windows
 * [Troubleshooting](https://code.claude.com/docs/en/troubleshooting.md): fixes for issues outside terminal configuration

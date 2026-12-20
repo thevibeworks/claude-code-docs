@@ -72,6 +72,8 @@ The Claude widget provides quick access to chat and voice features directly from
 
 - Taking a photo to share with Claude
 
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](https://support.claude.com/en/articles/18999074)**.
+
 ### Add the Claude widget to your Home Screen
 
 1. From the Home Screen, touch and hold a widget or an empty area until the apps jiggle

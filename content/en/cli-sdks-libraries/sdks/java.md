@@ -7,7 +7,7 @@ description: Install and configure the Anthropic Java SDK with builder patterns 
 The Anthropic Java SDK provides convenient access to the Claude API from applications written in Java. It uses the builder pattern for creating requests and supports both synchronous and asynchronous operations.
 
 <Info>
-  For API feature documentation with code examples, see the [API overview](https://platform.claude.com/docs/en/api/overview). This page covers Java-specific SDK features and configuration.
+  This page covers what’s specific to the Java SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [Java API Reference](https://platform.claude.com/docs/en/api/java).
 </Info>
 
 ## Installation
@@ -15,7 +15,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.21.0")
+    implementation("com.anthropic:anthropic-java:3.25.0")
     ```
   </Tab>
 
@@ -24,7 +24,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.21.0</version>
+        <version>3.25.0</version>
     </dependency>
     ```
   </Tab>
@@ -37,8 +37,8 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.21.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.21.0")
+    implementation("com.anthropic:anthropic-java:3.25.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.25.0")
     ```
   </Tab>
 
@@ -47,12 +47,12 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.21.0</version>
+        <version>3.25.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.21.0</version>
+        <version>3.25.0</version>
     </dependency>
     ```
   </Tab>
@@ -88,6 +88,9 @@ MessageCreateParams params = MessageCreateParams.builder()
     .build();
 
 Message message = client.messages().create(params);
+
+message.content().forEach(contentBlock ->
+    contentBlock.text().ifPresent(textBlock -> IO.println(textBlock.text())));
 ```
 
 ## Client configuration
@@ -133,13 +136,19 @@ For authentication options, including Workload Identity Federation, see [Authent
 
 ### Configuration options
 
-| Setter | System property | Environment variable | Required | Default value |
-| ----- | ----- | ----- | ----- | ----- |
-| `apiKey` | `anthropic.apiKey` | `ANTHROPIC_API_KEY` | false | - |
-| `authToken` | `anthropic.authToken` | `ANTHROPIC_AUTH_TOKEN` | false | - |
-| `baseUrl` | `anthropic.baseUrl` | `ANTHROPIC_BASE_URL` | true | `"https://api.anthropic.com"` |
+The options in this table set the credential and the base URL. Other sections cover more options, such as [request timeouts](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#timeouts) and [retry settings](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#retries).
 
-System properties take precedence over environment variables.
+| Builder method | System property | Environment variable | Default value |
+| ----- | ----- | ----- | ----- |
+| `apiKey()` | `anthropic.apiKey` | `ANTHROPIC_API_KEY` | None |
+| `authToken()` | `anthropic.authToken` | `ANTHROPIC_AUTH_TOKEN` | None |
+| `baseUrl()` | `anthropic.baseUrl` | `ANTHROPIC_BASE_URL` | `"https://api.anthropic.com"` |
+
+Each system property takes precedence over the environment variable in the same row. If you set a credential outside your code, use its environment variable instead of the `-D` flag. Other users of the same computer might be able to read the command line.
+
+To call the API, the client needs a credential. Without one, the API returns a 401 error. `fromEnv()` can find one from a [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication) or [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation), so you don’t have to set one with these options.
+
+To pass a credential yourself, give `authToken()` an access token, such as one that federation issues, or give `apiKey()` a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys). For which source wins, see the SDK’s [credential precedence](https://platform.claude.com/docs/en/manage-claude/wif-reference#credential-precedence).
 
 <Tip>
   Don’t create more than one client in the same application. Each client has a connection pool and thread pools, which are more efficient to share between requests.
@@ -173,6 +182,7 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
+import java.util.concurrent.CompletableFuture;
 
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
@@ -193,6 +203,7 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClientAsync;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
+import java.util.concurrent.CompletableFuture;
 
 AnthropicClientAsync client = AnthropicOkHttpClientAsync.fromEnv();
 
@@ -263,6 +274,7 @@ For asynchronous clients, the method returns `AsyncStreamResponse`:
 ```java
 import com.anthropic.core.http.AsyncStreamResponse;
 import com.anthropic.models.messages.RawMessageStreamEvent;
+import java.util.Optional;
 
 client.async().messages().createStreaming(params).subscribe(chunk -> {
     IO.println(chunk);
@@ -305,6 +317,9 @@ client.async().messages().createStreaming(params)
 Async streaming uses a dedicated per-client cached thread pool `Executor` to stream without blocking the current thread. To use a different `Executor`:
 
 ```java
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 Executor executor = Executors.newFixedThreadPool(4);
 client.async().messages().createStreaming(params).subscribe(
     chunk -> IO.println(chunk), executor
@@ -316,6 +331,7 @@ Or configure the client globally using the `streamHandlerExecutor` method:
 ```java
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import java.util.concurrent.Executors;
 
 AnthropicClient client = AnthropicOkHttpClient.builder()
     .fromEnv()
@@ -372,7 +388,7 @@ A `BetaMessageAccumulator` is also available for the accumulation of a `BetaMess
 
 ## Structured outputs
 
-For complete structured outputs documentation including Java examples, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+For a first example, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). For more options, see [Java SDK helpers](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#java).
 
 ## Tool use
 
@@ -452,6 +468,7 @@ import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.beta.messages.*;
 import com.anthropic.models.messages.Model;
+import java.util.List;
 
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
@@ -461,24 +478,28 @@ MessageCreateParams.Builder createParamsBuilder = MessageCreateParams.builder()
     .addTool(GetWeather.class)
     .addUserMessage("What's the temperature in New York?");
 
-client.beta().messages().create(createParamsBuilder.build()).content().stream()
-    .flatMap(contentBlock -> contentBlock.toolUse().stream())
-    .forEach(toolUseBlock -> createParamsBuilder
-        // Add a message indicating that the tool use was requested.
-        .addAssistantMessageOfContentBlockParams(
-            List.of(BetaContentBlockParam.ofToolUse(BetaToolUseBlockParam.builder()
-                .name(toolUseBlock.name())
-                .id(toolUseBlock.id())
-                .input(toolUseBlock._input())
-                .build())))
-        // Add a message with the result of the requested tool use.
-        .addUserMessageOfContentBlockParams(
-            List.of(BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder()
-                .toolUseId(toolUseBlock.id())
-                .contentAsJson(callTool(toolUseBlock))
-                .build()))));
+BetaMessage response = client.beta().messages().create(createParamsBuilder.build());
 
-client.beta().messages().create(createParamsBuilder.build()).content().stream()
+// Claude can ask for more tools after it gets tool results, so keep looping.
+while (response.stopReason().map(BetaStopReason.TOOL_USE::equals).orElse(false)) {
+    List<BetaContentBlockParam> toolResults = response.content().stream()
+        .flatMap(contentBlock -> contentBlock.toolUse().stream())
+        .map(toolUseBlock -> BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder()
+            .toolUseId(toolUseBlock.id())
+            .contentAsJson(callTool(toolUseBlock))
+            .build()))
+        .toList();
+
+    createParamsBuilder
+        // Add Claude's response unchanged, including any thinking blocks.
+        .addMessage(response)
+        // Add one user message with one tool_result per tool_use block.
+        .addUserMessageOfContentBlockParams(toolResults);
+
+    response = client.beta().messages().create(createParamsBuilder.build());
+}
+
+response.content().stream()
     .flatMap(contentBlock -> contentBlock.text().stream())
     .forEach(textBlock -> IO.println(textBlock.text()));
 
@@ -492,15 +513,27 @@ private static Object callTool(BetaToolUseBlock toolUseBlock) {
 }
 ```
 
+If you don’t need custom control over tool execution, use the SDK’s tool runner, which runs your tools and sends the results for you. See [Tool runner (SDK)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner).
+
 ### Tool name conversion
 
-Tool names are derived from the camel case tool class names (for example, `GetWeather`) and converted to snake case (for example, `get_weather`). Word boundaries start where the current character is not the first character, is uppercase, and either the preceding character is lowercase, or the following character is lowercase. For example, `MyJSONParser` becomes `my_json_parser` and `ParseJSON` becomes `parse_json`. This conversion can be overridden using the `@JsonTypeName` annotation.
+Each tool’s name comes from the simple name of your tool class. Claude’s tool calls carry this name, and `toolUseBlock.name()` returns it. The SDK converts camel case to snake case, so `GetWeather` becomes `get_weather`. Every letter becomes lowercase. The characters around each uppercase letter decide whether an underscore goes before it:
+
+* After a lowercase letter, the SDK adds one: `ParseJSON` becomes `parse_json`.
+* After an uppercase letter and before a lowercase letter, it adds one: `MyJSONParser` becomes `my_json_parser`.
+* In all other cases, such as after a digit, it adds none: `S3Upload` becomes `s3upload`.
+
+To use a different name, annotate the class with `@JsonTypeName`. The SDK uses that value as written.
 
 ### Local tool JSON schema validation
 
-You can perform local validation to check that the JSON schema derived from your tool class respects Anthropic’s restrictions. Local validation is enabled by default, but it can be disabled:
+The builder of the beta `MessageCreateParams` class has an `addTool()` method that takes a tool class. By default, it checks the JSON schema that the SDK derives from the class. It throws an `IllegalArgumentException` for anything that the check doesn’t allow, such as `minimum` or a `Map` field. The check is close to the API’s [supported subset of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations), but it isn’t the same. For example, it rejects `pattern` and `default`. To leave the check to the API for one tool, also pass `JsonSchemaLocalValidation.NO`:
 
 ```java
+import com.anthropic.core.JsonSchemaLocalValidation;
+import com.anthropic.models.beta.messages.MessageCreateParams;
+import com.anthropic.models.messages.Model;
+
 MessageCreateParams.Builder createParamsBuilder = MessageCreateParams.builder()
     .model(Model.CLAUDE_OPUS_5_5)
     .maxTokens(2048)
@@ -530,6 +563,9 @@ The SDK defines methods that accept files through the `MultipartField` class:
 import com.anthropic.core.MultipartField;
 import com.anthropic.models.files.FileMetadata;
 import com.anthropic.models.files.FileUploadParams;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 FileUploadParams params = FileUploadParams.builder()
     .file(
@@ -549,6 +585,8 @@ Or from an `InputStream`:
 import com.anthropic.core.MultipartField;
 import com.anthropic.models.files.FileMetadata;
 import com.anthropic.models.files.FileUploadParams;
+import java.io.InputStream;
+import java.net.URI;
 
 FileUploadParams params = FileUploadParams.builder()
     .file(
@@ -569,6 +607,8 @@ Or from in-memory bytes:
 import com.anthropic.core.MultipartField;
 import com.anthropic.models.files.FileMetadata;
 import com.anthropic.models.files.FileUploadParams;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 
 FileUploadParams params = FileUploadParams.builder()
     .file(
@@ -597,6 +637,9 @@ To save the response content to a file:
 
 ```java
 import com.anthropic.core.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 try (HttpResponse response = client.files().download(params)) {
     Files.copy(
@@ -614,6 +657,8 @@ Or transfer the response content to any `OutputStream`:
 
 ```java
 import com.anthropic.core.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 try (HttpResponse response = client.files().download(params)) {
     response.body().transferTo(Files.newOutputStream(Paths.get(path)));
@@ -636,13 +681,14 @@ When using [raw responses](https://platform.claude.com/docs/en/cli-sdks-librarie
 ```java
 import com.anthropic.core.http.HttpResponseFor;
 import com.anthropic.models.messages.Message;
+import java.util.Optional;
 
 HttpResponseFor<Message> message = client.messages().withRawResponse().create(params);
 
 Optional<String> requestId = message.requestId();
 ```
 
-This can be used to log failing requests and report them back to Anthropic. For more information on debugging requests, see [Request ID](https://platform.claude.com/docs/en/api/errors#request-id).
+Include this ID when you report a request to Anthropic. For more information on debugging requests, see the [Request ID](https://platform.claude.com/docs/en/api/errors#request-id) section of the API errors page.
 
 ## Retries
 
@@ -677,7 +723,9 @@ Non-streaming requests time out after 10 minutes by default.
 To set a custom timeout per-request:
 
 ```java
+import com.anthropic.core.RequestOptions;
 import com.anthropic.models.messages.Message;
+import java.time.Duration;
 
 Message message = client
     .messages()
@@ -691,6 +739,7 @@ Or configure the default for all method calls at the client level:
 ```java
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import java.time.Duration;
 
 AnthropicClient client = AnthropicOkHttpClient.builder()
     .fromEnv()
@@ -707,8 +756,6 @@ A stream that has started fails after 5 minutes with no data. To change that lim
 </Warning>
 
 Avoid setting a large `maxTokens` value without using streaming. Some networks might drop idle connections after a certain period of time, which can cause the request to fail or [time out](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#timeouts) without receiving a response from Anthropic. The SDK periodically pings the API to keep the connection alive and reduce the impact of these networks.
-
-The SDK throws an error if a non-streaming request is expected to take longer than 10 minutes. Using a [streaming method](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#streaming) or [overriding the timeout](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#timeouts) at the client or request level disables the error.
 
 ## Pagination
 
@@ -742,6 +789,8 @@ When using the asynchronous client, the method returns an `AsyncStreamResponse`:
 import com.anthropic.core.http.AsyncStreamResponse;
 import com.anthropic.models.messages.batches.BatchListPageAsync;
 import com.anthropic.models.messages.batches.MessageBatch;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 CompletableFuture<BatchListPageAsync> pageFuture = client.async().messages().batches().list();
 
@@ -809,7 +858,7 @@ while (true) {
 
 ### Immutability and builders
 
-Each class in the SDK has an associated builder for constructing it. Each class is immutable once constructed. If the class has an associated builder, then it has a `toBuilder()` method, which can be used to convert it back to a builder for making a modified copy.
+Request and response objects have no setters. Most of their classes have a builder and a `toBuilder()` method, which converts an instance back to a builder for making a modified copy. Unions and enum-like classes have neither. To create a union, call one of its static methods, such as `ContentBlockParam.ofText()`. For an enum-like class, such as `Model`, use its constants, or call `of()` for a value that has no constant.
 
 ```java
 import com.anthropic.models.messages.MessageCreateParams;
@@ -827,7 +876,7 @@ MessageCreateParams modified = params.toBuilder()
     .build();
 ```
 
-Because each class is immutable, builder modification never affects already built class instances.
+Changing a builder doesn’t change an object that you already built, so `params` keeps its original values.
 
 ### Requests and responses
 
@@ -837,7 +886,7 @@ For example, `client.messages().create(...)` takes an instance of `MessageCreate
 
 ### Undocumented parameters
 
-To set undocumented parameters, call the `putAdditionalHeader`, `putAdditionalQueryParam`, or `putAdditionalBodyProperty` methods on any `Params` class:
+To set undocumented parameters, call the `putAdditionalHeader()`, `putAdditionalQueryParam()`, or `putAdditionalBodyProperty()` method on the builder of a params class, such as `MessageCreateParams`:
 
 ```java
 import com.anthropic.core.JsonValue;
@@ -853,7 +902,7 @@ MessageCreateParams params = MessageCreateParams.builder()
 These can be accessed on the built object later using the `_additionalHeaders()`, `_additionalQueryParams()`, and `_additionalBodyProperties()` methods.
 
 <Warning>
-  The values passed to these methods overwrite values passed to earlier methods. For security reasons, use these methods only with trusted input data.
+  A value that you pass to a `putAdditional` method can replace a value that the client sets, such as a header. If you already set that name on the builder, the SDK can send both values. For security reasons, use these methods only with trusted input data.
 </Warning>
 
 To set undocumented parameters on nested headers, query parameters, or body classes:
@@ -874,7 +923,7 @@ MessageCreateParams params = MessageCreateParams.builder()
 
 These properties can be accessed on the nested built object later using the `_additionalProperties()` method.
 
-To set a documented parameter or property to an undocumented or not yet supported value, pass a `JsonValue` object to its setter:
+To set a documented JSON body parameter or property to a value that isn’t documented or that the SDK doesn’t support, pass a `JsonValue` object to its builder method:
 
 ```java
 import com.anthropic.core.JsonValue;
@@ -882,11 +931,15 @@ import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .maxTokens(JsonValue.from(3.14))
+    .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
     .model(Model.CLAUDE_OPUS_5_5)
+    // For illustration: a string in place of the documented list
+    .stopSequences(JsonValue.from("STOP"))
     .build();
 ```
+
+This doesn’t work for `model`, `maxTokens`, or a non-null `thinking` value on a Messages request. The SDK reads these before it sends the request, so `create()` and `createStreaming()` throw an `AnthropicInvalidDataException`. For a model that has no constant, see [New or unreleased enum values](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#new-or-unreleased-enum-values).
 
 ### JsonValue creation
 
@@ -894,6 +947,8 @@ The most straightforward way to create a `JsonValue` is using its `from(...)` me
 
 ```java
 import com.anthropic.core.JsonValue;
+import java.util.List;
+import java.util.Map;
 
 // Create primitive JSON values
 JsonValue nullValue = JsonValue.from(null);
@@ -917,7 +972,7 @@ JsonValue complexValue = JsonValue.from(Map.of("a", List.of(1, 2), "b", List.of(
 
 ### Forcibly omitting required parameters
 
-Normally a `Builder` class’s `build` method will throw `IllegalStateException` if any required parameter or property is unset. To forcibly omit a required parameter or property, pass `JsonMissing`:
+Normally, a builder’s `build()` method throws an `IllegalStateException` if a required body parameter or property is unset. To forcibly omit one, pass `JsonMissing.of()` to its builder method:
 
 ```java
 import com.anthropic.core.JsonMissing;
@@ -925,11 +980,14 @@ import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .addUserMessage("Hello, world")
+    .maxTokens(1024L)
     .model(Model.CLAUDE_OPUS_5_5)
-    .maxTokens(JsonMissing.of())
+    // For illustration: omits messages, so create() gets an error from the API
+    .messages(JsonMissing.of())
     .build();
 ```
+
+This works for only some required parameters. On a Messages request, `create()` and `createStreaming()` throw an exception if you omit `model` or `maxTokens`. `createStreaming()` also throws one if you omit `messages`.
 
 ### Response properties
 
@@ -937,6 +995,7 @@ To access undocumented response properties, call the `_additionalProperties()` m
 
 ```java
 import com.anthropic.core.JsonValue;
+import java.util.Map;
 
 Map<String, JsonValue> additionalProperties = client
     .messages()
@@ -970,22 +1029,22 @@ String result = secretPropertyValue.accept(new JsonValue.Visitor<>() {
 To access a property’s raw JSON value, call its `_` prefixed method:
 
 ```java
+import java.util.Optional;
 import com.anthropic.core.JsonField;
-import com.anthropic.models.messages.StopReason;
 
-JsonField<StopReason> stopReason = client.messages().create(params)._stopReason();
+JsonField<String> id = client.messages().create(params)._id();
 
-if (stopReason.isMissing()) {
+if (id.isMissing()) {
     // The property is absent from the JSON response
-} else if (stopReason.isNull()) {
+} else if (id.isNull()) {
     // The property was set to literal null
 } else {
     // Check if value was provided as a string
     // Other methods include `asNumber()` and `asBoolean()`.
-    Optional<String> jsonString = stopReason.asString();
+    Optional<String> jsonString = id.asString();
 
-    // Try to deserialize into a custom type
-    MyClass myObject = stopReason.asUnknown().orElseThrow().convert(MyClass.class);
+    // If the value isn't the documented type, try to deserialize into a custom type
+    Optional<MyClass> myObject = id.asUnknown().map(value -> value.convert(MyClass.class));
 }
 ```
 
@@ -1004,6 +1063,7 @@ Message message = client.messages().create(params).validate();
 Or configure per-request:
 
 ```java
+import com.anthropic.core.RequestOptions;
 import com.anthropic.models.messages.Message;
 
 Message message = client
@@ -1029,16 +1089,21 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
 
 ### Proxy configuration
 
+By default, the client uses the JVM’s proxy settings, such as `-Dhttps.proxyHost`. To set a proxy in your code, pass `proxy()` a `Proxy` object with the proxy’s hostname and port:
+
 ```java
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import java.net.InetSocketAddress;
 import java.net.Proxy;
 
 AnthropicClient client = AnthropicOkHttpClient.builder()
     .fromEnv()
-    .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress("https://example.com", 8080)))
+    .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress("proxy.example.com", 8080)))
     .build();
 ```
+
+`Proxy.Type.HTTP` also carries HTTPS requests. If the proxy needs a password, call `proxyAuthenticator()` on the builder too.
 
 ### HTTPS / SSL configuration
 
@@ -1152,8 +1217,6 @@ Message parsedMessage = message.parse();
 ```
 
 ### Logging
-
-The SDK uses the standard OkHttp logging interceptor.
 
 Enable logging by setting the `ANTHROPIC_LOG` environment variable to `info`:
 
@@ -1301,6 +1364,6 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-java)
 * [Javadocs](https://javadoc.io/doc/com.anthropic/anthropic-java)
-* [API overview](https://platform.claude.com/docs/en/api/overview)
+* [Java API Reference](https://platform.claude.com/docs/en/api/java)
 * [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
 * [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)

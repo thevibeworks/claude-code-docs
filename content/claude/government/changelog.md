@@ -16,17 +16,48 @@ agent:
 
 For changes to the apps themselves, see the [Claude Desktop changelog](https://claude.com/docs/cowork/changelog.md), its [configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog.md), and the [Claude Code changelog](https://code.claude.com/docs/en/changelog).
 
+**2026.12.16.1**
+
+* (breaking) Changed some names in the [CSV exports](https://claude.com/docs/government/org-admin/analytics.md#csv-exports) of an organization's **Analytics** page. In the **Credit burndown** file, `spend_usd` is now `account_spend_usd`. In `export_info.csv`, `credit_from` and `credit_to` are now `credit_burndown_from` and `credit_burndown_to`. The **Credit top-ups** download now has one date in its file name instead of a range.
+* Changed the **Credit top-ups** export to no longer stop at the last 30 or 90 days.
+* Removed empty credit files from the **Download** menu and its ZIP archive on an organization's **Analytics** page.
+* Changed the credit burndown and days remaining on an organization's **Analytics** page to count the spend of all active organizations on its billing account.
+* Fixed the **Credit burndown** and **Credit top-ups** downloads coming out empty for tenant administrators when organizations share a billing account.
+* Added a [**Breakdown**](https://claude.com/docs/government/org-admin/analytics.md#breakdown-by-member-product-or-model) tab, in beta, to an organization's **Analytics** page, which shows usage and estimated spend by member, product, or model for up to 31 days at a time.
+* Fixed one cause of large chats failing on slow connections.
+* Fixed several Admin Console messages that showed internal error text, such as when you remove a routing rule that someone else already removed.
+* Changed the tenant portal's **Analytics** page to show one table at a time, which you choose under **Group by**.
+* Added usage and estimated spend by member and by day to the tenant portal's [**Analytics**](https://claude.com/docs/government/tenant-admin/analytics.md) page, for ranges of up to 31 days.
+* Changed the organization selector on the tenant portal's **Analytics** page to take effect when you click **Apply**. It no longer selects all of a billing account's organizations in one step.
+* Added [tenant usage keys](https://claude.com/docs/government/tenant-admin/usage-keys.md), in beta, with which a script can read usage and estimated cost across organizations in your tenant through the Analytics API, as one total or by organization. They need the new [**Tenant usage keys**](https://claude.com/docs/government/config/settings.md#tenant-usage-keys) setting, which is off by default.
+* Changed the name of the tenant portal's **Compliance API keys** page to **Admin API keys** where tenant usage keys are available. You now choose what each new key there can read.
+* Added an **Allow for this task** option to approvals for the [Microsoft 365 connector](https://claude.com/docs/government/connectors/microsoft-365.md) in Chat and Cowork outside Auto mode, on Claude Desktop 19.28495.0 or later. It lets Claude take the same kind of action, such as deleting files, for the rest of the task without asking again. Claude still asks each time before it sends email or Teams messages, or changes calendar events or automatic replies.
+* Changed [**Inline visualizations**](https://claude.com/docs/government/config/settings.md#inline-visualizations) to also cover the charts that Claude draws in Code on macOS and Linux, starting with Claude Desktop 19.28495.0.
+* Changed Chat and Cowork to run a safety check on shell commands even when Auto mode is off, on Claude Desktop 19.28495.0 or later. Claude skips a command that the check flags.
+* Improved the Admin Console's lists of seat tiers and directory groups. Long dropdowns now have a search box, and the tiers and groups that your organization uses come first. On the [**Tiers**](https://claude.com/docs/government/org-admin/seat-tiers.md) page, a switch below the list shows the tiers that your organization has no seats on.
+* Improved sending large chats on slow connections with Claude Code 2.1.340 or later, except where it is set up to use a web proxy or custom certificates.
+
+**2026.12.11.2**
+
+* Fixed the connector wizard saying during [tool discovery](https://claude.com/docs/government/connectors/overview.md#tool-discovery) that the sign-in window had closed while you were still signing in.
+
+**2026.12.11.1**
+
+* Added a view of the lines and words that change in [**Organization instructions**](https://claude.com/docs/government/config/settings.md#organization-instructions) on the **Config** page, shown while you edit and in [**Preview impact**](https://claude.com/docs/government/config/overview.md#previewing-impact).
+* Added a warning to [**Preview routing**](https://claude.com/docs/government/tenant-admin/identity-and-access.md#preview-routing) on the tenant portal's **Identity and access** page when an address has no active synced user for provisioning rules to match.
+* Added **Input tokens** and **Output tokens** columns to the tables on the tenant portal's **Analytics** page.
+
 **2026.12.09.1**
 
-* Added the **Inline visualizations** setting under **Config > Product availability**, off by default. It lets Claude draw charts, diagrams, and question forms. Claude Desktop 18.57950 and earlier versions don't draw them.
-* Added **SharePoint lists and page publishing** and **Sharing links** to the **Microsoft 365** card under **Config > Integrations**, off by default. Claude Desktop 18.57950 and earlier versions don't have these tools.
+* Added the [**Inline visualizations**](https://claude.com/docs/government/config/settings.md#inline-visualizations) setting under **Config > Product availability**, off by default. It lets Claude draw charts, diagrams, and question forms. Claude Desktop 18.57950 and earlier versions don't draw them.
+* Added [**SharePoint lists and page publishing** and **Sharing links**](https://claude.com/docs/government/connectors/microsoft-365.md#optional-tools) to the **Microsoft 365** card under **Config > Integrations**, off by default. Claude Desktop 18.57950 and earlier versions don't have these tools.
 * Changed the Claude for Government service to record the Claude Desktop version, operating system, and installer type that each member runs, and to count them by organization. It also counts the names, but not the values, of any device settings that the app reports.
 * Fixed a new [Admin API key](https://claude.com/docs/government/org-admin/admin-api-keys.md#create-a-key) disappearing when a tenant administrator chose another organization in a second browser tab.
 * Fixed the **Final value** column hiding the setting names under [**Compare config across levels**](https://claude.com/docs/government/config/overview.md#comparing-settings-across-levels) at high zoom, in narrow windows, and with long banner text.
 
 **2026.12.07.1**
 
-* Added **Ask Claude** to the Admin Console, where administrators can ask Claude about settings, members, usage, and credits, and have it draft a support case.
+* Added [**Ask Claude**](https://claude.com/docs/government/ask-claude.md) to the Admin Console, where administrators can ask Claude about settings, members, usage, and credits, and have it draft a support case.
 * Added each member's **Joined** date and a **Newest** sort to an organization's **Users** page, and a **New members** count and daily chart to its **Analytics** page.
 * Changed the **Add plugins** dialog to ask before an upload removes plugins, and to say why it can't upload a dropped folder or a file that changed after you chose it.
 * Changed the **Plugins** card to show when an organization has its own copy of a tenant's plugin, or its own settings for it.
@@ -46,7 +77,7 @@ For changes to the apps themselves, see the [Claude Desktop changelog](https://c
 * Changed browser sign-in for the Admin Console and account pages. After this release, anyone with an older browser session signs in again once, and a tenant administrator who had switched to another organization selects it again once.
 * Added a warning on the [**Group mappings**](https://claude.com/docs/government/org-admin/provisioning.md#group-to-seat-tier) page when you map a group to a seat tier that has fewer free seats than the group has members.
 * Added warnings on the **Config** page when a [**Telemetry endpoint**](https://claude.com/docs/government/config/settings.md#telemetry-endpoint) ends in `/v1/logs`, `/v1/metrics`, or `/v1/traces`, or when an [**Allowed workspace folders**](https://claude.com/docs/government/config/settings.md#allowed-workspace-folders) entry doesn't start with `~`, `/`, a drive letter, or a folder variable such as `%OneDrive%`. The value still saves, and values saved earlier show the warning too.
-* Added an **Analytics** page to the tenant portal that shows usage for every organization in the tenant and estimated spend on self-managed seat tiers, with totals for the organizations you select and CSV downloads. To have it turned on for your tenant, contact your Anthropic representative.
+* Added an [**Analytics**](https://claude.com/docs/government/tenant-admin/analytics.md) page, in beta, to the tenant portal that shows usage for every organization in the tenant and estimated spend on self-managed seat tiers, with totals for the organizations you select and CSV downloads.
 * Changed the default page size of the [Analytics API](https://claude.com/docs/government/org-admin/analytics-api.md). A request that sends no `limit` now gets up to 1,000 rows a page instead of 20.
 * Changed the **Finish** step of the tenant setup wizard to name the organizations with steps left.
 * Changed the **Tiers** and **Users** pages to show a self-managed seat tier's spend limits in full, such as \$1,250 in place of \$1.3K.

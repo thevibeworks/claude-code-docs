@@ -59,6 +59,8 @@ Until your app is live, its **Who can link** setting reads **Test users only**, 
 
 Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) where they have the Admin or Billing role. Until the app is live, that can be the organization that owns the app. To test the app yourself, see [what a test customer needs](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#before-you-begin).
 
+To add test users, follow these steps:
+
 1. Open the app from the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console.
 2. On the **Settings** tab, find the **Test users** list under **Who can link**.
 3. Enter the email address of a test user’s Claude account and click **Add**. Repeat for each test user.
@@ -85,21 +87,42 @@ During a live app’s change review, that can include a connection to a customer
 
 ## Publish the app
 
-Publishing can ask you to add a DNS record that proves you control your app’s domain. A DNS change can take up to 48 hours to take effect, so publish well before you need customers to link. Before you publish, check these things:
+Publishing can ask you to add a DNS record that proves you control your app’s domain. A DNS change can take up to 48 hours to take effect, so start well before you need the app to be live. To set the homepage and get the record early, use the **Prove your domain** step in the checklist on the app’s page.
+
+Before you publish, check the homepage:
+
+* It’s set in that step or on the **Appearance** tab.
+* It’s on a domain of your own. A hosting service’s shared domain doesn’t qualify.
+* You can change the DNS records of its domain, unless your organization has already proven it.
+
+Check these things too:
 
 * [Client authentication](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#set-up-client-authentication) is set up. You can’t publish until it is.
-* The app has a homepage, set on its **Appearance** tab, on a domain of your own. A hosting service’s shared domain doesn’t qualify.
-* You can change the DNS records of the homepage’s domain.
 * Each redirect URI is on the homepage’s hostname, without a leading `www.`, or a subdomain of it. For the exceptions, see [Domain rules](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#domain-rules).
 
-To publish the app:
+When you publish, a dialog box might ask you to accept the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms), which it calls the Linked Billing Terms. To publish the app, follow these steps:
 
-1. Save any unsaved changes on the app’s tabs, because the Console doesn’t let you publish until you do. Then, click **Publish app** on the app’s page.
-2. If the dialog box displays **Prove your domain**, add the DNS TXT record that it gives you, where you manage DNS for your domain. Then, click **Check**. If the domain doesn’t read **Proven**, see [If you can’t prove the domain](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#if-you-cant-prove-the-domain). When it reads **Proven**, click **Continue**.
-3. If the dialog box displays a checkbox to accept the Linked Billing Terms, select it. They’re the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms).
-4. Click **Publish app** in the dialog box.
+<Steps>
+  <Step title="Start the submission">
+    Save any unsaved changes on the app’s tabs because the Console doesn’t let you publish until you do. Then, click **Submit for review** on the app’s page.
+  </Step>
 
-The app’s status is then **In review**. During the review and after a **Not approved** result, your test users keep their connections, and you can still add and remove test users. When the review ends, the app’s page displays the result, and Anthropic usually emails it to the person who published the app:
+  <Step title="Prove your domain">
+    If the dialog box displays **Prove your domain**, add the TXT record that it gives you where you manage your domain’s DNS. Then, click **Check**. When the domain reads **Proven**, click **Continue**.
+  </Step>
+
+  <Step title="Choose whether to include connectors">
+    If the dialog box displays **Include your connectors**, see [Submit connectors with the app’s review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector-test#include-connectors) before you select any.
+  </Step>
+
+  <Step title="Submit the app">
+    If the dialog box displays a checkbox to accept terms, select it. Then, click **Submit for review**.
+  </Step>
+</Steps>
+
+If the domain doesn’t read **Proven**, see [If you can’t prove the domain](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#if-you-cant-prove-the-domain).
+
+After you submit, the app’s status is **In review**. During the review and after a **Not approved** result, your test users keep their connections, and you can still add and remove test users. When the review ends, the app’s page displays the result, and Anthropic usually emails it to the person who published the app:
 
 * **Approved:** The app is live, and its status on the OAuth apps page reads **Active**. **Who can link** reads **Any Claude user**, the Console hides the **Test users** list, and test users’ connections stay.
 * **Not approved:** You can’t publish the app again yourself: see [If the app isn’t approved](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#if-the-app-isnt-approved).
@@ -160,7 +183,7 @@ The rest of this page covers the rules behind publishing and changing an app. It
 
 ### Domain rules
 
-A domain is a hostname without a leading `www.`, so a homepage at `https://www.example.com` has the domain `example.com`. Your domain is your homepage’s. A proven domain covers itself and its subdomains, and it stays proven.
+A domain is a hostname without a leading `www.`, so a homepage at `https://www.example.com` has the domain `example.com`. Your app’s domain is the domain of its homepage. A proven domain covers itself and its subdomains, and it stays proven.
 
 * **Local redirect URIs:** Redirect URIs on `localhost`, `127.0.0.1`, or `[::1]` don’t have to be on the homepage’s domain.
 * **Sibling subdomains:** A homepage on `app.example.com` doesn’t cover a redirect URI on `auth.example.com`. Put the homepage on `example.com` to cover both.

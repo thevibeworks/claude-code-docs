@@ -75,7 +75,7 @@ Never allow ports where a service trusts requests from your network. Before step
     Check each entry for these cases:
 
     * **No port:** It allows every port, so name each port in use instead.
-    * **A new private host:** If you control its DNS records, list its name under [`mcp.private_hostnames`](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry) too, with no port.
+    * **A new private host:** If you control its DNS records, list its name under [`mcp.private_hostnames`](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#private-addresses) too. Leave the port out.
     * **`CMA_MCP__ALLOWED_HOSTNAMES` is set, even empty:** It overrides the file, so [change the variable](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack) too.
   </Step>
 
@@ -156,7 +156,7 @@ If a step fails, fix the cause, wait 5 minutes, and repeat every step in new ses
 
 The [validation endpoint for OAuth credentials](https://platform.claude.com/docs/en/api/beta/vaults/credentials/mcp_oauth_validate) can’t test a `wag` credential, so it returns a `400` error.
 
-If the credential replaces another, revoke the earlier secret where it was issued once nothing uses it, and delete its credential. [Archiving can leave a secret stored](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-behave-differently).
+If the credential replaces another, revoke the earlier secret where it was issued once nothing uses it, and delete its credential. [Archiving can leave a secret stored](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#vault-credentials).
 
 ## Stop an agent’s access
 
@@ -186,7 +186,7 @@ To cut off a leaked key, follow these steps:
 
 ### If you roll back an upgrade
 
-Before you [roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#roll-back), save the API’s record of each active `wag` credential. Use a caller that can read every vault, such as an `admin`. For the full steps, see the [documentation in the archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start) of the release that you’re leaving. A 0.17 or earlier release lacks grants and can’t start if `agent_identity.wag` is set. A release that lacks `client_id` under that setting can’t start if `client_id` is set.
+Before you [roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back), save the API’s record of each active `wag` credential. Use a caller that can read every vault, such as an `admin`. For the full steps, see the [documentation in the archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start) of the release that you’re leaving. A 0.17 or earlier release lacks grants and can’t start if `agent_identity.wag` is set. A release that lacks `client_id` under that setting can’t start if `client_id` is set.
 
 <Warning>
   A restore can remove a `wag` credential. Sessions then call its MCP server with another credential or none.

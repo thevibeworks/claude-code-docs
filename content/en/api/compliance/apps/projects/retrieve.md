@@ -79,6 +79,10 @@ Get detailed information for a specific project.
 
   Organization UUID this project belongs to
 
+- `tags: map[string]`
+
+  The project's tags, as each tag key's text mapped to its value's text. Empty when tags aren't served for the project, so empty doesn't always mean that it has none.
+
 - `updated_at: string`
 
   Project last update timestamp. When `is_coordinated` is true, it moves only when the project's own record changes: a message in one of its sessions does not move it.
@@ -128,6 +132,9 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID \
   "name": "Q3 Product Launch",
   "organization_id": "org_015eofRkKpogX7uDKUyvBTph",
   "organization_uuid": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+  "tags": {
+    "cost_code": "CC-100"
+  },
   "updated_at": "2025-03-14T09:05:17.456789Z",
   "user": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",

@@ -10,7 +10,7 @@ Claude can connect to your tools in two ways: through the web (remote connectors
 
 - You're connecting something from the **[Connectors Directory](https://claude.ai/directory)**
 
-Remote connectors work across all Claude surfaces. Once connected, they're available everywhere without extra setup.
+Remote connectors work across Claude surfaces, although some have limited features in Claude Duet. Once connected, they're available everywhere without extra setup.
 
 ## Use a desktop extension when
 
@@ -39,7 +39,7 @@ A plugin can bundle either remote or local MCP servers (or both). Adding a plugi
 
 ## Get started
 
-- Browse and add remote connectors: **Customize → Connectors** or the **Connectors Directory**
+- Browse and add remote connectors: Go to **[the connectors page](https://claude.ai/customize/connectors)** or the Connectors Directory
 
 - Install a desktop extension: Open Claude Desktop → Settings → Desktop app → "Manage" next to Extensions (or Settings → Extensions in the older Settings layout)
 

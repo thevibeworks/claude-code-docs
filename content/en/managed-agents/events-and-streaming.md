@@ -291,6 +291,42 @@ Stream events from the session to receive real-time updates as the agent works. 
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsAgentMessageContentBlock as Block,
+      BetaManagedAgentsStreamSessionEvents as Event,
+  };
+
+  // Open the stream first, then send the user message
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+
+  let message = BetaManagedAgentsEventParams::user_message("Summarize the repo README");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  events.send(params).await?;
+
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::AgentMessage(event) => {
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+          }
+          Event::SessionStatusIdle(_) => break,
+          Event::SessionError(event) => {
+              println!("\n[Error: {}]", event.error.message().unwrap_or("unknown"));
+              break;
+          }
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 The session reports errors through the `session.error` event. See [Event types](https://platform.claude.com/docs/en/managed-agents/reference#event-types) for its fields.
@@ -514,6 +550,43 @@ In a session with [async tools](https://platform.claude.com/docs/en/managed-agen
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsAgentMessageContentBlock as Block,
+      BetaManagedAgentsStreamSessionEvents as Event,
+  };
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+
+  // Stream is open and buffering. List history before tailing live.
+  let mut seen_event_ids = HashSet::new();
+  let mut history = events.list(&session.id).auto_pager();
+  while let Some(past_event) = history.try_next().await? {
+      seen_event_ids.extend(past_event.id().map(str::to_owned));
+  }
+
+  // Tail live events, skipping anything already seen
+  while let Some(event) = stream.try_next().await? {
+      if let Some(id) = event.id()
+          && !seen_event_ids.insert(id.to_owned())
+      {
+          continue;
+      }
+      match event {
+          Event::AgentMessage(event) => {
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+          }
+          Event::SessionStatusIdle(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Send events
@@ -660,9 +733,20 @@ Send a `user.message` event to start or continue the agent’s work:
     ]
   )
   ```
+
+  ```rust Rust
+  let message = BetaManagedAgentsEventParams::user_message(
+      "Analyze the performance of the sort function in utils.py",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
-Every event in the session’s history includes a `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) timestamp, set when the event finishes processing. On events you send, `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) is `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) while the event is still queued behind earlier events. The exceptions are `user.define_outcome`, `user.custom_tool_result`, and `user.tool_result`, which are processed on receipt and echoed back with `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) already populated.
+Every event in the session’s history includes a `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) timestamp, set when the event finishes processing. On events you send, `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) is `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) while the event is still queued behind earlier events. The exceptions are `user.define_outcome`, `user.custom_tool_result`, and `user.tool_result`, which are processed on receipt and echoed back with `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) already populated.
 
 ## Respond when the session goes idle
 
@@ -1114,6 +1198,60 @@ The following example handles each custom tool call by its `evaluated_permission
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsAgentEvaluatedPermission as Permission,
+      BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+      BetaManagedAgentsStreamSessionEvents as Event,
+      BetaManagedAgentsUserToolConfirmationResult as Confirmation,
+  };
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::AgentCustomToolUse(call) => {
+              let allowed = match call.evaluated_permission {
+                  Some(Permission::Allow) => true,
+                  Some(Permission::Ask) => {
+                      let approved = approved_by_user(&call.name, &call.input);
+                      let answer = if approved {
+                          Confirmation::Allow
+                      } else {
+                          Confirmation::Deny
+                      };
+                      let confirmation =
+                          BetaManagedAgentsEventParams::user_tool_confirmation(&call.id, answer);
+                      let params = EventSendParams::builder()
+                          .session_id(&session.id)
+                          .events([confirmation])
+                          .build();
+                      events.send(params).await?;
+                      approved
+                  }
+                  // On deny, do nothing: the server answers the call itself.
+                  _ => false,
+              };
+              if allowed {
+                  let output = call_tool(&call.name, &call.input);
+                  let result =
+                      BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+                  let params = EventSendParams::builder()
+                      .session_id(&session.id)
+                      .events([result])
+                      .build();
+                  events.send(params).await?;
+              }
+          }
+          Event::SessionStatusIdle(idle) => match idle.stop_reason {
+              StopReason::RequiresAction(_) => {}
+              _ => break,
+          },
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 This example doesn’t handle dropped streams or restarts. If a call closes while someone is approving it, such as after an interrupt or another client’s denial, the example still runs the tool. It also doesn’t answer confirmations for built-in or MCP tools. For production in Python, TypeScript, or Go, consider the SDK’s [tool runners](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference#session-tool-runner), which reconnect for you. To reconnect in your own code, see [Reconnect without missing events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#reconnect-without-missing-events).
@@ -1313,6 +1451,39 @@ The following example approves every pending call. Use it only in a session that
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+      BetaManagedAgentsStreamSessionEvents as Event,
+      BetaManagedAgentsUserToolConfirmationResult as Confirmation,
+  };
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  while let Some(event) = stream.try_next().await? {
+      let Event::SessionStatusIdle(idle) = event else {
+          continue;
+      };
+      match idle.stop_reason {
+          StopReason::RequiresAction(action) => {
+              for event_id in action.event_ids {
+                  let confirmation = BetaManagedAgentsEventParams::user_tool_confirmation(
+                      event_id,
+                      Confirmation::Allow,
+                  );
+                  let params = EventSendParams::builder()
+                      .session_id(&session.id)
+                      .events([confirmation])
+                      .build();
+                  events.send(params).await?;
+              }
+          }
+          StopReason::EndTurn(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 The previous example approves each call after the session goes idle. If the agent has [workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) open or the session has async tools, a tool call can wait for your confirmation while the session stays `running`. Don’t wait for the idle event: when an `agent.tool_use`, `agent.mcp_tool_use`, or `agent.custom_tool_use` event arrives whose [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) value](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated) is `ask`, answer it. For custom tool calls, see [Act on the outcome of each call](https://platform.claude.com/docs/en/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
@@ -1473,6 +1644,19 @@ Sessions persist between interactions. To resume a session, send a `user.message
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  // Resume a previously created session by sending it a new user.message event.
+  // In production, pass the stored ID of the session you want to resume.
+  let message = BetaManagedAgentsEventParams::user_message(
+      "Now run the tests against the changes you made earlier.",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
   ```
 </CodeGroup>
 
@@ -1654,11 +1838,24 @@ Send a `user.interrupt` event to stop the agent while it runs, then follow up wi
     ]
   )
   ```
+
+  ```rust Rust
+  // Agent is currently analyzing a file...
+  // Interrupt with a new direction:
+  let message = BetaManagedAgentsEventParams::user_message(
+      "Instead, focus on fixing the bug in line 42.",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([BetaManagedAgentsEventParams::user_interrupt(), message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 The call returns as soon as the events are queued. The interrupt then takes effect in this order:
 
-1. The agent applies the interrupt. Until then, the interrupt’s `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) stays `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) and the session stays `running`. A model response in progress stops immediately, but the interrupt can take longer to apply while tool calls are running.
+1. The agent applies the interrupt. Until then, the interrupt’s `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) stays `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) and the session stays `running`. A model response in progress stops immediately, but the interrupt can take longer to apply while tool calls are running.
 2. The `user.interrupt` event appears on the stream, and the interrupted turn ends with a `session.status_idle` event.
 3. The agent starts its next turn with the `user.message` you sent after the interrupt.
 
@@ -1732,6 +1929,13 @@ Retrieve the full event history for a session:
   ```ruby Ruby
   events = client.beta.sessions.events.list(session.id)
   events.data.each { puts "[#{it.type}] #{it.processed_at}" }
+  ```
+
+  ```rust Rust
+  let page = client.beta().sessions().events().list(&session.id).await?;
+  for event in page.data {
+      println!("[{}] {:?}", event.kind(), event.processed_at());
+  }
   ```
 </CodeGroup>
 
@@ -1827,6 +2031,17 @@ Pass a `types` (curl: `types[]`; cli: `--type`; csharp, go: `Types`) filter to r
     types: ["agent.tool_use", "agent.tool_result"]
   )
   events.data.each { puts "[#{it.type}] #{it.processed_at}" }
+  ```
+
+  ```rust Rust
+  let params = EventListParams::new(&session.id).types([
+      BetaManagedAgentsSessionEventType::AgentToolUse,
+      BetaManagedAgentsSessionEventType::AgentToolResult,
+  ]);
+  let page = client.beta().sessions().events().list(params).await?;
+  for event in page.data {
+      println!("[{}] {:?}", event.kind(), event.processed_at());
+  }
   ```
 </CodeGroup>
 
@@ -1971,23 +2186,22 @@ The event’s `content` (csharp, go: `Content`) accepts 1–1,000 text items. Th
     ]
   )
   ```
+
+  ```rust Rust
+  let message = BetaManagedAgentsEventParams::system_message(
+      "The user's current timezone is America/New_York.",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 ### Supported models
 
-These models support `system.message`:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Mythos 5.1
-* Claude Fable 5
-* Claude Mythos 5
-* Claude Opus 5.5
-* Claude Opus 5
-* Claude Opus 4.8
-* Claude Sonnet 5.5
-* Claude Haiku 5.5
+To check whether your model supports `system.message`, see the Managed Agents row in [Availability of mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability).
 
 If the agent’s primary model does not support mid-conversation system injection, the API rejects the event with a `model_does_not_support_mid_conversation_system` validation error. The API does not check subagent models, because `system.message` lands on the primary thread only.
 

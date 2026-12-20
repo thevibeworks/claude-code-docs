@@ -14,7 +14,7 @@ agent:
 
 > Understand how plugins, files, code, and permissions work together in Claude Science in Claude.
 
-Claude Science in Claude adds plugins and interactive viewers to Claude. In a chat, Claude writes and runs code to analyze your data, and you explore the results in the viewers.
+Claude Science in Claude adds plugins and [interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md) to Claude. In a chat, Claude writes and runs code to analyze your data, and you explore the results in the viewers.
 
 > [!NOTE]
 >
@@ -43,6 +43,30 @@ Attach the files you want Claude to use, and Claude sends you the figures, table
 Claude runs code in the cloud by default, or on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md): your computer, or a server, lab machine, or cluster that you connect. To see how a number or figure was made, ask Claude. After code runs, use the Reviewer in the chat's activity panel to check Claude's claims and figures against the code and its output. Claude can make mistakes. Check any result yourself before you rely on it.
 
 For the languages and packages Claude can use, and how long your data stays loaded between steps, see [Tools and environments](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md).
+
+## Auto-review
+
+Auto-review has Claude check its work when it finishes an analysis in which it ran code. It's off by default. To use it, go to [claude.ai/science](https://claude.ai/science) and turn on **Auto-review**. You can also turn it on or off from **Reviewer settings**, the icon beside **Review** in the chat's activity panel. On Team and Enterprise plans, an Owner needs to allow it first. If auto-review is off, you can still [run the Reviewer on demand](https://claude.com/docs/claude-science-in-claude/overview.md#check-claude%E2%80%99s-work).
+
+> [!WARNING]
+>
+> Auto-review draws down your usage faster, including usage credits. Each review, and any fix that follows, counts toward your usage.
+
+* **What it does**: the review checks Claude's answer, figures, and files against the code and output behind them. Claude then tries to fix serious mistakes, which can mean running code again.
+* **Results**: a line under Claude's answer shows the review's progress and how it ended. If you send a message while a review is running, Claude doesn't fix what it finds. To have Claude fix what the latest review found, select **Fix all** on that review's line.
+* **Limits**: the review can miss things, doesn't check outside sources, can't always open files on your own compute, and may cover only part of a very long analysis. It runs at most once per message you send, and up to 20 times per chat in 24 hours.
+* **Usage credits**: auto-review keeps running when your chat uses usage credits instead of your plan's included usage. You then see a notice above the message box, where you can select **Turn off auto-review** to turn it off for all your chats. That also stops an automatic review that's running in the chat you have open.
+* **Where it works**: on a computer, at claude.ai or in the Claude desktop app. It doesn't run in Cowork or scheduled tasks, and some chats don't support it. If a review doesn't start, select **Review** in the chat's activity panel, or ask Claude to check its work.
+
+### Auto-review on Team and Enterprise plans
+
+Auto-review is off by default for your organization. If you're an Owner, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science) and turn on **Auto-review for Claude Science sessions**. Each member can then turn on auto-review for themselves. Members without access can still [run the Reviewer on demand](https://claude.com/docs/claude-science-in-claude/overview.md#check-claude%E2%80%99s-work).
+
+> [!WARNING]
+>
+> Auto-review draws down usage faster for members who turn it on, and can increase your organization's spend.
+
+If your Enterprise organization uses [custom roles](https://claude.ai/admin-settings/roles), also turn on **Auto-review** under **Claude Science in Claude** for the roles that need it. Auto-review isn't available to every Enterprise organization yet.
 
 ## When Claude shows a plan
 

@@ -40,6 +40,8 @@ To turn the built-in browser on or off for your organization:
 
 When the built-in browser is off, users can't open it and Claude can't use it. This setting doesn't affect Claude in Chrome. It also covers the browser in Claude Code: while it's off, that browser on the latest desktop app opens only local development servers.
 
+Two Claude Code managed settings also apply to the built-in browser in Cowork and chat. If you set `browserExternalPageTools` to `disabled`, Claude can't open, read, or act on websites in the built-in browser, but users can still browse. If you set `disableBrowserExternalNavigation` to `true`, the built-in browser isn't available in Cowork or chat. Neither setting turns off Claude in Chrome. Learn more about **[restricting external browsing for your organization](https://code.claude.com/docs/en/desktop#restrict-external-browsing-for-your-organization)**.
+
 **Note:** On Enterprise plans, users aren't notified automatically when you turn the built-in browser on. You may want to communicate availability through your internal channels.
 
 ## Allow or block cookie import
@@ -56,6 +58,24 @@ When it's off, users don't see any option to import cookies, and the desktop app
 
 If your organization has the Compliance API turned on, changes to this setting are recorded there as `built_in_browser_data_import_enabled`. They don't appear as their own event in the audit log export.
 
+## Allow or block one-time sign-in codes
+
+When a site asks for a one-time code, Claude can look for it in a user's connected apps, such as email, and ask the user to approve it. This works in Claude's browsers, but not in Claude Code. Claude sees the codes it finds, and they stay in the chat and in any compliance logs.
+
+- **Team plans:** On by default.
+
+- **Enterprise plans:** Off by default. On January 19, 2027, it turns on by default where it's available, unless an owner has chosen to keep it off. To keep it off, navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** before January 18, 2027. Under **One-time sign-in codes**, click "Keep disabled," even though the setting already shows as off.
+
+To turn it on or off:
+
+1. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+2. Turn **One-time sign-in codes** on or off.
+
+The setting also covers shared passcodes that Claude finds, such as one for an event. When it's off, users can still enter passwords and codes themselves in a secure sign-in form. The form is designed to keep what they enter out of the chat, but Claude may see it if the site displays it. The form doesn't have its own setting.
+
+The secure sign-in form and sign-in codes aren't available in some organizations, including those that have enabled HIPAA, zero data retention (ZDR), or customer-managed encryption keys (CMEK).
+
 ## Enable or disable Claude in Chrome
 
 Claude in Chrome has its own toggle, next to the one for the built-in browser. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and find **Claude in Chrome** under **Browser access**. It's on by default on Team plans. On Enterprise plans, it turns on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
@@ -63,6 +83,24 @@ Claude in Chrome has its own toggle, next to the one for the built-in browser. N
 The site allowlist and blocklist apply to both the extension and the built-in browser, including the browser in Claude Code. To edit them, select "Manage site permissions" under **Browser access**. The same list governs both, so there's no separate list to maintain. For setup, deployment, and pilot guidance, see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
 
 **Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
+
+## Allow or block CAPTCHA attempts
+
+When a site has a CAPTCHA or another check that the user is human, Claude can ask the user what to do. This setting controls whether users can give Claude permission to try it in the built-in browser and Claude in Chrome. It's off by default on Team and Enterprise plans.
+
+To turn CAPTCHA attempts on or off:
+
+1. Sign in to Claude as an Owner or Primary Owner.
+
+2. Navigate to **Organization settings > Capabilities**.
+
+3. Find **CAPTCHAs and other human checks** and turn it on or off.
+
+When it's off, users can still complete the check themselves or dismiss the request.
+
+On Enterprise plans, members on custom roles also need the **CAPTCHAs and other human checks** capability. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+
+Organizations that have enabled HIPAA can't turn this on. If your organization uses a site allowlist, it can block Claude from trying a check.
 
 ## When both are enabled
 

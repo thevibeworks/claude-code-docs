@@ -26,7 +26,7 @@ This guide walks you through the process of migrating your Claude or Console org
 
   1. For more information about SCIM, see **[Setting up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)**.
 
-2. **Switch provisioning mode to "Invite only"** (if applicable): Wait approximately one hour after disabling SCIM pushes, then navigate to the "Identity and access" page on **all** connected Claude (claude.ai/admin-settings/organization) or Console (platform.claude.com/settings/identity) organizations. Under **Global SSO Configuration**, set the provisioning mode to "Invite only."
+2. **Switch provisioning mode to "Invite only"** (if applicable): Wait approximately one hour after disabling SCIM pushes, then navigate to the "Organization and access" page on **all** connected Claude organizations (claude.ai/admin-settings/organization) and the "Security" page on **all** connected Console organizations (platform.claude.com/settings/security). Under **Global SSO Configuration**, set the provisioning mode to "Invite only."
 
   1. This stops SCIM from automatically managing users—users remain in the organization but are no longer subject to SCIM events.
 
@@ -36,7 +36,7 @@ This guide walks you through the process of migrating your Claude or Console org
 
   1. **Important:** This can't be undone. It will sign out everyone with an email address on your verified domains. They will be able to **[sign in via email link](https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account#h_869b162f56)** until you turn Require SSO back on.
 
-5. **Verify the deletion**: Refresh the "Identity and access" page and confirm that the button state has changed from "Manage SSO" to "Setup SSO."
+5. **Verify the deletion**: Refresh the page and confirm that the button state has changed from "Manage SSO" to "Setup SSO."
 
 6. **Set up your new IdP for SSO and provisioning**: Follow the **[SSO setup steps](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)** and **[configure JIT or SCIM](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)** with group mappings enabled (if needed) to ensure all users are assigned in the new IdP with the correct groups for all your connected Claude and/or Console organizations. If applicable, after setup you can click "Manage SCIM" to verify which users have synced to the directory and confirm they're associated with the correct groups. If you required SSO before the switch, turn it back on after you test the new connection. It stays off until you do.
 

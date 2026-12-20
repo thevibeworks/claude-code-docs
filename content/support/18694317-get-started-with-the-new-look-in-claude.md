@@ -8,23 +8,23 @@ If your account menu shows "Try the new look," select it. Otherwise there's noth
 
 ## Check if you have the new look
 
-Click your initials or name in the lower left corner. If you see "Back to the old look," you have the new look.
+Click your initials or name in the lower left corner. If you see "Back to the old look," you have the new look. Seeing your library in your sidebar doesn't by itself mean you have it.
 
 ## What's in the sidebar
 
 The sidebar includes:
 
-- **New chat:** Start a chat. To start a project, doc, deck, or design, hover over "New chat" and click the arrow (or “Create,” if you see it).
+- **New chat:** Start a chat. To start a project, doc, deck, or design, click "Create" under "New chat."
 
-- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over Library, click "+," and select "Pin to sidebar."
+- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over your library, click "+," and select "Pin to sidebar."
 
 - **Sections:** Group chats, artifacts, projects, and apps under your own headings. Drag an item into a section, or click the three-dot menu "···" on the item and select "Move to section."
 
-- **Recents:** See chats from the last day, or your most recent chats. Click "Show all" to see the rest in Library. Hover over Recents and click the filter icon to show the last week or "All chats."
+- **Recents:** See chats from the last day, or your most recent chats. Click "Show more," then "Show all," to see the rest in your library. Hover over Recents and click the filter icon to show the last week or "All time."
 
-- **Projects:** Find all your projects.
+- **Projects:** Find all your projects. If you don't see it in the sidebar, open your library and select the Projects tab.
 
-- **Library:** Find your chats and artifacts, organized by day. To find a chat in a project, open the project.
+- **Your library:** Find your chats and artifacts. To find a chat in a project, open the project. If you see tabs there, right-click one and select "Pin to sidebar."
 
 - **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 
@@ -32,18 +32,18 @@ The sidebar includes:
 
 Use this table to find features that moved:
 
-| **What**                         | **Where to find it**                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------------------ |
-| Older chats                      | **Library**, or go to **[your recent chats](https://claude.ai/recents)**             |
-| Artifacts                        | **Library > Type > Artifacts > All types**                                           |
-| Templates                        | The arrow next to **New chat**, (or **Create**, if you see it) or **New** in Library |
-| Share or unshare a chat          | **Share** in the upper right corner, or **···** next to the chat's title             |
-| Shared chats                     | **Library > Anyone > Shared by you**                                                 |
-| Archived chats (if you have any) | **Library > filter icon > Status > Archived**                                        |
-| Delete several chats             | **Library > Type > Chats**, then filter icon > **Select**                            |
-| Plugins, connectors and skills   | **Explore**                                                                          |
-| Scheduled tasks (paid plans)     | **Explore > Scheduled**                                                              |
-| Search                           | **Search** at the bottom of the sidebar, or Cmd+K (Ctrl+K on Windows and Linux)      |
+| **What**                         | **Where to find it**                                                                                                                                              |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Older chats                      | Your library, or go to **[your recent chats](https://claude.ai/recents)**.<br>With tabs: **Your library > Recents**                                               |
+| Artifacts                        | **Your library > Type > Artifacts > All types**.<br>With tabs: **Your library > Artifacts**                                                                       |
+| Templates                        | Create under **New chat**, or **New** in your library                                                                                                             |
+| Share or unshare a chat          | **Share** in the upper right corner, or **···** next to the chat's title                                                                                          |
+| Shared chats                     | **Your library > Anyone > Shared by you**.<br>With tabs: **Your library > Recents > Active > Shared by you**                                                      |
+| Archived chats (if you have any) | **Your library > filter icon > Status > Archived**.<br>With tabs: **Your library > Recents > Active > Archived**                                                  |
+| Delete several chats             | **Your library > Type > Chats**, then **filter icon > Select**.<br>With tabs: **Your library > Recents**, hover over a chat, select its checkbox, then **Delete** |
+| Plugins, connectors and skills   | **Explore**                                                                                                                                                       |
+| Scheduled tasks (paid plans)     | **Explore > Scheduled**.<br>With tabs: **Your library > Scheduled**                                                                                               |
+| Search                           | **Search** at the bottom of the sidebar, or Cmd+K (Ctrl+K on Windows and Linux)                                                                                   |
 
 Learn more about **[using artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)**, **[sharing chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats)**, and **[deleting conversations](https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation)**.
 

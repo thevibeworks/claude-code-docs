@@ -526,6 +526,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `CMEKNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `CompactionBlockAmbiguousException` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -565,6 +569,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `InferenceGeoRequiredException` (HTTP status 400, error code `inference_geo_required`)
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+- `BetaMCPServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `MediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
 
@@ -634,6 +642,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `BetaOrganizationMCPServersDisabledException` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -665,6 +681,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RampLimitExceededException` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `SchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `CMEKKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 

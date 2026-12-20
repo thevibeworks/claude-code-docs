@@ -151,14 +151,14 @@ Claude can no longer read or post in that channel. Any member can run this unles
 
 ## When Claude stops reading a channel
 
-Under the default [**Respond automatically**](#turn-automatic-replies-on-or-off) option, unless the channel is [attached to on-call](https://claude.com/docs/claude-tag/admins/setup-oncall.md), Claude stops reading the channel's top-level messages and messages in threads it isn't part of when either of these happens:
+Under the default [**Respond automatically**](#turn-automatic-replies-on-or-off) option, unless the channel is [attached to on-call](https://claude.com/docs/claude-tag/admins/setup-oncall.md), Claude can stop reading the channel's top-level messages and messages in threads it isn't part of when either of these happens:
 
-* **Message volume.** Claude counts the messages posted in the channel since it last posted there itself, and stops reading when the count gets high enough.
-* **Inactivity.** When more than 10 days pass without anyone @-mentioning Claude in the channel and without Claude posting there, Claude stops reading.
+* **Message volume.** Claude counts the messages posted in the channel since it last posted there itself, and can stop reading when the count gets high enough.
+* **Inactivity.** Claude can stop reading if it hasn't posted or been @-mentioned in the channel for a while.
 
 Claude posts no notice when it stops.
 
-To start Claude reading again, mention `@Claude` in the channel. A mention from a person reaches Claude in both situations, and once Claude posts its reply, it reads the channel's messages again. A mention inside another app's or bot's message works the same way, except in the [cases that block a bot's reply](#messages-from-other-apps-and-bots).
+To get Claude's attention again, mention `@Claude` in the channel. A mention from a person reaches Claude in both situations, and once Claude posts its reply, it reads the channel's messages again. A mention inside another app's or bot's message works the same way, except in the [cases that block a bot's reply](#messages-from-other-apps-and-bots).
 
 If unprompted replies don't come back after Claude answers a mention, check **How Claude participates** on the channel's [Configure page](https://claude.com/docs/claude-tag/users/good-habits.md#configure-claude-for-a-channel). Answering a mention doesn't change the setting, so if the page shows **Only when @-mentioned**, change it to **Respond automatically** in one of the three places listed in [Turn automatic replies on or off](#turn-automatic-replies-on-or-off).
 

@@ -12,7 +12,9 @@ This guide has a section for each account type:
 
 ## Work or school accounts
 
-The connector operates as a **secure proxy**, and your original Microsoft 365 documents, emails, and files remain in your tenant. The connector only retrieves data on-demand during active queries and doesn’t cache file content. For some files and email attachments, Claude can request the original through the connector and save a copy outside Microsoft 365, in the cloud environment or on the computer where Claude is running. This is rolling out gradually and isn't available to every organization. Credentials are encrypted and managed by Anthropic's backend infrastructure. The MCP server itself doesn’t store or manage these credentials. Microsoft's Azure SDK handles the On-Behalf-Of token exchange and caching on a per-user basis for accessing the Graph API.
+The connector operates as a **secure proxy**, and your original Microsoft 365 documents, emails, and files remain in your tenant. The connector retrieves data on-demand during active queries and doesn’t cache file content. Claude Duet also checks your connected apps every few hours and for its morning brief.
+
+For some files and email attachments, Claude can request the original through the connector and save a copy outside Microsoft 365, in the cloud environment or on the computer where Claude is running. This is rolling out gradually and isn't available to every organization. Credentials are encrypted and managed by Anthropic's backend infrastructure. The MCP server itself doesn’t store or manage these credentials. Microsoft's Azure SDK handles the On-Behalf-Of token exchange and caching on a per-user basis for accessing the Graph API.
 
 ### Restrict access
 
@@ -119,7 +121,7 @@ Owners and Primary Owners can connect a Microsoft Entra tenant and choose Micros
 
 **Data flow**
 
-- Documents and other content are retrieved **only during active queries**
+- Documents and other content are retrieved **during active queries and when Claude Duet checks your connected apps**
 
 - **Tool call results** from the connector that are **part of stored chats are retained**
 
@@ -243,7 +245,9 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 
 In Cowork, users can choose **Always allow** only when the organization setting **Allow “Always allow” for connector tools** is on. Changes an admin saves apply right away. A tool set to **Always allow** turns on right away if it was blocked by default. With **Always allow**, Claude may use a tool without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks in the cloud may wait for approval or finish without tools on **Always ask**. On Free, Pro, Max, and Ultra plans, users can choose **Always allow** for these tools.
 
-When an organization enables write tools, the connector also exposes write tools for sending and organizing email, managing drafts and calendar events, updating mailbox settings, creating and updating files in OneDrive and SharePoint, and sending Teams messages. In organizations that added the connector before the Teams write tools launched in September 2026, Admins can set each Teams write tool individually in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)** within “Microsoft 365”. If a Teams write tool is blocked by default, setting the connector's default restriction to No restriction doesn't turn it on. Claude can send messages in Teams but can't change Teams settings, memberships, or permissions.
+Write tools start on in organizations that added the connector for the first time after November 9, 2026, and may already be on in others. Admins can block them. When write tools are on, the connector also exposes write tools for sending and organizing email, managing drafts and calendar events, updating mailbox settings, creating and updating files in OneDrive and SharePoint, and sending Teams messages.
+
+In organizations that added the connector before the Teams write tools launched in September 2026, Admins can set each Teams write tool individually in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)** within “Microsoft 365”. If a Teams write tool is blocked by default, setting the connector's default restriction to No restriction doesn't turn it on. Claude can send messages in Teams but can't change Teams settings, memberships, or permissions.
 
 Write tools include the following built-in safeguards:
 
@@ -369,7 +373,7 @@ Connecting a tenant for sensitivity labels is a separate sign-in for a Microsoft
 
 ### Current limitations
 
-- **Teams write access is limited to messaging**: Claude can send a chat message, post or reply in a channel, or start a new chat, but can't modify Teams settings, memberships, or permissions. All write tools require an admin to enable them.
+- **Teams write access is limited to messaging**: Claude can send a chat message, post or reply in a channel, or start a new chat, but can't modify Teams settings, memberships, or permissions.
 
 - **User-level access only**: Access with service principal authentication is not supported.
 
@@ -419,7 +423,7 @@ Yes. All Graph API calls made by the connector are logged in your organization's
 
 There are multiple revocation methods:
 
-- **Individual:** Users disconnect via **Customize > Connectors**
+- **Individual:** Users disconnect from their connectors
 
 - **Admin-level**: On Team and Enterprise plans, Owners disable the connector in Claude organization settings (all team members affected).
 
@@ -445,7 +449,7 @@ On Free, Pro, Max, and Ultra plans, people can connect a personal Microsoft acco
 
 - **Terms:** On Free, Pro, Max, and Ultra plans, this connection falls under Anthropic's **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)** and **[Privacy Policy](https://www.anthropic.com/legal/privacy)**.
 
-- **Access removal:** People disconnect in Customize > Connectors and can remove the permission in their Microsoft account.
+- **Access removal:** People disconnect from their connectors and can remove the permission in their Microsoft account.
 
 - **Data handling:** The connector retrieves data on demand and doesn't cache file content. For some files and email attachments, Claude can request the original through the connector and save a copy outside Microsoft 365, in the cloud environment or on the computer where Claude is running. This is rolling out gradually and isn't available to everyone. Your original email and files stay in your Microsoft account, but content Claude retrieves becomes part of your chat. Credentials are encrypted and managed by Anthropic's backend infrastructure, and the connector doesn’t see or store passwords. Tool call results in stored chats are retained.
 

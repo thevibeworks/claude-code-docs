@@ -42,7 +42,7 @@ Once enabled, double-tapping Option will open a text box where you can type your
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/1893088365/2ca4b782dda90abea1fe5f4150af/CleanShot+2025-12-18+at+13_14_30%402x.png)
 
-### Enable the voice shortcut (optional)
+### Enable the Dictate a new chat message shortcut (optional)
 
 The voice dictation shortcut is disabled by default because it takes over your Caps Lock key.
 
@@ -118,7 +118,7 @@ You can customize quick entry shortcuts in your Claude Desktop settings.
 
   - Custom keyboard shortcut
 
-4. Click the dropdown next to **Voice shortcut** to:
+4. Click the dropdown next to **Dictate a new chat message** to:
 
   - Enable Caps Lock for voice input
 
@@ -158,7 +158,7 @@ Yes. Claude Desktop needs to be running on your Mac, but it can run in the backg
 
 ### Can I use quick entry on Windows?
 
-No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features.
+No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features. On Free, Pro, Max, and Ultra plans, you can use quick write (beta) to dictate or ask Claude to write in almost any app. Learn more about **[using quick write in Claude Desktop](https://support.claude.com/en/articles/18981055)**.
 
 ### Is my voice recorded when I use dictation?
 
@@ -166,8 +166,8 @@ Voice dictation transcribes your speech to text in real-time. The transcribed te
 
 ### Can I disable quick entry after enabling it?
 
-Yes. You can disable quick entry shortcuts at any time in **Settings > Desktop app** (or **Settings > System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, voice shortcut, or both.
+Yes. You can disable quick entry shortcuts at any time in **Settings > Desktop app** (or **Settings > System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, the **Dictate a new chat message** shortcut, or both.
 
 ### What if the shortcuts conflict with other apps?
 
-You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The voice shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
+You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The **Dictate a new chat message** shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.

@@ -24,6 +24,8 @@ You can set a default at two levels:
 
 - Custom role default: applies to members assigned to that role and takes precedence over the organization default.
 
+If you turn on the **[model router (beta)](https://support.claude.com/en/articles/18415222)**, Auto becomes the default in the unified Claude experience for members who have it, in place of the organization or custom role default. Your default model still applies in other products, such as Claude Code.
+
 Alongside the default model, you can set a default effort level. New conversations on the default model start at that effort level. Members can still change the effort level for any conversation, within the organization's effort cap for that model and any cap set by their custom role. If the default effort is higher than a cap that applies to a member, their conversations start at the highest level they're allowed.
 
 **Note:** Members on Claude Code CLI versions earlier than 2.1.199 won't pick up the organization default. Versions 2.1.196 through 2.1.198 also had a bug where setting a specific organization default caused other enabled models to disappear from the model picker in the CLI and VS Code extension; updating to 2.1.199 or later resolves both.
@@ -76,17 +78,19 @@ By default, each user's next conversation starts on the model they last used. Tu
 
 1. Navigate to **[Organization settings > Models](https://claude.ai/admin-settings/models)**.
 
-2. Turn on **Always start with the default model and effort level**.
+2. Under **Default model**, select "Choose a specific model," then choose a model. This setting isn't available with Anthropic's recommended default.
 
-3. Click "Save."
+3. Turn on **Always start with the default model and effort level**.
+
+4. Click "Save."
 
 With this setting on:
 
-- Every new conversation starts on the default model at the default effort level.
+- Every new conversation starts on the default model at the default effort level. The exception is members who have Auto through the **[model router (beta)](https://support.claude.com/en/articles/18415222)**: on web and desktop, their new chats in the unified Claude experience start on Auto, even if they switched models in their last chat.
 
 - Users can still change the model and effort level within a conversation. Their next conversation starts on the default again.
 
-- When the default model changes, new conversations move to the new default. For example, if you use Anthropic's recommended default and the recommendation moves to a newer model, every user's next conversation starts on the newer model.
+- When the default model changes, new conversations move to the new default. For example, if your default moves to a newer version of the model you chose, every user's next conversation starts on the newer version.
 
 This setting applies in chat, Cowork, Claude Code, Claude for Office, Claude Design, and Claude Science.
 

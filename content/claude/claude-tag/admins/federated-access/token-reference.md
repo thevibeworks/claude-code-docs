@@ -28,6 +28,7 @@ The token is based on the [Workload Authorization Grant draft specification](htt
 | OpenID Connect (OIDC) discovery document | `https://identity.anthropic.com/agents/.well-known/openid-configuration` |
 | Signing keys, as a JSON Web Key Set (JWKS) | `https://identity.anthropic.com/agents/jwks.json`, the `jwks_uri` named in the discovery document |
 | Signing algorithm | ES256 only. Reject any other `alg`, including `none`. |
+| Token type (`typ` header) | A gateway, AWS, and Google Cloud receive `JWT`. An authorization server receives `oauth-wag+jwt` or `JWT` depending on your organization, so accept both. |
 
 Both documents are public and need no authentication to fetch. One issuer serves every Claude Tag organization, so the issuer and signature prove only that Anthropic issued the token. The [subject](#subject), or the `tenant` claim, is what ties a token to your organization.
 
@@ -48,7 +49,7 @@ Allow up to 60 seconds of clock skew when you check `exp`, and treat `exp` as th
 
 Tokens can't be revoked before they expire. There is no revocation list or introspection endpoint. When you remove a gateway in the console, Claude stops using it at once, and a token issued before the removal stays valid until it expires, within 10 minutes. When you remove a cloud role or authorization server, Claude stops using it within about a minute, and a credential from an earlier exchange stays valid with AWS, Google Cloud, or your server until it expires.
 
-Claude reuses one token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401, and then requests a new one (current behavior, may change). A gateway therefore sees the same `jti` on many requests, so don't treat a repeated `jti` as a replay. AWS, Google Cloud, and an authorization server each see a token once per exchange.
+Claude reuses one token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401, and then requests a new one (current behavior, may change). A gateway therefore sees the same `jti` on many requests, so don't treat a repeated `jti` as a replay. Google Cloud and an authorization server each see a token once per exchange.
 
 ## Subject
 
@@ -60,7 +61,10 @@ wimse://identity.anthropic.com/org/<your organization ID>/agent/<agent ID>
 
 * The organization ID starts with `org_` and the agent ID with `cagt_`. Both use only letters, digits, `_`, and `-`, so neither can contain `/` or `:`.
 * The **Connect a gateway**, **Connect an AWS role**, **Connect a Google Cloud identity**, and **Connect an authorization server** dialogs show your organization's **Subject prefix**, `wimse://identity.anthropic.com/org/<your organization ID>/agent/`. Every one of your agents' subjects starts with this prefix.
-* An agent belongs to one Slack channel. Deleting and recreating a channel creates a new agent with a new ID. The console doesn't show agent IDs; a verifier learns full subjects from the tokens it receives or from your cloud provider's logs.
+* An agent belongs to one Slack channel, except in cases such as a public channel shared with another workspace in your Enterprise Grid. Deleting and recreating a channel creates a new agent with a new ID.
+* When a channel is shared with another workspace in your Enterprise Grid, or stops being shared, the agent ID in its tokens can change. If it does, a rule pinned to the old subject stops matching that channel's tokens, while a rule on your **Subject prefix** alone keeps matching.
+* After a public channel is shared inside your Enterprise Grid, other sessions can use its agent ID, such as sessions in other public channels shared the same way. A rule pinned to that agent's subject accepts tokens from all of them.
+* The console doesn't show agent IDs; a verifier learns full subjects from the tokens it receives or from your cloud provider's logs.
 * The console's connection check for a gateway presents a token for a reserved test agent in your organization, shown in the **Connect a gateway** dialog as the **Control subject**. Your gateway must answer that token with a 2xx status so the check can pass, and must grant that subject no access. See [Connect a gateway](https://claude.com/docs/claude-tag/admins/federated-access/connect-a-gateway.md).
 
 The `wimse://` form follows the IETF WIMSE working group's workload identifier specification.
@@ -69,7 +73,7 @@ The `wimse://` form follows the IETF WIMSE working group's workload identifier s
 
 A token with a valid signature, issuer, audience, and expiry can still belong to another organization, because one issuer serves every Claude Tag organization and every organization's AWS tokens share one audience. Only the subject, or the `tenant` claim, says which organization a token belongs to, so every verifier, trust policy, and attribute condition must check it. Write the check in one of two forms, strongest first:
 
-* **Pin the exact subjects.** Accept only the full subjects of your own agents. This is the strongest form, so use it whenever your use case allows. Before you add a subject you learned from a token or a log, check that it starts with your **Subject prefix**. You update the rule when a Slack channel is deleted and recreated, because the new channel's agent has a new ID, and a gateway's list must also include the **Control subject**.
+* **Pin the exact subjects.** Accept only the full subjects of your own agents. This is the strongest form, so use it whenever your use case allows. Before you add a subject you learned from a token or a log, check that it starts with your **Subject prefix**. You update the rule when a Slack channel is deleted and recreated, because the new channel's agent has a new ID. A channel's agent ID can also change when it's [shared with another workspace in your Enterprise Grid](#subject) or stops being shared. If the ID changes, you update the rule. A gateway's list must also include the **Control subject**.
 * **Require your organization.** If keeping a list of exact subjects isn't practical, require that `sub` start with your **Subject prefix**, including the `/agent/`, or pin `iss` together with `tenant`, which carries the same organization ID. This is the minimum, and it accepts every agent in your organization, including agents in channels created later.
 
 ## Audience
@@ -99,15 +103,15 @@ These are the claims a token carries.
 | `tenant` | Your Claude organization ID, the same value as the subject's `org/` segment. Together with `iss`, this is the pair a relying party pins to trust tokens from one organization. Not your cloud or identity provider's tenant ID. |
 | `agent_id` | The agent ID, the same value as the subject's `agent/` segment |
 | `profile_id` | The ID of the bundle the connection belongs to, starting with `capp_`. Informational. |
-| `platform` | `slack` when the request came from Slack. Present whenever `slack_workspace_id` is. |
-| `slack_workspace_id` | The ID of the Slack workspace Claude is acting in. Present when the request came from a Slack workspace your organization owns. |
+| `platform` | `slack`. Present whenever `slack_workspace_id` is. |
+| `slack_workspace_id` | The ID of the Slack workspace Claude is acting in. Present when the request came from a Slack workspace your organization owns, except in cases such as a channel shared with another workspace in your Enterprise Grid. |
 | `slack_channel_id` | The ID of the Slack channel Claude is acting in. Present whenever `slack_workspace_id` is and Claude is acting in one channel rather than a whole workspace. |
 
 Tokens may carry additional claims Anthropic uses internally for audit; ignore any claim not listed here and never base an authorization decision on it.
 
 Three claim names are reserved and absent from every token: `platform_user_id`, `actor_sub`, and `account_id`. Don't write a rule that depends on them. An absent claim is omitted from the token, never sent empty.
 
-Anthropic sends the token only to the destinations you connect in **Federated agent access**. When the request comes from Slack, the `slack_workspace_id` and `slack_channel_id` claims carry your Slack workspace and channel IDs to that destination along with your organization and agent IDs.
+Anthropic sends the token only to the destinations you connect in **Federated agent access**. When the request comes from Slack, the `slack_workspace_id` and `slack_channel_id` claims can carry your Slack workspace and channel IDs to that destination along with your organization and agent IDs.
 
 Authorize on `sub`, as described under [Authorize on the subject](#authorize-on-the-subject). A gateway or authorization server, which can read every claim, can use `tenant` and `agent_id` instead, because they repeat the subject's two parts. An AWS trust policy matches on `sub` and `aud` only; a Google Cloud attribute condition can read `sub` or `tenant`. The token carries no claim that names the person behind the request, and no `groups`, `roles`, or `scope` claims. A rule that needs `slack_workspace_id` or `slack_channel_id` should refuse a token that lacks them.
 

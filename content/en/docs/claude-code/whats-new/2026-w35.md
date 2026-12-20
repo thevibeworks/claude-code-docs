@@ -47,7 +47,7 @@ Run `/feedback` with no argument to open your queue of drafts from every session
 > /feedback
 ```
 
-Select a draft, then edit, send, or discard it. To turn drafting off, set **Claude-drafted feedback** to `off` in `/config`.
+Select a draft, then edit, send, or discard it. Update: Claude-drafted feedback was removed on December 7, 2026.
 
 [SendFeedback tool behavior](https://code.claude.com/docs/en/tools-reference.md#sendfeedback-tool-behavior)
 

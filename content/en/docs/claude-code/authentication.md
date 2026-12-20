@@ -140,6 +140,8 @@ You won't see the keyless option in these cases:
 * You sign in from the terminal, the `forceLoginMethod` setting is `"console"`, and no settings file sets `forceLoginOrgUUID`, until you retry from the error screen after a failed sign-in
 * A managed settings source on your machine, such as the managed settings file, an MDM profile, or the cached server-managed settings, exists but Claude Code [can't read it](https://code.claude.com/docs/en/managed-settings.md#invalid-entries-in-managed-settings) and no other managed source supplies a policy
 
+If your organization [turned off sign-ins without an API key](#turn-off-sign-ins-without-an-api-key), choose **Create an API key** at the `/login` prompt.
+
 Unset `ANTHROPIC_API_KEY` before you sign in without a key.
 
 After you sign in without a key, you have a profile instead of a stored API key:
@@ -149,6 +151,20 @@ After you sign in without a key, you have a profile instead of a stored API key:
 * **How to undo it**: run `/logout`, which removes and revokes the credential this sign-in wrote
 
 Everything else about profiles applies to this sign-in, including where it ranks against your other credentials, the `Profile` row you get in `/status`, and the features that need a claude.ai login. See [Anthropic profiles and federation credentials](#anthropic-profiles-and-federation-credentials).
+
+#### Turn off sign-ins without an API key
+
+You can make developers use an API key when they sign in to Claude Code with Console. On your Claude Console organization's [Security](https://platform.claude.com/settings/security) page, turn off **Allow signing in to apps without an API key**. You need the [Admin role](https://platform.claude.com/docs/en/manage-claude/admin-api#organization-roles-and-permissions) in that organization.
+
+Before you turn it off, prepare the developers that it affects:
+
+* **Developers who sign in to Claude Code with Console**: on the Security page, check that the **Allow creating new API keys** setting is on. Give each developer a [role that can create API keys](#claude-console-authentication). Developers need both to keep signing in to your Console organization.
+* **People who use other apps**: turning off sign-ins without an API key also stops [`ant auth login`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication) and signing in to Claude Desktop with a Console account. Have them [use an API key with `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#api-key) and [set up Claude Desktop with an API key](https://claude.com/docs/third-party/claude-desktop/claude-api).
+
+After you turn it off:
+
+* **New sign-ins**: developers choose **Create an API key** at the `/login` prompt, or the option that creates an API key in VS Code. If they choose **Sign in with your Console account** instead, the sign-in fails. They may see `This organization doesn't allow signing in without an API key. Use an API key, or ask an admin.`
+* **Existing sign-ins [without an API key](#sign-in-without-an-api-key)**: most end within eight hours, but some last longer. To move a developer to an API key sooner, have them log out with `/logout`, or with `ant auth logout` if `ant auth login` created the sign-in. Then they run `/login` and choose **Create an API key**.
 
 #### Stop offering the keyless sign-in on managed machines
 
@@ -162,19 +178,7 @@ With only `forceLoginMethod` set to `"console"`, developers can retry a failed s
 
 ### Cloud provider authentication
 
-For teams using Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry:
-
-**1. Follow provider setup**
-
-Follow the [Amazon Bedrock docs](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform docs](https://code.claude.com/docs/en/google-vertex-ai.md), or [Microsoft Foundry docs](https://code.claude.com/docs/en/microsoft-foundry.md).
-
-**2. Distribute configuration**
-
-Distribute the environment variables and instructions for generating cloud credentials to your users. Read more about how to [manage configuration here](https://code.claude.com/docs/en/settings.md).
-
-**3. Install Claude Code**
-
-Users can [install Claude Code](https://code.claude.com/docs/en/setup.md#install-claude-code).
+To set up a team on [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), or [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md), follow that provider's setup page. Then give your users the [environment variables](https://code.claude.com/docs/en/settings.md) and instructions for generating cloud credentials, and have them [install Claude Code](https://code.claude.com/docs/en/setup.md#install-claude-code).
 
 ### Restrict login to your organization
 
@@ -256,7 +260,7 @@ When the later date is under 10 days away, a `claude -p` run with text output pr
 
 ### Renew an expiring login
 
-Starting on the earlier of your login's [two end dates](#check-when-a-stored-login-ends), Claude Code shows a warning at startup: `Your login expires in 3 days · run /login to renew`.
+Starting on the earlier of your login's [two end dates](#check-when-a-stored-login-ends), Claude Code shows a warning with text such as `login expires in 3 days`.
 
 Run `/login` to renew. The warning appears only when a claude.ai login is the active credential.
 
@@ -273,7 +277,7 @@ Renewing early matters most for sessions that run unattended. A [Remote Control]
 
 ### Authentication precedence
 
-When multiple credentials are present, Claude Code chooses one in this order:
+When multiple credentials are present, Claude Code chooses one in this order. If your organization has you [sign in to its LLM gateway with your company account](https://code.claude.com/docs/en/llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), that sign-in replaces items 2 through 7:
 
 1. Cloud provider credentials, when `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `CLAUDE_CODE_USE_FOUNDRY` is set. See [third-party integrations](https://code.claude.com/docs/en/third-party-integrations.md) for setup.
 2. `ANTHROPIC_AUTH_TOKEN` environment variable. Sent as the `Authorization: Bearer` header. Use this when routing through an [LLM gateway or proxy](https://code.claude.com/docs/en/llm-gateway) that authenticates with bearer tokens rather than Anthropic API keys.
@@ -287,7 +291,13 @@ While you're signed in to a [Claude apps gateway](https://code.claude.com/docs/e
 
 If your organization sets your provider or gateway in the Enterprise Admin Console and you [signed in to that organization](#log-in-to-claude-code), see [where your requests go](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#how-console-settings-reach-claude-code) instead.
 
-If your machine's [managed settings](https://code.claude.com/docs/en/managed-settings.md) set [`forceLoginMethod`](https://code.claude.com/docs/en/settings-reference#forceloginmethod) to `"gateway"` or set [`forceLoginGatewayUrl`](https://code.claude.com/docs/en/settings-reference#forcelogingatewayurl), and you don't select a cloud provider through a variable such as `CLAUDE_CODE_USE_BEDROCK` or `CLAUDE_CODE_USE_VERTEX`, your session uses only the gateway sign-in. Claude Code skips the other credential sources and asks you to sign in with `/login`. See [Administrator policy requires a Cloud gateway sign-in](https://code.claude.com/docs/en/errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) for what you see with each leftover credential. Requires Claude Code v2.1.261 or later, or v2.1.265 or later on a machine that sets only `forceLoginGatewayUrl`.
+Your session uses the gateway sign-in alone when all of these conditions are true:
+
+* You start the session from a terminal or IDE
+* Your machine's [managed settings](https://code.claude.com/docs/en/managed-settings.md) set [`forceLoginMethod`](https://code.claude.com/docs/en/settings-reference#forceloginmethod) to `"gateway"` or set [`forceLoginGatewayUrl`](https://code.claude.com/docs/en/settings-reference#forcelogingatewayurl)
+* You don't select a cloud provider through a variable such as `CLAUDE_CODE_USE_BEDROCK` or `CLAUDE_CODE_USE_VERTEX`
+
+See [Administrator policy requires a Cloud gateway sign-in](https://code.claude.com/docs/en/errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) for what you see when another credential is still on the machine. Requires Claude Code v2.1.261 or later, or v2.1.265 or later on a machine that sets only `forceLoginGatewayUrl`.
 
 If you have an active Claude subscription but also have `ANTHROPIC_API_KEY` set in your environment, Claude Code uses the API key once you approve it. This can cause authentication failures if the key belongs to a disabled or expired organization.
 

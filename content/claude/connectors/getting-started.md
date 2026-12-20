@@ -31,7 +31,7 @@ If you already know which connector you want, open the [Connectors directory](ht
 To add a connector you need:
 
 * A Claude account, signed in at claude.ai or in the Claude desktop app
-* An account with the service you're connecting. That service is run by its provider, which may require its own account or paid plan
+* An account with the service you're connecting. That service is run by its provider, which may require its own account or paid plan. Some connectors let you sign up with your Claude account while you connect
 
 On Team and Enterprise plans, an Owner adds a connector for the organization, and members then connect with their own account.
 
@@ -59,6 +59,8 @@ On a Team or Enterprise plan, what you see depends on whether the connector has 
 * If you're an Owner, the button reads **Connect for your team** and adds the connector for everyone in your organization. You then connect your own account with **Connect to Claude**. To try the connector without adding it for everyone, select the arrow next to **Connect for your team**, then **Connect just for me**
 
 **4. Sign in to the service**
+
+If Claude asks **How do you want to sign in?**, select **Continue with Claude** to sign up or sign back in with your Claude account. For any other login, select **Use a different login**.
 
 Claude takes you to the service's sign-in page:
 
@@ -89,7 +91,7 @@ Send a message that needs the service, such as "What's on my calendar tomorrow a
 
 Claude can ask for your approval before it uses one of the connector's tools. Select **Allow once** to continue, or **Always allow** to skip the prompt for that tool from now on. You can change this later under the connector's [tool permissions](#manage-or-disconnect-a-connector).
 
-To stop Claude from using a connector in a conversation, turn its toggle off in the same **+** menu. The connector stays connected: Claude is still signed in to the service on your account, and you can turn the toggle back on in any conversation. To sign Claude out of the service entirely, [disconnect the connector](#manage-or-disconnect-a-connector).
+To stop Claude from using a connector in a conversation, select **+** in the message box and turn off the connector's toggle. Outside a project, turning the toggle off also turns the connector off in your new chats until you turn it back on. The connector stays connected: Claude is still signed in to the service on your account, and you can turn the toggle back on later. To sign Claude out of the service entirely, [disconnect the connector](#manage-or-disconnect-a-connector).
 
 ## Choose when Claude loads connector tools
 

@@ -36,8 +36,8 @@ Directory and custom connectors differ in what surrounds the runtime: who review
 | **[External link](https://claude.com/docs/connectors/building/mcp-apps/external-links.md) confirmation** | Can allowlist destinations to skip the modal | Can't allowlist destinations |
 | **[Websites embedded](https://claude.com/docs/connectors/building/mcp-apps/embedded-sites.md) in an MCP App** | Load only if the listing is Verified and allows their origins | Where available, load only after the person allows them in a conversation |
 | **[Entry points](https://claude.com/docs/connectors/building/mcp-apps/entry-points.md) for an MCP App** | Where available, only under a Verified listing | Where available, no listing needed |
-| **[File transfers](https://claude.com/docs/connectors/building/files.md)** | In beta, for a listing that meets the [requirements](https://claude.com/docs/connectors/building/files.md#requirements-for-file-transfers) | Not available |
-| **Appears as** | Named card with logo | **Custom** |
+| **[File transfers](https://claude.com/docs/connectors/building/files.md)** | Where available, for a listing that meets the [requirements](https://claude.com/docs/connectors/building/files.md#requirements-for-file-transfers) | Not available |
+| **Appears as** | Named card with logo | Labeled as custom |
 
 ## Share an install link
 

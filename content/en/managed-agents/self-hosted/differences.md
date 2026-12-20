@@ -8,155 +8,96 @@ description: See which features only self-hosted Claude Managed Agents has, whic
   To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](https://platform.claude.com) and switch to that organization. Then reload this page.
 </Note>
 
-A self-hosted Claude Managed Agents server has the same API as Anthropic’s hosted [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) service, apart from the differences on this page. The tables say what to do about each. Check them before you move an application to your server. Nothing is copied from the hosted service, session history included. Create your agents, skills, vault credentials, and memory stores again on your server.
+A self-hosted Claude Managed Agents server uses the routes, event stream, and error format of the [hosted service](https://platform.claude.com/docs/en/managed-agents/overview), so the SDK works with both. Before you move an application to your server, check it against these main differences.
 
-## Features that only your server has
-
-| Feature | What it does | How to set it up |
-| ----- | ----- | ----- |
-| A choice of inference provider | The server can send model calls to a cloud provider or your own model gateway instead of the Claude API. | [Inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider) |
-| Single sign-on | People call the server with a token from your OpenID Connect identity provider. The server gives each caller a role from the groups in the token. The server API key keeps working. | [Single sign-on](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#single-sign-on) |
-| Your own secret manager | The server can store the secret of each new vault credential in your secret manager instead of its own database. | [Secret manager](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#secret-manager) |
-| Agent tokens | The server can sign a short-lived token and send it with an agent’s calls to an MCP server. The MCP server or gateway checks the token against public keys that you publish. | [Agent identity](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#agent-identity) |
+Features such as web tools and fast mode also [depend on your inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support).
 
 ## Features that aren’t available
 
-| Feature | What happens | What to do instead |
+| Feature | On your server | What to do instead |
 | ----- | ----- | ----- |
-| [Cloud environments](https://platform.claude.com/docs/en/managed-agents/environments) | Only `self_hosted` environments exist. A request for a cloud environment returns a `400` error. | [Deploy self-hosted workers](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers) for every environment. |
-| The rest of the Claude API, such as the [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) and the Models API | The server doesn’t serve it. The SDK’s calls to `/v1/messages` and `/v1/models` return a `404` error. | Send those requests to the Claude API or to your provider, from a client that doesn’t point at your server. |
-| [File session resources](https://platform.claude.com/docs/en/managed-agents/files) and the Files API | The server rejects `file` resources, and `/v1/files` doesn’t exist. `memory_store` resources work. | Put files in the worker’s working directory. See [Move data in and out of a session](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#move-data-in-and-out-of-a-session). To show the model an image or a PDF, send it as `base64` in a message. |
-| [`mcp_oauth` vault credentials](https://platform.claude.com/docs/en/managed-agents/vaults) | The server rejects them when you create them, because it has no OAuth flow to refresh a token. | Store the token as a `static_bearer` credential. Update the credential with a new token before the old one expires. To have your server get an agent’s OAuth access token instead, see [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants). |
-| [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) from Anthropic’s issuer | Anthropic’s issuer doesn’t sign grants for your server. Release 0.17.0 or earlier rejects the `wag` credential type. | Have your server sign a short-lived token for each agent. See [Agent identity](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#agent-identity). |
-| [Prebuilt `docx`, `pdf`, `pptx`, and `xlsx` skills](https://platform.claude.com/docs/en/managed-agents/skills) | The server rejects an agent that declares them. Only skills you upload exist. | Download their sources from the [skills repository](https://github.com/anthropics/skills) and upload them as custom skills. |
-| [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) and [dreams](https://platform.claude.com/docs/en/managed-agents/dreams) | The server has no routes for them. | Start sessions from your own scheduler, such as a cron job. Dreams have no replacement. |
-| [Webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) | The server sends no webhooks, so a worker that starts on a webhook never starts. | Follow a session through its [event stream](https://platform.claude.com/docs/en/managed-agents/events-and-streaming), or list its events. Keep your workers running so that they can poll. |
-| [Async tools](https://platform.claude.com/docs/en/managed-agents/async-tools) | The server rejects `async_tools` (java, php: `asyncTools`; csharp, go: `AsyncTools`) as an unknown field and omits it from session responses. Reading it throws an error in the Java, C#, and PHP SDKs. | Create sessions without the field, and don’t read it from responses. In Java and C#, leave response validation off because validation throws an error when the field is missing. |
-
-## Features that behave differently
-
-| Feature | What’s different | What to do |
-| ----- | ----- | ----- |
-| Claude Console | The Claude Console at platform.claude.com doesn’t show what is on your server. | Use the [console on your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/console). |
-| Tool calls | A session’s model turns run even when no worker is polling its environment. The first tool call then waits, with no error, until a worker runs it. | If a session stops at a tool call, check that a worker is polling its environment. |
-| [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) | The API is complete. The worker, not the server, copies each attached store into the sandbox and writes changes back. See [Memory stores in self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory). | Run your workers on the [latest version of `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#installation), with a writable `/mnt/memory` directory. |
-| [Custom skill](https://platform.claude.com/docs/en/managed-agents/skills#create-a-custom-skill) uploads | The server doesn’t unpack a zip archive. An upload of one returns a `400` error that says `SKILL.md not found in uploaded files`. | `ant apply` and the Python SDK’s `files_from_dir` helper work as they are. With anything else, upload the skill’s files as separate parts, and start each part’s file name with the skill’s folder, as in `my-skill/SKILL.md`. |
-| [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) | An agent can delegate only to subagents that you list. Dynamic workflows, the advisor, and subagents that the agent defines itself aren’t available. The server accepts a `multiagent` (csharp, go: `Multiagent`) block only if its `type` is `coordinator`. The examples in Multiagent orchestration set `type` to `multiagent_20261001`, which returns a `400` error. A block with an `advisor` (csharp, go: `Advisor`) setting returns a `400` error too. | Set `multiagent` (csharp, go: `Multiagent`) to `{"type": "coordinator", "agents": [...]}`. List 1 to 20 agents in `agents` (csharp, go: `Agents`). Each entry takes one of the [forms of a predefined agent](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#predefined-and-inline-agents). |
-| [GitHub repository](https://platform.claude.com/docs/en/managed-agents/github) session resources | The server rejects `github_repository` resources until you list their Git hosts in its settings. The server doesn’t discover skills in a repository’s `.claude/skills` directory, so attach skills to the agent. | See [Git repositories need an allowlist entry](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#git-repositories-need-an-allowlist-entry). |
-| [MCP servers](https://platform.claude.com/docs/en/managed-agents/mcp-connector) | The server connects only to the MCP hosts that you list in its settings. | See [MCP servers need an allowlist entry](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry). |
-| [MCP connection failures](https://platform.claude.com/docs/en/managed-agents/mcp-connector#handle-connection-and-authentication-failures) | A new session that can’t connect or sign in to an MCP server can stay without that server’s tools. | Fix the cause. If the tools don’t return at the next message, start a new session. |
-| [Archiving a vault or a credential](https://platform.claude.com/docs/en/managed-agents/vaults#other-operations) | Archiving can leave the secret in the server’s database or in your secret manager. A delete succeeds even if the server can’t remove the secret from your secret manager. AWS Secrets Manager and Azure Key Vault keep a deleted secret for a recovery period. | To remove the secret, delete what you archived. If the server’s log then shows a failed removal with the credential’s ID, delete that secret from your secret manager. |
-| [Web tools](https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions) | The `web_search` and `web_fetch` tools are off until you turn them on in the server’s settings. | See [Web tools need a server setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#web-tools-need-a-server-setting). |
-| [`environment_variable` vault credentials](https://platform.claude.com/docs/en/managed-agents/vaults) | The server rejects them until you turn on the egress gateway, a proxy between your sandboxes and the internet. | See [Environment variable credentials](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#environment-variable-credentials). Without the gateway, give your sandbox the CLI and API credentials it needs through your own tooling. |
-| Custom tool results | The server sends the model the whole text of a custom tool result. If a result is too large for the model’s context window, the server still answers with `200`, and the session then ends with a `session.error`. | Shorten long results in your client before you send them. |
-| [Custom tool outcomes](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated) | `agent.custom_tool_use` events have `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if at least one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`). | Set a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) on at least one custom tool. |
-| MCP tool results | The server cuts a result that is larger than its `mcp.max_result_bytes` setting, which is 100 KiB by default. It tells the model that the result was cut, and the rest is lost. The hosted service cuts long results too, but can [save the full result to a file](https://platform.claude.com/docs/en/managed-agents/mcp-connector#mcp-tool-output-handling) for a session in a cloud sandbox. | To change the limit, set `mcp.max_result_bytes` in the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go). |
-| Images and documents sent by URL | The server accepts an `image` or `document` block with a `url` source, but the model never sees it, and there is no error. The same happens to an `image` block with a `file` source on release 0.17.0 or earlier. Later releases return a `400` error for a `file` source. | Send the data as `base64`, or as `text` for a document. |
-| The `rescheduling` session status | The server retries a model call that fails for a temporary reason and reports each attempt on the event stream, as the hosted service does. The session’s status stays `running` between attempts, so a `statuses[]=rescheduling` filter matches no sessions. | Read retries from the event stream. |
-| Session status | On your server, an administrator or the agent’s creator can pause an agent. During the pause, the `status` (csharp, go: `Status`) field in the response for each session that hasn’t ended is an object, not a string. New sessions, messages, and tool confirmations get a `400` error. | Handle the error and both forms of the status. See [Pause an agent on your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent). |
-| Session metadata, with a model gateway | If the server’s `forward_metadata` setting lists session metadata keys, an update that adds, removes, or changes one of them returns a `400` error. | Set those keys when you create the session. For the setting, see [Short-lived gateway tokens](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#short-lived-gateway-tokens). |
+| [Cloud environments](https://platform.claude.com/docs/en/managed-agents/environments) | Creating one returns a `400` error. | Create a `self_hosted` environment and [deploy workers](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers) for it. |
+| The [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) and other APIs outside Managed Agents | Requests return a `404` error. | Use a second SDK client that calls the Claude API or your inference provider. |
+| [Webhook notifications](https://platform.claude.com/docs/en/managed-agents/webhooks) | No webhooks are sent. | Follow sessions on the [event stream](https://platform.claude.com/docs/en/managed-agents/events-and-streaming) and have workers poll for work. |
+| [Session outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) | Defining one returns a `400` error. | Describe the task in a `user.message` event. |
+| [Prebuilt skills](https://platform.claude.com/docs/en/managed-agents/skills) (`docx`, `pdf`, `pptx`, and `xlsx`) | An agent that names one is refused. | Upload the [skill’s source](https://github.com/anthropics/skills) as a [custom skill](https://platform.claude.com/docs/en/managed-agents/skills#create-a-custom-skill). |
+| [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) that Anthropic signs | Your server is its own token issuer. | Have your server [sign a token for each agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#agent-identity). |
+| [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) | Requests return a `404` error. | Remove these calls from your client. |
 
 ## Features that need a server setting
 
-Each of these features is off, or refuses every host, until you change the server’s [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go).
+These features are off after you install your server. Set up the ones that your application uses before you create its agents.
 
-### MCP servers need an allowlist entry
-
-The server connects only to MCP servers whose hosts you list under `mcp.allowed_hostnames` in its [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go):
-
-```yaml
-mcp:
-  allowed_hostnames:
-    - mcp.example.com
-```
-
-Hosts match exactly, with no wildcards and no subdomains, and the list is empty by default. Until an MCP server’s host is on the list, your server refuses to save an agent that names it.
-
-An MCP server inside your private network needs no [MCP tunnel](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview). Put its URL in the agent definition, as [MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector) describes, and add its host to the allowlist. Two rules apply to the URL:
-
-* It must use `https`, unless the MCP server is on the loopback address.
-* If its host is a name that resolves only to private or reserved addresses, your server refuses to connect by default. Pick the fix that fits your case:
-
-| Your case | Fix |
+| Feature | Until you set it up |
 | ----- | ----- |
-| The address is in `10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/16`, and you control the name’s DNS records | Keep the name, and also list it under `mcp.private_hostnames` in the settings file. |
-| Any other case | Use the IP address in place of the name, in the URL and on the allowlist. The MCP server’s certificate must name that address. |
+| [MCP servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers) | You can’t save an agent that names an MCP server. |
+| [Git repositories](https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories) | You can’t create a session with a `github_repository` resource. |
+| [Web tools](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools) | Agents with the default toolset run without web tools, and you get no error. You can’t save an agent that names a web tool and leaves that tool on. |
+| [Environment variable credentials](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#environment-variable-credentials) | You can’t create an `environment_variable` credential. |
+| [Files API](https://platform.claude.com/docs/en/managed-agents/self-hosted/files) | You can’t upload files. Even after setup, clients can’t download uploads, and [workers that you start yourself don’t get files](https://platform.claude.com/docs/en/managed-agents/self-hosted/files#what-works). On Kubernetes, sandboxes get files only after you also [turn on copying](https://platform.claude.com/docs/en/managed-agents/self-hosted/files#copy-on-kubernetes). |
 
-### Git repositories need an allowlist entry
+## Features that behave differently
 
-On the hosted service, sessions that use [self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes#session-resources) can’t have `github_repository` resources. On your server, sessions can. The server rejects these resources until you list their Git hosts in its [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go). Agents can push only to the branches that you list:
+### Resources and workers
 
-```yaml
-git:
-  allowed_hostnames:
-    - github.com
-  allowed_push_refs:
-    - refs/heads/agent/
-```
+Your server has its own database and workers:
 
-Note these points:
+* **Your server starts empty:** You can’t import resources or past sessions from the hosted service. Create your agents, skills, vault credentials, and memory stores again and update the IDs in your client.
+* **Resources don’t appear in the Claude Console:** View them in the [console on your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/console).
+* **Existing workers need reconfiguring:** If you already run self-hosted sandboxes with the hosted service, you can [point the same workers at your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#move-workers-from-the-hosted-service).
+* **Sessions start even without a worker:** The [session stalls](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#session-stalls) with no error at the first call that needs a worker, so keep one polling each environment. MCP and web tools don’t need a worker.
 
-* **URL:** The host doesn’t have to be `github.com`, but the URL must use HTTPS.
-* **Token:** The token that your client sends never reaches the sandbox, because Git traffic goes through your server, which adds the token.
-* **Branches:** Agents aren’t told the list of branches, so name a branch in your prompt.
-* **Force pushes:** The server doesn’t refuse force pushes, so an agent can overwrite any branch that you list. To refuse force pushes, protect the branch on your Git host.
+### Sessions and events
 
-[Accessing GitHub](https://platform.claude.com/docs/en/managed-agents/github) shows the request and how to rotate a token. If a clone fails, the session gets a `session.error` event that names the cause. To check a push, look for the branch on your Git host. The server’s log says `ok` even for a push that your host refused.
+Check the code that sends events and monitors sessions for these differences:
 
-### Web tools need a server setting
+* **Each tool confirmation needs its own request:** Your server returns a `400` error if you send a `user.tool_confirmation` event with another confirmation, a message, or a tool result. This limit doesn’t apply to sessions with async tools.
+* **Sessions stay `running` during retries:** The `rescheduling` status never appears, so filtering on it returns nothing. Instead, watch for `session.error` events whose `retry_status` (java, php: `retryStatus`; csharp, go: `RetryStatus`) has the type `retrying`.
+* **An agent can be paused:** While an [agent is paused](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent), the `status` (csharp, go: `Status`) of its open sessions is an object instead of a string. New sessions, messages, and tool confirmations return a `400` error.
+* **List requests can time out under load:** Your server holds the request for up to 60 seconds and then returns a `529` error. Retry after the time in the `retry-after-ms` header. To reduce the load, request smaller pages or send fewer requests at once.
+* **Forwarded session metadata can’t change:** If your server forwards metadata keys to get [short-lived gateway tokens](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#short-lived-gateway-tokens), set those keys when you create the session. An update that adds, changes, or removes one returns a `400` error.
 
-The `web_search` and `web_fetch` tools are off by default. To turn them on, add this to the server’s [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go):
+### Messages and tool results
 
-```yaml
-web_tools:
-  enabled: true
-```
+Images, documents, and long tool results have these limits:
 
-With this setting alone, each agent’s own domain lists and content limit apply, as on the hosted service.
+* **Images and documents sent by URL might not load:** A `url` source in a user message loads if your server calls the Claude API with no model gateway. Otherwise, the model gets only the URL. Use a `base64` source or, for a document, a `text` source.
+* **Workers can’t return images or documents by URL:** Your server returns a `400` error for a worker’s tool result that has a `url` source.
+* **Long text in a custom tool result is cut without warning:** Return only what the agent needs.
+* **Large documents and search results can end the session:** Keep them small enough to fit the model’s context window.
+* **Large MCP tool results are refused:** Over the [8 MiB limit](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#considerations), the model reads an error instead of the result.
 
-To limit the tools for every agent, set `web_tools.allowed_domains`, `web_tools.blocked_domains`, or `web_tools.max_content_tokens`. Each of these settings also turns the tools on. The server refuses to save an agent that asks for more than these settings allow. For example, it refuses an agent that allows a domain outside `web_tools.allowed_domains`, or that sets a larger content limit. If such an agent already exists, it can’t start a session until you update it.
+### Vault credentials
 
-While the tools are off, what happens to an agent depends on the `web_search` and `web_fetch` entries in its toolset:
+On the hosted service, [archiving a vault or credential](https://platform.claude.com/docs/en/managed-agents/vaults#other-operations) purges its secrets. On your server, a secret can remain in these cases:
 
-| The toolset has | What happens |
+* **You use a [secret manager](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#secret-manager), and deletion there fails:** The request to archive or delete still succeeds. Check your server’s log for a failed removal with the credential’s ID and delete that secret yourself.
+* **Your secret manager keeps deleted secrets:** In AWS Secrets Manager and Azure Key Vault, you can recover a deleted secret until its recovery period ends.
+
+### Agent features
+
+Check the differences for each feature that your agents use:
+
+* **Your workers sync memory stores:** Prepare the workers as you would for [memory stores in self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory).
+* **Some failed MCP connections aren’t retried:** You might need a new session to [get missing MCP tools back](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#mcp-tools-missing).
+* **OAuth token refresh needs an allowed host:** [Allow the token endpoint’s host](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#oauth), or the agent loses access when its token expires.
+* **Dynamic workflows run agents’ scripts inside your server:** This beta feature is on by default, so decide whether to [keep dynamic workflows on](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows).
+* **Scheduled deployments have extra limits:** Check [what a scheduled deployment can use](https://platform.claude.com/docs/en/managed-agents/self-hosted/scheduled-deployments#create) and when [runs are late or skipped](https://platform.claude.com/docs/en/managed-agents/self-hosted/scheduled-deployments#late-and-skipped-runs).
+* **Agents call async tools directly:** On your server, an agent with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools) makes each call itself instead of writing a script. With a model gateway or Amazon Bedrock in AWS GovCloud, create sessions without async tools.
+
+## Features that only your server has
+
+| Optional feature | What you can do |
 | ----- | ----- |
-| No entry for either tool | The agent runs without the tools, and no error says so. |
-| An entry that only turns its tool off, such as `{"name": "web_fetch", "enabled": false}` | The same. |
-| An entry that leaves its tool on, or that sets its domain lists, content limit, or location | The server refuses to save the agent, or to start a session for it. |
+| [Choice of inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider) | Send model calls to the Claude API, a cloud provider, or your own model gateway. |
+| [Single sign-on](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#single-sign-on) | Accept tokens from your OpenID Connect identity provider and assign roles by group. The server API key keeps working. |
+| [Secret manager](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#secret-manager) | Store the secrets of new vault credentials in your own secret manager instead of the database. |
+| [Agent tokens](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#agent-identity) | Send a short-lived, signed token with an agent’s MCP calls so that the receiver can verify which agent is calling. |
 
-Which web tools exist also [depends on your inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#differences-that-depend-on-your-inference-provider).
+## Next steps
 
-## Differences that depend on your inference provider
-
-Some features work only under some values of the server’s `inference.provider` setting. The table shows what happens under the other values. Some of these cases return no error.
-
-The `web_search` and `web_fetch` rows apply after you [turn the web tools on](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#web-tools-need-a-server-setting). Until then, neither tool works under any provider.
-
-| Feature | Works when `inference.provider` is | Under the other values | What to do |
-| ----- | ----- | ----- | ----- |
-| `web_search` tool | `anthropic`, `vertex`, `foundry` | The server never offers the tool to the model. Agents still save and run, and still list the tool, but the model can’t call it. | Give the agent a custom tool or an MCP server that searches. |
-| `web_fetch` tool | `anthropic`, `foundry` | The same as for `web_search`. | Give the agent a custom tool or an MCP server that fetches pages. |
-| `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) | `anthropic` | The server refuses to save an agent that sets it. | Remove `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) from the agent. |
-| Fast mode (`speed: "fast"`) | Depends on the provider and on the agent’s model | An agent that sets it has to pass two checks.<br />**When you save the agent:** The server’s model catalog must list the agent’s model as one that accepts fast mode. Otherwise, the server refuses to save the agent.<br />**On each turn:** If the provider doesn’t serve fast mode for that model or deployment, the turn ends with an error. | Remove `speed` (csharp, go: `Speed`) from the agent. See [Models that accept fast mode](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#models-that-accept-fast-mode). |
-
-Under `anthropic`, the server asks for the Claude API’s [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) by default. When a safety classifier declines a request, another Claude model, possibly a less capable one, can then answer it. Anthropic picks the model, and no event reports the change, but a read of the session shows that model’s ID. To turn fallback off, set `inference.model_fallback` to `false`. Under the other providers, such a request ends the turn with a refusal.
-
-Your provider’s documentation says which models and regions support each feature. Custom tools, MCP tools, and the tools that your worker runs are the same under every provider.
-
-### Models that accept fast mode
-
-By default, the server’s model catalog lists three models as ones that accept fast mode: Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.6. On Claude Opus 4.6, the Claude API accepts the request but [runs it at standard speed](https://platform.claude.com/docs/en/build-with-claude/fast-mode#checking-which-speed-was-used). These values of `inference.provider` are exceptions:
-
-* **`foundry`:** The catalog lists Claude Opus 5.5 alone.
-* **`gateway` with `format: vertex-raw-predict`:** The catalog lists no model.
-* **`vertex`:** The catalog lists no model, and no setting changes that.
-
-To change what the catalog lists, see [Model entries](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#model-entries).
-
-### Fast mode on Claude Opus 4.8
-
-The Claude API doesn’t accept [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) on Claude Opus 4.8. On release 0.16.0 or earlier, every turn of an agent or session saved with fast mode on this model ends with an error. A session [working toward an outcome](https://platform.claude.com/docs/en/managed-agents/define-outcomes) ends, and you can’t resume it. To fix this, [upgrade the server](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade) to the latest version.
-
-## If you already run self-hosted sandboxes
-
-The worker software is the same, so your workers can connect to your server. [Run your own workers](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#point-a-worker-at-your-server) lists the three values for the process that polls, and what to change first. A worker that starts on a webhook doesn’t work here.
+<CardGroup cols={2}>
+  <Card title="Call the API on a self-hosted server" icon="code-brackets" href="https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api">
+    Point your client at your server and start a session.
+  </Card>
+</CardGroup>

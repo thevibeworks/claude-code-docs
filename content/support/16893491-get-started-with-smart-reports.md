@@ -18,7 +18,7 @@ First, a Primary Owner, Owner, Admin, or someone with a custom role with analyti
 
 Claude then reads a sample of transcripts in that scope, groups them into workstreams and types of outputs, attaches spend to each group, and writes up what it found. Every chart is interactive. Click a workstream to open the sessions inside it, ranked by cost, each with a one-paragraph summary, the product used, the date, and the output type. You can filter by subcategory and download the report as HTML with drilldowns intact.
 
-Sessions that Claude identifies as involving restricted topics, including personal conversations, are used only for aggregate analysis and don’t include summaries (see **[Privacy guardrails](#h_7b22bb48c1)**). Personal conversations also don’t include individual sessions or names. Admins can delete any report (see **[Delete smart reports](#h_765fe12f41)**).
+Sessions that Claude identifies as involving restricted topics, including personal conversations, are used only for aggregate analysis and don’t include summaries (see **[Privacy guardrails](#h_7b22bb48c1)**). Personal conversations also don’t include individual sessions or names. Admins can delete any report (see **[Delete smart reports](#h_765fe12f41)**). You can also ask Claude about your organization's usage in a chat. Learn more about **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)** (beta).
 
 ## Information included in smart reports
 
@@ -112,13 +112,15 @@ An Owner or Primary Owner can take the following steps to enable smart reports f
 
 3. Turn on the "Smart reports" toggle, which is off by default. This makes smart reports available to your organization’s admins with analytics access.
 
-4. (Optional) Turn on the "Allow attribution to individual users" toggle, which is off by default. This toggle controls whether report viewers can ever see who ran a given session, and each time a viewer reveals names, that action is logged.
+4. (Optional) Turn on the "Allow attribution to individual org members" toggle, which is off by default. This toggle controls whether report viewers can ever see who ran a given session, and each time a viewer reveals names, that action is logged.
 
   1. **If the toggle is off:** every drilldown shows "User" in place of a name and hides session IDs.
 
-  2. **If the toggle is on:** drilldowns still show "User" by default. The person viewing the report gets an in-report control to reveal member names and session IDs. Unveils are logged.
+  2. **If the toggle is on:** drilldowns still show "User" by default. The person viewing the report gets an in-report control to reveal member names and session IDs. Unveils are logged. People who can use Smart Reports MCP can also get session IDs and, at High data sensitivity, ask Claude about individual sessions.
 
 After you've successfully completed these steps, smart reports are enabled for your Enterprise organization.
+
+To leave groups out of new reports, find Excluded groups in the same section, click "Manage," and select the groups. Claude also stops labeling sessions from people in those groups and leaves them out of Smart Reports MCP.
 
 You can manage access to let team leads or department heads run smart reports without making them admins. Learn how to **[let team members run smart reports for specific groups](https://support.claude.com/en/articles/16948886)**.
 
@@ -156,7 +158,7 @@ To create a smart report:
 
 9. Choose who you want to share the report with.
 
-10. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual users" toggle is on.
+10. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual org members" toggle is on.
 
 11. Choose a report template, the questions Claude will answer, and any custom insights. You can customize these to your specific requirements.
 
@@ -222,7 +224,7 @@ Smart reports can be shared to individual users in your organization. To share a
 
 2. Add people to share with.
 
-3. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual users" toggle is on.
+3. (Optional) Turn on the "Allow attributed view for people you share with" toggle. Note that this option is only available when the org-level "Allow attribution to individual org members" toggle is on.
 
 The report only opens through the sharing link. Only the people it's shared with, and admins who can already view reports, can open that link. You can also pre-share a report while you’re creating it or while it’s still generating, so those people can open the report as soon as it’s ready without the admin having to set up sharing again.
 

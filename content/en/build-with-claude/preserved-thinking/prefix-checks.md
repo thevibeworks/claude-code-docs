@@ -32,7 +32,7 @@ You have nothing to change if one of these is true:
 
 * Claude Code, claude.ai, or Claude Managed Agents manages your conversation history.
 * The Claude Agent SDK manages the history, and the system prompt you give the SDK stays the same.
-* Your code follows [the three habits of an append-only integration](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), and nothing rewrites its requests on the way.
+* Your code follows [the three habits of an append-only integration](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), and nothing rewrites its requests on the way. With the MCP connector, your code must also [pin each server’s tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 * You call no [model with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes).
 
 If your requests pass through a library, proxy, or gateway, [compare what it sends with what you sent](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#find-the-change-details). If you run one, see [Libraries, proxies, and gateways](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#libraries-proxies-gateways) for what to pass through.
@@ -112,7 +112,7 @@ Other causes, such as skipping thinking blocks whose text is empty or rebuilding
 
 ## What each model does when the prefix check fails
 
-On the Claude API and [some cloud platforms](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#feature-availability), the result of failing the prefix check with [`prefix_mismatch_behavior`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) unset depends on the model:
+The following models have preserved thinking. They run the prefix check on the Claude API and [some cloud platforms](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#feature-availability). Unless you [choose a behavior](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) with `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`), the result of a failed check depends on the model you send the request to:
 
 | Model with preserved thinking | Result |
 | ----- | ----- |
@@ -124,22 +124,27 @@ On the Claude API and [some cloud platforms](https://platform.claude.com/docs/en
 | Claude Sonnet 5.5 | [Possible 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#possible-400-error) |
 | Claude Haiku 5.5 | [Possible 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#possible-400-error) |
 
-Where the table says “Possible 400 error,” there are two cases: a request that fails the prefix check might get a 400 error or no error. When no error is returned, the failing blocks reach the model. Claude reads them like any other input, you’re billed for them, and Claude works from reasoning about content that has since changed.
-
-On those models, you can [check which case a request gets](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#check-which-case), but [handle both cases](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#handle-either-outcome).
-
-On two platforms, the 400 error on those models depends on when the account or project first used any Claude model on that platform:
-
-* **Amazon Bedrock:** applies to AWS accounts that first used Claude on Bedrock on or after August 31, 2026
-* **Claude Models on Google Cloud (Google managed):** applies to Google Cloud projects that first used Claude there on or after August 31, 2026
-
-On those models, accounts and projects that first used Claude on those platforms before that date can get either case.
+The Message Batches API is an exception. [Batch items](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#batches) that leave `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`) unset get no error, and the API can drop the failing blocks.
 
 <Tip>
   Code that follows [the three habits of an append-only integration](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) doesn’t cause prefix check failures.
 </Tip>
 
-[Message Batches items](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#batches) that leave `prefix_mismatch_behavior` unset get no error, and the API can drop the failing blocks.
+### Models with a possible 400 error
+
+On a model marked “Possible 400 error,” there are two cases for a request that fails the prefix check:
+
+* **A 400 error:** The API rejects the request.
+* **No error:** The failing blocks reach the model like any other input, and you’re billed for them. Claude works from reasoning about content that has since changed.
+
+You can [check which case a request gets](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#check-which-case), but write your code to [handle both cases](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#handle-either-outcome).
+
+On two platforms, the 400 error on these models depends on when your account or project first used any Claude model there:
+
+* **Amazon Bedrock:** The error applies to AWS accounts that first used Claude on Bedrock on or after August 31, 2026.
+* **Claude Models on Google Cloud (Google managed):** The error applies to Google Cloud projects that first used Claude there on or after August 31, 2026.
+
+Accounts and projects that first used Claude on those platforms before that date can get either case.
 
 ## Handle both cases
 
@@ -441,6 +446,44 @@ The following request sets `prefix_mismatch_behavior` to `"drop_block"`. On a fi
   end
 
   puts "Input transformations: #{response.input_transformations&.length || 0}"
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+      let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{}", response.text());
+
+      let transformations = response.input_transformations.unwrap_or_default();
+      println!("Input transformations: {}", transformations.len());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

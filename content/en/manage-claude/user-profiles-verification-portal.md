@@ -10,6 +10,8 @@ Anthropic runs programs that give approved organizations more access. For exampl
 
 You can skip creating an enrollment link if none of your end customers needs an Anthropic program through your platform. You can also skip it if creating enrollment links isn’t enabled for your organization.
 
+If Anthropic told you that your end customers apply for zero data retention (ZDR) from this link, start at [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications). ZDR has its own conditions and status field.
+
 ## Create the link
 
 To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{id}/action_urls`](https://platform.claude.com/docs/en/api/user_profiles/action_urls/create) with the user profile’s ID in the path. In the request body, set `action.type` to `enroll_end_user`.
@@ -121,6 +123,27 @@ To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{
 
   puts action_url.url
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = ActionUrlCreateParams::builder()
+          .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .action(UserProfileAction::enroll_end_user())
+          .build();
+      let action_url = client.user_profiles().action_urls().create(params).await?;
+
+      println!("{}", action_url.url);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The response contains the link and the time it stops working:
@@ -139,7 +162,7 @@ Anyone who has the link can use it until it expires, so give it only to the end 
 
 The call returns a `404` if creating enrollment links isn’t enabled for your organization. That’s the same status as for a user profile ID it can’t find, so check the ID first.
 
-If you’re using Claude Platform on AWS, create the link with `POST /v1/user_profiles/{id}/enrollment_url` instead, and send the `anthropic-beta: user-profiles-2026-08-18` header. That request takes no body, and the response has the same `url` and `expires_at` fields. In the SDK and the CLI, that call is in the beta namespace: `client.beta.user_profiles.create_enrollment_url()` (typescript: `client.beta.userProfiles.createEnrollmentURL()`; csharp: `client.Beta.UserProfiles.CreateEnrollmentUrl()`; go: `client.Beta.UserProfiles.NewEnrollmentURL()`; java: `client.beta().userProfiles().createEnrollmentUrl()`; php: `$client->beta->userProfiles->createEnrollmentURL()`; cli: `ant beta:user-profiles create-enrollment-url`).
+If you’re using Claude Platform on AWS, create the link with `POST /v1/user_profiles/{id}/enrollment_url` instead, and send the `anthropic-beta: user-profiles-2026-08-18` header. That request takes no body, and the response has the same `url` and `expires_at` fields. In the SDK and the CLI, that call is in the beta namespace: `client.beta.user_profiles.create_enrollment_url()` (typescript: `client.beta.userProfiles.createEnrollmentURL()`; csharp: `client.Beta.UserProfiles.CreateEnrollmentUrl()`; go: `client.Beta.UserProfiles.NewEnrollmentURL()`; java: `client.beta().userProfiles().createEnrollmentUrl()`; php: `$client->beta->userProfiles->createEnrollmentURL()`; cli: `ant beta:user-profiles create-enrollment-url`; rust: `client.beta().user_profiles().create_enrollment_url()`).
 
 If you use a Microsoft Foundry deployment hosted on Anthropic, create the link from the Claude API organization that created the user profile. `POST /v1/user_profiles/{id}/action_urls` is not available on Microsoft Foundry.
 
@@ -194,20 +217,35 @@ The end customer can see the linked user profile under **Linked accounts** in th
 
 ## Link an AWS account or Google Cloud project
 
-If you send user profile IDs to Claude Models on Google Cloud (Google managed) or Amazon Bedrock, you have to link your cloud accounts too. If an account or project isn’t linked, Anthropic can’t tie the user profile IDs on its requests to your user profiles. The [programs that apply to a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile) don’t take effect on those requests. What you link depends on the platform:
+If you send user profile IDs to Claude Models on Google Cloud (Google managed) or Amazon Bedrock, you have to link your cloud accounts too. If an account or project isn’t linked, Anthropic can’t tie the user profile IDs on its requests to your user profiles. The [programs that apply to a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile) don’t take effect on those requests.
 
-* **Claude Models on Google Cloud (Google managed):** Link each Google Cloud project that sends requests with user profile IDs to this platform. You don’t need to link a project you use only for your own usage.
-* **Amazon Bedrock:** Link each AWS account that sends requests with user profile IDs to this platform. You don’t need to link an account you use only for your own usage.
+Link each account or project that sends requests with user profile IDs. Keep your own usage in a separate account or project, which you don’t need to link.
 
 <Warning>
-  You can’t unlink an account or project yourself, so pick the organization carefully before you link anything to it.
+  You can’t unlink an account or project yourself. Linking can also end access that Anthropic already gave it, such as a data retention exemption.
 </Warning>
+
+Link only to the organization that creates your user profiles. If the account or project already has access of its own, ask your Anthropic account team before you link it. If you want [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or ZDR for an AWS account, always start its link from AWS instead, and ask your account team how.
 
 Linking an account or project has these steps:
 
-1. An admin or owner of the organization that creates your user profiles goes to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. There, they start linking the account or project.
-2. Someone who can manage IAM in the AWS account or Google Cloud project follows the instructions that the portal provides.
-3. An admin or owner of the organization that creates your user profiles completes the verification in the portal. The link is complete when the portal shows the account or project as **Linked**.
+<Steps>
+  <Step title="Start the link">
+    Have an admin or owner of the organization that creates your user profiles go to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. If that organization is on Claude Platform on AWS, they open the portal from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console. Then, they start linking the account or project.
+  </Step>
+
+  <Step title="Follow the portal’s instructions">
+    Have someone who can manage IAM in the AWS account or Google Cloud project follow the instructions that the portal provides.
+  </Step>
+
+  <Step title="Complete the verification">
+    Have the person who started the link return to the portal. It might ask what the account or project is used for. Changing the answer later might require [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). If the account or project serves end customers, they select **Customer use**.
+  </Step>
+
+  <Step title="Check the link">
+    The link is complete when the portal shows the account or project as **Linked**.
+  </Step>
+</Steps>
 
 ## Next steps
 

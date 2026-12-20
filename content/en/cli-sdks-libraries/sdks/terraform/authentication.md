@@ -141,7 +141,7 @@ The default block’s Managed Agents resources go in the workspace its credentia
 
 To manage [Managed Agents resources](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#managed-agents-resources) in a workspace that Terraform creates, use two configurations. One `terraform apply` can’t both create the workspace and manage those resources, because the provider authenticates before it plans, and the credential determines the workspace. The first configuration creates the workspace and a federation rule for it, as [Example: a team’s workspace and CI identity](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#example-a-teams-workspace-and-ci-identity) does. The second runs with a credential for that workspace.
 
-Set `workspace_id` in the second configuration’s provider block, so that the provider stops if the credential acts in another workspace.
+Set `workspace_id` in the second configuration’s provider block, so that the provider stops if the credential acts in another workspace. For a personal or service account key scoped to the organization, `workspace_id` determines the workspace instead of the credential.
 
 ## Multiple identities
 
@@ -213,7 +213,7 @@ The provider signs requests with AWS credentials from the [default AWS credentia
 
 ### Claude Models on Google Cloud (Anthropic managed)
 
-Use the Default Workspace, or [create another workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) in the Claude Console. To find a workspace’s ID, see [Find your workspace ID](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id).
+Use the Default Workspace, or [create another workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) in the Claude Console or with `anthropic_workspace` in a separate configuration. To find a workspace’s ID, see [Find your workspace ID](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id).
 
 All of these arguments are required:
 
@@ -225,7 +225,7 @@ provider "anthropic" {
 }
 ```
 
-The provider authenticates with [Application Default Credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). The account behind them needs an [IAM role](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) on the project. `anthropic_external_key` needs `roles/claude.admin`.
+The provider authenticates with [Application Default Credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). The account behind them needs an [IAM role](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) on the project. Resources that act on your whole organization, such as `anthropic_external_key` and `anthropic_workspace`, need `roles/claude.admin`.
 
 ### Claude Managed Agents on Amazon Bedrock
 

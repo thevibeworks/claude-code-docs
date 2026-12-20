@@ -672,6 +672,64 @@ Here’s an example ticket routing classification prompt:
     PROMPT
   end
   ```
+
+  ```rust Rust
+  fn classify_support_request(ticket_contents: &str) {
+      // Define the prompt for the classification task
+      let classification_prompt = format!("\
+  You will be acting as a customer support ticket classification system. Your task is to analyze customer support requests and output the appropriate classification intent for each request, along with a one-sentence summary of the request.
+
+  Here is the customer support request you need to classify:
+
+  <request>{ticket_contents}</request>
+
+  Please carefully analyze the above request to determine the customer's core intent and needs. Consider what the customer is asking for or has concerns about.
+
+  First, write a one-sentence summary of the request inside <summary> tags.
+
+  Then, output the appropriate classification label for the request inside an <intent> tag. The valid intents are:
+  <intents>
+  <intent>Support, Feedback, Complaint</intent>
+  <intent>Order Tracking</intent>
+  <intent>Refund/Exchange</intent>
+  </intents>
+
+  A request may have ONLY ONE applicable intent. Only include the intent that is most applicable to the request.
+
+  As an example, consider the following request:
+  <request>Hello! I had high-speed fiber internet installed on Saturday and my installer, Kevin, was absolutely fantastic! Where can I send my positive review? Thanks for your help!</request>
+
+  Here is an example of how your output should be formatted (for the above example request):
+  <summary>The user seeks information in order to leave positive feedback.</summary>
+  <intent>Support, Feedback, Complaint</intent>
+
+  Here are a few more examples:
+  <examples>
+  <example 2>
+  Example 2 Input:
+  <request>I wanted to write and personally thank you for the compassion you showed towards my family during my father's funeral this past weekend. Your staff was so considerate and helpful throughout this whole process; it really took a load off our shoulders. The visitation brochures were beautiful. We'll never forget the kindness you showed us and we are so appreciative of how smoothly the proceedings went. Thank you, again, Amarantha Hill on behalf of the Hill Family.</request>
+
+  Example 2 Output:
+  <summary>User leaves a positive review of their experience.</summary>
+  <intent>Support, Feedback, Complaint</intent>
+  </example 2>
+  <example 3>
+
+  […]
+
+  </example 8>
+  <example 9>
+  Example 9 Input:
+  <request>Your website keeps sending ad-popups that block the entire screen. It took me twenty minutes just to finally find the phone number to call and complain. How can I possibly access my account information with all of these popups? Can you access my account for me, since your website is broken? I need to know what the address is on file.</request>
+
+  Example 9 Output:
+  <summary>The user requests help accessing their web account information.</summary>
+  <intent>Support, Feedback, Complaint</intent>
+  </example 9>
+
+  Remember to always include your one-sentence summary before your intent output. The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.");
+  }
+  ```
 </CodeGroup>
 
 Here are the key components of this prompt:
@@ -1029,6 +1087,71 @@ Build the deployment structure. Start by defining the function signature for wra
 
     [summary, intent]
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{
+          EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason,
+      },
+  };
+
+  // Set the default model
+  const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
+
+  fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
+      let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
+      Ok(pattern
+          .captures(text)
+          .map_or_default(|captures| captures[1].trim().to_owned()))
+  }
+
+  async fn classify_support_request(
+      client: &Client,
+      ticket_contents: &str,
+  ) -> anyhow::Result<(String, String)> {
+      // Define the prompt for the classification task
+      let classification_prompt = format!(
+          "\
+  You will be acting as a customer support ticket classification system.
+  […]
+  <request>{ticket_contents}</request>
+  […]
+  ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. \
+  Return only the summary and the intent."
+      );
+
+      // Send the prompt to the API to classify the support request.
+      let question = MessageParam::user(classification_prompt);
+      let params = MessageCreateParams::builder()
+          .model(DEFAULT_MODEL)
+          .max_tokens(2048)
+          .messages([question])
+          .output_config(OutputConfig::new().effort(EffortLevel::Low))
+          .build();
+      let message = client.messages().create(params).await?;
+      anyhow::ensure!(
+          message.stop_reason != Some(StopReason::Refusal),
+          "Claude declined to classify this ticket."
+      );
+      let summary_and_intent = message.text();
+
+      // Use a regular expression to extract `summary`.
+      let summary = extract_tag(&summary_and_intent, "summary")?;
+
+      // Similarly, also extract the `intent`.
+      let intent = extract_tag(&summary_and_intent, "intent")?;
+
+      Ok((summary, intent))
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      // Create an instance of the Claude API client
+      let client = Client::from_env()?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1437,6 +1560,74 @@ To assess this, first modify the script so that it compares the predicted intent
     # Return the summary, intent, correct, and usage.
     [summary, intent, correct, usage]
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{
+          EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason, Usage,
+      },
+  };
+
+  // Set the default model
+  const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
+
+  fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
+      let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
+      Ok(pattern
+          .captures(text)
+          .map_or_default(|captures| captures[1].trim().to_owned()))
+  }
+
+  async fn classify_support_request(
+      client: &Client,
+      ticket_contents: &str,
+      actual_intent: &str,
+  ) -> anyhow::Result<(String, String, bool, Usage)> {
+      // Define the prompt for the classification task
+      let classification_prompt = format!(
+          "\
+  You will be acting as a customer support ticket classification system.
+  […]
+  <request>{ticket_contents}</request>
+  […]
+  ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. \
+  Return only the summary and the intent."
+      );
+
+      let question = MessageParam::user(classification_prompt);
+      let params = MessageCreateParams::builder()
+          .model(DEFAULT_MODEL)
+          .max_tokens(2048)
+          .messages([question])
+          .output_config(OutputConfig::new().effort(EffortLevel::Low))
+          .build();
+      let message = client.messages().create(params).await?;
+      if message.stop_reason == Some(StopReason::Refusal) {
+          return Ok((String::new(), String::new(), false, message.usage));
+      }
+      let summary_and_intent = message.text();
+
+      // Use a regular expression to extract `summary`.
+      let summary = extract_tag(&summary_and_intent, "summary")?;
+
+      // Similarly, also extract the `intent`.
+      let intent = extract_tag(&summary_and_intent, "intent")?;
+
+      // Check if the model's prediction is correct.
+      let correct = actual_intent.trim() == intent;
+
+      // Return the summary, intent, correct, and usage.
+      Ok((summary, intent, correct, message.usage))
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      // Create an instance of the Claude API client
+      let client = Client::from_env()?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 

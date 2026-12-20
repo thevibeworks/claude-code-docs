@@ -64,7 +64,7 @@ For information on purchasing seats or adjusting your plan's seat allocation, se
 
 If you chose SCIM as your provisioning mode, you need to establish the connection between your Identity Provider and Anthropic before enabling it.
 
-1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**)
+1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Security** settings in Console (**[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**).
 
 2. In the **User provisioning** section, click “Setup SCIM” (or “Manage SCIM”) next to **SCIM directory sync**.
 
@@ -132,7 +132,7 @@ Learn more about **[setting up role-based permissions on Enterprise plans](https
 
 2. Add users to the groups you created, ensuring at least one user (including yourself) is in a group that will be mapped to an Admin (Console) or Owner (Claude) role.
 
-3. Return to your **Organization and access** or **Identity and access** settings in Claude or Console, and find **User provisioning**.
+3. Return to your **Organization and access** settings in Claude or your **Security** settings in Console, and find **User provisioning**.
 
 4. Toggle **Enable group mappings** on (if it’s not already):
 

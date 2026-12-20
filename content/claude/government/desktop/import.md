@@ -20,31 +20,31 @@ The import copies your conversations, their attached files, and the projects you
 
 ## Before you begin
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/nMLu5fzo3pFRNLuz/images/government/videos/user-01-signing-in-for-the-first-time-v3.mp4?fit=max&auto=format&n=nMLu5fzo3pFRNLuz&q=85&s=53f074a171b87f7c5f0f8ef71a6e7daa" aria-label="Video walkthrough: Signing in for the first time" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/gfx2at5-G9CtMRwt/images/government/videos/user-01-signing-in-for-the-first-time-v4.mp4?fit=max&auto=format&n=gfx2at5-G9CtMRwt&q=85&s=1f176295c2413cdc44cb0d2958bc321d" aria-label="Video walkthrough: Signing in for the first time" />
 
-Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Signing in for the first time (1 min 12 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Claude Desktop is installed and connected for you by your agency. You sign in with your work account. No separate Claude account is needed.
+> Your agency sets up Claude Desktop. You sign in with your work account. No separate Claude account is needed.
 >
-> Open Claude. The sign-in screen says the app runs through your organization. Choose Sign in with your organization.
+> Open Claude, and select Sign in with your organization.
 >
-> Claude shows a pairing code, and opens your browser. The code works for a few minutes. If it expires, just start again.
+> Claude shows a pairing code and opens your browser.
 >
 > In the browser, enter your work email and select Continue. Then sign in the way you always do at your agency.
 >
-> Next comes the system use notification. Read it, and acknowledge it.
+> Next comes the system-use notification. Read it, and acknowledge it.
 >
-> Compare the code with the one in Claude, then select Approve. The page confirms you're signed in. Go back to Claude.
+> Check that the code in the browser matches the one in Claude, then select Approve.
 >
-> You arrive on the home screen. Projects and your recent conversations are in the sidebar.
+> Go back to Claude. If it asks you to confirm the account, check that the email address is yours, and select Continue.
 >
-> You type your message in the message box. The model picker is at the bottom right. Your seat decides which models it lists, so a colleague may see others.
+> You arrive on the home screen. Type what you need in the message box. The model picker lists the models your organization gives you.
 >
-> Code is for software work, in a folder you choose on your computer.
+> If your organization gives you Code, use it for software work.
 >
-> If you can sign in but the model picker is empty, ask your organization's owner to check your seat tier and its models.
+> If you can sign in but the model picker is empty, ask your organization's owner to check your access.
 
 * **Claude Desktop is up to date.** Update Claude Desktop to 4.29.0 or later and restart it, or ask your IT administrator to update it.
 * **You had an account on the web app.** Its work email address must match the one on your account in Claude Desktop.
@@ -171,9 +171,9 @@ You can export your Claude Desktop data to a zip file and import the file on ano
 * **Both computers run Claude Desktop 6.6395.0 or later**, on the same operating system (macOS, Windows, or Linux).
 * **You're signed in to the same tenant on both computers.** A [tenant](https://claude.com/docs/government/overview.md#tenant) is your agency's Claude for Government deployment.
 
-If your organization doesn't allow the move, ask your IT administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#copy-the-data-to-the-new-device) before you use Claude on the new computer, because the copy replaces any Claude Desktop data already there.
+If your organization doesn't allow the move, ask your IT administrator to [copy your data](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#copy-the-data-to-the-new-device) before you use Claude on the new computer, because the copy replaces any Claude Desktop data already there.
 
-> **For administrators:** A tenant administrator or organization owner goes to **Settings > Config > Product availability** in the admin portal and turns on the [**Export and import between computers**](https://claude.com/docs/government/config/settings.md#export-and-import-between-computers) switch. Use it in place of the [`claudeAiImport` keys](https://claude.com/docs/third-party/claude-desktop/data-storage#turn-on-export-and-import) that other deployments set. Skills, scheduled tasks, plugins, and local MCP servers each need their own switch on as well: [**Let members create skills**](https://claude.com/docs/government/config/settings.md#let-members-create-skills), [**Scheduled tasks**](https://claude.com/docs/government/config/settings.md#scheduled-tasks), [**Let members add their own plugins**](https://claude.com/docs/government/config/settings.md#let-members-add-their-own-plugins), and [**Let members add their own connectors**](https://claude.com/docs/government/config/settings.md#let-members-add-their-own-connectors).
+> **For administrators:** A tenant administrator or organization owner goes to **Settings > Config > Product availability** in the admin portal and turns on the [**Export and import between computers**](https://claude.com/docs/government/config/settings.md#export-and-import-between-computers) switch. Use it in place of the [`claudeAiImport` keys](https://claude.com/docs/third-party/claude-desktop/move-to-new-device#turn-on-export-and-import) that other deployments set. Skills, scheduled tasks, plugins, and local MCP servers each need their own switch on as well: [**Let members create skills**](https://claude.com/docs/government/config/settings.md#let-members-create-skills), [**Scheduled tasks**](https://claude.com/docs/government/config/settings.md#scheduled-tasks), [**Let members add their own plugins**](https://claude.com/docs/government/config/settings.md#let-members-add-their-own-plugins), and [**Let members add their own connectors**](https://claude.com/docs/government/config/settings.md#let-members-add-their-own-connectors).
 
 ### Whose data the zip file holds
 
@@ -191,11 +191,11 @@ The zip file holds the Claude Desktop data of the Windows, macOS, or Linux accou
 | Data | What goes in the zip file | Your step on the new computer |
 | - | - | - |
 | Chats and Cowork tasks | The ones in the date range you select, archived tasks included, with their attached files, output files, and what Claude read from files and connectors | [Trust each one](#continue-an-imported-conversation) the first time you continue it |
-| Code sessions | The history of the ones in the date range, archived ones included, without their folders | [Copy and trust each folder](https://claude.com/docs/third-party/claude-desktop/import.md#import-your-data-on-the-new-device) before you import |
+| Code sessions | The history of the ones in the date range, archived ones included, without their folders | [Copy and trust each folder](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#import-your-data-on-the-new-device) before you import |
 | Projects | Your projects, their instructions, and a project's files if its folder is directly inside Claude Desktop's `Projects` folder, by default `Claude/Projects` in your home folder | [Accept the instructions](#review-imported-project-instructions). To use the files in Chat, [add the folder again and start a new chat](https://claude.com/docs/third-party/claude-desktop/import.md#make-an-imported-project-folder-readable-in-chat). |
 | Memory and preferences | Your memory and some app preferences | None |
-| Skills, plugins, and scheduled tasks | Skills you saved, plugins you uploaded, and your scheduled tasks | [Turn on the ones you want](https://claude.com/docs/third-party/claude-desktop/import.md#turn-on-imported-plugins-skills-and-scheduled-tasks). Each kind imports only if your organization allows it. |
-| Local MCP servers | The commands and arguments of servers you added under **Settings > Developer**, if your organization allows them | Click **Add** only if you recognize every command, because the servers start right away. Then [enter their environment variable values again](https://claude.com/docs/third-party/claude-desktop/import.md#set-up-imported-local-mcp-servers). |
+| Skills, plugins, and scheduled tasks | Skills you saved, plugins you uploaded, and your scheduled tasks | [Turn on the ones you want](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#turn-on-imported-plugins-skills-and-scheduled-tasks). Each kind imports only if your organization allows it. |
+| Local MCP servers | The commands and arguments of servers you added under **Settings > Developer**, if your organization allows them | Click **Add** only if you recognize every command, because the servers start right away. Then [enter their environment variable values again](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#set-up-imported-local-mcp-servers). |
 
 ### What the zip file leaves out
 
@@ -206,14 +206,14 @@ The zip file leaves out data such as:
 * **Other folders**: folders you added to a project or task, apart from their paths
 * **Artifacts**: the artifacts that Claude made, apart from the output files that Claude built them from ([export a design or deck](https://claude.com/docs/government/desktop/design-and-slides.md#export-a-design-or-deck) first to keep it)
 
-For size limits and more detail, see [What a Claude Desktop export moves](https://claude.com/docs/third-party/claude-desktop/import.md#what-a-claude-desktop-export-moves).
+For size limits and more detail, see [What a Claude Desktop export moves](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#what-a-claude-desktop-export-moves).
 
 ### Export and import the zip file
 
 The import adds to the data on the new computer and replaces nothing. A skill, plugin, local MCP server, or memory note that already has the same name there stays as it is.
 
-1. On the old computer, follow [Export your data from the old device](https://claude.com/docs/third-party/claude-desktop/import.md#export-your-data-from-the-old-device).
-2. On the new computer, follow [Import your data on the new device](https://claude.com/docs/third-party/claude-desktop/import.md#import-your-data-on-the-new-device). In organizations that also have the [web app import](#run-the-import), the import dialog opens on [**Choose where to import from**](#choose-where-to-import-from). Click **Choose file…** in the **From another computer** row.
+1. On the old computer, follow [Export your data from the old device](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#export-your-data-from-the-old-device).
+2. On the new computer, follow [Import your data on the new device](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#import-your-data-on-the-new-device). In organizations that also have the [web app import](#run-the-import), the import dialog opens on [**Choose where to import from**](#choose-where-to-import-from). Click **Choose file…** in the **From another computer** row.
 3. When Claude Desktop asks whether the file is your own export, click **Import as my own**. **Import sessions only** is for a file that someone else made. Come back to this page if a dialog asks about projects.
 4. If the [web app import](#run-the-import) already brought some of the zip file's projects to this computer, another dialog lists them after you click **Import as my own**. Click **Merge into existing** to have each project once. Your answer covers every project listed. Where a file or the instructions differ, the zip file's version goes in a `From the imported file` folder inside the project's folder.
 5. If a project that you created yourself on this computer has the same name as one in the zip file, the [**Duplicates** step](https://claude.com/docs/third-party/claude-desktop/import.md#if-a-project-already-exists) lists it after the import finishes. Click **Keep separate** to keep the imported project whole. In this step, **Merge into existing** moves the imported project's chats and memory into yours. It leaves the files in a folder outside your project, and drops the instructions if your project has its own.
@@ -237,7 +237,7 @@ You can run the web app import on the new computer as well. If you clicked **Imp
 | An artifact in a chat or task from the zip file opens an empty side panel | The zip file [leaves artifacts out](#what-the-zip-file-leaves-out) | In that chat or task, ask Claude to make the artifact again |
 | Your sessions arrived from the zip file, but other data such as memory, skills, and project files didn't | You chose **Import sessions only** when Claude Desktop asked whether the file is your own export | If you still have the zip file, [remove the import](#remove-an-import) named **Claude Desktop export**, which also deletes anything that you added to the imported sessions since. Then [import the same zip file again](#export-and-import-the-zip-file) and click **Import as my own**. If you don't remove the import first, the other data still arrives, but conversations or projects from the web app import can appear twice |
 
-For other problems with a zip file, see [Problems when you move to another device](https://claude.com/docs/third-party/claude-desktop/import.md#problems-when-you-move-to-another-device). For anything else, try the import again. If it keeps failing, contact your administrator.
+For other problems with a zip file, see [Problems when you move to another device](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#problems-when-you-move-to-another-device). For anything else, try the import again. If it keeps failing, contact your administrator.
 
 ## Things to know
 

@@ -2,9 +2,9 @@
 
 Claude Design lets your team create on-brand designs, prototypes, and interactive microsites through conversation with Claude. Presentations now have their own tool, Claude Slides.
 
-Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then.
+Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team and Enterprise plans.
 
-**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. This guide covers how to roll out Claude Design with a design system in place, and what to do before standalone Claude Design at **claude.ai/design** closes.
+**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. This guide covers how to roll out Claude Design with a design system in place.
 
 Claude Design works best when a **design system** is set up for your organization first. This ensures every project your team creates stays true to your brand, typography, color palette, and component patterns. This guide walks you through enabling Claude Design, setting up the right foundation, and rolling it out to your team.
 
@@ -14,21 +14,25 @@ Claude Design works best when a **design system** is set up for your organizatio
 
 ## Turn on Claude Design for your organization
 
-Your team can use Claude Design in two places, and each has its own setting. Turning one on doesn't turn on the other.
-
 ### Claude Design in conversations and the Artifacts tab
 
 To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
-### Standalone Claude Design at claude.ai/design
+### Projects from the standalone version
 
-1. Go to **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**.
+The standalone version of Claude Design closed on December 14, 2026. People use the **Artifacts** page in Claude to move or download projects that haven't moved. For that to work, keep these settings on:
 
-2. Find the **Enable for your organization** toggle under **Claude Design [standalone]** and switch it on.
+- **Claude Design [standalone]** in **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**
 
-On Enterprise plans, you can control access to standalone Claude Design with **[custom roles](https://support.claude.com/en/articles/13930452)**.
+- **Artifacts** in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**
 
-**Important:** Standalone Claude Design closes on December 14, 2026. Before then, check that **Artifacts** and **Design systems** are on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, so users can move their projects and design systems. On Enterprise plans, **Design systems** is off by default. If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. Learn more in[**Move from standalone Claude Design to Claude**](https://support.claude.com/en/articles/17440474) and **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
+- **Design systems** in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, to move design systems. It's off by default on Enterprise plans.
+
+On Enterprise plans with custom roles, each user's role needs these capabilities too.
+
+With the HIPAA-ready configuration, moved projects and design systems aren't covered under your BAA, so keep protected health information (PHI) out of them.
+
+**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. Learn more in[**Move from standalone Claude Design to Claude**](https://support.claude.com/en/articles/17440474) and **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
 
 Before you turn on broad access, read through the rollout approach below. Turning on Claude Design without a design system in place means your team gets functional but generic output.
 
@@ -46,21 +50,21 @@ For best results, we recommend pulling in designers across both brand and produc
 
 ### What they’ll do
 
-1. Create your organization in Claude Design (see **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**).
+1. Ask an Owner to turn on **Design systems** in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, if it's off.
 
-2. Complete the onboarding flow.
+2. Gather brand assets, such as codebases, slide decks, or other design references.
 
-3. Upload brand assets (codebases, slide decks, or other design references).
+3. Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
 
 4. Validate that Claude generates designs consistent with your brand.
 
-Any member with Claude Design access can create and edit design systems. On the Enterprise plan, you can restrict who can publish design systems, set the organization default, and delete design systems.
+Anyone with access to design systems can create one. Only an Owner or Primary Owner can share a design system with everyone in your organization or set the default.
 
 ---
 
 ## Recommended rollout phases
 
-On Enterprise plans, you can phase access to standalone Claude Design using **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**, with the Design capability (under **Artifacts**).
+On Enterprise plans, you can phase access to Claude Design using **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**, with the **Design** capability (under **Artifacts**).
 
 ### Phase 1: Design system setup
 
@@ -122,19 +126,11 @@ Once set up, your team can use Claude Design to:
 
 ---
 
-## Preview sandbox isolation
-
-Claude Design project previews run inside a sandboxed iframe on a separate content domain that Anthropic operates. These sandboxed iframes help each project preview stay in its own space, separate from others. The code in a preview can't reach your Claude account, your login, or the editor.
-​
-Access to a preview is controlled by signed tokens—short-lived passes that prove someone's allowed in. Claude re-checks these tokens against your sharing permissions every time someone opens the preview, so when you remove someone's access, they're locked out right away.
-
----
-
 ## Frequently asked questions
 
 ### Do all team members need to upload brand assets?
 
-No. Once a designer sets up your organization’s design system, all projects created within that organization automatically use it. Team members just start creating.
+No. Once an Owner or Primary Owner sets your design system as the default, it's preselected when people start a new design. Team members just start creating.
 
 ### Can we have multiple design systems for different brands or sub-teams?
 

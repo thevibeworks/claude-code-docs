@@ -110,6 +110,48 @@ Requests whose requester is no longer a member are excluded.
 
     - `"weekly"`
 
+  - `resolution: SpendLimitIncreaseRequestResolution or null`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `SpendLimitIncreaseRequestDecisionResolution object`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `type: "decision"`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `SpendLimitIncreaseRequestAutoApprovalResolution object`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `type: "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `amount: string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `currency: string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `increase_amount: string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `resolved_at: string or null`
 
     format: date-time
@@ -147,6 +189,50 @@ Requests whose requester is no longer a member are excluded.
     - `amount: string or null`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `auto_raise: SpendLimitAutoRaise or null`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `expires_at: string`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `reverts_to: SpendLimitAutoRaiseRevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `SpendLimitAutoRaiseRevertsToAmount object`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `type: "amount"`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `amount: string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `SpendLimitAutoRaiseRevertsToInherited object`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `type: "inherited"`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `spend_limit_increase_request_id: string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `currency: string`
 
@@ -296,6 +382,9 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests \
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -313,6 +402,14 @@ curl https://api.anthropic.com/v1/organizations/spend_limit_increase_requests \
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",

@@ -260,6 +260,58 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
     puts e.request_id # request_id
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      ApiErrorKind, CallError, Client,
+      error::ErrorCode,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      match client.messages().create(params).await {
+          Ok(_) => {}
+          Err(CallError::Api(error))
+              if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached) =>
+          {
+              // One error code: enforced_spend_limit_reached
+              let message = error.message().unwrap_or_default();
+              println!("Monthly spend cap reached: {message}");
+          }
+          Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit => {
+              // One HTTP status: any other 429
+              let request_id = error.request_id().unwrap_or_default();
+              println!("Rate limited. Request ID: {request_id}");
+          }
+          Err(CallError::Connection(_) | CallError::Timeout(_)) => {
+              // An error with no response, such as a network failure or a timeout
+              println!("Connection failed");
+          }
+          Err(CallError::Api(error)) => {
+              // Every other error response
+              println!("{}", error.status()); // HTTP status
+              let error_type = error.error_type().map_or("none", |kind| kind.as_str());
+              println!("{error_type}"); // error.type
+              println!("{}", error.message().unwrap_or("none")); // error.message
+              let error_code = error.error_code().map_or("none", |code| code.as_str());
+              println!("{error_code}"); // error.details.error_code if any
+              println!("{:?}", error.details()); // error.details if any
+              println!("{}", error.request_id().unwrap_or("none")); // request_id
+          }
+          Err(error) => return Err(error.into()),
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 An error reaches your code after the SDK’s own retries, if any, have failed (see [Retries](https://platform.claude.com/docs/en/api/errors#retries)). For what each status means, see [HTTP errors](https://platform.claude.com/docs/en/api/errors#http-errors).
@@ -272,7 +324,7 @@ To handle another case, such as a 404, see [SDK error types](https://platform.cl
 
 To handle another error code, add its branch to [Catch errors by kind](https://platform.claude.com/docs/en/api/handle-errors#catch-errors-by-kind) before any broader branch.
 
-Each code has its own class or constant named after the code, such as `anthropic.EnforcedSpendLimitReachedError` (typescript: `Anthropic.EnforcedSpendLimitReachedError`; ruby: `Anthropic::EnforcedSpendLimitReachedError`; java: `com.anthropic.models.EnforcedSpendLimitReachedException`; php: `Anthropic\EnforcedSpendLimitReachedException`; csharp: `Anthropic.Models.AnthropicEnforcedSpendLimitReachedException`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`). Classes for other codes might sit in other namespaces. To find one, search the SDK’s source for the class name. A method’s doc comment lists the class or constant for each code that the method can return.
+Each code has its own class or constant named after the code, such as `anthropic.EnforcedSpendLimitReachedError` (typescript: `Anthropic.EnforcedSpendLimitReachedError`; ruby: `Anthropic::EnforcedSpendLimitReachedError`; java: `com.anthropic.models.EnforcedSpendLimitReachedException`; php: `Anthropic\EnforcedSpendLimitReachedException`; csharp: `Anthropic.Models.AnthropicEnforcedSpendLimitReachedException`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`; rust: `ErrorCode::EnforcedSpendLimitReached`). Classes for other codes might sit in other namespaces. To find one, search the SDK’s source for the class name. A method’s doc comment lists the class or constant for each code that the method can return.
 
 For the full list of codes, see [`ErrorDetails`](https://platform.claude.com/docs/en/api/$shared#error_details) in the API reference.
 
@@ -280,7 +332,7 @@ For the full list of codes, see [`ErrorDetails`](https://platform.claude.com/doc
 
 After a stream starts, the API has already returned a 200, so it sends an error as an [error event](https://platform.claude.com/docs/en/build-with-claude/streaming#error-events). The SDK doesn’t retry the request.
 
-Every error event reaches you as `APIStatusError` (typescript: `APIError`; csharp: `AnthropicSseException`; java: `SseException`; php: `APIStatusException`; go: `*anthropic.Error`). Its HTTP status is the stream’s 200 or is missing. So a branch for one status or for one code’s class doesn’t catch it. Instead, check its `error.type` for one of the types in [HTTP errors](https://platform.claude.com/docs/en/api/errors#http-errors):
+Every error event reaches you as `APIStatusError` (typescript: `APIError`; csharp: `AnthropicSseException`; java: `SseException`; php: `APIStatusException`; go: `*anthropic.Error`; rust: `StreamError::Event`). Its HTTP status is the stream’s 200 or is missing. So a branch for one status or for one code’s class doesn’t catch it. Instead, check its `error.type` for one of the types in [HTTP errors](https://platform.claude.com/docs/en/api/errors#http-errors):
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   ```python Python
@@ -483,9 +535,50 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
     end
   end
   ```
+
+  ```rust Rust
+  use std::io::{Write, stdout};
+
+  use anthropic::{
+      Client, ErrorType, StreamError,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await.transpose() {
+          match event {
+              Ok(event) => {
+                  if let Some(text) = event.text_delta() {
+                      print!("{text}");
+                      stdout().flush()?;
+                  }
+              }
+              Err(StreamError::Event(error))
+                  if error.error_type() == Some(&ErrorType::Overloaded) =>
+              {
+                  // One error.type: overloaded_error
+                  println!("\nOverloaded: {}", error.message().unwrap_or_default());
+                  break;
+              }
+              Err(error) => return Err(error.into()),
+          }
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
-An error event can also have an [error code](https://platform.claude.com/docs/en/api/errors#error-codes). Read it from `error_code` (typescript: `errorCode`; csharp: `ErrorCode`; java: `errorCode().orElse(null)`; php: `getErrorCode()`; go: `ErrorCode()`) and compare it with the code that you want to handle, such as `"enforced_spend_limit_reached"` (ruby: `:enforced_spend_limit_reached`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`).
+An error event can also have an [error code](https://platform.claude.com/docs/en/api/errors#error-codes). Read it from `error_code` (typescript: `errorCode`; csharp: `ErrorCode`; java: `errorCode().orElse(null)`; php: `getErrorCode()`; go: `ErrorCode()`; rust: `error_code()`) and compare it with the code that you want to handle, such as `"enforced_spend_limit_reached"` (ruby: `:enforced_spend_limit_reached`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`; rust: `ErrorCode::EnforcedSpendLimitReached`).
 
 A stream can fail in two other ways:
 

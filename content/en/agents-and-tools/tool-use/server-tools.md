@@ -385,6 +385,34 @@ Here’s how to handle the `pause_turn` stop reason:
     puts response
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  // Initial request with web search
+  let question = MessageParam::user(
+      "Search for comprehensive information about quantum computing breakthroughs in 2025",
+  );
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20250305::new().max_uses(10))
+      .build();
+  let response = client.messages().create(&params).await?;
+
+  // Check if the response has a pause_turn stop reason
+  if response.stop_reason == Some(StopReason::PauseTurn) {
+      // Continue the conversation with the paused content
+      let params = params.add_message(response);
+
+      // Send the continuation request
+      let continuation = client.messages().create(params).await?;
+      println!("{continuation:#?}");
+  } else {
+      println!("{response:#?}");
+  }
+  ```
 </CodeGroup>
 
 When handling `pause_turn`:
@@ -1007,6 +1035,57 @@ The following example enables web fetch together with a user-defined `run_comman
   else
     puts response
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct RunCommand {
+      /// The command to run
+      command: String,
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let run_command = Tool::for_type::<RunCommand>("run_command")
+          .description("Run a shell command on this computer and return its output.");
+
+      let prompt = "Summarize https://example.com/article and run uname -a to tell me what system \
+          this is on.";
+      let question = MessageParam::user(prompt);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(WebFetchTool20250910::new().max_uses(5))
+          .add_tool(run_command)
+          .build();
+      let response = client.messages().create(&params).await?;
+
+      let tool_results: Vec<_> = response
+          .tool_uses()
+          // Run your tool here. This example returns a fixed string.
+          .map(|call| call.result("Linux demo-host 6.8.0-52-generic x86_64 GNU/Linux"))
+          .collect();
+
+      if response.stop_reason == Some(StopReason::ToolUse) && !tool_results.is_empty() {
+          // A server_tool_use block with no result block in this response is not finished;
+          // its result arrives in a later response.
+          // Send back only the client tool_result blocks, with the same tools.
+          let params = params
+              .add_message(response)
+              .add_message(MessageParam::user(tool_results));
+          let continuation = client.messages().create(params).await?;
+          // If a web_fetch was deferred, it runs on this request and its
+          // web_fetch_tool_result is the first block of continuation.content.
+          println!("{continuation:#?}");
+      } else {
+          println!("{response:#?}");
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 

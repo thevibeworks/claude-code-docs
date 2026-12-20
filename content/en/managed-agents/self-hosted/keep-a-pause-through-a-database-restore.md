@@ -10,8 +10,6 @@ description: Learn how to keep agents paused when you restore the database of a 
 
 A restore undoes each pause, forced stop, archive, and delete that came after the backup. Keep sandboxes from starting until you repeat them.
 
-This page covers the same releases as [Pause an agent on your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#pause-the-agent).
-
 ## Before you begin
 
 You need an administrator’s credential and a terminal, set up as for [pausing an agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#before-you-begin).
@@ -22,9 +20,11 @@ These steps restore your backup and pause the agents again before any sandbox st
 
 <Steps>
   <Step title="Stop what starts work, and list the paused agents">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
     Before the restore, stop your own workers, the applications that call the server, and what starts sandboxes. On Docker Compose, stop the `sandbox` service. On Kubernetes, scale each `cma-dispatcher` Deployment to 0. Pods keep running, so [stop each sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox) that you suspect.
 
-    Last, read every page of [`GET /v1/agents?include_archived=true`](https://platform.claude.com/docs/en/api/beta/agents/list) on your server as an administrator, and note each agent that has a `status`. If no server runs, first start the new release’s servers as in step 4. If they can’t start, wait until step 5 to read the list.
+    Last, read every page of [`GET /v1/agents?include_archived=true`](https://platform.claude.com/docs/en/api/beta/agents/list) on your server as an administrator, and note each agent whose `status.type` is `pausing` or `paused`. If no server runs, first start the new release’s servers as in step 4. If they can’t start, wait until step 5 to read the list.
   </Step>
 
   <Step title="Revoke credentials that can’t wait">
@@ -32,29 +32,32 @@ These steps restore your backup and pause the agents again before any sandbox st
   </Step>
 
   <Step title="Restore the backup">
-    Follow [Restore the backup on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#restore-the-backup-on-kubernetes) or [Restore the backup on Docker Compose](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#restore-the-backup-on-docker-compose) until you reach the step that starts the old release. On Kubernetes, read the list of agents again just before you stop the servers.
-
-    Read the step that starts the old release, but don’t run its commands yet, because they also start sandboxes. Steps 4 and 8 here say what to start.
+    Follow [Restore a database backup](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup) but stop before its “Start the old server” step. On Kubernetes, read the list of agents again just before you stop the servers.
   </Step>
 
   <Step title="Start only the servers">
-    After the restore, start only the servers:
+    If you’ve rotated the encryption key since the backup, [give your server both keys](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#encryption-key). Then, start only the servers:
 
     * **Docker Compose:** If you replaced the server API key, first set `CMA_SERVER__API_KEY` to the new key in the `.env` file of the release that you’re starting. Otherwise, the old key works again. Then, start the `cma-server` service, not the whole stack. Compose passes `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL` to that service, so use a terminal where they aren’t set. If you exported `COMPOSE_FILE` for the stack, export it there too. If you use `docker-compose.scale.yml`, start its load balancer, `lb`, too.
-    * **Kubernetes:** Run `helm upgrade` only on the server chart. Skip the second command, for the sandbox chart, even where a step on the Upgrade page or [If the key check fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-key-check-fails) says to run it.
+
+    * **Kubernetes:** Don’t upgrade the sandbox chart until step 8, because that starts sandboxes.
+
+      If you use autoscaling, the usual `helm upgrade` doesn’t start stopped servers. To start them, follow the two steps in [Autoscaled servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#autoscaling).
+
+      Run `helm upgrade` on the server chart. If [`helm upgrade` fails although the servers are ready](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#if-the-key-check-fails), fix that before you continue.
   </Step>
 
   <Step title="Pause agents again">
     As an administrator, [pause agents again](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#pause-the-agent).
 
     * **You read the list in step 1:** Pause each agent that you noted.
-    * **You couldn’t read it:** Read it now, and note each agent that has a `status`. The list lacks the pauses that came after the backup, so pause every agent, including archived agents. Later, [unpause an agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#unpause-the-agent) that you didn’t note only if you’re sure that it wasn’t paused before the restore.
+    * **You couldn’t read it:** Read it now, and note each agent whose `status.type` is `pausing` or `paused`. The list lacks the pauses that came after the backup, so pause every agent, including archived agents. Later, [unpause an agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#unpause-the-agent) that you didn’t note only if you’re sure that it wasn’t paused before the restore.
 
-    Then, in both cases, [repeat each forced stop](https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox#stop-a-sandbox), and [revoke keys again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#after-a-restore). Archive each session that ended after the backup, and delete again each one that you deleted.
+    Then, in both cases, [repeat each forced stop](https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox#stop-a-sandbox) and [redo your other later changes](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup#after-a-restore), such as revoking keys. Archive each session that ended after the backup and delete again each one that you deleted.
 
     A `running` session refuses both, and an `idle` one with a queued message can refuse the archive. Pause its agent, and try again when the agent is `paused`. If you interrupt the session instead, the agent can answer a queued message again. If you read the list in step 1 and didn’t note or archive that agent, [unpause the agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#unpause-the-agent) after the last archive and delete.
 
-    Don’t start applications or workers before step 8.
+    Keep your workers stopped until step 8 and your applications stopped until step 9.
   </Step>
 
   <Step title="Copy files">
@@ -73,19 +76,21 @@ These steps restore your backup and pause the agents again before any sandbox st
     If you export the variable in a terminal, it overrides `.env`, so note that value instead, and unset it in the terminal of step 4.
   </Step>
 
-  <Step title="Start everything else">
-    Start your applications and workers again, and start sandboxes in a way that applies that value:
+  <Step title="Start workers and sandboxes">
+    Start your workers again. Then, start sandboxes in a way that applies that value:
 
     * **Docker Compose:** Run `docker compose up --build -d` from the terminal of step 4. `docker compose start` keeps the old value.
     * **Kubernetes:** Run `helm upgrade` on each release of the sandbox chart, which starts its dispatcher. If the command stops on a conflict over `.spec.replicas` alone, run it again with `--force-conflicts`. Don’t scale the dispatcher up first, and don’t use `helm rollback`, which can raise the value again.
   </Step>
 
   <Step title="Finish the restore">
-    Return to the restore steps, and continue with “Delete the database that you set aside.”
+    Start a session with an agent that isn’t paused. If it can run a command, start your applications again. Ask the creators of any scheduled deployments that you paused to unpause those that they still want. If you use the Files API, list the files whose contents are gone. Run `cma-server files audit` as the [documentation in the new archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start) shows.
+
+    The database whose name ends in `_upgraded` still holds what clients wrote after the backup. Drop it once you no longer need that.
   </Step>
 
   <Step title="Set the value back later">
-    Set the value back only after [your usual limit](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#files-in-workspace) has passed since the restore. On 0.17.x or earlier, also wait until you upgrade. Sessions that have been idle for longer then lose `/workspace`, so first [reset the idle time](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#files-in-workspace) of those that you unpaused.
+    Set the value back only after [your usual limit](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#files-in-workspace) has passed since the restore. On [some older releases](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back#turn-idle-cleanup-back-on), also wait until you upgrade again. Sessions that have been idle for longer then lose `/workspace`, so first [reset the idle time](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#files-in-workspace) of those that you unpaused.
 
     Then, in the files of the release that runs at that time, set each value that you noted in step 7. Where you noted none, remove the setting from `.env`, so that the default applies. On Kubernetes, `0` is the default, so leave it.
 

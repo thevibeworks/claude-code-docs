@@ -39,6 +39,8 @@ featureMetadata:
 
 A session is an agent instance within an environment. Each session references an [agent](https://platform.claude.com/docs/en/managed-agents/agent-setup) and an [environment](https://platform.claude.com/docs/en/managed-agents/environments) (both created separately), and maintains conversation history across multiple interactions. Sessions follow a two-step lifecycle: first [create the session](https://platform.claude.com/docs/en/managed-agents/sessions#creating-a-session), then [send a user event](https://platform.claude.com/docs/en/managed-agents/sessions#starting-the-session) to start work. You can also collapse both steps into one call with [`initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`)](https://platform.claude.com/docs/en/managed-agents/sessions#seed-the-session-with-initial-events).
 
+On Amazon Bedrock, most of this page’s samples need changes and some sections don’t apply, so read [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) first.
+
 ## Creating a session
 
 A session requires an `agent` ID and an `environment` ID. Agents are versioned resources; passing in the `agent` (csharp, go: `Agent`) ID as a string creates the session with the latest agent version.
@@ -113,6 +115,14 @@ A session requires an `agent` ID and an `environment` ID. Agents are versioned r
     agent: agent.id,
     environment_id: environment.id
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -204,6 +214,14 @@ To pin a session to a specific agent version, pass an object. This lets you cont
     agent: {type: :agent, id: agent.id, version: 1},
     environment_id: environment.id
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(1))
+      .environment_id(&environment.id)
+      .build();
+  let pinned_session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -429,6 +447,34 @@ The following example creates a session with a single `user.message` in `initial
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsSessionEvent as Event, BetaManagedAgentsUserContentBlock as Block,
+  };
+
+  let task = "List the files in the working directory.";
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_initial_event(BetaManagedAgentsUserMessageEventParams::new(task))
+      .build();
+  let seeded_session = client.beta().sessions().create(params).await?;
+
+  // initial_events are not echoed on the create response; read them back
+  // from the session's event list.
+  let events = client.beta().sessions().events();
+  let mut history = events.list(&seeded_session.id).auto_pager();
+  while let Some(event) = history.try_next().await? {
+      if let Event::UserMessage(event) = event {
+          for block in event.content {
+              if let Block::Text(block) = block {
+                  println!("Seeded event: {}", block.text);
+              }
+          }
+      }
+  }
+  ```
 </CodeGroup>
 
 `initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`) are not echoed on the create response. To see the seeded message, list the session’s events.
@@ -590,7 +636,7 @@ The following example starts a session that overrides the model and clears the s
   ```php PHP
   $overrides = BetaManagedAgentsAgentWithOverridesParams::with(
       id: $agent->id,
-      model: ['id' => 'claude-sonnet-5-5'],
+      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_5],
   );
   // Clear the system prompt for this session. Array access is required here:
   // create() strips nulls from raw arrays and ::with() treats null args as omitted.
@@ -612,7 +658,7 @@ The following example starts a session that overrides the model and clears the s
     agent: Anthropic::Beta::BetaManagedAgentsAgentWithOverridesParams.new(
       type: :agent_with_overrides,
       id: agent.id,
-      model: {id: "claude-sonnet-5-5"},
+      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_5},
       system_: nil
     ),
     environment_id: environment.id
@@ -620,6 +666,23 @@ The following example starts a session that overrides the model and clears the s
   # The response's agent is the resolved snapshot with the overrides applied.
   puts "Model: #{override_session.agent.model.id}"
   puts "System: #{override_session.agent.system_.inspect}"
+  ```
+
+  ```rust Rust
+  let model =
+      BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_5);
+  let overrides = BetaManagedAgentsAgentWithOverridesParams::new(&agent.id)
+      .model(model)
+      .system(Nullable::Null); // clear the agent's system prompt for this session
+  let params = SessionCreateParams::builder()
+      .agent(overrides)
+      .environment_id(&environment.id)
+      .build();
+  let override_session = client.beta().sessions().create(params).await?;
+
+  // The response's agent is the resolved snapshot with the overrides applied.
+  println!("Model: {}", override_session.agent.model.id);
+  println!("System: {:?}", override_session.agent.system);
   ```
 </CodeGroup>
 
@@ -766,6 +829,20 @@ The following example starts a session from an agent whose model has no geo pin,
   )
   puts "Inference geo: #{session.agent.model.inference_geo}"
   ```
+
+  ```rust Rust
+  // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .inference_geo("us");
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentWithOverridesParams::new(&agent.id).model(model))
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  if let Some(geo) = &session.agent.model.inference_geo {
+      println!("Inference geo: {geo}");
+  }
+  ```
 </CodeGroup>
 
 <Tip>
@@ -896,6 +973,22 @@ The following example creates a session with a $1.25 USD budget:
   )
   puts "#{session.id} #{session.budget.max_list_cost.amount}" # sesn_01... 125
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("125")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost))
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = &session.budget {
+      println!("{} {}", session.id, budget.max_list_cost.amount); // sesn_01... 125
+  }
+  ```
 </CodeGroup>
 
 See [Session budgets](https://platform.claude.com/docs/en/managed-agents/budgets) for how enforcement works, what counts toward list cost, and how budgets behave in multiagent sessions.
@@ -993,6 +1086,15 @@ If your agent uses MCP tools that require authentication, pass `vault_ids` (java
     environment_id: environment.id,
     vault_ids: [vault.id]
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_vault_id(&vault.id)
+      .build();
+  let vault_session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1119,6 +1221,16 @@ Creating a session without `initial_events` (java, php: `initialEvents`; csharp,
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let message =
+      BetaManagedAgentsEventParams::user_message("List the files in the working directory.");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
   ```
 </CodeGroup>
 

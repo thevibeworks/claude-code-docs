@@ -15,6 +15,46 @@ The Messages API can be used for either single queries or stateless multi-turn c
 
 Learn more about the Messages API in our [user guide](https://platform.claude.com/docs/en/get-started?sdk_languages=ruby)
 
+## Streaming
+
+`beta.messages.stream(**kwargs) -> Anthropic::Helpers::Streaming::MessageStream`
+
+Streams a message through a MessageStream, which accumulates the streamed events and parses tool inputs and structured output.
+
+`stream` takes the same parameters as `create`.
+
+### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+result = anthropic.beta.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+### Example (Amazon Bedrock)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::BedrockMantleClient.new
+
+result = anthropic.beta.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: :"anthropic.claude-opus-5-5"
+)
+
+puts(result)
+```
+
 ## Parameters
 
 - `max_tokens: Integer`
@@ -1134,23 +1174,27 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
             Create a cache control breakpoint at this content block.
 
-          - `content: optional String | Array[BetaTextBlockParam]`
+          - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
             - `String = String`
 
-            - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+            - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-              - `type: :text`
+              - `class BetaTextBlockParam`
 
-              - `text: String`
+              - `class BetaMCPToolResultImageBlockParam`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `cache_control: optional BetaCacheControlEphemeral | nil`
+                - `type: :image`
 
-                Create a cache control breakpoint at this content block.
+                - `source: BetaBase64ImageSource`
 
-              - `citations: optional Array[BetaTextCitationParam] | nil`
+                  The image's media type and base64 data.
+
+                - `transformations: optional BetaImageTransformationsParam | nil`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `is_error: optional bool`
 
@@ -1208,7 +1252,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `type: :tool_addition`
@@ -1252,7 +1296,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `type: :tool_definition`
 
@@ -3330,7 +3374,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -3453,7 +3497,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -4343,49 +4387,11 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `user_profile_id: optional String` (header parameter)
 
@@ -5162,21 +5168,39 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `type: :mcp_tool_result`
 
-      - `content: String | Array[BetaTextBlock]`
+      - `content: String | Array[BetaMCPToolResultContent]`
 
         - `String = String`
 
-        - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+        - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-          - `type: :text`
+          - `class BetaTextBlock`
 
-          - `citations: Array[BetaTextCitation] | nil`
+          - `class BetaMCPToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `type: :image`
 
-          - `text: String`
+            - `source: BetaBase64ImageSource`
+
+              The image's media type and base64 data.
+
+              - `type: :base64`
+
+              - `data: String`
+
+                format: byte
+
+              - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                - `:"image/jpeg"`
+
+                - `:"image/png"`
+
+                - `:"image/gif"`
+
+                - `:"image/webp"`
 
       - `is_error: bool`
 
@@ -5194,17 +5218,18 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `class BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `type: :compaction`
 
       - `content: String | nil`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `encrypted_content: String | nil`
 
@@ -5216,7 +5241,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `tool_changes: optional Array[BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock] | nil`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `class BetaResponseToolAdditionBlock`
 
@@ -7399,7 +7424,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
           - `:frontier_llm`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `:reasoning_extraction`
 
@@ -7590,7 +7615,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `:frontier_llm`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `:reasoning_extraction`
 
@@ -8324,11 +8349,12 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
       - `class BetaFallbackBlock`
 
@@ -8393,7 +8419,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         - `estimated_tokens: Integer | nil`
 
-          Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+          Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
         - `thinking: String`
 
@@ -8451,6 +8477,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `CMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `CompactionBlockAmbiguousError` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -8490,6 +8520,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `InferenceGeoRequiredError` (HTTP status 400, error code `inference_geo_required`)
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+- `BetaMCPServerNameInvalidError` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `MediaDownloadFailedError` (HTTP status 400, error code `media_download_failed`)
 
@@ -8559,6 +8593,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `BetaOrganizationMCPServersDisabledError` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `UserProfileBillingNotAuthorizedError` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -8590,6 +8632,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RampLimitExceededError` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `SchemaCompilationRateLimitExceededError` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `CMEKKeyUnreachableError` (HTTP status 503, error code `cmek_key_unreachable`)
 

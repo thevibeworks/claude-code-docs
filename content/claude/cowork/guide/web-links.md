@@ -18,7 +18,7 @@ In a Cowork task that runs on your computer, Claude can fetch a web page to read
 
 ## Links that Claude fetches without asking
 
-In **Manually approve** mode, Claude fetches these links without asking:
+In **Manual** mode, Claude fetches these links without asking:
 
 * **Links you type or paste**: links in the message box when you send your message, up to 100 in each message.
 * **Links in a scheduled task's prompt**: the links in the task's own instructions. Claude can write or change this prompt for you, so check its links each time it does.
@@ -26,7 +26,7 @@ In **Manually approve** mode, Claude fetches these links without asking:
 * **Links on a page that Claude fetched**: only links to the same site as the address that Claude fetched, and none if that address redirected to another site.
 * **Web search results**: in some tasks, the pages that Claude's own web search found.
 
-In **Skip all approvals** mode, Claude fetches any link without asking. In **Automatically approve** mode, an automatic check reviews each fetch, and it can block the fetch or ask you. If you leave either of these modes during a task, Claude can ask again about links that it could fetch before, including links you typed.
+In **Skip all approvals** mode, Claude fetches any link without asking. In **Auto** mode, an automatic check reviews each fetch, and it can block the fetch or ask you. If you leave either of these modes during a task, Claude can ask again about links that it could fetch before, including links you typed.
 
 ## Links that Claude asks about
 

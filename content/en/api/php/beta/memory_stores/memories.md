@@ -668,7 +668,7 @@ var_dump($betaManagedAgentsDeletedMemory);
 
   - `?string message`
 
-### Beta Managed Agents Content Sha256 Precondition
+### Beta Managed Agents Content SHA256 Precondition
 
 - `class ManagedAgentsContentSha256Precondition`
 

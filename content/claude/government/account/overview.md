@@ -58,4 +58,4 @@ At the bottom of every page in this portal you will find your email address and 
 
 ## Make a diagnostic report
 
-If your help desk asks for a diagnostic report, open Claude Desktop, go to **Help > Troubleshooting > Generate Diagnostic Report**, and click **Export to file**. On Windows and Linux, **Help** is in the application menu (☰). Review [what the report contains](https://claude.com/docs/third-party/claude-desktop/installation.md#troubleshooting) before you share the file.
+If your help desk asks for a diagnostic report, open Claude Desktop, go to **Help > Troubleshooting > Generate Diagnostic Report**, and click **Export to file**. On Windows and Linux, **Help** is in the application menu (☰). Review [what the report contains](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#generate-a-diagnostic-report) before you share the file.

@@ -46,10 +46,12 @@ The approval page is on `auth.claude.com`. It uses whichever Claude account is s
 
 | Screen | What the person does |
 | ----- | ----- |
-| **Select an organization** | Selects the Claude organization to link (appears only if they have a choice) |
-| **How billing works** | Reads that the organization pays for this usage at its own rates and clicks **Continue** |
+| **Select an organization** | Selects the Claude organization to link |
+| **How it works** | Reads that the organization pays for this usage at its own rates and clicks **Continue** |
 | **Set a monthly spend limit** | Enters your app’s spend cap in whole US dollars or clicks **Continue without a limit** and confirms |
 | The last screen | Reviews what your app can do, including the cap, and clicks **Link and authorize** |
+
+The approval page skips the **Select an organization** screen if the person belongs to only one Claude Platform organization. An organization that has only a Claude subscription doesn’t count as one. A person who belongs to several can get the screen even when only one of them can link. It then also lists the organizations that can’t link.
 
 On the **Set a monthly spend limit** screen, the amount field starts empty. **Continue without a limit** saves no new cap. A cap that the customer saved earlier for your app still applies. Without one, their [default cap](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see#spend-caps) applies. Until your app is live, other rules apply: see [Caps while testing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#caps-while-testing).
 
@@ -128,7 +130,7 @@ Your app can’t see some of what the customer sees, so plan what your product t
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Link your Claude organization button" icon="code" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button">
+  <Card title="Link your Claude organization button" icon="code" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons#linked-billing">
     The button’s HTML, CSS, colors, and logo
   </Card>
 

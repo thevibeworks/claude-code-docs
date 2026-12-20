@@ -30,7 +30,7 @@ If your organization has **Chat and Cowork unified** turned on, check the setup 
 | **Accounts** | Ones users sign in to there, or import | Ones users are already signed in to |
 | **Setup** | Nothing to install, but the desktop app needs to be open and online | Deploy or install the extension |
 
-The built-in browser is separate from users' own browsers, so Claude doesn't see their logins unless they choose to import them.
+The built-in browser is separate from users' own browsers. In the built-in browser, Claude doesn't see logins from users' own browsers unless they choose to import them.
 
 With either browser, web tasks consume more usage than regular chats.
 
@@ -99,6 +99,29 @@ Your site allowlist and blocklist apply to both the extension and the built-in b
 > [!TIP]
 >
 > **Best practice:** For organizations handling sensitive data, we recommend a restrictive allowlist.
+
+## Secure sign-in form
+
+In the built-in browser and Claude in Chrome, Claude may ask users to enter their sign-in details in a secure sign-in form, including in scheduled tasks and on single sign-on pages. The form is designed to keep passwords out of the conversation with Claude, but it doesn't remove every risk. It has no setting of its own: if you turn a browser off, Claude can't request the form for that browser. For tasks started on claude.ai or in the Claude app, the form needs Claude Desktop on macOS or Windows.
+
+The secure sign-in form and [sign-in codes](https://claude.com/docs/cowork/built-in-browser.md#sign-in-codes) aren't available in some organizations, including those that have enabled HIPAA, zero data retention, or customer-managed encryption keys.
+
+## Allow or block finding sign-in codes
+
+Users can have Claude find a one-time sign-in code in their connected apps, such as email, and offer it for them to approve. A code that Claude finds stays in the chat and in any compliance logs. This feature [isn't available in some organizations](#secure-sign-in-form).
+
+* **Team plans:** On by default.
+* **Enterprise plans:** Off by default. On January 19, 2027, it turns on by default where it's available, unless an owner has chosen to keep it off.
+
+To choose whether Claude can find sign-in codes, go to [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities) and turn **One-time sign-in codes** on or off. The setting applies to everyone in your organization and also covers [passcodes](https://claude.com/docs/cowork/built-in-browser.md#pins-security-answers-api-keys-and-passcodes). When it's off, users can still type a sign-in code themselves, but Claude can't find a passcode for them to approve. A change can take up to an hour to reach a desktop app that's already running.
+
+On Enterprise plans, to keep the setting off past January 19, 2027, go to [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities) before January 18. Under **One-time sign-in codes**, click **Keep disabled**, even though the setting already shows as off.
+
+## Allow or block CAPTCHA attempts
+
+The **CAPTCHAs and other human checks** setting lets users select **Let Claude try** when a site shows a CAPTCHA, for example in the built-in browser or Claude in Chrome. The setting is off by default on Team and Enterprise plans, and isn't available to organizations that have enabled HIPAA. While it's off, users can still complete a check themselves.
+
+To turn it on, sign in as an Owner or Primary Owner, go to [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities), and turn on the **CAPTCHAs and other human checks** setting. On Enterprise plans, users with custom roles also need the capability of the same name. If a list of roles opens, review the selected ones, then click **Turn on**.
 
 ## Help users choose a browser
 

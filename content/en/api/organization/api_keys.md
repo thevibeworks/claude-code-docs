@@ -25,6 +25,18 @@ List API Keys
 
   Filter by the ID of the User who created the object.
 
+- `"key_types[]": optional array of APIKeyType`
+
+  Filter by type of API key. Admin API keys are listed only if you ask for them.
+
+  - `"legacy_admin"`
+
+  - `"legacy_workspace"`
+
+  - `"service_account"`
+
+  - `"user"`
+
 - `limit: optional number`
 
   Number of items to return per page.
@@ -32,6 +44,11 @@ List API Keys
   Defaults to `20`. Ranges from `1` to `1000`.
 
   default: 20, minimum: 1, maximum: 1000
+
+- `"principal_ids[]": optional array of string`
+
+  Filter by the ID of the user or service account that the API key acts as.
+  An empty value matches the API keys that act as neither.
 
 - `status: optional "active" or "archived" or "expired" or "inactive"`
 
@@ -103,6 +120,24 @@ List API Keys
 
     format: date-time
 
+  - `key_type: APIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -141,13 +176,13 @@ List API Keys
 
   - `scope: APIKeyOrganizationScope or APIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `APIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -208,6 +243,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
         "type": "user"
       },
       "expires_at": "2024-10-30T23:58:27.427722Z",
+      "key_type": "user",
       "name": "Developer Key",
       "partial_key_hint": "sk-ant-api03-R2D...igAA",
       "principal": {
@@ -294,6 +330,24 @@ Retrieve information about a single API key in your organization, looked up by i
 
     format: date-time
 
+  - `key_type: APIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -332,13 +386,13 @@ Retrieve information about a single API key in your organization, looked up by i
 
   - `scope: APIKeyOrganizationScope or APIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `APIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -385,6 +439,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
     "type": "user"
   },
   "expires_at": "2024-10-30T23:58:27.427722Z",
+  "key_type": "user",
   "name": "Developer Key",
   "partial_key_hint": "sk-ant-api03-R2D...igAA",
   "principal": {
@@ -484,6 +539,24 @@ Update API Key
 
     format: date-time
 
+  - `key_type: APIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -522,13 +595,13 @@ Update API Key
 
   - `scope: APIKeyOrganizationScope or APIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `APIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -599,6 +672,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
     "type": "user"
   },
   "expires_at": "2024-10-30T23:58:27.427722Z",
+  "key_type": "user",
   "name": "Developer Key",
   "partial_key_hint": "sk-ant-api03-R2D...igAA",
   "principal": {
@@ -662,6 +736,24 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
     format: date-time
 
+  - `key_type: APIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -700,13 +792,13 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
   - `scope: APIKeyOrganizationScope or APIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `APIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -756,7 +848,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
   - `type: "organization"`
 
-    Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+    Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
     default: organization
 
@@ -773,6 +865,20 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
   - `service_account_id: string`
 
     ID of the Service Account the API key acts as.
+
+### API Key Type
+
+- `APIKeyType = "legacy_admin" or "legacy_workspace" or "service_account" or "user"`
+
+  Type of an API key.
+
+  - `"legacy_admin"`
+
+  - `"legacy_workspace"`
+
+  - `"service_account"`
+
+  - `"user"`
 
 ### API Key User Actor
 

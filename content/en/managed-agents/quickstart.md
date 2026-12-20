@@ -80,27 +80,16 @@ The examples use the Claude API. If you use one of the following cloud platforms
 <Steps continued>
   <Step title="Install the CLI" stepNumber={3}>
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        For Linux environments, download the release binary directly.
-
-        ```bash
-        VERSION=2.19.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -118,7 +107,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
       </Tab>
     </Tabs>
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
   </Step>
 
   <Step title="Sign in" stepNumber={4}>
@@ -155,27 +144,16 @@ The examples use the Claude API. If you use one of the following cloud platforms
 To run the CLI examples, install the CLI:
 
 <Tabs noDeepLinks>
+  <Tab title="curl (macOS, Linux, WSL)">
+    ```bash
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+  </Tab>
+
   <Tab title="Homebrew (macOS)">
     ```bash
     brew install anthropics/tap/ant
     ```
-  </Tab>
-
-  <Tab title="curl (Linux/WSL)">
-    For Linux environments, download the release binary directly.
-
-    ```bash
-    VERSION=2.19.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
   </Tab>
 
   <Tab title="go install">
@@ -193,7 +171,7 @@ To run the CLI examples, install the CLI:
   </Tab>
 </Tabs>
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 ## Install the SDK
 
@@ -214,7 +192,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
         ```
       </Tab>
 
@@ -223,7 +201,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -251,6 +229,13 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
   <Tab title="PHP">
     ```bash
     composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic
+    cargo add tokio --features macros,rt-multi-thread
     ```
   </Tab>
 </Tabs>
@@ -572,6 +557,47 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
       </CodeGroupItem>
 
       <CodeGroupItem>
+        ```rust Rust
+        use anthropic::{
+            Client,
+            types::beta::{
+                agents::{
+                    AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+                    BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+                },
+                environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+                sessions::{
+                    SessionCreateParams,
+                    events::{
+                        BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+                        BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+                    },
+                },
+            },
+        };
+
+        #[tokio::main]
+        async fn main() -> anthropic::Result<()> {
+            let client = Client::from_env()?;
+
+            let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+                .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+                .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+            let params = AgentCreateParams::builder()
+                .name("Coding Assistant")
+                .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+                .system("You are a helpful coding assistant. Write clean, well-documented code.")
+                .add_tool(toolset)
+                .build();
+            let agent = client.beta().agents().create(params).await?;
+
+            println!("Agent ID: {}, version: {}", agent.id, agent.version);
+        ```
+
+        Save the returned `agent.id`. You’ll reference it in every session you create.
+      </CodeGroupItem>
+
+      <CodeGroupItem>
         ```hcl Terraform
         terraform {
           required_providers {
@@ -803,6 +829,19 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
       </CodeGroupItem>
 
       <CodeGroupItem>
+        ```rust Rust
+        let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+        let params = EnvironmentCreateParams::new("quickstart-env")
+            .config(BetaCloudConfigParams::new().networking(networking));
+        let environment = client.beta().environments().create(params).await?;
+
+        println!("Environment ID: {}", environment.id);
+        ```
+
+        Save the returned `environment.id` too.
+      </CodeGroupItem>
+
+      <CodeGroupItem>
         ```hcl Terraform
         resource "anthropic_beta_environment" "quickstart_env" {
           name = "quickstart-env"
@@ -827,15 +866,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     </CodeGroup>
 
     <Tip>
-      This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a 
-
-      [self-hosted sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)
-
-       instead, see 
-
-      [Choosing an agent environment](https://platform.claude.com/docs/en/managed-agents/choosing-an-environment)
-
-      .
+      This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a [self-hosted sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes) instead, see [Choosing an agent environment](https://platform.claude.com/docs/en/managed-agents/choosing-an-environment).
     </Tip>
   </Step>
 
@@ -952,6 +983,17 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
       )
 
       puts "Session ID: #{session.id}"
+      ```
+
+      ```rust Rust
+      let params = SessionCreateParams::builder()
+          .agent(&agent.id)
+          .environment_id(&environment.id)
+          .title("Quickstart session")
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+
+      println!("Session ID: {}", session.id);
       ```
     </CodeGroup>
   </Step>
@@ -1209,6 +1251,39 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
           # ignore other event types
         end
       end
+      ```
+
+      ```rust Rust
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session.id).await?;
+
+      // Send the user message after the stream opens
+      let task = "Create a Python script that generates the first 20 Fibonacci numbers \
+                  and saves them to fibonacci.txt";
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .events([BetaManagedAgentsEventParams::user_message(task)])
+          .build();
+      events.send(params).await?;
+
+      // Process streaming events
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::AgentMessage(event) => {
+                  for block in event.content {
+                      if let Block::Text(block) = block {
+                          print!("{}", block.text);
+                      }
+                  }
+              }
+              Event::AgentToolUse(event) => println!("\n[Using tool: {}]", event.name),
+              Event::SessionStatusIdle(_) => {
+                  println!("\n\nAgent finished.");
+                  break;
+              }
+              _ => {}
+          }
+      }
       ```
     </CodeGroup>
 

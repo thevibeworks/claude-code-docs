@@ -30,6 +30,8 @@ The widget offers three quick-access buttons:
 
 - A microphone button for voice dictation
 
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073)**.
+
 ## Use the widget
 
 ### Start a chat

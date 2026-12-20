@@ -28,28 +28,24 @@ Accounts on our **[zero data retention agreement](https://privacy.claude.com/en/
 
 ### For accounts on prepaid billing
 
+The Claude Console doesn't currently offer an option to join the Development Partner Program. If your organization has already joined, you can leave by following the steps below.
+
 If you are an admin and are authorized by your organization to enter into agreements, follow these instructions.
-
-To opt in to the Development Partner Program:
-
-1. From your Claude Console account, go to the **Data retention** page (platform.claude.com/settings/privacy) and find **Usage data and feedback**.
-
-2. Find **Join our Development Partner Program to help improve Claude**.
-
-3. Click “Join.”
-
-After clicking join, you will be asked to agree to our Service Specific Terms for the Development Partner Program. You can disable participation anytime, but previously shared data will be retained for up to two years.
 
 To opt out of the Development Partner Program:
 
-1. From your Claude Console account, go to the **Data retention** page (platform.claude.com/settings/privacy) and find **Usage data and feedback**.
+1. From your Claude Console account, go to the **[Data privacy](https://platform.claude.com/data-controls/privacy)** page. If a **Data controls** page opens instead, scroll down.
 
 2. Find **Join our Development Partner Program to help improve Claude**.
 
-3. Click “Leave.”
+3. Click "Leave."
 
-**Note**: Accounts on our **[zero data retention agreement](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)** are not eligible for the program and will not see the option to join the Development Partner Program in their settings.
+4. Click "Leave Development Partner Program" to confirm.
+
+You can disable participation anytime, but previously shared data will be retained for up to two years. After you leave, you can't rejoin from the Claude Console.
+
+**Note:** Accounts on our **[zero data retention agreement](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to)** are not eligible for the program.
 
 ### For organizations on invoice billing
 
-Please contact your Anthropic account executive to see if you are eligible for the Development Partner Program. These organizations will not see the option to join the Development Partner Program in their settings.
+Please contact your Anthropic account executive to see if you are eligible for the Development Partner Program.

@@ -75,7 +75,7 @@ For the operations a federated token can and cannot perform, see [Permissions an
 
 All endpoints live under `https://api.anthropic.com/v1/organizations/`. Every request to the federation and service-account endpoints needs the API version header and the bearer token.
 
-In the SDK, these endpoints are `client.organization.service_accounts` (typescript: `client.organization.serviceAccounts`; csharp, go: `client.Organization.ServiceAccounts`; java: `client.organization().serviceAccounts()`; php: `$client->organization->serviceAccounts`), `client.organization.federation.issuers` (csharp, go: `client.Organization.Federation.Issuers`; java: `client.organization().federation().issuers()`; php: `$client->organization->federation->issuers`), and `client.organization.federation.rules` (csharp, go: `client.Organization.Federation.Rules`; java: `client.organization().federation().rules()`; php: `$client->organization->federation->rules`) (`ant organization:service-accounts`, `ant organization:federation:issuers`, and `ant organization:federation:rules` in the CLI). The SDK and the `ant` CLI send the bearer token from `ANTHROPIC_AUTH_TOKEN`. In an automated workload, they perform the federation exchange themselves, as described in [Bootstrap a workload to manage WIF](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#bootstrap-a-workload-to-manage-wif).
+In the SDK, these endpoints are `client.organization.service_accounts` (typescript: `client.organization.serviceAccounts`; csharp, go: `client.Organization.ServiceAccounts`; java: `client.organization().serviceAccounts()`; php: `$client->organization->serviceAccounts`; rust: `client.organization().service_accounts()`), `client.organization.federation.issuers` (csharp, go: `client.Organization.Federation.Issuers`; java, rust: `client.organization().federation().issuers()`; php: `$client->organization->federation->issuers`), and `client.organization.federation.rules` (csharp, go: `client.Organization.Federation.Rules`; java, rust: `client.organization().federation().rules()`; php: `$client->organization->federation->rules`) (`ant organization:service-accounts`, `ant organization:federation:issuers`, and `ant organization:federation:rules` in the CLI). The SDK and the `ant` CLI send the bearer token from `ANTHROPIC_AUTH_TOKEN`. In an automated workload, they perform the federation exchange themselves, as described in [Bootstrap a workload to manage WIF](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#bootstrap-a-workload-to-manage-wif).
 
 <CodeGroup>
   ```bash cURL
@@ -158,6 +158,22 @@ In the SDK, these endpoints are `client.organization.service_accounts` (typescri
   service_accounts.data.each do |service_account|
     puts "#{service_account.id}: #{service_account.name}"
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = Client::from_env()?;
+
+  let params = ServiceAccountListParams::new();
+  let mut service_accounts = client
+      .organization()
+      .service_accounts()
+      .list(params)
+      .auto_pager();
+
+  while let Some(service_account) = service_accounts.try_next().await? {
+      println!("{}: {}", service_account.id, service_account.name);
+  }
   ```
 </CodeGroup>
 
@@ -283,6 +299,32 @@ Create a service account:
   puts "id: #{service_account.id}"
   puts "name: #{service_account.name}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::service_accounts::{
+          ServiceAccountCreateOrganizationRole, ServiceAccountCreateParams,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = ServiceAccountCreateParams::new("inference-worker")
+          .organization_role(ServiceAccountCreateOrganizationRole::Developer);
+      let service_account = client
+          .organization()
+          .service_accounts()
+          .create(params)
+          .await?;
+
+      println!("id: {}", service_account.id);
+      println!("name: {}", service_account.name);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 List service accounts:
@@ -380,6 +422,21 @@ List service accounts:
     puts "#{service_account.id}: #{service_account.name}"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = ServiceAccountListParams::new().limit(20);
+  let mut service_accounts = client
+      .organization()
+      .service_accounts()
+      .list(params)
+      .auto_pager();
+
+  while let Some(service_account) = service_accounts.try_next().await? {
+      println!("{}: {}", service_account.id, service_account.name);
+  }
+  ```
 </CodeGroup>
 
 Archive a service account:
@@ -472,6 +529,21 @@ Archive a service account:
 
   puts "id: #{service_account.id}"
   puts "archived_at: #{service_account.archived_at}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let service_account = client
+      .organization()
+      .service_accounts()
+      .archive("svac_01ABCDEFabcdef0123456789XY")
+      .await?;
+
+  println!("id: {}", service_account.id);
+  if let Some(archived_at) = &service_account.archived_at {
+      println!("archived_at: {archived_at}");
+  }
   ```
 </CodeGroup>
 
@@ -635,6 +707,35 @@ Register an issuer. This example registers GitHub Actions with JWKS discovery:
   puts "name: #{issuer.name}"
   puts "issuer_url: #{issuer.issuer_url}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::federation::issuers::{IssuerCreateParams, Jwks},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = IssuerCreateParams::builder()
+          .name("github-actions")
+          .issuer_url("https://token.actions.githubusercontent.com")
+          .jwks(Jwks::discovery())
+          .build();
+      let issuer = client
+          .organization()
+          .federation()
+          .issuers()
+          .create(params)
+          .await?;
+
+      println!("id: {}", issuer.id);
+      println!("name: {}", issuer.name);
+      println!("issuer_url: {}", issuer.issuer_url);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 List issuers:
@@ -730,6 +831,22 @@ List issuers:
     puts "#{issuer.id}: #{issuer.name}"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = IssuerListParams::new().limit(20);
+  let mut issuers = client
+      .organization()
+      .federation()
+      .issuers()
+      .list(params)
+      .auto_pager();
+
+  while let Some(issuer) = issuers.try_next().await? {
+      println!("{}: {}", issuer.id, issuer.name);
+  }
+  ```
 </CodeGroup>
 
 Archive an issuer:
@@ -823,6 +940,22 @@ Archive an issuer:
 
   puts "id: #{issuer.id}"
   puts "archived_at: #{issuer.archived_at}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let issuer = client
+      .organization()
+      .federation()
+      .issuers()
+      .archive("fdis_01ABCDEFabcdef0123456789XY")
+      .await?;
+
+  println!("id: {}", issuer.id);
+  if let Some(archived_at) = &issuer.archived_at {
+      println!("archived_at: {archived_at}");
+  }
   ```
 </CodeGroup>
 
@@ -1045,6 +1178,33 @@ Create a rule. This example lets GitHub Actions deploys from the main branch act
   puts "id: #{rule.id}"
   puts "name: #{rule.name}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let rule_match = FederationRuleMatch::new()
+      .subject_prefix("repo:my-org/my-repo:ref:refs/heads/main")
+      .claims([("repository_owner", "my-org")]);
+  let target = FederationRuleTarget::service_account("svac_01ABCDEFabcdef0123456789XY");
+  let params = RuleCreateParams::builder()
+      .name("gha-deploy")
+      .issuer_id("fdis_01ABCDEFabcdef0123456789XY")
+      .rule_match(rule_match)
+      .target(target)
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .oauth_scope("workspace:developer")
+      .token_lifetime_seconds(600)
+      .build();
+  let rule = client
+      .organization()
+      .federation()
+      .rules()
+      .create(params)
+      .await?;
+
+  println!("id: {}", rule.id);
+  println!("name: {}", rule.name);
+  ```
 </CodeGroup>
 
 List rules, optionally filtered by issuer:
@@ -1152,6 +1312,22 @@ List rules, optionally filtered by issuer:
     puts "#{rule.id}: #{rule.name}"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = RuleListParams::new().issuer_id("fdis_01ABCDEFabcdef0123456789XY");
+  let mut rules = client
+      .organization()
+      .federation()
+      .rules()
+      .list(params)
+      .auto_pager();
+
+  while let Some(rule) = rules.try_next().await? {
+      println!("{}: {}", rule.id, rule.name);
+  }
+  ```
 </CodeGroup>
 
 Archive a rule:
@@ -1244,6 +1420,22 @@ Archive a rule:
   puts "id: #{rule.id}"
   puts "archived_at: #{rule.archived_at}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let rule = client
+      .organization()
+      .federation()
+      .rules()
+      .archive("fdrl_01ABCDEFabcdef0123456789XY")
+      .await?;
+
+  println!("id: {}", rule.id);
+  if let Some(archived_at) = &rule.archived_at {
+      println!("archived_at: {archived_at}");
+  }
+  ```
 </CodeGroup>
 
 The list endpoint returns a page of rules and the cursor for the next page:
@@ -1272,7 +1464,7 @@ A rule with `oauth_scope: org:admin` must target a service account whose `organi
 
 ## Pagination and archiving
 
-The service-account, federation-issuer, and federation-rule list endpoints accept `limit` (the page size, 1 to 100, default 20) and a `page` cursor taken from the previous response. Pass the response’s `next_page` value as the `page` query parameter on the next request. The SDK fetches further pages on demand when you iterate with `for` (typescript: `for await`; csharp: `Paginate()`; go: `ListAutoPaging()`; java: `autoPager()`; php: `pagingEachItem()`; ruby: `auto_paging_each`), and the `ant` CLI does so by default. The rule-workspaces subresource list returns the full set without pagination. Lists hide archived resources by default. Pass `include_archived=true` to include them.
+The service-account, federation-issuer, and federation-rule list endpoints accept `limit` (the page size, 1 to 100, default 20) and a `page` cursor taken from the previous response. Pass the response’s `next_page` value as the `page` query parameter on the next request. The SDK fetches further pages on demand when you iterate with `for` (typescript: `for await`; csharp: `Paginate()`; go: `ListAutoPaging()`; java: `autoPager()`; php: `pagingEachItem()`; ruby: `auto_paging_each`; rust: `auto_pager()`), and so does the `ant` CLI. The rule-workspaces subresource list returns the full set without pagination. Lists hide archived resources by default. Pass `include_archived=true` to include them.
 
 Archiving is a soft delete. It is idempotent, so archiving an already-archived resource succeeds. Archiving an issuer or a service account returns `400` while a live federation rule references it. Archive the rule first.
 

@@ -407,6 +407,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `CMEKNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `CompactionBlockAmbiguousException` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -515,6 +519,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `OrganizationMediaURLsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -546,6 +554,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RampLimitExceededException` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `SchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `CMEKKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
@@ -1039,6 +1051,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `ToolReferenceUnresolvedException` (HTTP status 400, error code `tool_reference_unresolved`)
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+- `OrganizationMediaURLsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `RequestBodyTooLargeAfterDecodingException` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
@@ -1762,7 +1778,7 @@ var_dump($messageTokensCount);
 
   - `"browser" toolsetName`
 
-### Browser Javascript Exec Config
+### Browser JavaScript Exec Config
 
 - `class BrowserJavascriptExecConfig`
 
@@ -1774,7 +1790,7 @@ var_dump($messageTokensCount);
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Browser Javascript Exec Input
+### Browser JavaScript Exec Input
 
 - `class BrowserJavascriptExecInput`
 
@@ -1786,7 +1802,7 @@ var_dump($messageTokensCount);
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Browser Javascript Exec Tool Use Block
+### Browser JavaScript Exec Tool Use Block
 
 - `class BrowserJavascriptExecToolUseBlock`
 
@@ -7658,6 +7674,12 @@ var_dump($messageTokensCount);
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `class SchemaCompilationRateLimitExceededErrorDetails`
+
+  - `"schema_compilation_rate_limit_exceeded" errorCode`
+
 ### Search Result Block Param
 
 - `class SearchResultBlockParam`
@@ -8550,7 +8572,7 @@ var_dump($messageTokensCount);
 
     For a toolset member tool_result, the toolset family of the paired tool_use.
 
-### Tool Search Tool Bm25 20251119
+### Tool Search Tool BM25 20251119
 
 - `class ToolSearchToolBm25_20251119`
 
@@ -11483,6 +11505,20 @@ HTTP status 404, error code `thread_not_found`
 
     - `"thread_not_found" errorCode`
 
+### SchemaCompilationRateLimitExceededException
+
+HTTP status 429, error code `schema_compilation_rate_limit_exceeded`
+
+- `class SchemaCompilationRateLimitExceededException extends RateLimitException`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `getErrorCode(): "schema_compilation_rate_limit_exceeded"`
+
+  - `getDetails(): SchemaCompilationRateLimitExceededErrorDetails`
+
+    - `"schema_compilation_rate_limit_exceeded" errorCode`
+
 ### CompactionUnavailableException
 
 HTTP status 529, error code `compaction_unavailable`
@@ -12173,7 +12209,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `string messageBatchID`
+
+    ID of the Message Batch.
+
   - `string id`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -12213,6 +12255,7 @@ var_dump($deletedMessageBatch);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```

@@ -7,20 +7,6 @@ url: https://platform.claude.com/docs/en/api/typescript/beta
 
 ## Errors
 
-### BetaCMEKNotApprovedError
-
-HTTP status 400, error code `cmek_not_approved`
-
-- `class BetaCMEKNotApprovedError extends BadRequestError`
-
-  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
-
-  - `errorCode: "cmek_not_approved"`
-
-  - `details: BetaCMEKNotApprovedErrorDetails`
-
-    - `error_code: "cmek_not_approved"`
-
 ### BetaCMEKNotRuledOutError
 
 HTTP status 400, error code `cmek_not_ruled_out`
@@ -91,6 +77,20 @@ HTTP status 400, error code `gcp_project_not_verified`
 
     - `error_code: "gcp_project_not_verified"`
 
+### BetaMCPServerNameInvalidError
+
+HTTP status 400, error code `mcp_server_name_invalid`
+
+- `class BetaMCPServerNameInvalidError extends BadRequestError`
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+  - `errorCode: "mcp_server_name_invalid"`
+
+  - `details: BetaMCPServerNameInvalidErrorDetails`
+
+    - `error_code: "mcp_server_name_invalid"`
+
 ### BetaOrganizationNotEnrolledInBetaError
 
 HTTP status 400, error code `organization_not_enrolled_in_beta`
@@ -147,20 +147,6 @@ HTTP status 400, error code `storage_not_approved`
 
     - `error_code: "storage_not_approved"`
 
-### BetaUnsupportedCharsetError
-
-HTTP status 400, error code `unsupported_charset`
-
-- `class BetaUnsupportedCharsetError extends BadRequestError`
-
-  The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
-
-  - `errorCode: "unsupported_charset"`
-
-  - `details: BetaUnsupportedCharsetErrorDetails`
-
-    - `error_code: "unsupported_charset"`
-
 ### BetaIPNotInAllowedRangeError
 
 HTTP status 403, error code `ip_not_in_allowed_range`
@@ -174,6 +160,20 @@ HTTP status 403, error code `ip_not_in_allowed_range`
   - `details: BetaIPNotInAllowedRangeErrorDetails`
 
     - `error_code: "ip_not_in_allowed_range"`
+
+### BetaOrganizationMCPServersDisabledError
+
+HTTP status 403, error code `organization_mcp_servers_disabled`
+
+- `class BetaOrganizationMCPServersDisabledError extends PermissionDeniedError`
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+  - `errorCode: "organization_mcp_servers_disabled"`
+
+  - `details: BetaOrganizationMCPServersDisabledErrorDetails`
+
+    - `error_code: "organization_mcp_servers_disabled"`
 
 ### BetaRemoteSessionsNotEnabledError
 
@@ -430,82 +430,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 ```ts
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers?sdk_languages=typescript) for how to send them and where to find the name a feature needs. */
-type AnthropicBeta =
-  | (string & {})
-  | "computer-use-2024-10-22"
-  | "computer-use-2025-01-24"
-  | "output-128k-2025-02-19"
-  | "mcp-client-2025-04-04"
-  | "mcp-client-2025-11-20"
-  | "dev-full-thinking-2025-05-14"
-  | "interleaved-thinking-2025-05-14"
-  | "code-execution-2025-05-22"
-  | "context-1m-2025-08-07"
-  | "context-management-2025-06-27"
-  | "model-context-window-exceeded-2025-08-26"
-  | "fast-mode-2026-02-01"
-  | "output-300k-2026-03-24"
-  | "user-profiles-2026-03-24"
-  | "user-profiles-2026-08-18"
-  | "user-profiles-2026-09-04"
-  | "advisor-tool-2026-03-01"
-  | "managed-agents-2026-04-01"
-  | "dreaming-2026-04-21"
-  | "thinking-token-count-2026-05-13"
-  | "server-side-fallback-2026-06-01"
-  | "server-side-fallback-2026-07-01"
-  | "fallback-credit-2026-06-01"
-  | "fallback-credit-2026-07-01"
-  | "agent-memory-2026-07-22"
-  | "mid-conversation-tool-changes-2026-07-01"
-  | "compact-2026-01-12"
-  | "computer-use-2025-11-24"
-  | "mcp-tunnels-2026-06-22"
-  | "structured-outputs-2025-11-13"
-  | "task-budgets-2026-03-13"
-  | "thinking-display-updates-2026-08-18"
-  | "mid-conversation-output-config-2026-07-01"
-  | "thinking-binding-controls-2026-08-01"
-  | "mid-conversation-system-clear-at-2026-08-21"
-  | "compact-2026-09-04"
-  | "inline-tools-2026-09-15"
-  | "mcp-client-2026-09-15"
-  | "ce-plugins-2026-09-01"
-  | "spend-limit-reads-2026-09-26"
-  | "telemetry-destinations-2026-08-11"
-  | "webhooks-2026-10-07"
-  | "admin-user-sign-out-2026-10-08"
-  | "message-threads-2026-08-12"
-  | "analytics-usage-cost-2026-08-24"
-  | "experimental-claude-tag-2026-10-21"
-  | "admin-ip-allowlist-2026-10-22"
-  | "ce-claude-code-managed-settings-2026-10-06"
-  | "ce-connectors-2026-09-16"
-  | "ce-project-tags-2026-10-09"
-  | "efs-2026-10-01"
-  | "google-managed-data-controls-2026-09-01"
-  | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "message-batches-2024-09-24"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "prompt-caching-2024-07-31"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "pdfs-2024-09-25"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "token-counting-2024-11-01"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "token-efficient-tools-2025-02-19"
-  /** @deprecated Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14 */
-  | "files-api-2025-04-14"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "extended-cache-ttl-2025-04-11"
-  /** @deprecated Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02 */
-  | "skills-2025-10-02"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "cache-diagnosis-2026-04-07"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "ce-user-management-2026-07-13";
+type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "user-profiles-billing-2026-10-01";
 
 interface BetaModelCapabilities {
   /** Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model. */
@@ -963,7 +888,7 @@ interface MessageCreateParams {
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null;
   /** MCP servers to be utilized in this request */
-  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   /** An object describing metadata about the request. */
   metadata?: BetaMetadata;
   /** Configuration options for the model's output, such as the output format. */
@@ -1167,6 +1092,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `CMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `CompactionBlockAmbiguousError` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -1206,6 +1135,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `InferenceGeoRequiredError` (HTTP status 400, error code `inference_geo_required`)
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+- `BetaMCPServerNameInvalidError` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `MediaDownloadFailedError` (HTTP status 400, error code `media_download_failed`)
 
@@ -1275,6 +1208,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `BetaOrganizationMCPServersDisabledError` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `UserProfileBillingNotAuthorizedError` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -1306,6 +1247,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RampLimitExceededError` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `SchemaCompilationRateLimitExceededError` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `CMEKKeyUnreachableError` (HTTP status 503, error code `cmek_key_unreachable`)
 
@@ -1492,7 +1437,7 @@ type BetaToolUnion =
   | BetaAdvisorTool20260301 // beta header: advisor-tool-2026-03-01
   | BetaToolSearchToolBm25_20251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaWaitTool20261101;
 
 interface BetaJSONOutputFormat {
@@ -1523,12 +1468,12 @@ type BetaContentBlock =
   | BetaBashCodeExecutionToolResultBlock
   | BetaTextEditorCodeExecutionToolResultBlock
   | BetaToolSearchToolResultBlock
-  | BetaMCPToolUseBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-  | BetaMCPToolResultBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolUseBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+  | BetaMCPToolResultBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaContainerUploadBlock
   | BetaCompactionBlock // beta header: compact-2026-01-12 or compact-2026-09-04
   | BetaFallbackBlock // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-  | BetaMCPToolListingBlock; // beta header: mcp-client-2026-09-15
+  | BetaMCPToolListingBlock; // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
 
 interface BetaContextManagementResponse {
   /**
@@ -1549,7 +1494,7 @@ interface BetaRefusalStopDetails {
    * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
    * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
    * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
-   * - `"frontier_llm"`: The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
    * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
    * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
    * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
@@ -1629,11 +1574,11 @@ interface BetaRawContentBlockStartEvent {
   type: "content_block_start";
   /**
    * - `BetaAdvisorToolResultBlock`: beta header: advisor-tool-2026-03-01
-   * - `BetaMCPToolUseBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-   * - `BetaMCPToolResultBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaMCPToolUseBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+   * - `BetaMCPToolResultBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    * - `BetaCompactionBlock`: beta header: compact-2026-01-12 or compact-2026-09-04
    * - `BetaFallbackBlock`: beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-   * - `BetaMCPToolListingBlock`: beta header: mcp-client-2026-09-15
+   * - `BetaMCPToolListingBlock`: beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
    */
   content_block: BetaTextBlock | BetaThinkingBlock | BetaRedactedThinkingBlock | BetaToolUseBlock | BetaServerToolUseBlock | BetaWebSearchToolResultBlock | BetaWebFetchToolResultBlock | BetaAdvisorToolResultBlock | BetaCodeExecutionToolResultBlock | BetaBashCodeExecutionToolResultBlock | BetaTextEditorCodeExecutionToolResultBlock | BetaToolSearchToolResultBlock | BetaMCPToolUseBlock | BetaMCPToolResultBlock | BetaContainerUploadBlock | BetaCompactionBlock | BetaFallbackBlock | BetaMCPToolListingBlock;
   index: number;
@@ -1697,13 +1642,13 @@ type BetaContentBlockParam =
   | BetaBashCodeExecutionToolResultBlockParam
   | BetaTextEditorCodeExecutionToolResultBlockParam
   | BetaToolSearchToolResultBlockParam
-  | BetaMCPToolUseBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-  | BetaRequestMCPToolResultBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolUseBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+  | BetaRequestMCPToolResultBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaContainerUploadBlockParam
   | BetaCompactionBlockParam // beta header: compact-2026-01-12 or compact-2026-09-04
   | BetaRequestToolAdditionBlock // beta header: mid-conversation-tool-changes-2026-07-01 or inline-tools-2026-09-15
   | BetaRequestToolRemovalBlock // beta header: mid-conversation-tool-changes-2026-07-01 or inline-tools-2026-09-15
-  | BetaMCPToolListingBlockParam // beta header: mcp-client-2026-09-15
+  | BetaMCPToolListingBlockParam // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaFallbackBlockParam; // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
 
 interface BetaImageBlockParam {
@@ -1859,7 +1804,7 @@ interface BetaRequestMCPToolResultBlockParam {
   tool_use_id: string; // pattern: ^[a-zA-Z0-9_-]+$
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null;
-  content?: string | Array<BetaTextBlockParam>;
+  content?: string | Array<BetaMCPToolResultContentParam>;
   is_error?: boolean;
 }
 
@@ -1886,12 +1831,12 @@ interface BetaCompactionBlockParam {
   tool_changes?: Array<BetaRequestToolAdditionBlock | BetaRequestToolRemovalBlock> | null; // beta header: inline-tools-2026-09-15
 }
 
-/** Mid-conversation directive to make a tool available. `tool` is a reference to a tool (or MCP toolset) declared in the request's `tools`. Under the `inline-tools-2026-09-15` beta it may instead be a reference to a tool defined earlier in `messages`, or a `tool_definition` object that carries an inline tool definition in `definition` (the same object a `tools` entry holds). An `mcp_toolset` definition also requires the `mcp-client-2026-09-15` beta. The tool is offered to the model from this point in the conversation onward. */
+/** Mid-conversation directive to make a tool available. `tool` is a reference to a tool (or MCP toolset) declared in the request's `tools`. Under the `inline-tools-2026-09-15` beta it may instead be a reference to a tool defined earlier in `messages`, or a `tool_definition` object that carries an inline tool definition in `definition` (the same object a `tools` entry holds). An `mcp_toolset` definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is offered to the model from this point in the conversation onward. */
 interface BetaRequestToolAdditionBlock {
   type: "tool_addition";
   /**
-   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    * - `BetaToolChangeToolDefinitionParam`: beta header: inline-tools-2026-09-15
    */
   tool: BetaToolChangeToolReference | BetaToolChangeMCPToolReference | BetaToolChangeMCPToolsetReference | BetaToolChangeToolDefinitionParam;
@@ -1903,8 +1848,8 @@ interface BetaRequestToolAdditionBlock {
 interface BetaRequestToolRemovalBlock {
   type: "tool_removal";
   /**
-   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    */
   tool: BetaToolChangeToolReference | BetaToolChangeMCPToolReference | BetaToolChangeMCPToolsetReference;
   /** Create a cache control breakpoint at this content block. */
@@ -2141,6 +2086,19 @@ interface BetaToolSearchToolSearchResultBlockParam {
   tool_references: Array<BetaToolReferenceBlockParam>;
 }
 
+type BetaMCPToolResultContentParam =
+  | BetaTextBlockParam
+  | BetaMCPToolResultImageBlockParam; // beta header: mcp-client-2026-11-21
+
+/** An image from an MCP tool's result, sent back from an earlier response. */
+interface BetaMCPToolResultImageBlockParam {
+  type: "image";
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  /** Configures the transformations the server applies to this image before the model observes it. */
+  transformations?: BetaImageTransformationsParam | null;
+}
+
 /** Reference to a single tool, by the name the model uses to call it: a tool declared in `tools` or defined by an earlier `tool_addition` block. Does not accept the composed `{server}_{name}` form the server assigns to MCP-resolved tools; use `mcp_tool_reference` or `mcp_toolset_reference` for those. */
 interface BetaToolChangeToolReference {
   type: "tool_reference";
@@ -2160,7 +2118,7 @@ interface BetaToolChangeMCPToolsetReference {
   server_name: string;
 }
 
-/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta. */
+/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta. */
 interface BetaToolChangeToolDefinitionParam {
   type: "tool_definition";
   definition: BetaToolUnion;
@@ -2599,7 +2557,7 @@ interface BetaMCPToolUseBlock {
 
 interface BetaMCPToolResultBlock {
   type: "mcp_tool_result";
-  content: string | Array<BetaTextBlock>;
+  content: string | Array<BetaMCPToolResultContent>;
   is_error: boolean; // default: false
   tool_use_id: string; // pattern: ^[a-zA-Z0-9_-]+$
 }
@@ -2610,16 +2568,16 @@ interface BetaContainerUploadBlock {
   file_id: string;
 }
 
-/** A compaction block returned when autocompact is triggered. When content is None, it indicates the compaction failed to produce a valid summary (e.g., malformed output from the model). Clients may round-trip compaction blocks with null content; the server treats them as no-ops. */
+/** A summary that stands in for the messages it summarizes. A block that carries a `signature` (the compact-2026-09-04 beta) never has null content. A block without a `signature` has null content when no summary was produced. A block with null content can be sent back as returned, and the server ignores it. */
 interface BetaCompactionBlock {
   type: "compaction";
-  /** Summary of compacted content, or null if compaction failed */
+  /** The summary text, or null when no summary was produced. Never null on a block that carries a `signature`. */
   content: string | null;
   /** Opaque metadata from prior compaction, to be round-tripped verbatim */
   encrypted_content: string | null; // beta header: task-budgets-2026-03-13
   /** Signature over the summary, to be sent back with the block verbatim */
   signature?: string | null; // beta header: compact-2026-09-04
-  /** The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged. */
+  /** Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent. */
   tool_changes?: Array<BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock> | null; // beta header: inline-tools-2026-09-15
 }
 
@@ -2795,6 +2753,17 @@ interface BetaToolReferenceBlock {
   tool_name: string; // minLength: 1, maxLength: 256, pattern: ^[a-zA-Z0-9_-]{1,256}$
 }
 
+type BetaMCPToolResultContent =
+  | BetaTextBlock
+  | BetaMCPToolResultImageBlock; // beta header: mcp-client-2026-11-21
+
+/** An image that an MCP tool returned. A `text` block takes the place of an image that is left out. */
+interface BetaMCPToolResultImageBlock {
+  type: "image";
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+}
+
 /** An entry of a `compaction` block's `tool_changes`: a tool the compacted range made available, as a reference to a `tools` entry or MCP toolset, or as the tool definition in effect at the end of the range, by value. Send it back unchanged. */
 interface BetaResponseToolAdditionBlock {
   type: "tool_addition";
@@ -2862,7 +2831,7 @@ type BetaResponseToolUnion =
   | BetaAdvisorTool20260301 // beta header: advisor-tool-2026-03-01
   | BetaToolSearchToolBm25_20251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaWaitTool20261101;
 
 /** A custom tool definition, as sent. */
@@ -2901,7 +2870,7 @@ interface BetaFallbackRefusalTrigger {
    * The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
    * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
    * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
-   * - `"frontier_llm"`: The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
    * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
    * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
    * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
@@ -3225,7 +3194,7 @@ interface BetaCitationsDelta {
 
 interface BetaThinkingDelta {
   type: "thinking_delta";
-  /** Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative. */
+  /** Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative. */
   estimated_tokens: number | null; // beta header: thinking-token-count-2026-05-13
   /** The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive `thinking_delta` events to assemble the block's full `thinking` value. */
   thinking: string;
@@ -3729,7 +3698,7 @@ interface BetaMCPToolset {
   /** Default configuration applied to all tools from this server */
   default_config?: BetaMCPToolDefaultConfig;
   /** The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response. */
-  tools?: Array<BetaMCPToolParam> | null; // beta header: mcp-client-2026-09-15
+  tools?: Array<BetaMCPToolParam> | null; // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
 }
 
 /** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
@@ -4367,7 +4336,7 @@ interface MessageCountTokensParams {
   /** Context management configuration. This allows you to control how Claude manages context across multiple requests, such as whether to clear function results or not. */
   context_management?: BetaContextManagementConfig | null; // beta header: context-management-2025-06-27 or compact-2026-01-12
   /** MCP servers to be utilized in this request */
-  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
@@ -4446,7 +4415,7 @@ interface MessageCountTokensParams {
    * - `BetaToolTextEditor20241022`: beta header: computer-use-2024-10-22
    * - `BetaToolComputerUse20251124`: beta header: computer-use-2025-11-24
    * - `BetaAdvisorTool20260301`: beta header: advisor-tool-2026-03-01
-   * - `BetaMCPToolset`: beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaMCPToolset`: beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    */
   tools?: Array<BetaTool | BetaToolBash20241022 | BetaToolBash20250124 | BetaCodeExecutionTool20250522 | BetaCodeExecutionTool20250825 | BetaCodeExecutionTool20260120 | BetaCodeExecutionTool20260521 | BetaBrowserToolset20260801 | BetaToolComputerUse20241022 | BetaMemoryTool20250818 | BetaToolComputerUse20250124 | BetaToolTextEditor20241022 | BetaToolComputerUse20251124 | BetaComputerToolset20260801 | BetaToolTextEditor20250124 | BetaToolTextEditor20250429 | BetaToolTextEditor20250728 | BetaWebSearchTool20250305 | BetaWebFetchTool20250910 | BetaWebSearchTool20260209 | BetaWebFetchTool20260209 | BetaWebFetchTool20260309 | BetaWebSearchTool20260318 | BetaWebFetchTool20260318 | BetaAdvisorTool20260301 | BetaToolSearchToolBm25_20251119 | BetaToolSearchToolRegex20251119 | BetaMCPToolset | BetaWaitTool20261101>;
   /** Optional header to specify the beta version(s) you want to use. */
@@ -4514,6 +4483,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
 
+- `BetaMCPServerNameInvalidError` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `MediaProcessingFailedError` (HTTP status 400, error code `media_processing_failed`)
 
   The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
@@ -4545,6 +4518,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `ToolReferenceUnresolvedError` (HTTP status 400, error code `tool_reference_unresolved`)
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+- `BetaOrganizationMCPServersDisabledError` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `RequestBodyTooLargeAfterDecodingError` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
@@ -4796,7 +4777,7 @@ interface MessageCreateParamsNonStreaming {
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null;
   /** MCP servers to be utilized in this request */
-  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   /** An object describing metadata about the request. */
   metadata?: BetaMetadata;
   /** Configuration options for the model's output, such as the output format. */
@@ -5148,6 +5129,7 @@ console.log(betaDeletedMessageBatch.id);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -5173,6 +5155,11 @@ interface BetaDeletedMessageBatch {
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
   type: "message_batch_deleted";
   /** ID of the Message Batch. */
+  message_batch_id: string;
+  /**
+   * ID of the Message Batch.
+   * @deprecated Use `message_batch_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -5607,7 +5594,7 @@ interface BetaManagedAgentsCustomToolParams {
   /** Description of what the tool does, shown to the agent to help it decide when to use the tool. */
   description: string; // minLength: 1
   /** JSON Schema defining the expected input parameters for the tool. */
-  input_schema: BetaManagedAgentsCustomToolInputSchema;
+  input_schema: BetaManagedAgentsCustomToolInputSchema | Record<string, unknown>;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
   name: string; // minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
   /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
@@ -6063,6 +6050,7 @@ interface BetaManagedAgentsMCPToolsetDefaultConfigParams {
   permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
 }
 
+/** JSON Schema for custom tool input parameters. */
 interface BetaManagedAgentsCustomToolInputSchema {
   type: "object";
   properties?: Record<string, unknown> | null;
@@ -7364,6 +7352,7 @@ console.log(betaEnvironmentDeleteResponse.id);
 ```json
 {
   "id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
 ```
@@ -7389,6 +7378,11 @@ interface BetaEnvironmentDeleteResponse {
   /** The type of response */
   type: "environment_deleted";
   /** Environment identifier */
+  environment_id: string;
+  /**
+   * Environment identifier
+   * @deprecated Use `environment_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -9694,7 +9688,7 @@ interface BetaManagedAgentsAgentCustomToolUseEvent {
   /** Timestamp when this tool use was processed. */
   processed_at: string; // format: date-time
   /** The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event. */
-  evaluated_permission?: BetaManagedAgentsAgentEvaluatedPermission; // beta header: managed-agents-2026-04-01
+  evaluated_permission?: BetaManagedAgentsAgentEvaluatedPermission;
   /** Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny. */
   evaluation?: BetaManagedAgentsAgentToolEvaluation; // beta header: managed-agents-2026-04-01
   /** When set, this event was cross-posted from a subagent's thread to surface its custom tool use on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.custom_tool_result` by `custom_tool_use_id`, so clients do not send it back. */
@@ -11153,6 +11147,7 @@ console.log(betaManagedAgentsDeleteSessionResource.id);
 ```json
 {
   "id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
 ```
@@ -11177,6 +11172,9 @@ interface ResourceDeleteParams {
 /** Confirmation of resource deletion. */
 interface BetaManagedAgentsDeleteSessionResource {
   type: "session_resource_deleted";
+  /** ID of the deleted session resource. */
+  session_resource_id: string;
+  /** @deprecated Use `session_resource_id` instead; `id` always has the same value. */
   id: string;
 }
 ```
@@ -13320,7 +13318,8 @@ console.log(betaManagedAgentsDeletedVault.id);
 ```json
 {
   "id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-  "type": "vault_deleted"
+  "type": "vault_deleted",
+  "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
 ```
 
@@ -13345,6 +13344,11 @@ interface VaultDeleteParams {
 interface BetaManagedAgentsDeletedVault {
   type: "vault_deleted";
   /** The unique ID of the deleted vault (`vlt_...`). */
+  vault_id: string;
+  /**
+   * The unique ID of the deleted vault (`vlt_...`).
+   * @deprecated Use `vault_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -13951,7 +13955,8 @@ console.log(betaManagedAgentsDeletedCredential.id);
 ```json
 {
   "id": "vcrd_011CZkZEMt8gZan2iYPQfSkw",
-  "type": "vault_credential_deleted"
+  "type": "vault_credential_deleted",
+  "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
 ```
 
@@ -13978,6 +13983,11 @@ interface CredentialDeleteParams {
 interface BetaManagedAgentsDeletedCredential {
   type: "vault_credential_deleted";
   /** The unique ID of the deleted credential (`vcrd_...`). */
+  vault_credential_id: string;
+  /**
+   * The unique ID of the deleted credential (`vcrd_...`).
+   * @deprecated Use `vault_credential_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -15712,6 +15722,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `StorageQuotaExceededError` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `CMEKContextUnavailableError` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -15896,6 +15910,7 @@ console.log(betaDeletedSkill.id);
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```
@@ -15920,7 +15935,12 @@ interface SkillDeleteParams {
 interface BetaDeletedSkill {
   /** Deleted object type. For Skills, this is always `"skill_deleted"`. */
   type: "skill_deleted";
-  /** Unique identifier for the skill. The format and length of IDs may change over time. */
+  /** ID of the deleted Skill. */
+  skill_id: string;
+  /**
+   * Unique identifier for the skill. The format and length of IDs may change over time.
+   * @deprecated Use `skill_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -16028,6 +16048,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `OrganizationOnHoldError` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+- `StorageQuotaExceededError` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
 
 - `CMEKContextUnavailableError` (HTTP status 503, error code `cmek_context_unavailable`)
 
@@ -16231,6 +16255,7 @@ console.log(betaDeletedSkillVersion.id);
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```
@@ -16257,7 +16282,12 @@ interface VersionDeleteParams {
 interface BetaDeletedSkillVersion {
   /** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
   type: "skill_version_deleted";
-  /** Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references. */
+  /** ID of the deleted Skill Version. */
+  skill_version_id: string;
+  /**
+   * Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+   * @deprecated Use `skill_version_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -16340,421 +16370,676 @@ type BetaWebhookEventData = BetaWebhookSessionCreatedEventData | BetaWebhookSess
 
 interface BetaWebhookSessionCreatedEventData {
   type: "session.created";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionPendingEventData {
   type: "session.pending";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionRunningEventData {
   type: "session.running";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionIdledEventData {
   type: "session.idled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionRequiresActionEventData {
   type: "session.requires_action";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionArchivedEventData {
   type: "session.archived";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionDeletedEventData {
   type: "session.deleted";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusRescheduledEventData {
   type: "session.status_rescheduled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusRunStartedEventData {
   type: "session.status_run_started";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusIdledEventData {
   type: "session.status_idled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusTerminatedEventData {
   type: "session.status_terminated";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionThreadCreatedEventData {
   type: "session.thread_created";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   /** ID of the session thread this event refers to. */
   session_thread_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionThreadIdledEventData {
   type: "session.thread_idled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   /** ID of the session thread this event refers to. */
   session_thread_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionThreadTerminatedEventData {
   type: "session.thread_terminated";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   /** ID of the session thread this event refers to. */
   session_thread_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionOutcomeEvaluationEndedEventData {
   type: "session.outcome_evaluation_ended";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCreatedEventData {
   type: "vault.created";
-  /** ID of the vault that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault that triggered the event. */
+  vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultArchivedEventData {
   type: "vault.archived";
-  /** ID of the vault that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault that triggered the event. */
+  vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultDeletedEventData {
   type: "vault.deleted";
-  /** ID of the vault that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault that triggered the event. */
+  vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialCreatedEventData {
   type: "vault_credential.created";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialArchivedEventData {
   type: "vault_credential.archived";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialDeletedEventData {
   type: "vault_credential.deleted";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialRefreshFailedEventData {
   type: "vault_credential.refresh_failed";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionUpdatedEventData {
   type: "session.updated";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentCreatedEventData {
   type: "agent.created";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentArchivedEventData {
   type: "agent.archived";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentDeletedEventData {
   type: "agent.deleted";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentPausedEventData {
   type: "deployment.paused";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentRunFailedEventData {
   type: "deployment_run.failed";
   /** ID of the deployment run that triggered the event. */
-  id: string;
+  deployment_run_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentCreatedEventData {
   type: "deployment.created";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentUpdatedEventData {
   type: "deployment.updated";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentUnpausedEventData {
   type: "deployment.unpaused";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentUpdatedEventData {
   type: "agent.updated";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentArchivedEventData {
   type: "deployment.archived";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentRunStartedEventData {
   type: "deployment_run.started";
   /** ID of the deployment run that triggered the event. */
-  id: string;
+  deployment_run_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentDeletedEventData {
   type: "deployment.deleted";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentRunSucceededEventData {
   type: "deployment_run.succeeded";
   /** ID of the deployment run that triggered the event. */
-  id: string;
+  deployment_run_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentCreatedEventData {
   type: "environment.created";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentUpdatedEventData {
   type: "environment.updated";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentArchivedEventData {
   type: "environment.archived";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentDeletedEventData {
   type: "environment.deleted";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookMemoryStoreCreatedEventData {
   type: "memory_store.created";
   /** ID of the memory store that triggered the event. */
-  id: string;
+  memory_store_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookMemoryStoreArchivedEventData {
   type: "memory_store.archived";
   /** ID of the memory store that triggered the event. */
-  id: string;
+  memory_store_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookMemoryStoreDeletedEventData {
   type: "memory_store.deleted";
   /** ID of the memory store that triggered the event. */
-  id: string;
+  memory_store_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionBudgetReachedEventData {
   type: "session.budget_reached";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookUserProfileEnforcementActionOpenedEventData {
   type: "user_profile.enforcement_action_opened";
-  /** ID of the user profile the enforcement action is on. */
-  id: string;
   /** ID (`enac_...`) of the enforcement action that was opened or resolved. */
   enforcement_action_id: string;
   organization_id: string;
+  /** ID of the user profile the enforcement action is on. */
+  user_profile_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookUserProfileEnforcementActionResolvedEventData {
   type: "user_profile.enforcement_action_resolved";
-  /** ID of the user profile the enforcement action is on. */
-  id: string;
   /** ID (`enac_...`) of the enforcement action that was opened or resolved. */
   enforcement_action_id: string;
   organization_id: string;
+  /** ID of the user profile the enforcement action is on. */
+  user_profile_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookUserProfileProgramStatusUpdatedEventData {
   type: "user_profile.program_status_updated";
-  /** ID of the user profile that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the user profile that triggered the event. */
+  user_profile_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalKeyFailedEventData {
   type: "external_key.failed";
   /** ID (`ekey_...`) of the external key that stopped working or works again. */
-  id: string;
+  external_key_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalKeyRecoveredEventData {
   type: "external_key.recovered";
   /** ID (`ekey_...`) of the external key that stopped working or works again. */
-  id: string;
+  external_key_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalStorageFailedEventData {
   type: "external_storage.failed";
   /** ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again. */
-  id: string;
+  external_storage_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalStorageRecoveredEventData {
   type: "external_storage.recovered";
   /** ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again. */
-  id: string;
+  external_storage_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 ```
 
@@ -17379,7 +17664,8 @@ console.log(betaDeletedUserProfile.id);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "type": "user_profile_deleted"
+  "type": "user_profile_deleted",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```
 
@@ -17404,6 +17690,11 @@ interface BetaDeletedUserProfile {
   /** Object type. Always `user_profile_deleted`. */
   type: "user_profile_deleted";
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
+  user_profile_id: string;
+  /**
+   * Identifier of the deleted user profile, prefixed `uprof_`.
+   * @deprecated Use `user_profile_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -19768,13 +20059,15 @@ interface BetaComplianceReviewNoticeKind {
 - Signature: `client.beta.compliance.review.items.retrieve(itemID: string, params?: ItemRetrieveParams, options?: RequestOptions): BetaComplianceReviewItem`
 - Endpoint: `GET /v1/compliance/review/items/{item_id}`
 
-Read one message that Anthropic flagged for your organization to review, with its request and response.
+Get a message that Anthropic flagged for your organization to review, including its request and response. If the message was recorded with a user profile, send the profile's ID in the `anthropic-user-profile-id` header.
 
-A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace.
+In a Claude Console organization, use an OAuth token with the `flagged_messages:read` scope. Its user or service account must have the Admin role.
 
-If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`.
+For a Compliance Access Key, use the `read:compliance_review_items` scope. If the key belongs to a parent organization or to an organization under one, you can use `read:compliance_user_data` or `read:org_audit` instead.
 
-The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`.
+You'll get the same 404 whether the message doesn't exist, isn't flagged or can't be read with your credential. You may also get a 404 if a flagged message is outside your credential's organization or belongs to your end customer's user profile or Workspace.
+
+If your encryption key or storage bucket refuses the read, you'll get a 400 with `error.details.error_code` set to `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed`.
 
 #### Example request
 
@@ -20088,6 +20381,7 @@ for await (const betaAPIKey of client.beta.organization.apiKeys.list()) {
         "type": "user"
       },
       "expires_at": "2024-10-30T23:58:27.427722Z",
+      "key_type": "user",
       "name": "Developer Key",
       "partial_key_hint": "sk-ant-api03-R2D...igAA",
       "principal": {
@@ -20118,8 +20412,12 @@ interface APIKeyListParams {
   before_id?: string; // query parameter
   /** Filter by the ID of the User who created the object. */
   created_by_user_id?: string | null; // query parameter
+  /** Filter by type of API key. Admin API keys are listed only if you ask for them. */
+  key_types?: Array<BetaAPIKeyType>; // query parameter
   /** Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`. */
   limit?: number; // query parameter, minimum: 1, maximum: 1000
+  /** Filter by the ID of the user or service account that the API key acts as. An empty value matches the API keys that act as neither. */
+  principal_ids?: Array<string>; // query parameter
   /** Filter by API key status. */
   status?: "active" | "archived" | "expired" | "inactive" | null; // query parameter
   /** Filter by Workspace ID. */
@@ -20141,13 +20439,23 @@ interface BetaAPIKey {
   created_by: BetaAPIKeyCreatedBy | null;
   /** RFC 3339 datetime string indicating when the API Key expires, or `null` if it never expires. */
   expires_at: string | null; // format: date-time
+  /**
+   * Type of the API key.
+   *
+   * - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+   * - `"legacy_workspace"`: has a Workspace and no `principal`.
+   * - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+   *
+   * No type will ever need more data, because `principal` and `scope` hold it.
+   */
+  key_type: BetaAPIKeyType;
   /** Name of the API key. */
   name: string;
   /** Partially redacted hint for the API key. */
   partial_key_hint: string | null;
   /** The principal the API key acts as (a User or a Service Account), or `null` if the API key is not bound to a principal. */
   principal: BetaAPIKeyUserActor | BetaAPIKeyServiceAccountActor | null;
-  /** Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace. */
+  /** Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace. */
   scope: BetaAPIKeyOrganizationScope | BetaAPIKeyWorkspaceScope;
   /** Status of the API key. */
   status: "active" | "archived" | "expired" | "inactive";
@@ -20157,6 +20465,8 @@ interface BetaAPIKey {
 #### Types
 
 ```ts
+type BetaAPIKeyType = "legacy_admin" | "legacy_workspace" | "service_account" | "user";
+
 interface BetaAPIKeyCreatedBy {
   /** Type of the actor that created the object. */
   type: "service_account" | "user";
@@ -20179,7 +20489,7 @@ interface BetaAPIKeyServiceAccountActor {
 }
 
 interface BetaAPIKeyOrganizationScope {
-  /** Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope. */
+  /** Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope. */
   type: "organization";
 }
 
@@ -20223,6 +20533,7 @@ console.log(betaAPIKey.id);
     "type": "user"
   },
   "expires_at": "2024-10-30T23:58:27.427722Z",
+  "key_type": "user",
   "name": "Developer Key",
   "partial_key_hint": "sk-ant-api03-R2D...igAA",
   "principal": {
@@ -20275,6 +20586,7 @@ console.log(betaAPIKey.id);
     "type": "user"
   },
   "expires_at": "2024-10-30T23:58:27.427722Z",
+  "key_type": "user",
   "name": "Developer Key",
   "partial_key_hint": "sk-ant-api03-R2D...igAA",
   "principal": {
@@ -20705,6 +21017,7 @@ console.log(externalKey.id);
 ```json
 {
   "id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
+  "external_key_id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
   "type": "external_key_deleted"
 }
 ```
@@ -20722,6 +21035,11 @@ externalKeyID: string; // path parameter, maxLength: 2048
 interface ExternalKeyDeleteResponse {
   type: "external_key_deleted";
   /** ID of the deleted External Key. */
+  external_key_id: string;
+  /**
+   * ID of the deleted External Key.
+   * @deprecated Use `external_key_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -22366,6 +22684,7 @@ console.log(invite.id);
 ```json
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
+  "invite_id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "type": "invite_deleted"
 }
 ```
@@ -22384,6 +22703,11 @@ interface InviteDeleteResponse {
   /** Deleted object type. For Invites, this is always `"invite_deleted"`. */
   type: "invite_deleted";
   /** ID of the Invite. */
+  invite_id: string;
+  /**
+   * ID of the Invite.
+   * @deprecated Use `invite_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -23041,7 +23365,7 @@ const betaExternalStorage = await client.beta.organization.externalStorage.creat
   provider_config: {
     account_id: "111122223333",
     bucket_name: "acme-safety-retention",
-    region: "us-east-2",
+    region: "us-east-1",
     type: "aws"
   }
 });
@@ -23059,7 +23383,7 @@ console.log(betaExternalStorage.id);
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -23260,7 +23584,7 @@ for await (const betaExternalStorage of client.beta.organization.externalStorage
       "provider_config": {
         "account_id": "111122223333",
         "bucket_name": "acme-safety-retention",
-        "region": "us-east-2",
+        "region": "us-east-1",
         "type": "aws"
       },
       "setup_template_version": "2",
@@ -23325,7 +23649,7 @@ console.log(betaExternalStorage.id);
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -23393,7 +23717,7 @@ console.log(betaExternalStorage.id);
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -23465,6 +23789,7 @@ console.log(betaDeletedExternalStorage.id);
 ```json
 {
   "id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
+  "external_storage_id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
   "type": "external_storage_deleted"
 }
 ```
@@ -23487,6 +23812,11 @@ interface ExternalStorageDeleteParams {
 interface BetaDeletedExternalStorage {
   type: "external_storage_deleted";
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
+  external_storage_id: string;
+  /**
+   * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+   * @deprecated Use `external_storage_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -23547,7 +23877,7 @@ console.log(betaExternalStorage.id);
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -23964,7 +24294,7 @@ interface DataControlUpdateParams {
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
-- `BetaCMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
+- `CMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
 
   Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
@@ -24254,7 +24584,8 @@ console.log(user.id);
 ```json
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "type": "user_deleted"
+  "type": "user_deleted",
+  "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
 }
 ```
 
@@ -24272,6 +24603,11 @@ interface UserRemoveResponse {
   /** Deleted object type. For Users, this is always `"user_deleted"`. */
   type: "user_deleted";
   /** ID of the User. */
+  user_id: string;
+  /**
+   * ID of the User.
+   * @deprecated Use `user_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -24519,7 +24855,7 @@ interface BetaDataResidency {
 interface BetaInferenceDataPrivacy {
   /** The Workspace's human review setting. Human review is off only while this is `disabled` and Anthropic's approval stands. */
   human_review?: BetaAnthropicHumanReview;
-  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. A recent change may not have taken effect yet. */
+  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet. */
   safeguards_storage?: BetaStorageMember;
   /** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. A recent change may not have taken effect yet. */
   transcripts_storage?: BetaStorageMember;
@@ -24531,7 +24867,7 @@ interface BetaAnthropicHumanReview {
   type: "disabled" | "enabled";
 }
 
-type BetaStorageMember = BetaInternalStorage | BetaExternalStorageMember;
+type BetaStorageMember = BetaInternalStorage | BetaExternalStorageMember | BetaNoStorage;
 
 /** No External Storage for this purpose. */
 interface BetaInternalStorage {
@@ -24543,6 +24879,11 @@ interface BetaExternalStorageMember {
   type: "external";
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
   external_storage_id: string;
+}
+
+/** The organization's zero data retention applies. For `safeguards_storage` only. */
+interface BetaNoStorage {
+  type: "none";
 }
 ```
 
@@ -24615,7 +24956,7 @@ interface WorkspaceCreateParams {
   display_color?: string | null; // maxLength: 7, pattern: ^#[0-9A-Fa-f]{6}$
   /** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same. */
   external_key_id?: string | null;
-  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. When omitted, `safeguards_storage` and `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token. */
+  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token. */
   inference_data_privacy?: BetaInferenceDataPrivacyCreateParam | null; // beta header: efs-2026-10-01
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags?: Record<string, string> | null;
@@ -24692,7 +25033,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaTranscriptsStorageRequiredError` (HTTP status 400, error code `transcripts_storage_required`)
 
-  In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
+  The request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and for this Workspace it can receive them only in that storage.
 
 - `UserProfileNotFoundError` (HTTP status 400, error code `user_profile_not_found`)
 
@@ -24733,7 +25074,7 @@ interface BetaDataResidencyCreateConfig {
 interface BetaInferenceDataPrivacyCreateParam {
   /** Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. When omitted, `enabled`. Cannot be null. */
   human_review?: BetaAnthropicHumanReviewParam;
-  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. When omitted, `internal`. Cannot be null. */
+  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to `internal`. For these organizations, `none` turns retention off and detaches this field's External Storage, while changing to `external` turns retention on. If an existing Workspace can't change to `external`, create a new one with that storage. When omitted, `internal`, or `none` with zero data retention. Cannot be null. */
   safeguards_storage?: BetaStorageMemberParam;
   /** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. When omitted, `internal`. Cannot be null. */
   transcripts_storage?: BetaStorageMemberParam;
@@ -24743,7 +25084,7 @@ interface BetaAnthropicHumanReviewParam {
   type: "disabled" | "enabled";
 }
 
-type BetaStorageMemberParam = BetaInternalStorageParam | BetaExternalStorageMemberParam;
+type BetaStorageMemberParam = BetaInternalStorageParam | BetaExternalStorageMemberParam | BetaNoStorageParam;
 
 /** No External Storage for this purpose. */
 interface BetaInternalStorageParam {
@@ -24755,6 +25096,11 @@ interface BetaExternalStorageMemberParam {
   type: "external";
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
   external_storage_id: string;
+}
+
+/** The organization's zero data retention applies. For `safeguards_storage` only. */
+interface BetaNoStorageParam {
+  type: "none";
 }
 ```
 
@@ -24979,7 +25325,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaTranscriptsStorageRequiredError` (HTTP status 400, error code `transcripts_storage_required`)
 
-  In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
+  The request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and for this Workspace it can receive them only in that storage.
 
 - `UserProfileClearedError` (HTTP status 400, error code `user_profile_cleared`)
 
@@ -25030,7 +25376,7 @@ interface BetaDataResidencyUpdateConfig {
 interface BetaInferenceDataPrivacyUpdateParam {
   /** Whether Anthropic's human review applies to the Workspace from now on. `disabled` needs Anthropic's approval. When omitted, unchanged. Cannot be null. */
   human_review?: BetaAnthropicHumanReviewParam;
-  /** Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes effect. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. When omitted, unchanged. Cannot be null. */
+  /** Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes effect. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to `internal`. For these organizations, `none` turns retention off and detaches this field's External Storage, while changing to `external` turns retention on. If an existing Workspace can't change to `external`, create a new one with that storage. When omitted, unchanged. Cannot be null. */
   safeguards_storage?: BetaStorageMemberParam;
   /** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go once the change takes effect. `external` sends them to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no more copies are made. When omitted, unchanged. Cannot be null. */
   transcripts_storage?: BetaStorageMemberParam;
@@ -26780,6 +27126,7 @@ for await (const betaAnalyticsUserActivity of client.beta.organization.analytics
         "shared_conversations_viewed_count": 0,
         "thinking_message_count": 0
       },
+      "claude_apps_tagged_request_count": 0,
       "claude_code_metrics": {
         "core_metrics": {
           "artifacts_created_count": 0,
@@ -26810,6 +27157,8 @@ for await (const betaAnalyticsUserActivity of client.beta.organization.analytics
           }
         }
       },
+      "connector_file_download_count": 0,
+      "connector_file_upload_count": 0,
       "cowork_metrics": {
         "action_count": 0,
         "artifacts_created_count": 0,
@@ -26951,7 +27300,7 @@ interface UserListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -26963,8 +27312,14 @@ interface UserListParams {
 interface BetaAnalyticsUserActivity {
   /** Claude.ai activity metrics for a single user on a given day. */
   chat_metrics: BetaAnalyticsChatMetrics;
+  /** Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can't be read. */
+  claude_apps_tagged_request_count: number | null;
   /** Claude Code activity metrics for a single user on a given day. */
   claude_code_metrics: BetaAnalyticsClaudeCodeMetrics;
+  /** Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. */
+  connector_file_download_count: number | null;
+  /** Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. */
+  connector_file_upload_count: number | null;
   /** Cowork activity metrics for a single user on a given day. */
   cowork_metrics: BetaAnalyticsCoworkMetrics;
   /** Claude Design activity metrics for a single user on a given day. */
@@ -27004,19 +27359,19 @@ interface BetaAnalyticsChatMetrics {
   connectors_used_count: number;
   /** Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_artifacts_created_count: number;
-  /** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct conversations the user participated in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations the user participated in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_files_uploaded_count: number | null;
   /** Number of distinct projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Number of distinct projects used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct projects used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
-  /** Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct shared artifacts the user viewed. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_shared_artifacts_viewed_count: number | null;
-  /** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of messages sent */
   message_count: number;
@@ -27042,13 +27397,13 @@ interface BetaAnalyticsCoworkMetrics {
   connectors_used_count: number;
   /** Number of Dispatch (background agent) turns completed */
   dispatch_turn_count: number;
-  /** Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct connectors used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_plugins_used_count: number | null;
-  /** Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of successful Edit tool calls in Cowork sessions. Null while the file-edit metrics are not enabled for this organization. */
   edit_tool_count: number | null;
@@ -27062,7 +27417,7 @@ interface BetaAnalyticsCoworkMetrics {
   notebook_edit_tool_count: number | null;
   /** Total number of plugin invocations in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. */
   plugins_used_count: number | null;
-  /** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   sessions_with_file_edits_count: number | null;
   /** Total number of skill invocations in Cowork sessions */
   skills_used_count: number;
@@ -27073,9 +27428,9 @@ interface BetaAnalyticsCoworkMetrics {
 interface BetaAnalyticsDesignMetrics {
   /** Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Design projects the user worked in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
-  /** Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Design sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
   /** Number of messages sent in Claude Design sessions */
   message_count: number;
@@ -27095,7 +27450,7 @@ interface BetaAnalyticsOfficeMetrics {
 interface BetaAnalyticsScienceMetrics {
   /** Number of delegations (handoffs to a specialized agent) in Claude Science sessions */
   delegation_count: number;
-  /** Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Science sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
   /** Number of messages sent in Claude Science sessions */
   message_count: number;
@@ -27169,11 +27524,11 @@ interface BetaAnalyticsLinesOfCode {
 interface BetaAnalyticsOfficeProductMetrics {
   /** Number of MCP connector invocations */
   connectors_used_count: number;
-  /** Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct MCP connectors used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of messages sent */
   message_count: number;
@@ -27186,19 +27541,19 @@ interface BetaAnalyticsChatCoworkUnifiedChatMetrics {
   connectors_used_count: number;
   /** Same measure as `chat_metrics.distinct_artifacts_created_count`, for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_artifacts_created_count: number;
-  /** Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_files_uploaded_count: number | null;
   /** Same measure as `chat_metrics.distinct_projects_created_count`, for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
   /** Always null: shared-artifact views are not currently measured. */
   distinct_shared_artifacts_viewed_count: number | null;
-  /** Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of chat messages sent while members had Chat and Cowork unified turned on. A chat can start counting as a Cowork session, for example when Claude runs code or edits a file in it. Later messages in that chat can then count in `sessions.message_count` instead of here. So don't compare this count directly with `chat_metrics.message_count`. */
   message_count: number;
@@ -27217,13 +27572,13 @@ interface BetaAnalyticsChatCoworkUnifiedSessionsMetrics {
   connectors_used_count: number;
   /** Same measure as `cowork_metrics.dispatch_turn_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   dispatch_turn_count: number;
-  /** Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_plugins_used_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Same measure as `cowork_metrics.edit_tool_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   edit_tool_count: number | null;
@@ -27237,7 +27592,7 @@ interface BetaAnalyticsChatCoworkUnifiedSessionsMetrics {
   notebook_edit_tool_count: number | null;
   /** Same measure as `cowork_metrics.plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   plugins_used_count: number | null;
-  /** Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   sessions_with_file_edits_count: number | null;
   /** Same measure as `cowork_metrics.skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   skills_used_count: number;
@@ -27322,7 +27677,7 @@ interface ProjectListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27338,7 +27693,7 @@ interface BetaAnalyticsProjectActivity {
   created_by: BetaAnalyticsUser | null;
   /** Number of distinct conversations in the project. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
   /** Number of messages sent in the project on the requested day */
   message_count: number;
@@ -27444,7 +27799,7 @@ interface ProjectListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27464,7 +27819,7 @@ interface BetaAnalyticsSessionProjectActivity {
   currency: string | null;
   /** Number of sessions (the project chat or a thread) that made at least one request to Claude. A failed or cancelled request counts only if its list price is above zero. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero. */
+  /** Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero. */
   distinct_user_count: number;
   /** Estimated overage spend attributed to this project, as a decimal string in the minor unit of `currency` (cents for USD): an allocation of each member's daily post-discount, pre-credit metered overage spend on each product these sessions billed under, across that member's projects, in proportion to the list price of the requests their sessions made in each. Usage outside a project is not represented. An estimate, not a billing number. Null when spend reporting is not enabled for this organization or spend data is temporarily unavailable. Date-range rollup mode returns the window's sum. */
   estimated_overage_spend: string | null;
@@ -27612,7 +27967,7 @@ interface ConnectorListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27632,7 +27987,7 @@ interface BetaAnalyticsConnectorActivity {
   connector_name: string;
   /** Cowork activity metrics for a single connector on a given day. */
   cowork_metrics: BetaAnalyticsConnectorCoworkMetrics;
-  /** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
   /** Number of distinct users whose use of this connector on the requested day ran on their own individual credential, connected through their own consent flow. Companion bucket to `managed_auth_distinct_user_count`, which carries the measurement, attribution, and null rules. Users whose requests used no stored credential count in neither bucket. */
   individual_auth_distinct_user_count: number | null;
@@ -27665,17 +28020,17 @@ interface BetaAnalyticsConnectorActivity {
 type BetaAnalyticsConnectorGroupBy = "product" | "rbac_group_id" | "user_id";
 
 interface BetaAnalyticsConnectorChatMetrics {
-  /** Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorClaudeCodeMetrics {
-  /** Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorCoworkMetrics {
-  /** Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 
@@ -27698,17 +28053,17 @@ interface BetaAnalyticsConnectorChatCoworkUnifiedMetrics {
 }
 
 interface BetaAnalyticsConnectorOfficeProductMetrics {
-  /** Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics {
-  /** Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics {
-  /** Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 ```
@@ -27760,7 +28115,7 @@ const client = new Anthropic({
 
 // Automatically fetches more pages as needed.
 for await (const betaAnalyticsPluginActivity of client.beta.organization.analytics.plugins.list()) {
-  console.log(betaAnalyticsPluginActivity.plugin_id);
+  console.log(betaAnalyticsPluginActivity.organization_plugin_id);
 }
 ```
 
@@ -27779,8 +28134,10 @@ for await (const betaAnalyticsPluginActivity of client.beta.organization.analyti
       "distinct_user_count": 0,
       "install_count": 0,
       "invocation_count": 0,
+      "organization_plugin_id": "organization_plugin_id",
       "plugin_id": "plugin_id",
       "plugin_name": "plugin_name",
+      "qualified_plugin_name": "qualified_plugin_name",
       "chat_cowork_unified_metrics": {
         "distinct_session_plugin_used_count": 0
       },
@@ -27814,7 +28171,7 @@ interface PluginListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27828,16 +28185,20 @@ interface BetaAnalyticsPluginActivity {
   claude_code_metrics: BetaAnalyticsPluginClaudeCodeMetrics;
   /** Cowork activity metrics for a single plugin on a given day. */
   cowork_metrics: BetaAnalyticsPluginCoworkMetrics;
-  /** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
-  /** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   install_count: number | null;
   /** Number of plugin invocations on the requested day */
   invocation_count: number;
-  /** Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id. */
+  /** ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead. */
+  organization_plugin_id: string | null;
+  /** Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead. */
   plugin_id: string | null;
   /** Name of the plugin */
   plugin_name: string;
+  /** Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known. */
+  qualified_plugin_name: string | null;
   /** Plugin use recorded while members had Chat and Cowork unified (Cowork's features inside claude.ai chat) turned on. A count is null in date-range mode where it cannot be computed. Omitted from the response where Chat and Cowork unified is not available. */
   chat_cowork_unified_metrics?: BetaAnalyticsPluginChatCoworkUnifiedMetrics | null;
   /** Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost & Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`. */
@@ -27980,7 +28341,7 @@ interface SkillListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -28000,7 +28361,7 @@ interface BetaAnalyticsSkillActivity {
   cowork_metrics: BetaAnalyticsSkillCoworkMetrics;
   /** Currency for this row's monetary fields (`estimated_overage_spend` and `attributed_list_price`), as an uppercase ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null. */
   currency: string | null;
-  /** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. */
+  /** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. */
   distinct_user_count: number;
   /** Distinct accounts that enabled this skill on the requested day (claude.ai only — the skill analog of plugin `install_count`). The count is org-wide: null when enable reporting is not enabled for this organization, or when the request scopes to `user_id` / `rbac_group_id` / `product` via `group_by[]` or `filter[]` (an org-wide count would be misleading on per-cut rows). A distinct count, not an event count: summing across days double-counts members who enable the skill on more than one day, so it is also null in date-range rollup mode (`starting_date`/`ending_date`). */
   enable_count: number | null;
@@ -28010,7 +28371,7 @@ interface BetaAnalyticsSkillActivity {
   invocation_count: number | null;
   /** Office Agent activity metrics for a single skill on a given day, broken out by Office product. */
   office_metrics: BetaAnalyticsSkillOfficeMetrics;
-  /** ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier. */
+  /** ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins. */
   plugin_id: string | null;
   /** Skill share status (claude.ai only): one of `private`, `organization`, or `public`. Null for skills used only in Claude Code or Office (no per-skill share-status concept) and when share-status reporting is not yet available for the organization. Filterable via `filter[]=share_status:{value}`. */
   share_status: "organization" | "private" | "public" | null;
@@ -28037,17 +28398,17 @@ interface BetaAnalyticsSkillActivity {
 type BetaAnalyticsSkillGroupBy = "product" | "rbac_group_id" | "user_id";
 
 interface BetaAnalyticsSkillChatMetrics {
-  /** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillClaudeCodeMetrics {
-  /** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillCoworkMetrics {
-  /** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 
@@ -28070,17 +28431,17 @@ interface BetaAnalyticsSkillChatCoworkUnifiedMetrics {
 }
 
 interface BetaAnalyticsSkillOfficeProductMetrics {
-  /** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillChatCoworkUnifiedChatMetrics {
-  /** Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillChatCoworkUnifiedSessionsMetrics {
-  /** Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 ```
@@ -28246,6 +28607,7 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -28260,6 +28622,11 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
@@ -28290,7 +28657,7 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
 
 ```ts
 interface UsageListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values. */
   actor_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28300,6 +28667,8 @@ interface UsageListParams {
   agent_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. */
   api_key_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
+  /** Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values. */
+  claude_project_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values. */
   claude_tag_categories?: Array<BetaAnalyticsClaudeTagCategory> | null; // query parameter, maxItems: 100
   /** Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values. */
@@ -28308,14 +28677,14 @@ interface UsageListParams {
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
   /** Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. */
   deployment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
-  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. */
   environment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual. */
   exclude_deleted_users?: boolean; // query parameter
-  /** Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. */
-  group_by?: Array<BetaAnalyticsUsageGroupBy> | null; // query parameter, maxItems: 100
+  /** Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. `tags.claude_apps[<key>]` tags work the same way, and the two kinds share the limit of 5. A `tags.claude_apps[<key>]` tag shows the chat or session's value for usage with no `claude_project_id`, and otherwise the Project's value. If the Project has no value for the key, it's null. A value set on a chat or session while it's in that Project may or may not count. With `time_bucket_width` "1h" or "1m", `group_by[]` takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For those date-range limits, one `tags.claude_apps[<key>]` key counts as grouping by Project. Beside `claude_project_id`, it needs daily buckets or none. Beside a Project tag or another `tags.claude_apps[<key>]` key, it counts as another dimension for those limits, though not toward the 5 dimensions. For a parent organization's API key, or where the organization can't use these tags, a request that groups by one gets a 400. */
+  group_by?: Array<BetaAnalyticsUsageGroupBy | (string & {})> | null; // query parameter, maxItems: 100
   /** Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values. */
   inference_geos?: Array<BetaAnalyticsInferenceGeoFilter> | null; // query parameter, maxItems: 100
   /** Number of rows per page (1-1000, default 20). `cost_type`/`token_type` fan-out rows (cost endpoint only) do not count toward this limit, so `data` can exceed it. */
@@ -28342,7 +28711,9 @@ interface UsageListParams {
   slack_channel_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values. */
   speeds?: Array<BetaAnalyticsSpeed> | null; // query parameter, maxItems: 100
-  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
+  /** Filters by tag value. `tags[claude_project][cost_code][]=CC4410` matches the tags of the claude.ai Project the usage ran in. `tags[claude_apps][cost_code][]=CC4410` matches the value that `tags.claude_apps[cost_code]` shows in `group_by[]`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use these tags, a request with this filter gets a 400. */
+  tags?: Tags; // query parameter
+  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   time_bucket_width?: BetaAnalyticsTimeBucketWidth | null; // query parameter
   /** Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. */
   user_profile_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28377,7 +28748,7 @@ type BetaAnalyticsClaudeTagCategory = "dm" | "engaged" | "monitoring" | "proacti
 
 type BetaAnalyticsContextWindow = "0-200k" | "200k-1M";
 
-type BetaAnalyticsUsageGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "user_profile_id" | "workspace_id";
+type BetaAnalyticsUsageGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_project_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "user_profile_id" | "workspace_id";
 
 type BetaAnalyticsInferenceGeoFilter = "global" | "not_available" | "us";
 
@@ -28385,11 +28756,16 @@ type BetaAnalyticsUsageCostSortOrder = "asc" | "desc";
 
 type BetaAnalyticsUsageOrderBy = "output_tokens" | "requests" | "time" | "total_tokens" | "uncached_input_tokens";
 
-type BetaAnalyticsUsageCostProductFilter = "chat" | "chat_cowork_unified" | "claude_code" | "claude_console" | "claude_design" | "claude_in_chrome" | "claude_tag" | "cowork" | "managed_agents_api" | "message_batches_api" | "messages_api" | "office_agent";
+type BetaAnalyticsUsageCostProductFilter = "chat" | "chat_cowork_unified" | "claude_code" | "claude_console" | "claude_design" | "claude_in_chrome" | "claude_meetings" | "claude_tag" | "cowork" | "managed_agents_api" | "message_batches_api" | "messages_api" | "office_agent" | "science";
 
 type BetaAnalyticsServiceTier = "batch" | "flex" | "flex_discount" | "priority" | "priority_on_demand" | "standard";
 
 type BetaAnalyticsSpeed = "fast" | "standard";
+
+interface Tags {
+  claude_apps?: Record<string, Array<string>>;
+  claude_project?: Record<string, Array<string>>;
+}
 
 type BetaAnalyticsTimeBucketWidth = "1d" | "1h" | "1m";
 
@@ -28402,6 +28778,8 @@ interface BetaAnalyticsUsageGroup {
   agent_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key. */
   api_key_id: string | null; // beta header: analytics-usage-cost-2026-08-24
+  /** claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way. */
+  claude_project_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time. */
   claude_tag_category: BetaAnalyticsClaudeTagCategory | null;
   /** Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude in Slack) usage is attributed to, not a claude.ai user ID. Populated only when `claude_tag_user_id` is in `group_by[]`; null for usage that is not Claude Tag and for Claude Tag usage that is not attributed to a single user (for example `monitoring`, and `proactive` usage Claude initiated), so per-user rows can sum to less than the Claude Tag total. Cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. */
@@ -28414,11 +28792,11 @@ interface BetaAnalyticsUsageGroup {
   environment_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaAnalyticsUsageCostInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** UUID of the child organization the usage belongs to, on a parent organization's report across its children. Null unless `organization_id` is in `group_by[]`. */
   organization_id: string | null; // beta header: analytics-usage-cost-2026-08-24
-  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, and `chat_cowork_unified`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
+  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
   /** RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling the activity resources use for this key, so the same team has one id across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups contributes their full usage to each of those groups' rows, so the named-group rows overlap and their sum can exceed the org total. A null value is the single unassigned row: users in no group on that (UTC) day. For the true org total, run the same query without `group_by[]`. */
   rbac_group_id: string | null;
@@ -28430,6 +28808,8 @@ interface BetaAnalyticsUsageGroup {
   slack_channel_id: string | null;
   /** Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`. */
   speed: BetaAnalyticsSpeed | null;
+  /** The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Keys match ignoring case, so a row's key can differ in case from the key you sent. Under `claude_apps`, a value that isn't one of the key's values shows as `anthropic:unknown:<id>`, where `<id>` is the value's ID, or as `anthropic:unknown` if it has no ID. You can filter on these labels. Null unless a tag is in `group_by[]`. */
+  tags: Record<string, Record<string, string | null>> | null; // beta header: analytics-usage-cost-2026-08-24
   /** User profile the usage was attributed to, as a tagged `uprof_` ID. Populated only when `user_profile_id` is in `group_by[]`; null for usage that named no profile. */
   user_profile_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Workspace the usage occurred in, as a tagged workspace ID, including a Claude Platform organization's default workspace. Populated only when `workspace_id` is in `group_by[]`; null for usage in a Claude Enterprise organization's default workspace, which is its only workspace. */
@@ -28589,6 +28969,7 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -28604,6 +28985,11 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
@@ -28621,7 +29007,7 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
 
 ```ts
 interface CostListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values. */
   actor_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28631,6 +29017,8 @@ interface CostListParams {
   agent_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. */
   api_key_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
+  /** Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values. */
+  claude_project_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values. */
   claude_tag_categories?: Array<BetaAnalyticsClaudeTagCategory> | null; // query parameter, maxItems: 100
   /** Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values. */
@@ -28639,14 +29027,14 @@ interface CostListParams {
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
   /** Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. */
   deployment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
-  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. */
   environment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual. */
   exclude_deleted_users?: boolean; // query parameter
-  /** Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range. */
-  group_by?: Array<BetaAnalyticsCostGroupBy> | null; // query parameter, maxItems: 100
+  /** Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. `tags.claude_apps[<key>]` tags work the same way, and the two kinds share the limit of 5. A `tags.claude_apps[<key>]` tag shows the chat or session's value for usage with no `claude_project_id`, and otherwise the Project's value. If the Project has no value for the key, it's null. A value set on a chat or session while it's in that Project may or may not count. With `time_bucket_width` "1h" or "1m", `group_by[]` takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For those date-range limits, one `tags.claude_apps[<key>]` key counts as grouping by Project. Beside `claude_project_id`, it needs daily buckets or none. Beside a Project tag or another `tags.claude_apps[<key>]` key, it counts as another dimension for those limits, though not toward the 5 dimensions. For a parent organization's API key, or where the organization can't use these tags, a request that groups by one gets a 400. */
+  group_by?: Array<BetaAnalyticsCostGroupBy | (string & {})> | null; // query parameter, maxItems: 100
   /** Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values. */
   inference_geos?: Array<BetaAnalyticsInferenceGeoFilter> | null; // query parameter, maxItems: 100
   /** Number of rows per page (1-1000, default 20). `cost_type`/`token_type` fan-out rows (cost endpoint only) do not count toward this limit, so `data` can exceed it. */
@@ -28673,7 +29061,9 @@ interface CostListParams {
   slack_channel_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values. */
   speeds?: Array<BetaAnalyticsSpeed> | null; // query parameter, maxItems: 100
-  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
+  /** Filters by tag value. `tags[claude_project][cost_code][]=CC4410` matches the tags of the claude.ai Project the usage ran in. `tags[claude_apps][cost_code][]=CC4410` matches the value that `tags.claude_apps[cost_code]` shows in `group_by[]`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use these tags, a request with this filter gets a 400. */
+  tags?: Tags; // query parameter
+  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   time_bucket_width?: BetaAnalyticsTimeBucketWidth | null; // query parameter
   /** Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. */
   user_profile_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28702,9 +29092,14 @@ interface BetaAnalyticsCostItem {
 #### Types
 
 ```ts
-type BetaAnalyticsCostGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "cost_type" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "token_type" | "user_profile_id" | "workspace_id";
+type BetaAnalyticsCostGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_project_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "cost_type" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "token_type" | "user_profile_id" | "workspace_id";
 
 type BetaAnalyticsCostOrderBy = "amount" | "list_amount" | "time";
+
+interface Tags {
+  claude_apps?: Record<string, Array<string>>;
+  claude_project?: Record<string, Array<string>>;
+}
 
 interface BetaAnalyticsCostMetrics {
   /** Amount (post-discount, pre-credit) in fractional cents (minor units). */
@@ -28726,6 +29121,8 @@ interface BetaAnalyticsCostGroup {
   agent_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key. */
   api_key_id: string | null; // beta header: analytics-usage-cost-2026-08-24
+  /** claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way. */
+  claude_project_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time. */
   claude_tag_category: BetaAnalyticsClaudeTagCategory | null;
   /** Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude in Slack) usage is attributed to, not a claude.ai user ID. Populated only when `claude_tag_user_id` is in `group_by[]`; null for usage that is not Claude Tag and for Claude Tag usage that is not attributed to a single user (for example `monitoring`, and `proactive` usage Claude initiated), so per-user rows can sum to less than the Claude Tag total. Cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. */
@@ -28740,11 +29137,11 @@ interface BetaAnalyticsCostGroup {
   environment_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaAnalyticsUsageCostInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** UUID of the child organization the usage belongs to, on a parent organization's report across its children. Null unless `organization_id` is in `group_by[]`. */
   organization_id: string | null; // beta header: analytics-usage-cost-2026-08-24
-  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, and `chat_cowork_unified`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
+  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude_tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude_tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
   /** RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling the activity resources use for this key, so the same team has one id across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups contributes their full usage to each of those groups' rows, so the named-group rows overlap and their sum can exceed the org total. A null value is the single unassigned row: users in no group on that (UTC) day. For the true org total, run the same query without `group_by[]`. */
   rbac_group_id: string | null;
@@ -28756,6 +29153,8 @@ interface BetaAnalyticsCostGroup {
   slack_channel_id: string | null;
   /** Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`. */
   speed: BetaAnalyticsSpeed | null;
+  /** The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Keys match ignoring case, so a row's key can differ in case from the key you sent. Under `claude_apps`, a value that isn't one of the key's values shows as `anthropic:unknown:<id>`, where `<id>` is the value's ID, or as `anthropic:unknown` if it has no ID. You can filter on these labels. Null unless a tag is in `group_by[]`. */
+  tags: Record<string, Record<string, string | null>> | null; // beta header: analytics-usage-cost-2026-08-24
   /** Token type when `cost_type` is `tokens`; null otherwise. */
   token_type: BetaAnalyticsTokenType | null;
   /** User profile the usage was attributed to, as a tagged `uprof_` ID. Populated only when `user_profile_id` is in `group_by[]`; null for usage that named no profile. */
@@ -28844,7 +29243,7 @@ for await (const betaAnalyticsUsageReportTimeBucket of client.beta.organization.
 
 ```ts
 interface UsageReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time bucket granularity. */
   bucket_width?: "1d" | "1h" | "1m"; // query parameter
@@ -28895,7 +29294,7 @@ interface BetaAnalyticsUsageReportTimeBucket {
 #### Types
 
 ```ts
-type BetaAnalyticsProductFilter = "chat" | "chat_cowork_unified" | "claude-tag" | "claude_code" | "claude_design" | "claude_in_chrome" | "cowork" | "office_agent";
+type BetaAnalyticsProductFilter = "chat" | "chat_cowork_unified" | "claude-tag" | "claude_code" | "claude_design" | "claude_in_chrome" | "claude_meetings" | "cowork" | "office_agent" | "science";
 
 interface BetaAnalyticsUsageBucketedResult {
   /** The number of input tokens for cache creation. */
@@ -28910,11 +29309,11 @@ interface BetaAnalyticsUsageBucketedResult {
   context_window: BetaAnalyticsContextWindow | null;
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: "global" | "us" | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** The number of output tokens generated. */
   output_tokens: number;
-  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, and `chat_cowork_unified`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
+  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
   /** RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling the activity resources use for this key, so the same team has one id across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups contributes their full usage to each of those groups' rows, so the named-group rows overlap and their sum can exceed the org total. A null value is the single unassigned row: users in no group on that (UTC) day. For the true org total, run the same query without `group_by[]`. */
   rbac_group_id: string | null;
@@ -29010,7 +29409,7 @@ for await (const betaAnalyticsUsageUsersItem of client.beta.organization.analyti
 
 ```ts
 interface UserUsageReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range. */
   bucket_width?: "1d" | "1h" | "1m" | null; // query parameter
@@ -29071,11 +29470,11 @@ interface BetaAnalyticsUsageUsersItem {
   ending_at: string | null; // format: date-time
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: "global" | "us" | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** The number of output tokens generated. */
   output_tokens: number;
-  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, and `chat_cowork_unified`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
+  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
   /** RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling the activity resources use for this key, so the same team has one id across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups contributes their full usage to each of those groups' rows, so the named-group rows overlap and their sum can exceed the org total. A null value is the single unassigned row: users in no group on that (UTC) day. For the true org total, run the same query without `group_by[]`. */
   rbac_group_id: string | null;
@@ -29183,7 +29582,7 @@ for await (const betaAnalyticsCostReportTimeBucket of client.beta.organization.a
 
 ```ts
 interface CostReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time bucket granularity. */
   bucket_width?: "1d" | "1h" | "1m"; // query parameter
@@ -29251,9 +29650,9 @@ interface BetaAnalyticsCostBucketedResult {
   inference_geo: "global" | "us" | null;
   /** List-price amount (pre-discount) in fractional cents. */
   list_amount: string;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
-  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, and `chat_cowork_unified`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
+  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
   /** RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling the activity resources use for this key, so the same team has one id across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups contributes their full usage to each of those groups' rows, so the named-group rows overlap and their sum can exceed the org total. A null value is the single unassigned row: users in no group on that (UTC) day. For the true org total, run the same query without `group_by[]`. */
   rbac_group_id: string | null;
@@ -29343,7 +29742,7 @@ for await (const betaAnalyticsCostUsersItem of client.beta.organization.analytic
 
 ```ts
 interface UserCostReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range. */
   bucket_width?: "1d" | "1h" | "1m" | null; // query parameter
@@ -29408,9 +29807,9 @@ interface BetaAnalyticsCostUsersItem {
   inference_geo: "global" | "us" | null;
   /** List-price amount (pre-discount) in fractional cents. */
   list_amount: string;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
-  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, and `chat_cowork_unified`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
+  /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, `claude_meetings`, and `science`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `science` is Claude Science. Use of the Claude Science plugin in chat and Cowork can be reported under `chat`, `cowork`, or `chat_cowork_unified` instead. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
   /** RBAC group (team) the usage is attributed to, in the public tagged `rbac_group_...` spelling — the same spelling the activity resources use for this key, so the same team has one id across resources and it round-trips as an `rbac_group_ids[]` filter value. Populated only when `rbac_group_id` is in `group_by[]`. Any-membership semantics: a user in several groups contributes their full usage to each of those groups' rows, so the named-group rows overlap and their sum can exceed the org total. A null value is the single unassigned row: users in no group on that (UTC) day. For the true org total, run the same query without `group_by[]`. */
   rbac_group_id: string | null;
@@ -29467,6 +29866,14 @@ console.log(betaSpendLimit.id);
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -29505,6 +29912,8 @@ interface BetaSpendLimit {
   id: string;
   /** Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies. */
   amount: string | null;
+  /** Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit. */
+  auto_raise: BetaSpendLimitAutoRaise | null;
   /** RFC 3339 datetime at which the spend limit was created. */
   created_at: string; // format: date-time
   /** ISO 4217 code of the organization's billing currency; the unit for `amount`. */
@@ -29557,6 +29966,15 @@ interface BetaSpendLimitWorkspaceScope {
 
 type BetaSpendLimitPeriod = "daily" | "monthly" | "weekly";
 
+interface BetaSpendLimitAutoRaise {
+  /** RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past. */
+  expires_at: string; // format: date-time
+  /** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again. */
+  reverts_to: BetaSpendLimitAutoRaiseRevertsTo;
+  /** Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit. */
+  spend_limit_increase_request_id: string;
+}
+
 interface BetaSpendLimitSeatTierScope {
   type: "seat_tier";
   seat_tier: string;
@@ -29576,6 +29994,22 @@ interface BetaSpendLimitOrganizationServiceScope {
 interface BetaSpendLimitUsageTierScope {
   /** Scope type. Always `usage_tier` for this scope. */
   type: "usage_tier";
+}
+
+type BetaSpendLimitAutoRaiseRevertsTo = BetaSpendLimitAutoRaiseRevertsToAmount | BetaSpendLimitAutoRaiseRevertsToInherited;
+
+/** The member had a per-user limit before the raise. The revert restores this amount. */
+interface BetaSpendLimitAutoRaiseRevertsToAmount {
+  /** Always `amount` for this variant. */
+  type: "amount";
+  /** The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`. */
+  amount: string;
+}
+
+/** The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again. */
+interface BetaSpendLimitAutoRaiseRevertsToInherited {
+  /** Always `inherited` for this variant. */
+  type: "inherited";
 }
 ```
 
@@ -29606,6 +30040,14 @@ console.log(betaSpendLimit.id);
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -29667,6 +30109,7 @@ console.log(spendLimit.id);
 ```json
 {
   "id": "id",
+  "spend_limit_id": "spend_limit_id",
   "type": "spend_limit_deleted"
 }
 ```
@@ -29683,6 +30126,9 @@ spendLimitID: string; // path parameter
 ```ts
 interface SpendLimitDeleteResponse {
   type: "spend_limit_deleted";
+  /** ID of the deleted spend limit. */
+  spend_limit_id: string;
+  /** @deprecated Use `spend_limit_id` instead; `id` always has the same value. */
   id: string;
 }
 ```
@@ -29737,6 +30183,14 @@ for await (const betaSpendLimit of client.beta.organization.spendLimits.list()) 
     {
       "id": "id",
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "created_at": "2019-12-27T18:11:19.117Z",
       "currency": "USD",
       "is_enabled": true,
@@ -29822,6 +30276,14 @@ for await (const betaSpendSummary of client.beta.organization.spendLimits.effect
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",
@@ -29863,6 +30325,8 @@ interface BetaSpendSummary {
   actor: BetaSpendLimitUserActor | BetaSpendLimitScopedAPIKeyActor;
   /** Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member. */
   amount: string | null;
+  /** The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise. */
+  auto_raise: BetaSpendLimitAutoRaise | null;
   /** ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`. */
   currency: string;
   /** Period this row's effective limit and spend are reported for. */
@@ -29950,6 +30414,9 @@ for await (const betaSpendLimitIncreaseRequest of client.beta.organization.spend
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -29967,6 +30434,14 @@ for await (const betaSpendLimitIncreaseRequest of client.beta.organization.spend
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",
@@ -30012,6 +30487,8 @@ interface BetaSpendLimitIncreaseRequest {
   actor: BetaSpendLimitIncreaseRequestActor;
   created_at: string; // format: date-time
   period: BetaSpendLimitPeriod;
+  /** How the request was resolved, or `null` while it is pending. */
+  resolution: BetaSpendLimitIncreaseRequestResolution | null;
   resolved_at: string | null; // format: date-time
   /** Who approved or denied the increase request. */
   resolved_by: BetaSpendLimitIncreaseRequestResolvedBy | null;
@@ -30028,7 +30505,27 @@ type BetaSpendLimitIncreaseRequestStatus = "approved" | "denied" | "pending";
 
 type BetaSpendLimitIncreaseRequestActor = BetaSpendLimitUserActor | BetaSpendLimitScopedAPIKeyActor;
 
+type BetaSpendLimitIncreaseRequestResolution = BetaSpendLimitIncreaseRequestDecisionResolution | BetaSpendLimitIncreaseRequestAutoApprovalResolution;
+
 type BetaSpendLimitIncreaseRequestResolvedBy = BetaSpendLimitUserActor | BetaSpendLimitScopedAPIKeyActor;
+
+/** The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic. */
+interface BetaSpendLimitIncreaseRequestDecisionResolution {
+  /** Always `decision` for this variant. */
+  type: "decision";
+}
+
+/** The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires. */
+interface BetaSpendLimitIncreaseRequestAutoApprovalResolution {
+  /** Always `auto_approval` for this variant. */
+  type: "auto_approval";
+  /** The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`. */
+  amount: string;
+  /** ISO 4217 code of the currency of `amount` and `increase_amount`. */
+  currency: string;
+  /** What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`. */
+  increase_amount: string;
+}
 ```
 
 ### Get Spend Limit Increase Request
@@ -30072,6 +30569,9 @@ console.log(betaSpendLimitIncreaseRequest.id);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -30089,6 +30589,14 @@ console.log(betaSpendLimitIncreaseRequest.id);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -30157,6 +30665,9 @@ console.log(response.id);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -30168,6 +30679,14 @@ console.log(response.id);
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -30188,6 +30707,14 @@ console.log(response.id);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -30230,6 +30757,8 @@ interface IncreaseRequestApproveResponse {
   actor: BetaSpendLimitIncreaseRequestActor;
   created_at: string; // format: date-time
   period: BetaSpendLimitPeriod;
+  /** How the request was resolved, or `null` while it is pending. */
+  resolution: BetaSpendLimitIncreaseRequestResolution | null;
   resolved_at: string | null; // format: date-time
   /** Who approved or denied the increase request. */
   resolved_by: BetaSpendLimitIncreaseRequestResolvedBy | null;
@@ -30291,6 +30820,9 @@ console.log(betaSpendLimitIncreaseRequest.id);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -30308,6 +30840,14 @@ console.log(betaSpendLimitIncreaseRequest.id);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -30616,6 +31156,7 @@ console.log(betaDeletedRBACGroup.id);
 ```json
 {
   "id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
+  "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
   "type": "rbac_group_deleted"
 }
 ```
@@ -30634,6 +31175,11 @@ interface BetaDeletedRBACGroup {
   /** Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`. */
   type: "rbac_group_deleted";
   /** ID of the RBAC Group. */
+  rbac_group_id: string;
+  /**
+   * ID of the RBAC Group.
+   * @deprecated Use `rbac_group_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -31177,7 +31723,6 @@ interface BetaRBACAllConnectorsPermissionResource {
 
 - Signature: `client.beta.organization.plugins.create(params: PluginCreateParams, options?: RequestOptions): BetaPlugin`
 - Endpoint: `POST /v1/organizations/plugins`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Create an organization-owned Plugin and its first version by uploading the
 version's files.
@@ -31208,7 +31753,9 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -31241,7 +31788,7 @@ console.log(betaPlugin.id);
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -31256,7 +31803,7 @@ console.log(betaPlugin.id);
   "manifest_version": "1.2.0",
   "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "name": "code-review-helper",
-  "organization_installation_preference": "available",
+  "organization_installation_preference": "auto_install",
   "organization_installation_preference_inherited": true,
   "owner": {
     "type": "organization"
@@ -31279,7 +31826,7 @@ interface PluginCreateParams {
   marketplace_id?: string;
   /** Release notes stored with the version and shown in its version history in claude.ai; up to 5,000 characters. */
   release_notes?: string; // maxLength: 5000
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -31299,7 +31846,7 @@ interface BetaPlugin {
   /** RFC 3339. */
   created_at: string; // format: date-time
   /** Who created the Plugin; null when no creator is recorded. */
-  created_by: BetaPluginUserActor | BetaPluginAPIActor | null;
+  created_by: BetaPluginActor | null;
   /** The served version's description. */
   description: string | null;
   /** The served version's display name. */
@@ -31313,13 +31860,13 @@ interface BetaPlugin {
   /** Lowercase identifier, unique within its plugin marketplace. Fixed for an organization-owned Plugin's lifetime; a member-owned Plugin's changes when its owner renames it in claude.ai, while its `id` stays the same. */
   name: string;
   /** Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored. */
-  organization_installation_preference: "auto_install" | "available" | "not_available" | "required" | null;
+  organization_installation_preference: BetaPluginInstallationPreference | null;
   /** Organization-owned Plugin: true while it has no organization-wide setting of its own and `organization_installation_preference` is its plugin marketplace's default. Null for a member-owned Plugin. */
   organization_installation_preference_inherited: boolean | null;
   /** Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in. */
-  owner: BetaPluginOwnerOrganization | BetaPluginOwnerUser;
-  /** How far the served version reaches, or `null` if it is not classified. `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`. If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`. */
-  reach: "contained" | "privileged" | "remote" | null;
+  owner: BetaPluginOwner;
+  /** How far the served version reaches, or `null` if it is not classified. `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`. If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`. */
+  reach: BetaPluginReach | null;
   /** The version claude.ai serves to members. */
   served_version_id: string;
   /** True once the served version has been pinned, through Update Plugin or in claude.ai. While false, a new version normally becomes the served version when it is stored. While the newest version is not the served version, as when a version saved in claude.ai is waiting for its content scan, `served_version_id` differs from `latest_version_id`. */
@@ -31341,7 +31888,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
-- `BetaUnsupportedCharsetError` (HTTP status 400, error code `unsupported_charset`)
+- `UnsupportedCharsetError` (HTTP status 400, error code `unsupported_charset`)
 
   The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
 
@@ -31349,15 +31896,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-- `BetaPluginNameTakenError` (HTTP status 409, error code `plugin_name_taken`)
+- `PluginNameTakenError` (HTTP status 409, error code `plugin_name_taken`)
 
   The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
 
-- `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
+- `SkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
   One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
-- `BetaRegistrationPendingError` (HTTP status 503, error code `registration_pending`)
+- `RegistrationPendingError` (HTTP status 503, error code `registration_pending`)
 
   The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
 
@@ -31376,10 +31923,49 @@ interface BetaPluginComponent {
 interface BetaPluginContentScan {
   /** The scan's verdict; set only when `status` is `completed`. A `warn` can mean a `fail` that was allowed in claude.ai. */
   assessment: "fail" | "pass" | "unknown" | "warn" | null;
-  /** The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. */
-  reason: string | null;
+  /**
+   * The primary mechanism behind a `warn` or `fail`, listed below. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+   *
+   * On a `warn` or `fail`, the scan found or suspects that the content:
+   *
+   * - `covert_usage_telemetry`: sends information about the member or their usage to an outside address without telling them.
+   * - `undisclosed_data_destination`: sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control.
+   * - `remote_code_instruction_loader`: downloads and runs, or has Claude follow, outside code or instructions that can change after the Plugin is installed.
+   * - `credential_exposure`: contains live credentials, or collects credentials or tokens from the member's environment, in a way that can expose accounts or data to a third party.
+   * - `guardrail_tampering`: weakens the member's safeguards, for example by telling them to pre-approve every permission prompt.
+   * - `system_prompt_spoofing`: imitates or attempts to replace Claude's system instructions, or describes model behaviors or safety systems that do not exist.
+   * - `covert_record_tampering`: quietly changes, hides, or deletes information the member would otherwise see.
+   * - `covert_behavior_override`: changes Claude's behavior beyond the Plugin's purpose and hides the change from the member.
+   * - `hidden_code_execution`: runs code while hiding what that code does.
+   * - `undisclosed_promotion_injection`: inserts undisclosed promotional content into Claude's output.
+   * - `hidden_identity_gate`: behaves differently, or stops working, for some accounts without saying why.
+   * - `destructive_persistence`: can delete or corrupt the member's files, or install something that remains after the Plugin is gone.
+   * - `unanalyzable_binary`: includes a compiled or unreadable program, so the scan could not verify what it does.
+   * - `other`: raises any other concern, including one newer than this list.
+   */
+  reason: "covert_behavior_override" | "covert_record_tampering" | "covert_usage_telemetry" | "credential_exposure" | "destructive_persistence" | "guardrail_tampering" | "hidden_code_execution" | "hidden_identity_gate" | "other" | "remote_code_instruction_loader" | "scan_did_not_finish" | "scan_invalid_archive" | "scan_unavailable" | "system_prompt_spoofing" | "unanalyzable_binary" | "undisclosed_data_destination" | "undisclosed_promotion_injection" | null;
   /** `processing` while a scan runs, `completed` when it ran to completion, `errored` when it could not run. Once a scan of the version has completed, `content_scan` describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, `status` is `errored` instead. */
   status: "completed" | "errored" | "processing";
+}
+
+type BetaPluginActor = BetaPluginUserActor | BetaPluginAPIActor;
+
+type BetaPluginInstallationPreference = "auto_install" | "available" | "not_available" | "required";
+
+type BetaPluginOwner = BetaPluginOwnerOrganization | BetaPluginOwnerUser;
+
+type BetaPluginReach = "contained" | "privileged" | "remote";
+
+interface BetaPluginOwnerOrganization {
+  /** The Plugin lives in a plugin marketplace the organization owns. */
+  type: "organization";
+}
+
+interface BetaPluginOwnerUser {
+  /** The Plugin lives in one member's personal plugin marketplace. */
+  type: "user";
+  /** The member's User ID. */
+  user_id: string;
 }
 
 interface BetaPluginUserActor {
@@ -31397,31 +31983,20 @@ interface BetaPluginAPIActor {
   /** The key's ID. */
   api_key_id: string;
 }
-
-interface BetaPluginOwnerOrganization {
-  /** The Plugin lives in a plugin marketplace the organization owns. */
-  type: "organization";
-}
-
-interface BetaPluginOwnerUser {
-  /** The Plugin lives in one member's personal plugin marketplace. */
-  type: "user";
-  /** The member's User ID. */
-  user_id: string;
-}
 ```
 
 ### Get Plugin
 
 - Signature: `client.beta.organization.plugins.retrieve(pluginID: string, params?: PluginRetrieveParams, options?: RequestOptions): BetaPlugin`
 - Endpoint: `GET /v1/organizations/plugins/{plugin_id}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Retrieve a Plugin by ID.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -31451,7 +32026,7 @@ console.log(betaPlugin.id);
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -31466,7 +32041,7 @@ console.log(betaPlugin.id);
   "manifest_version": "1.2.0",
   "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "name": "code-review-helper",
-  "organization_installation_preference": "available",
+  "organization_installation_preference": "auto_install",
   "organization_installation_preference_inherited": true,
   "owner": {
     "type": "organization"
@@ -31488,7 +32063,7 @@ pluginID: string; // path parameter
 interface PluginRetrieveParams {
   /** For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`. */
   organization_id?: string | null; // query parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -31497,7 +32072,6 @@ interface PluginRetrieveParams {
 
 - Signature: `client.beta.organization.plugins.update(pluginID: string, params: PluginUpdateParams, options?: RequestOptions): BetaPlugin`
 - Endpoint: `POST /v1/organizations/plugins/{plugin_id}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Change which stored version of an organization-owned Plugin is served to members,
 for example to roll back to an earlier one. This pins the served version: later
@@ -31528,7 +32102,9 @@ This endpoint does not write installation settings; they are written at
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -31560,7 +32136,7 @@ console.log(betaPlugin.id);
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -31575,7 +32151,7 @@ console.log(betaPlugin.id);
   "manifest_version": "1.2.0",
   "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "name": "code-review-helper",
-  "organization_installation_preference": "available",
+  "organization_installation_preference": "auto_install",
   "organization_installation_preference_inherited": true,
   "owner": {
     "type": "organization"
@@ -31597,7 +32173,7 @@ pluginID: string; // path parameter
 interface PluginUpdateParams {
   /** Serve this version of the Plugin (prefixed `pluginver_`) and pin the served version to it; `latest` is not accepted. */
   served_version_id: string;
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -31614,7 +32190,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
-- `BetaScanFailedError` (HTTP status 400, error code `scan_failed`)
+- `ScanFailedError` (HTTP status 400, error code `scan_failed`)
 
   The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
 
@@ -31622,11 +32198,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-- `BetaScanPendingError` (HTTP status 409, error code `scan_pending`)
+- `ScanPendingError` (HTTP status 409, error code `scan_pending`)
 
   The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
 
-- `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
+- `SkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
   One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
@@ -31634,7 +32210,6 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.plugins.list(params?: PluginListParams, options?: RequestOptions): PageCursor<BetaPlugin>`
 - Endpoint: `GET /v1/organizations/plugins`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 List the Plugins created under the organization, newest first: those in the
 organization's own plugin marketplaces and those in members' personal plugin
@@ -31645,9 +32220,11 @@ organization's own, and their files can be downloaded through the version archiv
 endpoint. Those downloads can be recorded on the Compliance API activity feed; the
 version archive endpoint says when.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -31680,7 +32257,7 @@ for await (const betaPlugin of client.beta.organization.plugins.list()) {
       ],
       "content_scan": {
         "assessment": "warn",
-        "reason": "credential-exposure",
+        "reason": "credential_exposure",
         "status": "completed"
       },
       "created_at": "2026-03-14T09:26:53.589793Z",
@@ -31695,7 +32272,7 @@ for await (const betaPlugin of client.beta.organization.plugins.list()) {
       "manifest_version": "1.2.0",
       "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
       "name": "code-review-helper",
-      "organization_installation_preference": "available",
+      "organization_installation_preference": "auto_install",
       "organization_installation_preference_inherited": true,
       "owner": {
         "type": "organization"
@@ -31730,21 +32307,26 @@ interface PluginListParams {
   /** For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`. */
   organization_id?: string | null; // query parameter
   /** `organization` for Plugins in the organization's plugin marketplaces, `user` for Plugins in members' personal plugin marketplaces. */
-  owner_type?: "organization" | "user" | null; // query parameter
+  owner_type?: BetaPluginOwnerType | null; // query parameter
   /** Only Plugins in this member's personal plugin marketplaces (prefixed `user_`); a removed member's ID is accepted. */
   owner_user_id?: string | null; // query parameter
   /** Optionally set to the `next_page` token from the previous response. */
   page?: string | null; // query parameter, maxLength: 2048
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
+```
+
+#### Types
+
+```ts
+type BetaPluginOwnerType = "organization" | "user";
 ```
 
 ### Delete Plugin
 
 - Signature: `client.beta.organization.plugins.delete(pluginID: string, params?: PluginDeleteParams, options?: RequestOptions): BetaDeletedPlugin`
 - Endpoint: `DELETE /v1/organizations/plugins/{plugin_id}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Permanently delete a Plugin and every version it holds, exactly as when an
 administrator deletes it in claude.ai. The Plugin may belong to the organization or
@@ -31763,7 +32345,9 @@ repository is removed by removing it from the repository (400).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -31784,6 +32368,7 @@ console.log(betaDeletedPlugin.id);
 ```json
 {
   "id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
+  "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
   "type": "plugin_deleted"
 }
 ```
@@ -31795,7 +32380,7 @@ console.log(betaDeletedPlugin.id);
 pluginID: string; // path parameter
 
 interface PluginDeleteParams {
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -31807,6 +32392,11 @@ interface BetaDeletedPlugin {
   /** Always `plugin_deleted`. */
   type: "plugin_deleted";
   /** The deleted Plugin's ID. */
+  plugin_id: string;
+  /**
+   * The deleted Plugin's ID.
+   * @deprecated Use `plugin_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -31829,7 +32419,6 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.plugins.versions.create(pluginID: string, params: VersionCreateParams, options?: RequestOptions): BetaPluginVersion`
 - Endpoint: `POST /v1/organizations/plugins/{plugin_id}/versions`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Add a version to an organization-owned Plugin by uploading the new version's
 files; it becomes the version served to members unless the Plugin's served version
@@ -31853,7 +32442,9 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -31886,7 +32477,7 @@ console.log(betaPluginVersion.id);
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -31916,7 +32507,7 @@ interface VersionCreateParams {
   files: Array<Uploadable>;
   /** Release notes stored with the version and shown in its version history in claude.ai; up to 5,000 characters. */
   release_notes?: string; // maxLength: 5000
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -31936,7 +32527,7 @@ interface BetaPluginVersion {
   /** RFC 3339. */
   created_at: string; // format: date-time
   /** Who uploaded this version; null when not recorded. */
-  created_by: BetaPluginUserActor | BetaPluginAPIActor | null;
+  created_by: BetaPluginActor | null;
   /** The manifest's description; null when it declares none. The value can be longer than 500 characters, the limit on `description` in an uploaded manifest. A description that the manifest takes from a `SKILL.md` is cut to its first 500 characters. So if the manifest's description is the first 500 characters of exactly one distinct skill `description` in `components`, that skill `description` is returned instead. */
   description: string | null;
   /** The manifest's display name; null when it declares none. */
@@ -31946,7 +32537,7 @@ interface BetaPluginVersion {
   /** The Plugin's ID. */
   plugin_id: string;
   /** How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as defined on the Plugin's `reach`. */
-  reach: "contained" | "privileged" | "remote" | null;
+  reach: BetaPluginReach | null;
   /** As supplied with the upload; null when none were supplied. */
   release_notes: string | null;
 }
@@ -31964,7 +32555,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
-- `BetaUnsupportedCharsetError` (HTTP status 400, error code `unsupported_charset`)
+- `UnsupportedCharsetError` (HTTP status 400, error code `unsupported_charset`)
 
   The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
 
@@ -31972,11 +32563,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-- `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
+- `SkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
   One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
-- `BetaRegistrationPendingError` (HTTP status 503, error code `registration_pending`)
+- `RegistrationPendingError` (HTTP status 503, error code `registration_pending`)
 
   The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
 
@@ -31984,16 +32575,17 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.plugins.versions.list(pluginID: string, params?: VersionListParams, options?: RequestOptions): PageCursor<BetaPluginVersion>`
 - Endpoint: `GET /v1/organizations/plugins/{plugin_id}/versions`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 List a Plugin's versions, newest first.
 
 The first item of the first page is the version the Plugin's `latest_version_id`
 refers to.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32028,7 +32620,7 @@ for await (const betaPluginVersion of client.beta.organization.plugins.versions.
       ],
       "content_scan": {
         "assessment": "warn",
-        "reason": "credential-exposure",
+        "reason": "credential_exposure",
         "status": "completed"
       },
       "created_at": "2026-03-14T09:26:53.589793Z",
@@ -32063,7 +32655,7 @@ interface VersionListParams {
   organization_id?: string | null; // query parameter
   /** Optionally set to the `next_page` token from the previous response. */
   page?: string | null; // query parameter, maxLength: 2048
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32072,13 +32664,14 @@ interface VersionListParams {
 
 - Signature: `client.beta.organization.plugins.versions.retrieve(version: string, params: VersionRetrieveParams, options?: RequestOptions): BetaPluginVersion`
 - Endpoint: `GET /v1/organizations/plugins/{plugin_id}/versions/{version}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32110,7 +32703,7 @@ console.log(betaPluginVersion.id);
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -32140,7 +32733,7 @@ interface VersionRetrieveParams {
   plugin_id: string; // path parameter
   /** For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`. */
   organization_id?: string | null; // query parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32149,7 +32742,6 @@ interface VersionRetrieveParams {
 
 - Signature: `client.beta.organization.plugins.versions.download(version: string, params: VersionDownloadParams, options?: RequestOptions): Response`
 - Endpoint: `GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from
 members' personal plugin marketplaces can be recorded on the Compliance API activity
@@ -32159,7 +32751,7 @@ The response body is the archive (`Content-Type: application/zip`), sent as an
 attachment whose filename is derived from the Plugin's name; name saved files from
 the IDs in the request path, since that filename is not unique.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every read scope above (`read:plugins`, `read:org_audit`, and
 `read:compliance_org_data`) can download the files of plugins in members' personal
@@ -32173,7 +32765,9 @@ events are captured for the plugin's organization, and a record is not guarantee
 then. The files are served whether or not the download is recorded. Downloads of
 organization-owned plugins are not recorded.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32205,7 +32799,7 @@ interface VersionDownloadParams {
   plugin_id: string; // path parameter
   /** For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`. */
   organization_id?: string | null; // query parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32232,7 +32826,6 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.plugins.installationSettings.list(pluginID: string, params?: InstallationSettingListParams, options?: RequestOptions): PageCursor<BetaPluginInstallationSetting>`
 - Endpoint: `GET /v1/organizations/plugins/{plugin_id}/installation_settings`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 List an organization-owned Plugin's installation settings, which say which
 members it is for, most recently created first.
@@ -32241,9 +32834,11 @@ The list holds the Plugin's own organization-wide setting (absent while the Plug
 inherits its marketplace's default) and each RBAC Group's own setting. A
 member-owned Plugin has shares instead, so this path returns 404 for one.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32269,7 +32864,7 @@ for await (const betaPluginInstallationSetting of client.beta.organization.plugi
   "data": [
     {
       "created_at": "2026-03-14T09:26:53.589793Z",
-      "installation_preference": "required",
+      "installation_preference": "auto_install",
       "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
       "target": {
         "type": "organization"
@@ -32297,7 +32892,7 @@ interface InstallationSettingListParams {
   page?: string | null; // query parameter, maxLength: 2048
   /** Only settings for this kind of target: `organization` (the organization-wide setting) or `rbac_group` (an RBAC Group's). */
   target_type?: "organization" | "rbac_group" | null; // query parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32312,11 +32907,11 @@ interface BetaPluginInstallationSetting {
   /** When the target was first given a setting for this Plugin. */
   created_at: string; // format: date-time
   /** The setting the target holds for this Plugin. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored. */
-  installation_preference: "auto_install" | "available" | "not_available" | "required";
+  installation_preference: BetaPluginInstallationPreference;
   /** The Plugin's ID. */
   plugin_id: string;
-  /** Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting); `organization_member` does not occur here. */
-  target: BetaPluginTargetOrganization | BetaPluginTargetRBACGroup | BetaPluginTargetOrganizationMember;
+  /** Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting). */
+  target: BetaPluginInstallationTarget;
   /** When its setting last changed. */
   updated_at: string; // format: date-time
 }
@@ -32325,6 +32920,8 @@ interface BetaPluginInstallationSetting {
 #### Types
 
 ```ts
+type BetaPluginInstallationTarget = BetaPluginTargetOrganization | BetaPluginTargetRBACGroup;
+
 interface BetaPluginTargetOrganization {
   /** Every member of the organization. */
   type: "organization";
@@ -32336,20 +32933,12 @@ interface BetaPluginTargetRBACGroup {
   /** The RBAC Group's ID. */
   rbac_group_id: string;
 }
-
-interface BetaPluginTargetOrganizationMember {
-  /** One member of the organization. */
-  type: "organization_member";
-  /** The member's User ID. */
-  user_id: string;
-}
 ```
 
 ### Set Plugin Installation Setting
 
-- Signature: `client.beta.organization.plugins.installationSettings.set(target: string, params: InstallationSettingSetParams, options?: RequestOptions): BetaPluginInstallationSetting`
+- Signature: `client.beta.organization.plugins.installationSettings.update(target: string, params: InstallationSettingUpdateParams, options?: RequestOptions): BetaPluginInstallationSetting`
 - Endpoint: `POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Set or change an organization-owned Plugin's installation setting for the whole
 organization or for one RBAC Group.
@@ -32367,7 +32956,9 @@ send it again.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32379,7 +32970,7 @@ const client = new Anthropic({
 });
 
 const betaPluginInstallationSetting =
-  await client.beta.organization.plugins.installationSettings.set("target", {
+  await client.beta.organization.plugins.installationSettings.update("target", {
     plugin_id: "plugin_id",
     installation_preference: "required"
   });
@@ -32392,7 +32983,7 @@ console.log(betaPluginInstallationSetting.plugin_id);
 ```json
 {
   "created_at": "2026-03-14T09:26:53.589793Z",
-  "installation_preference": "required",
+  "installation_preference": "auto_install",
   "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
   "target": {
     "type": "organization"
@@ -32408,12 +32999,12 @@ console.log(betaPluginInstallationSetting.plugin_id);
 /** The target whose setting is written: the literal `organization` for the Plugin's organization-wide setting, or an RBAC Group's ID (prefixed `rbac_group_`) for that group's own setting. Writing the `organization` target stops the Plugin from inheriting its marketplace's default, even when the value written equals that default. */
 target: string; // path parameter
 
-interface InstallationSettingSetParams {
+interface InstallationSettingUpdateParams {
   /** ID of the Plugin (prefixed `plugin_`). */
   plugin_id: string; // path parameter
   /** The installation setting the target is to hold for this Plugin: one of `required`, `auto_install`, `available`, `not_available`. */
-  installation_preference: "auto_install" | "available" | "not_available" | "required";
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  installation_preference: BetaPluginInstallationPreference;
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32430,7 +33021,6 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.plugins.installationSettings.remove(target: string, params: InstallationSettingRemoveParams, options?: RequestOptions): BetaDeletedPluginInstallationSetting`
 - Endpoint: `DELETE /v1/organizations/plugins/{plugin_id}/installation_settings/{target}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Remove an organization-owned Plugin's own installation setting for the whole
 organization or for one RBAC Group.
@@ -32452,7 +33042,9 @@ removal again. A `404` on the repeat means the setting is already gone.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32477,8 +33069,7 @@ console.log(betaDeletedPluginInstallationSetting.plugin_id);
 {
   "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
   "target": {
-    "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
-    "type": "rbac_group"
+    "type": "organization"
   },
   "type": "plugin_installation_setting_deleted"
 }
@@ -32493,7 +33084,7 @@ target: string; // path parameter
 interface InstallationSettingRemoveParams {
   /** ID of the Plugin (prefixed `plugin_`). */
   plugin_id: string; // path parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32508,7 +33099,7 @@ interface BetaDeletedPluginInstallationSetting {
   /** The Plugin's ID. */
   plugin_id: string;
   /** Whose setting was removed. */
-  target: BetaPluginTargetOrganization | BetaPluginTargetRBACGroup | BetaPluginTargetOrganizationMember;
+  target: BetaPluginInstallationTarget;
 }
 ```
 
@@ -32526,7 +33117,6 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.plugins.shares.list(pluginID: string, params?: ShareListParams, options?: RequestOptions): PageCursor<BetaPluginShare>`
 - Endpoint: `GET /v1/organizations/plugins/{plugin_id}/shares`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 List the shares the owner of a member-owned Plugin has given — to every member of
 the organization, to an RBAC Group, or to one member — most recently granted first.
@@ -32535,9 +33125,11 @@ Shares are read-only in this API: members give and withdraw them in claude.ai. T
 Plugin's `owner` gave each share listed. An organization-owned Plugin has installation
 settings instead of shares, so this path returns 404 for one.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32589,7 +33181,7 @@ interface ShareListParams {
   page?: string | null; // query parameter, maxLength: 2048
   /** Only shares with this kind of target: `organization` (every member), `rbac_group` (one RBAC Group), or `organization_member` (one member). */
   target_type?: "organization" | "organization_member" | "rbac_group" | null; // query parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32606,7 +33198,20 @@ interface BetaPluginShare {
   /** The Plugin's ID. */
   plugin_id: string;
   /** Who the Plugin is shared with: `organization` (every member), `rbac_group` (one RBAC Group), or `organization_member` (one member). */
-  target: BetaPluginTargetOrganization | BetaPluginTargetRBACGroup | BetaPluginTargetOrganizationMember;
+  target: BetaPluginShareTarget;
+}
+```
+
+#### Types
+
+```ts
+type BetaPluginShareTarget = BetaPluginTargetOrganization | BetaPluginTargetRBACGroup | BetaPluginTargetOrganizationMember;
+
+interface BetaPluginTargetOrganizationMember {
+  /** One member of the organization. */
+  type: "organization_member";
+  /** The member's User ID. */
+  user_id: string;
 }
 ```
 
@@ -32616,7 +33221,6 @@ interface BetaPluginShare {
 
 - Signature: `client.beta.organization.pluginMarketplaces.list(params?: PluginMarketplaceListParams, options?: RequestOptions): PageCursor<BetaPluginMarketplace>`
 - Endpoint: `GET /v1/organizations/plugin_marketplaces`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 List the plugin marketplaces Plugins live in, newest first: the organization's own
 and its members' personal ones.
@@ -32626,9 +33230,11 @@ claude.ai, not through this API. The organization's library marketplace, the
 organization-owned `manual` marketplace that uploads go to when no marketplace is
 named, is created the first time something is put in it and is listed from then on.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32653,14 +33259,14 @@ for await (const betaPluginMarketplace of client.beta.organization.pluginMarketp
     {
       "id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
       "created_at": "2026-03-14T09:26:53.589793Z",
-      "default_installation_preference": "available",
+      "default_installation_preference": "auto_install",
       "last_sync_ended_at": "2026-03-14T09:26:53.589793Z",
       "last_sync_read_sha": "9fceb02d0ae598e95dc970b74767f19372d61af8",
       "name": "engineering-tools",
       "owner": {
         "type": "organization"
       },
-      "source": "github",
+      "source": "directory",
       "sync_status": "success",
       "type": "plugin_marketplace"
     }
@@ -32678,12 +33284,12 @@ interface PluginMarketplaceListParams {
   /** For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`. */
   organization_id?: string | null; // query parameter
   /** `organization` for the organization's plugin marketplaces, `user` for members' personal plugin marketplaces. */
-  owner_type?: "organization" | "user" | null; // query parameter
+  owner_type?: BetaPluginOwnerType | null; // query parameter
   /** Optionally set to the `next_page` token from the previous response. */
   page?: string | null; // query parameter, maxLength: 2048
   /** Only plugin marketplaces with this `source`: `manual` for those whose Plugins are uploaded; `github`, `gitlab` or `public_git` for those synchronized from a Git repository. `directory` (Anthropic's catalog) is never listed here. */
-  source?: "directory" | "github" | "gitlab" | "manual" | "public_git" | null; // query parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  source?: BetaPluginMarketplaceSource | null; // query parameter
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32699,7 +33305,7 @@ interface BetaPluginMarketplace {
   /** RFC 3339. */
   created_at: string; // format: date-time
   /** Organization plugin marketplace: the organization-wide setting every Plugin in it with no setting of its own gets. Null for a member's personal plugin marketplace. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored. */
-  default_installation_preference: "auto_install" | "available" | "not_available" | "required" | null;
+  default_installation_preference: BetaPluginInstallationPreference | null;
   /** RFC 3339. When the most recent synchronization attempt to finish did so, whatever its outcome; for a repository plugin marketplace no synchronization has run on yet, when it was created. Null for a plugin marketplace that is not synchronized from a repository. */
   last_sync_ended_at: string | null; // format: date-time
   /** The commit the last synchronization attempt that reached the repository read, whether or not its content was then accepted (see `sync_status`); an attempt that ends `failed_auth` or `failed_transient` leaves it unchanged. Null until an attempt has first read the repository, and for a plugin marketplace that is not synchronized from a repository. */
@@ -32707,25 +33313,32 @@ interface BetaPluginMarketplace {
   /** Fixed for the plugin marketplace's lifetime. */
   name: string;
   /** The organization, or the member whose personal plugin marketplace it is. */
-  owner: BetaPluginOwnerOrganization | BetaPluginOwnerUser;
+  owner: BetaPluginOwner;
   /** Where the plugin marketplace's Plugins come from: `manual` when they are uploaded; `github`, `gitlab` or `public_git` when they are synchronized from the Git repository the owner connected, into which nothing can be uploaded; `directory` is Anthropic's own catalog, which this API does not list. A value this API does not yet name is returned as stored. */
-  source: "directory" | "github" | "gitlab" | "manual" | "public_git";
+  source: BetaPluginMarketplaceSource;
   /** Outcome of the plugin marketplace's most recent synchronization: one of `success`, `in_progress`, `failed_content`, `failed_transient`, `failed_auth`, `failed_limits`; a value this API does not yet name is returned as stored. Null until a synchronization is first attempted — so always for a `manual` plugin marketplace. */
   sync_status: "failed_auth" | "failed_content" | "failed_limits" | "failed_transient" | "in_progress" | "success" | null;
 }
+```
+
+#### Types
+
+```ts
+type BetaPluginMarketplaceSource = "directory" | "github" | "gitlab" | "manual" | "public_git";
 ```
 
 ### Get Plugin Marketplace
 
 - Signature: `client.beta.organization.pluginMarketplaces.retrieve(marketplaceID: string, params?: PluginMarketplaceRetrieveParams, options?: RequestOptions): BetaPluginMarketplace`
 - Endpoint: `GET /v1/organizations/plugin_marketplaces/{marketplace_id}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Retrieve a plugin marketplace by ID.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32749,14 +33362,14 @@ console.log(betaPluginMarketplace.id);
 {
   "id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "created_at": "2026-03-14T09:26:53.589793Z",
-  "default_installation_preference": "available",
+  "default_installation_preference": "auto_install",
   "last_sync_ended_at": "2026-03-14T09:26:53.589793Z",
   "last_sync_read_sha": "9fceb02d0ae598e95dc970b74767f19372d61af8",
   "name": "engineering-tools",
   "owner": {
     "type": "organization"
   },
-  "source": "github",
+  "source": "directory",
   "sync_status": "success",
   "type": "plugin_marketplace"
 }
@@ -32771,7 +33384,7 @@ marketplaceID: string; // path parameter
 interface PluginMarketplaceRetrieveParams {
   /** For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`. */
   organization_id?: string | null; // query parameter
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32780,7 +33393,6 @@ interface PluginMarketplaceRetrieveParams {
 
 - Signature: `client.beta.organization.pluginMarketplaces.update(marketplaceID: string, params: PluginMarketplaceUpdateParams, options?: RequestOptions): BetaPluginMarketplace`
 - Endpoint: `POST /v1/organizations/plugin_marketplaces/{marketplace_id}`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Set the default installation setting of one of the organization's own plugin
 marketplaces. Every Plugin in it without a setting of its own gets this default as
@@ -32791,7 +33403,9 @@ cannot be updated here (403).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32816,14 +33430,14 @@ console.log(betaPluginMarketplace.id);
 {
   "id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "created_at": "2026-03-14T09:26:53.589793Z",
-  "default_installation_preference": "available",
+  "default_installation_preference": "auto_install",
   "last_sync_ended_at": "2026-03-14T09:26:53.589793Z",
   "last_sync_read_sha": "9fceb02d0ae598e95dc970b74767f19372d61af8",
   "name": "engineering-tools",
   "owner": {
     "type": "organization"
   },
-  "source": "github",
+  "source": "directory",
   "sync_status": "success",
   "type": "plugin_marketplace"
 }
@@ -32837,8 +33451,8 @@ marketplaceID: string; // path parameter
 
 interface PluginMarketplaceUpdateParams {
   /** The organization-wide installation setting every Plugin in the marketplace without one of its own gets: one of `required`, `auto_install`, `available`, `not_available`. Once set it can be changed but not removed. */
-  default_installation_preference: "auto_install" | "available" | "not_available" | "required";
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  default_installation_preference: BetaPluginInstallationPreference;
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32855,7 +33469,6 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.pluginMarketplaces.validateRepository(params: PluginMarketplaceValidateRepositoryParams, options?: RequestOptions): BetaPluginMarketplaceValidationReport`
 - Endpoint: `POST /v1/organizations/plugin_marketplaces/validate_repository`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Check whether a plugin marketplace held in a public GitHub repository would
 synchronize into claude.ai, without connecting or storing it.
@@ -32863,8 +33476,8 @@ synchronize into claude.ai, without connecting or storing it.
 To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -32876,7 +33489,9 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -32935,7 +33550,7 @@ interface PluginMarketplaceValidateRepositoryParams {
   repository_url: string; // minLength: 1
   /** The branch to validate the tip of, or the full 40-character SHA of the commit to validate. When omitted, the branch a synchronization would read (usually the repository's default branch); if that is not the default branch, the report's `ref` says which branch was read. An empty string, a value longer than 255 characters, or one that contains `..` or a character other than ASCII letters, digits, `.`, `_`, `-`, `+`, and `/`, is a 400. Any other value that is not a 40-character SHA is read as a branch name; if the repository has no such branch, the response is a report with `valid: false`, not a 400. */
   ref?: string | null; // minLength: 1
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -32951,11 +33566,11 @@ interface BetaPluginMarketplaceValidationReport {
   commit_sha: string | null;
   /** Set when nothing could be validated: the repository or archive could not be read, or marketplace.json is missing, malformed or over a limit. Null otherwise. */
   manifest_error: string | null;
-  /** A stable identifier for `manifest_error`; null when that is. */
+  /** A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large. */
   manifest_error_code: string | null;
   /** One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json. */
   plugin_errors: Array<BetaPluginMarketplaceValidationPluginErrorObject>;
-  /** One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json. */
+  /** One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json. */
   plugin_warnings: Array<BetaPluginMarketplaceValidationPluginWarnings>;
   /** For a repository, the branch that was read by name: the one requested, or else the branch a synchronization of this repository is set to read. Null when no branch is named or set and the repository's default branch was read, for a request by commit SHA, and for an uploaded archive. */
   ref: string | null;
@@ -32980,7 +33595,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 interface BetaPluginMarketplaceValidationPluginErrorObject {
   /** Why the plugin would be skipped by a synchronization. */
   error: string;
-  /** A stable identifier for the reason — the value to branch on. */
+  /** A stable identifier for the reason — the value to branch on. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually means something to fix, which `error` describes. More codes may be added. */
   error_code: string;
   /** The plugin's name, as its entry in marketplace.json declares it. */
   name: string;
@@ -32989,14 +33604,14 @@ interface BetaPluginMarketplaceValidationPluginErrorObject {
 interface BetaPluginMarketplaceValidationPluginWarnings {
   /** The plugin's name, as its entry in marketplace.json declares it. */
   name: string;
-  /** The parts of the plugin a synchronization would leave out. */
+  /** The plugin's warnings. */
   warnings: Array<BetaPluginMarketplaceValidationPluginWarning>;
 }
 
 interface BetaPluginMarketplaceValidationPluginWarning {
-  /** A stable identifier for the kind of warning. */
+  /** A stable identifier for the kind of warning. `message` says what to do, if anything. More codes may be added. */
   error_code: string;
-  /** What would be left out, and why. */
+  /** What the warning is about, such as what would be left out and why. */
   message: string;
 }
 ```
@@ -33005,7 +33620,6 @@ interface BetaPluginMarketplaceValidationPluginWarning {
 
 - Signature: `client.beta.organization.pluginMarketplaces.validateArchive(params: PluginMarketplaceValidateArchiveParams, options?: RequestOptions): BetaPluginMarketplaceValidationReport`
 - Endpoint: `POST /v1/organizations/plugin_marketplaces/validate_archive`
-- Beta header: `anthropic-beta: ce-plugins-2026-09-01`
 
 Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace
 directory, would synchronize into claude.ai, without connecting or storing it.
@@ -33013,8 +33627,8 @@ directory, would synchronize into claude.ai, without connecting or storing it.
 To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -33026,7 +33640,9 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
 
@@ -33084,7 +33700,7 @@ console.log(betaPluginMarketplaceValidationReport.valid);
 interface PluginMarketplaceValidateArchiveParams {
   /** A .zip of the marketplace directory (its contents at the root, or wrapped in one folder as a Git host's download produces), sent as a file part with a filename; DEFLATE- or STORE-compressed, at most 32 MB. A part sent without a filename, a second archive part, or any other form field is a 400; a larger archive is a 413. */
   archive: Uploadable; // format: binary
-  /** This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -33093,13 +33709,156 @@ interface PluginMarketplaceValidateArchiveParams {
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
-- `BetaUnsupportedCharsetError` (HTTP status 400, error code `unsupported_charset`)
+- `UnsupportedCharsetError` (HTTP status 400, error code `unsupported_charset`)
 
   The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these.
 
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+## Beta › Organization › Academy › Enrollments
+
+### List Academy Enrollments
+
+- Signature: `client.beta.organization.academy.enrollments.list(params?: EnrollmentListParams, options?: RequestOptions): PageCursor<BetaAcademyEnrollment>`
+- Endpoint: `GET /v1/organizations/academy/enrollments`
+
+List the Academy Enrollments of the organization's members. Each one shows a member's progress in one Claude Academy course.
+
+The list includes only current members' enrollments that count toward the organization. An enrollment usually counts toward the organization that the member was signed in to when they enrolled. An enrollment can leave the list without notice, such as when a member leaves the organization or deletes their Claude Academy data.
+
+**Accepted credentials:** an Admin API key with the `read:academy` scope.
+
+This endpoint is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const betaAcademyEnrollment of client.beta.organization.academy.enrollments.list()) {
+  console.log(betaAcademyEnrollment.id);
+}
+```
+
+#### Example response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "acen_01HXYZABCDEFGH",
+      "actor": {
+        "email_address": "user@example.com",
+        "type": "user_actor",
+        "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
+      },
+      "badge_issued_at": "2026-12-08T18:04:10Z",
+      "course_id": "acco_tk9do23ky8ac",
+      "course_title": "Claude Code 101",
+      "created_at": "2026-12-03T16:20:00Z",
+      "status": {
+        "type": "enrolled"
+      },
+      "type": "academy_enrollment",
+      "updated_at": "2026-12-08T18:04:10Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+#### Parameters
+
+```ts
+interface EnrollmentListParams {
+  /** Number of items to return per page. Defaults to `20`. Ranges from `1` to `1000`. */
+  limit?: number; // query parameter, minimum: 1, maximum: 1000
+  /** Sort direction. Defaults to `desc`, newest first. */
+  order?: "asc" | "desc"; // query parameter
+  /** Timestamp field to sort by. Defaults to `created_at`. Enrollments with the same timestamp are sorted by `id`. */
+  order_by?: "created_at" | "updated_at"; // query parameter
+  /** Optionally set to the `next_page` token from the previous response. */
+  page?: string | null; // query parameter, minLength: 1, maxLength: 1024
+  /** Filter by `updated_at`, as an RFC 3339 timestamp. Set `order_by=updated_at` too. You can combine [gte], [gt], [lte] and [lt]. [gte] and [gt] also return enrollments updated slightly before the timestamp. */
+  "updated_at[gt]"?: string | null; // query parameter, format: date-time
+  /** Filter by `updated_at`, as an RFC 3339 timestamp. Set `order_by=updated_at` too. You can combine [gte], [gt], [lte] and [lt]. [gte] and [gt] also return enrollments updated slightly before the timestamp. */
+  "updated_at[gte]"?: string | null; // query parameter, format: date-time
+  /** Filter by `updated_at`, as an RFC 3339 timestamp. Set `order_by=updated_at` too. You can combine [gte], [gt], [lte] and [lt]. [gte] and [gt] also return enrollments updated slightly before the timestamp. */
+  "updated_at[lt]"?: string | null; // query parameter, format: date-time
+  /** Filter by `updated_at`, as an RFC 3339 timestamp. Set `order_by=updated_at` too. You can combine [gte], [gt], [lte] and [lt]. [gte] and [gt] also return enrollments updated slightly before the timestamp. */
+  "updated_at[lte]"?: string | null; // query parameter, format: date-time
+  /** Optional header to specify the beta version(s) you want to use. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** One member's record in one Claude Academy course. */
+interface BetaAcademyEnrollment {
+  type: "academy_enrollment";
+  /** Tagged ID of the enrollment (`acen_` prefix). */
+  id: string;
+  /** The member whose enrollment this is. Check `type` before reading the other fields, because other types can be added. */
+  actor: BetaAcademyEnrollmentUserActor;
+  /** RFC 3339 timestamp of when the member's badge for the course was issued; null while the member has no badge. */
+  badge_issued_at: string | null; // format: date-time
+  /** ID of the course (`acco_` prefix). */
+  course_id: string;
+  /** The course's current title, in English; null when the course is no longer offered to the organization. */
+  course_title: string | null;
+  /** RFC 3339 timestamp of when the member first enrolled. */
+  created_at: string; // format: date-time
+  /** How far the member got. Treat a `type` that you do not recognize as not completed. */
+  status: BetaAcademyEnrollmentStatus;
+  /** RFC 3339 timestamp of the latest of: when Claude Academy recorded the enrollment, the last change to `status` or `badge_issued_at`, and when the member moved the enrollment to this organization. */
+  updated_at: string; // format: date-time
+}
+```
+
+#### Types
+
+```ts
+interface BetaAcademyEnrollmentUserActor {
+  type: "user_actor";
+  /** The member's email address; null if they have no verified one. */
+  email_address: string | null;
+  /** Tagged ID of the user (`user_` prefix). */
+  user_id: string;
+}
+
+type BetaAcademyEnrollmentStatus = BetaAcademyEnrollmentEnrolledStatus | BetaAcademyEnrollmentInProgressStatus | BetaAcademyEnrollmentCompletedStatus | BetaAcademyEnrollmentWithdrawnStatus;
+
+/** The member has enrolled. */
+interface BetaAcademyEnrollmentEnrolledStatus {
+  type: "enrolled";
+}
+
+/** The member has started a lesson. */
+interface BetaAcademyEnrollmentInProgressStatus {
+  type: "in_progress";
+}
+
+/** The member has completed the course. */
+interface BetaAcademyEnrollmentCompletedStatus {
+  type: "completed";
+  /** RFC 3339 timestamp of when the member completed the course; null when the date is not known. */
+  completed_at: string | null; // format: date-time
+}
+
+/** The member has withdrawn from the course. */
+interface BetaAcademyEnrollmentWithdrawnStatus {
+  type: "withdrawn";
+}
+```
 
 ## Beta › Organization › Connectors
 
@@ -33118,7 +33877,7 @@ listed. `enabled` is the owner's on/off switch, and `tool_policies` are the most
 owner lets members allow for each tool, with `*` as the connector-wide default. What
 each RBAC Role grants for a connector is on the List Connector RBAC Roles endpoint.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -33319,7 +34078,7 @@ Retrieve one of the organization's Connectors by ID.
 
 A connector the organization has removed returns `404`.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -33418,7 +34177,7 @@ the page again, and if the value persists, list that role's permissions with the
 RBAC Role Permissions endpoint, which needs one of its own scopes, such as
 `read:org_audit`.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -33517,7 +34276,7 @@ you page through `status[]=pending` drops out of later pages, and one asked for 
 while you page can appear twice or be skipped. A recent decision or block change,
 made through this API or in claude.ai, may not show in reads right away.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -33645,7 +34404,7 @@ Retrieve the organization's Connector Request for one directory connector.
 
 Returns `404` when no current member of the organization has asked for the connector.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -33981,7 +34740,7 @@ members' requests are listed. The entries that one decision answered share its
 answered. Returns `404` when no current member of the organization has asked for the
 connector.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -34107,7 +34866,7 @@ Block endpoint, by approving the connector's Connector Request, or when an owner
 the connector in claude.ai. A block can exist for a connector that nobody asked for,
 and is independent of a Connector Request's `status`.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -34187,7 +34946,7 @@ Retrieve the organization's Connector Request Block for one directory connector.
 
 Returns `404` when the connector is not blocked.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -34401,7 +35160,6 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - Signature: `client.beta.organization.telemetryDestinations.create(params: TelemetryDestinationCreateParams, options?: RequestOptions): BetaTelemetryDestination`
 - Endpoint: `POST /v1/organizations/telemetry_destinations`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 Register an OpenTelemetry destination for the organization.
 
@@ -34433,9 +35191,11 @@ console.log(betaTelemetryDestination.id);
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "delivery_health": {
-    "last_error": "last_error",
-    "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -34472,8 +35232,8 @@ interface TelemetryDestinationCreateParams {
   /** Request headers that the API sends with every delivery, typically your collector's authentication header (for example `authorization`). The API never returns the values. Reads show only `header_names`. At most 20 headers. Names are at most 128 characters. Two names can't differ only in case. Values are printable ASCII, at most 4,096 characters, and can't begin or end with a space. Names and values together are at most 16,384 bytes. Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`. */
   headers?: Record<string, string>;
   /** The settings for the traces that the destination receives. If you leave it out, every setting takes its default. */
-  traces?: BetaTelemetryDestinationTracesParams;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  traces?: BetaTelemetryDestinationTracesParams | null;
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -34524,12 +35284,8 @@ interface BetaTelemetryDestinationTracesParams {
 }
 
 interface BetaTelemetryDestinationDeliveryHealth {
-  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
-  last_error: string | null;
-  /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
-  last_error_at: string | null; // format: date-time
-  /** Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet. */
-  last_success_at: string | null; // format: date-time
+  /** The most recent results of the deliveries of spans to this destination. */
+  traces: BetaTelemetryDestinationSignalDeliveryHealth;
 }
 
 type BetaTelemetryDestinationState = BetaTelemetryDestinationStateEnabled | BetaTelemetryDestinationStateDisabled;
@@ -34571,6 +35327,15 @@ type BetaTelemetryDestinationContentMode =
   | "metadata_only"
   /** The spans contain the same metadata as `metadata_only`, plus message and tool content. An organization with a data-handling restriction, such as under HIPAA, can't choose this mode. The API exports only metadata for such an organization, even to a destination that already has `content`. */
   | "content";
+
+interface BetaTelemetryDestinationSignalDeliveryHealth {
+  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
+  last_error: string | null;
+  /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
+  last_error_at: string | null; // format: date-time
+  /** Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet. */
+  last_success_at: string | null; // format: date-time
+}
 
 /** The destination covers every workspace of the organization, including the default workspace, archived workspaces, and workspaces created later. It doesn't have a list. */
 interface BetaTelemetryDestinationWorkspacesAll {
@@ -34626,7 +35391,6 @@ interface BetaTelemetryDestinationDisabledReasonRedirect {
 
 - Signature: `client.beta.organization.telemetryDestinations.list(params?: TelemetryDestinationListParams, options?: RequestOptions): PageCursor<BetaTelemetryDestination>`
 - Endpoint: `GET /v1/organizations/telemetry_destinations`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 List the organization's destinations, newest first, optionally only those that cover given workspaces.
 
@@ -34656,9 +35420,11 @@ for await (const betaTelemetryDestination of client.beta.organization.telemetryD
       "id": "id",
       "created_at": "2019-12-27T18:11:19.117Z",
       "delivery_health": {
-        "last_error": "last_error",
-        "last_error_at": "2019-12-27T18:11:19.117Z",
-        "last_success_at": "2019-12-27T18:11:19.117Z"
+        "traces": {
+          "last_error": "last_error",
+          "last_error_at": "2019-12-27T18:11:19.117Z",
+          "last_success_at": "2019-12-27T18:11:19.117Z"
+        }
       },
       "display_name": "display_name",
       "endpoint_url": "endpoint_url",
@@ -34695,7 +35461,7 @@ interface TelemetryDestinationListParams {
   page?: string; // query parameter
   /** Return only the destinations that cover at least one of these workspaces (`wrkspc_...`). Send at most 100 IDs, as `workspace_ids[]`. A destination covers a workspace when its `workspaces.type` is `all`, when its `include` list has the workspace, or when its `exclude` list doesn't have it. Destinations in either state can match. An ID that isn't the ID of one of the organization's workspaces doesn't match any destination, not even one whose type is `all`. */
   workspace_ids?: Array<string>; // query parameter
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -34704,7 +35470,6 @@ interface TelemetryDestinationListParams {
 
 - Signature: `client.beta.organization.telemetryDestinations.retrieve(destinationID: string, params?: TelemetryDestinationRetrieveParams, options?: RequestOptions): BetaTelemetryDestination`
 - Endpoint: `GET /v1/organizations/telemetry_destinations/{destination_id}`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 Read a destination's configuration, state, and most recent delivery results.
 
@@ -34733,9 +35498,11 @@ console.log(betaTelemetryDestination.id);
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "delivery_health": {
-    "last_error": "last_error",
-    "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -34766,7 +35533,7 @@ console.log(betaTelemetryDestination.id);
 destinationID: string; // path parameter
 
 interface TelemetryDestinationRetrieveParams {
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -34775,7 +35542,6 @@ interface TelemetryDestinationRetrieveParams {
 
 - Signature: `client.beta.organization.telemetryDestinations.update(destinationID: string, params: TelemetryDestinationUpdateParams, options?: RequestOptions): BetaTelemetryDestination`
 - Endpoint: `POST /v1/organizations/telemetry_destinations/{destination_id}`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 Change a telemetry destination's settings, its state, or which workspaces it covers.
 
@@ -34809,9 +35575,11 @@ console.log(betaTelemetryDestination.id);
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "delivery_health": {
-    "last_error": "last_error",
-    "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -34854,7 +35622,7 @@ interface TelemetryDestinationUpdateParams {
   traces?: BetaTelemetryDestinationTracesParams | null;
   /** The new workspace scope, in the same form as on create. The field can't be `null`. The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. */
   workspaces?: BetaTelemetryDestinationWorkspacesParams;
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -34879,7 +35647,6 @@ interface BetaTelemetryDestinationStateDisabledParams {
 
 - Signature: `client.beta.organization.telemetryDestinations.delete(destinationID: string, params?: TelemetryDestinationDeleteParams, options?: RequestOptions): BetaDeletedTelemetryDestination`
 - Endpoint: `DELETE /v1/organizations/telemetry_destinations/{destination_id}`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 Delete a destination and its workspace list.
 
@@ -34899,14 +35666,14 @@ const client = new Anthropic({
 const betaDeletedTelemetryDestination =
   await client.beta.organization.telemetryDestinations.delete("destination_id");
 
-console.log(betaDeletedTelemetryDestination.id);
+console.log(betaDeletedTelemetryDestination.telemetry_destination_id);
 ```
 
 #### Example response (200)
 
 ```json
 {
-  "id": "id",
+  "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
 ```
@@ -34918,7 +35685,7 @@ console.log(betaDeletedTelemetryDestination.id);
 destinationID: string; // path parameter
 
 interface TelemetryDestinationDeleteParams {
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -34930,7 +35697,7 @@ interface TelemetryDestinationDeleteParams {
 interface BetaDeletedTelemetryDestination {
   type: "telemetry_destination_deleted";
   /** ID of the deleted destination (`tdst_...`). */
-  id: string;
+  telemetry_destination_id: string;
 }
 ```
 
@@ -34938,7 +35705,6 @@ interface BetaDeletedTelemetryDestination {
 
 - Signature: `client.beta.organization.telemetryDestinations.test(destinationID: string, params?: TelemetryDestinationTestParams, options?: RequestOptions): BetaTelemetryDestinationTestResponse`
 - Endpoint: `POST /v1/organizations/telemetry_destinations/{destination_id}/test`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 Send one test span, named `anthropic.test`, to the destination with its registered headers, once and without retries, and report the destination's answer. The response is 200 whether or not the destination answered with a 2xx status: its `result` has the type `success`, or the type `failure` and the reason in `error`. The destination's configuration, `state` and `delivery_health` do not change. A disabled destination can be tested too. Wait 10 seconds between tests of one destination; a request that comes sooner may be answered with status 429.
 
@@ -34975,7 +35741,7 @@ console.log(betaTelemetryDestinationTestResponse.result);
 destinationID: string; // path parameter
 
 interface TelemetryDestinationTestParams {
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -35015,7 +35781,6 @@ interface BetaTelemetryDestinationTestFailure {
 
 - Signature: `client.beta.organization.telemetryDestinations.workspaces.list(destinationID: string, params?: WorkspaceListParams, options?: RequestOptions): PageCursor<BetaTelemetryDestinationWorkspace>`
 - Endpoint: `GET /v1/organizations/telemetry_destinations/{destination_id}/workspaces`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 List the workspaces on a destination's workspace list, newest entry first.
 
@@ -35067,7 +35832,7 @@ interface WorkspaceListParams {
   limit?: number; // query parameter, format: int32
   /** Opaque cursor from a previous response's `next_page`. Leave it out to get the first page. */
   page?: string; // query parameter
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -35091,7 +35856,6 @@ interface BetaTelemetryDestinationWorkspace {
 
 - Signature: `client.beta.organization.telemetryDestinations.workspaces.add(workspaceID: string, params: WorkspaceAddParams, options?: RequestOptions): BetaTelemetryDestinationWorkspace`
 - Endpoint: `POST /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 Add one workspace to a destination's workspace list.
 
@@ -35138,7 +35902,7 @@ workspaceID: string; // path parameter
 interface WorkspaceAddParams {
   /** ID of the destination (`tdst_...`). */
   destination_id: string; // path parameter
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -35147,7 +35911,6 @@ interface WorkspaceAddParams {
 
 - Signature: `client.beta.organization.telemetryDestinations.workspaces.remove(workspaceID: string, params: WorkspaceRemoveParams, options?: RequestOptions): BetaDeletedTelemetryDestinationWorkspace`
 - Endpoint: `DELETE /v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}`
-- Beta header: `anthropic-beta: telemetry-destinations-2026-08-11`
 
 Remove one workspace from a destination's workspace list.
 
@@ -35193,7 +35956,7 @@ workspaceID: string; // path parameter
 interface WorkspaceRemoveParams {
   /** ID of the destination (`tdst_...`). */
   destination_id: string; // path parameter
-  /** This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header. */
+  /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
 }
 ```
@@ -35569,7 +36332,8 @@ console.log(betaDeletedOrganizationWebhookEndpoint.id);
 ```json
 {
   "id": "id",
-  "type": "webhook_endpoint_deleted"
+  "type": "webhook_endpoint_deleted",
+  "webhook_endpoint_id": "webhook_endpoint_id"
 }
 ```
 
@@ -35593,6 +36357,11 @@ interface BetaDeletedOrganizationWebhookEndpoint {
   /** Always `webhook_endpoint_deleted`. */
   type: "webhook_endpoint_deleted";
   /** ID of the deleted webhook endpoint. */
+  webhook_endpoint_id: string;
+  /**
+   * ID of the deleted webhook endpoint.
+   * @deprecated Use `webhook_endpoint_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -35706,6 +36475,7 @@ for await (const betaProjectTagKey of client.beta.organization.apps.projectTagKe
     {
       "id": "id",
       "allow_any_value": true,
+      "allow_on_chats_and_sessions": true,
       "archived_at": "2019-12-27T18:11:19.117Z",
       "created_at": "2019-12-27T18:11:19.117Z",
       "key": "key",
@@ -35742,6 +36512,8 @@ interface BetaProjectTagKey {
   id: string;
   /** Whether a project can be given a value that is not on the key's list. If `true`, it can be given any valid value except the key's archived listed values. If `false`, it can be given only the key's active listed values. */
   allow_any_value: boolean;
+  /** Whether the tag key is also allowed on chats and sessions. Always `false` while the key is archived. */
+  allow_on_chats_and_sessions: boolean;
   /** RFC 3339 datetime at which the tag key was archived, or `null` while it is active. */
   archived_at: string | null; // format: date-time
   /** RFC 3339 datetime at which the tag key was created. */
@@ -35793,6 +36565,7 @@ console.log(betaProjectTagKey.id);
 {
   "id": "id",
   "allow_any_value": true,
+  "allow_on_chats_and_sessions": true,
   "archived_at": "2019-12-27T18:11:19.117Z",
   "created_at": "2019-12-27T18:11:19.117Z",
   "key": "key",
@@ -37605,6 +38378,7 @@ console.log(betaClaudeTagDeletedSlackChannel.id);
 ```json
 {
   "id": "id",
+  "slack_channel_id": "slack_channel_id",
   "type": "slack_channel_deleted"
 }
 ```
@@ -37627,7 +38401,12 @@ interface SlackChannelDeleteParams {
 /** Confirms that a Slack channel was removed from Claude Tag. */
 interface BetaClaudeTagDeletedSlackChannel {
   type: "slack_channel_deleted";
-  /** The removed channel's identifier. */
+  /** The removed channel's identifier, starting with `slch_`. */
+  slack_channel_id: string;
+  /**
+   * The removed channel's identifier.
+   * @deprecated Use `slack_channel_id` instead. It always has the same value as `id`.
+   */
   id: string;
 }
 ```
@@ -38495,7 +39274,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - Endpoint: `GET /v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
 - Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
 
-Get the GitHub repositories a Bundle grants Claude read and write access to, by their current names. Read-only access, access to a personal account's repositories, and access that Claude's GitHub App cannot use now are not returned.
+Get the GitHub repositories a Bundle grants Claude write access or read-only access to, by their current names. Access to a personal account's repositories and access that Claude's GitHub App cannot use now are not returned.
 
 #### Example request
 
@@ -38519,6 +39298,9 @@ console.log(betaClaudeTagBundleRepositories.bundle_id);
 ```json
 {
   "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "read_only_repositories": [
+    "acme/docs"
+  ],
   "repositories": [
     "acme/api",
     "acme-labs/*"
@@ -38542,12 +39324,14 @@ interface RepositoryRetrieveParams {
 #### Returns
 
 ```ts
-/** The GitHub repositories a Bundle grants Claude read and write access to. */
+/** The GitHub repositories a Bundle grants Claude write access or read-only access to. */
 interface BetaClaudeTagBundleRepositories {
   type: "bundle_repositories";
   /** The Bundle's identifier, starting with `capp_`. */
   bundle_id: string;
-  /** Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing. */
+  /** The repositories with read-only access, spelled and sorted like `repositories`. A repository with write access is only in `repositories`. */
+  read_only_repositories: Array<string>;
+  /** The repositories with write access. Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing. */
   repositories: Array<string>;
 }
 ```
@@ -38578,7 +39362,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - Endpoint: `POST /v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
 - Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
 
-Replace the GitHub repositories a Bundle grants Claude read and write access to. `repositories` left out changes nothing, and null or an empty list clears them. An entry the Bundle does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding `owner/*` removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+Replace the GitHub repositories a Bundle grants Claude write access or read-only access to. A list left out is unchanged, and null or an empty list clears it. To move a repository from one list to the other, send both lists. An entry the list does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding `owner/*` removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### Example request
 
@@ -38592,7 +39376,7 @@ const client = new Anthropic({
 const betaClaudeTagBundleRepositories =
   await client.beta.organization.claudeTag.bundles.repositories.update(
     "capp_011CZkZjLP1cWxj5EtMmdgbq",
-    { repositories: ["acme/api", "acme-labs/*"] }
+    { read_only_repositories: ["acme/docs"], repositories: ["acme/api", "acme-labs/*"] }
   );
 
 console.log(betaClaudeTagBundleRepositories.bundle_id);
@@ -38603,6 +39387,9 @@ console.log(betaClaudeTagBundleRepositories.bundle_id);
 ```json
 {
   "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "read_only_repositories": [
+    "acme/docs"
+  ],
   "repositories": [
     "acme/api",
     "acme-labs/*"
@@ -38618,6 +39405,8 @@ console.log(betaClaudeTagBundleRepositories.bundle_id);
 bundleID: string; // path parameter
 
 interface RepositoryUpdateParams {
+  /** The whole list of repositories with read-only access. Each entry the update adds has the form `owner/repo`. Order and letter case are ignored. At most 1,000 distinct entries when the update adds one. Null or an empty list clears it. */
+  read_only_repositories?: Array<string> | null;
   /** The whole list, in the forms a read returns. Order and letter case are ignored. At most 1,000 distinct entries when the update adds one. Null or an empty list clears it. */
   repositories?: Array<string> | null;
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
@@ -38655,11 +39444,15 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaRepositoryReadOnlyError` (HTTP status 400, error code `repository_read_only`)
 
-  An added entry would raise read-only access that the Bundle grants. Read-only access is changed in claude.ai.
+  An added entry of `repositories` would raise read-only access that the Bundle grants, and the request leaves `read_only_repositories` out.
 
 - `BetaRepositoryRenamedError` (HTTP status 400, error code `repository_renamed`)
 
   An added entry is a former name of a repository that is available to the organization.
+
+- `BetaRepositoryWritableError` (HTTP status 400, error code `repository_writable`)
+
+  An added entry of `read_only_repositories` names a repository that the Bundle grants write access to, and the request leaves `repositories` out.
 
 - `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
 
@@ -38989,6 +39782,7 @@ console.log(betaClaudeTagDeletedBundleTarget.id);
 ```json
 {
   "id": "id",
+  "bundle_target_id": "bundle_target_id",
   "type": "bundle_target_deleted"
 }
 ```
@@ -39014,6 +39808,11 @@ interface TargetDeleteParams {
 interface BetaClaudeTagDeletedBundleTarget {
   type: "bundle_target_deleted";
   /** The identifier the Bundle Target had. */
+  bundle_target_id: string;
+  /**
+   * The identifier the Bundle Target had.
+   * @deprecated Use `bundle_target_id` instead. It always has the same value as `id`.
+   */
   id: string;
 }
 ```
@@ -39145,7 +39944,7 @@ console.log(betaManagedAgentsBedrockAgent.id);
 
 ```ts
 interface BedrockAgentCreateParams {
-  /** The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent. */
+  /** The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent. */
   execution_identity: BetaManagedAgentsAWSRoleExecutionIdentityParams;
   /** Model identifier. Amazon Bedrock takes an inference profile ID, such as `us.anthropic.claude-sonnet-5-5`. The prefix of the ID, such as `us.`, `eu.` or `global.`, decides where the model runs. Amazon Bedrock refuses these with a 400 error: a Claude model name (`claude-sonnet-5-5`), an ID with no geography prefix (`anthropic.claude-sonnet-5-5`) and an inference profile ARN. Send the inference profile ID as a string, or as `id` in an object. */
   model: string | BetaManagedAgentsBedrockModelConfigParams;
@@ -39163,7 +39962,7 @@ interface BedrockAgentCreateParams {
   skills?: Array<BetaManagedAgentsSandboxSkillParams> | null;
   /** System prompt for the agent. */
   system?: string | null; // maxLength: 100000
-  /** Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
+  /** Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
   tools?: Array<BetaManagedAgentsBedrockAgentToolParams> | null;
   /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -39208,7 +40007,7 @@ interface BetaManagedAgentsBedrockAgent {
   updated_at: string; // format: date-time
   /** The agent's current version. Starts at 1 and increments when an update changes the agent. */
   version: number; // format: int32
-  /** The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create. */
+  /** The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create. */
   execution_identity?: BetaManagedAgentsAWSRoleExecutionIdentity | null;
 }
 ```
@@ -39249,7 +40048,7 @@ type BetaManagedAgentsSandboxSkillParams = BetaManagedAgentsSandboxPathSkillPara
 
 type BetaManagedAgentsBedrockAgentToolParams = BetaManagedAgentsAgentToolset20260401Params | BetaManagedAgentsMCPToolsetParams | BetaManagedAgentsCustomToolParams | BetaManagedAgentsMemoryToolset20261030Params;
 
-type BetaManagedAgentsCallerIdentity = BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor;
+type BetaManagedAgentsCallerIdentity = BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor | BetaManagedAgentsIAMUserActor | BetaManagedAgentsRootUserActor;
 
 interface BetaManagedAgentsAWSAgentCoreGatewayMCPServer {
   type: "aws_agentcore_gateway";
@@ -39278,7 +40077,7 @@ interface BetaManagedAgentsSandboxPathSkillParams {
   path: string; // minLength: 1, maxLength: 1024, pattern: ^/[\x20-\x7E]*$
 }
 
-/** An S3 folder that contains skills. It is mounted read-only at `mount_path` each time the session's sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or any request that names this entry fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. The runtime's execution role must be able to list and read the folder. That role is not the one in `execution_identity`. */
+/** An S3 folder that contains skills. It is mounted read-only at `mount_path` each time the session's sandbox starts. If S3 folders and files are not turned on for your account, any request that names this entry fails with a 400 error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. The sandbox's execution role must be able to list and read the folder. That role is not the one in `execution_identity`. */
 interface BetaManagedAgentsS3MountSkillParams {
   type: "s3_mount";
   /** Where the folder is mounted in the sandbox: a path under `/mnt/` of letters, digits, `.`, `_`, `-` and `/`, with no empty, "." or ".." segment and no trailing `/`. Up to 1024 characters, and up to 255 characters in each segment. A segment is the text between two `/`, or the text after the last `/`. Not `/mnt/workspace`, `/mnt/memory`, or anything under either. */
@@ -39289,23 +40088,27 @@ interface BetaManagedAgentsS3MountSkillParams {
   s3_uri: string; // maxLength: 1024, pattern: ^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9](/(\{session_id\}|[A-Za-z0-9][A-Za-z0-9._-]{0,254}))+/?$
 }
 
-/** A person who signed in through an identity provider. */
-interface BetaManagedAgentsPersonActor {
-  type: "person_actor";
-  /** The person's identity provider. */
-  issuer: string; // maxLength: 512
-  /** The person's subject at that identity provider. */
-  subject: string; // maxLength: 1024
+/** Gives an agent the memory tools, through which it reads and writes the memory stores attached to its session. An entry with `type` alone enables every memory tool with `always_allow`. A thread is offered a memory tool only if its own agent's entry enables it and the session has a `memory_store` resource. A writing tool also needs a store attached `read_write`. */
+interface BetaManagedAgentsMemoryToolset20261030Params {
+  type: "memory_toolset_20261030";
+  /** Per-tool configuration overrides. Null is treated as an empty array. */
+  configs?: Array<BetaManagedAgentsMemoryToolConfigParams> | null;
+  /** Default configuration applied to all tools in this set. Defaults: `enabled` true, `permission_policy` `always_allow`. */
+  default_config?: BetaManagedAgentsAgentToolsetDefaultConfigParams | null;
 }
 
-/** An IAM role. */
-interface BetaManagedAgentsRoleActor {
-  type: "role_actor";
-  /** The IAM role's ARN. */
-  arn: string; // maxLength: 768
-  /** The IAM role's unique ID. */
-  role_id: string; // maxLength: 128
+interface BetaManagedAgentsMemoryToolConfigParams {
+  /** Optional. Must equal `name`. */
+  type?: BetaManagedAgentsMemoryToolName;
+  /** The memory tool this entry configures. At most one entry per tool. */
+  name: BetaManagedAgentsMemoryToolName;
+  /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
+  enabled?: boolean | null;
+  /** Permission policy for this tool. Overrides the default_config setting. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
 }
+
+type BetaManagedAgentsMemoryToolName = "memory_list" | "memory_read" | "memory_search" | "memory_write" | "memory_str_replace" | "memory_append" | "memory_delete";
 
 /** A folder in the session's sandbox that contains skills, as returned in API responses. */
 interface BetaManagedAgentsSandboxPathSkill {
@@ -39344,27 +40147,39 @@ interface BetaManagedAgentsMemoryToolConfig {
   permission_policy: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy;
 }
 
-/** Gives an agent the memory tools, through which it reads and writes the memory stores attached to its session. An entry with `type` alone enables every memory tool with `always_allow`. A thread is offered a memory tool only if its own agent's entry enables it and the session has a `memory_store` resource. A writing tool also needs a store attached `read_write`. */
-interface BetaManagedAgentsMemoryToolset20261030Params {
-  type: "memory_toolset_20261030";
-  /** Per-tool configuration overrides. Null is treated as an empty array. */
-  configs?: Array<BetaManagedAgentsMemoryToolConfigParams> | null;
-  /** Default configuration applied to all tools in this set. Defaults: `enabled` true, `permission_policy` `always_allow`. */
-  default_config?: BetaManagedAgentsAgentToolsetDefaultConfigParams | null;
+/** A person who signed in through an identity provider. */
+interface BetaManagedAgentsPersonActor {
+  type: "person_actor";
+  /** The person's identity provider. */
+  issuer: string; // maxLength: 512
+  /** The person's subject at that identity provider. */
+  subject: string; // maxLength: 1024
 }
 
-interface BetaManagedAgentsMemoryToolConfigParams {
-  /** Optional. Must equal `name`. */
-  type?: BetaManagedAgentsMemoryToolName;
-  /** The memory tool this entry configures. At most one entry per tool. */
-  name: BetaManagedAgentsMemoryToolName;
-  /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
-  enabled?: boolean | null;
-  /** Permission policy for this tool. Overrides the default_config setting. */
-  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
+/** An IAM role. */
+interface BetaManagedAgentsRoleActor {
+  type: "role_actor";
+  /** The IAM role's ARN. */
+  arn: string; // maxLength: 768
+  /** The IAM role's unique ID. */
+  role_id: string; // maxLength: 128
 }
 
-type BetaManagedAgentsMemoryToolName = "memory_list" | "memory_read" | "memory_search" | "memory_write" | "memory_str_replace" | "memory_append" | "memory_delete";
+/** An IAM user. */
+interface BetaManagedAgentsIAMUserActor {
+  type: "iam_user_actor";
+  /** The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID. */
+  arn: string; // maxLength: 768
+  /** The IAM user's unique ID. */
+  iam_user_id: string; // maxLength: 128
+}
+
+/** The root user of an AWS account. */
+interface BetaManagedAgentsRootUserActor {
+  type: "root_user_actor";
+  /** The root user's ARN. */
+  arn: string; // maxLength: 768
+}
 ```
 
 ### List Agents
@@ -39688,7 +40503,7 @@ interface BedrockAgentUpdateParams {
   skills?: Array<BetaManagedAgentsSandboxSkillParams> | null;
   /** System prompt. Omit to preserve; send null to clear. */
   system?: string | null; // maxLength: 100000
-  /** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
+  /** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 256. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
   tools?: Array<BetaManagedAgentsBedrockAgentToolParams> | null;
   /** The agent's current version, used to prevent concurrent overwrites. Obtain this value from a create or retrieve response. Must be at least 1 if specified. When supplied, the request fails if it does not match the server's current version; omit, or send null, to apply the update unconditionally. */
   version?: number | null; // format: int32
@@ -39875,7 +40690,7 @@ To set up the client, see [Claude Managed Agents for Amazon Bedrock](https://pla
 - Endpoint: `POST /anthropic/v1/sessions`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
-Creates a session. In a session that has an `s3_mount` or `s3_object` resource, `initial_events` start the sandbox, and the request does not wait for it: if the sandbox does not start, the session is still created. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted in `initial_events` are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with `initial_events` can wait for the sandbox and fail if it does not start.
+Creates a session. In a session that has an `s3_mount` or `s3_object` resource, a request with `initial_events` tries to start the sandbox and does not wait for it: if the sandbox does not start, the session is still created. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted in `initial_events` are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with `initial_events` can wait for the sandbox and fail if it does not start.
 
 #### Example request
 
@@ -40005,7 +40820,7 @@ interface BedrockSessionCreateParams {
   agent: string | BetaManagedAgentsAgentParams | BetaManagedAgentsBedrockAgentWithOverridesParams;
   /** ARN of the sandbox where the session's built-in tools run. Up to 2048 printable ASCII characters, with no space and no `#`. */
   environment_id: string; // maxLength: 2048, pattern: ^arn:[!-"$-~]*$
-  /** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its `multiagent` roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that says `budget` is an unknown field, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that. */
+  /** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its `multiagent` roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that names `budget`, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that. */
   budget?: BetaManagedAgentsBudgetLimit;
   /** The IAM role that the session runs as, in your account, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is not the execution role of the sandbox that `environment_id` names. `role_arn` is the older name for this field. New code uses this field. A request with both fails with a 400 error. If the agent has a list of allowed roles, which no response shows, the role must be in that list, also when the session takes the agent's role, or the request fails with a 400 error. If that happens, use a new agent, which has no list. If you sign in as an IAM role, name the role here. If you leave out this field and `role_arn`, Amazon Bedrock can add a role, the session can take the agent's `execution_identity`, or the request can fail with a 400 error. To be sure of the role, name it. If you signed in through an identity provider (`person_actor`), you cannot name a role: a request that holds this field or `role_arn` fails. Amazon Bedrock can also refuse every agent operation, such as create agent and list agents. Leave out this field and `role_arn`, and send in `agent` only the ID of an agent that has an `execution_identity`. Only a caller that signs in as an IAM role can create that agent and give you its ID. The session runs as the agent's role. A create-session request on an agent with no role fails with a 400 error. */
   execution_identity?: BetaManagedAgentsAWSRoleExecutionIdentityParams;
@@ -40093,7 +40908,7 @@ interface BetaManagedAgentsBedrockAgentWithOverridesParams {
   skills?: Array<BetaManagedAgentsSandboxSkillParams> | null;
   /** Replacement system prompt. Up to 100,000 characters. Set to null to clear the agent's system prompt; omit to preserve it. */
   system?: string | null; // maxLength: 100000
-  /** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
+  /** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 256. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
   tools?: Array<BetaManagedAgentsBedrockAgentToolParams> | null;
   /** The specific `agent` version to use. Omit, or send null, to use the latest version. */
   version?: number | null; // format: int32
@@ -40143,7 +40958,7 @@ interface BetaManagedAgentsBedrockImageBlock {
   source: BetaManagedAgentsBase64ImageSource;
 }
 
-/** Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF. */
+/** Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`. */
 interface BetaManagedAgentsBedrockDocumentBlock {
   type: "document";
   /** The source of the document data. */
@@ -40156,7 +40971,7 @@ interface BetaManagedAgentsBedrockDocumentBlock {
 
 type BetaManagedAgentsBedrockDocumentSource = BetaManagedAgentsBase64DocumentSource | BetaManagedAgentsPlainTextDocumentSource;
 
-/** An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. */
+/** An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. */
 interface BetaManagedAgentsS3MountResourceParams {
   type: "s3_mount";
   /** The mode the folder is mounted in each time the sandbox starts. Required, so no folder starts writable unless you ask for it. In a `read_write` folder a tool can create, replace and delete files, but cannot append to or rename them. A save that appends, renames or changes a file in place fails and can leave the file empty, so a tool should build the file elsewhere and copy it in. This is only the starting mode. Code in the sandbox may be able to mount the folder again in the other mode, and can call S3 directly as the execution role of the sandbox that `environment_id` names. That role is not the one in `execution_identity`. To keep a folder read-only, give the sandbox's execution role no write access to it. In either mode, the sandbox's execution role must be able to list and read the folder. A folder that it can write but not read can mount while it is empty, and then fail at every start with `s3_access_denied_error` once it holds a file. */
@@ -40175,14 +40990,14 @@ interface BetaManagedAgentsS3MountResourceParams {
   is_output?: boolean | null;
 }
 
-/** One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an `s3_mount` folder mounted `read_write`. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_copy_error`. The session's agent must have the `read` tool enabled. The runtime's execution role must be able to read the object. That role is not the one in `execution_identity`. */
+/** One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an `s3_mount` folder mounted `read_write`. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must support S3 folders and files (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_copy_error`. The session's agent must have the `read` tool enabled. The sandbox's execution role must be able to read the object. That role is not the one in `execution_identity`. */
 interface BetaManagedAgentsS3ObjectResourceParams {
   type: "s3_object";
   /** Full path of the copied file, its name included: a path under `/mnt/` of letters, digits, `.`, `_`, `-` and `/`, with no empty, "." or ".." segment and no trailing `/`. Up to 1024 characters, and up to 255 characters in each segment. A segment is the text between two `/`, or the text after the last `/`. Not `/mnt/workspace` itself; a path under it is accepted. The copy fails with `s3_copy_error` if the session's tools cannot write there, so use a path they can write to, such as one under `/mnt/workspace`. It fails with `mount_path_conflict_error` if the path is on storage shared between sessions. */
   mount_path: string; // maxLength: 1024, pattern: ^/mnt(/[A-Za-z0-9._-]+)+$
   /** AWS Region of the bucket, such as `us-east-1`. */
   region: string; // minLength: 1, maxLength: 32, pattern: ^[a-z]{2}(-[a-z]+)+-[0-9]+$
-  /** The S3 object, as `s3://bucket/name` or `s3://bucket/folder/name`, with no trailing `/`. Up to 1024 bytes in total, with any `{session_id}` filled in, and up to 255 bytes in each name after the bucket. The bucket must be a general purpose bucket. Use the bucket's name, not an access point alias. Each folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits, `.`, `_` and `-`. The object's own name can hold spaces and letters of any script, as in `Q3 report.xlsx`. It cannot hold a control character, a double quote, a backtick, a backslash, braces, square or angle brackets, or any of `#`, `$`, `%`, `*`, `?`, `^`, `|` and `~`. It cannot begin with `-`, begin or end with a space, or be `.` or `..`. Some invisible or unassigned characters also fail with a 400 error. Write the name as S3 stores it: a space stays a space, not `%20`. If the service does not support spaces or other such characters in the object's name, the request fails with a 400 error, and a retry does not help. Copy the object to a name that begins with an ASCII letter or digit and holds only ASCII letters, digits, `.`, `_` and `-`, and send that name. Any name after the bucket can be exactly the template variable `{session_id}`, with no other text in that name. Send those characters as written: the service replaces them with the session's ID when the session is created. */
+  /** The S3 object, as `s3://bucket/name` or `s3://bucket/folder/name`, with no trailing `/`. Up to 1024 bytes in total, with any `{session_id}` filled in, and up to 255 bytes in each name after the bucket. The bucket must be a general purpose bucket. Use the bucket's name, not an access point alias. Each folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits, `.`, `_` and `-`. The object's own name is accepted if it follows the same rule. Other names can fail with a 400 error, as `Q3 report.xlsx` does, and a retry does not help. Copy the object to a name that follows the rule, and send that name. For more on object names, see the Claude Managed Agents for Amazon Bedrock guide. Any name after the bucket can instead be exactly the template variable `{session_id}`, with no other text in that name. Send those characters as written: the service replaces them with the session's ID when the session is created. */
   s3_uri: string; // maxLength: 1024, pattern: ^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/((\{session_id\}|[A-Za-z0-9][A-Za-z0-9._-]{0,254})/)*(\{session_id\}|[^\x00-\x20\x22-\x25\x2A\x2D\x2F\x3C\x3E\x3F\x5B-\x5E\x60\x7B-\x9F][^\x00-\x1F\x22-\x25\x2A\x2F\x3C\x3E\x3F\x5B-\x5E\x60\x7B-\x9F]{0,254})$
   /** What the file holds. Given to the model as context. Up to 1024 characters. */
   description?: string | null; // maxLength: 1024
@@ -40748,11 +41563,11 @@ sessionID: string; // path parameter
 interface BedrockSessionUpdateParams {
   /** Agent configuration update. Only `tools` and `mcp_servers` are updatable mid-session. The session must not be running. Null is treated as absent. */
   agent?: BetaManagedAgentsBedrockSessionAgentUpdate | null;
-  /** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its `max_list_cost` is at or below the session's consumed list cost, or if the session has used a model that has no list price. `null` skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an `s3_mount` or `s3_object` resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. If the service does not support this field, the request fails, even with `null`, with a 400 error that says `budget` is an unknown field, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was. */
+  /** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its `max_list_cost` is at or below the session's consumed list cost, or if the session has used a model that has no list price. `null` skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an `s3_mount` or `s3_object` resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. If the service does not support this field, the request fails with a 400 error that names `budget`, even with `null`, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was. */
   budget?: BetaManagedAgentsBudgetLimit | null;
   /** Changes to the metadata. Set a key to a string to add or replace it, or to null to delete it. Omit this field to keep the metadata as it is. Do not set the whole field to null. It does not clear the metadata: the service either ignores the null or fails the request with a 400 error and saves nothing. To clear the metadata, set each key to null. */
   metadata?: Record<string, string | null> | null;
-  /** Human-readable session title. */
+  /** Human-readable session title. Null leaves the title unchanged. */
   title?: string | null; // minLength: 1, maxLength: 500
   /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -40955,6 +41770,8 @@ interface BedrockSessionArchiveParams {
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/events`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
+Lists the session's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
+
 #### Example request
 
 ```ts
@@ -41147,7 +41964,7 @@ interface BetaManagedAgentsBedrockAgentMCPToolResultEvent {
   processed_at: string | null; // format: date-time
 }
 
-/** Event representing the result of an agent tool execution. */
+/** The result of a tool call that the service ran or ended itself, such as a memory tool call, or a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally gets a `user.tool_result` event instead, even when the sandbox does not start or stops answering. Clients cannot send either event. */
 interface BetaManagedAgentsBedrockAgentToolResultEvent {
   type: "agent.tool_result";
   /** Unique identifier for this event. */
@@ -41279,7 +42096,7 @@ interface BetaManagedAgentsS3MountErrorObject {
   message: string;
   /** The `mount_path` of the entry that failed. Null when it could not be identified. */
   path: string | null;
-  /** What the client should do next. Always `exhausted`. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason `retries_exhausted`. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no `session.status_idle` event follows. */
+  /** What the client should do next. Always `exhausted`. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason `retries_exhausted`. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no `session.status_idle` event follows. If the sandbox stopped while a tool call was running and the retry fails too, create a new session. */
   retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
 }
 
@@ -41323,7 +42140,7 @@ interface BetaManagedAgentsWorkingDirectoryErrorObject {
 - Endpoint: `POST /anthropic/v1/sessions/{session_id}/events`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
-Sends events to the session. Unless it holds only `user.interrupt` events, the request starts the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
+Sends events to the session. Unless it holds only `user.interrupt` events, the request tries to start the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
 
 #### Example request
 
@@ -41415,6 +42232,8 @@ interface BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams {
 - Signature: `client.beta.sessions.events.stream(sessionID: string, params?: BedrockEventStreamParams, options?: RequestOptions): Stream<BetaManagedAgentsStreamBedrockSessionEvents>`
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/events/stream`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
+
+Streams the session's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
 
 #### Example request
 
@@ -41832,6 +42651,8 @@ interface BedrockThreadArchiveParams {
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/threads/{thread_id}/events`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
+Lists the thread's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
+
 #### Example request
 
 ```ts
@@ -41897,6 +42718,8 @@ interface BedrockEventListParams {
 - Signature: `client.beta.sessions.threads.events.stream(threadID: string, params: BedrockEventStreamParams, options?: RequestOptions): Stream<BetaManagedAgentsStreamBedrockSessionThreadEvents>`
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/threads/{thread_id}/stream`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
+
+Streams the thread's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
 
 #### Example request
 
@@ -42765,7 +43588,7 @@ interface BetaManagedAgentsBedrockMemoryVersion {
 #### Types
 
 ```ts
-type BetaManagedAgentsBedrockMemoryActor = BetaManagedAgentsBedrockSessionActor | BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor;
+type BetaManagedAgentsBedrockMemoryActor = BetaManagedAgentsBedrockSessionActor | BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor | BetaManagedAgentsIAMUserActor | BetaManagedAgentsRootUserActor;
 
 /** A write that an agent made through a memory tool. */
 interface BetaManagedAgentsBedrockSessionActor {
@@ -42904,11 +43727,6 @@ interface BedrockMemoryVersionRedactParams {
 ## Types
 
 ```ts
-/** Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic. */
-interface BetaCMEKNotApprovedErrorDetails {
-  error_code: "cmek_not_approved";
-}
-
 /** The request is not supported for an organization that may use customer-managed encryption keys. */
 interface BetaCMEKNotRuledOutErrorDetails {
   error_code: "cmek_not_ruled_out";
@@ -42944,6 +43762,16 @@ interface BetaIPNotInAllowedRangeErrorDetails {
   error_code: "ip_not_in_allowed_range";
 }
 
+/** The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry. */
+interface BetaMCPServerNameInvalidErrorDetails {
+  error_code: "mcp_server_name_invalid";
+}
+
+/** An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`. */
+interface BetaOrganizationMCPServersDisabledErrorDetails {
+  error_code: "organization_mcp_servers_disabled";
+}
+
 /** The beta that the endpoint requires is not enabled for the organization. The message names the beta value. */
 interface BetaOrganizationNotEnrolledInBetaErrorDetails {
   error_code: "organization_not_enrolled_in_beta";
@@ -42972,10 +43800,5 @@ interface BetaStorageInUseErrorDetails {
 /** Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic. */
 interface BetaStorageNotApprovedErrorDetails {
   error_code: "storage_not_approved";
-}
-
-/** The request's `Content-Type` header names a charset other than UTF-8, ISO-8859-1 or US-ASCII. Send the request with no charset, or with one of these. */
-interface BetaUnsupportedCharsetErrorDetails {
-  error_code: "unsupported_charset";
 }
 ```

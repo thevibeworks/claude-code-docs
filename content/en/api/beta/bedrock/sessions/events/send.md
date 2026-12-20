@@ -7,7 +7,7 @@ url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/send
 
 **POST** `/anthropic/v1/sessions/{session_id}/events`
 
-Sends events to the session. Unless it holds only `user.interrupt` events, the request starts the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
+Sends events to the session. Unless it holds only `user.interrupt` events, the request tries to start the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
 
 ## Path parameters
 
@@ -133,49 +133,11 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 ## Body parameters
 
@@ -235,7 +197,7 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
       - `BetaManagedAgentsBedrockDocumentBlock object`
 
-        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
         - `type: "document"`
 
@@ -740,6 +702,36 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
             The IAM role's unique ID.
 
             maxLength: 128
+
+        - `BetaManagedAgentsIAMUserActor object`
+
+          An IAM user.
+
+          - `type: "iam_user_actor"`
+
+          - `arn: string`
+
+            The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+            maxLength: 768
+
+          - `iam_user_id: string`
+
+            The IAM user's unique ID.
+
+            maxLength: 128
+
+        - `BetaManagedAgentsRootUserActor object`
+
+          The root user of an AWS account.
+
+          - `type: "root_user_actor"`
+
+          - `arn: string`
+
+            The root user's ARN.
+
+            maxLength: 768
 
       - `processed_at: optional string`
 

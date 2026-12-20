@@ -3753,7 +3753,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `FrontierLlm("frontier_llm")`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `ReasoningExtraction("reasoning_extraction")`
 
@@ -4119,6 +4119,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `AnthropicCmekNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `AnthropicCompactionBlockAmbiguousException` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -4227,6 +4231,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `AnthropicOrganizationMediaUrlsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `AnthropicUserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -4259,6 +4267,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
+- `AnthropicSchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
 - `AnthropicCmekKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -4280,10 +4292,7 @@ using Anthropic.Models.Messages;
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = Model.ClaudeOpus5_5,
 };
 
@@ -4358,10 +4367,7 @@ var client = new AnthropicBedrockMantleClient();
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -7273,6 +7279,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
+- `AnthropicOrganizationMediaUrlsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `AnthropicRequestBodyTooLargeAfterDecodingException` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
   The compressed request body exceeds the request size limit once decoded.
@@ -7293,10 +7303,7 @@ using Anthropic.Models.Messages;
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = Model.ClaudeOpus5_5,
 };
 
@@ -7325,10 +7332,7 @@ var client = new AnthropicBedrockMantleClient();
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new UserMessageParam("Hello, world")
-    ],
+    Messages = [new UserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -9511,7 +9515,7 @@ Console.WriteLine(messageTokensCount);
 
   - `JsonElement ToolsetName = "browser"`
 
-### Browser Javascript Exec Config
+### Browser JavaScript Exec Config
 
 - `class BrowserJavascriptExecConfig`
 
@@ -9525,7 +9529,7 @@ Console.WriteLine(messageTokensCount);
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Browser Javascript Exec Input
+### Browser JavaScript Exec Input
 
 - `class BrowserJavascriptExecInput`
 
@@ -9541,7 +9545,7 @@ Console.WriteLine(messageTokensCount);
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Browser Javascript Exec Tool Use Block
+### Browser JavaScript Exec Tool Use Block
 
 - `class BrowserJavascriptExecToolUseBlock`
 
@@ -21426,7 +21430,7 @@ Console.WriteLine(messageTokensCount);
 
       - `FrontierLlm("frontier_llm")`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `ReasoningExtraction("reasoning_extraction")`
 
@@ -26420,7 +26424,7 @@ Console.WriteLine(messageTokensCount);
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 
@@ -27412,7 +27416,7 @@ Console.WriteLine(messageTokensCount);
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 
@@ -28470,7 +28474,7 @@ Console.WriteLine(messageTokensCount);
 
           - `FrontierLlm("frontier_llm")`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `ReasoningExtraction("reasoning_extraction")`
 
@@ -28850,7 +28854,7 @@ Console.WriteLine(messageTokensCount);
 
     - `FrontierLlm("frontier_llm")`
 
-      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
     - `ReasoningExtraction("reasoning_extraction")`
 
@@ -28869,6 +28873,12 @@ Console.WriteLine(messageTokensCount);
     Human-readable explanation of the refusal.
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `class SchemaCompilationRateLimitExceededErrorDetails`
+
+  - `JsonElement ErrorCode = "schema_compilation_rate_limit_exceeded"`
 
 ### Search Result Block Param
 
@@ -31258,7 +31268,7 @@ Console.WriteLine(messageTokensCount);
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Tool Search Tool Bm25 20251119
+### Tool Search Tool BM25 20251119
 
 - `class ToolSearchToolBm25_20251119`
 
@@ -38839,6 +38849,20 @@ HTTP status 404, error code `thread_not_found`
 
     - `JsonElement ErrorCode = "thread_not_found"`
 
+### AnthropicSchemaCompilationRateLimitExceededException
+
+HTTP status 429, error code `schema_compilation_rate_limit_exceeded`
+
+- `class AnthropicSchemaCompilationRateLimitExceededException : AnthropicRateLimitException`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `string ErrorCode = "schema_compilation_rate_limit_exceeded"`
+
+  - `SchemaCompilationRateLimitExceededErrorDetails Details`
+
+    - `JsonElement ErrorCode = "schema_compilation_rate_limit_exceeded"`
+
 ### AnthropicCompactionUnavailableException
 
 HTTP status 529, error code `compaction_unavailable`
@@ -42122,8 +42146,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Messages = Anthropic.Models.Messages;
 using Anthropic.Models.Messages.Batches;
+using Messages = Anthropic.Models.Messages;
 
 BatchCreateParams parameters = new()
 {
@@ -42135,10 +42159,7 @@ BatchCreateParams parameters = new()
             Params = new()
             {
                 MaxTokens = 1024,
-                Messages =
-                [
-                    new Messages::UserMessageParam("Hello, world")
-                ],
+                Messages = [new Messages::UserMessageParam("Hello, world")],
                 Model = Messages::Model.ClaudeOpus5_5,
                 CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                 Container = new Messages::ContainerParams()
@@ -42154,15 +42175,9 @@ BatchCreateParams parameters = new()
                         },
                     ],
                 },
-                Diagnostics = new()
-                {
-                    PreviousMessageID = "previous_message_id"
-                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
                 InferenceGeo = "inference_geo",
-                Metadata = new()
-                {
-                    UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b"
-                },
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
                 OutputConfig = new()
                 {
                     Effort = Messages::Effort.Low,
@@ -42170,19 +42185,15 @@ BatchCreateParams parameters = new()
                     {
                         Schema = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
                 },
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
-                StopSequences =
-                [
-                    "string"
-                ],
+                StopSequences = ["string"],
                 Stream = false,
                 System = new(
-
                     [
                         new Messages::TextBlockParam()
                         {
@@ -42204,12 +42215,9 @@ BatchCreateParams parameters = new()
                 ),
                 Thinking = new Messages::ThinkingConfigAdaptive()
                 {
-                    Display = Messages::Display.Summarized
+                    Display = Messages::Display.Summarized,
                 },
-                ToolChoice = new Messages::ToolChoiceAuto()
-                {
-                    DisableParallelToolUse = true
-                },
+                ToolChoice = new Messages::ToolChoiceAuto() { DisableParallelToolUse = true },
                 Tools =
                 [
                     new Messages::Tool()
@@ -42218,33 +42226,33 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "The city and state, e.g. San Francisco, CA",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
-                                { "unit", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
                             },
-                            Required =
-                            [
-                                "location"
-                            ],
+                            Required = ["location"],
                         },
                         Name = "name",
-                        AllowedCallers =
-                        [
-                            Messages::ToolAllowedCaller.Direct
-                        ],
+                        AllowedCallers = [Messages::ToolAllowedCaller.Direct],
                         CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                         DeferLoading = true,
                         Description = "Get the current weather in a given location",
@@ -42862,7 +42870,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `required string MessageBatchID`
+
+    ID of the Message Batch.
+
   - `required string ID`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -42896,6 +42910,7 @@ Console.WriteLine(deletedMessageBatch);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -43825,7 +43840,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `FrontierLlm("frontier_llm")`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `ReasoningExtraction("reasoning_extraction")`
 
@@ -44126,7 +44141,9 @@ using Anthropic.Models.Messages.Batches;
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 
-await foreach (var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters))
+await foreach (
+    var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters)
+)
 {
     Console.WriteLine(messageBatchIndividualResponse);
 }

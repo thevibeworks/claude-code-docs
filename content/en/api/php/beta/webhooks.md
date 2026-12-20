@@ -125,13 +125,19 @@ var_dump($event);
 
   - `"agent.archived" type`
 
-  - `string id`
+  - `string agentID`
 
     ID of the agent that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Created Event Data
 
@@ -139,13 +145,19 @@ var_dump($event);
 
   - `"agent.created" type`
 
-  - `string id`
+  - `string agentID`
 
     ID of the agent that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Deleted Event Data
 
@@ -153,13 +165,19 @@ var_dump($event);
 
   - `"agent.deleted" type`
 
-  - `string id`
+  - `string agentID`
 
     ID of the agent that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Updated Event Data
 
@@ -167,7 +185,7 @@ var_dump($event);
 
   - `"agent.updated" type`
 
-  - `string id`
+  - `string agentID`
 
     ID of the agent that triggered the event.
 
@@ -175,19 +193,31 @@ var_dump($event);
 
   - `string workspaceID`
 
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Archived Event Data
 
 - `class BetaWebhookDeploymentArchivedEventData`
 
   - `"deployment.archived" type`
 
-  - `string id`
+  - `string deploymentID`
 
     ID of the deployment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Created Event Data
 
@@ -195,13 +225,19 @@ var_dump($event);
 
   - `"deployment.created" type`
 
-  - `string id`
+  - `string deploymentID`
 
     ID of the deployment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Deleted Event Data
 
@@ -209,13 +245,19 @@ var_dump($event);
 
   - `"deployment.deleted" type`
 
-  - `string id`
+  - `string deploymentID`
 
     ID of the deployment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Paused Event Data
 
@@ -223,13 +265,19 @@ var_dump($event);
 
   - `"deployment.paused" type`
 
-  - `string id`
+  - `string deploymentID`
 
     ID of the deployment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Failed Event Data
 
@@ -237,13 +285,19 @@ var_dump($event);
 
   - `"deployment_run.failed" type`
 
-  - `string id`
+  - `string deploymentRunID`
 
     ID of the deployment run that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Started Event Data
 
@@ -251,13 +305,19 @@ var_dump($event);
 
   - `"deployment_run.started" type`
 
-  - `string id`
+  - `string deploymentRunID`
 
     ID of the deployment run that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Succeeded Event Data
 
@@ -265,7 +325,7 @@ var_dump($event);
 
   - `"deployment_run.succeeded" type`
 
-  - `string id`
+  - `string deploymentRunID`
 
     ID of the deployment run that triggered the event.
 
@@ -273,19 +333,31 @@ var_dump($event);
 
   - `string workspaceID`
 
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Unpaused Event Data
 
 - `class BetaWebhookDeploymentUnpausedEventData`
 
   - `"deployment.unpaused" type`
 
-  - `string id`
+  - `string deploymentID`
 
     ID of the deployment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Updated Event Data
 
@@ -293,7 +365,7 @@ var_dump($event);
 
   - `"deployment.updated" type`
 
-  - `string id`
+  - `string deploymentID`
 
     ID of the deployment that triggered the event.
 
@@ -301,19 +373,31 @@ var_dump($event);
 
   - `string workspaceID`
 
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Environment Archived Event Data
 
 - `class BetaWebhookEnvironmentArchivedEventData`
 
   - `"environment.archived" type`
 
-  - `string id`
+  - `string environmentID`
 
     ID of the environment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Created Event Data
 
@@ -321,13 +405,19 @@ var_dump($event);
 
   - `"environment.created" type`
 
-  - `string id`
+  - `string environmentID`
 
     ID of the environment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Deleted Event Data
 
@@ -335,13 +425,19 @@ var_dump($event);
 
   - `"environment.deleted" type`
 
-  - `string id`
+  - `string environmentID`
 
     ID of the environment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Updated Event Data
 
@@ -349,13 +445,19 @@ var_dump($event);
 
   - `"environment.updated" type`
 
-  - `string id`
+  - `string environmentID`
 
     ID of the environment that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Event
 
@@ -383,175 +485,253 @@ var_dump($event);
 
     - `"session.created" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionPendingEventData`
 
     - `"session.pending" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionRunningEventData`
 
     - `"session.running" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionIdledEventData`
 
     - `"session.idled" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionRequiresActionEventData`
 
     - `"session.requires_action" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionArchivedEventData`
 
     - `"session.archived" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionDeletedEventData`
 
     - `"session.deleted" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusRescheduledEventData`
 
     - `"session.status_rescheduled" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusRunStartedEventData`
 
     - `"session.status_run_started" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusIdledEventData`
 
     - `"session.status_idled" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusTerminatedEventData`
 
     - `"session.status_terminated" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionThreadCreatedEventData`
 
     - `"session.thread_created" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
-
-    - `string organizationID`
 
     - `string sessionThreadID`
 
       ID of the session thread this event refers to.
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionThreadIdledEventData`
 
     - `"session.thread_idled" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
-
-    - `string organizationID`
 
     - `string sessionThreadID`
 
       ID of the session thread this event refers to.
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionThreadTerminatedEventData`
 
     - `"session.thread_terminated" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
-
-    - `string organizationID`
 
     - `string sessionThreadID`
 
@@ -559,111 +739,159 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
     - `"session.outcome_evaluation_ended" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCreatedEventData`
 
     - `"vault.created" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string vaultID`
 
       ID of the vault that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultArchivedEventData`
 
     - `"vault.archived" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string vaultID`
 
       ID of the vault that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultDeletedEventData`
 
     - `"vault.deleted" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string vaultID`
 
       ID of the vault that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialCreatedEventData`
 
     - `"vault_credential.created" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string vaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `string organizationID`
 
     - `string vaultID`
 
       ID of the vault that owns this credential.
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialArchivedEventData`
 
     - `"vault_credential.archived" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string vaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `string organizationID`
 
     - `string vaultID`
 
       ID of the vault that owns this credential.
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialDeletedEventData`
 
     - `"vault_credential.deleted" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string vaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `string organizationID`
 
     - `string vaultID`
 
       ID of the vault that owns this credential.
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialRefreshFailedEventData`
 
     - `"vault_credential.refresh_failed" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string vaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `string organizationID`
 
     - `string vaultID`
 
@@ -671,59 +899,89 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookSessionUpdatedEventData`
 
     - `"session.updated" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookAgentCreatedEventData`
 
     - `"agent.created" type`
 
-    - `string id`
+    - `string agentID`
 
       ID of the agent that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookAgentArchivedEventData`
 
     - `"agent.archived" type`
 
-    - `string id`
+    - `string agentID`
 
       ID of the agent that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookAgentDeletedEventData`
 
     - `"agent.deleted" type`
 
-    - `string id`
+    - `string agentID`
 
       ID of the agent that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentPausedEventData`
 
     - `"deployment.paused" type`
 
-    - `string id`
+    - `string deploymentID`
 
       ID of the deployment that triggered the event.
 
@@ -731,11 +989,17 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentRunFailedEventData`
 
     - `"deployment_run.failed" type`
 
-    - `string id`
+    - `string deploymentRunID`
 
       ID of the deployment run that triggered the event.
 
@@ -743,35 +1007,53 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentCreatedEventData`
 
     - `"deployment.created" type`
 
-    - `string id`
+    - `string deploymentID`
 
       ID of the deployment that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentUpdatedEventData`
 
     - `"deployment.updated" type`
 
-    - `string id`
+    - `string deploymentID`
 
       ID of the deployment that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentUnpausedEventData`
 
     - `"deployment.unpaused" type`
 
-    - `string id`
+    - `string deploymentID`
 
       ID of the deployment that triggered the event.
 
@@ -779,11 +1061,17 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookAgentUpdatedEventData`
 
     - `"agent.updated" type`
 
-    - `string id`
+    - `string agentID`
 
       ID of the agent that triggered the event.
 
@@ -791,23 +1079,35 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentArchivedEventData`
 
     - `"deployment.archived" type`
 
-    - `string id`
+    - `string deploymentID`
 
       ID of the deployment that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentRunStartedEventData`
 
     - `"deployment_run.started" type`
 
-    - `string id`
+    - `string deploymentRunID`
 
       ID of the deployment run that triggered the event.
 
@@ -815,11 +1115,17 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentDeletedEventData`
 
     - `"deployment.deleted" type`
 
-    - `string id`
+    - `string deploymentID`
 
       ID of the deployment that triggered the event.
 
@@ -827,11 +1133,17 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentRunSucceededEventData`
 
     - `"deployment_run.succeeded" type`
 
-    - `string id`
+    - `string deploymentRunID`
 
       ID of the deployment run that triggered the event.
 
@@ -839,47 +1151,71 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookEnvironmentCreatedEventData`
 
     - `"environment.created" type`
 
-    - `string id`
+    - `string environmentID`
 
       ID of the environment that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookEnvironmentUpdatedEventData`
 
     - `"environment.updated" type`
 
-    - `string id`
+    - `string environmentID`
 
       ID of the environment that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookEnvironmentArchivedEventData`
 
     - `"environment.archived" type`
 
-    - `string id`
+    - `string environmentID`
 
       ID of the environment that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookEnvironmentDeletedEventData`
 
     - `"environment.deleted" type`
 
-    - `string id`
+    - `string environmentID`
 
       ID of the environment that triggered the event.
 
@@ -887,35 +1223,53 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookMemoryStoreCreatedEventData`
 
     - `"memory_store.created" type`
 
-    - `string id`
+    - `string memoryStoreID`
 
       ID of the memory store that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookMemoryStoreArchivedEventData`
 
     - `"memory_store.archived" type`
 
-    - `string id`
+    - `string memoryStoreID`
 
       ID of the memory store that triggered the event.
 
     - `string organizationID`
 
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookMemoryStoreDeletedEventData`
 
     - `"memory_store.deleted" type`
 
-    - `string id`
+    - `string memoryStoreID`
 
       ID of the memory store that triggered the event.
 
@@ -923,95 +1277,149 @@ var_dump($event);
 
     - `string workspaceID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookSessionBudgetReachedEventData`
 
     - `"session.budget_reached" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string sessionID`
 
       ID of the session that triggered the event.
 
-    - `string organizationID`
-
     - `string workspaceID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
     - `"user_profile.enforcement_action_opened" type`
 
-    - `string id`
-
-      ID of the user profile the enforcement action is on.
-
     - `string enforcementActionID`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `string organizationID`
+
+    - `string userProfileID`
+
+      ID of the user profile the enforcement action is on.
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
     - `"user_profile.enforcement_action_resolved" type`
 
-    - `string id`
-
-      ID of the user profile the enforcement action is on.
-
     - `string enforcementActionID`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `string organizationID`
 
+    - `string userProfileID`
+
+      ID of the user profile the enforcement action is on.
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
     - `"user_profile.program_status_updated" type`
 
-    - `string id`
+    - `string organizationID`
+
+    - `string userProfileID`
 
       ID of the user profile that triggered the event.
 
-    - `string organizationID`
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookExternalKeyFailedEventData`
 
     - `"external_key.failed" type`
 
-    - `string id`
+    - `string externalKeyID`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `string organizationID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookExternalKeyRecoveredEventData`
 
     - `"external_key.recovered" type`
 
-    - `string id`
+    - `string externalKeyID`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `string organizationID`
 
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookExternalStorageFailedEventData`
 
     - `"external_storage.failed" type`
 
-    - `string id`
+    - `string externalStorageID`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `string organizationID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookExternalStorageRecoveredEventData`
 
     - `"external_storage.recovered" type`
 
-    - `string id`
+    - `string externalStorageID`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `string organizationID`
+
+    - `string id`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Failed Event Data
 
@@ -1019,11 +1427,17 @@ var_dump($event);
 
   - `"external_key.failed" type`
 
-  - `string id`
+  - `string externalKeyID`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `string organizationID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Recovered Event Data
 
@@ -1031,11 +1445,17 @@ var_dump($event);
 
   - `"external_key.recovered" type`
 
-  - `string id`
+  - `string externalKeyID`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `string organizationID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Failed Event Data
 
@@ -1043,11 +1463,17 @@ var_dump($event);
 
   - `"external_storage.failed" type`
 
-  - `string id`
+  - `string externalStorageID`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `string organizationID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Recovered Event Data
 
@@ -1055,11 +1481,17 @@ var_dump($event);
 
   - `"external_storage.recovered" type`
 
-  - `string id`
+  - `string externalStorageID`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `string organizationID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Archived Event Data
 
@@ -1067,13 +1499,19 @@ var_dump($event);
 
   - `"memory_store.archived" type`
 
-  - `string id`
+  - `string memoryStoreID`
 
     ID of the memory store that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Created Event Data
 
@@ -1081,13 +1519,19 @@ var_dump($event);
 
   - `"memory_store.created" type`
 
-  - `string id`
+  - `string memoryStoreID`
 
     ID of the memory store that triggered the event.
 
   - `string organizationID`
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Deleted Event Data
 
@@ -1095,7 +1539,7 @@ var_dump($event);
 
   - `"memory_store.deleted" type`
 
-  - `string id`
+  - `string memoryStoreID`
 
     ID of the memory store that triggered the event.
 
@@ -1103,19 +1547,31 @@ var_dump($event);
 
   - `string workspaceID`
 
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Archived Event Data
 
 - `class BetaWebhookSessionArchivedEventData`
 
   - `"session.archived" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Budget Reached Event Data
 
@@ -1123,13 +1579,19 @@ var_dump($event);
 
   - `"session.budget_reached" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Created Event Data
 
@@ -1137,13 +1599,19 @@ var_dump($event);
 
   - `"session.created" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Deleted Event Data
 
@@ -1151,13 +1619,19 @@ var_dump($event);
 
   - `"session.deleted" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Idled Event Data
 
@@ -1165,13 +1639,19 @@ var_dump($event);
 
   - `"session.idled" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Outcome Evaluation Ended Event Data
 
@@ -1179,13 +1659,19 @@ var_dump($event);
 
   - `"session.outcome_evaluation_ended" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Pending Event Data
 
@@ -1193,13 +1679,19 @@ var_dump($event);
 
   - `"session.pending" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Requires Action Event Data
 
@@ -1207,13 +1699,19 @@ var_dump($event);
 
   - `"session.requires_action" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Running Event Data
 
@@ -1221,13 +1719,19 @@ var_dump($event);
 
   - `"session.running" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Idled Event Data
 
@@ -1235,13 +1739,19 @@ var_dump($event);
 
   - `"session.status_idled" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Rescheduled Event Data
 
@@ -1249,13 +1759,19 @@ var_dump($event);
 
   - `"session.status_rescheduled" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Run Started Event Data
 
@@ -1263,13 +1779,19 @@ var_dump($event);
 
   - `"session.status_run_started" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Terminated Event Data
 
@@ -1277,13 +1799,19 @@ var_dump($event);
 
   - `"session.status_terminated" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Created Event Data
 
@@ -1291,17 +1819,23 @@ var_dump($event);
 
   - `"session.thread_created" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
-
-  - `string organizationID`
 
   - `string sessionThreadID`
 
     ID of the session thread this event refers to.
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Idled Event Data
 
@@ -1309,17 +1843,23 @@ var_dump($event);
 
   - `"session.thread_idled" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
-
-  - `string organizationID`
 
   - `string sessionThreadID`
 
     ID of the session thread this event refers to.
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Terminated Event Data
 
@@ -1327,11 +1867,11 @@ var_dump($event);
 
   - `"session.thread_terminated" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
-
-  - `string organizationID`
 
   - `string sessionThreadID`
 
@@ -1339,19 +1879,31 @@ var_dump($event);
 
   - `string workspaceID`
 
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Updated Event Data
 
 - `class BetaWebhookSessionUpdatedEventData`
 
   - `"session.updated" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string sessionID`
 
     ID of the session that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Opened Event Data
 
@@ -1359,15 +1911,21 @@ var_dump($event);
 
   - `"user_profile.enforcement_action_opened" type`
 
-  - `string id`
-
-    ID of the user profile the enforcement action is on.
-
   - `string enforcementActionID`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `string organizationID`
+
+  - `string userProfileID`
+
+    ID of the user profile the enforcement action is on.
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Resolved Event Data
 
@@ -1375,15 +1933,21 @@ var_dump($event);
 
   - `"user_profile.enforcement_action_resolved" type`
 
-  - `string id`
-
-    ID of the user profile the enforcement action is on.
-
   - `string enforcementActionID`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `string organizationID`
+
+  - `string userProfileID`
+
+    ID of the user profile the enforcement action is on.
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Program Status Updated Event Data
 
@@ -1391,11 +1955,17 @@ var_dump($event);
 
   - `"user_profile.program_status_updated" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string userProfileID`
 
     ID of the user profile that triggered the event.
 
-  - `string organizationID`
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Archived Event Data
 
@@ -1403,13 +1973,19 @@ var_dump($event);
 
   - `"vault.archived" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string vaultID`
 
     ID of the vault that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Created Event Data
 
@@ -1417,13 +1993,19 @@ var_dump($event);
 
   - `"vault.created" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string vaultID`
 
     ID of the vault that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Archived Event Data
 
@@ -1431,17 +2013,23 @@ var_dump($event);
 
   - `"vault_credential.archived" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string vaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `string organizationID`
 
   - `string vaultID`
 
     ID of the vault that owns this credential.
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Created Event Data
 
@@ -1449,17 +2037,23 @@ var_dump($event);
 
   - `"vault_credential.created" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string vaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `string organizationID`
 
   - `string vaultID`
 
     ID of the vault that owns this credential.
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Deleted Event Data
 
@@ -1467,17 +2061,23 @@ var_dump($event);
 
   - `"vault_credential.deleted" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string vaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `string organizationID`
 
   - `string vaultID`
 
     ID of the vault that owns this credential.
 
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Refresh Failed Event Data
 
@@ -1485,11 +2085,11 @@ var_dump($event);
 
   - `"vault_credential.refresh_failed" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string vaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `string organizationID`
 
   - `string vaultID`
 
@@ -1497,16 +2097,28 @@ var_dump($event);
 
   - `string workspaceID`
 
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Vault Deleted Event Data
 
 - `class BetaWebhookVaultDeletedEventData`
 
   - `"vault.deleted" type`
 
-  - `string id`
+  - `string organizationID`
+
+  - `string vaultID`
 
     ID of the vault that triggered the event.
 
-  - `string organizationID`
-
   - `string workspaceID`
+
+  - `string id`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.

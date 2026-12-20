@@ -10,15 +10,15 @@ For the rest, see the [Messages API reference](https://platform.claude.com/docs/
 
 ## Models
 
-```text wrap
-Recommended default for most work, including complex agentic coding: Claude Opus 5.5: claude-opus-5-5
-Step up for the hardest long-running agentic and research tasks, at 2x Claude Opus 5.5 pricing: Claude Fable 5.2: claude-fable-5-2
-Previous Opus model: Claude Opus 5: claude-opus-5
-Smart model: Claude Sonnet 5.5: claude-sonnet-5-5
-Previous Sonnet model: Claude Sonnet 5: claude-sonnet-5
-For fast, cost-effective tasks: Claude Haiku 5.5: claude-haiku-5-5
-Previous Haiku model: Claude Haiku 4.5: claude-haiku-4-5-20251001
-```
+| Role | Model and ID |
+| ----- | ----- |
+| Recommended default for most work, including complex agentic coding | Claude Opus 5.5 (`claude-opus-5-5`) |
+| Step up for the hardest long-running agentic and research tasks, at 2x Claude Opus 5.5 pricing | Claude Fable 5.2 (`claude-fable-5-2`) |
+| For tasks that need both speed and intelligence | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| For fast, cost-effective tasks | Claude Haiku 5.5 (`claude-haiku-5-5`) |
+| Previous Opus model | Claude Opus 5 (`claude-opus-5`) |
+| Previous Sonnet model | Claude Sonnet 5 (`claude-sonnet-5`) |
+| Previous Haiku model | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) |
 
 ## Calling the API
 
@@ -67,9 +67,12 @@ Previous Haiku model: Claude Haiku 4.5: claude-haiku-4-5-20251001
 
 ### Multiple conversational turns
 
-By default, the Messages API is stateless, so you send the full conversation history with each request. To continue a conversation, add the response’s `content` to `messages` as an `assistant` message. Keep it unchanged. It can hold `thinking` and `tool_use` blocks, and during tool use, those blocks must go back as they came. Then, add the next `user` message.
+By default, the Messages API is stateless, so you send the full conversation history with each request. To continue a conversation, add two messages to `messages`:
 
-Earlier `assistant` messages don’t have to come from Claude. You can write them yourself, as the following example does. In a request, `content` can be a string or an array of blocks. A response has an array of blocks. The last message is a special case. See [Prefilling Claude’s response](https://platform.claude.com/docs/en/claude_api_primer#putting-words-in-claudes-mouth).
+1. An `assistant` message with the response’s `content` array, unchanged. During tool use, its `thinking` and `tool_use` blocks must go back as they came.
+2. The next `user` message.
+
+You can also write `assistant` messages yourself, as the following example does. If you put one last in `messages`, it [prefills Claude’s response](https://platform.claude.com/docs/en/claude_api_primer#putting-words-in-claudes-mouth). In a request, `content` can be a string or an array of blocks.
 
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
@@ -101,6 +104,8 @@ Earlier `assistant` messages don’t have to come from Claude. You can write the
   print(message)
   ```
 </CodeGroup>
+
+After you send a request, keep its `system`, `tools`, and messages unchanged for the rest of the conversation. Otherwise, sending `thinking` blocks back to a [model with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes) can return a 400 error.
 
 With [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), in beta, the API can keep the conversation so that each later request sends only the new messages. A thread is best-effort and short-lived. Plan for it to expire 5 minutes after the last response that the API stored. The API deletes every thread no more than 1 hour after its last use. Keep your own copy of the conversation. If a later request returns a 404 error with `error.details.error_code` set to `thread_not_found`, send the full conversation again and start a new thread.
 
@@ -188,7 +193,7 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which constrain the response to follow the schema. With an `enum` in the schema, they also constrain a value to fixed options, apart from its capitalization (see the [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) section of that page).
+* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which make the response follow the schema. With an `enum` in the schema, they also limit a value to fixed options, apart from [enum value capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#enum-value-casing).
 * **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](https://platform.claude.com/docs/en/api/messages/create#create.system).
 * **No preamble:** Ask in the system prompt for a direct answer.
 * **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) section of the Prompting best practices page.
@@ -305,32 +310,35 @@ Claude can read both text and images in requests. Both `base64` and `url` source
 
 Thinking can help Claude with very hard tasks. With [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) (`thinking: {"type": "adaptive"}`), Claude determines when and how much to think.
 
-With adaptive thinking, you steer thinking depth with the [`effort` parameter](https://platform.claude.com/docs/en/build-with-claude/effort), not a token budget. Set it in `output_config`, for example, `output_config: {"effort": "medium"}`. From least to most thinking, the levels are `low`, `medium`, `high`, `xhigh`, and `max`. The [Effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels) table says which models support `xhigh` and `max`.
+In this mode, you steer thinking depth with the [`effort` parameter](https://platform.claude.com/docs/en/build-with-claude/effort), not a token budget. Set it in `output_config`, for example, `output_config: {"effort": "medium"}`. From least to most thinking, the levels are `low`, `medium`, `high`, `xhigh`, and `max`. The Effort page lists the [models that support `max` and `xhigh`](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-support-max-and-xhigh).
 
-The following models support thinking. In the list, “always on” means that you can’t turn thinking off. “On by default” means that thinking runs when you omit the `thinking` parameter. To turn it off, send `thinking: {"type": "disabled"}`. On Claude Haiku 5.5 and Claude Opus 5, this works only at `high` effort or below. Claude Sonnet 5.5 differs, as the text after the list explains. With neither label, thinking is off until you set `thinking`. “Legacy manual thinking” is the manual extended thinking that the [How thinking works](https://platform.claude.com/docs/en/claude_api_primer#how-thinking-works) section describes. For what each model does with each `thinking` value, see the [Configuring thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) section of the Thinking page.
+Depending on the model, thinking is always on, on by default, or off by default.
 
-* Claude Fable 5.2 (`claude-fable-5-2`, adaptive thinking only, always on)
-* Claude Mythos 5.2 (`claude-mythos-5-2`, adaptive thinking only, always on)
-* Claude Opus 5.5 (`claude-opus-5-5`, adaptive thinking only, always on)
-* Claude Sonnet 5.5 (`claude-sonnet-5-5`, adaptive thinking or `between_tools`, on by default)
-* Claude Haiku 5.5 (`claude-haiku-5-5`, adaptive thinking only, on by default)
-* Claude Fable 5.1 (`claude-fable-5-1`, adaptive thinking only, always on)
-* Claude Mythos 5.1 (`claude-mythos-5-1`, adaptive thinking only, always on)
-* Claude Fable 5 (`claude-fable-5`, adaptive thinking only, always on)
-* Claude Mythos 5 (`claude-mythos-5`, adaptive thinking only, always on)
-* Claude Opus 5 (claude-opus-5, adaptive thinking only, on by default)
-* Claude Sonnet 5 (`claude-sonnet-5`, adaptive thinking only, on by default)
-* Claude Opus 4.8 (claude-opus-4-8, adaptive thinking only)
-* Claude Opus 4.7 (`claude-opus-4-7`, adaptive thinking only)
-* Claude Opus 4.6 (`claude-opus-4-6`, adaptive or legacy manual thinking)
-* Claude Sonnet 4.6 (`claude-sonnet-4-6`, adaptive or legacy manual thinking)
-* Claude Opus 4.5 (`claude-opus-4-5-20251101`, [deprecated on Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview), legacy manual thinking only)
-* Claude Sonnet 4.5 (retired, except on [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), legacy manual thinking only)
-* Claude Haiku 4.5 (`claude-haiku-4-5-20251001`, legacy manual thinking only)
+**Always on:** The following models use adaptive thinking, and you can’t turn it off:
 
-Claude Mythos Preview also supports thinking. See the [Configuring thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) section of the Thinking page.
+* Claude Fable 5.2 (`claude-fable-5-2`)
+* Claude Mythos 5.2 (`claude-mythos-5-2`)
+* Claude Opus 5.5 (`claude-opus-5-5`)
+* Claude Fable 5.1 (`claude-fable-5-1`)
+* Claude Mythos 5.1 (`claude-mythos-5-1`)
+* Claude Fable 5 (`claude-fable-5`)
+* Claude Mythos 5 (`claude-mythos-5`)
 
-Claude Sonnet 5.5 returns a 400 error for `thinking: {"type": "disabled"}`. Its lowest setting is `thinking: {"type": "between_tools"}`, which turns off up-front thinking: the `thinking` blocks that come ahead of the response. That setting takes no other field, and at `xhigh` or `max` effort, it returns a 400 error.
+**On by default:** The following models use adaptive thinking when you omit the `thinking` parameter:
+
+* Claude Sonnet 5.5 (`claude-sonnet-5-5`): To turn off up-front thinking, which comes ahead of the response, send `thinking: {"type": "between_tools"}` at `high` effort or below. The `between_tools` type takes no other field. The `disabled` type returns a 400 error.
+* Claude Haiku 5.5 (`claude-haiku-5-5`) and Claude Opus 5 (`claude-opus-5`): To turn off thinking, send `thinking: {"type": "disabled"}` at `high` effort or below.
+* Claude Sonnet 5 (`claude-sonnet-5`): To turn off thinking, send `thinking: {"type": "disabled"}`.
+
+**Off by default:** The following models think only when you set `thinking`:
+
+* Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 4.7 (`claude-opus-4-7`): adaptive thinking only
+* Claude Opus 4.6 (`claude-opus-4-6`) and Claude Sonnet 4.6 (`claude-sonnet-4-6`): adaptive thinking or legacy [manual extended thinking](https://platform.claude.com/docs/en/claude_api_primer#how-thinking-works)
+* Claude Opus 4.5 (`claude-opus-4-5-20251101`, [deprecated on Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview)): manual extended thinking only
+* Claude Sonnet 4.5 (retired, except on [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids)): manual extended thinking only
+* Claude Haiku 4.5 (`claude-haiku-4-5-20251001`): manual extended thinking only
+
+For what each model, including Claude Mythos Preview, does with each `thinking` value, see the [Configuring thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) section of the Thinking page.
 
 <Note>
   On Claude 4.7 and later models, manual extended thinking (`type: enabled` with a `budget_tokens` value) is not supported and returns a 400 error. Use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) (`type: adaptive`) instead.
@@ -357,7 +365,7 @@ The following example sets `display: "summarized"`.
     display: summarized
   messages:
     - role: user
-      content: Are there an infinite number of prime numbers such that n mod 4 == 3?
+      content: Plan a no-downtime move of a 2 TB orders table.
   YAML
   ```
 
@@ -373,7 +381,7 @@ The following example sets `display: "summarized"`.
       messages=[
           {
               "role": "user",
-              "content": "Are there an infinite number of prime numbers such that n mod 4 == 3?",
+              "content": "Plan a no-downtime move of a 2 TB orders table.",
           }
       ],
   )
@@ -404,6 +412,8 @@ Important limitations:
 
 ### Preserving thinking blocks
 
+To preserve any `thinking` blocks, send the response’s whole `content` array back with the tool result:
+
 <CodeGroup exclude="shell:cURL, shell:CLI, typescript, csharp, go, java, php, ruby">
   ```python Python
   import anthropic
@@ -422,7 +432,7 @@ Important limitations:
 
   weather_data = {"temperature": 72}
 
-  # First request: Claude responds with thinking and tool request
+  # First request: Claude calls the tool, and might think first
   response = client.messages.create(
       model="claude-opus-5-5",
       max_tokens=16000,
@@ -431,15 +441,17 @@ Important limitations:
       messages=[{"role": "user", "content": "What's the weather in Paris?"}],
   )
 
-  # Extract thinking block and tool use block
-  thinking_block = next(
-      (block for block in response.content if block.type == "thinking"), None
-  )
-  tool_use_block = next(
-      (block for block in response.content if block.type == "tool_use"), None
-  )
+  tool_results = [
+      {
+          "type": "tool_result",
+          "tool_use_id": block.id,
+          "content": f"Current temperature: {weather_data['temperature']}°F",
+      }
+      for block in response.content
+      if block.type == "tool_use"
+  ]
 
-  # Second request: include thinking block and tool result
+  # Second request: send the response back with the tool results
   continuation = client.messages.create(
       model="claude-opus-5-5",
       max_tokens=16000,
@@ -447,18 +459,9 @@ Important limitations:
       tools=[weather_tool],
       messages=[
           {"role": "user", "content": "What's the weather in Paris?"},
-          # Notice that the thinking_block is passed in as well as the tool_use_block
-          {"role": "assistant", "content": [thinking_block, tool_use_block]},
-          {
-              "role": "user",
-              "content": [
-                  {
-                      "type": "tool_result",
-                      "tool_use_id": tool_use_block.id,
-                      "content": f"Current temperature: {weather_data['temperature']}°F",
-                  }
-              ],
-          },
+          # Pass the content back unchanged, including any thinking blocks
+          {"role": "assistant", "content": response.content},
+          {"role": "user", "content": tool_results},
       ],
   )
 
@@ -638,20 +641,31 @@ Example of a good tool description:
 
 ### Forcing tool use
 
-You can force Claude to use a specific tool by specifying the tool in the `tool_choice` field:
+The `tool_choice` parameter controls whether Claude calls a tool. It has four types:
 
-```python
-tool_choice = {"type": "tool", "name": "get_weather"}
+* `auto` (default) lets Claude determine whether to call a tool.
+* `any` forces a call to one of the provided tools.
+* `tool` forces a call to the tool that you name.
+* `none` prevents tool calls.
+
+The following models don’t accept forced calls, so `any` and `tool` return a 400 error:
+
+* Claude Fable 5.2 and Claude Fable 5.1
+* Claude Mythos 5.2 and Claude Mythos 5.1
+* Claude Opus 5.5
+* Claude Sonnet 5.5
+
+On these models, leave `tool_choice` at `auto` and say in the prompt when to use the tool. Claude might still answer without calling it, so check the response for a `tool_use` block. To make each completed call match the tool’s `input_schema`, turn on [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) with `"strict": true` in the tool definition.
+
+On a model that accepts forced calls, such as Claude Haiku 5.5, the following value forces a call to `get_weather`:
+
+```json
+{
+  "tool_choice": { "type": "tool", "name": "get_weather" }
+}
 ```
 
-When working with the `tool_choice` parameter, there are four possible options:
-
-* `auto` allows Claude to determine whether to call any provided tools (default).
-* `any` tells Claude that it must use one of the provided tools.
-* `tool` forces Claude to always use a particular tool.
-* `none` prevents Claude from using any tools.
-
-On Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and Claude Mythos 5.1, `any` and `tool` return a 400 error. Leave `tool_choice` at `auto` and set `"strict": true` on the tool definition to guarantee that any call Claude makes matches the tool’s `input_schema`. See [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use).
+With manual extended thinking, you can’t force a call on any model (see [Thinking with tool use](https://platform.claude.com/docs/en/claude_api_primer#thinking-with-tool-use)). Use `auto`, and say in the prompt when to use the tool.
 
 ### JSON output
 
@@ -673,7 +687,7 @@ To get a response that follows a JSON schema, use [structured outputs](https://p
 }
 ```
 
-The JSON comes back in the response’s `text` block.
+When `stop_reason` is `end_turn`, read the JSON from the response’s last `text` block. With another stop reason, the [JSON can be missing or incomplete](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting).
 
 ### Parallel tool use
 
@@ -767,7 +781,7 @@ If the tool itself throws an error during execution, return the error message wi
 
 If your code finds an invalid tool call (for example, one missing a required parameter), return a `tool_result` that states the error, with `"is_error": true`. Claude can then try the call again with corrections.
 
-An invalid call usually means that Claude didn’t have enough information to use the tool. During development, give your tool definitions more detailed `description` values. To make every call match the tool’s `input_schema`, set `"strict": true` on the tool definition. See [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use).
+An invalid call usually means that Claude didn’t have enough information to use the tool. During development, give your tool definitions more detailed `description` values. To make each completed call match the tool’s `input_schema`, turn on [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) with `"strict": true` in the tool definition.
 
 ## Streaming messages
 
@@ -831,7 +845,7 @@ For `tool_use` content blocks, deltas are *partial JSON strings*:
 
 #### Thinking delta
 
-With `display: "summarized"`, thinking text streams in `thinking_delta` events, as in the following example. With `display: "omitted"`, each `thinking` block streams one `thinking_delta` whose `thinking` string is empty.
+With `display: "summarized"`, `thinking_delta` events carry a summary of the thinking, as in the following example. With `display: "omitted"`, each `thinking` block streams one or more of these events, all with an empty `thinking` string.
 
 ```json
 {

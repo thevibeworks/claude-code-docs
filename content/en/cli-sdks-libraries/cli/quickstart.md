@@ -13,7 +13,7 @@ The `ant` CLI provides access to the Claude API from your terminal. Every API re
   </video>
 </Frame>
 
-Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML instead of hand-written JSON, and inlines file contents into string fields with an `@path` reference. It extracts response fields with a built-in `--transform` query, so you don’t need a separate tool such as `jq`, and it paginates list endpoints automatically.
+Compared to `curl`, `ant` builds request bodies from typed flags or YAML on stdin instead of hand-written JSON. It inlines file contents into string fields with an `@path` reference. It extracts response fields with a built-in `--transform` query, so you don’t need a separate tool such as `jq`. It also paginates list endpoints automatically.
 
 <Info>
   For endpoint-specific parameters and response schemas, see the [API reference](https://platform.claude.com/docs/en/api/cli/messages/create). This page gets you to a working command. For everything else the CLI does, see [Using the CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using) and [CLI scripting and automation](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting).
@@ -22,27 +22,16 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
 ## Installation
 
 <Tabs noDeepLinks>
+  <Tab title="curl (macOS, Linux, WSL)">
+    ```bash
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+  </Tab>
+
   <Tab title="Homebrew (macOS)">
     ```bash
     brew install anthropics/tap/ant
     ```
-  </Tab>
-
-  <Tab title="curl (Linux/WSL)">
-    For Linux environments, download the release binary directly.
-
-    ```bash
-    VERSION=2.19.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
   </Tab>
 
   <Tab title="go install">
@@ -60,12 +49,18 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
   </Tab>
 </Tabs>
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Check the installation:
 
 ```bash
 ant --version
+```
+
+To update a curl installation, run the install command again. To install a specific version from the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases), add the version to the command:
+
+```bash
+curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.22.0
 ```
 
 ## Authentication
@@ -89,7 +84,7 @@ ant messages create \
   --message '{role: user, content: "Hello, Claude"}'
 ```
 
-```text Output wrap
+```json Output
 {
   "model": "claude-opus-5-5",
   "id": "msg_01YMmR5XodC5nTqMxLZMKaq6",
@@ -106,7 +101,7 @@ ant messages create \
 }
 ```
 
-The response is the full API object, pretty-printed because stdout is a terminal.
+The response is the full API object.
 
 ## Shell completion
 
@@ -134,9 +129,9 @@ The CLI ships completion scripts for bash, zsh, fish, and PowerShell. Generate a
 
   <Tab title="PowerShell">
     ```powershell
-    ant @completion powershell | Out-String | Invoke-Expression
+    ant '@completion' pwsh | Out-String | Invoke-Expression
     # To persist across sessions:
-    # ant @completion powershell >> $PROFILE
+    # ant '@completion' pwsh >> $PROFILE
     ```
   </Tab>
 </Tabs>

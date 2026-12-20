@@ -47,175 +47,253 @@ signature is missing or invalid.
 
       - `Type SessionCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionPendingEventData`
 
       - `Type SessionPending`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRunningEventData`
 
       - `Type SessionRunning`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionIdledEventData`
 
       - `Type SessionIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRequiresActionEventData`
 
       - `Type SessionRequiresAction`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionArchivedEventData`
 
       - `Type SessionArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionDeletedEventData`
 
       - `Type SessionDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRescheduledEventData`
 
       - `Type SessionStatusRescheduled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRunStartedEventData`
 
       - `Type SessionStatusRunStarted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusIdledEventData`
 
       - `Type SessionStatusIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusTerminatedEventData`
 
       - `Type SessionStatusTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadCreatedEventData`
 
       - `Type SessionThreadCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadIdledEventData`
 
       - `Type SessionThreadIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadTerminatedEventData`
 
       - `Type SessionThreadTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
@@ -223,111 +301,159 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
       - `Type SessionOutcomeEvaluationEnded`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCreatedEventData`
 
       - `Type VaultCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultArchivedEventData`
 
       - `Type VaultArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultDeletedEventData`
 
       - `Type VaultDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialCreatedEventData`
 
       - `Type VaultCredentialCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialArchivedEventData`
 
       - `Type VaultCredentialArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialDeletedEventData`
 
       - `Type VaultCredentialDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialRefreshFailedEventData`
 
       - `Type VaultCredentialRefreshFailed`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
@@ -335,59 +461,89 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionUpdatedEventData`
 
       - `Type SessionUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentCreatedEventData`
 
       - `Type AgentCreated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentArchivedEventData`
 
       - `Type AgentArchived`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentDeletedEventData`
 
       - `Type AgentDeleted`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentPausedEventData`
 
       - `Type DeploymentPaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -395,11 +551,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunFailedEventData`
 
       - `Type DeploymentRunFailed`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -407,35 +569,53 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentCreatedEventData`
 
       - `Type DeploymentCreated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUpdatedEventData`
 
       - `Type DeploymentUpdated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUnpausedEventData`
 
       - `Type DeploymentUnpaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -443,11 +623,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookAgentUpdatedEventData`
 
       - `Type AgentUpdated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
@@ -455,23 +641,35 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentArchivedEventData`
 
       - `Type DeploymentArchived`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentRunStartedEventData`
 
       - `Type DeploymentRunStarted`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -479,11 +677,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentDeletedEventData`
 
       - `Type DeploymentDeleted`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -491,11 +695,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunSucceededEventData`
 
       - `Type DeploymentRunSucceeded`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -503,47 +713,71 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookEnvironmentCreatedEventData`
 
       - `Type EnvironmentCreated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentUpdatedEventData`
 
       - `Type EnvironmentUpdated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentArchivedEventData`
 
       - `Type EnvironmentArchived`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentDeletedEventData`
 
       - `Type EnvironmentDeleted`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
@@ -551,35 +785,53 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookMemoryStoreCreatedEventData`
 
       - `Type MemoryStoreCreated`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreArchivedEventData`
 
       - `Type MemoryStoreArchived`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreDeletedEventData`
 
       - `Type MemoryStoreDeleted`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
@@ -587,95 +839,149 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionBudgetReachedEventData`
 
       - `Type SessionBudgetReached`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
       - `Type UserProfileEnforcementActionOpened`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
+
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
       - `Type UserProfileEnforcementActionResolved`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
 
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
       - `Type UserProfileProgramStatusUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `UserProfileID string`
 
         ID of the user profile that triggered the event.
 
-      - `OrganizationID string`
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyFailedEventData`
 
       - `Type ExternalKeyFailed`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyRecoveredEventData`
 
       - `Type ExternalKeyRecovered`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookExternalStorageFailedEventData`
 
       - `Type ExternalStorageFailed`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalStorageRecoveredEventData`
 
       - `Type ExternalStorageRecovered`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 ### Example
 
@@ -745,175 +1051,253 @@ you have already verified the signature yourself.
 
       - `Type SessionCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionPendingEventData`
 
       - `Type SessionPending`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRunningEventData`
 
       - `Type SessionRunning`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionIdledEventData`
 
       - `Type SessionIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRequiresActionEventData`
 
       - `Type SessionRequiresAction`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionArchivedEventData`
 
       - `Type SessionArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionDeletedEventData`
 
       - `Type SessionDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRescheduledEventData`
 
       - `Type SessionStatusRescheduled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRunStartedEventData`
 
       - `Type SessionStatusRunStarted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusIdledEventData`
 
       - `Type SessionStatusIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusTerminatedEventData`
 
       - `Type SessionStatusTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadCreatedEventData`
 
       - `Type SessionThreadCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadIdledEventData`
 
       - `Type SessionThreadIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadTerminatedEventData`
 
       - `Type SessionThreadTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
@@ -921,111 +1305,159 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
       - `Type SessionOutcomeEvaluationEnded`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCreatedEventData`
 
       - `Type VaultCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultArchivedEventData`
 
       - `Type VaultArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultDeletedEventData`
 
       - `Type VaultDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialCreatedEventData`
 
       - `Type VaultCredentialCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialArchivedEventData`
 
       - `Type VaultCredentialArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialDeletedEventData`
 
       - `Type VaultCredentialDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialRefreshFailedEventData`
 
       - `Type VaultCredentialRefreshFailed`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
@@ -1033,59 +1465,89 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionUpdatedEventData`
 
       - `Type SessionUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentCreatedEventData`
 
       - `Type AgentCreated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentArchivedEventData`
 
       - `Type AgentArchived`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentDeletedEventData`
 
       - `Type AgentDeleted`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentPausedEventData`
 
       - `Type DeploymentPaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -1093,11 +1555,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunFailedEventData`
 
       - `Type DeploymentRunFailed`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -1105,35 +1573,53 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentCreatedEventData`
 
       - `Type DeploymentCreated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUpdatedEventData`
 
       - `Type DeploymentUpdated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUnpausedEventData`
 
       - `Type DeploymentUnpaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -1141,11 +1627,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookAgentUpdatedEventData`
 
       - `Type AgentUpdated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
@@ -1153,23 +1645,35 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentArchivedEventData`
 
       - `Type DeploymentArchived`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentRunStartedEventData`
 
       - `Type DeploymentRunStarted`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -1177,11 +1681,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentDeletedEventData`
 
       - `Type DeploymentDeleted`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -1189,11 +1699,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunSucceededEventData`
 
       - `Type DeploymentRunSucceeded`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -1201,47 +1717,71 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookEnvironmentCreatedEventData`
 
       - `Type EnvironmentCreated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentUpdatedEventData`
 
       - `Type EnvironmentUpdated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentArchivedEventData`
 
       - `Type EnvironmentArchived`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentDeletedEventData`
 
       - `Type EnvironmentDeleted`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
@@ -1249,35 +1789,53 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookMemoryStoreCreatedEventData`
 
       - `Type MemoryStoreCreated`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreArchivedEventData`
 
       - `Type MemoryStoreArchived`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreDeletedEventData`
 
       - `Type MemoryStoreDeleted`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
@@ -1285,95 +1843,149 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionBudgetReachedEventData`
 
       - `Type SessionBudgetReached`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
       - `Type UserProfileEnforcementActionOpened`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
+
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
       - `Type UserProfileEnforcementActionResolved`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
 
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
       - `Type UserProfileProgramStatusUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `UserProfileID string`
 
         ID of the user profile that triggered the event.
 
-      - `OrganizationID string`
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyFailedEventData`
 
       - `Type ExternalKeyFailed`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyRecoveredEventData`
 
       - `Type ExternalKeyRecovered`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookExternalStorageFailedEventData`
 
       - `Type ExternalStorageFailed`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalStorageRecoveredEventData`
 
       - `Type ExternalStorageRecovered`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 ### Example
 
@@ -1409,13 +2021,19 @@ func main() {
 
   - `Type AgentArchived`
 
-  - `ID string`
+  - `AgentID string`
 
     ID of the agent that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Created Event Data
 
@@ -1423,13 +2041,19 @@ func main() {
 
   - `Type AgentCreated`
 
-  - `ID string`
+  - `AgentID string`
 
     ID of the agent that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Deleted Event Data
 
@@ -1437,13 +2061,19 @@ func main() {
 
   - `Type AgentDeleted`
 
-  - `ID string`
+  - `AgentID string`
 
     ID of the agent that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Updated Event Data
 
@@ -1451,7 +2081,7 @@ func main() {
 
   - `Type AgentUpdated`
 
-  - `ID string`
+  - `AgentID string`
 
     ID of the agent that triggered the event.
 
@@ -1459,19 +2089,31 @@ func main() {
 
   - `WorkspaceID string`
 
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Archived Event Data
 
 - `type BetaWebhookDeploymentArchivedEventData`
 
   - `Type DeploymentArchived`
 
-  - `ID string`
+  - `DeploymentID string`
 
     ID of the deployment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Created Event Data
 
@@ -1479,13 +2121,19 @@ func main() {
 
   - `Type DeploymentCreated`
 
-  - `ID string`
+  - `DeploymentID string`
 
     ID of the deployment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Deleted Event Data
 
@@ -1493,13 +2141,19 @@ func main() {
 
   - `Type DeploymentDeleted`
 
-  - `ID string`
+  - `DeploymentID string`
 
     ID of the deployment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Paused Event Data
 
@@ -1507,13 +2161,19 @@ func main() {
 
   - `Type DeploymentPaused`
 
-  - `ID string`
+  - `DeploymentID string`
 
     ID of the deployment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Failed Event Data
 
@@ -1521,13 +2181,19 @@ func main() {
 
   - `Type DeploymentRunFailed`
 
-  - `ID string`
+  - `DeploymentRunID string`
 
     ID of the deployment run that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Started Event Data
 
@@ -1535,13 +2201,19 @@ func main() {
 
   - `Type DeploymentRunStarted`
 
-  - `ID string`
+  - `DeploymentRunID string`
 
     ID of the deployment run that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Succeeded Event Data
 
@@ -1549,7 +2221,7 @@ func main() {
 
   - `Type DeploymentRunSucceeded`
 
-  - `ID string`
+  - `DeploymentRunID string`
 
     ID of the deployment run that triggered the event.
 
@@ -1557,19 +2229,31 @@ func main() {
 
   - `WorkspaceID string`
 
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Unpaused Event Data
 
 - `type BetaWebhookDeploymentUnpausedEventData`
 
   - `Type DeploymentUnpaused`
 
-  - `ID string`
+  - `DeploymentID string`
 
     ID of the deployment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Updated Event Data
 
@@ -1577,7 +2261,7 @@ func main() {
 
   - `Type DeploymentUpdated`
 
-  - `ID string`
+  - `DeploymentID string`
 
     ID of the deployment that triggered the event.
 
@@ -1585,19 +2269,31 @@ func main() {
 
   - `WorkspaceID string`
 
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Environment Archived Event Data
 
 - `type BetaWebhookEnvironmentArchivedEventData`
 
   - `Type EnvironmentArchived`
 
-  - `ID string`
+  - `EnvironmentID string`
 
     ID of the environment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Created Event Data
 
@@ -1605,13 +2301,19 @@ func main() {
 
   - `Type EnvironmentCreated`
 
-  - `ID string`
+  - `EnvironmentID string`
 
     ID of the environment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Deleted Event Data
 
@@ -1619,13 +2321,19 @@ func main() {
 
   - `Type EnvironmentDeleted`
 
-  - `ID string`
+  - `EnvironmentID string`
 
     ID of the environment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Updated Event Data
 
@@ -1633,13 +2341,19 @@ func main() {
 
   - `Type EnvironmentUpdated`
 
-  - `ID string`
+  - `EnvironmentID string`
 
     ID of the environment that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Event
 
@@ -1665,175 +2379,253 @@ func main() {
 
       - `Type SessionCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionPendingEventData`
 
       - `Type SessionPending`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRunningEventData`
 
       - `Type SessionRunning`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionIdledEventData`
 
       - `Type SessionIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRequiresActionEventData`
 
       - `Type SessionRequiresAction`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionArchivedEventData`
 
       - `Type SessionArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionDeletedEventData`
 
       - `Type SessionDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRescheduledEventData`
 
       - `Type SessionStatusRescheduled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRunStartedEventData`
 
       - `Type SessionStatusRunStarted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusIdledEventData`
 
       - `Type SessionStatusIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusTerminatedEventData`
 
       - `Type SessionStatusTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadCreatedEventData`
 
       - `Type SessionThreadCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadIdledEventData`
 
       - `Type SessionThreadIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadTerminatedEventData`
 
       - `Type SessionThreadTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
@@ -1841,111 +2633,159 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
       - `Type SessionOutcomeEvaluationEnded`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCreatedEventData`
 
       - `Type VaultCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultArchivedEventData`
 
       - `Type VaultArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultDeletedEventData`
 
       - `Type VaultDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialCreatedEventData`
 
       - `Type VaultCredentialCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialArchivedEventData`
 
       - `Type VaultCredentialArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialDeletedEventData`
 
       - `Type VaultCredentialDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialRefreshFailedEventData`
 
       - `Type VaultCredentialRefreshFailed`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
@@ -1953,59 +2793,89 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionUpdatedEventData`
 
       - `Type SessionUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentCreatedEventData`
 
       - `Type AgentCreated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentArchivedEventData`
 
       - `Type AgentArchived`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentDeletedEventData`
 
       - `Type AgentDeleted`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentPausedEventData`
 
       - `Type DeploymentPaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -2013,11 +2883,17 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunFailedEventData`
 
       - `Type DeploymentRunFailed`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -2025,35 +2901,53 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentCreatedEventData`
 
       - `Type DeploymentCreated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUpdatedEventData`
 
       - `Type DeploymentUpdated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUnpausedEventData`
 
       - `Type DeploymentUnpaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -2061,11 +2955,17 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookAgentUpdatedEventData`
 
       - `Type AgentUpdated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
@@ -2073,23 +2973,35 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentArchivedEventData`
 
       - `Type DeploymentArchived`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentRunStartedEventData`
 
       - `Type DeploymentRunStarted`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -2097,11 +3009,17 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentDeletedEventData`
 
       - `Type DeploymentDeleted`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -2109,11 +3027,17 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunSucceededEventData`
 
       - `Type DeploymentRunSucceeded`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -2121,47 +3045,71 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookEnvironmentCreatedEventData`
 
       - `Type EnvironmentCreated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentUpdatedEventData`
 
       - `Type EnvironmentUpdated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentArchivedEventData`
 
       - `Type EnvironmentArchived`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentDeletedEventData`
 
       - `Type EnvironmentDeleted`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
@@ -2169,35 +3117,53 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookMemoryStoreCreatedEventData`
 
       - `Type MemoryStoreCreated`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreArchivedEventData`
 
       - `Type MemoryStoreArchived`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreDeletedEventData`
 
       - `Type MemoryStoreDeleted`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
@@ -2205,95 +3171,149 @@ func main() {
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionBudgetReachedEventData`
 
       - `Type SessionBudgetReached`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
       - `Type UserProfileEnforcementActionOpened`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
+
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
       - `Type UserProfileEnforcementActionResolved`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
 
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
       - `Type UserProfileProgramStatusUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `UserProfileID string`
 
         ID of the user profile that triggered the event.
 
-      - `OrganizationID string`
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyFailedEventData`
 
       - `Type ExternalKeyFailed`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyRecoveredEventData`
 
       - `Type ExternalKeyRecovered`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookExternalStorageFailedEventData`
 
       - `Type ExternalStorageFailed`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalStorageRecoveredEventData`
 
       - `Type ExternalStorageRecovered`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Event Data
 
@@ -2303,175 +3323,253 @@ func main() {
 
     - `Type SessionCreated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionPendingEventData`
 
     - `Type SessionPending`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionRunningEventData`
 
     - `Type SessionRunning`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionIdledEventData`
 
     - `Type SessionIdled`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionRequiresActionEventData`
 
     - `Type SessionRequiresAction`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionArchivedEventData`
 
     - `Type SessionArchived`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionDeletedEventData`
 
     - `Type SessionDeleted`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionStatusRescheduledEventData`
 
     - `Type SessionStatusRescheduled`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionStatusRunStartedEventData`
 
     - `Type SessionStatusRunStarted`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionStatusIdledEventData`
 
     - `Type SessionStatusIdled`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionStatusTerminatedEventData`
 
     - `Type SessionStatusTerminated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionThreadCreatedEventData`
 
     - `Type SessionThreadCreated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
-
-    - `OrganizationID string`
 
     - `SessionThreadID string`
 
       ID of the session thread this event refers to.
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionThreadIdledEventData`
 
     - `Type SessionThreadIdled`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
-
-    - `OrganizationID string`
 
     - `SessionThreadID string`
 
       ID of the session thread this event refers to.
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookSessionThreadTerminatedEventData`
 
     - `Type SessionThreadTerminated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
-
-    - `OrganizationID string`
 
     - `SessionThreadID string`
 
@@ -2479,111 +3577,159 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
     - `Type SessionOutcomeEvaluationEnded`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookVaultCreatedEventData`
 
     - `Type VaultCreated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `VaultID string`
 
       ID of the vault that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookVaultArchivedEventData`
 
     - `Type VaultArchived`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `VaultID string`
 
       ID of the vault that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookVaultDeletedEventData`
 
     - `Type VaultDeleted`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `VaultID string`
 
       ID of the vault that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookVaultCredentialCreatedEventData`
 
     - `Type VaultCredentialCreated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `VaultCredentialID string`
 
       ID of the vault credential that triggered the event.
-
-    - `OrganizationID string`
 
     - `VaultID string`
 
       ID of the vault that owns this credential.
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookVaultCredentialArchivedEventData`
 
     - `Type VaultCredentialArchived`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `VaultCredentialID string`
 
       ID of the vault credential that triggered the event.
-
-    - `OrganizationID string`
 
     - `VaultID string`
 
       ID of the vault that owns this credential.
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookVaultCredentialDeletedEventData`
 
     - `Type VaultCredentialDeleted`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `VaultCredentialID string`
 
       ID of the vault credential that triggered the event.
-
-    - `OrganizationID string`
 
     - `VaultID string`
 
       ID of the vault that owns this credential.
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookVaultCredentialRefreshFailedEventData`
 
     - `Type VaultCredentialRefreshFailed`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `VaultCredentialID string`
 
       ID of the vault credential that triggered the event.
-
-    - `OrganizationID string`
 
     - `VaultID string`
 
@@ -2591,59 +3737,89 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookSessionUpdatedEventData`
 
     - `Type SessionUpdated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookAgentCreatedEventData`
 
     - `Type AgentCreated`
 
-    - `ID string`
+    - `AgentID string`
 
       ID of the agent that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookAgentArchivedEventData`
 
     - `Type AgentArchived`
 
-    - `ID string`
+    - `AgentID string`
 
       ID of the agent that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookAgentDeletedEventData`
 
     - `Type AgentDeleted`
 
-    - `ID string`
+    - `AgentID string`
 
       ID of the agent that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookDeploymentPausedEventData`
 
     - `Type DeploymentPaused`
 
-    - `ID string`
+    - `DeploymentID string`
 
       ID of the deployment that triggered the event.
 
@@ -2651,11 +3827,17 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookDeploymentRunFailedEventData`
 
     - `Type DeploymentRunFailed`
 
-    - `ID string`
+    - `DeploymentRunID string`
 
       ID of the deployment run that triggered the event.
 
@@ -2663,35 +3845,53 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookDeploymentCreatedEventData`
 
     - `Type DeploymentCreated`
 
-    - `ID string`
+    - `DeploymentID string`
 
       ID of the deployment that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookDeploymentUpdatedEventData`
 
     - `Type DeploymentUpdated`
 
-    - `ID string`
+    - `DeploymentID string`
 
       ID of the deployment that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookDeploymentUnpausedEventData`
 
     - `Type DeploymentUnpaused`
 
-    - `ID string`
+    - `DeploymentID string`
 
       ID of the deployment that triggered the event.
 
@@ -2699,11 +3899,17 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookAgentUpdatedEventData`
 
     - `Type AgentUpdated`
 
-    - `ID string`
+    - `AgentID string`
 
       ID of the agent that triggered the event.
 
@@ -2711,23 +3917,35 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookDeploymentArchivedEventData`
 
     - `Type DeploymentArchived`
 
-    - `ID string`
+    - `DeploymentID string`
 
       ID of the deployment that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookDeploymentRunStartedEventData`
 
     - `Type DeploymentRunStarted`
 
-    - `ID string`
+    - `DeploymentRunID string`
 
       ID of the deployment run that triggered the event.
 
@@ -2735,11 +3953,17 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookDeploymentDeletedEventData`
 
     - `Type DeploymentDeleted`
 
-    - `ID string`
+    - `DeploymentID string`
 
       ID of the deployment that triggered the event.
 
@@ -2747,11 +3971,17 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookDeploymentRunSucceededEventData`
 
     - `Type DeploymentRunSucceeded`
 
-    - `ID string`
+    - `DeploymentRunID string`
 
       ID of the deployment run that triggered the event.
 
@@ -2759,47 +3989,71 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookEnvironmentCreatedEventData`
 
     - `Type EnvironmentCreated`
 
-    - `ID string`
+    - `EnvironmentID string`
 
       ID of the environment that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookEnvironmentUpdatedEventData`
 
     - `Type EnvironmentUpdated`
 
-    - `ID string`
+    - `EnvironmentID string`
 
       ID of the environment that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookEnvironmentArchivedEventData`
 
     - `Type EnvironmentArchived`
 
-    - `ID string`
+    - `EnvironmentID string`
 
       ID of the environment that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookEnvironmentDeletedEventData`
 
     - `Type EnvironmentDeleted`
 
-    - `ID string`
+    - `EnvironmentID string`
 
       ID of the environment that triggered the event.
 
@@ -2807,35 +4061,53 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookMemoryStoreCreatedEventData`
 
     - `Type MemoryStoreCreated`
 
-    - `ID string`
+    - `MemoryStoreID string`
 
       ID of the memory store that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookMemoryStoreArchivedEventData`
 
     - `Type MemoryStoreArchived`
 
-    - `ID string`
+    - `MemoryStoreID string`
 
       ID of the memory store that triggered the event.
 
     - `OrganizationID string`
 
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookMemoryStoreDeletedEventData`
 
     - `Type MemoryStoreDeleted`
 
-    - `ID string`
+    - `MemoryStoreID string`
 
       ID of the memory store that triggered the event.
 
@@ -2843,95 +4115,149 @@ func main() {
 
     - `WorkspaceID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookSessionBudgetReachedEventData`
 
     - `Type SessionBudgetReached`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `SessionID string`
 
       ID of the session that triggered the event.
 
-    - `OrganizationID string`
-
     - `WorkspaceID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
     - `Type UserProfileEnforcementActionOpened`
 
-    - `ID string`
-
-      ID of the user profile the enforcement action is on.
-
     - `EnforcementActionID string`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `OrganizationID string`
+
+    - `UserProfileID string`
+
+      ID of the user profile the enforcement action is on.
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
     - `Type UserProfileEnforcementActionResolved`
 
-    - `ID string`
-
-      ID of the user profile the enforcement action is on.
-
     - `EnforcementActionID string`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `OrganizationID string`
 
+    - `UserProfileID string`
+
+      ID of the user profile the enforcement action is on.
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
     - `Type UserProfileProgramStatusUpdated`
 
-    - `ID string`
+    - `OrganizationID string`
+
+    - `UserProfileID string`
 
       ID of the user profile that triggered the event.
 
-    - `OrganizationID string`
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookExternalKeyFailedEventData`
 
     - `Type ExternalKeyFailed`
 
-    - `ID string`
+    - `ExternalKeyID string`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `OrganizationID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookExternalKeyRecoveredEventData`
 
     - `Type ExternalKeyRecovered`
 
-    - `ID string`
+    - `ExternalKeyID string`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `OrganizationID string`
 
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `type BetaWebhookExternalStorageFailedEventData`
 
     - `Type ExternalStorageFailed`
 
-    - `ID string`
+    - `ExternalStorageID string`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `OrganizationID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `type BetaWebhookExternalStorageRecoveredEventData`
 
     - `Type ExternalStorageRecovered`
 
-    - `ID string`
+    - `ExternalStorageID string`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `OrganizationID string`
+
+    - `ID string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Failed Event Data
 
@@ -2939,11 +4265,17 @@ func main() {
 
   - `Type ExternalKeyFailed`
 
-  - `ID string`
+  - `ExternalKeyID string`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `OrganizationID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Recovered Event Data
 
@@ -2951,11 +4283,17 @@ func main() {
 
   - `Type ExternalKeyRecovered`
 
-  - `ID string`
+  - `ExternalKeyID string`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `OrganizationID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Failed Event Data
 
@@ -2963,11 +4301,17 @@ func main() {
 
   - `Type ExternalStorageFailed`
 
-  - `ID string`
+  - `ExternalStorageID string`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `OrganizationID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Recovered Event Data
 
@@ -2975,11 +4319,17 @@ func main() {
 
   - `Type ExternalStorageRecovered`
 
-  - `ID string`
+  - `ExternalStorageID string`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `OrganizationID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Archived Event Data
 
@@ -2987,13 +4337,19 @@ func main() {
 
   - `Type MemoryStoreArchived`
 
-  - `ID string`
+  - `MemoryStoreID string`
 
     ID of the memory store that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Created Event Data
 
@@ -3001,13 +4357,19 @@ func main() {
 
   - `Type MemoryStoreCreated`
 
-  - `ID string`
+  - `MemoryStoreID string`
 
     ID of the memory store that triggered the event.
 
   - `OrganizationID string`
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Deleted Event Data
 
@@ -3015,7 +4377,7 @@ func main() {
 
   - `Type MemoryStoreDeleted`
 
-  - `ID string`
+  - `MemoryStoreID string`
 
     ID of the memory store that triggered the event.
 
@@ -3023,19 +4385,31 @@ func main() {
 
   - `WorkspaceID string`
 
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Archived Event Data
 
 - `type BetaWebhookSessionArchivedEventData`
 
   - `Type SessionArchived`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Budget Reached Event Data
 
@@ -3043,13 +4417,19 @@ func main() {
 
   - `Type SessionBudgetReached`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Created Event Data
 
@@ -3057,13 +4437,19 @@ func main() {
 
   - `Type SessionCreated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Deleted Event Data
 
@@ -3071,13 +4457,19 @@ func main() {
 
   - `Type SessionDeleted`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Idled Event Data
 
@@ -3085,13 +4477,19 @@ func main() {
 
   - `Type SessionIdled`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Outcome Evaluation Ended Event Data
 
@@ -3099,13 +4497,19 @@ func main() {
 
   - `Type SessionOutcomeEvaluationEnded`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Pending Event Data
 
@@ -3113,13 +4517,19 @@ func main() {
 
   - `Type SessionPending`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Requires Action Event Data
 
@@ -3127,13 +4537,19 @@ func main() {
 
   - `Type SessionRequiresAction`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Running Event Data
 
@@ -3141,13 +4557,19 @@ func main() {
 
   - `Type SessionRunning`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Idled Event Data
 
@@ -3155,13 +4577,19 @@ func main() {
 
   - `Type SessionStatusIdled`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Rescheduled Event Data
 
@@ -3169,13 +4597,19 @@ func main() {
 
   - `Type SessionStatusRescheduled`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Run Started Event Data
 
@@ -3183,13 +4617,19 @@ func main() {
 
   - `Type SessionStatusRunStarted`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Terminated Event Data
 
@@ -3197,13 +4637,19 @@ func main() {
 
   - `Type SessionStatusTerminated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Created Event Data
 
@@ -3211,17 +4657,23 @@ func main() {
 
   - `Type SessionThreadCreated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
-
-  - `OrganizationID string`
 
   - `SessionThreadID string`
 
     ID of the session thread this event refers to.
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Idled Event Data
 
@@ -3229,17 +4681,23 @@ func main() {
 
   - `Type SessionThreadIdled`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
-
-  - `OrganizationID string`
 
   - `SessionThreadID string`
 
     ID of the session thread this event refers to.
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Terminated Event Data
 
@@ -3247,11 +4705,11 @@ func main() {
 
   - `Type SessionThreadTerminated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
-
-  - `OrganizationID string`
 
   - `SessionThreadID string`
 
@@ -3259,19 +4717,31 @@ func main() {
 
   - `WorkspaceID string`
 
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Updated Event Data
 
 - `type BetaWebhookSessionUpdatedEventData`
 
   - `Type SessionUpdated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `SessionID string`
 
     ID of the session that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Opened Event Data
 
@@ -3279,15 +4749,21 @@ func main() {
 
   - `Type UserProfileEnforcementActionOpened`
 
-  - `ID string`
-
-    ID of the user profile the enforcement action is on.
-
   - `EnforcementActionID string`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `OrganizationID string`
+
+  - `UserProfileID string`
+
+    ID of the user profile the enforcement action is on.
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Resolved Event Data
 
@@ -3295,15 +4771,21 @@ func main() {
 
   - `Type UserProfileEnforcementActionResolved`
 
-  - `ID string`
-
-    ID of the user profile the enforcement action is on.
-
   - `EnforcementActionID string`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `OrganizationID string`
+
+  - `UserProfileID string`
+
+    ID of the user profile the enforcement action is on.
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Program Status Updated Event Data
 
@@ -3311,11 +4793,17 @@ func main() {
 
   - `Type UserProfileProgramStatusUpdated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `UserProfileID string`
 
     ID of the user profile that triggered the event.
 
-  - `OrganizationID string`
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Archived Event Data
 
@@ -3323,13 +4811,19 @@ func main() {
 
   - `Type VaultArchived`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `VaultID string`
 
     ID of the vault that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Created Event Data
 
@@ -3337,13 +4831,19 @@ func main() {
 
   - `Type VaultCreated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `VaultID string`
 
     ID of the vault that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Archived Event Data
 
@@ -3351,17 +4851,23 @@ func main() {
 
   - `Type VaultCredentialArchived`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `VaultCredentialID string`
 
     ID of the vault credential that triggered the event.
-
-  - `OrganizationID string`
 
   - `VaultID string`
 
     ID of the vault that owns this credential.
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Created Event Data
 
@@ -3369,17 +4875,23 @@ func main() {
 
   - `Type VaultCredentialCreated`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `VaultCredentialID string`
 
     ID of the vault credential that triggered the event.
-
-  - `OrganizationID string`
 
   - `VaultID string`
 
     ID of the vault that owns this credential.
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Deleted Event Data
 
@@ -3387,17 +4899,23 @@ func main() {
 
   - `Type VaultCredentialDeleted`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `VaultCredentialID string`
 
     ID of the vault credential that triggered the event.
-
-  - `OrganizationID string`
 
   - `VaultID string`
 
     ID of the vault that owns this credential.
 
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Refresh Failed Event Data
 
@@ -3405,11 +4923,11 @@ func main() {
 
   - `Type VaultCredentialRefreshFailed`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `VaultCredentialID string`
 
     ID of the vault credential that triggered the event.
-
-  - `OrganizationID string`
 
   - `VaultID string`
 
@@ -3417,16 +4935,28 @@ func main() {
 
   - `WorkspaceID string`
 
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Vault Deleted Event Data
 
 - `type BetaWebhookVaultDeletedEventData`
 
   - `Type VaultDeleted`
 
-  - `ID string`
+  - `OrganizationID string`
+
+  - `VaultID string`
 
     ID of the vault that triggered the event.
 
-  - `OrganizationID string`
-
   - `WorkspaceID string`
+
+  - `ID string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.

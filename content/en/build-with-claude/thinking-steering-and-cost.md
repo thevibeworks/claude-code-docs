@@ -45,21 +45,19 @@ For broader prompting guidance with thinking, see [leverage thinking and interle
 
 ### Effort levels
 
-Effort is the primary steering lever for thinking. Each level sets a different default for how often Claude thinks and how deeply:
+Effort is the primary steering lever for thinking. Each level changes how often Claude thinks and how deeply:
 
 | Effort level | Thinking behavior |
 | ----- | ----- |
 | `max` | Claude thinks the most readily and at the greatest depth, with no constraint on thinking length. |
 | `xhigh` | Claude thinks more readily and at greater depth than at `high`, suited to extended exploration. |
-| `high` (default on most models) | Claude thinks on most requests that benefit from it. Provides deep reasoning on complex tasks. |
-| `medium` (default on Claude Opus 5.5 and Claude Haiku 5.5) | Claude uses moderate thinking. Might skip thinking for simple queries. |
+| `high` | Claude thinks on most requests that benefit from it. Provides deep reasoning on complex tasks. |
+| `medium` | Claude uses moderate thinking. Might skip thinking for simple queries. |
 | `low` | Claude minimizes thinking. Skips thinking for simple tasks where speed matters most. |
 
-At every level, Claude determines for each request whether to think. In a tool-use loop, the first request after new user input typically carries most of the reasoning, and follow-up requests that only process tool results can skip thinking, including at `xhigh` and `max`. Thinking per request also tends to decrease as a conversation grows longer. No level guarantees a thinking block on every request.
+Your choice of model sets [whether the default is `high` or `medium`](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-default-to-medium) and [whether you can use `max` and `xhigh`](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-support-max-and-xhigh). To choose a level, see [Recommended effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels).
 
-This table describes how each level changes thinking behavior. For guidance on which level to choose for a given workload, including per-model recommendations, see [When to adjust the effort parameter](https://platform.claude.com/docs/en/build-with-claude/effort#when-to-adjust-the-effort-parameter) on the effort page.
-
-Effort is set at `output_config.effort`, not inside the `thinking` object; for full per-language examples, see [Set the effort level](https://platform.claude.com/docs/en/build-with-claude/effort#basic-usage).
+[Set the effort level](https://platform.claude.com/docs/en/build-with-claude/effort#basic-usage) in `output_config.effort`, not inside the `thinking` object:
 
 ```json
 {
@@ -70,7 +68,7 @@ Effort is set at `output_config.effort`, not inside the `thinking` object; for f
 }
 ```
 
-Level availability varies by model; the [effort availability table](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels) on the effort page is the authority for which levels each model supports.
+No level guarantees a thinking block on every request. In a tool-use loop, the first request after new user input typically carries most of the reasoning. Requests that only process tool results can skip thinking, even at `xhigh` and `max`. Thinking per request also tends to decrease as a conversation grows.
 
 ### System prompt guidance
 
@@ -92,11 +90,14 @@ Steering effectiveness can be sensitive to exact wording. If one phrasing doesn�
 
 ### Per-message steering
 
-You can also steer thinking on a per-message basis from the user turn, independently of the system prompt. Appending `"Please think hard before responding."` to a user message encourages Claude to think on that turn; `"Answer directly without deliberating."` discourages it.
+To steer thinking for a single turn, append a phrase to that turn’s user message:
 
-Per-message steering is useful when only some requests in a conversation warrant extended reasoning. An agent harness, for example, can append the encouraging phrase on planning steps and the discouraging phrase on routine confirmations, without touching the system prompt or changing any request parameters between turns.
+* **To encourage thinking:** `"Please think hard before responding."`
+* **To discourage thinking:** `"Answer directly without deliberating."`
 
-On Claude Haiku 5.5 and Claude Fable 5.2, the discouraging phrase doesn’t reliably reduce thinking. In Anthropic’s testing, it didn’t stop Claude Fable 5.2 from thinking at `medium` effort and above. Where your platform supports it, run routine turns on these models with less thinking by using a [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) change instead. This beta feature also keeps the prompt cache.
+For example, an agent harness can encourage thinking on planning steps and discourage it on routine confirmations, without changing the system prompt or any request parameters. Leave each phrase in its message on later requests, because removing it can fail the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check).
+
+The discouraging phrase doesn’t suit every model. On Claude Haiku 5.5 and Claude Fable 5.2, it doesn’t reliably reduce thinking. Instead, lower the [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) on the [platforms that support it](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability). That beta feature keeps the prompt cache.
 
 ### Verify steering on your workload
 
@@ -827,6 +828,59 @@ The following example demonstrates the invalidation with a multi-turn script you
     )
 
     puts "Third response usage: #{response3.usage}"
+    ```
+
+    ```rust Rust
+    #[tokio::main]
+    async fn main() -> anyhow::Result<()> {
+        let client = Client::from_env()?;
+
+        // Fetch the content of the article
+        let book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
+        let book = reqwest::get(book_url).await?.text().await?;
+        let lines: Vec<_> = book
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .collect();
+        // Use just enough text for caching (first few chapters)
+        let large_text: String = lines.join("\n").chars().take(10_000).collect();
+
+        // No system prompt: caching in messages instead
+        let question = MessageParam::user([
+            TextBlockParam::new(large_text).cache_control(CacheControl::ephemeral()),
+            TextBlockParam::new("Analyze the tone of this passage."),
+        ]);
+
+        // First request: establish cache
+        println!("First request - establishing cache");
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(16_000)
+            .messages([question])
+            .thinking(ThinkingConfigAdaptive::new())
+            .build();
+        let response1 = client.messages().create(&params).await?;
+        println!("First response usage: {:#?}", response1.usage);
+
+        // Second request: same configuration (cache hit expected)
+        println!("\nSecond request - same configuration (cache hit expected)");
+        let question = MessageParam::user("Analyze the characters in this passage.");
+        let params = params.add_message(response1).add_message(question);
+        let response2 = client.messages().create(&params).await?;
+        println!("Second response usage: {:#?}", response2.usage);
+
+        // Third request: different effort level (cache miss expected)
+        println!("\nThird request - different effort level (cache miss expected)");
+        let question = MessageParam::user("Analyze the setting in this passage.");
+        let params = params
+            .add_message(response2)
+            .add_message(question)
+            .output_config(OutputConfig::new().effort(EffortLevel::Low));
+        let response3 = client.messages().create(params).await?;
+        println!("Third response usage: {:#?}", response3.usage);
+        Ok(())
+    }
     ```
   </CodeGroup>
 

@@ -515,6 +515,74 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaContentBlock, BetaInputTransformation, BetaMessageParam,
+                  BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let user_turns = [
+          "How many positive integers below 500 have exactly 6 positive divisors?",
+          "How many have exactly 8?",
+          "How many have exactly 10?",
+      ];
+
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([])
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .build();
+
+      for (turn, user_turn) in (1..).zip(user_turns) {
+          params = params.add_message(BetaMessageParam::user(user_turn));
+          // Only the last request adds a system prompt, which changes the prefix on purpose
+          if turn == user_turns.len() {
+              params = params.system("Answer briefly.");
+          }
+          let response = client.beta().messages().create(&params).await?;
+
+          let thinking_blocks = response
+              .content
+              .iter()
+              .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+              .count();
+          let entries = response
+              .input_transformations
+              .as_deref()
+              .unwrap_or_default();
+          println!(
+              "thinking blocks: {thinking_blocks}, entries: {}",
+              entries.len()
+          );
+          for entry in entries {
+              if let BetaInputTransformation::ThinkingDropped(dropped) = entry {
+                  println!("{} {} {}", entry.kind(), dropped.path, dropped.reason);
+              }
+          }
+          params = params.add_message(response);
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```text Output wrap
@@ -525,7 +593,7 @@ thinking_dropped messages.1.content.0 prefix_binding_mismatch
 thinking_dropped messages.3.content.0 prefix_binding_mismatch
 ```
 
-With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
+Claude can skip thinking on a turn, so your counts might be lower. With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
 
 ### What each `input_transformations` entry means, and which are yours to fix
 

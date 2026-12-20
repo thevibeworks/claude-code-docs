@@ -1,14 +1,16 @@
 ---
-title: MCP tunnels security
+title: MCP tunnels security on Claude Platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/security
 description: Hardening guidance, credential rotation, breach response, and teardown for MCP tunnel deployments.
 ---
 
 <Note>
-  MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+  MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
 The tunnel architecture provides strong defaults (outbound-only connectivity, end-to-end encryption, and IP validation), but the overall security of your [tunnel stack](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/concepts#components) also depends on how you configure and operate it. This page covers recommended hardening, breach response, and how to decommission a tunnel.
+
+Claude Enterprise has its own steps for these tasks. See [Track expiry dates](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/maintain#track-expiry-dates), [Respond to a compromised MCP tunnel in Claude Enterprise](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/respond-to-a-compromise), or [Remove an MCP tunnel in Claude Enterprise](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/remove-a-tunnel).
 
 ## Best practices
 
@@ -18,7 +20,7 @@ The tunnel architecture provides strong defaults (outbound-only connectivity, en
 * **Monitor logs.** Alert on warnings, errors, and unusual traffic patterns from the tunnel stack.
 * **Rotate credentials.** Rotate the server certificate and tunnel token on a regular schedule, and immediately if you suspect compromise.
 * **Keep images updated.** Track new proxy releases and pin images by SHA-256 digest.
-* **Limit network reach.** The proxy and [cloudflared](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/concepts#components) should only be able to reach the destinations listed in the [network requirements](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview#network-requirements). Use NetworkPolicy (Kubernetes) or host firewall rules (Compose).
+* **Limit network reach.** The proxy and [cloudflared](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/concepts#components) should only be able to reach the destinations listed in the [network requirements](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview#network-requirements). Use NetworkPolicy (Kubernetes) or host firewall rules (Compose).
 * **Limit MCP server scope.** Each server should expose only the tools and data required for its purpose.
 * **Protect credentials at rest.** Apply your organization’s secrets-management practices to private keys and tunnel tokens.
 

@@ -310,6 +310,26 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   )
   ```
 
+  ```rust Rust
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://api.githubcopilot.com/mcp/")
+      .build();
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+      .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+
+  let params = AgentCreateParams::builder()
+      .name("Code Reviewer")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a code review assistant with access to GitHub.")
+      .add_mcp_server(server)
+      .add_tool(toolset)
+      .add_tool(BetaManagedAgentsMcpToolsetParams::new("github"))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "code_reviewer" {
     name  = "Code Reviewer"
@@ -480,6 +500,18 @@ Then create a session that mounts the GitHub repository. With a `limited` [envir
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+      .mount_path("/workspace/repo")
+      .authorization_token("ghp_your_github_token");
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(repo)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -677,11 +709,22 @@ Mount multiple repositories by adding entries to the `resources` (csharp, go: `R
     }
   ]
   ```
+
+  ```rust Rust
+  let resources = [
+      BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/frontend")
+          .mount_path("/workspace/frontend")
+          .authorization_token("ghp_your_github_token"),
+      BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/backend")
+          .mount_path("/workspace/backend")
+          .authorization_token("ghp_your_github_token"),
+  ];
+  ```
 </CodeGroup>
 
 ## Managing repositories on a running session
 
-After a session is created, you can list its repository resources and rotate their authorization tokens. Each resource has an `id` (csharp, go: `ID`) returned at session creation time (or through `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`)) that you use for updates. Repositories are attached for the lifetime of the session; to change which repositories are mounted, create a new session.
+After you create a session, you can list its repository resources and rotate their authorization tokens. Each resource has an `id` (csharp, go: `ID`) returned at session creation time (or through `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java, rust: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`)) that you use for updates. Repositories are attached for the lifetime of the session; to change which repositories are mounted, create a new session.
 
 <CodeGroup>
   ```bash cURL
@@ -817,6 +860,23 @@ After a session is created, you can list its repository resources and rotate the
     session_id: session.id,
     authorization_token: "ghp_your_new_github_token"
   )
+  ```
+
+  ```rust Rust
+  let resources = client.beta().sessions().resources();
+
+  // List resources on the session
+  let listed = resources.list(&session.id).await?;
+  let repo_resource_id = listed.data[0].id().context("the resource has no ID")?;
+  println!("{repo_resource_id}"); // "sesrsc_01ABC..."
+
+  // Rotate the authorization token
+  let params = ResourceUpdateParams::builder()
+      .session_id(&session.id)
+      .resource_id(repo_resource_id)
+      .authorization_token("ghp_your_new_github_token")
+      .build();
+  resources.update(params).await?;
   ```
 </CodeGroup>
 
@@ -972,6 +1032,15 @@ With the GitHub MCP server, the agent can create branches, commit changes, and p
     ]
   )
   ```
+
+  ```rust Rust
+  let task = "Fix the type error in src/utils.ts, commit it to a new branch, and push it.";
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .add_event(BetaManagedAgentsEventParams::user_message(task))
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 ## Next steps
@@ -996,13 +1065,11 @@ GitHub access is in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

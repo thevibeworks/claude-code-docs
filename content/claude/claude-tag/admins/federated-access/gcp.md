@@ -51,7 +51,7 @@ Create a workload identity pool and an OpenID Connect (OIDC) provider in it with
 
 Google doesn't require an attribute condition, and nothing checks it for you. Without one, agents of every other Claude Tag organization can authenticate to your pool, because every organization's tokens come from the same issuer; see [Authorize on the subject](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#authorize-on-the-subject). The condition on `assertion.sub` is the subject check every connection type needs. The exact form accepts only the agents you list, and the prefix form accepts every agent in your organization, because every subject carries your organization ID between `/org/` and `/agent/`.
 
-Listing exact subjects is the strongest form. The prefix form is the minimum, and it admits every agent in your organization to the pool. With the prefix form, you can still grant IAM roles only to individual agents' `principal://` members, as shown under [Grant access](#grant-access). Claude's admin settings don't show agent IDs, so you learn a subject from Cloud Audit Logs after a first exchange, and you update the condition or the grants when a Slack channel is deleted and recreated, because the new channel's agent has a new ID. Before you add a subject to the condition or the grants, check that it starts with your **Subject prefix**.
+Listing exact subjects is the strongest form. The prefix form is the minimum, and it admits every agent in your organization to the pool. With the prefix form, you can still grant IAM roles only to individual agents' `principal://` members, as shown under [Grant access](#grant-access). Claude's admin settings don't show agent IDs, so you learn a subject from Cloud Audit Logs after a first exchange, and you update the condition or the grants when a Slack channel is deleted and recreated, because the new channel's agent has a new ID. A channel's agent ID can also change when it's [shared with another workspace in your Enterprise Grid](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject) or stops being shared. If the ID changes, you update the condition or the grants. Before you add a subject to the condition or the grants, check that it starts with your **Subject prefix**.
 
 Mapping `attribute.org` from `assertion.tenant` is optional. The `tenant` claim carries the same organization ID as the subject, so the condition `attribute.org == "<your organization ID>"` is the prefix check in claim form. The mapping is standard Google attribute mapping.
 
@@ -59,9 +59,18 @@ Mapping `attribute.org` from `assertion.tenant` is optional. The `tenant` claim 
 
 Choose one of the two forms. The console step "Name the service account, or leave the field empty" depends on your choice.
 
+> [!WARNING]
+>
+> In either form, don't grant the federated identity or the service account any permission that lets Claude run its own code as a service account, for example on a virtual machine. That code could obtain a Google credential that works outside Claude. Check the roles you grant for permissions such as these:
+>
+> * **`iam.serviceAccounts.actAs`**: lets Claude attach a service account to a workload it can create. The **Service Account User** role (`roles/iam.serviceAccountUser`) includes this permission. The [form with a service account](#with-a-service-account) works without it.
+> * **`aiplatform.customJobs.create`**: lets Claude run a custom training job, even without `iam.serviceAccounts.actAs`. The **Agent Platform User** role (`roles/aiplatform.user`) includes this permission and others that run code. To let Claude call models, grant a custom role with `aiplatform.endpoints.predict` instead.
+>
+> Google Cloud's basic roles **Owner**, **Editor**, **Admin**, and **Writer** include both permissions.
+
 ### Without a service account
 
-Grant IAM roles on each resource directly to the federated identity. To grant a role to one channel's agent, use the agent's full subject, unescaped, for example `principal://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/claude/subject/wimse://identity.anthropic.com/org/<your organization ID>/agent/<agent ID>`.
+Grant IAM roles on each resource directly to the federated identity. To grant a role to one agent, use the agent's full subject, unescaped, for example `principal://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/claude/subject/wimse://identity.anthropic.com/org/<your organization ID>/agent/<agent ID>`.
 
 To grant a role to all of your organization's agents at once, map `attribute.org` from `assertion.tenant` as described under [Create the pool and provider in Google Cloud](#create-the-pool-and-provider-in-google-cloud), and use the principal set
 
@@ -111,7 +120,7 @@ In the **Service account to act as (optional)** field, enter the service account
 
 The **Block requests that mint new credentials** checkbox is selected by default. With it selected:
 
-* Claude can't use this identity to call Google endpoints that create keys, tokens, or other credentials, even if IAM would allow the call.
+* [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) refuses calls Claude makes with this identity to Google endpoints it recognizes as creating keys, tokens, or other credentials, even if IAM would allow the call. The block is best effort and doesn't replace least-privilege IAM. It may not catch some calls that create or read keys, passwords, or tokens.
 * Requests to a list of services that deal in credentials are refused entirely. See [what the credential-minting block refuses](https://claude.com/docs/claude-tag/admins/federated-access/limits.md#what-the-credential-minting-block-refuses) on the limits page.
 * gRPC calls are refused, so tell Claude in the custom instructions to use the REST transport of client libraries such as Spanner, Bigtable, Firestore, and Pub/Sub.
 
@@ -179,7 +188,7 @@ Two messages come up while connecting:
 
 For other dialog messages, see [Troubleshoot federated agent access](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting.md).
 
-If Claude reports HTTP 403 with a reason that starts with [`request blocked: federated connections work only in agent sessions (such as a Slack channel), not in personal sessions (such as a direct message)`](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting#request-blocked-federated-connections-work-only-in-agent-sessions-such-as-a-slack-channel--not-in-personal-sessions-such-as-a-direct-message), the request came from a personal session, such as a direct message with `@Claude`. A personal session runs under a person's own account. [Federated connections](https://claude.com/docs/claude-tag/admins/federated-access/limits.md#where-federated-connections-work) work only in agent sessions, so test again from a new thread in a Slack channel where the connection [applies](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#how-scopes-inherit).
+If Claude reports HTTP 403 with a reason that starts with [`request blocked: federated connections work only in agent sessions`](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting#request-blocked-federated-connections-work-only-in-agent-sessions), the request came from a personal session, such as a direct message with `@Claude`. A personal session runs under a person's own account. [Federated connections](https://claude.com/docs/claude-tag/admins/federated-access/limits.md#where-federated-connections-work) work only in agent sessions, so test again from a new thread in a Slack channel where the connection [applies](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#how-scopes-inherit).
 
 ## Related resources
 

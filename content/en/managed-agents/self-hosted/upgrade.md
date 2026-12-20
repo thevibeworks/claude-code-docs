@@ -1,467 +1,397 @@
 ---
 title: Upgrade self-hosted Claude Managed Agents
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade
-description: Upgrade a self-hosted Claude Managed Agents deployment on Kubernetes or Docker Compose, and roll back if the new release doesn't work.
+description: Upgrade a self-hosted Claude Managed Agents deployment on Kubernetes or on Docker Compose to the current release from any earlier one.
 ---
 
 <Note>
   To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](https://platform.claude.com) and switch to that organization. Then reload this page.
 </Note>
 
-This page shows how to upgrade a deployment on Kubernetes or Docker Compose, and how to roll back. On Kubernetes, the downtime depends on how far the upgrade goes:
+## Who needs to upgrade
 
-| Upgrade | Back up the database first | Downtime on Kubernetes |
-| ----- | ----- | ----- |
-| Patch: only the third number changes | No. The database schema stays the same. | None |
-| Minor: the second number goes up by one, such as `1.2.0` to `1.3.0` | Yes. The schema changes. | None, unless a `CHANGELOG.md` section says that the servers must stop |
-| Skips a minor release, such as `1.1.0` to `1.3.0`, or changes the first number | Yes. The schema changes. | From when you stop the old servers until the new ones are ready |
+Upgrade if you run a release of self-hosted Claude Managed Agents earlier than 0.20.0. Your release number is in the name of the archive that you installed from. You don’t need to install the releases in between.
 
-A Docker Compose stack is down while it restarts, for every kind of upgrade.
+Plan a maintenance window, because your server is unavailable while you switch releases.
 
-## Before you upgrade
+The upgrade includes a migration, a change to the database schema that you can’t undo. To [roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back), you might have to restore a backup, which loses everything written after that backup.
 
-Read the new release’s section of `CHANGELOG.md`, at the top of the extracted archive. It starts with the upgrade steps that are specific to that release. If you skip releases, follow every section newer than your version, oldest first.
+A patch release, where only the third number changes, has no migration. You can skip the “From” sections and the backup. On Kubernetes, you can also leave your servers running.
 
-Then go through [Settings and paths to check](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#settings-and-paths-to-check).
+## Before you begin
+
+You need the following on the machine where you run the upgrade:
+
+* **The new release’s archive:** Each release comes as a `.tar.gz` file.
+* **`age`:** The backup commands use the [`age` encryption tool](https://age-encryption.org).
+* **`pg_dump`, if you deploy on Kubernetes:** Use the same major version as your database server (16 or later), or a restore can fail. Check that it can connect to your database. The default install keeps the password in the `cma-server-db` Secret.
+
+## Prepare the new release
+
+Before the maintenance window, extract the new release and give it a copy of your settings. Keep the old archive, images, and settings for a rollback.
+
+<Tabs>
+  <Tab title="Kubernetes">
+    1. Extract the new archive.
+    2. [Build and push the images](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#build-and-push-the-images) from the new archive. Tag them with its release number. Leave the old sandbox image in your registry, because some existing sessions keep using it.
+    3. Copy your server values file (`cma-server-values.yaml`) and each sandbox values file (such as `cma-values.yaml`) to the new archive’s top directory.
+    4. In every copy, set `release: 0.20.0` at the top level. Without it, `helm upgrade` fails.
+    5. If a copy sets `image.tag`, `image.reference`, or `image.references`, point it to the new images. Otherwise, the old images keep running even if Helm reports success.
+    6. If you use the egress gateway, your own sandbox image, the Files API, or a separate database role for migrations, follow [Customized deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#customized-deployments).
+  </Tab>
+
+  <Tab title="Docker Compose">
+    Set up the terminal where you run Compose commands:
+
+    * Run `unset ANTHROPIC_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN`. Otherwise, Compose passes their values to your server, which uses them for model calls.
+    * If your stack uses extra Compose files, list every file in `COMPOSE_FILE`, including `docker-compose.yml` and any `docker-compose.override.yml`. For example, run `export COMPOSE_FILE=docker-compose.yml:docker-compose.egress.yml`.
+    * If your stack has a custom project name, export it as `COMPOSE_PROJECT_NAME`.
+
+    Then, prepare the files:
+
+    1. Put the new archive in a permanent directory, because the new stack runs from there.
+
+    2. If your umask is stricter than `022`, run `umask 022`. Otherwise, the new stack doesn’t start.
+
+    3. With the old stack running, go to its Compose directory, which holds its `docker-compose.yml`.
+
+    4. Extract the archive and copy your settings to the new Compose directory. Replace `<directory>` with the full path from step 1 and `<archive>` with the archive’s file name without `.tar.gz`:
+
+       ```bash
+       releases="<directory>"
+       tar -xzf "$releases/<archive>.tar.gz" -C "$releases" &&
+       sh "$releases/<archive>/compose/keep-names.sh" && cp .env compose.config.yaml "$releases/<archive>/compose/"
+       ```
+
+       The `keep-names.sh` script records your database and volume names in `.env` so that the new stack finds your data. If a command fails, fix the cause and rerun them all before you edit the new files. A rerun overwrites those files.
+
+    5. If you use agent identity or a separate database role for migrations, follow [Customized deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#customized-deployments).
+
+    6. Copy over any other files that you added to the old Compose directory. In your own Compose files, check that relative paths still work.
+
+    7. If you edited other files from the old archive, repeat those edits in the new files. Copying the old files would discard the new release’s changes.
+  </Tab>
+</Tabs>
+
+## Make the changes for your release
+
+Start with the first “From” section and stop after the one for your release. Unless an item says otherwise, act before the maintenance window and edit only the new release’s files. The old release doesn’t start with a setting that it doesn’t support.
+
+[Server settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go) go under `server.config` in the server values file (Kubernetes) or in `compose.config.yaml` (Docker Compose). Items marked Kubernetes name chart values, which go outside `server.config`.
+
+For less common changes, read each later release’s entry in the new archive’s `CHANGELOG.md`. Look for security fixes that call for replacing keys. Use this page’s upgrade procedure in place of the changelog’s.
+
+### From 0.18.0
 
 <Warning>
-  On Kubernetes, an upgrade can delete the files of some sessions, and nothing reports an error. Before you upgrade, see [Kubernetes: the volumes of deleted sessions](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deleted-sessions-volumes).
+  [Dynamic workflows](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows) are on by default in 0.20.0. After the first workflow run, you can roll back only by restoring a backup, which loses later writes. Set `workflows.enabled` to `false` until you’re sure that you’ll keep 0.20.0.
 </Warning>
 
-A minor or major upgrade includes a database backup. The dump holds every conversation in plain text, so the commands on this page encrypt it with the [age encryption tool](https://age-encryption.org). Create a key pair once, and keep the private key, `cma-backup.agekey`, away from the backups:
+Some requests that work in 0.18.0 fail in 0.20.0:
+
+* **`web_fetch` refuses some URLs:** It [fetches only URLs from certain sources](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools#considerations). If a URL comes from elsewhere, such as a system prompt, send it in a user message.
+
+* **Skill names must be unique:** You can’t create a session if an agent and its subagents have two different skills with the same `name`. Remove or rename one.
+
+* **A request can send at most 50 events:** Larger batches return a `400` error, so split them.
+
+* **Removing an MCP server from a session takes two changes:** Remove the MCP server and its toolset in the same update. Otherwise, the update returns a `400` error, and the agent keeps its access.
+
+* **Four routes under `/cma-server/` need another beta:** Add `self-hosted-2026-12-01` to the `anthropic-beta` header of each such request, not to your client’s defaults. If you run 0.17.0 or earlier, add it after the upgrade. Without it, these reads return a `400` error:
+
+  * `sessions/{id}/sandbox`
+  * `sessions/{id}/egress`
+  * `environments/{id}/sandbox_options`
+  * `admin/model_requests/{message_id}`
+
+* **The old admin CLI’s `find-message` command fails:** Use `cma-server-admin` from the new archive.
+
+Clients that answer tool calls might need changes:
+
+* **A repeated answer might get no idle event:** Don’t wait for `session.status_idle` after you approve, deny, or send a result for a call that’s already closed.
+
+Agents can also spend more:
+
+* **Fetches cost more:** Each `web_fetch` call makes an extra model request, which your inference provider bills.
+* **MCP tools can cost more:** Each model request can carry up to 256 KiB more of their input schemas. A request that overflows the context window ends the session, so [enable only the MCP tools that an agent needs](https://platform.claude.com/docs/en/managed-agents/mcp-connector#configure-which-mcp-tools-are-available).
+* **A workflow run can start up to 1,000 agents:** An agent whose `multiagent` type is `multiagent_20261001` can start a run without being asked. If you leave workflows on, [limit what a run spends](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows#limit-spend).
+* **Turns can run without a limit:** A turn that calls sandbox or custom tools doesn’t stop at 500 model replies. Give every unattended session a [session budget](https://platform.claude.com/docs/en/managed-agents/budgets).
+
+Check these security risks:
+
+* **An impostor host can collect your database password:** Check that every connection string that uses a password has `sslmode=verify-full` or `require_auth=scram-sha-256`. The second works only if your database and any pooler support SCRAM authentication. The Compose stack’s own string needs no change.
+* **Earlier releases could expose secrets:** [Check which secrets to replace](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#exposed-secrets).
+* **On Kubernetes, sandboxes might be able to send data out in pings:** Some network plugins let pings bypass network policies, so [check that pings are blocked](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#check-pings).
+
+The remaining changes depend on your setup:
+
+| If you have | What to do |
+| ----- | ----- |
+| PgBouncer in transaction mode, including Azure’s built-in one | [Change how your servers connect](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#pgbouncer) before you upgrade, or sessions can end permanently. |
+| Database connection strings that you wrote | [Check your connection strings](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#database-connections) for forms that stop your server from starting. |
+| Your own authorization service | [Update its rules and your settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#authorization-service). Otherwise, your server doesn’t start, or the rules allow more than you intend. |
+| A service that trusts session metadata in headers or agent tokens | Keep the `developer` role only for people that you trust. In 0.20.0, a `developer` can set that metadata to pose as someone else. |
+| Vaults or credentials that you archived before 0.20.0 | Delete them before or after the upgrade, or their secrets can stay in your database or secret manager. |
+| Sessions with [Git repositories](https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories) | Check who can commit, because 0.20.0 tells agents to follow the skills in a repository’s `.claude/skills`. |
+| Sandbox code that uses the egress gateway | Write hostnames in lowercase, or its requests can be refused. |
+| `inference.headers`, exported traces, or `OTEL_LOGS_EXPORTER` | [Check your headers and telemetry](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#headers-and-telemetry). Otherwise, your server might not start, might export its log, or might have MCP and model calls rejected. |
+| Plans to keep skills in a bucket with `skills.store` | Wait until you’re sure that you’ll keep 0.20.0. After your servers run with it, 0.18.0 and earlier don’t start on your database. |
+| Kubernetes with an egress gateway whose certificate authority isn’t self-signed | If a tool such as cert-manager writes the certificate, remove that certificate from the tool permanently. After step 3 of [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade), [renew the certificate](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#renew-the-certificate), which creates a self-signed authority. Otherwise, the egress gateway doesn’t start. |
+| Kubernetes with a quota or policy that caps memory | Allow 6 GiB for each server, or it doesn’t start. To keep the old limits on memory and session size instead, set `server.resources.limits.memory` to `4Gi`. |
+
+If you run 0.18.0 or any later release, skip to [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade).
+
+### From 0.17.0
+
+<Warning>
+  On Kubernetes, 0.17.0 and earlier can delete files that a session still needs if `dispatcher.retentionDays` is more than `0`. Before you upgrade, set it to `0` and apply the change to the old release, through Argo CD or a similar tool if you use one.
+</Warning>
+
+If you’ve paused an agent on Kubernetes, keep `dispatcher.retentionDays` at `0` until that agent’s sessions have run again.
+
+Releases after 0.17.0 change what your agents and clients can do:
+
+* **Custom tool names can’t start with `ant__`:** An agent with such a tool can’t start sessions. Rename the tool in a new agent version and point coordinators and clients to it. Have clients handle both names until existing sessions end.
+* **Skill versions must match:** Sessions don’t start if a coordinator and its subagents write one skill’s version differently. Even `latest` differs from the newest number. Use one value and point the coordinator to the updated subagents.
+* **Event streams close 1 minute after a single sign-on token expires:** The turn continues, and the client gets no error. Have clients reconnect with a fresh token and [list past events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#list-past-events) to fill the gap.
+
+The new release doesn’t start with any of these settings:
+
+| If you have | What to do |
+| ----- | ----- |
+| `admin` for everyone through `default_role` or a group pattern such as `*` | Give `admin` only to named groups. Callers with [a lower role](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#what-each-role-can-do) see only what they created. |
+| An `issuer_url` that starts with `http://` | Follow the [steps to move an issuer to HTTPS](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#issuer-https). |
+| A secret manager address that starts with `http://` | Use `https://`, including in variables such as `AWS_ENDPOINT_URL`. |
+| The sample server API key, `<pick-a-strong-server-api-key>` | [Replace the sample key](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#placeholder-key), which is publicly known. |
+
+The remaining changes depend on your setup:
+
+| If you have | What to do |
+| ----- | ----- |
+| An issuer that other organizations share, such as Google or GitHub Actions | [Limit who gets a role](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#shared-issuer). Otherwise, your server might not start, or strangers might be able to sign in. |
+| A service that verifies agent tokens | [Update its rules for the new claims](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#agent-token-claims). Otherwise, a deny rule on `sub` lets tokens through. |
+| A connection pooler or connection strings that you wrote | [Check your connection strings](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#database-connections) for forms that stop the migration or your server. |
+| A model gateway, proxy, or inference provider that refuses compaction requests | Under `compaction.summary_triggers`, list each model ID with a token count that’s 60% of its context window. Otherwise, long sessions fail. |
+| Kubernetes with `egress.gateway.internalCIDRs` | Delete IPv6 entries, which the chart refuses. Check that the egress gateway reaches the Kubernetes API, DNS, and your server without that list. |
+| Docker Compose with a dotless hostname, such as `proxy`, in an `issuer_url`, a vault credential, or a URL that an existing session uses | The name stops resolving. Keep it, because tokens and credentials depend on it. In `docker-compose.yml`, map it to its address under `extra_hosts` for `cma-server`. Do the same for any `cma-egress` service. |
+| Docker Compose with any other dotless name for an outside host | Use the fully qualified name. |
+
+If you run 0.17.0, skip to [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade).
+
+### From 0.16.0
+
+<Warning>
+  On Kubernetes, the upgrade can permanently delete the `/workspace` volumes of sessions that were deleted or lost in a restore. While the old release still runs, [copy any files that you need](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#deleted-sessions-volumes).
+</Warning>
+
+Releases after 0.16.0 need these changes in your clients:
+
+* **Outcomes aren’t available:** A `user.define_outcome` event returns a `400` error, so send the task in a `user.message`. Let open outcomes finish before you upgrade, or they get no verdict.
+* **Event streams close after 10 minutes without an event:** The client gets no error, and the turn might still be running. Have clients reconnect and list past events. Until they do, raise `limits.event_stream_idle_timeout`.
+* **Numbers for a memory store’s `access` swap meanings:** A client that sends a number gets the other permission with no error. Send `read_only` or `read_write` instead.
+
+The remaining changes depend on your setup:
+
+| If you have | What to do |
+| ----- | ----- |
+| A session with hundreds of megabytes of events (10,000 turns take about 140 MB) | Raise `limits.max_event_read_bytes` past that size and add server memory, or the session can end permanently. |
+| A proxy, a firewall with path rules, or a model gateway | Follow [Proxies, firewalls, and model gateways](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#proxies) before you upgrade or change a proxy. Otherwise, requests can fail, and sessions can lose files. |
+| An `@` after the host in your server’s `ANTHROPIC_BASE_URL`, AWS endpoint, or credential profile’s `base_url` | Write it as `%40`, or your server doesn’t start. |
+| An `@` after the host in an `issuer_url` | Get an address without one from your identity provider, or your server doesn’t start. |
+| `claude-opus-4-6` or `claude-opus-4-7` through a model gateway or Amazon Bedrock | If requests for 128,000 output tokens are refused or throttled there, set `max_tokens: 64000` for those models under `models.settings`. |
+| Google Kubernetes Engine (GKE) | Hold cluster upgrades with a maintenance exclusion, because GKE 1.36.3-gke.1767000 and later can break sandboxes. After this upgrade, follow the GKE steps in the [documentation in the new archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start). |
+| Kubernetes with `egress.mode: gateway` | Keep node-level DNS, such as NodeLocal DNSCache, off sandbox nodes. Sandboxes that can reach it don’t start. |
+| Kubernetes with images preloaded on nodes | Set `image.pullPolicy` to `IfNotPresent` in every sandbox values file, or sandboxes don’t start. |
+| Docker Compose | Leave disk space for each session’s `/workspace`, which stays for up to 7 idle days. To shorten that, set `CMA_SANDBOX_WORKSPACE_KEEP` in `.env` to a value such as `3d`. |
+
+If you run 0.16.0, skip to [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade).
+
+### From 0.15.0 or earlier
+
+Releases after 0.15.0 use different names and defaults:
+
+* **`cma-onprem` becomes `cma-server`:** Update the scripts, imports, and alerts that name a command or an SDK helper package.
+* **On Kubernetes, `helm upgrade` requires `earlierNames`:** In the server values file, set it to `true` if your server’s Deployment is named `cma-onprem` or `false` if it’s named `cma-server`. Keep it for later upgrades. With `true`, use the [earlier object names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names) in commands.
+
+Other changes depend on your setup:
+
+| If you have | What to do |
+| ----- | ----- |
+| `inference.attribution` or `CMA_INFERENCE__ATTRIBUTION` | Delete it, or your server doesn’t start. Every model call to the Claude API [includes session, agent, and environment IDs](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#what-the-server-sends-to-its-inference-provider). |
+| Kubernetes with `egress.mode: gateway` | [Name your server’s Services](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#gateway-services) in the sandbox values file, or `helm upgrade` fails. |
+| Kubernetes with agents that leave processes running | Set `sandbox.idleTimeout` to `30m`, the old default, in every sandbox values file. Otherwise, an idle sandbox and its processes end after about 5 minutes. |
+| Docker Compose with your own Compose files or mounted files | Update the [earlier Compose paths](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#compose-paths), or the new stack doesn’t find your files. |
+
+If you run 0.14.0 or earlier, these changes also apply:
+
+* **Your server needs an encryption key to start:** Set `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY`, one of the [database settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#database). If you had no encryption key, stored credentials don’t work until you run `cma-server reseal` after the upgrade.
+* **Web tools are off by default:** If agents use `web_search` or `web_fetch`, [turn on web tools](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools#turn-on-web-tools). Otherwise, an agent that names either tool and leaves that tool on can’t start sessions. Other agents lose the tools with no error.
+* **Sessions paused individually in 0.14.0 can run again:** To keep one stopped, [pause its agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent) before you upgrade. That stops all of the agent’s sessions.
+* **On Kubernetes, `helm upgrade` requires `egress.mode`:** Set it in every sandbox values file. To keep the old default, use `publicInternet` with `egress.clusterCIDRs` and `egress.cmaServer`, as in [Deploy on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#install-the-stack).
+* **On Docker Compose, port 8400 listens only on `127.0.0.1`:** To serve remote clients, put a TLS proxy on the Docker host.
+
+If your release is earlier than 0.13.0, also follow `CHANGELOG.md` in the 0.13.0 archive.
+
+## Stop running work
+
+Your maintenance window starts here. Stop sandboxes while your server is still running, or they lose any [memory store](https://platform.claude.com/docs/en/managed-agents/memory) files that they haven’t saved.
+
+<Tabs>
+  <Tab title="Kubernetes">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
+    Set `$server` to the name of your server’s Deployment:
+
+    ```bash
+    server=$(kubectl -n cma-server get deployment -l anthropic.com/role=server -o jsonpath='{.items[*].metadata.name}')
+    echo "$server"
+    ```
+
+    If the output is empty, check that `kubectl` points to the right cluster.
+
+    Then, let sessions finish and stop the old release:
+
+    1. Stop your clients from sending messages. In a second terminal that [points to your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#point-your-client-at-your-server), run `ant beta:sessions list --status running` until no session is running. If one doesn’t finish, [interrupt the agent](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#interrupt-the-agent).
+
+    2. If you run workers outside the sandbox chart, [stop each of their sessions gracefully](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations#stop-a-session-gracefully). Send those requests to your server, not to `api.anthropic.com`. Wait until no work item is `stopping`.
+
+    3. In your first terminal, stop the dispatcher, which manages sandboxes, and end the sandbox pods. Repeat for each environment, changing only the namespace after `-n`:
+
+       ```bash
+       kubectl -n cma scale deployment cma-dispatcher --replicas=0
+       kubectl -n cma wait --for=delete pod -l anthropic.com/role=dispatcher \
+         --field-selector=status.phase=Running --timeout=2m
+       kubectl -n cma delete pod -l anthropic.com/role=sandbox
+       ```
+
+    4. Stop your servers:
+
+       ```bash
+       kubectl -n cma-server scale deployment/$server --replicas=0
+       kubectl -n cma-server wait --for=delete pod -l anthropic.com/role=server --timeout=90s
+       ```
+  </Tab>
+
+  <Tab title="Docker Compose">
+    Set up the terminal where you run Compose commands:
+
+    * Run `unset ANTHROPIC_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN`. Otherwise, Compose passes their values to your server, which uses them for model calls.
+    * If your stack uses extra Compose files, list every file in `COMPOSE_FILE`, including `docker-compose.yml` and any `docker-compose.override.yml`. For example, run `export COMPOSE_FILE=docker-compose.yml:docker-compose.egress.yml`.
+    * If your stack has a custom project name, export it as `COMPOSE_PROJECT_NAME`.
+
+    Then, let sessions finish and stop the sandboxes:
+
+    1. Stop your clients from sending messages. In a second terminal that [points to your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#point-your-client-at-your-server), run `ant beta:sessions list --status running` until no session is running. If one doesn’t finish, [interrupt the agent](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#interrupt-the-agent).
+
+    2. If you run workers outside the stack, [stop each of their sessions gracefully](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations#stop-a-session-gracefully). Send those requests to your server, not to `api.anthropic.com`. Wait until no work item is `stopping`.
+
+    3. Let idle sandboxes save their memory store files. Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the old `.env`. By default, the wait is 2 minutes.
+
+    4. In your first terminal, go to the old Compose directory and run `docker compose stop sandbox`. If you use the egress gateway, add `cma-egress` to that command.
+
+    Leave the rest of the stack running, because the backup needs its database.
+  </Tab>
+</Tabs>
+
+## Back up the database
+
+A database dump holds all session history in plain text, so you encrypt it with a backup key. If you don’t have one, create it:
 
 ```bash
 age-keygen -o cma-backup.agekey
 age-keygen -y cma-backup.agekey > cma-backup.agepub
 ```
 
-## Upgrade on Kubernetes
+Store the private key, `cma-backup.agekey`, apart from your backups. You can’t restore without it. Keep the public key, `cma-backup.agepub`, in your current directory.
 
-The `kubectl` commands on this page read the name of the server’s Deployment from a shell variable. Run these two lines in each terminal where you run the commands. The first line looks up the name, and the second prints it:
+Then, make the backup under an unused file name, because `age` overwrites existing files.
 
-```bash
-server=$(kubectl -n cma-server get deployment -l anthropic.com/role=server -o jsonpath='{.items[*].metadata.name}')
-echo "$server"
-```
+<Tabs>
+  <Tab title="Kubernetes">
+    Take the connection string from `migrate.database.url` in your server values file. If that isn’t set, use `database.url`. Leave out any password, because the command prompts for it. Point any certificate path at a copy on this machine.
 
-If the second line prints `cma-server`, go on. If it prints another name, read [the names of your objects](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#object-names) before you upgrade. If it prints nothing, check that `kubectl` points at the right cluster, and run the two lines again.
-
-<Steps>
-  <Step title="Build and push the new images">
-    Extract the new archive. Build and push its three images under the new version, as in [Build and push the images](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#build-and-push-the-images). If you run the [egress gateway](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#environment-variable-credentials), build and push its image too.
-
-    If you build a sandbox image of your own, rebuild and push it too, under the new version. Compare its Dockerfile with `kubernetes/sandbox/Dockerfile` in the new archive, and see [what an image of your own needs](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#what-an-image-of-your-own-needs).
-  </Step>
-
-  <Step title="Set the new version in your values files">
-    If a values file sets `image.tag`, change it to the new version. If it sets `image.reference` in the server chart or `image.references` in the sandbox chart, point it at the new version’s images.
-  </Step>
-
-  <Step title="Stop every server, if the upgrade needs it">
-    Do this step only in these cases:
-
-    * A server that you run is more than one minor release behind the new release.
-    * The first number, the major version, goes up.
-    * A section of `CHANGELOG.md` newer than the release that you run says that the servers must stop.
-
-    From this step until the new servers are ready, clients can’t reach the deployment, so plan a maintenance window.
-
-    ```bash
-    kubectl -n cma-server scale deployment/$server --replicas=0
-    kubectl -n cma-server wait --for=delete pod -l anthropic.com/role=server --timeout=90s
-    ```
-  </Step>
-
-  <Step title="Back up the database">
-    Do this before a minor or major upgrade, or if you stopped the servers. If the old release can’t run on the changed schema, this backup is the only way back.
-
-    Use `pg_dump` from the same major version of PostgreSQL as your database server. For `<role>` and `<database>`, use the `user` and `dbname` values of `database.url` in `cma-server-values.yaml`. `pg_dump` prompts for the role’s password.
-
-    If an earlier backup has the name after `-o`, choose another name, because `age` overwrites it.
+    Run these commands with the old release’s number in place of `<old-version>`:
 
     ```bash
     set -o pipefail
-    PGSSLMODE=require pg_dump -h <database-host> -U <role> -d <database> -Fc \
+    PGSSLMODE=require pg_dump -d '<connection-string>' -Fc \
       | age -r "$(cat cma-backup.agepub)" -o cma_server-<old-version>.dump.age
     ```
+  </Tab>
 
-    If either command prints an error, the file it leaves behind is not a backup. Fix the cause and run the command again before you go on.
-
-    If the servers are running, the backup holds only what clients wrote before the dump began.
-  </Step>
-
-  <Step title="Upgrade the server, then the sandboxes">
-    Run these commands from the new archive’s top directory, with the values files from your install:
-
-    ```bash
-    helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
-    helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
-    ```
-
-    If you run more than one environment, run the second command for each sandbox release, with that release’s name, namespace, and values file.
-
-    If you stopped the servers, the first command migrates the schema, restores the server count, and returns once the new servers are ready.
-  </Step>
-</Steps>
-
-With the servers running, Helm starts each new server before it stops an old one, so the number of ready servers never drops. In a minor upgrade, the first command changes the schema while the old servers keep serving, and then it replaces them. An open event stream on a server that is being replaced ends cleanly, so a client that follows a stream has to reconnect.
-
-If a command fails, see [If the upgrade fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-upgrade-fails).
-
-## Upgrade on Docker Compose
-
-The steps are the same for every kind of upgrade. Run each `docker compose` command from a release’s Compose directory, which is the directory that holds `docker-compose.yml`. In the extracted archive, that directory is `compose`. Use a terminal where `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY`, and `ANTHROPIC_AUTH_TOKEN` aren’t set, because Compose passes a shell’s values of those variables to the server.
-
-<Steps>
-  <Step title="Back up the database">
-    Do this before every upgrade except a patch. If an earlier backup has the name after `-o`, choose another name, because `age` overwrites it. Run these commands from the old release’s Compose directory:
+  <Tab title="Docker Compose">
+    Run these commands in the old Compose directory. Replace `<old-version>` with the old release’s number and leave the variables as they are:
 
     ```bash
     set -o pipefail
     docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' \
       | age -r "$(cat cma-backup.agepub)" -o cma_server-<old-version>.dump.age
     ```
-
-    In the command, leave `$POSTGRES_USER` and `$POSTGRES_DB` as they are. The text in single quotes runs inside the `postgres` container, which holds the names of its role and its database in those variables.
-
-    The stack keeps serving during the backup, so the dump lacks whatever clients write after the dump begins. If either command prints an error, the file it leaves behind is not a backup. Fix the cause and run the command again before you go on.
-  </Step>
-
-  <Step title="Extract the new archive">
-    Put the new archive in a directory where the new release can stay, such as the old release’s parent directory. The commands extract the archive there, and the new stack runs from the extracted files.
-
-    If your umask is stricter than `022`, run `umask 022` first. Then run this from the old release’s Compose directory. In place of `<directory>`, write the full path of the directory that holds the new archive. In place of `<archive>`, write the archive’s name without `.tar.gz`.
-
-    ```bash
-    releases="<directory>"
-    tar -xzf "$releases/<archive>.tar.gz" -C "$releases" && cp .env compose.config.yaml "$releases/<archive>/compose/"
-    ```
-
-    The second line also copies your `.env` and `compose.config.yaml` into the extracted `compose` directory. The old stack keeps running through both lines. If a line prints an error, fix the cause and run both lines again.
-  </Step>
-
-  <Step title="Repeat your other changes">
-    Only `.env` and `compose.config.yaml` carry over. Make your other changes again in the new release’s Compose directory:
-
-    * **A file that you added:** Copy it.
-    * **A shipped file that you edited:** Make the same edit in the new release’s copy. Don’t copy the old file over it, because that undoes the release’s changes to the file.
-    * **Agent identity:** Copy the `agent-identity` directory with `cp -a`, using `sudo` if root owns it, and edit the `volumes:` block of `docker-compose.yml` again.
-    * **A Compose file of your own:** Copy it, and check its relative paths.
-
-    Then make the Docker Compose changes in [Settings and paths to check](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#settings-and-paths-to-check).
-  </Step>
-
-  <Step title="Stop the old stack and start the new one">
-    Run these lines in the terminal where you extracted the archive, because they use its `$releases` variable. Stay in the old release’s Compose directory, and write the same name in place of `<archive>`. If you exported `COMPOSE_FILE` for the old stack, export the same value first.
-
-    ```bash
-    ls "$releases/<archive>/compose/.env" && docker compose down
-    cd "$releases/<archive>/compose" && docker compose up --build -d
-    ```
-
-    The first line stops the old stack only if the new release’s `.env` is in place. `docker compose down` keeps the database. Don’t add `-v`, which deletes it. The new stack picks up the database, and its `migrate` container updates the schema before the server starts.
-  </Step>
-</Steps>
-
-If a command fails, see [If the upgrade fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-upgrade-fails).
-
-## If the upgrade fails
-
-Before you roll back, find the cause in the log:
-
-* **Kubernetes:** If the migration Job fails, `helm upgrade` waits a few minutes while the Job retries, and then it fails. During that wait, run `kubectl -n cma-server logs job/$server-migrate` in a second terminal, with `$server` set as in [Upgrade on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes). Kubernetes deletes the log when the Job stops retrying. If you missed it, run `helm upgrade` again, which starts the Job again.
-* **Docker Compose:** The output of `docker compose up --build -d` might not show the reason. Run `docker compose logs` to find it.
-
-| What the log shows | What it means | What to do |
-| ----- | ----- | ----- |
-| A line that contains `refusing to migrate: servers of another release are still running against this database` | Some upgrades need every server stopped first, and a server of the old release is still running. The migration changed nothing. | Stop every server, as in [Upgrade on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes), and run `helm upgrade` again. If a server didn’t shut down cleanly, wait 20 seconds first: until then, the migration still counts that server as running. |
-| A line that contains `cannot downgrade`, when you deploy the old release again | The old release can’t run on the changed schema. | Restore the backup, as in [Roll back](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#roll-back). |
-| Another error from the migration | You don’t need to roll back. On Kubernetes, the servers stay as they were until the migration succeeds. | Fix the cause, and run `helm upgrade` or `docker compose up --build -d` again. |
-
-On Docker Compose, `docker compose up` in the new release’s directory can stop with `required variable CMA_PG_USER is missing a value`. The new release’s `.env` then lacks the names that your stack’s data is kept under: its Compose project, its volumes, and its database role and name. The new stack hasn’t started, the old one might be stopped, and your data is untouched. Don’t add a `CMA_PG_USER` line to `.env` by hand. With that line alone, the stack starts empty under the release’s own names. Your data then stays in the old volumes. Instead, run `docker compose up -d` in the old release’s Compose directory. Then run this line there, in the terminal that has the `$releases` variable. In place of `<archive>`, write the archive’s name from the “Extract the new archive” step:
-
-```bash
-sh "$releases/<archive>/compose/keep-names.sh" && cp .env "$releases/<archive>/compose/"
-```
-
-Make again any change that you made to the new release’s `.env`. Then go on with the “Stop the old stack and start the new one” step.
-
-The migration can succeed while the new servers don’t become ready. To find the cause, read the servers’ log:
-
-* **Kubernetes:** `kubectl -n cma-server logs -l anthropic.com/role=server --prefix --tail=20`
-* **Docker Compose:** `docker compose logs cma-server`
-
-For example, on Kubernetes, a line that contains `has invalid keys` names a setting under `server.config` that the new release doesn’t accept. Fix the cause and run the upgrade command again before you consider a restore, because a restore loses data. On Kubernetes, once the schema has changed, a running server of the old release keeps serving, but it might not start again if it stops.
-
-## Roll back
-
-With workload authorization grants, a rollback can remove `wag` credentials and bring back access that you removed. Follow [If you roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants#if-you-roll-back-an-upgrade) before, during, and after the rollback.
-
-The `kubectl` commands in this section use the `$server` variable from [Upgrade on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes). Before you roll back, check [If the upgrade fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-upgrade-fails). Then roll back by the kind of upgrade:
-
-* **After a patch upgrade:** [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Both releases use the same schema.
-
-* **After a minor or major upgrade:** Open `CHANGELOG.md` in the new archive. Read the section of every release that came after the one that you’re going back to. Before your first command, also read the steps that those sections give or point to for going back or restoring. Follow this page’s steps, plus each step that the page lacks, such as stopping dispatchers or setting privileges again on the restored database.
-
-  * If a section says that the old release can’t start on the migrated database, restore the backup.
-  * Otherwise, deploy the old release again. If that fails with `cannot downgrade`, restore the backup.
-
-<Warning>
-  A restore loses everything that clients wrote after the backup began.
-</Warning>
-
-### Deploy the old release again
-
-<Tabs>
-  <Tab title="Kubernetes">
-    In the old release’s sandbox values files, set `dispatcher.retentionDays` to `0`, and leave it there until the new release runs again. Otherwise, going back can delete session files that the new release kept.
-
-    Go to the old archive’s top directory. Run the two `helm upgrade` commands from [Upgrade on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes), with the values files as they were for that release. For example, if you added `earlierNames` for the upgrade, take it out. Run the second command only when the first succeeds.
-
-    If the old release can’t run on the changed schema, the log shows `cannot downgrade`. The migration Job fails, and the servers stay as they are. [If the upgrade fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-upgrade-fails) says how to read the Job’s log.
-  </Tab>
-
-  <Tab title="Docker Compose">
-    Set `CMA_SANDBOX_WORKSPACE_KEEP=0` in the `.env` file of both releases’ Compose directories, and leave it there until the new release runs again. Unset it in your shell. Otherwise, going back can delete session files that the new release kept.
-
-    Run `docker compose down` in the new release’s Compose directory, and then `docker compose up --build -d` in the old one.
-
-    If the old release can’t run on the changed schema, the log shows `cannot downgrade`, and the server doesn’t start. Read the log with `docker compose logs migrate`.
-
-    The output of `docker compose logs` might instead show `stored value is encrypted but no encryption key is configured`. In that case, the old release’s `.env` has no `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY` line. Copy that line from the new release’s `.env`, and run `docker compose up --build -d` again.
   </Tab>
 </Tabs>
 
-### Restore the backup on Kubernetes
+If you see any error, the backup isn’t usable. Fix the cause and make the backup again before you continue. To confirm that it loads, you can [test the backup](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup#test-a-backup).
 
-If a pause request or a forced stop might be newer than the backup, even a pause by risk detection, first read [Keep a pause through a database restore](https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). It changes the order of these steps.
+If you ever rotated the encryption key because it might have leaked, [replace the signing key](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#exposed-secrets) now.
 
-Your database server needs room for a second copy of the database. For `<role>` and `<database>`, use the `user` and `dbname` values of `database.url` in `cma-server-values.yaml`.
+## Start the new release
 
-<Steps>
-  <Step title="Restore the backup into a new database">
-    Connect to the `postgres` database on your database server as an administrator, and run:
+The new release migrates the database and then starts your server.
 
-    ```sql
-    CREATE DATABASE <database>_restored OWNER <role>;
-    ```
+<Tabs>
+  <Tab title="Kubernetes">
+    1. In your database, check that `pg_stat_activity` shows no long-running query or transaction. Either one can block the migration.
 
-    Then, on the machine that holds the backup, run this with the paths of your key and backup file. Use a `pg_restore` of the same major version as your database server. It prompts for the role’s password, and it prints nothing if it works.
+    2. From the new archive’s top directory, upgrade the server chart. If your database is larger than a few gigabytes, add `--timeout 30m` so that Helm waits for the migration.
 
-    ```bash
-    age -d -i cma-backup.agekey cma_server-<old-version>.dump.age \
-      | PGSSLMODE=require pg_restore -h <database-host> -U <role> -d <database>_restored --no-owner --exit-on-error
-    ```
+       If you use autoscaling, the usual `helm upgrade` doesn’t start stopped servers. To start them, follow the two steps in [Autoscaled servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#autoscaling).
 
-    If this prints an error, stop. Your database hasn’t changed. Run `DROP DATABASE <database>_restored;` as an administrator, and start this step again.
-  </Step>
+       ```bash
+       helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
+       ```
 
-  <Step title="Stop every server">
-    ```bash
-    kubectl -n cma-server scale deployment/$server --replicas=0
-    kubectl -n cma-server wait --for=delete pod -l anthropic.com/role=server --timeout=90s
-    ```
-  </Step>
+    3. After that command succeeds, upgrade the sandbox chart, which starts the dispatcher again. For each environment, run this command with its Helm release name, namespace, and sandbox values file:
 
-  <Step title="Switch to the restored database">
-    Connect to the `postgres` database as an administrator, and run:
+       ```bash
+       helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
+       ```
 
-    ```sql
-    ALTER DATABASE <database> RENAME TO <database>_upgraded;
-    ALTER DATABASE <database>_restored RENAME TO <database>;
-    ```
+    4. If you reach your server through `kubectl port-forward`, restart that command.
+  </Tab>
 
-    If the first statement says that other sessions are using the database, close those sessions and run both statements again. A connection pooler can hold such sessions.
-  </Step>
+  <Tab title="Docker Compose">
+    <Warning>
+      Don’t add `-v` to `docker compose down`. That option deletes your database.
+    </Warning>
 
-  <Step title="Deploy the old release">
-    Follow the Kubernetes tab of [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). The first command also restores the server count. If it fails but `kubectl -n cma-server get pods` shows that the old servers are ready, see [If the key check fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-key-check-fails).
-  </Step>
+    To switch stacks, run these commands with the full path of the new archive’s `compose` directory as `<new-directory>`:
 
-  <Step title="Delete the database that you set aside">
-    That database still holds what clients wrote after the backup. When the old release works, delete it with `DROP DATABASE <database>_upgraded;`.
-  </Step>
-</Steps>
+    1. From the old Compose directory, check that the new `.env` exists and stop the old stack:
 
-#### If the key check fails
+       ```bash
+       ls "<new-directory>/.env" && docker compose down
+       ```
 
-In the “Deploy the old release” step, the first `helm upgrade` command waits until the old servers are ready. Then it checks the key that the sandboxes connect with. If the command fails but `kubectl -n cma-server get pods` shows that the old servers are ready, that check failed.
+    2. Build and start the new stack. The command waits until your server is healthy:
 
-Your data is restored and the servers work, but the sandboxes can’t connect to them yet. The sandboxes connect with a key from the `cma-environment` Secret in their own namespace, `cma`. That key is newer than your backup, so the restored database doesn’t recognize it.
+       ```bash
+       cd "<new-directory>" && docker compose up --build -d
+       ```
+  </Tab>
+</Tabs>
 
-To confirm the cause, run the first command again. While it waits, open a second terminal and set `$server` there too. Then run `kubectl -n cma-server logs job/$server-environment-default`, with your environment’s name in place of `default`. Look for a line that contains `Secret cma/cma-environment records key`. If the log shows another error, fix what it names.
+## Check the result
 
-If the log shows that line, delete the Secret with `kubectl -n cma delete secret cma-environment`, and run the first command again. It creates the Secret again, with a new key. Then run the second command.
+[Start a session](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#start-a-session) and ask the agent to run a command. If the command runs, your clients can send messages again. Then, finish any changes that had to wait for the upgrade, such as replacing exposed secrets.
 
-### Restore the backup on Docker Compose
+On Docker Compose, the old and new directories control the same stack, so `docker compose down -v` in either one deletes your database.
 
-If a pause request or a forced stop might be newer than the backup, even a pause by risk detection, first read [Keep a pause through a database restore](https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). It changes the order of these steps.
+If the new release doesn’t start or the command doesn’t run, [troubleshoot the upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#upgrades). If you can’t fix the cause, [roll back the upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back).
 
-<Steps>
-  <Step title="Start only the database">
-    Run `docker compose down` in the new release’s Compose directory. Then run `docker compose up -d --wait postgres` in the old release’s Compose directory. Stay in that directory for the next steps.
-  </Step>
+## Next steps
 
-  <Step title="Restore the backup into a new database">
-    From the old release’s Compose directory, run this with the paths of your key and backup file:
-
-    ```bash
-    docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres \
-        -c "DROP DATABASE IF EXISTS ${POSTGRES_DB}_restored" -c "CREATE DATABASE ${POSTGRES_DB}_restored"' \
-      && age -d -i cma-backup.agekey cma_server-<old-version>.dump.age \
-      | docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "${POSTGRES_DB}_restored" --no-owner --exit-on-error'
-    ```
-
-    It worked if it prints `DROP DATABASE` and `CREATE DATABASE`, and no error.
-
-    Leave `$POSTGRES_USER` and `$POSTGRES_DB` as they are, here and in the next steps. The text in single quotes runs inside the `postgres` container, which holds the names of its role and its database in those variables.
-
-    If it prints an error, your database hasn’t changed, so you can run the whole command again. If you can’t restore the backup, run `docker compose up --build -d` in the new release’s Compose directory to start that release again.
-  </Step>
-
-  <Step title="Switch to the restored database">
-    ```bash
-    docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres \
-        -c "ALTER DATABASE $POSTGRES_DB RENAME TO ${POSTGRES_DB}_upgraded" \
-        -c "ALTER DATABASE ${POSTGRES_DB}_restored RENAME TO $POSTGRES_DB"'
-    ```
-  </Step>
-
-  <Step title="Start the old release">
-    First, set `CMA_SANDBOX_WORKSPACE_KEEP=0` as the Docker Compose tab of [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again) says. Otherwise, the stack counts a session’s idle time from the backup and can remove the files of a session that has run since.
-
-    Then, run `docker compose up --build -d`.
-  </Step>
-
-  <Step title="Delete the database that you set aside">
-    That database still holds what clients wrote after the backup. When the old release works, delete it:
-
-    ```bash
-    docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE ${POSTGRES_DB}_upgraded"'
-    ```
-  </Step>
-</Steps>
-
-### After a restore
-
-A restore takes environment keys back to the time of the backup:
-
-* **A key that you revoked after the backup:** It works again. Revoke it again.
-* **A key that you created after the backup:** It’s gone. Create a new key for the workers that used it.
-
-[Replace an environment key for your own workers](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#replace-an-environment-key-for-your-own-workers) has the commands, which also work on Docker Compose. The sandboxes that the Docker Compose stack starts need no action, because the stack replaces their key when it starts.
-
-To list an environment’s keys, including revoked ones, run `list-keys` as follows:
-
-* Use the terminal that you set up in [Call the API on a self-hosted server](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api). Don’t use the terminal that runs `docker compose`.
-* On Kubernetes, first run `kubectl -n cma-server port-forward svc/$server 8400:8400` in another terminal, with `$server` set there too.
-* Run the command from the archive’s top directory, once for each environment, with that environment’s ID.
-
-```bash
-echo "$ANTHROPIC_API_KEY" | ./cma-server-admin list-keys \
-  -base-url http://127.0.0.1:8400 -env env_01595EKxaaTTGwwY3kyXdtbs \
-  -key-file - -all
-```
-
-### Test a backup
-
-To prove that a dump restores, run only the “Restore the backup into a new database” step. It’s in [Restore the backup on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#restore-the-backup-on-kubernetes) and in [Restore the backup on Docker Compose](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#restore-the-backup-on-docker-compose). That step doesn’t change the database in use. Then drop the new database. On Docker Compose, its name is your database’s name with `_restored` at the end.
-
-## Settings and paths to check
-
-Read this section before you run an upgrade command.
-
-Check the `web_tools` section of your [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go). If the file has no such section, or the section sets no keys, the `web_search` and `web_fetch` tools are off after the upgrade. An agent that uses the default toolset then runs without them, with no error. An agent whose toolset turns on either tool can’t start a session. To keep the tools, see [Web tools need a server setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#web-tools-need-a-server-setting).
-
-On Kubernetes, check that each sandbox values file, such as `cma-values.yaml`, sets `egress.mode`. To keep your sandboxes’ access to the public internet, add `mode: publicInternet` under `egress`. If a file sets no mode, the chart applies its default mode, `closed`. The sandbox chart’s `helm upgrade` command then stops with an error such as `egress.mode is closed and egress.closed.hosts is empty`, and changes nothing.
-
-Check `sandbox.idleTimeout` in the same files. If a file doesn’t set it, a session’s pod goes away about 5 minutes after the agent’s turn ends. The processes that the agent left running stop with the pod. By default, the files in `/workspace` stay. To keep the pod for 30 minutes, add `idleTimeout: 30m` under `sandbox`.
-
-Check the settings file for `inference.attribution`, and the server’s environment for `CMA_INFERENCE__ATTRIBUTION`. Delete the line if you find one. The release that you’re upgrading to doesn’t have the setting, and its server doesn’t start if either is set.
-
-The new release refuses the following settings. With some of them, the migration succeeds but the new server doesn’t start. Before you upgrade, fix them in the release that you run now:
-
-* **Admin role:** The server doesn’t start with `default_role: admin`, or with the `admin` role for the group `*` or a pattern such as `?*`. Callers who lose `admin` need a [lower role](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#what-each-role-can-do) to keep any access, and they no longer see agents and sessions that others created.
-
-* **Shared identity providers:** For some providers whose customers all share one `issuer_url`, such as Google or GitHub Actions, the server doesn’t start with any `default_role`. With those providers, it also refuses any role for the group `*` or a pattern such as `?*`. It doesn’t check other such providers, so remove these settings for them too. What to set instead depends on the provider:
-
-  * **Google:** Its tokens carry no groups, so set `groups_claim: sub` and list each caller’s `sub` in quotes as a `group` under `roles`. Don’t match on `email`.
-  * **Other providers:** See the section on single sign-on in the [documentation in the new release’s archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start).
-
-* **Secret managers:** The server doesn’t start with an `http://` connection to a [secret manager](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#secret-manager), even through a variable such as `AWS_ENDPOINT_URL`.
-
-* **Single sign-on issuers:** The server doesn’t start if an [`issuer_url` setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#issuer-entries) begins with `http://`. Follow the steps after this list.
-
-* **Server API key:** The server doesn’t start if the key is still the placeholder `<pick-a-strong-server-api-key>`. On Docker Compose, first save the logs with `docker compose logs --no-color > incident.log`, because the restart deletes them. Replace the key with the output of `openssl rand -hex 32`. Restart all servers at the same time (on Docker Compose, run `docker compose up -d`), and then give each client the new key. Anyone could have used the placeholder, so also follow the steps for a leaked server API key in the [documentation in your release’s archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start).
-
-* **Other database connections:** The server doesn’t start if `store.control_database_url` or `store.listen_database_url` reaches a database other than the one in `store.database_url`. Point them at the [same database](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#database).
-
-* **Connection strings:** The server and the migration refuse a `postgres://` or `postgresql://` URL whose part after `?` changes the user, password, host, port, or database before it. Set each one once, to the value after `?`, which is the one in use.
-
-* **Connection poolers:** The migration refuses a pooler in transaction mode and changes nothing. Point `store.migrate_database_url`, or `migrate.database.url` in the server chart, at the database itself.
-
-For roles and secret managers, the new release’s `CHANGELOG.md` says what to change. This list isn’t complete, so also check that file for other settings that the release refuses.
-
-The throwaway stack with the [mock sign-in provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart#try-the-console-on-your-server) still starts with the new release’s `docker-compose.oidc.yml`. For any other `http://` issuer, do these steps before you upgrade:
-
-1. Confirm that the provider stays the same and gives each caller the same subject as before, in the claim that the [`subject_claim` setting](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#issuer-entries) names. If not, don’t follow these steps, because they can let a caller inherit what someone else created. See the sections on single sign-on and agent identity in the [documentation in the new release’s archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start).
-2. Add the issuer’s new `https://` URL to each rule that names the old URL. Otherwise, that rule stops matching, and for a deny rule, nothing reports an error. Check rules on the [`actor_iss` claim](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#agent-identity) of agent tokens and on `principal.issuer` in [callback requests](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#short-lived-tokens). Also check rules on request headers that you set with `from: creator_issuer`. If you run your own policy engine, check its rules and grants too.
-3. Change `issuer_url` together with the `iss` claim that your provider issues, because the server refuses tokens until the two match. Keep the [issuer entry’s `name`](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#single-sign-on), or callers with the `developer` or `user` role lose access to what they created.
-
-If a client opens an event stream with a [single sign-on](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#single-sign-on) token, check that it reconnects with a new token and [lists the session’s events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#list-past-events). The new release ends such a stream a minute after the token expires, even in the middle of a turn, and sends no event first. No server setting changes that.
-
-If one of your [skills](https://platform.claude.com/docs/en/managed-agents/skills) is on more than one agent of a multiagent session, give it the same `version` (csharp, go: `Version`) value on each before you upgrade. Otherwise, creating such a session returns a `400` error that starts with `Skill version conflict`. `latest` doesn’t match a pinned version, even the newest one. A coordinator keeps the subagent versions that it lists, so after you update a subagent, put its new version in that list.
-
-If you use [agent identity](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#agent-identity), check each receiver’s rules before you upgrade. In the new release, the token’s `sub` claim ends in `/issuers/<tenant>/agent/<agent-id>` instead of `/<tenant>/agents/<agent-id>`. In both forms, `<tenant>` is the path segment just before `/agents/` in your current tokens, usually `default`. A rule on one form doesn’t match the other. An allow rule then stops admitting the agent. A deny rule stops refusing it, and nothing reports an error. Move each such rule to the `agent_id` claim, which doesn’t change, or match both forms. If a receiver trusts more than one issuer, also match `iss` in each rule.
-
-The token also gains an `nbf` claim, 15 seconds before `iat`, so have receivers measure its lifetime from `iat`. Until every server runs the new release and you rule out a rollback, keep both forms in each rule on `sub` and don’t require `nbf`.
-
-When the Claude API is your inference provider, each model call carries the IDs of its session and of that session’s agent and environment after the upgrade. See [What the server sends to its inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#what-the-server-sends-to-its-inference-provider).
-
-### Kubernetes: the volumes of deleted sessions
-
-An upgrade can delete the `/workspace` volume of each session that you deleted, and of each session that isn’t in the server’s database, such as one lost to a restore. You can lose those sessions’ files, and nothing reports an error. The deletion can start as soon as the first server of the new release answers. With the server chart, that’s during its `helm upgrade`.
-
-Find those sessions while the old servers are running, before you stop any of them: run the command in step 1 of [Free a session’s volume](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume). If you run more than one environment, run it in each sandbox release’s namespace. Don’t do that section’s other steps for a session whose files you need. To keep the files, copy them out with your own Kubernetes tools. No API call, admin command, or page of the console on your server reaches these volumes.
-
-### Kubernetes: the names of your objects
-
-`cma-server-values.yaml` has to say which names your install has, in its `earlierNames` setting. To find the name of the server’s Deployment, run `kubectl -n cma-server get deployment -l anthropic.com/role=server`.
-
-| The Deployment’s name | The line in `cma-server-values.yaml` |
-| ----- | ----- |
-| `cma-onprem` | `earlierNames: true` |
-| `cma-server` | `earlierNames: false` |
-
-If the file doesn’t have the line, add it before you upgrade, and keep it there for every later upgrade. Without it, the server chart’s `helm upgrade` command stops with an error that names `earlierNames`, and changes nothing.
-
-With `earlierNames: true`, the chart’s objects keep their `cma-onprem` names, and the servers still find the Secrets that you created under those names. These pages use the names in the middle column. With `earlierNames: true`, use the names in the last column instead:
-
-| Object | Name on these pages | Name with `earlierNames: true` |
-| ----- | ----- | ----- |
-| The server’s Deployment and Service | `cma-server` | `cma-onprem` |
-| The migration Job | `cma-server-migrate` | `cma-onprem-migrate` |
-| The Job of each environment | `cma-server-environment-<name>` | `cma-onprem-environment-<name>` |
-| The Secret with the database password | `cma-server-db` | `cma-onprem-db` |
-| The Secret with the inference provider’s credential | `cma-server-upstream` | `cma-onprem-upstream` |
-| The Secret with the server API key and the encryption key | `cma-server-keys` | `cma-onprem-server` |
-
-Whatever `earlierNames` says, the namespace is named `cma-server`, and the server’s image is named `cma-server-image`.
-
-Each sandbox values file that sets `egress.mode: gateway` has to name the server’s two Services, under `egress.gateway`. If a file doesn’t, add both lines. This example has the names for an install with `earlierNames: true`:
-
-```yaml
-egress:
-  gateway:
-    serverService: cma-onprem
-    serverEgressService: cma-onprem-egress
-```
-
-### Docker Compose: the archive’s layout and paths
-
-If the release that you’re upgrading from has no `compose` directory, its `docker-compose.yml` is at the archive’s top, beside `bin`. In the new archive, that file is one level deeper, in `compose`.
-
-In the “Repeat your other changes” step, make these changes too:
-
-* **A Compose file of your own:** If the old archive had no `compose` directory, your file also goes one level deeper. A path such as `./bin` in it becomes `../bin`. If the file names the `cma-onprem` service, change that name to `cma-server`.
-* **Paths under `/etc/cma-onprem/` or `/run/cma-onprem/`:** Change each one to start with `/etc/cma-server/` or `/run/cma-server/`. Look in the new release’s `.env` and `compose.config.yaml`, in a Compose file of your own, and in each `volumes:` line that you added. In a `volumes:` line, change only the part after the first colon, which is the path inside the container.
+<CardGroup cols={2}>
+  <Card title="Differences from the hosted service" icon="arrows-left-right" href="https://platform.claude.com/docs/en/managed-agents/self-hosted/differences">
+    See which features work differently on your server.
+  </Card>
+</CardGroup>

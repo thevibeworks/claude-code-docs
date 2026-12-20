@@ -50,7 +50,7 @@ Apply the active [permission mode](#permission-modes):
 
 * In `bypassPermissions` mode, Claude Code approves each call that reaches this step unless it's one of the [actions no mode auto-approves](https://code.claude.com/docs/en/permission-modes.md#actions-no-mode-auto-approves). For which of those actions go to your `canUseTool` callback, see [Bypass permissions mode](#bypass-permissions-mode-bypasspermissions).
 * In `acceptEdits` mode, Claude Code approves the file operations listed under [Accept edits mode](#accept-edits-mode-acceptedits).
-* In `plan` mode, some calls reach your callback, and when auto mode is available, others go to its classifier instead. For more information, see [Plan mode](#plan-mode-plan).
+* In `plan` mode, some calls reach your callback, and others can go to auto mode's classifier instead. For more information, see [Plan mode](#plan-mode-plan).
 * In `default` and `dontAsk` mode, the call goes on to the allow rules.
 * For `auto` mode, see [Auto mode](#auto-mode-auto).
 
@@ -144,7 +144,7 @@ Scoped rules for `Read` and `Edit` take a path pattern. `Edit(path)` rules gover
 
 In `allowed_tools` and `disallowed_tools`, start a path pattern with `//` for an absolute path, or with a single `/` for a path inside the session's working directory:
 
-* **`//path`**: with a deny rule of `Edit(//secrets/**)`, Claude Code blocks Claude's file tools from writing under `/secrets` on disk. A script that Claude runs and that opens files itself can still write under `/secrets`. To limit where shell commands and scripts can write, see [Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing.md).
+* **`//path`**: with a deny rule of `Edit(//secrets/**)`, Claude Code blocks Claude's file tools from writing under `/secrets` on disk. A script that Claude runs and that opens files itself can still write under `/secrets`. To keep sandboxed commands from writing there, turn on [Bash sandboxing](https://code.claude.com/docs/en/sandboxing.md) and add the path to the [`denyWrite` setting](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-denywrite).
 * **`/path`**: `Edit(/secrets/**)` matches the `secrets` directory inside the working directory.
 
 For other ways to start a path pattern, see [Read and Edit rules](https://code.claude.com/docs/en/permissions.md#read-and-edit).
@@ -306,15 +306,15 @@ These calls are denied even when an allow rule matches:
 * Tools that require user interaction, such as `AskUserQuestion` and MCP tools whose server sets [`_meta["anthropic/requiresUserInteraction"]`](https://code.claude.com/docs/en/mcp#require-approval-for-a-specific-tool)
 * Custom tools whose `permission_policy` your application sets to [`always_ask`](https://code.claude.com/docs/en/agent-sdk/custom-tools#require-approval-for-specific-tools)
 * [Reads from network paths](https://code.claude.com/docs/en/permissions.md#network-paths)
-* Recognized [critical-path removals](https://code.claude.com/docs/en/permission-modes.md#critical-paths)
+* Recognized [critical-path removals](https://code.claude.com/docs/en/permission-modes.md#critical-paths), apart from some removals in [inline scripts](https://code.claude.com/docs/en/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) under the sandbox's [auto-allow mode](https://code.claude.com/docs/en/sandbox-setup.md#auto-allow-mode)
 
-If your `PreToolUse` hook returns `allow` for a recognized critical-path removal, a read from a network path, or a call to a tool marked `always_ask`, the call is still denied. The check that recognizes these removals [can miss some commands](https://code.claude.com/docs/en/permission-modes.md#critical-paths).
+A `PreToolUse` hook's `allow` doesn't approve a recognized critical-path removal, a file-reading tool's read from a network path, or a call to a tool marked `always_ask`. The check that recognizes these removals [can miss some commands](https://code.claude.com/docs/en/permission-modes.md#critical-paths).
 
 **Use when:** you run a headless agent and want a hard deny for each call that would otherwise prompt.
 
 #### Bypass permissions mode (`bypassPermissions`)
 
-Auto-approves tool uses without prompting, except the [actions no mode auto-approves](https://code.claude.com/docs/en/permission-modes.md#actions-no-mode-auto-approves). Hooks still execute and can block operations if needed. On Linux and macOS, Claude Code refuses to start in this mode as root or under `sudo` outside a [recognized sandbox](https://code.claude.com/docs/en/permission-modes.md#skip-all-checks-with-bypasspermissions-mode), and the query fails before the first turn.
+Auto-approves tool uses without prompting, except the [actions no mode auto-approves](https://code.claude.com/docs/en/permission-modes.md#actions-no-mode-auto-approves). Hooks still execute and can block operations if needed. To avoid a startup failure on Linux and macOS, use this mode as a [non-root user](https://code.claude.com/docs/en/permission-modes.md#skip-all-checks-with-bypasspermissions-mode).
 
 > [!WARNING]
 >
@@ -324,20 +324,21 @@ Auto-approves tool uses without prompting, except the [actions no mode auto-appr
 >
 > * Deny rules, explicit `ask` rules, and hooks are evaluated before the mode check and can still block a tool.
 > * Connector tools [your organization set to `ask`](https://code.claude.com/docs/en/mcp#organization-controls-on-connector-tools), tools that require user interaction, recognized [critical-path removals](https://code.claude.com/docs/en/permission-modes.md#critical-paths), and Bash commands flagged [`Dangerous rm operation not ruled out`](https://code.claude.com/docs/en/permission-modes#dangerous-rm-operation-not-ruled-out) still fall through to your `canUseTool` callback. The check that recognizes critical-path removals [can miss some commands](https://code.claude.com/docs/en/permission-modes.md#critical-paths), and you can [turn off the critical-path removal prompt](https://code.claude.com/docs/en/permission-modes.md#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode). Outside a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md), calls to custom tools your application [marks `always_ask`](https://code.claude.com/docs/en/agent-sdk/custom-tools#require-approval-for-specific-tools) fall through to the callback too.
+>   * Under the sandbox's auto-allow mode, some critical-path removals in [inline scripts](https://code.claude.com/docs/en/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) run without reaching the callback.
 > * The [cross-session messaging safeguards](https://code.claude.com/docs/en/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) still apply.
 
 #### Plan mode (`plan`)
 
 Claude explores the codebase and produces a plan. During planning, edits made with Claude's file tools outside [protected paths](https://code.claude.com/docs/en/permission-modes.md#protected-paths) reach your `canUseTool` callback, even when an allow rule matches or a `PreToolUse` hook returns `allow`. [`AskUserQuestion`](https://code.claude.com/docs/en/agent-sdk/user-input#handle-clarifying-questions) calls reach your callback too, even when an allow rule names the tool.
 
-When [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) is available, Claude Code sends these calls during planning to [auto mode's classifier](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode) for review instead of to your callback, when no allow rule approves them:
+When [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) is available, Claude Code can send these calls during planning to [auto mode's classifier](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode) for review instead of to your callback, when no allow rule approves them:
 
 * Shell commands
 * Web fetches
 * Web searches
 * Calls to MCP tools that their server marks read-only
 
-This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](https://code.claude.com/docs/en/settings-reference#useautomodeduringplan) to `false` in the `settings` option you pass to `query()`, or in your user settings. While the review is off, web searches and calls to MCP tools marked read-only reach your callback.
+This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](https://code.claude.com/docs/en/settings-reference#useautomodeduringplan) to `false` in the `settings` option you pass to `query()`, or in your user settings. From February 16, 2027, on Claude Code v2.1.348 or later, this review can also be off in [sessions such as those on a cloud provider](https://code.claude.com/docs/en/permission-modes.md#permission-prompts-in-plan-mode). While the review is off, web searches and calls to MCP tools marked read-only reach your callback.
 
 For shell commands and web fetches, the table shows whether each call reaches your callback:
 
@@ -347,6 +348,8 @@ For shell commands and web fetches, the table shows whether each call reaches yo
 | Any other shell command that no allow rule approves, except some [critical-path removals](https://code.claude.com/docs/en/permission-modes.md#critical-paths) | Goes to the classifier, which approves or refuses it without your callback | Reaches your callback |
 | A `WebFetch` call to a [preapproved documentation domain](https://code.claude.com/docs/en/tools-reference.md#webfetch-tool-behavior) | Runs without reaching your callback | Runs without reaching your callback |
 | Any other `WebFetch` call that no allow rule approves | Goes to the classifier, which approves or refuses it without your callback | Reaches your callback |
+
+In [sessions that change on February 16, 2027](https://code.claude.com/docs/en/permission-modes.md#permission-prompts-in-plan-mode), if you enter plan mode from `dontAsk` mode, Claude Code can deny calls that would otherwise reach your callback.
 
 For what happens after the classifier refuses several calls in a row, see [Repeated-block thresholds](https://code.claude.com/docs/en/permission-modes.md#repeated-block-thresholds).
 

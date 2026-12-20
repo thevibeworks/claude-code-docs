@@ -5,7 +5,7 @@ description: Check your bucket's status, fix the bucket if it stops working, and
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Use this page after a workspace uses [customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) with [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) (EFS). It covers how to check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
@@ -122,6 +122,18 @@ Get one bucket to see its status:
   storage = client.beta.organization.external_storage.retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "status: #{storage.status.type}"
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage
+      .retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("status: {}", storage.status.kind());
   ```
 </CodeGroup>
 
@@ -452,6 +464,42 @@ To detach your bucket from a workspace, set each storage field that names your b
 
   puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          organization::workspaces::{
+              BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+              BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+          },
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let storage = BetaStorageMemberParam::internal();
+      let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+      let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+          .safeguards_storage(storage)
+          .human_review(review);
+      let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .inference_data_privacy(privacy)
+          .add_beta(AnthropicBeta::Efs2026_10_01);
+      let workspaces = client.beta().organization().workspaces();
+      let workspace = workspaces.update(params).await?;
+
+      if let Some(privacy) = workspace.inference_data_privacy
+          && let Some(storage) = privacy.safeguards_storage
+      {
+          println!("safeguards_storage: {}", storage.kind());
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 If [your organization’s policy](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) requires customer-owned storage or requires Anthropic Human Review to be off, Anthropic refuses this request with `workspace_policy_violation` for a workspace that keeps Sealed Safety Data. Change the policy first, then send the request.
@@ -551,6 +599,17 @@ If [your organization’s policy](https://platform.claude.com/docs/en/manage-cla
   deleted = client.beta.organization.external_storage.delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "id: #{deleted.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let deleted = external_storage
+      .delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("id: {}", deleted.external_storage_id);
   ```
 </CodeGroup>
 
@@ -776,9 +835,9 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
   </Accordion>
 
   <Accordion title="Only some of a workspace request’s changes were saved">
-    If the response says some of the request’s changes might have been saved and others not, send the same request again. Changes already saved aren’t repeated.
+    If the response says some of the request’s changes might have been saved and others not, read its message. If it says to set `safeguards_storage` (java, php: `safeguardsStorage`; csharp, go: `SafeguardsStorage`) to `none` first, do that. Then, send the same request again. Changes already saved aren’t repeated.
 
-    Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again in the Claude Console.
+    If a create request returns `workspace_created_incomplete`, don’t send it again. The workspace already exists, and a second create makes a second workspace. Follow the response’s message instead. It usually says to update the workspace that `error.details.workspace_id` names. If your organization has Legacy Zero Data Retention (ZDR) and the message says to update the workspace, archive that workspace and create a new one instead.
   </Accordion>
 </AccordionGroup>
 

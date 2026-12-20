@@ -24,7 +24,7 @@ Endpoints on this page paginate two ways; see [Paginate results](https://platfor
 
 Use [List chats](https://platform.claude.com/docs/en/api/compliance/apps/chats/list) to page through chat metadata, then [Get chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list) to fetch the full message content of one chat.
 
-These endpoints return chats in the unified Claude experience like any other chat: a chat that continues in a session in the cloud comes back as one chat. The work Claude does there appears in each message’s `content` as `tool_use` blocks (the tool’s `name` and `input`) and `tool_result` blocks (its output, matched by `tool_use_id`). For exceptions, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
+These endpoints return chats in the unified Claude experience like any other chat: a chat that continues in a session in the cloud comes back as one chat. The work Claude does there appears in each message’s `content` as `tool_use` blocks (the tool’s `name` and `input`) and `tool_result` blocks (its output, matched by `tool_use_id`). A `tool_result` block can also hold [connector text kept in a file](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#connector-text-in-files). For exceptions, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
 
 The chat list endpoint defaults to organization-wide scope: leave off `user_ids[]` to include every chat that your key covers. Add `order_by=updated_at` to sort by last update time. This combination is the recommended way to export chats and keep an export current, because one paginated loop picks up new chats, chats with new messages, and chats deleted in claude.ai for every user without enumerating users first. The following request lists chats updated since a given date.
 
@@ -50,10 +50,13 @@ curl --fail-with-body -sS -G \
       "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
       "model": "claude-opus-5-5",
       "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
-      "project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+      "project_id": null,
       "user": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
         "email_address": "user@example.com"
+      },
+      "tags": {
+        "cost_code": "CC-4410"
       }
     }
   ],
@@ -102,10 +105,13 @@ The messages endpoint returns the chat’s metadata plus a `chat_messages` array
   "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
   "model": "claude-opus-5-5",
   "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
-  "project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+  "project_id": null,
   "user": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
     "email_address": "user@example.com"
+  },
+  "tags": {
+    "cost_code": "CC-4410"
   },
   "chat_messages": [
     {
@@ -174,6 +180,27 @@ The messages endpoint returns the chat’s metadata plus a `chat_messages` array
 `files`, `generated_files`, and `artifacts` can each be `null` on a given message. `files` are the files and text attachments (for example, PDFs, images, spreadsheets, documents, and pasted text) the user attached to the message, as claude.ai stored them. On an assistant message, `files` can also include files that Claude gave the user from a session in the cloud. `generated_files` are binary files the assistant created during the conversation through tool use (for example, PDFs, spreadsheets, or slide decks). `artifacts` are versioned documents (for example, code or markdown) the assistant generated or updated in its response; an artifact can be revised across multiple assistant turns in the same chat, and each revision appears as a new `version_id` under the same artifact `id`. Pass each entry’s `id` (or `version_id` for artifacts) to the matching content endpoint in [Retrieve files and artifacts](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-files-and-artifacts) to download it. An `id` in `generated_files` starts with either `claude_gen_file_` or `claude_file_`. Choose the endpoint by the prefix, not by the array the entry came from.
 
 An artifact that Claude creates in a chat can instead be a code artifact (ID prefix `cart_`). Code artifacts are not in `artifacts`. [List code artifacts](https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list) returns them, but does not identify the chat that each one came from.
+
+### Tags on a chat
+
+Users can set tags, such as a cost code, on a chat that isn’t in a project. Tags are available to eligible Claude Enterprise organizations. To find out whether your organization is eligible, see [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) in the Claude Help Center.
+
+[List chats](https://platform.claude.com/docs/en/api/compliance/apps/chats/list) and [Get chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list) return a chat’s tags in a `tags` object. The object maps each tag’s key to the tag’s current value, such as `{"cost_code": "CC-4410"}`.
+
+`tags` is never `null`: a chat with no tags has `{}`. A chat also has `{}` in cases such as these:
+
+* The chat is in a project. `tags` never holds the [project’s tags](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-project). If the chat moves out of the project, `tags` holds the chat’s own tags again.
+* The chat is deleted, so `deleted_at` is set.
+* The chat’s organization isn’t eligible for tags.
+
+If the API can’t read a chat’s tags, the request returns a 503 error. Retry the request with backoff, as [500 Internal Server Error](https://platform.claude.com/docs/en/manage-claude/compliance-errors#500-internal-server-error) describes. On List chats, one chat with unreadable tags fails the whole page of results.
+
+A tag change might not change a chat’s `updated_at`, so an export that you keep current by `updated_at` can miss the tag change. To follow tag changes, read the `claude_chat_tags_updated` activity in the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). This activity has the following limits:
+
+* The activity lists the IDs (ID prefix `tkey_`) of the tag keys that changed, never a tag key’s text or a value. To read a tag key’s text, [get the tag key by its ID](https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits#endpoints) with an Enterprise Admin API key that has the [`read:project_tags` scope](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes#admin-api-project-tags).
+* Moving the chat into or out of a project doesn’t record the activity.
+
+Users can also set tags on a session. See [Tags on a local session](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#tags-on-a-local-session) and [Tags on a remote session](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#tags-on-a-remote-session).
 
 ### What chat messages do not return
 
@@ -292,6 +319,14 @@ The same endpoints also return projects in the new projects experience, in which
 
 Project results are sorted by creation date ascending. Attachment results are sorted by `created_at` ascending, with ties broken by `id`. Project list and attachment list responses paginate with an opaque `next_page` page token instead of the `first_id`/`last_id` cursors used by chats and the Activity Feed. Pass the token back as the `page` query parameter on the next request. A page of either list can hold fewer entries than `limit`, or none, even when `has_more` is `true`. Keep paginating until `has_more` is `false`. For a project in the new projects experience, attachment results are sorted by file path instead of `created_at`.
 
+### Tags on a project
+
+[Get project details](https://platform.claude.com/docs/en/api/compliance/apps/projects/retrieve) returns the project’s tags in a `tags` object. [List projects](https://platform.claude.com/docs/en/api/compliance/apps/projects/list) doesn’t return tags.
+
+A project’s `tags` object works like a [chat’s `tags` object](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat). The object is never `null`. It’s `{}` in cases such as a deleted project or an organization that isn’t eligible for tags. The request returns a 503 error if the API can’t read the tags. A tag change might not change `updated_at`.
+
+To follow tag changes, read the `claude_project_tags_updated` activity in the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). The activity lists the IDs of the tag keys that changed, never a tag key’s text or a value. To read a tag key’s text, see [Tags on a chat](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat).
+
 ### Project files versus project documents
 
 A project attachment has one of two shapes. The `type` field on each entry says which one.
@@ -347,7 +382,7 @@ A project in the new projects experience differs from a classic project as follo
 * **Conversations:** It holds remote sessions instead of chats. Its `chats_count` counts those sessions, up to 5,000. To retrieve them, see [List a project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions).
 * **Files:** Each save of a file gives it a new ID, and the previous ID then returns 404. That 404 does not mean the file is gone. To get the current ID, call [List project attachments](https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list) again.
 * **Deleted projects:** When a user deletes a project in the new projects experience, the API stops returning the project and its files, and its sessions are deleted with it. See [Retention and deletion](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retention-and-deletion). A classic project that a user deletes stays listed, with `deleted_at` set.
-* **Delete requests:** [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) and [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) cannot delete a project in the new projects experience or its files. See [Delete not run](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-not-run).
+* **Delete requests:** See [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 ## Delete content
 
@@ -355,12 +390,12 @@ A project in the new projects experience differs from a classic project as follo
   Every successful delete is permanent. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
 </Warning>
 
-The Compliance API has delete endpoints for chats, files, project documents, and entire projects. A chat deleted with Delete chat cannot be restored, and it stops appearing in list responses afterward. These endpoints cannot delete a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) or its files.
+The Compliance API has delete endpoints for chats, files, project documents, and entire projects. A chat deleted with Delete chat cannot be restored, and it stops appearing in list responses afterward.
 
 * [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete): also deletes the chat’s messages and any files attached to those messages.
 * [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete): handles both chat files and project files.
 * [Delete project document](https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/delete): deletes a single project document by ID.
-* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete): for a classic project, see [Detach chats before deleting a project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project).
+* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete): for a classic project, see [Detach chats before deleting a project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project). For a project in the new projects experience, see [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 For a chat in the unified Claude experience, [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete) also deletes the sessions in the cloud that were started for the chat. It does not delete sessions that those sessions started.
 
@@ -399,6 +434,7 @@ Some content can remain after a delete:
 * **File copies in the cloud:** [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) does not delete a copy of the file in a chat’s session in the cloud. Deleting the chat deletes the sessions that were started for it, but not sessions that those sessions started.
 * **File copies for code execution:** For a file uploaded to a chat with code execution on, [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) does not delete the copy that the chat keeps for running code. To delete that copy, delete each chat that uses the file.
 * **Scheduled tasks:** [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) does not delete the Cowork scheduled tasks in a classic project, and no Compliance API endpoint deletes them. The user who owns a task can delete it in claude.ai.
+* **Projects in the new projects experience:** Deleting one of these projects or its files can leave some content. See [Content the delete can leave](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-the-delete-can-leave).
 
 After a chat is deleted, no endpoint lists the remaining files by chat. To delete files that Claude gave a user:
 
@@ -419,6 +455,82 @@ A classic project cannot be deleted while any chats remain attached to it. The A
 ```
 
 To resolve, list the project’s chats with `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (the `project_ids[]` filter requires at least one `user_ids[]` value; enumerate IDs through [List organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users)), delete each one with `DELETE /v1/compliance/apps/chats/{claude_chat_id}` (or move it out of the project from claude.ai), and then retry the project delete.
+
+### Delete a project or file in the new projects experience
+
+These endpoints delete a project in the new projects experience or one of its attachments:
+
+* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) deletes a project together with its remote sessions, its attachments, and the memory that Claude keeps for it. A session that is running stops.
+* [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) deletes one of the project’s attachments, given the file’s current ID. Export the file first if you must keep it.
+
+Once either call succeeds, the Compliance API no longer returns what it deleted. The stored content is then erased. For what can remain, see [Content the delete can leave](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-the-delete-can-leave).
+
+To delete a project:
+
+<Steps>
+  <Step title="Export what you must keep">
+    Export from these sources:
+
+    * The [project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions). The session list can leave out some older sessions, and the delete can still remove them.
+    * The [project’s attachments](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-projects-and-attachments).
+    * The chats of the project’s owner. To find them, call [List chats](https://platform.claude.com/docs/en/api/compliance/apps/chats/list) with the owner’s ID in `user_ids[]` and no `project_ids[]`. See [Chats the delete can affect](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#chats-the-delete-can-affect).
+  </Step>
+
+  <Step title="Delete the project">
+    Call Delete project. If the call fails, see the section for its response:
+
+    * **403:** [Delete refused by organization settings](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-refused-by-organization-settings)
+    * **409:** [Sessions that block the delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#sessions-that-block-the-delete)
+    * **Timeout, 429, or 5xx:** [Partial deletes and retries](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#partial-deletes-and-retries)
+  </Step>
+
+  <Step title="Confirm the delete">
+    A 200 from the delete means the project is gone. If your last delete call didn’t return 200, call [Get project details](https://platform.claude.com/docs/en/api/compliance/apps/projects/retrieve). Use a key that has the read scope and covers the project’s organization.
+
+    | Get project details returns | Meaning |
+    | ----- | ----- |
+    | The project | The project is not deleted yet. |
+    | 404, if a read such as [List projects](https://platform.claude.com/docs/en/api/compliance/apps/projects/list) returned the project just before the delete | The project is usually gone. |
+    | 403 or any other 404 | The response doesn’t show whether the project is gone. |
+  </Step>
+</Steps>
+
+#### Chats the delete can affect
+
+Delete project can affect two kinds of chats. They can be in any project or none, and the delete response does not name them.
+
+* **Chats of an upgraded classic project:** These chats can continue in sessions in the cloud. [Upgrading a classic project](https://code.claude.com/docs/en/claude-projects#members-keep-classic-projects) moves most of the owner’s sessions in it to the new project. Delete project can delete some of those sessions.
+
+  A chat whose session is deleted stays, and [Get chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list) still returns its messages. It can stop taking new messages and lose [content that only its session held](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return). To delete it, use [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete).
+
+* **Chats opened from a Cowork session:** If the project’s owner opened a chat from a Cowork session that the delete removes, the chat can stop taking messages. Don’t rely on such a chat remaining after the call.
+
+#### Content the delete can leave
+
+Delete project can leave the following content:
+
+* **Remote sessions:** Some of the project’s remote sessions can remain.
+* **Sessions from before an upgrade:** Sessions from before [an upgrade from a classic project](https://code.claude.com/docs/en/claude-projects#members-keep-classic-projects) can remain. Until the delete, the API lists these sessions under the new project.
+* **Scheduled tasks:** The delete ends some of the project’s scheduled tasks, and others can keep running. The user who owns a task can delete it in claude.ai.
+* **Published artifacts and local files:** Artifacts that the sessions published remain. So do files that the sessions left on users’ computers or on self-hosted runners.
+* **Uploads:** When a user attaches a file to a message in a project, the project holds its own copy. Deleting the project or that copy can leave the file that the user uploaded.
+* **Chats:** Some chats can remain. See [Chats the delete can affect](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#chats-the-delete-can-affect).
+
+#### Partial deletes and retries
+
+Deleting a project with many sessions can take several calls. A 503 with no error code or a 429 can come after some of its sessions are deleted. Those sessions stay deleted.
+
+After a call that doesn’t return 200, use the first row that matches:
+
+| Result | What to do |
+| ----- | ----- |
+| `x-should-retry: false` header | Don’t repeat the call. |
+| A timeout or a 5xx response | Repeat the call with backoff. |
+| 429 | Wait at least `retry-after` seconds, then repeat the call. Back off if the 429 repeats. |
+
+#### Sessions that block the delete
+
+Delete project returns 409 Conflict and deletes nothing when the project has a session that blocks the delete. One example is the session of a thread connected to the owner’s computer. A project with more than 5,000 sessions can also be refused this way. See [Project has sessions this API cannot delete](https://platform.claude.com/docs/en/manage-claude/compliance-errors#project-has-sessions-this-api-cannot-delete).
 
 ## Next steps
 

@@ -24,9 +24,11 @@ To work with current results from the endpoint, use these pages:
 * To verify stored events, see [Check stored Security posture events against current results](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/check-events-against-results).
 * If the endpoint and the page disagree, see [How an attestation shows in the response](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#how-an-attestation-shows-in-the-response).
 
-To learn who can see the Security posture page, attest on it, or turn it off and on, see [Roles for the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles).
+For help with the Security posture page itself, use these pages:
 
-If the Security posture page refuses to save an attestation because of its comment, see [Refused saves on the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/refused-saves).
+* To learn who can see the Security posture page, attest on it, or turn it off and on, see [Roles for the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles).
+* If the Security posture page refuses to save an attestation because of its comment, see [Refused saves on the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/refused-saves).
+* To learn how long Anthropic stores attestations and how they are encrypted, see [Attestation retention and encryption](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/attestation-retention).
 
 To understand the data, read on.
 
@@ -52,7 +54,7 @@ An attestation is a person’s recorded statement of how the organization stands
 * Accepted risk (`accepted_risk`): the control is not in place, and the organization accepts the risk.
 * Failed (`control_failed`): the control is not in place.
 
-Someone who can attest does so on the page. The API reads attestations and cannot make them. The page can ask a question when someone attests and sometimes requires an answer. It stores the answer with the attestation as its comment, up to 2,000 characters (see [What Anthropic stores when someone attests](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/overview#what-anthropic-stores-when-someone-attests)). An Activity Feed activity never includes the comment or shows that one exists. The endpoint returns no comments either.
+Someone who can attest does so on the page. The API reads attestations and cannot make them. The page can ask a question when someone attests and sometimes requires an answer. It stores the answer with the attestation as its comment, up to 2,000 characters (see [Attestation retention and encryption](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/attestation-retention)). An Activity Feed activity never includes the comment or shows that one exists. The endpoint returns no comments either.
 
 To learn who can attest, see [Roles for the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles).
 
@@ -119,16 +121,4 @@ These values are personal data; your copies outlive the person’s membership. B
 
 ## What Anthropic stores when someone attests
 
-Anthropic stores one attestation for each control, including the value, when it was made, any end date, and the account of the person who attested. Attesting again replaces it unless the save is refused (see [Refused saves on the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/refused-saves)).
-
-Anthropic keeps storing an attestation after its end date arrives or it [ends automatically](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/overview#what-ends-an-attestation), until someone clears it or Anthropic deletes it with the organization. If the account of the person who attested is deleted, Anthropic keeps storing the attestation, which no longer says who attested. Any Activity Feed activities that this person caused still name them. Clearing or replacing the attestation removes nothing from the Activity Feed (see [Who can see who attested](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/overview#who-can-see-who-attested)).
-
-[Customer-managed encryption keys (CMEK)](https://platform.claude.com/docs/en/manage-claude/cmek), [zero data retention (ZDR) for Claude Code](https://code.claude.com/docs/en/zero-data-retention), and a [HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) do not change what Anthropic stores of an attestation’s control, value, dates, and account. None of the three shortens how long Anthropic stores them. CMEK does not encrypt these fields.
-
-An attestation’s comment is the answer to the question that the Security posture page can ask when someone attests. Anthropic stores an attestation’s comment until someone clears the attestation or Anthropic deletes the comment with the organization. Attesting again can replace or remove the comment. A custom conversation retention period does not shorten how long Anthropic stores the attestation or the comment. Activity Feed activities never include the comment (see [What the feed does not record](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/events-reference#what-the-feed-does-not-record)).
-
-Some organizations cannot save a comment with an attestation because of their data-handling settings, such as CMEK or ZDR. For those organizations, the Security posture page shows no comment box and asks for no answer when someone attests.
-
-If an organization saved a comment before those settings applied to it, the comment stays stored with its attestation. The Security posture page does not show that comment, and saving that attestation again can be refused or can delete the comment without showing it. See [If your organization cannot see the comment](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/refused-saves#if-your-organization-cannot-see-the-comment).
-
-While Security posture is not available to an organization, Anthropic keeps storing its attestations and comments. In that time, nobody can see or clear them on the Security posture page.
+Anthropic stores a control’s latest attestation and any comment saved with it. Anthropic stores attestations even if your organization uses customer-managed encryption keys, zero data retention for Claude Code, or a HIPAA-ready Enterprise plan. For retention, encryption, and limits on saving comments, see [Attestation retention and encryption](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/attestation-retention).

@@ -26,31 +26,31 @@ The videos run from the first sign-in to getting help.
 
 Signing in to Claude Desktop with your work account and a pairing code, then a first look at the home screen, the model picker, and Code, which is for software work.
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/nMLu5fzo3pFRNLuz/images/government/videos/user-01-signing-in-for-the-first-time-v3.mp4?fit=max&auto=format&n=nMLu5fzo3pFRNLuz&q=85&s=53f074a171b87f7c5f0f8ef71a6e7daa" aria-label="Video walkthrough: Signing in for the first time" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/gfx2at5-G9CtMRwt/images/government/videos/user-01-signing-in-for-the-first-time-v4.mp4?fit=max&auto=format&n=gfx2at5-G9CtMRwt&q=85&s=1f176295c2413cdc44cb0d2958bc321d" aria-label="Video walkthrough: Signing in for the first time" />
 
-Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Signing in for the first time (1 min 12 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Claude Desktop is installed and connected for you by your agency. You sign in with your work account. No separate Claude account is needed.
+> Your agency sets up Claude Desktop. You sign in with your work account. No separate Claude account is needed.
 >
-> Open Claude. The sign-in screen says the app runs through your organization. Choose Sign in with your organization.
+> Open Claude, and select Sign in with your organization.
 >
-> Claude shows a pairing code, and opens your browser. The code works for a few minutes. If it expires, just start again.
+> Claude shows a pairing code and opens your browser.
 >
 > In the browser, enter your work email and select Continue. Then sign in the way you always do at your agency.
 >
-> Next comes the system use notification. Read it, and acknowledge it.
+> Next comes the system-use notification. Read it, and acknowledge it.
 >
-> Compare the code with the one in Claude, then select Approve. The page confirms you're signed in. Go back to Claude.
+> Check that the code in the browser matches the one in Claude, then select Approve.
 >
-> You arrive on the home screen. Projects and your recent conversations are in the sidebar.
+> Go back to Claude. If it asks you to confirm the account, check that the email address is yours, and select Continue.
 >
-> You type your message in the message box. The model picker is at the bottom right. Your seat decides which models it lists, so a colleague may see others.
+> You arrive on the home screen. Type what you need in the message box. The model picker lists the models your organization gives you.
 >
-> Code is for software work, in a folder you choose on your computer.
+> If your organization gives you Code, use it for software work.
 >
-> If you can sign in but the model picker is empty, ask your organization's owner to check your seat tier and its models.
+> If you can sign in but the model picker is empty, ask your organization's owner to check your access.
 
 ### Bringing your chats and projects over from Claude for Government Web
 
@@ -86,7 +86,7 @@ Video: Bringing your chats and projects over from Claude for Government Web (1 m
 
 Asking questions, attaching files, projects, working in your folders, and Code. The first part shows Claude Desktop version 4 or later, and the part from 2:04 covers earlier versions.
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/uA5_YeaGuzod14Kn/images/government/videos/user-03-chat-cowork-and-code-v3.mp4?fit=max&auto=format&n=uA5_YeaGuzod14Kn&q=85&s=8c459bbeedea548f396c60b9c138274d" aria-label="Video walkthrough: Chat, Cowork, and Code" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/y-RztQuqQ-X4FY_L/images/government/videos/user-03-chat-cowork-and-code-v4.mp4?fit=max&auto=format&n=y-RztQuqQ-X4FY_L&q=85&s=c9175872ea321c9e2bb3ffade942b1b0" aria-label="Video walkthrough: Chat, Cowork, and Code" />
 
 Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice, with on-screen captions.
 
@@ -102,9 +102,9 @@ Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice,
 >
 > Claude also reads files you attach, such as PDFs and text files. Add one with the plus button and ask for a summary.
 >
-> Projects keep ongoing work in one place. A project holds your instructions and folders for Claude to read, and you start new conversations from its page. Projects live on your computer, not in the cloud.
+> Projects keep ongoing work in one place. A project holds your instructions and folders for Claude to read. Open a project and type what you need. Projects live on your computer, not in the cloud.
 >
-> Work in your folders is still called Cowork, and not everyone has it. If you do, select Project or folder under the message box, and add a folder. Claude asks whether it may change files there. Select Allow.
+> Claude can also work in your folders, though not everyone has this. If you do, select Project or folder under the message box, and add a folder. Claude asks whether it may change files there. Select Allow.
 >
 > Describe the outcome you want, such as a one-page summary saved in that folder. Claude works through the steps on its own. By default, if it needs another folder, it asks first. When it finishes, the summary is a file in your folder.
 >
@@ -122,7 +122,7 @@ Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice,
 
 Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Plugins** in the sidebar. Read more: [Plugins in Claude Desktop](https://claude.com/docs/government/desktop/plugins.md) and [Skills in Claude Desktop](https://claude.com/docs/government/desktop/skills.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/-7xJHroslSgwdzHm/images/government/videos/user-04-connectors-plugins-and-skills-v4.mp4?fit=max&auto=format&n=-7xJHroslSgwdzHm&q=85&s=ec2f0661a45bd7ccc524992a472196fd" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/y-RztQuqQ-X4FY_L/images/government/videos/user-04-connectors-plugins-and-skills-v5.mp4?fit=max&auto=format&n=y-RztQuqQ-X4FY_L&q=85&s=4c9ee90297e8097f7fa1a038623221ca" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
 Video: Connectors, plugins, and skills from your agency (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 

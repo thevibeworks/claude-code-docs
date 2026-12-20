@@ -16,7 +16,7 @@ Our unified directory brings skills, connectors, and plugins together in one pla
 
 ### Skills
 
-To open the Skills directory, go to **[Customize > Skills](https://claude.ai/customize/skills)**, click the “+” button, then “Browse skills.” Click the “Add” button on any skill to add it to your skills list. Once installed, the skill appears in **[Customize > Skills](https://claude.ai/customize/skills)** and is enabled by default, so Claude can use it automatically when relevant. You can toggle it off at any time, but the skill stays in the directory so you can re-enable it later.
+To open the Skills directory, go to **[the skills page](https://claude.ai/customize/skills)**, click the "+" button, then "Browse skills." Click the "Add" button on any skill to add it to your skills list. Once installed, the skill appears in **[your skills list](https://claude.ai/customize/skills/yours)** and is enabled by default, so Claude can use it automatically when relevant. You can toggle it off at any time, but the skill stays in the directory so you can re-enable it later.
 
 Skills you install from the directory are view-only. You can use them, but you can't edit their contents. If you want to change how a skill works, download a copy, modify it, and upload it as your own.
 

@@ -44,7 +44,7 @@ You need to be an Owner or Primary Owner, or in a custom role (Enterprise plans)
 
 2. Turn on **Organization artifacts in Explore**. This lets users see Your org.
 
-3. In **Choose what shows on Explore**, choose the artifacts to include. Everything shared with your whole organization or publicly is already selected.
+3. Choose the artifacts to include. Everything shared with your whole organization or publicly is already selected.
 
   1. To limit by date, use the **Shared** menu. It ranges from the last seven days to all time.
 
@@ -76,7 +76,7 @@ Only artifacts shared with your whole organization, with a group, or by public l
 | New artifacts         | Artifacts made after you choose this option. People can add their older ones.        |
 | All artifacts         | New and older artifacts. People can remove their own.                                |
 
-Team plans start on "All artifacts." Enterprise plans start on "New artifacts" if you keep "Add new ones automatically" checked when you turn on Explore, or on "Only what members add" if you uncheck it. A person's own choice in Share always wins, unless an owner locked the artifact.
+Team plans start on "New artifacts," which shows artifacts made on or after December 11, 2026. Enterprise plans start on "New artifacts" if you keep "Add new ones automatically" checked when you turn on Explore, or on "Only what members add" if you uncheck it. A person's own choice in Share always wins, unless an owner locked the artifact.
 
 Keep these in mind when you choose a default:
 
@@ -222,7 +222,7 @@ To do this, Claude reads each artifact's title and description and, for many art
 
 Your own list needs at least six artifacts on Explore and can take a day or more to appear. Until then, Claude uses standard categories, departments, and topics. Everyone with Explore sees the list, and labels may name your teams or projects. Labeling doesn't count toward usage.
 
-To remove a label, Owners, Primary Owners, and Admins can select the filters icon at the top of Your org, open Labels, select only that label, then select "Remove label." It's removed from every artifact, and Claude won't use it again. This can't be undone. An artifact's owner can also remove the label from their own artifact in "Edit details."
+To remove a label, Owners, Primary Owners, and Admins can select the filters icon at the top of Your org, open Labels, select only that label, then select "Remove label for everyone." It's removed from every artifact, and Claude won't use it again. This can't be undone. An artifact's owner can also remove the label from their own artifact in "Edit details."
 
 ### Turn off labels and Claude's picks
 
@@ -247,7 +247,7 @@ Custom roles that manage members can do what Admins can.
 
 ### When someone leaves your organization
 
-When someone leaves your organization, their artifacts stay shared. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, they stay on Explore.
+When someone leaves your organization, their artifacts stay shared. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, any that were showing stay on Explore.
 
 **Organization settings > Artifacts** shows the owner as "Former member." Owners, Primary Owners, and Admins can remove them from Explore. Owners can also stop sharing or delete artifacts, but can't give them to someone else. If you stop sharing one, no one may be able to open or share it again.
 

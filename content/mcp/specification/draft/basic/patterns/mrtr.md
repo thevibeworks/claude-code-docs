@@ -137,7 +137,7 @@ indicating that additional input is needed before the request can be completed.
 * `inputRequests` *(optional)*: An [`InputRequests`](https://modelcontextprotocol.io/specification/draft/schema#inputrequests) map of server-initiated requests that the client must fulfill.
 * `requestState` *(optional)*: An opaque string meaningful only to the server. Clients **MUST NOT** inspect, parse, modify, or make any assumptions about its contents.
 
-```json theme={null}
+```jsonc theme={null}
 {
   "jsonrpc": "2.0",
   "id": 1,
@@ -153,11 +153,11 @@ indicating that additional input is needed before the request can be completed.
           "requestedSchema": {
             "type": "object",
             "properties": {
-              "name": { "type": "string" }
+              "name": { "type": "string" },
             },
-            "required": ["name"]
-          }
-        }
+            "required": ["name"],
+          },
+        },
       },
       // Sampling request.
       "capital_of_france": {
@@ -168,22 +168,22 @@ indicating that additional input is needed before the request can be completed.
               "role": "user",
               "content": {
                 "type": "text",
-                "text": "What is the capital of France?"
-              }
-            }
+                "text": "What is the capital of France?",
+              },
+            },
           ],
           "modelPreferences": {
             "hints": [{ "name": "claude-3-sonnet" }],
             "intelligencePriority": 0.8,
-            "speedPriority": 0.5
+            "speedPriority": 0.5,
           },
           "systemPrompt": "You are a helpful assistant.",
-          "maxTokens": 100
-        }
-      }
+          "maxTokens": 100,
+        },
+      },
     },
-    "requestState": "AEAD-protected blob"
-  }
+    "requestState": "AEAD-protected blob",
+  },
 }
 ```
 

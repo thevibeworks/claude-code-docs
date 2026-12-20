@@ -2,7 +2,7 @@
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
-Web connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude Mobile (iOS and Android). Desktop extensions are available to all users on Claude Desktop.
+Web connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude Mobile (iOS and Android). They also work in Claude Duet, although some have limited features. Desktop extensions are available to all users on Claude Desktop.
 
 **Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
@@ -38,7 +38,7 @@ You can browse the directory from two areas:
 
 **From settings**
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Click the “+” button next to **Connectors**.
 
@@ -61,6 +61,8 @@ To connect a service from the directory:
 4. Follow the authentication prompts to grant Claude access to your account.
 
 5. Configure any specific settings or permissions as needed.
+
+If you see **No account needed**, you can create an account with the service as you connect it. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
 **Important:** When connecting to a service, you're granting Claude permission to access and potentially modify data within that service based on your account permissions. Only connect services you trust and need for your workflows.
 
@@ -104,7 +106,7 @@ Requests appear on the **Requests** tab of **[Notifications](https://claude.ai/a
 
 - Decline it and block the connector, so no one else can request it until an owner adds it
 
-A member usually can’t request a connector your organization has already added. They see a message saying it’s been added and that they can connect it themselves. If such a request does reach you, decline it: approving fails with “That connector is already installed.”
+A member usually can’t request a connector your organization has already added. They see a message saying it’s been added and that they can connect it themselves. If such a request does reach you, decline it: approving fails with "That connector is already installed."
 
 ### Restrict actions within connected services
 
@@ -130,17 +132,17 @@ To configure action restrictions:
 
 **Note:** Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
 
-**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Always ask. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
+**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so "Always allow" doesn't raise members above a role set to "Always ask". Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 ### Turn on file transfers
 
-On Team and Enterprise plans, file transfers with connectors (beta) are off until an Owner or Primary Owner turns them on:
+On Team and Enterprise plans, file transfers with connectors are off until an Owner or Primary Owner turns them on:
 
 1. Navigate to **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**.
 
 2. Under **File transfers**, turn on **File uploads to connectors**, **File downloads from connectors**, or both.
 
-Learn more about **[managing file transfers on Team and Enterprise plans](https://support.claude.com/en/articles/18534325)**.
+These settings don't cover files that a connector moves with its own tools, such as Google Drive, Gmail, or Microsoft 365. Learn more about **[managing file transfers on Team and Enterprise plans](https://support.claude.com/en/articles/18534325)**.
 
 ---
 
@@ -154,7 +156,7 @@ Once connected, services become available in your conversations:
 
 2. Hover over “Connectors” to open the menu.
 
-3. Enable the specific services you want Claude to use for that conversation by toggling them on.
+3. Enable the specific services you want Claude to use for that conversation by toggling them on. You can't turn off an app for just one Claude Duet chat.
 
 4. Claude will now be able to use these services when relevant to your requests.
 
@@ -176,11 +178,13 @@ Learn more about tool access modes: **[Manage Claude's tool access](https://supp
 
 To manage your connected services:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2. View all your connected services in the **Connectors** section.
 
 3. Select a service to review its permissions or disconnect it. “Disconnect” is on the connector’s page or in its three-dot menu.
+
+Disconnecting a service doesn't delete your account with it.
 
 To have Claude ask before each use of a specific connector tool in chat and Cowork, see **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
@@ -192,7 +196,7 @@ Custom connectors using remote MCP are available on Claude, Cowork, and Claude D
 
 In addition to directory connectors, you can add custom connectors:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Click “Add.”
 
@@ -212,7 +216,7 @@ In addition to directory connectors, you can add custom connectors:
 
 10. Click “Add,” then follow the same connection process as directory connectors.
 
-Custom connectors connect to your MCP server from Anthropic's cloud, not from your local device. Your server must be reachable over the public internet. If it's behind a firewall or on a private network, see **[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166)** for network requirements and private network options.
+Custom connectors connect to your MCP server from Anthropic's cloud, not from your local device. Your server must be reachable over the public internet, unless your organization connects it through an MCP tunnel. If it's behind a firewall or on a private network, see **[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166)** for network requirements and private network options.
 
 **Important:** Custom connectors allow you to connect Claude to services that haven't been verified by Anthropic. Only connect to servers from trusted organizations and review authentication permissions carefully.
 
@@ -258,6 +262,6 @@ Admins can learn more about **[restricting verified-domain connectors to your En
 
 ### Custom connector not connecting or timing out?
 
-Custom connectors (remote MCP servers) are reached from Anthropic's cloud infrastructure, not from your local machine. This is true even if you're using Cowork or Claude Desktop, which run locally on your computer. If your MCP server is behind a corporate firewall, on a private network, or not reachable over the public internet, the connection will fail.
+Custom connectors (remote MCP servers) are reached from Anthropic's cloud infrastructure, not from your local machine. This is true even if you're using Cowork or Claude Desktop, which run locally on your computer. If your MCP server is behind a corporate firewall, on a private network, or not reachable over the public internet, the connection will fail unless it uses an MCP tunnel.
 
-To resolve this, you can allowlist Anthropic's IP ranges in your firewall to create a secure outbound-only connection from your network. For detailed guidance, see the network requirements section in **[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166)**.
+To resolve this, you can allowlist Anthropic's IP ranges in your firewall. On Enterprise plans, you can use an MCP tunnel instead. Learn more about **[MCP tunnels](https://support.claude.com/en/articles/14290952)**. For detailed guidance, see the network requirements section in **[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166)**.

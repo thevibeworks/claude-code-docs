@@ -12,19 +12,19 @@ agent:
 
 # Claude Science migration FAQ for admins
 
-> Get dates for the Claude Science desktop app and see what to do before then if you manage it for a Team or Enterprise organization.
+> Get dates for the Claude Science desktop app and see what to do if you manage it for a Team or Enterprise organization.
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
+> Claude Science has moved from the standalone Claude Science desktop app into Claude. Access to the standalone app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027. **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 For what admins and members need to know, see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#admin-faqs).
 
 ## Dates for the Claude Science desktop app
 
-You can use the Claude Science desktop app, where it's already installed, until the date for your plan:
+Access to the Claude Science desktop app depends on your plan:
 
-* **Pro, Max, Ultra, and Team plans**: December 16, 2026
-* **Enterprise plans**: January 8, 2027
+* **Pro, Max, Ultra, and Team plans**: Access ended on December 16, 2026
+* **Enterprise plans**: Access ends on January 8, 2027
 
 The app is no longer offered for download, including to install it again or on another computer.

@@ -7,7 +7,7 @@ description: Install and configure the Anthropic TypeScript SDK for Node.js, Den
 This library provides convenient access to the Claude API from TypeScript or JavaScript.
 
 <Info>
-  For API feature documentation with code examples, see the [API reference](https://platform.claude.com/docs/en/api/overview). This page covers TypeScript-specific SDK features and configuration.
+  This page covers what’s specific to the TypeScript SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [TypeScript API Reference](https://platform.claude.com/docs/en/api/typescript).
 </Info>
 
 ## Installation
@@ -29,7 +29,7 @@ The following runtimes are supported:
 * Vercel Edge Runtime.
 * Jest 28 or greater with the `"node"` environment (`"jsdom"` is not supported at this time).
 * Nitro v2.6 or greater.
-* Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
+* Web browsers: disabled by default to avoid exposing your API credentials (see [Browser usage](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#runtime-support)).
 
 Note that React Native is not supported at this time.
 
@@ -175,7 +175,7 @@ console.log(finalMessage.content);
 
 ### Tool errors
 
-To report an error from a tool back to the model, throw a `ToolError` from the `run` function. Unlike a plain `Error`, `ToolError` accepts content blocks, allowing you to include images or other structured content in the error response:
+To report an error from a tool back to the model, throw a `ToolError` from the `run` function. Pass it a string or text blocks because the API rejects an error result with any other content:
 
 ```typescript
 import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
@@ -192,14 +192,7 @@ const screenshotTool = betaZodTool({
     }
     const result = await takeScreenshot(input.url);
     if (result.error) {
-      // Include the error screenshot so the model can see what went wrong
-      throw new ToolError([
-        { type: "text", text: `Failed to load page: ${result.error}` },
-        {
-          type: "image",
-          source: { type: "base64", data: result.screenshot, media_type: "image/png" }
-        }
-      ]);
+      throw new ToolError(`Failed to load page: ${result.error}`);
     }
     return [
       {
@@ -212,6 +205,8 @@ const screenshotTool = betaZodTool({
 ```
 
 If a plain `Error` is thrown, the message will be converted to a text content block.
+
+To show the model an image of a failure, return the image from `run` instead of throwing an error.
 
 ## Tool use
 
@@ -284,7 +279,7 @@ await anthropic.files.upload({ file: mcpResourceToFile(fileResource) });
 
 ### MCP error handling
 
-The conversion functions throw `UnsupportedMCPValueError` if an MCP value isn’t supported by the Claude API (for example, unsupported content type, unsupported MIME type, non-HTTP/HTTPS resource link).
+`mcpMessages()` and `mcpResourceToContent()` throw `UnsupportedMCPValueError` if the Claude API doesn’t support a value, such as a resource link or an unsupported MIME type. If a tool from `mcpTools()` returns such a value, `toolRunner()` sends Claude a tool result with `is_error: true` instead. `mcpResourceToFile()` accepts any MIME type.
 
 ## Message batches
 
@@ -334,12 +329,12 @@ for await (const entry of results) {
 
 Request parameters that correspond to file uploads can be passed in many different forms:
 
-* `File` (or an object with the same structure)
-* a `fetch` `Response` (or an object with the same structure)
+* a `File`
+* a `Response` from the built-in `fetch`
 * an `fs.ReadStream`
 * the return value of the `toFile` helper
 
-Set the content type explicitly as the Files API does not infer it for you:
+For a `File` or a `Response` that you pass directly, the SDK sends the content type that the object already has. It sends an upload that has no type, such as a stream, as `application/octet-stream`. To choose the type yourself, set `type` in `toFile()` or `new File()`, as most uploads in this example do:
 
 ```typescript
 import fs from "node:fs";
@@ -385,9 +380,7 @@ Two errors don’t come from a failed connection or an error response. A check f
 
 ## Request IDs
 
-> For more information on debugging requests, see [Request ID](https://platform.claude.com/docs/en/api/errors#request-id).
-
-All object responses in the SDK provide a `_request_id` property, which is added from the `request-id` response header so that you can log failing requests and report them back to Anthropic.
+Most methods, such as `client.messages.create()`, return an object with a `_request_id` property. The SDK sets it from the `request-id` response header. Include it when you report a request to Anthropic.
 
 ```typescript
 const message = await client.messages.create({
@@ -397,6 +390,8 @@ const message = await client.messages.create({
 });
 console.log(message._request_id); // req_018EeWyXxfu5pfWkrYcMdjWG
 ```
+
+Read `_request_id` on the top-level object. Nested objects and messages built from a stream don’t have it. For a stream from `client.messages.stream()`, read `stream.request_id` in a `text` event handler or after `await stream.finalMessage()`. For `stream: true`, errors, and other results, see the [Request ID](https://platform.claude.com/docs/en/api/errors#request-id) section of the API errors page.
 
 ## Retries
 
@@ -430,7 +425,7 @@ By default, requests time out after 10 minutes. You can configure this with a `t
 ```typescript
 // Configure the default for all requests:
 const client = new Anthropic({
-  timeout: 20 * 1000 // 20 seconds (default is 10 minutes)
+  timeout: 60 * 1000 // 1 minute for each attempt
 });
 
 // Override per-request:
@@ -440,13 +435,18 @@ await client.messages.create(
     messages: [{ role: "user", content: "Hello, Claude" }],
     model: "claude-opus-5-5"
   },
-  { timeout: 5 * 1000 }
+  { timeout: 120 * 1000 }
 );
 ```
 
-On timeout, an `APIConnectionTimeoutError` is thrown.
+The `timeout` option takes milliseconds and limits how long each attempt can take. What that covers depends on the request:
 
-Note that requests that time out are [retried twice by default](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries).
+* **Non-streaming request:** The API sends the headers when the response is complete, so the limit covers the whole time that Claude takes to respond. The limit also covers reading the response body.
+* **Streaming request or file download:** The limit covers only the wait for the response headers. It doesn’t end a stream that has started. To cancel a stream, see the [Streaming responses](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#streaming-responses) section.
+
+If an attempt exceeds `timeout`, the SDK [retries the request](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries), twice by default. If the last attempt also times out, the SDK throws an `APIConnectionTimeoutError`, which is a subclass of `APIConnectionError`.
+
+Setting `timeout` also turns off the SDK’s check for [long requests](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#long-requests).
 
 By default, a stream that has started fails after 5 minutes with no data. To change that limit, set `streamIdleTimeout` (in milliseconds, or `null` for no limit) on the client or a request.
 
@@ -469,11 +469,11 @@ const client = new Anthropic({
 
 Avoid setting a large `max_tokens` value without using streaming. Some networks might drop idle connections after a certain period of time, which can cause the request to fail or [time out](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#timeouts) without receiving a response from Anthropic.
 
-This SDK also throws an error if a non-streaming request is expected to be above roughly 10 minutes long. Passing `stream: true` or [overriding](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#timeouts) the `timeout` option at the client or request level disables this error.
+The SDK uses `max_tokens` to estimate how long a non-streaming Messages request could take. If `max_tokens` is greater than 21,333, the estimate is over 10 minutes. The SDK then throws an `AnthropicError` and doesn’t send the request. To avoid the error, do one of the following:
 
-An expected request latency longer than the [timeout](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#timeouts) for a non-streaming request will result in the client ending the connection and retrying without receiving a response.
-
-When supported by the `fetch` implementation, the SDK sets a [TCP socket keep-alive](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html) option to reduce the impact of idle connection timeouts on some networks. This can be [overridden](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#configuring-proxies) by configuring a custom proxy.
+* **Stream the response (recommended):** To get the complete message, call `client.messages.stream()` and then `finalMessage()` (see the [Streaming helpers](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#streaming-helpers) section). To read the events yourself, pass `stream: true` instead.
+* **Lower `max_tokens`:** Use 21,333 or less.
+* **Set a timeout:** Any `timeout` value, on the client or the request, turns off the check. Choose this only if you can’t stream or lower `max_tokens`.
 
 ## Auto-pagination
 
@@ -530,9 +530,10 @@ const message = await client.messages.create(
 
 ### Accessing raw Response data (for example, headers)
 
-The “raw” `Response` returned by `fetch()` can be accessed through the `.asResponse()` method on the `APIPromise` type that all methods return. This method returns as soon as the headers for a successful response are received and does not consume the response body, so you are free to write custom parsing or streaming logic.
+Most methods return a promise (an `APIPromise`). To get the raw `Response` from `fetch()`, call one of these methods on it:
 
-You can also use the `.withResponse()` method to get the raw `Response` along with the parsed data. Unlike `.asResponse()`, this method consumes the body, returning once it is parsed.
+* **`.asResponse()`:** Returns as soon as the headers of a successful response arrive. It doesn’t read the body, so you can write custom parsing or streaming logic.
+* **`.withResponse()`:** Returns the raw `Response` along with the parsed data. Before it returns, it reads and parses the body, except for `stream: true` or a file download, where `data` is the unread stream or `Response`.
 
 ```typescript
 const client = new Anthropic();
@@ -557,6 +558,10 @@ const { data: message, response: raw } = await client.messages
 console.log(raw.headers.get("X-My-Header"));
 console.log(message.content);
 ```
+
+For an error status, both methods throw an `APIError`.
+
+Helpers such as `client.messages.stream()` and `client.beta.messages.toolRunner()` don’t return an `APIPromise`, so you can’t call `.asResponse()` on them. To read the response headers of `client.messages.stream()`, call `.withResponse()` on the stream. For `client.beta.messages.toolRunner()`, use [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware).
 
 ### Logging
 
@@ -583,24 +588,37 @@ Available log levels, from most to least verbose:
 * `'info'` - Show info messages, warnings, and errors
 * `'warn'` - Show warnings and errors (default)
 * `'error'` - Show only errors
-* `'off'` - Disable all logging
+* `'off'` - Show no log messages
 
-At the `'debug'` level, all HTTP requests and responses are logged, including headers and bodies. Some authentication-related headers are redacted, but sensitive data in request and response bodies might still be visible.
+At the `'debug'` level, the SDK logs HTTP requests and responses, including headers and most bodies. It doesn’t log these bodies:
+
+* File uploads and downloads
+* Streamed responses, except an event that the SDK can’t parse
+* Error responses that the SDK retries
+
+The SDK redacts some authentication-related headers, such as `authorization` and `x-api-key`, but sensitive data in request and response bodies might still be visible.
+
+Deprecation warnings can appear at any level, including `'off'`. The SDK uses `console.warn` for its warnings about a deprecated model or `thinking` setting, even if you set a custom logger.
 
 #### Custom logger
 
 By default, this library logs to `globalThis.console`. You can also provide a custom logger. Most logging libraries are supported, including [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), and [@std/log](https://jsr.io/@std/log). If your logger doesn’t work, open an issue.
 
-When providing a custom logger, the `logLevel` option still controls which messages are emitted; messages below the configured level are not sent to your logger.
+The `logLevel` option still filters the messages that the SDK sends to your logger, and the logger’s own level can hide more.
+
+Whether you see headers and bodies depends on the logger:
+
+* **Some loggers, such as pino:** They print only the message text.
+* **The default logger:** It prints headers and bodies, but Node.js and Bun shorten nested values. For example, `messages` shows as `[Array]`.
 
 ```typescript
 import pino from "pino";
 
-const logger = pino();
+const logger = pino({ level: "debug" }); // The default level, "info", hides debug messages
 
 const client = new Anthropic({
   logger: logger.child({ name: "Anthropic" }),
-  logLevel: "debug" // Send all messages to pino, allowing it to filter
+  logLevel: "debug" // Send all messages to pino
 });
 ```
 
@@ -625,7 +643,7 @@ await client.post("/some/path", {
 
 #### Undocumented request parameters
 
-To make requests using undocumented parameters, you can use `// @ts-expect-error` on the undocumented parameter. This library doesn’t validate at runtime that the request matches the type, so any extra values you send are sent as-is.
+To make requests using undocumented parameters, you can use `// @ts-expect-error` on the undocumented parameter. This library doesn’t validate at runtime that the request matches the type.
 
 ```typescript
 client.messages.create({
@@ -635,13 +653,13 @@ client.messages.create({
 });
 ```
 
-For requests with the `GET` verb, any extra parameters are in the query; all other requests send the extra parameter in the body.
+Extra parameters usually go in the query of a `GET` request or in the body of a `POST` request. The SDK silently drops them on `DELETE` requests and on calls with no query or body parameters of their own, such as `client.messages.batches.retrieve()`.
 
-If you want to explicitly send an extra argument, you can do so with the `query`, `body`, and `headers` request options.
+For those calls, pass the `query` or `body` request option as the last argument, as in `client.messages.batches.retrieve(id, {}, { query: { baz: "value" } })`. `query` replaces any query parameters that the method sends, so include them too. `body` replaces the whole body, so on `client.messages.create()` it drops `model` and `messages`. To add headers, use the `headers` option.
 
 #### Undocumented response properties
 
-To access undocumented response properties, you can access the response object with `// @ts-expect-error` on the response object, or cast the response object to the requisite type. Like the request parameters, the SDK does not validate or strip extra properties from the response from the API.
+To access undocumented response properties, use `// @ts-expect-error` on the response object or cast it to the required type. The SDK doesn’t validate or strip extra properties from the API’s response.
 
 ### Customizing the fetch client
 
@@ -681,6 +699,12 @@ To modify proxy behavior, you can provide custom `fetchOptions` that add runtime
 
 <Tabs>
   <Tab title="Node.js">
+    Install `undici` 7, which provides `ProxyAgent`:
+
+    ```bash
+    npm install undici@7
+    ```
+
     ```typescript
     import * as undici from "undici";
 
@@ -691,6 +715,8 @@ To modify proxy behavior, you can provide custom `fetchOptions` that add runtime
       }
     });
     ```
+
+    On Node.js 22 and 24, `ProxyAgent` from `undici` 8 doesn’t work with the built-in `fetch`, which the SDK uses.
   </Tab>
 
   <Tab title="Bun">
@@ -735,20 +761,13 @@ const response = await client.beta.messages.create({
 });
 ```
 
-## Runtime support
+## Browser usage
 
-<Accordion title="Browser usage">
-  Enabling the `dangerouslyAllowBrowser` option can be dangerous because it exposes your secret API credentials in the client-side code. Web browsers are inherently less secure than server environments. Any user with access to the browser can potentially inspect, extract, and misuse these credentials. This could lead to unauthorized access using your credentials and potentially compromise sensitive data or functionality.
+Call the Claude API from your own back end, not from code that runs in a browser, even for an internal tool. Anyone who can open your webpage can copy a credential from its code, then use it for anything that credential allows (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)).
 
-  **When might this not be dangerous?**
+To develop or debug in a browser on your own computer, use a Developer API key [scoped to one workspace](https://platform.claude.com/docs/en/manage-claude/api-keys#scope) that holds no production data, and set a short [key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration) when you create the key.
 
-  In certain scenarios where enabling browser support might not pose significant risks:
-
-  * **Internal tools:** If the application is used solely within a controlled internal environment where the users are trusted, the risk of credential exposure can be mitigated.
-  * **Development or debugging purpose:** Enabling this feature temporarily might be acceptable, provided the credentials are short-lived, aren’t also used in production environments, or are frequently rotated.
-
-  Even in these cases, browser support works only if your organization can call the Claude API directly from a browser. Organizations with zero data retention (ZDR) cannot, and their browser requests fail with a 401 error. See [Browser-based applications](https://platform.claude.com/docs/en/manage-claude/authentication#browser-based-applications).
-</Accordion>
+To enable browser support, set the `dangerouslyAllowBrowser` client option to `true`. Some organization and workspace settings, such as zero data retention (ZDR), still block browser requests with a 401 error. See [Browser-based applications](https://platform.claude.com/docs/en/manage-claude/authentication#browser-based-applications) on the Authentication page.
 
 ## Platform integrations
 
@@ -794,6 +813,6 @@ See the [GitHub repository](https://github.com/anthropics/anthropic-sdk-typescri
 ## Additional resources
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-typescript)
-* [API reference](https://platform.claude.com/docs/en/api/overview)
+* [TypeScript API Reference](https://platform.claude.com/docs/en/api/typescript)
 * [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
 * [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)

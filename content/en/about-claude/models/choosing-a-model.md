@@ -6,12 +6,13 @@ description: Choosing a Claude model means balancing capabilities, speed, and co
 
 ## Establish key criteria
 
-When choosing a Claude model, consider first evaluating these factors:
+Before you choose a Claude model, weigh these factors:
 
-* **Capabilities:** What specific features or capabilities will you need the model to have to meet your needs?
+* **Capabilities:** Which features and capabilities does your application need?
 * **Speed:** How quickly does the model need to respond in your application? [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) delivers up to 2.5x higher output speed at premium pricing on [supported models](https://platform.claude.com/docs/en/build-with-claude/fast-mode#supported-models).
 * **Cost:** What’s your budget for both development and production usage?
-* **Effort:** Several Claude models support an [effort parameter](https://platform.claude.com/docs/en/build-with-claude/effort) that trades intelligence for latency and cost within a single model. Tuning effort is often a better lever than switching models. On Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5, and Claude Sonnet 5.5, start with the default (`high`) and adjust up or down based on your evals. On Claude Opus 5.5 and Claude Haiku 5.5, the default is `medium`; start there and adjust the same way. On Claude Opus 4.8 and Claude Opus 4.7, the `xhigh` effort level, between `high` and `max`, is the best setting for most coding and agentic use cases.
+
+[Several Claude models](https://platform.claude.com/docs/en/build-with-claude/effort#feature-availability) support an [effort](https://platform.claude.com/docs/en/build-with-claude/effort) parameter that trades intelligence for speed and cost. Tuning effort often works better than switching models. Start at your model’s [recommended effort level](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels), then adjust it based on your evals.
 
 ***
 
@@ -37,12 +38,12 @@ This approach allows for quick iteration and lower development costs, and is oft
 
 ### Option 2: Start capability-first
 
-For complex tasks where intelligence and advanced capabilities are paramount, you might want to start capability-first: implement with the strongest starting point for your task, then optimize to more efficient models later:
+For complex tasks where intelligence matters most, start with a highly capable model, then optimize for efficiency:
 
 1. Implement with Claude Opus 5.5.
-2. [Optimize your prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) for this model.
+2. Optimize your prompts with the guidance in [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5).
 3. Evaluate if performance meets your requirements.
-4. Consider increasing efficiency by lowering [effort](https://platform.claude.com/docs/en/build-with-claude/effort) or downgrading models over time with greater workflow optimization.
+4. As you refine your workflow, try a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level or a more efficient model.
 5. If your evals at `xhigh` or `max` effort still fall short on demanding reasoning or long-horizon agentic work, move to [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview).
 
 This approach is best for:
@@ -53,11 +54,15 @@ This approach is best for:
 * Applications where accuracy outweighs cost considerations
 * Advanced coding and high-autonomy agentic work
 
-**Claude Opus 5.5** (`claude-opus-5-5`) is built for long-running agentic coding and knowledge work, with [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) always on. If your integration forces tool use (`tool_choice` of type `any` or `tool`), turns thinking off, or uses the `computer_20251124` computer use tool, see [Breaking changes](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5#breaking-changes) before switching.
+The following models suit this approach:
 
-**Claude Fable 5.2** (`claude-fable-5-2`) is Anthropic’s most capable model open to all customers. It’s built for demanding reasoning and long-horizon agentic work. **Claude Mythos 5.2** (`claude-mythos-5-2`) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Both models use always-on [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking). If your code changes `system`, `tools`, or earlier messages in a conversation, moves a conversation between models, uses the `computer_20251124` computer use tool, or uses the advisor tool, see [Claude Fable 5.2 breaking changes](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2#breaking-changes) before switching.
+* **Claude Opus 5.5** (`claude-opus-5-5`) is built for long-running agentic coding and knowledge work.
+* **Claude Fable 5.2** (`claude-fable-5-2`) is Anthropic’s most capable model open to all customers. It’s built for demanding reasoning and long-horizon agentic work.
+* **Claude Mythos 5.2** (`claude-mythos-5-2`) has the same capabilities as Claude Fable 5.2. It’s available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
-For context windows, output limits, and prices, see the [All models](https://platform.claude.com/docs/en/models/overview#all-models) table.
+All three models have [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) always on. For their context windows, output limits, and prices, see the [All models](https://platform.claude.com/docs/en/models/overview#all-models) table.
+
+Before you move existing code to one of these models, check [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide) for its breaking changes.
 
 ## Model selection matrix
 

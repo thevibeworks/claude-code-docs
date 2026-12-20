@@ -4,15 +4,7 @@ url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails
 description: Make Claude's outputs more consistent by specifying exact formats, prefilling responses, constraining with examples, and grounding answers in retrieval.
 ---
 
-<Tip>
-  **For guaranteed JSON schema conformance**
-
-  If you need Claude to always output valid JSON that conforms to a specific schema, use [Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead of the prompt engineering techniques below. Structured outputs provide guaranteed schema compliance and are specifically designed for this use case.
-
-  The techniques below are useful for general output consistency or when you need flexibility beyond strict JSON schemas.
-</Tip>
-
-Here’s how to make Claude’s responses more consistent:
+Use these prompting techniques to make Claude’s responses more consistent. For JSON that follows a schema, use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead, unless you need more flexibility than a schema allows.
 
 ## Specify the output format you want
 
@@ -58,15 +50,7 @@ Precisely define the output format you want using JSON, XML, or custom templates
 ## Prefill Claude’s response
 
 <Note>
-  Prefilling is not supported on Claude 4.6 and later models and 
-
-  [Claude Mythos Preview](https://anthropic.com/glasswing)
-
-  . Use 
-
-  [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-
-   on models that support it, or system prompt instructions, instead.
+  Prefilling is not supported on Claude 4.6 and later models and [Claude Mythos Preview](https://anthropic.com/glasswing). Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) on models that support it, or system prompt instructions, instead.
 </Note>
 
 Prefill the `Assistant` turn with the format you want. This trick bypasses Claude’s friendly preamble and enforces your structure.

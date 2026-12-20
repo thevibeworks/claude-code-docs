@@ -12,13 +12,13 @@ agent:
 
 # Manage access to the Claude Science desktop app
 
-> Manage access to the Claude Science desktop app on Team and Enterprise plans: who can use it, and how to turn it on or off.
+> Manage access to the Claude Science desktop app on Enterprise plans: who can use it, and how to turn it on or off.
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
+> Claude Science has moved from the standalone Claude Science desktop app into Claude. Access to the standalone app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027. **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
-The Claude Science desktop app is off by default for Team and Enterprise organizations, and on by default for organizations on the [Claude Team plan for scientists](https://claude.com/programs/team-plan-for-scientists). Turning it on in **Organization settings** > **Claude Science** opens a short dialog that covers who gets access and which connectors to turn on. You can change any of it later on the same page, which also holds the other [organization settings](https://claude.com/docs/claude-science/admin-controls.md#organization-settings) for Claude Science: which connectors, skills, compute, network access, and memory members can use, and whether members can access previously saved Claude Science work.
+The Claude Science desktop app is off by default for Enterprise organizations. Turning it on in **Organization settings** > **Claude Science** opens a short dialog that covers who gets access and which connectors to turn on. You can change any of it later on the same page, which also holds the other [organization settings](https://claude.com/docs/claude-science/admin-controls.md#organization-settings) for Claude Science: which connectors, skills, compute, network access, and memory members can use, and whether members can access previously saved Claude Science work.
 
 ## Availability
 
@@ -26,15 +26,13 @@ Claude Science is in beta. New sign-ins to the Claude Science desktop app are en
 
 | Plan | Claude Science desktop app access, for members and accounts that meet the sign-in requirement |
 | - | - |
-| Team | Off; turn on in **Organization settings** |
-| Claude Team plan for scientists | On; turn off in **Organization settings** |
-| Enterprise | Off; turn on in **Organization settings** |
-| Pro, Max, and Ultra | On; no admin action needed |
+| Team | Ended on December 16, 2026 |
+| Claude Team plan for scientists | Ended on December 16, 2026 |
+| Enterprise | Off; turn on in **Organization settings**. Ends on January 8, 2027 |
+| Pro, Max, and Ultra | Ended on December 16, 2026 |
 | Free | Not available |
 
-On the Claude Team plan for scientists, members who meet the sign-in requirement can sign in with their claude.ai account without any admin action. An Owner or Primary Owner can [turn Claude Science off](#turn-off-claude-science) or change the other [organization settings](https://claude.com/docs/claude-science/admin-controls.md#organization-settings) at any time in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science). The **PubMed**, **Clinical Trials**, **ChEMBL**, and **bioRxiv** connectors aren't added to your organization automatically (see [Set up connectors](#set-up-connectors)).
-
-If your organization has HIPAA compliance enabled, Claude Science app access is off by default, whatever your plan. You can turn it on, but usage isn't covered under your Business Associate Agreement (BAA) and the app shouldn't be used with protected health information (PHI). These organizations also start with stricter organization settings (see [HIPAA organizations](#hipaa-organizations)).
+If your Enterprise organization has HIPAA compliance enabled, Claude Science app access is off by default. You can turn it on, but usage isn't covered under your Business Associate Agreement (BAA) and the app shouldn't be used with protected health information (PHI). These organizations also start with stricter organization settings (see [HIPAA organizations](#hipaa-organizations)).
 
 ## Turn on Claude Science
 
@@ -78,7 +76,7 @@ In a custom role, the **Claude Science** capability has other capabilities under
 
 Once Claude Science is enabled and a member's role includes the entitlement, a member who meets the [sign-in requirement](https://claude.com/docs/claude-science/overview.md#requirements) can sign in with their claude.ai account on a computer where the app is installed. Other members may not be able to sign in to the app; they may be able to use Claude Science in Claude instead.
 
-A member who is stopped at sign-in sees "Claude Science is moving into Claude" and a link to [claude.ai/science](https://claude.ai/science). If they still need the app, check these causes:
+A member who is stopped at sign-in sees "Claude Science has moved" or "Claude Science is moving into Claude". If they still need the app, check these causes:
 
 * **Access to the app has ended for your plan:** Send them [Get your work after app access ends](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 * **The app is off:** Turn on the **Enable for your organization** toggle.

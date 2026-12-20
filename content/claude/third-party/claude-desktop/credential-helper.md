@@ -16,11 +16,13 @@ agent:
 
 A credential helper is an executable on the user's machine that prints an inference token to stdout. Claude Desktop on 3P runs the helper whenever the app needs a credential for the configured inference provider, caches the result for a configurable time, and re-runs the helper when the credential expires. Use a helper when your token comes from an internal secret broker, a CLI, or an SSO flow that the built-in interactive sign-in options don't cover.
 
-Configure the helper with the `inferenceCredentialHelper` key; see the [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencecredentialhelper) for the full list of helper-related keys.
+Configure the helper with the `inferenceCredentialHelper` key. The [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencecredentialhelper) lists every helper-related key.
+
+Install the helper on every device in a folder that only administrators can change, and set the key to the helper's full path. [Use a different helper path on Windows](#use-a-different-helper-path-on-windows) shows a Windows path, and how one configuration serves Windows devices and macOS or Linux devices.
 
 > [!NOTE]
 >
-> `inferenceCredentialHelper` supplies credentials for the inference connection only. An MCP server deployed through [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) uses the separate per-server `headersHelper` key. See [Short-lived credentials with a headers helper](https://claude.com/docs/third-party/claude-desktop/extensions.md#short-lived-credentials-with-a-headers-helper).
+> `inferenceCredentialHelper` supplies credentials for the inference connection only. An MCP server deployed through [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) uses the separate per-server `headersHelper` key. See [Short-lived credentials with a headers helper](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers.md#short-lived-credentials-with-a-headers-helper).
 
 ## What the helper must do
 
@@ -39,11 +41,11 @@ Stdout must contain exactly one of the following, with no banners, prompts, or l
 
 ## Pass arguments to the helper
 
-Set [`inferenceCredentialHelperArgs`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencecredentialhelperargs) to a JSON array of strings to pass arguments to the helper. Claude Desktop passes each entry to the executable as one argument, in order and exactly as written. One installed script can then serve users whose configurations differ, for example by environment or tenant. This configuration runs `/usr/local/bin/corp-cred-helper --environment production`:
+Set [`inferenceCredentialHelperArgs`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencecredentialhelperargs) to a JSON array of strings to pass arguments to the helper. Claude Desktop passes each entry to the executable as one argument, in order and exactly as written. One installed script can then serve users whose configurations differ, for example by environment or tenant. This configuration runs `/opt/corp/bin/corp-cred-helper --environment production`:
 
 ```json theme={null}
 {
-  "inferenceCredentialHelper": "/usr/local/bin/corp-cred-helper",
+  "inferenceCredentialHelper": "/opt/corp/bin/corp-cred-helper",
   "inferenceCredentialHelperArgs": ["--environment", "production"]
 }
 ```

@@ -58,7 +58,7 @@ Avoid these patterns:
 
 > [!NOTE]
 >
-> The [side panel](#side-panel) isn't available in every organization or conversation. Where it isn't available, a fullscreen request opens your app full screen if Claude offers that mode. To check, see [Show your MCP App in the side panel or full screen](https://claude.com/docs/connectors/building/mcp-apps/display-modes.md).
+> The [side panel](#side-panel) isn't available in every organization or conversation. Where it isn't available, a fullscreen request from a click or key press in your app opens it full screen if Claude offers that mode. To check, see [Show your MCP App in the side panel or full screen](https://claude.com/docs/connectors/building/mcp-apps/display-modes.md).
 
 An MCP App appears inline in the conversation as a card or a carousel, in a side panel beside the conversation, or full screen. Each placement suits different content and carries its own constraints. To declare and request display modes in code, see [Show your MCP App in the side panel or full screen](https://claude.com/docs/connectors/building/mcp-apps/display-modes.md).
 
@@ -120,13 +120,13 @@ The side panel keeps your app open beside the conversation on web and desktop, s
 
 The side panel has these constraints:
 
-* The panel opens at about half the width of the chat area, and users can resize it down to about 320px
+* By default, the panel opens at about half the width of the chat area, and users can resize it down to about 320px
 * Your app reads the `fullscreen` display mode in the panel, as it does in full screen, so lay out by the container's size rather than by the mode
-* Icon buttons in the panel's title bar take users on to full screen or back to the conversation
+* Icon buttons at the top of the panel take users on to full screen or back to the conversation
 
 ### Full screen
 
-Full screen mode gives complex interactions an immersive interface. The conversation composer remains available, so users can continue talking to your app through Claude. Use full screen for:
+Full screen mode gives complex interactions an immersive interface. The conversation composer can remain available, so that users continue talking to your app through Claude. Use full screen for:
 
 * Data visualizations and dashboards
 * Detailed analysis tools
@@ -142,8 +142,8 @@ Full screen mode has these constraints:
 
 * Your app provides its own fullscreen button, and a close button appears in the native header bar
 * Where the [side panel](#side-panel) is available, Claude also shows its own expand button above an inline app that supports `fullscreen` on web and desktop
-* A fullscreen request from your app opens the side panel where there is one, and users go on to full screen from the panel
-* The composer is always visible, so design your UX to work with it
+* A fullscreen request from a click or key press in your app opens the side panel where there is one, and users go on to full screen from the panel
+* The composer can stay visible, so design your UX to work with it
 * No floating panels, so use collapsible sidebars, tabs, or pagination to disclose details
 
 On mobile, your app fills the entire screen with the chat input and navigation bar overlaid on top, so keep critical UI within the safe area. Use the full viewport width, and support both portrait and landscape where it makes sense.
@@ -286,7 +286,7 @@ Use monochromatic, outlined icons that match the host's icon color tokens. Icons
 
 ### Declare an app icon for Claude
 
-Claude can show an icon of your own for an MCP App, in place of your connector's icon or your listing's logo. The icon can appear in the title bar over a view in the side panel and in full screen. Where the app has an [entry point](https://claude.com/docs/connectors/building/mcp-apps/entry-points.md), the icon can also appear on the app's tile on the [**Artifacts**](https://claude.ai/artifacts) page. Declared icons aren't available in every organization or conversation.
+Claude can show an icon of your own for an MCP App, in place of your connector's icon or your listing's logo. The icon can appear in the title bar in the side panel and in full screen, and on the view's tab where the panel shows views as tabs. Where the app has an [entry point](https://claude.com/docs/connectors/building/mcp-apps/entry-points.md), the icon can also appear on the app's tile on the [**Artifacts**](https://claude.ai/artifacts) page. Declared icons aren't available in every organization or conversation.
 
 Declare the icon in the `icons` list of your server's `serverInfo`, as an inline `data:` URI:
 

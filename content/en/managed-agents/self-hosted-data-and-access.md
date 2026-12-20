@@ -8,7 +8,9 @@ description: What self-hosted Claude Managed Agents sends outside your network, 
   To request access to self-hosted Claude Managed Agents, contact your Anthropic account team. If you belong to a Claude Console organization that already has access, [sign in to the Claude Console](https://platform.claude.com) and switch to that organization. Then reload this page.
 </Note>
 
-With [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted), you run the server, its database, and the sandboxes where workers run the agent’s shell and file tools. This page answers the questions of a security review. The server’s inference provider is the service that answers its model calls. The server connects to Anthropic only when that provider is the Claude API. Anthropic has no remote access to the server or its log.
+With [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted), you run the server, its database, and the sandboxes. Programs called workers take work from the server and run the agent’s shell and file tools in those sandboxes. This page answers the questions of a security review.
+
+The server’s inference provider is the service that answers its model calls. The server connects directly to Anthropic only when that provider is the Claude API. With Microsoft Foundry as the provider, the server connects to Microsoft Foundry, and Anthropic still operates the model and processes the calls.
 
 ## What leaves your network
 
@@ -21,6 +23,7 @@ The server connects only to these destinations:
 * The services that issue the server’s credential for model calls, if it gets that credential from a service
 * A cloud provider’s service for listing models, if your inference provider lists its models on a separate service
 * The MCP servers that you allow
+* The token endpoints that refresh `mcp_oauth` vault credentials, if their hosts are in `mcp.allowed_hostnames`
 * The OAuth authorization servers that you list for [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants)
 * The token endpoints that those servers name, on hosts in `mcp.allowed_hostnames`
 * The Git hosts that you allow, for the repositories that sessions use
@@ -30,11 +33,11 @@ The server connects only to these destinations:
 * The services that issue the server’s credential for that secret manager or key management service
 * Any other service that you configure the server to call
 
-The default inference provider is the Claude API. If you configure another inference provider, the model calls go there instead. The server connects to Anthropic only when the Claude API is its inference provider.
+To check the server’s traffic, note which hosts your deployment uses for these destinations, then look for any other host in your egress proxy or firewall log.
 
-Where the inference provider offers the web search and web fetch tools, it runs them. The server makes no connection of its own for them. The tools are off until you turn them on in the server’s settings.
+The default inference provider is the Claude API, and you can [configure another inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider).
 
-To check the server’s traffic, compare your egress proxy or firewall log with this list. The server’s requests to the Claude API carry a `User-Agent` header. See [Fields that name the server software](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#fields-that-name-the-server-software).
+Where the inference provider offers the web search and web fetch tools, it runs them. The server makes no connection of its own for them. Both are off until you [turn on the web tools in the server’s settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools#turn-on-web-tools).
 
 ### What workers can reach
 
@@ -58,20 +61,24 @@ When the Claude API is the inference provider, the server also checks with the C
 
 ### Fields that name the server software
 
-Every request to the Claude API has a `User-Agent` header that names the server software and its version. The header itself doesn’t identify your deployment. As on every Claude API request, the API key identifies your organization. Anthropic can use that header to count usage of self-hosted Managed Agents.
+Every model call and every request to list models has a `User-Agent` header that names the server software and its version. The header itself doesn’t identify your deployment. On calls to the Claude API, the server’s credential identifies your organization. For Microsoft Foundry calls, see [Account identifiers on Claude in Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#account-identifiers).
+
+Where the `User-Agent` header reaches Anthropic, such as on calls to the Claude API and to Microsoft Foundry, Anthropic can use it to count usage of self-hosted Managed Agents.
 
 Model calls can also carry the label `cma-server`, in the request body as `metadata.user_id`. The label is the same on every server, so the label itself doesn’t identify your deployment, your users, or your sessions. Where a call reaches Anthropic, Anthropic can use the label to count usage of self-hosted Managed Agents, even if a proxy removed the `User-Agent` header.
 
-Whether a call carries the label depends on where it goes:
+Whether a call carries `metadata.user_id` depends on where it goes:
 
-* **The server sends the label on these calls:** calls to the Claude API, to Microsoft Foundry, and to a model gateway that accepts the same requests as the Claude API.
+* **The server sends `metadata.user_id` on these calls:** calls to the Claude API, to Microsoft Foundry, and to a model gateway that accepts the same requests as the Claude API.
 * **The server never sends `metadata.user_id` on these calls:** calls to Amazon Bedrock, to Claude Models on Google Cloud (Google managed), and to a model gateway that takes another request format.
+
+Where the server sends the field, you can set [`inference.metadata.user_id`](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#inference-provider) to send an identifier that you choose instead of the label.
 
 If a model gateway or proxy passes a call on to another provider, `metadata.user_id` can go with it. On the calls that carry `metadata.user_id`, a proxy or gateway of your own must accept it in the request body. If it rejects the field, every model call fails.
 
 ## Where the log, traces, and metrics go
 
-The server writes its log to standard error. When you run the server under Docker, Kubernetes, or a service manager, that system collects the log from standard error.
+The server writes its log to standard error. When you run the server under Docker, Kubernetes, or a service manager, that system collects the log from standard error. If you set `OTEL_LOGS_EXPORTER` to `otlp`, the server also sends its log lines, which can identify people, to your OpenTelemetry collector.
 
 The server records no traces or metrics until you turn them on with the standard OpenTelemetry environment variables. It sends them only where those variables point. A Prometheus endpoint can also expose metrics. See [Where the server listens](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#where-the-server-listens).
 
@@ -79,16 +86,32 @@ The server records no traces or metrics until you turn them on with the standard
 
 Your log pipeline, your collector, and your tracing backend determine how long the log, traces, and metrics are kept. The server keeps no log files and stores no traces or metrics.
 
-The server stores everything else, such as agents, sessions, and session history, in your database. If you set up no database, which is the default, the server holds that data in memory, and a restart erases it. If you configure a secret manager, the server keeps the secret of each new [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults) there instead of in the database. Secrets that it stored earlier stay in the database. The server also keeps a record of each model reply, by default for 45 days, even after you delete the session. An administrator can use it to find the session and the people behind a reply. The record holds no conversation content. It holds IDs and, with single sign-on, people’s identifiers, which can be email addresses. Setting `store.model_request_retention_days` to `0` stops the records, and it permanently deletes them from your database, usually within 2 hours of the last restart. Backups keep their copies. Without the records, the server can’t find the session behind a reply. An earlier release fails to start with the setting, so [upgrade every server](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade) to the latest release first. Then, set it and [restart your servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
+The server stores everything else, such as agents, sessions, and session history, in your database. If you set up no database, which is the default, the server holds that data in memory, and a restart erases it. If you configure a secret manager, the server keeps the secret of each new [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults) there instead of in the database. Secrets that it stored earlier stay in the database.
+
+If you turn on the [Files API](https://platform.claude.com/docs/en/managed-agents/self-hosted/files), the server keeps each file’s contents in your file store, which is a bucket or a directory. The database holds the file’s name, size, and owner.
+
+The server also keeps a record of each model reply, by default for 45 days, even after you delete the session. An administrator can use it to find the session and the people behind a reply. The record holds no conversation content. It holds IDs and, with single sign-on, people’s identifiers, which can be email addresses.
+
+Setting `store.model_request_retention_days` to `0` stops the records, and it permanently deletes them from your database, usually within 2 hours of the last restart. Backups keep their copies. Without the records, the server can’t find the session behind a reply. An earlier release fails to start with the setting, so [upgrade every server](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade) to the latest release first. Then, set it and [restart your servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
 
 Sessions and their history stay in your database until you delete them. The server doesn’t delete a session because of its age, archived or not. Deleting a session through the API removes the session and its history from your database, though the server keeps the session’s ID. The server can refuse the delete while a session is running. The delete doesn’t reach copies elsewhere, such as database backups, exported logs and traces, or what the agent wrote to a [memory store](https://platform.claude.com/docs/en/managed-agents/memory). On Kubernetes, the session’s `/workspace` volume can stay after the delete, as [Free a session’s volume](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) describes.
 
-What the server sends to the model, and what the model returns, fall under your organization’s agreement with the provider that serves the model. The agreement’s data retention terms apply. When the Claude API serves the model, the data retention agreement and settings that your organization has with Anthropic apply. If your organization has a [zero data retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) arrangement, it covers these model calls in the same way as other Messages API calls.
+### Terms for model calls
 
-The API and data retention page lists Claude Managed Agents as [not covered by ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#what-zdr-does-not-cover). That is because when Anthropic runs the service, it stores session transcripts until you delete them. Who stores the transcripts depends on who runs the service:
+For what the server sends to the model and what the model returns, the terms and retention settings depend on your inference provider:
 
-* **Anthropic runs it:** Anthropic stores them. With [self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes), you host only the sandboxes, and Anthropic runs the rest.
-* **You run it, with self-hosted Managed Agents:** You store them yourself.
+* **The Claude API:** The data retention agreement and settings that your organization has with Anthropic apply. If your organization has a [legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) arrangement, it covers these Claude API calls in the same way as other calls to the [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). For Anthropic’s standard retention, see the [commercial data retention policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).
+* **[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) or Amazon Bedrock:** Your organization’s agreement with that cloud provider applies, including the agreement’s data retention terms.
+* **Microsoft Foundry:** Under both of Foundry’s [hosting options](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options), Anthropic’s [data use terms](https://www.anthropic.com/legal) apply to these calls, and Microsoft’s terms also apply to your use of Foundry. For the documents, retention settings, Legacy ZDR, and contacts, see [Data handling on Claude in Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling).
+* **A [model gateway](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#model-gateway):** The terms depend on the provider that your gateway sends the calls to. See that provider’s item in this list. For a provider that isn’t listed, see [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), which says who the data processor is on each platform.
+
+Some models have their own data retention requirement, which applies wherever they’re offered. For those models and what the requirement means for Legacy ZDR, see the [Model-specific data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) section of Anthropic’s data retention guide.
+
+### Who stores session transcripts
+
+With self-hosted Managed Agents, you store each session’s transcript (its history) yourself. Model calls carry the conversation to your inference provider. For what’s retained from those calls, and when Legacy ZDR covers them, see the [Terms for model calls](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#terms-for-model-calls) section.
+
+When Anthropic runs Claude Managed Agents, it stores transcripts until you delete them. This includes [self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes), where you host only the sandboxes and Anthropic runs the rest. Legacy ZDR doesn’t cover these transcripts (see [What Legacy ZDR does not cover](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#what-zdr-does-not-cover)).
 
 ### Grants and access tokens
 

@@ -22,11 +22,11 @@ One of the most frequent causes of API key leaks is accidental exposure in publi
 
 We recommend regularly reviewing the **Logs** page (platform.claude.com/logs) and the **Usage** page (platform.claude.com/usage) for your API keys in the Console.
 
-- **For custom rate limit API orgs**: Set spend limits on the **Billing** page (platform.claude.com/settings/billing) and workspace rate limits on the **Rate limits** page (platform.claude.com/usage/limits).
+- **For custom rate limit API orgs**: Set spend limits on the **Billing** page (platform.claude.com/spending/billing) and workspace rate limits on the **Rate limits** page (platform.claude.com/usage/limits).
 
   - These limits act as a safeguard against unexpected usage due to leaked keys or errant scripts.
 
-- **For standard rate limit API orgs**: Turn on and configure auto-reload on the **Billing** page (platform.claude.com/settings/billing).
+- **For standard rate limit API orgs**: Turn on and configure auto-reload on the **Billing** page (platform.claude.com/spending/billing).
 
   - This feature allows you to set a threshold at which your account will automatically charge the card on file to replenish usage credits.
 

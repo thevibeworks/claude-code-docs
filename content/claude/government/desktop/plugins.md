@@ -18,7 +18,7 @@ agent:
 
 A plugin is a package that adds capabilities to Claude in a single step, such as skills, slash commands, sub-agents, and hooks. Plugins work in Cowork and in Code. Skills from your organization's plugins also work in Chat, on Claude Desktop 1.44121.4 or later. [What a Chat conversation can reach](https://claude.com/docs/third-party/claude-desktop/chat.md#what-a-chat-conversation-can-reach) says what else a plugin adds there.
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/-7xJHroslSgwdzHm/images/government/videos/user-04-connectors-plugins-and-skills-v4.mp4?fit=max&auto=format&n=-7xJHroslSgwdzHm&q=85&s=ec2f0661a45bd7ccc524992a472196fd" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/y-RztQuqQ-X4FY_L/images/government/videos/user-04-connectors-plugins-and-skills-v5.mp4?fit=max&auto=format&n=y-RztQuqQ-X4FY_L&q=85&s=4c9ee90297e8097f7fa1a038623221ca" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
 Video: Connectors, plugins, and skills from your agency (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 

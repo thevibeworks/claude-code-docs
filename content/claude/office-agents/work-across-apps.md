@@ -121,7 +121,7 @@ can access this capability.
 
 **1. Open organization settings**
 
-Go to Organization settings, Office agents.
+Go to Organization settings, Products, Office Agents.
 
 **2. Toggle the setting**
 

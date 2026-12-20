@@ -39,6 +39,8 @@ featureMetadata:
 
 You can provide files to your agent by uploading them through the Files API and mounting them in the session’s sandbox.
 
+On Amazon Bedrock, sessions get files without the Files API, as [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) explains.
+
 ## Uploading files
 
 First, upload a file using the [Files API](https://platform.claude.com/docs/en/build-with-claude/files):
@@ -108,6 +110,12 @@ First, upload a file using the [Files API](https://platform.claude.com/docs/en/b
   ```ruby Ruby
   file = client.files.upload(file: Pathname(csv_path))
   puts "File ID: #{file.id}"
+  ```
+
+  ```rust Rust
+  let upload = Upload::from_path("data.csv").await?;
+  let file = client.files().upload(upload).await?;
+  println!("File ID: {}", file.id);
   ```
 </CodeGroup>
 
@@ -253,6 +261,15 @@ Mount uploaded files into the sandbox by adding them to the `resources` (csharp,
     ]
   )
   ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(BetaManagedAgentsFileResourceParams::new(&file.id).mount_path("/data.csv"))
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 With the preceding `mount_path` (java, php: `mountPath`; csharp, go: `MountPath`), the agent reads the file at `/mnt/session/uploads/data.csv` (see [File paths](https://platform.claude.com/docs/en/managed-agents/files#file-paths)).
@@ -380,6 +397,16 @@ Mount multiple files by adding entries to the `resources` (csharp, go: `Resource
     {type: "file", file_id: "file_ghi789", mount_path: "/src/main.py"}
   ]
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::BetaManagedAgentsFileResourceParams;
+
+  let resources = [
+      BetaManagedAgentsFileResourceParams::new("file_abc123").mount_path("/data.csv"),
+      BetaManagedAgentsFileResourceParams::new("file_def456").mount_path("/config.json"),
+      BetaManagedAgentsFileResourceParams::new("file_ghi789").mount_path("/src/main.py"),
+  ];
+  ```
 </CodeGroup>
 
 A maximum of 500 files is supported for each session.
@@ -478,9 +505,18 @@ You can add or remove files from a session after creation using the session reso
   )
   puts resource.id # "sesrsc_01ABC..."
   ```
+
+  ```rust Rust
+  let params = ResourceAddParams::builder()
+      .session_id(&session.id)
+      .body(ResourceAddBody::file(&file.id))
+      .build();
+  let resource = client.beta().sessions().resources().add(params).await?;
+  println!("{}", resource.id); // "sesrsc_01ABC..."
+  ```
 </CodeGroup>
 
-List all resources on a session with `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`). To remove a file, call `DELETE /v1/sessions/{session_id}/resources/{resource_id}` (python, typescript, ruby: `client.beta.sessions.resources.delete()`; go, csharp: `client.Beta.Sessions.Resources.Delete()`; java: `client.beta().sessions().resources().delete()`; php: `$client->beta->sessions->resources->delete()`; cli: `ant beta:sessions:resources delete`) with the resource ID:
+List all resources on a session with `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java, rust: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`). To remove a file, call `DELETE /v1/sessions/{session_id}/resources/{resource_id}` (python, typescript, ruby: `client.beta.sessions.resources.delete()`; go, csharp: `client.Beta.Sessions.Resources.Delete()`; java, rust: `client.beta().sessions().resources().delete()`; php: `$client->beta->sessions->resources->delete()`; cli: `ant beta:sessions:resources delete`) with the resource ID:
 
 <CodeGroup>
   ```bash cURL
@@ -588,13 +624,27 @@ List all resources on a session with `GET /v1/sessions/{session_id}/resources` (
 
   client.beta.sessions.resources.delete(resource.id, session_id: session.id)
   ```
+
+  ```rust Rust
+  let resources = client.beta().sessions().resources();
+  let listed = resources.list(&session.id).await?;
+  for entry in listed.data {
+      println!("{} {}", entry.id().unwrap_or_default(), entry.kind());
+  }
+
+  let params = ResourceDeleteParams::builder()
+      .session_id(&session.id)
+      .resource_id(&resource.id)
+      .build();
+  resources.delete(params).await?;
+  ```
 </CodeGroup>
 
 ## Listing and downloading session files
 
 Use the [Files API](https://platform.claude.com/docs/en/build-with-claude/files) to list files scoped to a session and download them. Files the agent writes to `/mnt/session/outputs/` appear in the list shortly after the agent finishes writing them, sometimes a few seconds after the session goes idle. If an output file you expect is missing, list again after a short delay; once it appears in the list, its upload is complete.
 
-Filtering by `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go: `ScopeID`) requires the `managed-agents-2026-04-01` beta header, so the list examples call `GET /v1/files` (python, typescript, ruby: `client.beta.files.list()`; go, csharp: `client.Beta.Files.List()`; java: `client.beta().files().list()`; php: `$client->beta->files->list()`; cli: `ant beta:files list`) and pass that header explicitly.
+Filtering by `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go: `ScopeID`) requires the `managed-agents-2026-04-01` beta header, so the list examples call `GET /v1/files` (python, typescript, ruby: `client.beta.files.list()`; go, csharp: `client.Beta.Files.List()`; java, rust: `client.beta().files().list()`; php: `$client->beta->files->list()`; cli: `ant beta:files list`) and pass that header explicitly.
 
 <CodeGroup>
   ```bash cURL
@@ -730,6 +780,23 @@ Filtering by `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go: `ScopeID`)
   # Download a file
   content = client.files.download(files.data[0].id)
   File.binwrite("output.txt", content.read)
+  ```
+
+  ```rust Rust
+  // List files associated with a session
+  let params = FileListParams::new()
+      .scope_id("sesn_abc123")
+      .add_beta(AnthropicBeta::ManagedAgents2026_04_01);
+  let files = client.beta().files().list(params).await?;
+  for file in &files.data {
+      println!("{} {}", file.id, file.filename);
+  }
+
+  // Download a file
+  if let Some(file) = files.data.first() {
+      let content = client.files().download(&file.id).await?;
+      content.save_to("output.txt").await?;
+  }
   ```
 </CodeGroup>
 

@@ -103,11 +103,7 @@ Here are the key tasks associated with the example insurance interaction:
 
    * Provide information about electric vehicle coverage
      <Note>
-       This will require that Claude have the necessary information in its context, and might imply that a 
-
-       [RAG integration](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide)
-
-        is necessary.
+       This will require that Claude have the necessary information in its context, and might imply that a [RAG integration](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) is necessary.
      </Note>
    * Answer questions related to unique electric vehicle insurance needs
    * Answer follow-up questions about the quote or insurance details
@@ -185,9 +181,9 @@ Here are criteria and benchmarks that can be used to evaluate the business impac
 
 ### Choose the right Claude model
 
-The choice of model depends on the trade-offs among cost, accuracy, and response time.
+The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.5. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
 
-For customer support chat, Claude Opus 5.5 is well suited to balance intelligence, latency, and cost, including the most complex support scenarios that require deep reasoning across long, multistep conversations. However, for instances where you have a conversation flow with multiple prompts including RAG, tool use, or long-context prompts, Claude Haiku 5.5 might be more suitable to optimize for latency. [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) is its main control for speed: `low` is the fastest level, suited to chat and short tool tasks.
+For faster replies, lower the [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level. If retrieval-augmented generation (RAG), tool use, or long prompts still make replies too slow, try Claude Haiku 5.5. That model is fastest at `low` effort, which suits chat and short tool tasks.
 
 ### Build a strong prompt
 
@@ -203,15 +199,7 @@ insurance. You can also help customers get quotes for their insurance needs."""
 ```
 
 <Tip>
-  Although you might be tempted to put all your information inside a system prompt as a way to separate instructions from the user conversation, Claude actually works best with the bulk of its prompt content written inside the first 
-
-  `User`
-
-   turn (with the only exception being role prompting). Read more at 
-
-  [Giving Claude a role with a system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role)
-
-  .
+  Although you might be tempted to put all your information inside a system prompt as a way to separate instructions from the user conversation, Claude actually works best with the bulk of its prompt content written inside the first `User` turn (with the only exception being role prompting). Read more at [Giving Claude a role with a system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
 </Tip>
 
 It’s best to break down complex prompts into subsections and write one part at a time. For each task, you might find greater success by following a step-by-step process to define the parts of the prompt Claude would need to do the task well. For this car insurance customer support example, you’ll be writing piecemeal all the parts for a prompt starting with the “Greeting and general guidance” task. This also makes debugging your prompt easier as you can more quickly adjust individual parts of the overall prompt.
@@ -1070,6 +1058,74 @@ The class should have two main methods: one that calls the API to generate a mes
       format("Quote generated: $%.2f per month", premium)
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{
+          Message, MessageCreateParams, MessageParam, Model, StopReason, Tool, ToolResultBlockParam,
+          ToolUseBlock,
+      },
+  };
+
+  // ChatBot wraps the Anthropic client and the conversation history. The
+  // IDENTITY, MODEL, tools, and get_quote items it uses mirror the config.py
+  // definitions earlier in this guide (shown in Python).
+  struct ChatBot {
+      client: Client,
+      messages: Vec<MessageParam>,
+  }
+
+  impl ChatBot {
+      fn new() -> anyhow::Result<Self> {
+          Ok(Self {
+              client: Client::from_env()?,
+              messages: Vec::new(),
+          })
+      }
+
+      async fn generate_message(&self, max_tokens: i64) -> anyhow::Result<Message> {
+          let params = MessageCreateParams::builder()
+              .model(MODEL)
+              .max_tokens(max_tokens)
+              .messages(self.messages.clone())
+              .system(IDENTITY)
+              .tools(tools())
+              .build();
+          Ok(self.client.messages().create(params).await?)
+      }
+
+      async fn process_user_input(&mut self, user_input: &str) -> anyhow::Result<String> {
+          self.messages.push(MessageParam::user(user_input));
+          let mut response = self.generate_message(2048).await?;
+
+          if response.stop_reason == Some(StopReason::ToolUse) {
+              let results = response
+                  .tool_uses()
+                  .map(Self::handle_tool_use)
+                  .collect::<anyhow::Result<Vec<_>>>()?;
+              self.messages.push(response.into());
+              self.messages.push(MessageParam::user(results));
+              response = self.generate_message(2048).await?;
+          }
+
+          let response_text = response.text();
+          anyhow::ensure!(
+              !response_text.is_empty(),
+              "An error occurred: Unexpected response type"
+          );
+          self.messages.push(MessageParam::assistant(&response_text));
+          Ok(response_text)
+      }
+
+      fn handle_tool_use(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParam> {
+          anyhow::ensure!(call.name == "get_quote", "An unexpected tool was used");
+
+          let premium = get_quote(call.parse_input()?);
+          Ok(call.result(format!("Quote generated: ${premium:.2} per month")))
+      }
+  }
   ```
 </CodeGroup>
 

@@ -141,12 +141,12 @@ A longer accepted lifetime means a leaked Entra token stays exchangeable for lon
 
 ### Acquire and use the token
 
-At runtime your workload fetches its Entra token, exchanges it at `POST /v1/oauth/token`, and uses the returned bearer token to call Claude. The SDK handles the exchange and refresh loop when you supply `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`), as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
+At runtime, your workload fetches its Entra token, exchanges it at `POST /v1/oauth/token`, and uses the returned bearer token to call Claude. The SDK handles the exchange and refresh loop when you supply `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`), as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
 
 The samples fetch the managed identity token from the platform’s token endpoint. That endpoint is IMDS on VMs and VM Scale Sets, or the `IDENTITY_ENDPOINT` service on App Service, Functions, and Container Apps. Replace `<APP_ID>` in the `api://<APP_ID>` resource value with the audience app registration’s client ID from [Register the token audience](https://platform.claude.com/docs/en/manage-claude/wif-providers/azure#register-the-token-audience).
 
 <Tip>
-  If your workload already uses the Azure Identity client library, get the Entra token from it (`DefaultAzureCredential` with the scope `api://<APP_ID>/.default`) instead of calling the token endpoints directly. Supply it to `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`) the way the examples do. The library selects the correct endpoint on every Azure platform, including AKS with Entra Workload Identity.
+  If your workload already uses the Azure Identity client library, get the Entra token from it (`DefaultAzureCredential` with the scope `api://<APP_ID>/.default`) instead of calling the token endpoints directly. Supply it to `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`) the way the examples do. The library selects the correct endpoint on every Azure platform, including AKS with Entra Workload Identity.
 </Tip>
 
 <CodeGroup>
@@ -612,6 +612,68 @@ The samples fetch the managed identity token from the platform’s token endpoin
   )
   puts message.content.find { it.type == :text }.text
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json,query
+  use std::{env, time::Duration};
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  // The audience app registration's identifier URI (see Register the token audience).
+  const AUDIENCE: &str = "api://<APP_ID>";
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      access_token: String,
+  }
+
+  /// Fetches a managed identity token from the platform's token endpoint.
+  async fn fetch_entra_token() -> anyhow::Result<String> {
+      let http = reqwest::Client::new();
+      // With multiple user-assigned identities, add client_id=<IDENTITY_CLIENT_ID>
+      // to the query to select one.
+      let request = if let Ok(endpoint) = env::var("IDENTITY_ENDPOINT") {
+          // App Service, Functions, Container Apps
+          http.get(endpoint)
+              .header("X-IDENTITY-HEADER", env::var("IDENTITY_HEADER")?)
+              .query(&[("api-version", "2019-08-01"), ("resource", AUDIENCE)])
+      } else {
+          // VM or VM Scale Set: Azure Instance Metadata Service (IMDS)
+          http.get("http://169.254.169.254/metadata/identity/oauth2/token")
+              .header("Metadata", "true")
+              .query(&[("api-version", "2018-02-01"), ("resource", AUDIENCE)])
+      };
+      let response = request.timeout(Duration::from_secs(5)).send().await?;
+      let token: TokenResponse = response.error_for_status()?.json().await?;
+      Ok(token.access_token)
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(fetch_entra_token))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from Azure");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ### Verify the setup
@@ -791,12 +853,12 @@ A longer accepted lifetime means a leaked Entra token stays exchangeable for lon
 
 ### Acquire and use the token
 
-At runtime the pod performs the two-hop exchange. It sends the Kubernetes-projected token (the file at `AZURE_FEDERATED_TOKEN_FILE`) to Entra’s token endpoint as a federated `client_credentials` assertion. It then exchanges the resulting Entra access token at `POST /v1/oauth/token`. The SDK handles the second exchange and the refresh loop when you supply `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`), as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
+At runtime, the pod performs the two-hop exchange. It sends the Kubernetes-projected token (the file at `AZURE_FEDERATED_TOKEN_FILE`) to Entra’s token endpoint as a federated `client_credentials` assertion. It then exchanges the resulting Entra access token at `POST /v1/oauth/token`. The SDK handles the second exchange and the refresh loop when you supply `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`), as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
 
 Two different client IDs appear in the samples. `<APP_ID>` is the audience app registration’s client ID from [Register the token audience](https://platform.claude.com/docs/en/manage-claude/wif-providers/azure#register-the-token-audience). The scope `api://<APP_ID>/.default` asks Entra for a token addressed to that audience. `AZURE_CLIENT_ID`, which the webhook injects, is the managed identity’s client ID and identifies the caller. Do not substitute one for the other.
 
 <Tip>
-  If your workload already uses the Azure Identity client library, get the Entra token from it (`DefaultAzureCredential` with the scope `api://<APP_ID>/.default`) instead of performing the two-hop exchange yourself. Supply it to `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`) the way the examples do. The library reads the same `AZURE_FEDERATED_TOKEN_FILE`, `AZURE_CLIENT_ID`, and `AZURE_TENANT_ID` environment variables and handles the Entra exchange.
+  If your workload already uses the Azure Identity client library, get the Entra token from it (`DefaultAzureCredential` with the scope `api://<APP_ID>/.default`) instead of performing the two-hop exchange yourself. Supply it to `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`) the way the examples do. The library reads the same `AZURE_FEDERATED_TOKEN_FILE`, `AZURE_CLIENT_ID`, and `AZURE_TENANT_ID` environment variables and handles the Entra exchange.
 </Tip>
 
 <CodeGroup>
@@ -1240,6 +1302,67 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
     messages: [{role: "user", content: "Hello from Azure"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  // cargo add reqwest --features form,json
+  use std::{env, time::Duration};
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+  use tokio::fs;
+
+  const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      access_token: String,
+  }
+
+  async fn fetch_entra_token_via_federation() -> anyhow::Result<String> {
+      let federated_token = fs::read_to_string(env::var("AZURE_FEDERATED_TOKEN_FILE")?).await?;
+      let tenant_id = env::var("AZURE_TENANT_ID")?;
+      let url = format!("https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token");
+      let response = reqwest::Client::new()
+          .post(url)
+          .form(&[
+              ("client_id", env::var("AZURE_CLIENT_ID")?.as_str()),
+              ("grant_type", "client_credentials"),
+              ("scope", "api://<APP_ID>/.default"),
+              ("client_assertion_type", JWT_BEARER),
+              ("client_assertion", &federated_token),
+          ])
+          .timeout(Duration::from_secs(5))
+          .send()
+          .await?;
+      let token: TokenResponse = response.error_for_status()?.json().await?;
+      Ok(token.access_token)
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(fetch_entra_token_via_federation))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from Azure");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

@@ -2,7 +2,7 @@
 
 **[Claude Design](https://claude.com/product/design)** lets you create designs, interactive prototypes, one-pagers, and other visual work by chatting with Claude. It's one of the templates you can start an artifact from, so you can use it in any chat, in Claude Code, and from the **Artifacts** tab, with on-canvas editing and your design system included. This guide walks you through creating your first design, iterating on it, and getting the most out of it. Learn more about **[what artifacts are and how to use them](https://support.claude.com/en/articles/9487310)**.
 
-Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. The standalone version at claude.ai/design closes on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default. The standalone version of Claude Design closed on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 This guide assumes your organization’s design system has already been set up, so everything you create will automatically use your brand’s colors, typography, and component patterns. If you’re a design lead who needs to set up or modify the design system itself, see **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
 
@@ -12,13 +12,11 @@ This guide assumes your organization’s design system has already been set up, 
 
 - **In a conversation:** Ask Claude for a design, like "Make a one-pager from this proposal" or "Mock up the onboarding flow we just discussed." Claude builds it beside your conversation, and you refine it there. You can also select **Output** > **Design** in the message box.
 
-- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template. If you have the new look, open "Library" and click "New" instead.
+- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
-- **In Claude Code:** Ask Claude to turn your idea into a design, or use /design to create, edit, and sync designs, on desktop or in the terminal.
+- **In Claude Code:** Ask Claude to turn your idea into a design, or use `/design` to create a design, on desktop or in the terminal.
 
 - **In the Claude app for iOS and Android:** Ask for a design in any conversation and check back later for the result, then view it full screen in the **Artifacts** tab. You can also edit a design. To change sharing settings, use Claude on web or desktop.
-
-- **At claude.ai/design:** The standalone version keeps working until it closes on December 14, 2026. Your existing projects stay there until then. You can move them to Claude on any plan, including the Free plan. Move your design systems to Claude before it closes. On paid plans, you can move design systems you own. When an Owner or Primary Owner moves everything for your organization, its design systems move too. With the HIPAA-ready configuration, that's the only way to move them. The Free plan doesn't include design systems in Claude, but you can download any design system you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ---
 
@@ -44,9 +42,9 @@ The typical flow is:
 
 ### Move between Claude Design and Claude Code
 
-You can move between working in Claude Design and Claude Code while keeping your work synced. Use /design-sync to pull in your design system, so everything you build in Claude Design starts from your existing components. When a design is ready to become software, you can hand it off to Claude Code, which continues from your existing work instead of starting over from a screenshot.
+You can move between working in Claude Design and Claude Code while keeping your work synced. Use `/design-sync` to pull in your design system, so everything you build in Claude Design starts from your existing components. When a design is ready to become software, you can hand it off to Claude Code, which continues from your existing work instead of starting over from a screenshot.
 
-From Claude Code, use /design to import a design into your codebase, export your code as a live prototype, or let Claude build the whole thing from start to finish.
+From Claude Code, use `/design` to create a new design. To build a design in your codebase, open the menu under the design's name and choose "Hand off to Claude Code."
 
 ---
 
@@ -58,11 +56,11 @@ When you create a project, it automatically inherits your organization’s desig
 
 Bring in one or several design systems from a GitHub repo, design files, raw uploads, or your local codebase using the /design-sync command in Claude Code. Claude builds with your real design system components, checks its own output against your design system, and makes corrections before you see them.
 
-On Enterprise plans, admins can reserve publishing, setting the default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+On Team and Enterprise plans, only an Owner or Primary Owner can share a design system with everyone in your organization or set the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
-### Bring over a design system from claude.ai/design
+### Move a design system from the standalone version
 
-On paid plans, design systems you made in the standalone version at claude.ai/design can move over. Claude can then use them in any chat, including in Claude Code. Move them before the standalone version closes on December 14, 2026. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+On paid plans, you can move design systems you made in the standalone version from the **Artifacts** page in Claude. Claude can then use them in any chat, including in Claude Code. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ### Add context to your project
 
@@ -233,12 +231,6 @@ Use the “Export” button in the upper right corner when viewing your project 
 
 - Send to the tools you already use: Adobe Experience Manager, Adobe for Creativity, Adobe Journey Optimizer, Base44, Canva, Gamma, HubSpot, Hyperframes, Lovable, Miro, Netlify, Replit, v0, Vercel, and Wix
 
-- Handoff to Claude Code
-
-  - Send to local coding agent
-
-  - Send to Claude Code Web
-
 Designs start private to you. To share one, click "Share" and choose who can open it and what they can do. People you share a design with can view, comment on, or edit it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ---
@@ -278,8 +270,6 @@ A few things to be aware of:
 - **Comment persistence:** Inline comments occasionally don't appear on the page, but you can still see them by opening the comments view.
 
 - **Large codebases:** Consider linking very large repositories from Claude Code to avoid lag or browser issues. To sync a design system, use /design-sync from Claude Code.
-
-- **Chat errors:** If you hit a "chat upstream error," try starting a new chat tab within the same project.
 
 - **Mobile:** It's not possible to change sharing settings on the Claude app for iOS and Android, so you'll need to use Claude on web or desktop for this.
 

@@ -37,11 +37,13 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
-Claude Managed Agents replaces your hand-written agent loop with managed infrastructure. This page covers what changes when you migrate from a custom loop built on the [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) or from the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview).
+Claude Managed Agents replaces your hand-written agent loop with managed infrastructure. This page covers what changes when you migrate from a custom loop built on the [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) or from the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview). It also covers [moving an agent to a new model](https://platform.claude.com/docs/en/managed-agents/migration#migrating-between-model-versions).
+
+On Amazon Bedrock, parts of this page don’t apply as written, so read [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) first.
 
 ## From a Messages API agent loop
 
-If you built an agent by calling `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`; curl: `POST /v1/messages`) in a loop, running tool calls yourself, and appending results to the conversation history, Claude Managed Agents replaces most of that loop code.
+If you built an agent by calling `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`; curl: `POST /v1/messages`) in a loop, running tool calls yourself, and appending results to the conversation history, Claude Managed Agents replaces most of that loop code.
 
 ### What you stop managing
 
@@ -271,6 +273,28 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
       }
     end
   end
+  ```
+
+  ```rust Rust
+  let mut params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([MessageParam::user(task)])
+      .tools(tools)
+      .build();
+  loop {
+      let response = client.messages().create(&params).await?;
+      if response.stop_reason != Some(StopReason::ToolUse) {
+          break;
+      }
+      let results: Vec<_> = response
+          .tool_uses()
+          .map(|call| call.result(execute_tool(&call.name, &call.input)))
+          .collect();
+      params = params
+          .add_message(response)
+          .add_message(MessageParam::user(results));
+  }
   ```
 </CodeGroup>
 
@@ -528,6 +552,34 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
     break if it.type == :"session.status_idle"
   end
   ```
+
+  ```rust Rust
+  let params = AgentCreateParams::builder()
+      .name("Task Runner")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([BetaManagedAgentsEventParams::user_message(task)])
+      .build();
+  events.send(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Event::SessionStatusIdle(_) = event {
+          break;
+      }
+  }
+  ```
 </CodeGroup>
 
 ### What you control
@@ -545,8 +597,8 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
 | Agent SDK | Managed Agents |
 | ----- | ----- |
-| `ClaudeAgentOptions(...)` (typescript: `options`) constructed for each run | `client.beta.agents.create(...)` (csharp: `client.Beta.Agents.Create(...)`; go: `client.Beta.Agents.New(...)`; java: `client.beta().agents().create(...)`; php: `$client->beta->agents->create(...)`; cli: `ant beta:agents create`; curl: `POST /v1/agents`) once. The server persists and versions the agent. See [Define your agent](https://platform.claude.com/docs/en/managed-agents/agent-setup). |
-| `async with ClaudeSDKClient(...)` or `query(...)` | `client.beta.sessions.create(...)` (csharp: `client.Beta.Sessions.Create(...)`; go: `client.Beta.Sessions.New(...)`; java: `client.beta().sessions().create(...)`; php: `$client->beta->sessions->create(...)`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) then send and receive [events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming). |
+| `ClaudeAgentOptions(...)` (typescript: `options`) constructed for each run | `client.beta.agents.create(...)` (csharp: `client.Beta.Agents.Create(...)`; go: `client.Beta.Agents.New(...)`; java, rust: `client.beta().agents().create(...)`; php: `$client->beta->agents->create(...)`; cli: `ant beta:agents create`; curl: `POST /v1/agents`) once. The server persists and versions the agent. See [Define your agent](https://platform.claude.com/docs/en/managed-agents/agent-setup). |
+| `async with ClaudeSDKClient(...)` or `query(...)` | `client.beta.sessions.create(...)` (csharp: `client.Beta.Sessions.Create(...)`; go: `client.Beta.Sessions.New(...)`; java, rust: `client.beta().sessions().create(...)`; php: `$client->beta->sessions->create(...)`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) then send and receive [events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming). |
 | Functions defined with `@tool` (typescript: `tool()`), dispatched automatically by the SDK | Declare as `{"type": "custom", ...}` on the agent; your client handles `agent.custom_tool_use` events and replies with `user.custom_tool_result`. See [Tools](https://platform.claude.com/docs/en/managed-agents/tools). |
 | Built-in tools run in your process against your filesystem | `{"type": "agent_toolset_20260401"}` runs the same tools inside the session sandbox against `/workspace`. |
 | `cwd`, `add_dirs` (typescript: `additionalDirectories`) point at local paths | Upload or mount [files](https://platform.claude.com/docs/en/managed-agents/files) as session resources. |
@@ -1246,6 +1298,109 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
     end
   end
   ```
+
+  ```rust Rust
+  // cargo add serde --features derive
+  use anthropic::{
+      Client,
+      types::beta::{
+          agents::{
+              AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+              BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+          },
+          environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+          sessions::{
+              BetaManagedAgentsAgentParams, SessionCreateParams,
+              events::{
+                  BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+                  BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+                  BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+              },
+          },
+      },
+  };
+  use serde_json::json;
+
+  #[derive(serde::Deserialize)]
+  struct GetWeather {
+      city: String,
+  }
+
+  fn get_weather(city: &str) -> String {
+      format!("{city}: 18°C, clear")
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": { "city": { "type": "string" } },
+          "required": ["city"],
+      }))?;
+      let tool = BetaManagedAgentsCustomToolParams::builder()
+          .name("get_weather")
+          .description("Get the current weather for a city.")
+          .input_schema(schema)
+          .build();
+      let params = AgentCreateParams::builder()
+          .name("weather-agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .system("You are a concise weather assistant.")
+          .add_tool(tool)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+
+      let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+      let params = EnvironmentCreateParams::new("weather-env")
+          .config(BetaCloudConfigParams::new().networking(networking));
+      let environment = client.beta().environments().create(params).await?;
+
+      let params = SessionCreateParams::builder()
+          .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
+          .environment_id(&environment.id)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session.id).await?;
+      let message = BetaManagedAgentsEventParams::user_message("What's the weather in Tokyo?");
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .events([message])
+          .build();
+      events.send(params).await?;
+
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::AgentMessage(event) => {
+                  for block in event.content {
+                      if let Block::Text(block) = block {
+                          print!("{}", block.text);
+                      }
+                  }
+                  println!();
+              }
+              Event::AgentCustomToolUse(call) => {
+                  let GetWeather { city } = serde_json::from_value(call.input)?;
+                  let output = get_weather(&city);
+                  let result = BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+                  let params = EventSendParams::builder()
+                      .session_id(&session.id)
+                      .events([result])
+                      .build();
+                  events.send(params).await?;
+              }
+              Event::SessionStatusIdle(idle) if let StopReason::EndTurn(_) = idle.stop_reason => {
+                  break;
+              }
+              _ => {}
+          }
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 You create the agent and environment once and reuse them across sessions. The tool function still runs in your process. The difference is that you read the `agent.custom_tool_use` event and send the result explicitly instead of the Agent SDK dispatching it for you.
@@ -1265,25 +1420,72 @@ The tradeoff for Anthropic running the agent loop is that a few things the SDK h
 
 1. [Create an environment](https://platform.claude.com/docs/en/managed-agents/environments) with the networking and runtimes your agent needs.
 2. Port your system prompt and tool selection to an [agent definition](https://platform.claude.com/docs/en/managed-agents/agent-setup).
-3. Replace your loop: [create a session](https://platform.claude.com/docs/en/managed-agents/sessions) with `client.beta.sessions.create()` (go: `client.Beta.Sessions.New()`; csharp: `client.Beta.Sessions.Create()`; java: `client.beta().sessions().create()`; php: `$client->beta->sessions->create()`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) and [stream its events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming) with `client.beta.sessions.events.stream()` (ruby: `client.beta.sessions.events.stream_events()`; go: `client.Beta.Sessions.Events.StreamEvents()`; csharp: `client.Beta.Sessions.Events.StreamStreaming()`; java: `client.beta().sessions().events().streamStreaming()`; php: `$client->beta->sessions->events->streamStream()`; cli: `ant beta:sessions:events stream`; curl: `GET /v1/sessions/{session_id}/events/stream`).
+3. Replace your loop: [create a session](https://platform.claude.com/docs/en/managed-agents/sessions) with `client.beta.sessions.create()` (go: `client.Beta.Sessions.New()`; csharp: `client.Beta.Sessions.Create()`; java, rust: `client.beta().sessions().create()`; php: `$client->beta->sessions->create()`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) and [stream its events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming) with `client.beta.sessions.events.stream()` (ruby: `client.beta.sessions.events.stream_events()`; go: `client.Beta.Sessions.Events.StreamEvents()`; csharp: `client.Beta.Sessions.Events.StreamStreaming()`; java: `client.beta().sessions().events().streamStreaming()`; php: `$client->beta->sessions->events->streamStream()`; cli: `ant beta:sessions:events stream`; curl: `GET /v1/sessions/{session_id}/events/stream`; rust: `client.beta().sessions().events().stream()`).
 4. For any local files the agent reads, upload them through the [Files API](https://platform.claude.com/docs/en/managed-agents/files) and mount them as `resources` (csharp, go: `Resources`).
 5. For any custom tool handlers, run them in your event loop as responses to `agent.custom_tool_use` events.
 6. Run a test session before you point production traffic at the migrated flow.
 
 ## Migrating between model versions
 
-When a new Claude model is released, migrating a Claude Managed Agents integration is typically a one-field change: update `model` (csharp, go: `Model`) on your [agent definition](https://platform.claude.com/docs/en/managed-agents/agent-setup), and the change takes effect on the next session you create.
+When a new Claude model is released, update `model` (csharp, go: `Model`) on your [agent definition](https://platform.claude.com/docs/en/managed-agents/agent-setup). The change takes effect on the next session you create, except in the [cases that keep the old model](https://platform.claude.com/docs/en/managed-agents/migration#what-keeps-the-old-model).
+
+### Prepare for the new model
+
+Complete these steps before you update the agent:
+
+1. **Check your access.** Make sure that your workspace can use the new model, has high enough rate limits for it, and meets any [data retention requirement](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Without the required retention, the update can succeed, but sessions report a `session.error` event when they call the model.
+2. **Review your prompts.** Use the [new model’s prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-specific-guidance) to draft changes to your agent’s system prompt, its skills, and the messages that you send.
+3. **Handle refusals.** On a `session.status_idle` event, treat the turn as refused if `stop_details` (java, php: `stopDetails`; csharp, go: `StopDetails`) or `stop_reason` (java, php: `stopReason`; csharp, go: `StopReason`) has the type `refusal`. A refusal that gives no details can look like an ordinary end of turn.
+4. **Check your progress updates.** On [some models](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates), such as Claude Opus 5.5, longer text that the agent writes between tool calls might not reach your client. You get an `agent.thinking` event, which has no text, instead of an `agent.message` event. If you show these updates to users, prompt the agent to keep each one to a short sentence.
+5. **Test on a copy of the agent.** Give the copy the new model, your draft prompts, and the settings and advisor that you choose in the next two sections. Run your typical tasks on both agents, and compare the results, cost, and latency.
+
+Claude Managed Agents manages `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), `thinking` (csharp, go: `Thinking`), and the conversation history, so you don’t change those for a new model. For background on how the new model behaves differently, see its [migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
+
+### Keep the model’s other settings
+
+Besides the model’s ID, the `model` (csharp, go: `Model`) field can hold settings, such as an inference geo pin. An update to a new model replaces the whole `model` (csharp, go: `Model`) value, so it resets each setting that it leaves out:
+
+| Setting | What it does | If you leave it out |
+| ----- | ----- | ----- |
+| `effort` (csharp, go: `Effort`) | Sets the model’s effort level. | A default level for the new model applies if that model takes an effort level. That level might differ from the model’s Messages API default. |
+| `speed` (csharp, go: `Speed`) | `"fast"` runs the model in [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode), at premium prices. | It’s `"standard"`. |
+| `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) | Pins [where inference runs](https://platform.claude.com/docs/en/managed-agents/agent-setup#pin-the-inference-geo). | The agent loses its pin. If it [lists other agents](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#list-the-subagents) that have the same pin, the API returns a 400 error instead, so send the pin in the update. |
+
+[Retrieve the agent](https://platform.claude.com/docs/en/api/beta/agents/retrieve) to see its current settings, and send the ones that you want to keep. Choose the effort level again, starting from the [new model’s recommended level](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels). If the new model doesn’t support a setting, the API returns a 400 error and leaves the agent as it is.
+
+### If your agent has an advisor
+
+An [agent’s advisor](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#give-the-session-an-advisor) is a second model that the agent consults. The two models must form a [valid pair](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#model-compatibility) after the update, or the API returns a 400 error.
+
+If the current advisor doesn’t pair with the new model, change the advisor’s model in the same update. What you send depends on the type of the retrieved agent’s `multiagent` (csharp, go: `Multiagent`) block:
+
+* **`multiagent_20261001` type:** Send only the block’s `type` and its `advisor` (csharp, go: `Advisor`) setting. The agent keeps the block’s other settings.
+* **[`coordinator` type](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#move-from-the-coordinator-type):** Send the whole block as retrieved, with the advisor’s new model. Each setting that you leave out takes its default.
+
+With some advisor models, the agent reads the full advice but your client sees only a placeholder (see [Result variants](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#result-variants)). The new model might pair only with such an advisor. If your code reads the advice, check [how consultations work](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#how-consultations-work) before you change either model.
+
+### Send the update
+
+Send `model` (csharp, go: `Model`) as an object that holds the new model’s ID and each setting that you chose. Include any prompt or advisor changes in the same update.
+
+If you manage the agent with [`ant apply`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply#edit-and-reapply), put the object in the agent’s file. If you update the agent any other way, your next `ant apply` refuses to run. With the [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform), put the object in the agent’s resource, or your next `terraform apply` changes the model back.
+
+The following samples update the agent that you retrieved, with an effort level and an inference geo pin. Change or remove those settings to match your choices. To keep fast mode on a model that supports it, also set `speed` (csharp, go: `Speed`) to `"fast"`.
 
 <CodeGroup defaultLanguage="CLI">
   ```bash cURL
-  curl -sS --fail-with-body "https://api.anthropic.com/v1/agents/$AGENT_ID?beta=true" \
+  curl -sS --fail-with-body "https://api.anthropic.com/v1/agents/$AGENT_ID" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: managed-agents-2026-04-01" \
     -H "content-type: application/json" \
     -d '{
       "version": '"$AGENT_VERSION"',
-      "model": "claude-opus-5-5"
+      "model": {
+        "id": "claude-opus-5-5",
+        "effort": "medium",
+        "inference_geo": "us"
+      }
     }'
   ```
 
@@ -1296,7 +1498,10 @@ When a new Claude model is released, migrating a Claude Managed Agents integrati
       ```markdown
       ---
       name: Task Runner
-      model: claude-opus-5-5
+      model:
+        id: claude-opus-5-5
+        effort: medium
+        inference_geo: us
       tools:
         - type: agent_toolset_20260401
       ---
@@ -1304,88 +1509,144 @@ When a new Claude model is released, migrating a Claude Managed Agents integrati
       You are a task automation agent. Complete the task you are given end to end.
       ```
     </File>
+
+    Make this change in the file that you created the agent from. Applying a new file creates a second agent.
   </CodeGroupItem>
 
   ```python Python
-  client.beta.agents.update(
+  updated_agent = client.beta.agents.update(
       agent.id,
       version=agent.version,
-      model="claude-opus-5-5",
+      model={
+          "id": "claude-opus-5-5",
+          "effort": "medium",
+          "inference_geo": "us",
+      },
   )
+
+  print(updated_agent.model)
   ```
 
   ```typescript TypeScript
-  await client.beta.agents.update(agent.id, {
+  const updatedAgent = await client.beta.agents.update(agent.id, {
     version: agent.version,
-    model: "claude-opus-5-5"
+    model: {
+      id: "claude-opus-5-5",
+      effort: "medium",
+      inference_geo: "us"
+    }
   });
+
+  console.log(updatedAgent.model);
   ```
 
   ```csharp C#
-  await client.Beta.Agents.Update(agent.ID, new()
+  var updatedAgent = await client.Beta.Agents.Update(agent.ID, new()
   {
       Version = agent.Version,
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = new BetaManagedAgentsModelConfigParams
+      {
+          ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+          Effort = BetaManagedAgentsEffortLevel.Medium,
+          InferenceGeo = "us",
+      },
   });
+
+  Console.WriteLine(updatedAgent.Model);
   ```
 
   ```go Go
-  _, err = client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
+  updatedAgent, err := client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
   	Version: anthropic.Int(agent.Version),
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
   		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		Effort: anthropic.BetaManagedAgentsModelConfigParamsEffortUnion{
+  			OfBetaManagedAgentsEffortMedium: &anthropic.BetaManagedAgentsEffortMediumParam{},
+  		},
+  		InferenceGeo: anthropic.String("us"),
   	},
   })
   if err != nil {
   	panic(err)
   }
+
+  fmt.Println(updatedAgent.Model.RawJSON())
   ```
 
   ```java Java
-  client.beta().agents().update(
+  var updatedAgent = client.beta().agents().update(
       agent.id(),
       AgentUpdateParams.builder()
           .version(agent.version())
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(
+              BetaManagedAgentsModelConfigParams.builder()
+                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+                  .effort(
+                      BetaManagedAgentsModelConfigParams.Effort.BetaManagedAgentsEffortLevel.MEDIUM
+                  )
+                  .inferenceGeo("us")
+                  .build()
+          )
           .build()
   );
+
+  IO.println(updatedAgent.model());
   ```
 
   ```php PHP
-  $client->beta->agents->update(
+  $updatedAgent = $client->beta->agents->update(
       $agent->id,
       version: $agent->version,
-      model: 'claude-opus-5-5',
+      model: BetaManagedAgentsModelConfigParams::with(
+          id: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+          effort: 'medium',
+          inferenceGeo: 'us',
+      ),
   );
+
+  echo json_encode($updatedAgent->model), PHP_EOL;
   ```
 
   ```ruby Ruby
-  client.beta.agents.update(
+  updated_agent = client.beta.agents.update(
     agent.id,
     version: agent.version,
-    model: "claude-opus-5-5"
+    model: {
+      id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      effort: "medium",
+      inference_geo: "us"
+    }
   )
+
+  puts updated_agent.model
+  ```
+
+  ```rust Rust
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .effort(BetaManagedAgentsEffortLevel::Medium)
+      .inference_geo("us");
+  let params = AgentUpdateParams::new(&agent.id)
+      .version(agent.version)
+      .model(model);
+  let updated_agent = client.beta().agents().update(params).await?;
+
+  println!("{:#?}", updated_agent.model);
   ```
 
   ```hcl Terraform
-  resource "anthropic_beta_agent" "task_runner" {
-    name  = "Task Runner"
-    model = { id = "claude-opus-5-5" } # change this, then terraform apply
-    tools = [
-      { agent_toolset_20260401 = {} },
-    ]
-    system = "You are a task automation agent. Complete the task you are given end to end."
+  model = {
+    id            = "claude-opus-5-5"
+    effort        = { medium = {} }
+    inference_geo = "us"
   }
   ```
 </CodeGroup>
 
-Most model-level behavior changes documented in the [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide) do not require action on your side:
+### What keeps the old model
 
-* **Request parameter changes** (`max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) defaults, `thinking` (csharp, go: `Thinking`) configuration) need no action: the Claude Managed Agents runtime handles them. The agent definition does not expose these fields.
-* **Assistant message prefilling** does not exist in the event-based session model, so moving to a model that rejects prefill needs no change from you.
-* **Tool argument JSON escaping** needs no action: the runtime parses the arguments before you receive `agent.custom_tool_use` events. You see structured data, not raw strings.
+Version pins, scheduled deployments, and agents that list this agent keep the old agent version. Move each one to the new version, as [When a model is retired](https://platform.claude.com/docs/en/managed-agents/migration#when-a-model-is-retired) describes. Repeat this for each agent that you update along the way, because it gets a new version too.
 
-The behavior descriptions in those guides (what the model does differently) still apply. The migration steps (how to change your request code) do not.
+If your code [overrides the model](https://platform.claude.com/docs/en/managed-agents/sessions#override-agent-configuration-for-a-session) when it creates a session, set the new model and its settings there too.
 
 ### When a model is retired
 

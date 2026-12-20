@@ -4,9 +4,7 @@ url: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedr
 description: Use Claude models on Amazon Bedrock's bedrock-runtime endpoint, through the InvokeModel and Converse APIs.
 ---
 
-<Note>
-  This page covers Amazon Bedrock’s `bedrock-runtime` endpoint: the `InvokeModel` and `Converse` APIs, with AWS event-stream encoding. For models available on the `bedrock-mantle` endpoint, see [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), which uses the Messages API at `/anthropic/v1/messages` with SSE streaming. For an Anthropic-operated alternative with AWS Marketplace billing and typically same-day feature access, see [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws). Existing Bedrock users can follow the [migration guide](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#migrating-from-amazon-bedrock).
-</Note>
+This page covers Amazon Bedrock’s `bedrock-runtime` endpoint: the `InvokeModel` and `Converse` APIs, with AWS event-stream encoding. For models available on the `bedrock-mantle` endpoint, see [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), which uses the Messages API at `/anthropic/v1/messages` with SSE streaming. For an Anthropic-operated alternative with AWS Marketplace billing and typically same-day feature access, see [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws). Existing Bedrock users can follow the [migration guide](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#migrating-from-amazon-bedrock).
 
 <Warning>
   The latest version of the SDK sends API version `2026-10-21` by default, including through Amazon Bedrock. The models numbered 4.6 or lower in the model table on this page don’t support `2026-10-21` on Bedrock, and requests to them that send it can return a 400 error. If you call them through the SDK, keep the SDK on the version you use today, and pin that version where you install it so a later install doesn’t upgrade it. If you call `InvokeModel` through an AWS SDK such as Boto3, you set `anthropic_version` in the request body yourself. The Anthropic SDK’s new default doesn’t apply to those requests.
@@ -130,6 +128,15 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
     The example in [List available models](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#list-available-models) also needs AWS’s Bedrock client. Add `gem "aws-sdk-bedrock"` to your `Gemfile`.
   </Tab>
 
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features bedrock
+    cargo add tokio --features macros,rt-multi-thread
+    ```
+
+    The Rust SDK has no version from before API version `2026-10-21`. To call models numbered 4.6 or lower, set the client’s `anthropic-version` header to `bedrock-2023-05-31`.
+  </Tab>
+
   <Tab title="Boto3 (Python)">
     ```bash
     pip install "boto3>=1.28.59"
@@ -146,6 +153,8 @@ Go to the [AWS Console > Bedrock > Model Access](https://console.aws.amazon.com/
 ### API model IDs
 
 To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, global.anthropic.claude-opus-5-5 calls Claude Opus 5.5. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
+
+In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
 
 The following table gives each model’s base ID and the prefixes it takes:
 
@@ -170,17 +179,15 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Haiku 4.5 | `anthropic.claude-haiku-4-5-20251001-v1:0` | Yes | Yes | Yes | Yes | Yes |
 
-The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
-
 In most AWS regions, a request that passes the base model ID with no prefix fails with an HTTP 400 error such as this one:
 
 ```text wrap
 Invocation of model ID anthropic.claude-opus-5 with on-demand throughput isn’t supported. Retry your request with the ID or ARN of an inference profile that contains this model.
 ```
 
-In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
+AWS adds prefixes over a model’s life, so the table can differ from AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html). The cards list inference profile IDs and the regions where each one works. A card can also show regions where the base model ID works on its own.
 
-AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) list inference profile IDs and the regions where each one works. A card can also show regions where the base model ID works on its own. AWS adds prefixes over a model’s life, so a card and the table can differ.
+The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) defines the lifecycle terms (Deprecated, Retired). On partner-operated platforms, the partner sets lifecycle dates, which can differ from the Claude API schedule. For the current retirement date of any model on Amazon Bedrock, see [Amazon Bedrock’s model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
 
@@ -543,6 +550,37 @@ The following examples show how to generate text from Claude on Bedrock:
     ```
   </Tab>
 
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        // Uses the default AWS credential providers, such as ~/.aws/credentials or the
+        // AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables.
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
+
+        let model = "global.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        println!("{}", message.text());
+        Ok(())
+    }
+    ```
+  </Tab>
+
   <Tab title="Boto3 (Python)">
     ```python
     import boto3
@@ -557,7 +595,9 @@ The following examples show how to generate text from Claude on Bedrock:
         }
     )
 
-    response = bedrock.invoke_model(body=body, modelId="global.anthropic.claude-opus-5-5")
+    response = bedrock.invoke_model(
+        body=body, modelId="global.anthropic.claude-opus-5-5"
+    )
 
     response_body = json.loads(response.get("body").read())
     print(response_body.get("content"))
@@ -565,15 +605,15 @@ The following examples show how to generate text from Claude on Bedrock:
   </Tab>
 </Tabs>
 
-See the [client SDKs](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) for more details, and the [official Bedrock documentation](https://docs.aws.amazon.com/bedrock/).
+For details, see [SDKs, CLI, and libraries](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) and the [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/).
 
 ### Bearer token authentication
 
 You can authenticate with Bedrock using bearer tokens instead of AWS credentials. This is useful in corporate environments where teams need access to Bedrock without managing AWS credentials, IAM roles, or account-level permissions.
 
-The simplest approach is to set the `AWS_BEARER_TOKEN_BEDROCK` environment variable, which the SDK detects automatically when resolving credentials from the environment.
+Set the `AWS_BEARER_TOKEN_BEDROCK` environment variable to your token. The SDK reads the variable when it resolves credentials from the environment.
 
-To provide a token programmatically:
+You can also pass the token to an SDK client. These examples send a request with a bearer token:
 
 <Tabs>
   <Tab title="cURL">
@@ -755,6 +795,36 @@ To provide a token programmatically:
     puts message.content.first.text
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
+
+        let model = "us.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello!");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(1024)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        println!("{}", message.text());
+        Ok(())
+    }
+    ```
+  </Tab>
 </Tabs>
 
 ## Activity logging
@@ -769,7 +839,7 @@ Anthropic recommends that you log your activity on at least a 30-day rolling bas
 
 ## Feature support
 
-For the full feature list with Amazon Bedrock availability, see [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview).
+To check a feature that isn’t listed here, find it in [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) and read the Availability section on its page. That section calls this endpoint Amazon Bedrock (`bedrock-runtime`).
 
 ### Supported feature highlights
 
@@ -780,7 +850,7 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 * [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), including the [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool), [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), and [Text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool)
 * [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 * [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-* [User profiles for end-customer attribution](https://platform.claude.com/docs/en/manage-claude/user-profiles), with `InvokeModel` on [some models](https://platform.claude.com/docs/en/manage-claude/user-profiles#attribute-requests-on-amazon-bedrock-and-google-cloud) when the profile ID is in the request body
+* [User profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles), on [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models) (send the ID in the [request body](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), not in a header)
 
 ### Features not supported
 
@@ -804,11 +874,18 @@ To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset
 
 ### Mid-conversation system messages on Bedrock
 
-[Mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) are available through the InvokeModel API on select models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability). This feature is not available on Claude Sonnet 5. Use the top-level `system` field instead.
-
-A `role: "system"` message can also set `output_config.effort` to [change effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Opus 5.5. This is in beta: add `mid-conversation-output-config-2026-07-01` to the `anthropic_beta` array in the request body. Without that beta, or on Claude Fable 5, Claude Opus 5, or Claude Opus 4.8, the request returns a 400 error: `messages.N.output_config: Extra inputs are not permitted`. In the error, `N` is the index of the `system` message in `messages`.
+[Mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) are available through the InvokeModel API on select models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability). This feature is not available on Claude Sonnet 5. If your model doesn’t support it, [migrate to a supported model](https://platform.claude.com/docs/en/about-claude/models/migration-guide) or use the top-level `system` field instead.
 
 **For Converse API users:** the Converse API accepts system instructions through its top-level [`system` parameter](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html). To add system instructions mid-conversation, use the InvokeModel API.
+
+#### Per-message effort
+
+In an InvokeModel request, a `role: "system"` message can set `output_config.effort` to [change effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/effort-per-message). Per-message effort is in beta, and the request needs both of the following:
+
+* The `mid-conversation-output-config-2026-07-01` beta in the body’s `anthropic_beta` array
+* A model listed for Amazon Bedrock (`bedrock-runtime`) in [Availability of per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability)
+
+If either is missing, the request can return the 400 error `messages.N.output_config: Extra inputs are not permitted`. `N` is the index of the `system` message in `messages`.
 
 ### Context window
 
@@ -996,11 +1073,39 @@ To use global endpoints, add the `global.` prefix to the base model ID:
     )
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
+
+        let model = "global.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        Ok(())
+    }
+    ```
+  </Tab>
 </Tabs>
 
 **Using regional endpoints (CRIS):**
 
-To use regional endpoints, replace the `global.` prefix with a regional prefix such as `us.`. Send the request to an AWS region that the prefix covers, such as `us-west-2` for `us.` or `ap-southeast-2` for `au.`:
+To use regional endpoints, replace the `global.` prefix with a [regional prefix that your model takes](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), such as `us.`. Send the request to an AWS region that the prefix covers, such as `us-west-2` for `us.` or `ap-southeast-2` for `au.`:
 
 <Tabs>
   <Tab title="cURL">
@@ -1153,6 +1258,35 @@ To use regional endpoints, replace the `global.` prefix with a regional prefix s
       max_tokens: 256,
       messages: [{role: "user", content: "Hello, world"}]
     )
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
+
+        // Using US regional endpoint (CRIS)
+        let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        Ok(())
+    }
     ```
   </Tab>
 </Tabs>

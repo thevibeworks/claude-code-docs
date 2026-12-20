@@ -42,9 +42,15 @@ Project must have no attached chats - returns 409 if chats exist.
 
   default: claude_project_deleted
 
-- `id: string`
+- `claude_project_id: string`
 
   The ID of the Claude project that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_project_id` instead; `id` always has the same value.
+
+  Use `claude_project_id` instead; it has the same value.
 
 ## Example
 
@@ -60,6 +66,7 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID \
 ```json
 {
   "id": "id",
+  "claude_project_id": "claude_project_id",
   "type": "claude_project_deleted"
 }
 ```

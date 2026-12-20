@@ -7,7 +7,7 @@ featureMetadata:
   betaHeader: context-management-2025-06-27
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Context edits (tool use clearing and thinking clearing) are applied in real time.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Context edits (tool use clearing and thinking clearing) are applied in real time.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -89,11 +89,9 @@ An assistant conversation turn might include multiple content blocks (for exampl
 
 ### Context editing occurs server-side
 
-Context editing is applied server-side before the prompt reaches Claude. Your client application maintains the full, unmodified conversation history. You do not need to sync your client state with the edited version. Continue managing your full conversation history locally as you normally would.
+The API edits the context before the prompt reaches Claude. Your application keeps the full, unmodified conversation history, and you don’t need to sync it with the edited version.
 
-On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), server-side context management never invalidates thinking blocks. Client-side edits to earlier turns can invalidate the thinking blocks in every later assistant turn. See [What must stay the same, and why](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check).
-
-The models with preserved thinking are Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5.
+On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), server-side context management never invalidates thinking blocks. Client-side edits to earlier turns can [invalidate the thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) in every later assistant turn.
 
 ### Context editing and prompt caching
 
@@ -317,6 +315,40 @@ One way to enable tool result clearing is to specify only the strategy type. All
     betas: ["context-management-2025-06-27"]
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMessageParam,
+                  BetaWebSearchTool20250305, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let edit = BetaClearToolUses20250919Edit::new();
+      let question = BetaMessageParam::user("Search for recent developments in AI");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(BetaWebSearchTool20250305::new())
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -721,6 +753,53 @@ You can customize the tool result clearing behavior with additional parameters:
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearToolUses20250919Edit, BetaContextManagementConfig,
+                  BetaInputTokensClearAtLeast, BetaInputTokensTrigger, BetaMessageParam,
+                  BetaToolTextEditor20250728, BetaToolUsesKeep, BetaWebSearchTool20250305,
+                  MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let edit = BetaClearToolUses20250919Edit::new()
+          // Trigger clearing when threshold is exceeded
+          .trigger(BetaInputTokensTrigger::new(30_000))
+          // Number of tool uses to keep after clearing
+          .keep(BetaToolUsesKeep::new(3))
+          // Optional: Clear at least this many tokens
+          .clear_at_least(BetaInputTokensClearAtLeast::new(5000))
+          // Exclude these tools from being cleared
+          .exclude_tools(["web_search"]);
+
+      let question =
+          BetaMessageParam::user("Create a simple command line calculator app using Python");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(BetaToolTextEditor20250728::new().max_characters(10_000))
+          .add_tool(BetaWebSearchTool20250305::new().max_uses(3))
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Thinking block clearing usage
@@ -941,6 +1020,39 @@ Use thinking block clearing to manage context and prompt caching in conversation
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+                  BetaThinkingTurns, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+      let question = BetaMessageParam::user("Hello");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1168,6 +1280,39 @@ Keep thinking blocks from the last 3 assistant turns, counting the turn in progr
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+                  BetaThinkingTurns, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(3));
+      let question = BetaMessageParam::user("Hello");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Keep all thinking blocks (maximizes cache hits):
@@ -1361,6 +1506,39 @@ Keep all thinking blocks (maximizes cache hits):
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearThinking20251015Edit, BetaClearThinking20251015EditKeep,
+                  BetaContextManagementConfig, BetaMessageParam, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let edit = BetaClearThinking20251015Edit::new().keep(BetaClearThinking20251015EditKeep::All);
+      let question = BetaMessageParam::user("Hello");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1754,6 +1932,53 @@ You can use both thinking block clearing and tool result clearing together:
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearThinking20251015Edit, BetaClearToolUses20250919Edit,
+                  BetaContextManagementConfig, BetaInputTokensTrigger, BetaMessageParam,
+                  BetaThinkingTurns, BetaToolUsesKeep, BetaWebSearchTool20250305,
+                  MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let clear_thinking = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+      let clear_tool_uses = BetaClearToolUses20250919Edit::new()
+          .trigger(BetaInputTokensTrigger::new(50_000))
+          .keep(BetaToolUsesKeep::new(5));
+      let context_management = BetaContextManagementConfig::new()
+          .add_edit(clear_thinking)
+          .add_edit(clear_tool_uses);
+
+      let question = BetaMessageParam::user(
+          "Search for the latest developments in quantum error correction and summarize the key \
+           breakthroughs.",
+      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .add_tool(BetaWebSearchTool20250305::new().max_uses(5))
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(context_management)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Configuration options for tool result clearing
@@ -2104,6 +2329,47 @@ The [token counting](https://platform.claude.com/docs/en/build-with-claude/token
   puts "After clearing: #{response.input_tokens}"
   puts "Savings: #{response.context_management.original_input_tokens - response.input_tokens} tokens"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaInputTokensTrigger,
+                  BetaMessageParam, BetaToolUsesKeep, MessageCountTokensParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let edit = BetaClearToolUses20250919Edit::new()
+          .trigger(BetaInputTokensTrigger::new(30_000))
+          .keep(BetaToolUsesKeep::new(5));
+      let params = MessageCountTokensParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .messages([BetaMessageParam::user("Continue our conversation...")])
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit))
+          .build();
+      let response = client.beta().messages().count_tokens(params).await?;
+
+      if let Some(context) = response.context_management {
+          let original_tokens = context.original_input_tokens;
+          println!("Original tokens: {original_tokens}");
+          println!("After clearing: {}", response.input_tokens);
+          let savings = original_tokens - response.input_tokens;
+          println!("Savings: {savings} tokens");
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```json Output
@@ -2119,17 +2385,9 @@ The response shows both the final token count after context management is applie
 
 ## Using with the memory tool
 
-Context editing can be combined with the [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool). When your conversation context approaches the configured clearing threshold, Claude receives an automatic warning to preserve important information. This allows Claude to save tool results or context to its memory files before they’re cleared from the conversation history.
+Combine context editing with the [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) when a long workflow would exceed the context window and Claude still needs details from old tool results. Claude can write those details to memory files, then look them up after the results are cleared. For example, while it edits many files, Claude can keep a summary of the changes it has completed.
 
-This combination allows you to:
-
-* **Preserve important context:** Claude can write essential information from tool results to memory files before those results are cleared.
-* **Maintain long-running workflows:** Claude can continue agentic workflows that would otherwise exceed context limits by offloading information to persistent storage.
-* **Access information on demand:** Claude can look up previously cleared information from memory files when needed, rather than keeping everything in the active context window.
-
-For example, in a file editing workflow where Claude performs many operations, Claude can summarize completed changes to memory files as the context grows. When tool results are cleared, Claude retains access to that information through its memory system and can continue working effectively.
-
-To use both features together, enable them in your API request:
+To use both features, enable them in the same request:
 
 <CodeGroup>
   ```bash cURL
@@ -2335,9 +2593,43 @@ To use both features together, enable them in your API request:
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMemoryTool20250818,
+                  BetaMessageParam, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let edit = BetaClearToolUses20250919Edit::new();
+      let question = BetaMessageParam::user("Hello");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(BetaMemoryTool20250818::new())
+          .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
-For the full memory tool reference including commands and examples, see [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool).
+The memory tool [tells Claude to save its progress](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#prompting-guidance) as it works. As the context nears the clearing threshold, the API also warns Claude to save important information before it’s cleared.
 
 ## Client-side compaction (SDK)
 
@@ -2443,6 +2735,10 @@ Add `compaction_control` to your `tool_runner` call to enable automatic summariz
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
   </Tab>
 </Tabs>
 
@@ -2578,6 +2874,10 @@ The threshold determines when compaction occurs. A lower threshold means more fr
     end
     ```
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
+  </Tab>
 </Tabs>
 
 #### Using a different model for summaries
@@ -2669,6 +2969,10 @@ You can use a faster or cheaper model for generating summaries:
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
   </Tab>
 </Tabs>
 
@@ -2773,6 +3077,10 @@ You can provide a custom prompt for domain-specific needs. Your prompt should in
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support client-side `compaction_control`. Use [server-side compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) instead.
   </Tab>
 </Tabs>
 
@@ -2945,6 +3253,10 @@ Understanding when compaction triggers helps you tune thresholds and verify expe
     end
     ```
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK has no tool runner, so it does not support `compaction_control`. Use [server-side compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) instead.
+  </Tab>
 </Tabs>
 
 ### When to use compaction
@@ -2980,13 +3292,11 @@ Context editing is in beta on every model and eligible for zero data retention.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 
@@ -3002,7 +3312,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Context edits (tool use clearing and thinking clearing) are applied in real time. | — |
 
 Applicable endpoints:

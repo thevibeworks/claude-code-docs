@@ -1154,23 +1154,27 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 Create a cache control breakpoint at this content block.
 
-              - `content: optional String | Array[BetaTextBlockParam]`
+              - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
                 - `String = String`
 
-                - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+                - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-                  - `type: :text`
+                  - `class BetaTextBlockParam`
 
-                  - `text: String`
+                  - `class BetaMCPToolResultImageBlockParam`
 
-                    minLength: 1
+                    An image from an MCP tool's result, sent back from an earlier response.
 
-                  - `cache_control: optional BetaCacheControlEphemeral | nil`
+                    - `type: :image`
 
-                    Create a cache control breakpoint at this content block.
+                    - `source: BetaBase64ImageSource`
 
-                  - `citations: optional Array[BetaTextCitationParam] | nil`
+                      The image's media type and base64 data.
+
+                    - `transformations: optional BetaImageTransformationsParam | nil`
+
+                      Configures the transformations the server applies to this image before the model observes it.
 
               - `is_error: optional bool`
 
@@ -1228,7 +1232,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                   instead be a reference to a tool defined earlier in `messages`, or a
                   `tool_definition` object that carries an inline tool definition in
                   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                   offered to the model from this point in the conversation onward.
 
                   - `type: :tool_addition`
@@ -1272,7 +1276,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                       A tool defined by value: `definition` is a `tools` entry (any kind
                       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                      also requires the `mcp-client-2026-09-15` beta.
+                      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                       - `type: :tool_definition`
 
@@ -3350,7 +3354,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `class BetaRequestToolRemovalBlock`
@@ -3473,7 +3477,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `class BetaRequestToolRemovalBlock`
@@ -4375,49 +4379,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `user_profile_id: optional String` (header parameter)
 
@@ -4566,7 +4532,11 @@ beta_message_batch = anthropic.beta.messages.batches.create(
   requests: [
     {
       custom_id: "my-custom-id-1",
-      params: {max_tokens: 1024, messages: [{content: "Hello, world", role: :user}], model: Anthropic::Model::CLAUDE_OPUS_5_5}
+      params: {
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      }
     }
   ]
 )

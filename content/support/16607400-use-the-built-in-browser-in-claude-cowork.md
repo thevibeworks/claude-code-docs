@@ -24,11 +24,19 @@ Importing is available from Chrome, Edge, Brave, Chromium, and Firefox on macOS 
 
 On Team and Enterprise plans, an owner can turn off cookie import for the organization. When it's off, you won't see any option to import cookies. You can still sign in to sites directly in the built-in browser.
 
-You can also sign in to sites as you go, and Claude remembers your logins across Cowork sessions so you don't have to sign in again.
+You can also sign in to sites as you go. You stay signed in across Cowork sessions, so you don't have to sign in again.
+
+When Claude needs you to sign in, it can show you a secure sign-in form in Claude Desktop, on the computer where the built-in browser is open. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually. Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it.
+
+The form and codes are available on macOS and Windows. They aren't available on Linux, or for some organizations, including those that have enabled HIPAA. The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
+If a page asks for a shared passcode, such as one for an event, Claude can ask you for it or offer one it found. A passcode that Claude finds stays in the chat. Passcodes aren't available in every organization.
+
+If saved logins are available to you, you can also save a login in Claude for Mac so Claude can sign in for you next time. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
 ## What Claude can see
 
-The built-in browser is separate from your own browser. Claude doesn't see your saved logins unless you choose to import them.
+The built-in browser is separate from your own browser. Claude can't use the sites you're signed in to there unless you choose to import your cookies.
 
 **Note:** Anything you sign in to inside the built-in browser is available to Claude in future Cowork sessions on that computer. Be deliberate about which sites you sign in to, especially sites that handle money or personal information.
 
@@ -46,7 +54,15 @@ When you type into a page in the built-in browser, Claude is designed not to see
 
 Detection won't catch everything. Other sensitive information you enter might enter Claude's context.
 
+The secure sign-in form is designed to keep what you enter out of your chat, but Claude may see it if the site displays it. Claude sees any one-time codes it finds in your connected apps, and they stay in your chat. On Team and Enterprise plans, they also stay in any compliance logs.
+
 **Important:** Don't enter information in the browser that you don't want Claude to see.
+
+## When a site has a CAPTCHA
+
+When a site has a CAPTCHA or another check that you're human, Claude can ask you what to do. Select "Let Claude try" to give permission for up to three minutes on that site, "Go to the page" to complete the check yourself, or "Dismiss" to have Claude leave it alone.
+
+"Let Claude try" isn't available in every task or on some sites, and there's a daily limit. On Team and Enterprise plans, it's off unless an owner turns it on. You're responsible for following each site's terms, including any limits on automated access.
 
 ## Built-in browser or Claude in Chrome
 

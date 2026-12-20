@@ -76,7 +76,7 @@ If your organization's plugin library includes a GitLab plugin, add it where Git
 
 ## Self-managed GitLab
 
-Self-managed GitLab instances are supported when reachable from the public internet. In the **Connect GitLab** form, open the **Advanced** tab and add your instance's hostname under **Allowed websites**; `gitlab.com` is preset for GitLab SaaS. An instance on a private network without a public address can't be connected.
+Self-managed GitLab instances are supported when reachable from the public internet. In the **Connect GitLab** form, open the **Advanced** tab and add your instance's hostname under **Allowed websites**; `gitlab.com` is preset for GitLab SaaS. In an Anthropic-hosted environment, an instance on a private network without a public address can't be connected.
 
 ## Verify GitLab access
 

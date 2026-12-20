@@ -34,7 +34,7 @@ featureMetadata:
     Claude API: beta
     Amazon Bedrock:
       availability: beta
-      note: On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn't available. See [Permission policy defaults](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
+      note: On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn't available. See [Permission policy defaults](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults).
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -230,6 +230,32 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   )
   ```
 
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsModel,
+          BetaManagedAgentsPermissionPolicy,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let params = AgentCreateParams::builder()
+          .name("Coding Assistant")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(BetaManagedAgentsAgentToolset20260401Params::new().default_config(defaults))
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
@@ -238,7 +264,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "always_ask"
+            permission_policy = { always_ask = {} }
           }
         }
       },
@@ -251,9 +277,11 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
 
 ### MCP toolset permissions
 
-MCP toolsets default to `always_ask`. If a person must approve the calls of tools an MCP server adds later, set the toolset’s `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) to `always_ask`. To auto-approve tools from a trusted MCP server, set `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) on the `mcp_toolset` entry.
+A policy that you set in `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) on the `mcp_toolset` entry covers the MCP server’s tools, including tools that it adds later.
 
 The `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) must match the `name` (csharp, go: `Name`) of a server in the `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) array.
+
+If a person must approve each call, use `always_ask`, not the [`auto` policy](https://platform.claude.com/docs/en/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto), which can run a call without approval. Use `always_allow` only for an MCP server that you trust.
 
 This example connects a GitHub MCP server and allows its tools to run without confirmation:
 
@@ -484,6 +512,40 @@ This example connects a GitHub MCP server and allows its tools to run without co
   )
   ```
 
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+          BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+          BetaManagedAgentsUrlMcpServerParams,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let server = BetaManagedAgentsUrlMcpServerParams::builder()
+          .name("github")
+          .url("https://mcp.example.com/github")
+          .build();
+      let defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+
+      let params = AgentCreateParams::builder()
+          .name("Dev Assistant")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_mcp_server(server)
+          .add_tool(BetaManagedAgentsAgentToolset20260401Params::new())
+          .add_tool(BetaManagedAgentsMcpToolsetParams::new("github").default_config(defaults))
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "dev_assistant" {
     name  = "Dev Assistant"
@@ -497,7 +559,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
         mcp_toolset = {
           mcp_server_name = "github"
           default_config = {
-            permission_policy = "always_allow"
+            permission_policy = { always_allow = {} }
           }
         }
       },
@@ -697,6 +759,25 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
   ]
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsAgentToolsetDefaultConfigParams,
+      BetaManagedAgentsBashToolConfigParams, BetaManagedAgentsPermissionPolicy,
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+      let bash = BetaManagedAgentsBashToolConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .default_config(defaults)
+          .add_config(bash);
+      Ok(())
+  }
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "bash_review_assistant" {
     name  = "Coding Assistant"
@@ -705,10 +786,10 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "always_allow"
+            permission_policy = { always_allow = {} }
           }
           configs = [
-            { bash = { permission_policy = "always_ask" } },
+            { bash = { permission_policy = { always_ask = {} } } },
           ]
         }
       },
@@ -1046,6 +1127,51 @@ The following example sets `auto` as the default for the agent toolset and for t
   )
   ```
 
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
+          BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+          BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+          BetaManagedAgentsUrlMcpServerParams,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let server = BetaManagedAgentsUrlMcpServerParams::builder()
+          .name("github")
+          .url("https://mcp.example.com/github")
+          .build();
+
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let bash = BetaManagedAgentsBashToolConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .default_config(defaults)
+          .add_config(bash);
+
+      let mcp_defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let mcp_toolset = BetaManagedAgentsMcpToolsetParams::new("github").default_config(mcp_defaults);
+
+      let params = AgentCreateParams::builder()
+          .name("Ops Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_mcp_server(server)
+          .add_tool(toolset)
+          .add_tool(mcp_toolset)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "ops_agent" {
     name  = "Ops Agent"
@@ -1057,10 +1183,10 @@ The following example sets `auto` as the default for the agent toolset and for t
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "auto"
+            permission_policy = { auto = {} }
           }
           configs = [
-            { bash = { permission_policy = "always_ask" } },
+            { bash = { permission_policy = { always_ask = {} } } },
           ]
         }
       },
@@ -1068,7 +1194,7 @@ The following example sets `auto` as the default for the agent toolset and for t
         mcp_toolset = {
           mcp_server_name = "github"
           default_config = {
-            permission_policy = "auto"
+            permission_policy = { auto = {} }
           }
         }
       },
@@ -1131,7 +1257,7 @@ When `evaluation.type` is `"auto"`, its nested `evaluated_permission.type` repea
 
 `evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run) for which calls to a tool that is not enabled have an event.
 
-On [Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults) and [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-behave-differently), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
+On [Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
 
 Write your client to tolerate a `type` (csharp, go: `Type`) in `evaluation` (csharp, go: `Evaluation`) or a `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) it does not recognize.
 
@@ -1416,6 +1542,45 @@ In the following examples, the tool-use event IDs come from the `stop_reason.eve
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::sessions::events::{
+          BetaManagedAgentsUserToolConfirmationEventParams,
+          BetaManagedAgentsUserToolConfirmationResult, EventSendParams,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      // Allow the tool to run
+      let allow = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+          .tool_use_id("sevt_011CZkZbMpR8aS3Wtv5Yq2Ln")
+          .result(BetaManagedAgentsUserToolConfirmationResult::Allow)
+          .build();
+      let params = EventSendParams::builder()
+          .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+          .add_event(allow)
+          .build();
+      client.beta().sessions().events().send(params).await?;
+
+      // Deny another call with an explanation
+      let deny = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+          .tool_use_id("sevt_011CZkZcNqT9bT4Xuw6Zr3Mo")
+          .result(BetaManagedAgentsUserToolConfirmationResult::Deny)
+          .deny_message("Do not create issues in the production project. Use the staging project.")
+          .build();
+      let params = EventSendParams::builder()
+          .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+          .add_event(deny)
+          .build();
+      client.beta().sessions().events().send(params).await?;
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Custom tools
@@ -1691,6 +1856,46 @@ The following example sets `auto` on a tool that adds a note to a support ticket
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+          BetaManagedAgentsPermissionPolicy,
+      },
+  };
+  use serde_json::json;
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": {
+              "ticket_id": { "type": "string", "description": "The ticket ID" },
+              "note": { "type": "string", "description": "The text of the note" },
+          },
+          "required": ["ticket_id", "note"],
+      }))?;
+      let tool = BetaManagedAgentsCustomToolParams::builder()
+          .name("add_ticket_note")
+          .description("Add an internal note to one support ticket and return the note ID.")
+          .input_schema(schema)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto())
+          .build();
+
+      let params = AgentCreateParams::builder()
+          .name("Support Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(tool)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ### Act on the outcome of each call
@@ -1723,16 +1928,21 @@ Permission policies are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
-1. On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn’t available. See [Permission policy defaults](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
+
+1. On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn’t available. See [Permission policy defaults](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults).
 
 ### Required beta headers
 

@@ -20,7 +20,7 @@ The service accounts Claude acts with: the Claude app in Slack, the Claude GitHu
 
 ## Agent Proxy
 
-The network layer that injects credentials into Claude's outbound requests. Agent Proxy adds the credential at the network boundary, outside the sandbox, when a request matches the rules an admin set. See [How agent identity works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
+The network layer that injects credentials into Claude's outbound requests. Agent Proxy adds the credential at the network boundary, outside the sandbox, when a request matches the rules an admin set. Anthropic runs Agent Proxy for Anthropic-hosted environments. It's separate from a [self-hosted Agent Proxy](#self-hosted-agent-proxy), which you run in your own network. See [How agent identity works](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
 
 ## Bundle
 
@@ -82,6 +82,10 @@ The match conditions Agent Proxy checks against each outbound request. Each cred
 ## Scope
 
 One of three levels Claude's settings can target: all of Slack (the **Slack** page, the organization-wide root), one Slack workspace, or one channel (public or private). Scopes inherit downward, so a channel gets its workspace's settings plus any of its own. In Claude Tag admin settings, all of Slack, each workspace, and each channel have their own pages, which you open from the **Channels** tab under **Claude's access**. An Owner or a [Claude Tag admin](#claude-tag-admin) adds [bundles](#bundle), connectors, plugins, and instructions there. See [Attach the bundle to a scope](https://claude.com/docs/claude-tag/admins/attach-to-scope.md).
+
+## Self-hosted Agent Proxy
+
+A proxy you run in your own network to carry the outbound traffic of sessions in a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments). It's separate from [Agent Proxy](#agent-proxy), which Anthropic runs for Anthropic-hosted environments. See [What a self-hosted Agent Proxy sends to Anthropic](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic) and [Self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy).
 
 ## Session
 

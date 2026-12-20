@@ -20,16 +20,16 @@ This lets users create and publish artifacts to a shareable Anthropic-hosted pag
 
 Templates are the starting points users pick when they create an artifact.
 
-| **Template**       | **What users can do with it**                                                                                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Slides             | Start decks they can present, restyle with a design system, and export to PowerPoint                                                                                         |
-| Design             | Lay out screens, flows, and graphics as artboards they can edit by hand                                                                                                      |
-| Design systems     | Capture colors, fonts, and components once so Claude applies them to new decks and designs                                                                                   |
-| Docs               | Start docs their team reads, comments on, and edits in place while Claude keeps them current                                                                                 |
-| Data               | Build dashboards, data stories, narrated short videos, and letters from a data warehouse or connected apps, with each chart showing its query and when it was last refreshed |
-| Motion (beta)      | Make animated explainers, charts, and walkthroughs from their content, and export them as MP4 video. Team and Enterprise plans only                                          |
-| Sheets (beta)      | Build spreadsheets with Claude, with formulas across tabs, and edit the same cells together                                                                                  |
-| Whiteboards (beta) | Think through ideas with Claude on a shared board                                                                                                                            |
+| **Template**   | **What users can do with it**                                                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Slides         | Start decks they can present, restyle with a design system, and export to PowerPoint                                                                                         |
+| Design         | Lay out screens, flows, and graphics as artboards they can edit by hand                                                                                                      |
+| Design systems | Capture colors, fonts, and components once so Claude applies them to new decks and designs                                                                                   |
+| Docs           | Start docs their team reads, comments on, and edits in place while Claude keeps them current                                                                                 |
+| Data           | Build dashboards, data stories, narrated short videos, and letters from a data warehouse or connected apps, with each chart showing its query and when it was last refreshed |
+| Motion         | Make animated explainers, charts, and walkthroughs from their content, and export them as MP4 video or GIF. Team and Enterprise plans only                                   |
+| Sheets         | Build spreadsheets with Claude, with formulas across tabs, and edit the same cells together                                                                                  |
+| Whiteboards    | Think through ideas with Claude on a shared board                                                                                                                            |
 
 **To enable a template:**
 
@@ -43,32 +43,74 @@ While the **Design systems** setting is off, no one can pick a design system for
 
 **Defaults:**
 
-- **Docs, Slides, and Design:** On by default on Team plans. On Enterprise plans, they turn on by default on October 15, 2026. Turn any of them off before then if you don't want them on.
+- **Docs, Slides, and Design:** On by default on Team and Enterprise plans.
 
-- **Motion:** On by default on Team plans, and off by default on Enterprise plans.
+- **Motion:** On by default on Team plans. On Enterprise plans, it turns on by default on January 6, 2027, including for users in custom roles with the **Artifacts** capability. If an owner turned it on or off before then, or selected "Keep disabled" in the notice about this change, that setting stays. It isn't on by default for organizations with a HIPAA-ready configuration, organization-wide zero data retention (ZDR), or customer-managed encryption keys (CMEK).
 
-- **Data:** On by default on Team plans. On Enterprise plans, it turns on by default on November 20, 2026. You can turn it on sooner.
+- **Record in Motion:** Has its own setting under **Motion**, and is off wherever Motion is off. On by default on Team plans, and for most Enterprise organizations from January 6, 2027. It can't be limited by custom role. Turning it off doesn't remove existing recordings.
 
-- **Sheets and Whiteboards (beta):** On by default on Team plans, and off on Enterprise plans until an owner turns them on.
+- **Data:** On by default on Team and Enterprise plans.
 
-## Manage Claude Data beta features
+- **Sheets:** On by default on Team plans. On Enterprise plans, it turns on by default on January 6, 2027, unless an owner has already saved a setting. From December 18, owners can select "Keep disabled" to keep it off. On January 6, custom roles with the **Artifacts** capability gain it too, except in organizations that had already turned Sheets on. It stays off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with a HIPAA-ready configuration.
 
-Certified queries and live sharing have their own settings under **Data** in **Templates**. These settings are hidden when **Data** is off. Both are on by default on Team plans and off by default on Enterprise plans.
+- **Whiteboards:** On by default on Team plans. On Enterprise plans, it turns on by default on January 6, 2027, unless an owner has already saved a setting. From December 18, owners can select "Keep disabled" to keep it off. Custom roles set to all generally available capabilities include Whiteboards from December 17, and users can use it once it's on for your organization. On January 6, custom roles with the **Artifacts** capability gain it too. It stays off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with K-12 terms or a hybrid deployment.
+
+### Legal templates
+
+Legal templates are ready-made artifacts for legal work that users can copy and customize. They're part of artifacts and don't have their own setting.
+
+To limit access to legal templates, you can:
+
+- **Turn off Artifacts for your organization:** Users can't open legal templates, including from a direct link. This also stops everyone from using your organization's other artifacts, as described in **[Turn on artifacts for your organization](#h_a0b92f2aa4)**.
+
+- **Leave the Artifacts capability out of a custom role (Enterprise plans):** Users in that role can't copy legal templates. They also can't create, edit, publish, or share any other artifacts.
+
+The settings under **Templates** and the Legal plugin setting don't control access to legal templates.
+
+## Manage certified queries and live sharing
+
+Certified queries and live sharing are in **Organization settings > Artifacts > Data**. Both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK), zero data retention (ZDR), or a hybrid deployment, certified queries stay off until an owner turns them on.
 
 | **Setting**           | **What it controls**                                                                                                                              |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Certified queries** | Whether users can certify queries so Claude reuses them across your organization                                                                  |
 | **Live sharing**      | Whether a dashboard can show results from the connection of the editor who shared it to people in your organization who don’t have that connector |
 
-When you turn on **Certified queries**, pick the marketplace and plugin that store your certified queries. If you clear that choice, existing certifications go away. They come back if you select the same plugin again.
+When you turn on **Certified queries**, pick the marketplace and plugin that store your certified queries. Switching plugins or turning **Certified queries** off hides certifications and doesn't delete anything. Claude still reads the plugin wherever it's installed. Only users who have the plugin see its certified queries.
 
-If you turn off live sharing, people who open a dashboard are asked to connect the data source themselves.
+Queries that a connector marks as verified show as certified in that tool, without anyone in your organization certifying them. Turning off **Certified queries** hides these marks too.
+
+People who can manage libraries can review, search, and decertify your organization's certified queries on the **Data** page. Queries in a plugin synced from a repository are removed in the repository.
+
+Turning off live sharing stops every share from loading new data, and viewers are asked to connect the source themselves. Saved results are deleted in most cases. If you turn live sharing back on, editors usually need to share again.
+
+### Why live sharing gives you more visibility
+
+People already share data with colleagues by pasting numbers into a spreadsheet, exporting a file, or republishing results with a scheduled task. You can't see those copies or end them. Live sharing puts that sharing where you can see it, so we recommend it over republishing with a scheduled task:
+
+- **See it:** Each share is listed with its connector, who shared it, and when. You see the artifact's name if you can open it.
+
+- **End it:** End one share, or turn off live sharing for everyone. New data stops loading, and saved results are deleted in most cases.
+
+- **Limit it:** A share runs the queries the sharer approved. Viewers get results, not a login to the source.
+
+- **Log it:** On Enterprise plans, the Compliance API logs who shared which connector.
+
+Keep these limits in mind:
+
+- Editors can share the connectors they have, including tools that change data. Blocked tools don't run. For tools that need approval, the sharer approves the queries up front instead of each time they run.
+
+- Your data source's logs show the sharer, not the viewer. The Compliance API doesn't record which viewer ran a shared query.
+
+- If the sharer chose "Always allow" in chat, Claude can update their share without asking.
+
+- We recommend read-only roles for connectors that people share.
 
 Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**.
 
-## Standalone Claude Design at claude.ai/design
+## Projects from standalone Claude Design
 
-Standalone Claude Design at **claude.ai/design** closes on December 14, 2026. Until then, it has its own setting in **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**, separate from the **Design** template. Users' existing projects stay at **claude.ai/design** until it closes, and up to 300 of the most recent ones also appear in the **Artifacts** tab (called **Library** for some accounts).
+The standalone version of Claude Design closed on December 14, 2026. From the **Artifacts** tab, users can move or download projects that haven't moved. Keep **Claude Design [standalone]** on in **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**. While it's off, users can't move or download their projects.
 
 A project or design system that moves to Claude becomes an artifact. To let users move their projects and move their design systems, keep **Artifacts** and **Design systems** on for your organization. On Enterprise plans with custom roles, each user's role needs them too. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
@@ -86,7 +128,9 @@ Three separate settings control what users can share outside your organization. 
 
 2. Turn on **External sharing**.
 
-**Important:** Turning **External sharing** off also stops existing public links from working until you turn it back on, except for artifacts you allow individually.
+**Important:** Turning **External sharing** off also stops existing public links from working until you turn it back on, except for artifacts you allow individually. It doesn't close legacy artifacts (made in a chat) that someone published before your organization upgraded to the Team plan. Only the person who published one can unpublish it, from the chat where it was made. A copy made with "Make a copy to publish?" follows **External sharing**.
+
+If **External sharing** shows "Restricted," your organization's configuration doesn't allow it, and it can't be turned on. "Allow external sharing" isn't available for single artifacts either.
 
 ### Allow external sharing for a single artifact
 
@@ -112,7 +156,7 @@ The artifact's owner can then share it with anyone who has the link. **External 
 
 **Important:** Turning **Email invitations outside your organization** off blocks access for people users already invited, until you turn it back on. Accepted invitations aren't deleted, and pending ones still expire 30 days after they were sent. If **Email invitations within your parent organization** is on, people who meet its conditions keep their access. People who don't meet its conditions can't open the artifact again after a few minutes. If they're signed in to another organization under your parent organization, an artifact they already have open can keep loading its files for up to an hour.
 
-People invited to a doc made with Claude Docs can also ask their own Claude to work on it, within the access they were given. What their Claude reads becomes part of a chat in their account, and Claude may save short facts from it to their memory. There’s no separate setting for this: turning **Email invitations outside your organization** off blocks both the people and their Claude from opening the doc, except for people who keep access through **Email invitations within your parent organization**.
+People invited to a doc made with Claude Docs or a sheet made with Claude Sheets can also ask their own Claude to work on it, within the access they were given. What their Claude reads becomes part of a chat in their account, and Claude may save short facts from it to their memory. There’s no separate setting for this: turning **Email invitations outside your organization** off blocks both the people and their Claude from opening the doc or sheet, except for people who keep access through **Email invitations within your parent organization**.
 
 ### Email invitations within your parent organization
 
@@ -206,11 +250,11 @@ Some artifacts can't leave your organization even with these settings on:
 
 Other artifacts, including docs and artifacts that use connected apps or ask Claude questions, can leave your organization when these settings allow it:
 
-- **By link:** When **External sharing** is on, or you've allowed it for that artifact, anyone with the link can open it. Most artifacts shared this way open without a Claude account or sign-in. Docs and sheets open only for people signed in to Claude, who can only view them. Some other artifacts show part or all of their content only after the visitor signs in. A link made with "Share & copy link" on a legacy artifact opens only for people signed in to your organization, even when External sharing is on. Connected apps and Claude features don't work for people who open the link from outside your organization or without signing in.
+- **By link:** When **External sharing** is on, or you've allowed it for that artifact, anyone with the link can open it. Most artifacts shared this way open without a Claude account or sign-in. Most docs created after 4 PM PT on December 14, 2026 do too. Older docs and all sheets open only for people signed in to Claude. Anyone with the link can only view a doc or sheet, and people who aren't signed in won't see comments, charts, diagrams, or some other parts. Some other artifacts show part or all of their content only after the visitor signs in. A link made with "Share & copy link" on a legacy artifact opens only for people signed in to your organization, even when **External sharing** is on. Connected apps and Claude features don't work for people who open the link from outside your organization or without signing in. Some organizations can't share by link outside the organization, including those with HIPAA-ready configurations.
 
 - **By email invitation:** When **Email invitations outside your organization** is on, people you invite sign in to Claude with the invited address. This setting is on by default on Team plans and off by default on Enterprise plans. Some organizations can't invite people outside the organization, including those with HIPAA-ready configurations, CMEK, education or K-12 terms, organization-wide zero data retention (ZDR), or a hybrid deployment. On Enterprise plans, **Email invitations within your parent organization** allows invitations to people in the other organizations under your parent organization while this setting is off. Organizations that can't invite people outside the organization can't use it either.
 
-To keep artifacts inside your organization, leave **External sharing**, **Email invitations outside your organization**, and **Email invitations within your parent organization** off. An artifact you've allowed individually can still be shared by link.
+To keep artifacts inside your organization, leave **External sharing**, **Email invitations outside your organization**, and **Email invitations within your parent organization** off. An artifact you've allowed individually can still be shared by link. Legacy artifacts that someone published before your organization upgraded to the Team plan also stay public.
 
 Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
@@ -317,11 +361,11 @@ The capabilities that cover artifacts are:
 | Design systems             | Creating and editing design systems                                                                                                                                                         |
 | Docs                       | Starting artifacts from the Docs template                                                                                                                                                   |
 | Slides                     | Starting artifacts from the Slides template                                                                                                                                                 |
-| Claude Design [standalone] | Access to standalone Claude Design at claude.ai/design                                                                                                                                      |
+| Claude Design [standalone] | Moving or downloading projects from the standalone version of Claude Design                                                                                                                 |
 | Data                       | Starting artifacts from the Data template                                                                                                                                                   |
 | Motion                     | Starting artifacts from the Motion template                                                                                                                                                 |
-| Sheets (beta)              | Starting spreadsheets with formulas and formatting that they and Claude edit together                                                                                                       |
-| Whiteboards (beta)         | Starting boards where their team and Claude sketch and arrange ideas together                                                                                                               |
+| Sheets                     | Starting spreadsheets with formulas and formatting that they and Claude edit together                                                                                                       |
+| Whiteboards                | Starting boards where their team and Claude sketch and arrange ideas together                                                                                                               |
 
 Users without the **Artifacts** capability can still open artifacts shared with them, comment on them, and change their data, at the sharing level they were given, up to Contributor. Contributor lets someone use an artifact, save what they enter in it, and comment, without editing the artifact itself. A user without the capability who was shared as an Editor gets Contributor access at most. They can't create, edit, publish, or share artifacts. They may find "New artifact" grayed out on the web and in Claude Desktop, with the tooltip "Contact your admin to request access to this feature."
 
@@ -353,28 +397,6 @@ On Enterprise plans, custom roles control who can create design systems. Turn **
 
 Design systems moved from standalone Claude Design can arrive already shared with everyone. If **Organization-wide sharing** is on, most published design systems that weren't private in the standalone version are shared with everyone in your organization. If your organization's default design system is one of them, it also becomes the default in **Artifacts**, unless you've already set one. A design system that moved while the setting was on stays shared after you turn the setting off. It stays shared until someone who manages it stops sharing it.
 
-**In standalone Claude Design**
-
-The **Claude Design Admin** permission applies only to the standalone Claude Design app. It doesn’t let anyone share, set as default, or delete a design system created in artifacts. In standalone Claude Design, Enterprise plans can reserve the following for users in custom roles with the permission set to “Can manage”
-
-- **Publish a design system:** make it available across your organization so anyone can attach it to a project.
-
-- **Set the organization default:** choose the design system new projects use automatically.
-
-- **Delete a design system:** permanently remove it from your organization.
-
-Everyone else can still create, edit, and use any published design system. If a user without the permission tries to publish, set the default, or delete, they'll see a note directing them to contact their administrator.
-
-**To grant the permission:**
-
-1. Navigate to **[Organization settings > Roles](https://claude.ai/admin-settings/roles)** and create or edit a custom role.
-
-2. In the “Admin permissions” tab, find **Claude Design Admin** under **Product admin** and set it to “Can manage.”
-
-3. Assign the role to a group. Users in that group inherit the permission.
-
-4. Set each user's role to “Custom.”
-
 Learn more about **[setting up your design system](https://support.claude.com/en/articles/14604397)**.
 
 ---
@@ -391,11 +413,11 @@ Artifacts, including designs, decks, and docs, count toward each user's existing
 
 - **Compliance API:** Artifacts made in conversations and the **Artifacts** tab are recorded at the artifact level. For docs, events for the doc itself are recorded, but activity inside a doc, like edits and comments, isn't recorded yet. Turning **Email invitations within your parent organization** on or off is recorded as an activity, with the setting's value before and after the change.
 
-- **Claude Data:** You can see every shared Claude Data artifact with its owner and visibility. In **Organization settings > Artifacts**, under **Published artifacts**, filter **Type** to **Data**. The Compliance API records when Claude Data artifacts are created, viewed, edited, or deleted, but doesn't include their content.
+- **Claude Data:** You can see every shared Claude Data artifact with its owner and visibility. In **Organization settings > Artifacts**, under **Published artifacts**, filter **Type** to **Data**. The Compliance API records when Claude Data artifacts are created, viewed, edited, or deleted, but doesn't include their content. It also records when a live share starts, and when an editor or admin ends one. Shares that end because you turn off live sharing aren't recorded one by one.
 
-- **Analytics:** These analytics cover claude.ai/design only, and don't include designs made in conversations or the **Artifacts** tab.
+- **Claude Whiteboards:** The Compliance API lists whiteboards as artifacts and records who edited a board and when, but not every change. It doesn't include what's on a board.
 
-- **Audit logs:** Standalone Claude Design doesn't support audit logs.
+- **Analytics:** Claude Design analytics cover only the standalone version, which closed on December 14, 2026. They don't include designs made in conversations or the **Artifacts** tab.
 
 Learn more about **[viewing usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420)**.
 
@@ -411,6 +433,10 @@ When users create designs and docs, they may upload design assets, brand guideli
 
 - Claude Design doesn't currently support data residency requirements.
 
+- Certified queries and live sharing aren't available to organizations with HIPAA-ready configurations. Live sharing also isn't available to organizations with zero data retention (ZDR) or K-12 terms.
+
+- Shared results are stored in the artifact and follow its retention. A duplicate keeps its own copy.
+
 ### When someone leaves your organization
 
 Removing someone from your organization, including through your identity provider, removes their access to artifacts at the same time.
@@ -419,7 +445,7 @@ When an artifact is shared with a group, access follows current group membership
 
 ### Organizations with special configurations
 
-- **HIPAA-ready configurations:** An Owner can turn on Claude Docs, Slides, Design, Data, and Motion in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)** after accepting the terms. These aren't covered under your Business Associate Agreement (BAA), so keep protected health information (PHI) out of them.
+- **HIPAA-ready configurations:** An Owner or Primary Owner can turn on Claude Docs, Slides, Design, Data, and Motion in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)** after accepting the terms. These aren't covered under your Business Associate Agreement (BAA), so keep protected health information (PHI) out of them. Sheets and Whiteboards aren't available. Artifacts can't be shared outside your organization: **External sharing**, "Allow external sharing" for a single artifact, **Email invitations outside your organization**, and **Email invitations within your parent organization** are locked, and Owners and Primary Owners can't turn them on. Contributors can't upload files to artifacts. Right now, new artifacts can't use connectors, even when **Enable artifact connectors** is on.
 
 - **CMEK:** Artifacts are available. Labels and Claude's picks on Explore aren't available.
 
@@ -431,7 +457,7 @@ When an artifact is shared with a group, access follows current group membership
 
 ## Third-party platform availability
 
-Artifacts are available in Claude on web and desktop, in Claude Code, and at claude.ai/design for standalone Claude Design until it closes. In Claude for iOS and Claude for Android, users can ask for an artifact, view the result, and edit docs, decks, designs, and sheets. Artifacts aren't available through third-party cloud platforms.
+Artifacts are available in Claude on web and desktop, and in Claude Code. In Claude for iOS and Claude for Android, users can ask for an artifact, view the result, and edit docs, decks, designs, and sheets. Artifacts that you share by link aren't available through third-party cloud platforms. Claude Desktop on third-party platforms has live artifacts, and an admin can turn on Design and Slides, which are in beta.
 
 ---
 
@@ -443,7 +469,7 @@ Yes. The organization setting must be on before custom roles can control per-use
 
 ### Can I restrict templates to specific departments?
 
-Yes, on Enterprise plans, with custom roles. Each template has its own capability, and standalone Claude Design has a separate capability from the **Design** template.
+Yes, on Enterprise plans, with custom roles. Each template has its own capability.
 
 ### What's the difference between external sharing and email invitations?
 
@@ -452,8 +478,6 @@ Yes, on Enterprise plans, with custom roles. Each template has its own capabilit
 ### Who can share a design system with everyone, set the default, or delete one?
 
 In Artifacts, an organization Owner or Primary Owner can share a design system with everyone in your organization and set or remove the organization default. Members with the User, Admin, or custom role can't. A design system's owner, normally the person who created it, can delete it, and an organization Owner or Primary Owner can delete one that’s shared with everyone.
-
-The **Claude Design Admin** permission applies only in the standalone Claude Design app. It doesn't let anyone share, set as default, or delete a design system created in Artifacts.
 
 ### Can users export what they make?
 

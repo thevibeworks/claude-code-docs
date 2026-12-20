@@ -198,7 +198,7 @@ The Claude API is available in [many countries and regions](https://platform.cla
   </Card>
 
   <Card title="Client SDKs" icon="code" href="https://platform.claude.com/docs/en/cli-sdks-libraries/overview">
-    Python, TypeScript, C#, Go, Java, PHP, and Ruby
+    Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust (in beta)
   </Card>
 
   <Card title="Rate limits" icon="gauge" href="https://platform.claude.com/docs/en/api/rate-limits">

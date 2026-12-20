@@ -290,6 +290,43 @@ Create an agent with one [custom tool](https://platform.claude.com/docs/en/manag
   )
   puts agent.id
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+      },
+  };
+  use serde_json::json;
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": {
+              "branch": { "type": "string", "description": "Branch name" },
+          },
+          "required": ["branch"],
+      }))?;
+      let deploy = BetaManagedAgentsCustomToolParams::builder()
+          .name("deploy")
+          .description("Deploy a Git branch to staging")
+          .input_schema(schema)
+          .build();
+      let params = AgentCreateParams::builder()
+          .name("Release Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(deploy)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      println!("{}", agent.id);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Keep the agent’s ID, which starts with `agent_`.
@@ -449,6 +486,36 @@ The first part creates the client and defines a stand-in for your deployment cod
     raise ArgumentError, "branch is required" unless input.key?(:branch)
     "Deployed to staging."
   end
+  ```
+
+  ```rust Rust
+  use std::time::Duration;
+
+  use anthropic::{
+      Client,
+      types::beta::sessions::events::{
+          BetaManagedAgentsAgentCustomToolUseEvent,
+          BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+          BetaManagedAgentsStreamSessionEvents as Event,
+          BetaManagedAgentsUserCustomToolResultEventParams, EventSendParams,
+      },
+  };
+  use serde_json::Value;
+
+  const SESSION_ID: &str = "sesn_...";
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+      serve(&client).await
+  }
+
+  async fn run_deploy(input: &Value) -> anyhow::Result<&'static str> {
+      tokio::time::sleep(Duration::from_secs(2)).await;
+      anyhow::ensure!(input.get("branch").is_some(), "branch is required");
+      Ok("Deployed to staging.")
+  }
   ```
 </CodeGroup>
 
@@ -681,6 +748,36 @@ Next, add the code that sends a message and the code that runs the tool. If the 
       }]
     )
   end
+  ```
+
+  ```rust Rust
+  async fn send(client: &Client, event: BetaManagedAgentsEventParams) -> anyhow::Result<()> {
+      let params = EventSendParams::builder()
+          .session_id(SESSION_ID)
+          .events([event])
+          .build();
+      client.beta().sessions().events().send(params).await?;
+      Ok(())
+  }
+
+  async fn send_message(client: &Client, text: &str) -> anyhow::Result<()> {
+      send(client, BetaManagedAgentsEventParams::user_message(text)).await
+  }
+
+  async fn deploy(
+      client: Client,
+      call: BetaManagedAgentsAgentCustomToolUseEvent,
+  ) -> anyhow::Result<()> {
+      let result = BetaManagedAgentsUserCustomToolResultEventParams::new(call.id);
+      // Your own code
+      let result = match run_deploy(&call.input).await {
+          Ok(text) => result.content(text),
+          Err(error) => result
+              .content(format!("Deploy failed: {error}"))
+              .is_error(true),
+      };
+      send(&client, result.into()).await
+  }
   ```
 </CodeGroup>
 
@@ -950,6 +1047,50 @@ The program doesn’t check each call’s [permission outcome](https://platform.
     end
   end
   deploys.each(&:join)
+  ```
+
+  ```rust Rust
+  async fn serve(client: &Client) -> anyhow::Result<()> {
+      // Open the stream first, then send the user message
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(SESSION_ID).await?;
+      send_message(client, "Deploy main to staging.").await?;
+
+      let mut deploys = tokio::task::JoinSet::new();
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::AgentCustomToolUse(call) if call.name == "deploy" => {
+                  // Run the tool in the background
+                  let deploy = deploy(client.clone(), call);
+                  deploys.spawn(async move {
+                      if let Err(error) = deploy.await {
+                          eprintln!("{error}");
+                      }
+                  });
+                  send_message(client, "While that runs, draft the release note.").await?;
+              }
+              Event::AgentMessage(message) => {
+                  for block in message.content {
+                      if let Block::Text(block) = block {
+                          println!("{}", block.text);
+                      }
+                  }
+              }
+              // At requires_action, a call waits on you, so keep reading
+              Event::SessionStatusIdle(idle) => match idle.stop_reason {
+                  StopReason::RequiresAction(_) => {}
+                  reason => {
+                      println!("Session idle: {}", reason.kind());
+                      break;
+                  }
+              },
+              Event::SessionStatusTerminated(_) => break,
+              _ => {}
+          }
+      }
+      deploys.join_all().await;
+      Ok(())
+  }
   ```
 </CodeGroup>
 

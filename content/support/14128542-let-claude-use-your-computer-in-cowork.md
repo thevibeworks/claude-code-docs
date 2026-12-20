@@ -52,7 +52,7 @@ On macOS (version 15 or later), Claude works in background windows, so you can k
 
 Claude asks for your permission before accessing each application. You’ll see a prompt and must approve before Claude can interact with that app. After that, Claude can keep using the app in that session without asking again, until the approval ends (after 2 hours without use, or after 24 hours at most), and you can stop Claude at any time. Some apps are off-limits by default.
 
-To stop Claude, press Stop in the chat, task, or session. When Claude has full control of your screen, you can also press Esc. In Background mode, use Stop. In the terminal, press Esc or Ctrl+C.
+To stop Claude, press Stop in the chat, task, or session. When Claude has full control of your screen, you can also press Esc. In Background mode, use Stop. In the terminal, press Esc or Ctrl+C. To stop a background task in the Code tab, open the Background tasks pane and stop it there.
 
 If the **Enable computer use** toggle is on, Claude can list and search the apps installed on your computer, and sometimes see which ones are open, so that it can ask you for the right app. On some Pro, Max, and Ultra accounts, the toggle is on by default. On those accounts, Claude can do this until you turn the toggle off, even if you never turned it on yourself.
 

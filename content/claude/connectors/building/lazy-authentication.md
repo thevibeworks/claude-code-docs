@@ -67,7 +67,7 @@ The `401` status and the `WWW-Authenticate` header carry the signal, and the bod
 
 In the example server's `POST /mcp` handler, the load-bearing lines are the `PROTECTED_TOOLS` set, the `WWW_AUTHENTICATE` header value with its `resource_metadata` URL, and the gate that sends the `401` and returns before the SDK transport is created. Those lines are highlighted:
 
-```ts src/index.ts {1,22-26,33-41} theme={null}
+```ts src/index.ts {1,22-26,39-47} theme={null}
 const PROTECTED_TOOLS = new Set(["get_my_orders"]); // tools that need the user's account
 
 function callsProtectedTool(body: unknown): boolean {
@@ -96,8 +96,14 @@ const WWW_AUTHENTICATE =
   `scope="orders:read"`;
 
 async function handleMcpPost(req: Request, res: Response): Promise<void> {
+  // The gate reads req.body, so mount express.json() on /mcp before this handler.
+  // Refuse a request that it didn't parse.
+  if (req.body === undefined) {
+    res.sendStatus(415);
+    return;
+  }
   const token = extractBearer(req);
-  const authed = isTokenValid(token);
+  const authed = await isTokenValid(token);
 
   // The gate. initialize, tools/list, and public tool calls fall through.
   if (!authed && callsProtectedTool(req.body)) {
@@ -137,6 +143,8 @@ app.post("/mcp", (req, res) => {
 `initialize`, `tools/list`, and calls to `list_products` never hit the gate, so the connector is fully usable before sign-in. When the user already has a valid token, every request carries it, public or protected, and the gate does nothing.
 
 The example server's `isTokenValid()` is a stub. In your server, replace it with real verification: either check the JWT signature, that `iss` matches your authorization server, that `aud` equals the `resource` value you advertise in your protected resource metadata, and `exp`, or use [RFC 7662](https://datatracker.ietf.org/doc/html/rfc7662) token introspection against your identity provider.
+
+Refuse a token that was issued for another service, and return `false` for every token that fails the check. If `isTokenValid()` throws an error, the example answers `500`, even for public tools, and Claude starts sign-in only on a `401`.
 
 #### Don't wrap the refusal in a 200 tool error
 

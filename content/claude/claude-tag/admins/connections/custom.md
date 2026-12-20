@@ -174,4 +174,4 @@ If Claude reports that it can't use the credential, open the connector from the 
 
 * [Give Claude access](https://claude.com/docs/claude-tag/admins/add-connections.md): the full connector model
 * [Allow a host without a credential](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-a-host-without-a-credential): for public APIs that need no auth
-* [Allow all hosts](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-all-hosts): the egress option that lets Claude reach any public host without a credential
+* [Allow all hosts](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-all-hosts): the egress option that lets Claude reach any public host through Agent Proxy without a credential

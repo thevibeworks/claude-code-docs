@@ -34,7 +34,7 @@ Follow these steps to connect Claude in Chrome in your desktop app:
 
 1. Click your initials in the lower left corner, then select “Settings.”
 
-2. Navigate to "Customize," then "Connectors."
+2. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 3. Find **Claude in Chrome** in the list and click “Configure.”
 
@@ -167,6 +167,14 @@ Claude has built-in knowledge of how to navigate popular platforms including Sla
 ### Sign in with 1Password
 
 When a task requires signing in, Claude can request the login from 1Password instead of stopping at the login page. You approve each request with biometrics, and 1Password fills the credential directly so Claude never sees your password or one-time code. 1Password for Claude is in beta on macOS. Learn more in **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
+
+### Sign in with the secure form
+
+When a task requires signing in, Claude can show you a secure sign-in form in Claude Desktop, on the computer where Chrome is open. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually. Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it.
+
+The form and codes work in chats and Cowork tasks when Claude Desktop is open on macOS or Windows. They aren't available for some organizations, including those that have enabled HIPAA. Learn more about what Claude can see in **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
+
+The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
 
 ### Background workflows
 

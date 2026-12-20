@@ -40,6 +40,7 @@ Click **Remove** next to a name to revoke their tenant admin access. The change 
 * Once single sign-on is connected, you can't remove the last tenant administrator whose address is at a verified domain.
 * You cannot remove yourself from the list. If your own access needs to be removed, ask another tenant administrator to do it.
 * When an administrator leaves, remove them here. A deactivation from your directory doesn't take them off this list.
+* Any [admin API key](https://claude.com/docs/government/org-admin/admin-api-keys.md#rotate-or-revoke-a-key) that a removed administrator created or was given keeps working until you revoke it.
 * If the only person on this list leaves your agency or loses account access, contact Anthropic to have a new tenant administrator appointed.
 
 ## Emails from Anthropic

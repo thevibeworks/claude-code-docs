@@ -53,6 +53,8 @@ On the Servers screen, **Add Servers** can import MCP servers you have already c
 elsewhere instead of retyping them. It parses Claude Desktop, Cursor, Cline, and VS Code client
 configs directly, and it also reads a server's own [MCP Registry](https://modelcontextprotocol.io/registry/about.md) `server.json`.
 
+A `server.json` import shows a launch preview before anything is saved: the exact command the Inspector will run and the value of every environment variable it sets. Variables that change what the command runs, such as `NODE_OPTIONS` or `npm_config_registry`, are flagged as runtime control, and you must confirm them before the server can be added.
+
 Import merges into the active [catalog](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/configuration.md#choosing-servers)
 (the Inspector's writable server list). When an imported server's id is already taken, you
 choose whether to overwrite, skip or rename it. If you'd rather
@@ -143,7 +145,7 @@ docker run --rm -p 127.0.0.1:6274:6274 ghcr.io/modelcontextprotocol/inspector
 
 Read the [session token](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/web.md#the-session-token) from the container logs, or pin it with `-e MCP_INSPECTOR_API_TOKEN=<value>`.
 
-The image defaults to `--web`, bound to `0.0.0.0:6274` with browser auto-open off, and runs as the non-root `node` user (uid `1000`). It sets `DANGEROUSLY_BIND_ALL_INTERFACES=true` because a container must bind the wildcard address to be reachable through `-p`.
+The image defaults to `--web`, bound to `0.0.0.0:6274` with browser auto-open off, and runs as the non-root `node` user (uid `1000`), which cannot modify the installed package. Its entrypoint is [`tini`](https://github.com/krallin/tini), which reaps the processes that `npx`-launched stdio servers leave behind and forwards signals, so `docker run --init` is unnecessary (add `--init` only if you override the entrypoint). It sets `DANGEROUSLY_BIND_ALL_INTERFACES=true` because a container must bind the wildcard address to be reachable through `-p`.
 
 > [!WARNING]
 >
@@ -229,7 +231,7 @@ If the key file is missing, unreadable or empty, or both key variables are set, 
 
 ### Health checks and other modes
 
-The image's `HEALTHCHECK` probes the web UI at the address `HOST` binds. `--cli` and `--tui` have no web server, so the probe detects those modes from the container's arguments and reports healthy while they run. An external orchestrator (a Kubernetes probe, a Compose `healthcheck`) can call `GET /healthz` on the web port, which needs no token and returns only `{"status":"ok"}`.
+The image's `HEALTHCHECK` probes the web UI at the address `HOST` binds, over `https` when `INSPECTOR_TLS_KEY_PATH` and `INSPECTOR_TLS_CERT_PATH` are set. `--cli` and `--tui` have no web server, so the probe detects those modes from the container's arguments and reports healthy while they run. An external orchestrator (a Kubernetes probe, a Compose `healthcheck`) can call `GET /healthz` on the web port, which needs no token and returns only `{"status":"ok"}`.
 
 `<target>` below is an [ad-hoc target](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/configuration.md#ad-hoc-targets): a positional stdio command, or `--server-url <url> --transport http`.
 
@@ -289,7 +291,7 @@ mcpdo disconnect my-server
 
 A connection runs one call at a time, so commands against the same connection from other shells wait their turn.
 
-The daemon that holds the connection starts automatically and exits about a minute after the last connection closes. Read [The mcpdo connection daemon](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/security.md#the-mcpdo-connection-daemon) before using it on a shared machine.
+The daemon that holds the connection starts automatically and exits about a minute after the last connection closes. After you upgrade the Inspector, a daemon still running from the previous release is refused with `daemon_version_mismatch`; run `mcpdo daemon stop` and the next command starts a fresh one. Read [The mcpdo connection daemon](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/security.md#the-mcpdo-connection-daemon) before using it on a shared machine.
 
 ## Development workflow
 

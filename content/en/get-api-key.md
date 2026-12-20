@@ -26,7 +26,7 @@ Your role must allow you to create a key. To check which roles can, see [Who can
   </Step>
 
   <Step title="Create a key">
-    Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, name the key and choose its settings:
+    Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else**. Then, name the key and choose its settings:
 
     * **Expires:** how long the key lasts. You can’t change it later (see [Key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration) on the Developer API keys page).
 

@@ -14,6 +14,198 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v19.39161.4**
+
+2026-12-18
+
+Bundled Claude Code version: 2.1.353.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Changed tasks on your computer on Windows: when you ask Claude to use a folder on a mapped network drive, it now asks you to allow that folder, once per task. Before, you had to choose the folder in a picker yourself.
+* Fixed downloads being lost on macOS when they started while a Save dialog or another dialog was open. They now ask where to save after that dialog closes.
+* Fixed Claude sometimes closing when you add a passkey, and some web pages crashing in the built-in browser, on Windows. The passkey might still not be added.
+* Fixed quick write treating Chrome as a private window when you have more than one profile. It can now ask to read the page, draft text for Google Docs, and clean up dictation. This doesn't apply to third-party deployments.
+
+**Code**
+
+* Added to each session window: its own sidebar for switching sessions, its own split view, and a name and a color that you can choose. To open a session window, choose File > New Window. Third-party deployments don't get these additions in this version.
+* Added a way to reopen a session window that you just closed, with its sessions and layout: in the Code tab, press Cmd+Shift+T (Ctrl+Shift+T on Windows and Linux). Third-party deployments don't get this addition in this version.
+* Changed what SSH hosts need: Claude Code 2.1.353. The SSH helper is the same as in 19.39161.1. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Until you do, sessions on those hosts might not start.
+* Fixed Claude's `find` commands on macOS and Linux deleting files in folders that the command was meant to skip. A command with both `-prune` and `-delete` now stops and deletes nothing.
+* Fixed every command in a session waiting for very slow login files, such as `~/.zprofile`, on macOS and Linux. Now usually only the first commands wait. In sessions with the sandbox on, every command still waits.
+
+**3P**
+
+* Fixed Claude sometimes restarting work that you had stopped in the Code tab, when a background task finished or a message that you had queued was sent. Claude now offers to resume that work instead, unless your message asks for it.
+
+**v19.39161.1**
+
+2026-12-17
+
+Bundled Claude Code version: 2.1.352.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+These notes also cover 19.39161.0, which some computers got first. It had Claude Code 2.1.351.
+
+**General**
+
+* Changed tasks and scheduled runs on your computer that a quit, an update, or a crash cut off: if it was within the last 24 hours, they now continue when Claude starts again or when you open them. To end a task for good, press Stop.
+* Deprecated connections from commands in chats and tasks to servers that support only the original Diffie-Hellman (DH) or a DSA key. They can stop as early as January 4, 2027, and so can `git` over SSH with Azure DevOps and AWS CodeCommit. Use `https://` URLs there.
+* Fixed a message that you sent while Claude was working getting lost if Claude stopped before reading it. It now stays in the conversation, with Retry.
+* Fixed artifacts coming back empty, without what you had typed or drawn in them, after you opened them from the sidebar or looked at another page for a short time.
+* Fixed Change location in Settings overwriting files that have the same name in the new folder. They now go to a "Replaced files" folder there.
+* Fixed more crashes, and lost sign-ins, on Windows when the computer is short of memory for a moment.
+* Fixed new sessions and settings not being saved, and high CPU and memory use, on some Windows computers where Claude's data folder is a link to another folder. This fix doesn't apply to third-party deployments.
+* Fixed conversations on Windows losing messages when antivirus or backup software briefly locks the conversation's file.
+* Fixed some MCP servers losing their tools after a short network loss.
+* Fixed some desktop extensions never starting, and local connectors that run on your own Node.js, such as those started with `npx`, failing to start where a company's network inspects encrypted traffic.
+* Fixed tasks failing to start, and losing their attached files, when you had to approve a security check first.
+* Fixed the app freezing on macOS when a notification arrived while the system was slow to respond.
+
+**Code**
+
+* Added "Find missing sessions" to the page that lists all your Code sessions: it brings back sessions on this computer that disappeared from the list.
+* Added to SSH and WSL sessions: moving a session that has no worktree to another folder, with Change folder… or `/cd`, and answering questions that MCP servers ask you. WSL sessions also get Add folder and `/add-dir`.
+* Changed what SSH hosts need: Claude Code 2.1.352 and the SSH helper version that begins with b1ed95ffed62. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
+* Deprecated older SSH methods: as early as January 4, 2027, Claude may not connect to hosts that offer only `diffie-hellman-*` key exchanges or need a DSA key. Its built-in SSH client, used on some Windows computers, may also drop `ecdh-sha2-nistp256` and `curve25519-sha256`. The app warns you first.
+* Fixed some Code sessions staying stopped after the app quit or updated: the app no longer stops at four interrupted sessions, and scheduled runs and sessions started from another device now continue too.
+* Fixed a session's worktree being removed, or given to a new session, when you archived or deleted the session while Claude Code still ran there in a terminal. Archiving an SSH or WSL session also no longer deletes a repository in a Git-ignored folder of its worktree.
+
+**3P**
+
+* Added `codeModeWithSandboxEnabled`, off by default: `true` lets people on cloud providers use Code Mode (experimental) where you require the Code sandbox. Claude's scripts then run outside that sandbox. If Claude Code's managed settings require one too, set `sandbox.allowCodeMode` to `true` there.
+* Added to the built-in Microsoft 365 connector: finding SharePoint sites (`sharepoint_find_site`), searching for flagged email, and marking email read or unread where `scope` includes `Mail.ReadWrite`. Nine of its tools ask again after an earlier "Always allow", also in scheduled tasks.
+* Added a permission prompt in the Code tab when Auto mode blocks a command, so that people can allow it. Scheduled runs don't ask.
+* Added file uploads to the built-in browser in the Code tab, where `builtinBrowserEnabled` is on: Claude can put a file from the computer into a web page's upload field. In Auto, most go without asking, even files from outside the session's folder. To limit the files, set `allowedWorkspaceFolders`.
+* Added a Delete folder button to archived SSH sessions, on installs without the Admin Console: after the person confirms, the host's `WorktreeRemove` hook deletes the folder that its `WorktreeCreate` hook made, with everything in it.
+* Added a warning from December 21, where `coworkEgressAllowedHosts` lists hosts and you don't use the Admin Console: commands in chats and tasks may stop connecting to older servers. It shows even if yours are new. To hide it until its last day, set `disableConfigDeprecationWarnings` to `true`.
+* Changed Auto in the Claude tab: its safety check, not an approval card, now decides on most write tools of built-in connectors, also in scheduled tasks. Microsoft 365 tools that send messages or change events still ask. To keep the card for another tool, set it to `ask` in `toolPolicy`.
+* Changed Manual mode in the Claude tab on Amazon Bedrock (except Sonnet 4.5, Opus 4.1, and older models), Vertex AI, Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed): your provider now checks shell commands, even with Auto mode off, and flagged ones don't run.
+* Changed Code sessions that a quit or update interrupted: they now continue at the next launch without anyone opening them, as tasks do too. So work can run on your model provider with nobody at the computer. To prevent that, people press Stop before they quit.
+* Changed how many subagents a session can run at once: 64, or 32 with 4 GB of memory or less. It was 20, so large jobs can cost more or hit rate limits. To set a limit, use `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy and, on Windows, allow WSL sessions.
+* Changed when Claude summarizes long conversations with Claude Sonnet 5.5 and Claude Haiku 5.5 in the Claude tab: now at about 467,000 tokens, which costs less.
+* Changed Code tab commands where a hook or plugin reads results: a command can move to the background after a minute, and `PostToolUse` hooks then miss its output. To stop all background work, set `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` to `1` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy and, on Windows, allow WSL sessions.
+* Changed Claude Code's OpenTelemetry data to count every billed reply, including stopped and retried ones, so totals can rise without more use. Each try now has its own `api_request` event, so add them up for a request's total.
+* Changed `blockReadsOutsideWorkingDirectories` where Claude uses Anthropic's API directly: in Auto mode, a shell command that may read outside the session's folders no longer asks, and Auto mode's safety check decides. Claude's file tools still refuse such reads.
+* Changed `sshHostProgramsPreinstalled`: if an SSH host lacks the exact versions that Claude needs, Claude now uses older ones from the folder that you fill: Claude Code up to ten versions older, but not older than 2.1.347, and the SSH helper from the December 15, 2026 release or later.
+* Improved the Plugins page for marketplaces whose `source` is `url`: it shows all plugins at once, downloads one only when it's added or installed by policy, and a faulty one no longer hides the others. If you set `manifestSha256`, update it whenever your list changes, or people can't add plugins.
+* Fixed tool calls running without their inputs behind gateways that send a tool call's whole input at once. If you install Claude Code on SSH hosts yourself, they need 2.1.352 for this fix.
+* Fixed every message failing on newer models behind a gateway that answers 403 to the beta value `per-turn-control-2026-07-01`, if the error names that value.
+* Fixed `rm -rf .git` failing in the Code tab on a Mac, which could make the commands after it lose files.
+* Fixed Claude undoing edits that you made by hand in a design or slide deck when it saved its older copy of the file.
+* Fixed AWS IAM Identity Center sign-in for Amazon Bedrock: people were signed out when AWS briefly limited sign-in renewals, and signing in failed after you changed the sign-in region.
+* Fixed Test connection in the Setup window, and the notice at launch, reporting HTTP 429 when the provider does answer Claude's own messages.
+* Fixed tasks not running on Windows laptops with an 8-core Snapdragon X processor, because Claude's workspace froze or didn't start.
+
+**v19.39161.0**
+
+2026-12-17
+
+Bundled Claude Code version: 2.1.351.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+The notes of this release are under 19.39161.1.
+
+**v19.28495.1**
+
+2026-12-15
+
+Bundled Claude Code version: 2.1.347.
+
+For administrators of SSH hosts: SSH helper version 1934eedc486ef01a6a0c1b5c217f4216a95a0b88. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+These notes also cover 19.28495.0, which some computers got first, with the same Claude Code and SSH helper versions.
+
+**General**
+
+* (breaking) Changed sessions to refuse trusted root and intermediate certificates that aren't marked as a certificate authority, or are limited to another use. If your proxy or gateway depends on one, every message fails, though Test connection passes. Install a reissued one, then remove the old copy.
+* Changed how sessions connect: they now try IPv6 and IPv4 addresses in turn (Happy Eyeballs, RFC 8305), usually IPv6 first. If you use an IP allowlist, add your IPv4 and IPv6 ranges.
+* Changed local MCP servers: Claude Desktop no longer adds default values for optional arguments that Claude leaves out. Those could clear fields or archive records. Check that your servers apply their own defaults: one that only lists a dry run as its default now acts for real.
+* Fixed Claude Setup on Windows deleting people's sessions and settings when it repaired a failed install. If it might, it now leaves Claude as it is and says what to do.
+* Fixed Claude on Windows opening as a blank window when started as administrator on a computer that uses AppLocker, and sometimes freezing when started from a command line.
+* Fixed most sent messages being lost when the app quit while Claude was still working in a task on your computer, while a new chat's file was uploading, or while you were offline. They now come back for you to send again.
+* Fixed tasks failing until you restarted Claude, after temporary files had filled the workspace's disk or, on Linux, after Claude looked through very large folders.
+* Fixed tasks losing a folder on a mapped network drive in Windows for good if the drive was unavailable when the app started or a message was sent.
+* Fixed code that Claude runs in a task sometimes reading only part of a file in a connected folder on Windows.
+* Fixed saving a skill file from a chat overwriting changes made to that skill after Claude prepared the file.
+* Fixed exported records of tasks saying that a person allowed a tool when the app had allowed it by itself. In OpenTelemetry exports, counts of `user_temporary` fall, and those of `config` and `user_permanent` rise.
+* Fixed a crash on Mac that could close the whole app when a dictation ended.
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.347 and the SSH helper version that begins with 1934eedc486e. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
+* Changed sandboxed commands: where Claude Code's own settings turn on the sandbox, they can no longer read saved SSH and cloud logins. To keep your current access, add each folder you need to `sandbox.filesystem.allowRead` in `~/.claude/settings.json` on the machine that runs the session.
+* Changed saved logins: if a policy blocks a user's `allowRead`, an administrator can set `sandbox.credentials.preset` to `"none"` in Claude Code's managed settings. Only if it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` and, on Windows, allow WSL sessions.
+* Fixed a conversation being deleted from claude.ai when Remote Control took over a minute to connect.
+* Fixed archiving or deleting an SSH or WSL session also deleting the files of a disk or network folder mounted in its worktree, or unsaved files in another worktree inside it.
+* Fixed Auto-fix pushing commits that you had made in the same folder and not pushed yet.
+* Fixed SSH connections failing on the first launch after more than a week away, and some SSH sessions not resuming, with a message that the host doesn't have the conversation, although it did.
+* Fixed the app freezing on Windows for up to a few seconds when you switch sessions or have the Code tab open.
+* Fixed quitting Claude on Windows closing programs that Claude had opened, such as an editor with unsaved text or your browser.
+
+**3P**
+
+* Added `mcpFileUploadsEnabled` and `mcpFileDownloadsEnabled`, both off by default: Claude can send a session's files to the `http` servers in `managedMcpServers`, and save the files that those servers return, except in SSH and WSL sessions. Each key covers all those servers, so trust every one first.
+* Added `browserFallback` to `inferenceIdpOidc` and `inferenceGatewayOidc`, for the `broker` sign-in flow. With `true`, sign-in continues in the browser when the operating system's account broker is missing or fails. First register the redirect URIs of both flows, and leave `resource` unset.
+* Added Google sign-in for Claude Models on Google Cloud (Anthropic managed). Once all computers have this version, set `inferenceCredentialKind` to `interactive`, enter a desktop-app OAuth client in `inferenceVertexOAuthClientId` and `inferenceVertexOAuthClientSecret`, and list models in `inferenceModels`.
+* Added Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) as inference providers in the Admin Console.
+* Added `allowedAdminConsoleOrgUUIDs` to Claude Code's managed settings: after sign-in, it applies the settings of the Admin Console organization that it names. In a new settings file, add `"parentSettingsBehavior": "merge"` to keep Desktop's policy.
+* Added "Allow for this task" to approval cards for write tools of the built-in GitHub and Microsoft 365 connectors, in tasks and chats outside Auto. Tools that send messages or change events still ask every time. To have Claude always ask for another tool, set it to `ask` in `toolPolicy`.
+* Changed Design and Slides from beta to generally available. They stay off until you turn on `artifactsEnabled`, with `artifactsDesignEnabled`, `artifactsSlidesEnabled`, or both.
+* Changed SSH sessions in Code from beta to generally available. Defaults are unchanged: for installs that you manage, they stay off until you list hosts in `sshHostAllowlist`. Removing a host from the list now also ends the work running there, within minutes.
+* Changed SSH sessions that start through your own launcher on the host to accept a Claude Code up to ten releases older than the one that Desktop asks for, but not older than 2.1.341. If you built the launcher from our sample, update it to use this.
+* Changed deleting SSH sessions, on installs without the Admin Console: after the person confirms, the host's `WorktreeRemove` hook runs on the folders that its `WorktreeCreate` hook made. It can delete uncommitted work in them and the files of a disk mounted there, so check what your hook does before computers update.
+* Changed `remoteFileDownloads`: `all` now also lets people save script files such as `.js`, `.ps1`, and `.bat` from SSH hosts and WSL. Programs and installers such as `.exe` are still refused.
+* Changed Claude Code on Linux SSH hosts and in WSL to write once to its own process memory (`/proc/self/mem`) as it starts, on installs without the Admin Console. If your endpoint security reports that, allow it for Claude Code.
+* Changed sessions to no longer start on a Claude Code older than 2.1.308 when the app can't download the current one. If your network blocks the download, allow `downloads.claude.ai`, or use the offline installer on macOS and Windows.
+* Changed Claude Code to send a new beta value, `per-turn-control-2026-07-01`, with newer models. If messages fail because your gateway refuses it, set `toolSearchEnabled` to `false`. That turns off tool search, and now also leaves out this value.
+* Changed Manual mode in the Claude tab, on a gateway or an Anthropic API key: your provider can now check shell commands, even with Auto mode off, and flagged ones don't run. Requests include details such as folder paths and a user name. Only if messages fail on a gateway, turn off `inferenceGatewayAutoModeServerChecks` and restart.
+* Changed Claude in Chrome, where the claude.ai Admin Console manages Claude Desktop: tasks in Auto now use most sites without asking, and Auto's safety check judges what Claude does there.
+* Changed Auto in the built-in browser: Claude opens most new sites without asking, and still asks about banks and high-risk sites.
+* Changed new Code sessions in a folder on the computer: they can start while the person types. In a trusted folder, its hooks and MCP servers then run even if nothing is sent.
+* Changed the built-in GitHub connector: Claude no longer asks before `merge_pull_request`, `push_files`, `create_or_update_file`, `delete_file`, `actions_run_trigger`, `pull_request_review_write`, or `delete_repository` if `toolPolicy` names it as `allow`. To keep the question, set `ask` before updating.
+* Changed the built-in GitHub connector: where `toolsets` includes `all`, `code_security`, `dependabot`, or `secret_protection`, Claude can now dismiss, resolve, reopen, or assign security alerts. It asks first by default.
+* Changed interactive pages from MCP servers: a page can load from websites that only its server's resource list names. In Code, it can send Claude a message each time you press Allow once, and use its own local server's tools that you switched off for Claude. Tools that your organization blocks stay blocked.
+* Changed plugins in the Claude tab: one that its marketplace's `marketplace.json` no longer lists stops loading, as in Code. Plugins that you already took off a list stop at this update.
+* Changed the Salesforce marketplace preset to Salesforce's generally available plugin. In an entry that you saved earlier, change `claude-prod` to `claude-prod-ga`.
+* Changed offline installs with `disableAutoUpdates` on: if a packaged file can't be installed, Claude asks for a reinstall and no longer contacts Anthropic's download server.
+* Changed `usageTags` (beta): with `chatsAndSessions`, people can tag chats and Code sessions outside projects, and with `header`, a tag also goes to your model provider as a request header. Tags now work in SSH and WSL sessions too.
+* Changed scheduled tasks, on installs without the Admin Console, to ask your model provider to cache the conversation for five minutes instead of an hour, which costs less to write. A run that pauses for longer can cost more.
+* Changed the Claude tab's workspace on macOS and Linux: from its next update, it can use less disk space. Keep some space free on Macs: if the disk fills up, files just written inside the workspace can be damaged, and commands fail until you restart the app.
+* Changed the names of some settings in the app, the Setup window, and the Admin Console: they now speak of tasks, such as Allow tasks and Task retention period. Configuration keys keep their names.
+* Removed Group by > Project from the Claude tab's sidebar, as of 19.9903.0. To see a project's tasks together there, pin the project.
+* Fixed Code sessions in WSL being refused where `allowedWorkspaceFolders` is set and the computer's profile sets `disableWslSessions` to `false`. List folders as WSL names them, such as `~/code`, and install bubblewrap and socat there.
+* Fixed some connectors giving Claude no tools when an organization runs six or more of them at one address that speaks only HTTP/1.1.
+* Fixed one message that is too long for the model making every later message in the chat fail.
+* Fixed some new sessions on Amazon Bedrock failing because they started on a model that AWS has retired, where `inferenceModels` isn't set. New sessions can now start on a different model, which can cost more or less. To choose it yourself, set `inferenceModels`.
+* Fixed the built-in PowerPoint and Excel skills on Mac misreading a `µ` typed in the Symbol font, which could turn 250 µg into 250 mg.
+
+**v19.9903.1**
+
+2026-12-10
+
+Bundled Claude Code version: 2.1.345.
+
+For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Fixed plugins staying on an old version on Windows when one of their programs was running during an update.
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.345. If you install it on SSH hosts yourself, serve it from your own mirror, or start your own copy through a launcher, add it before computers update, or they might not reach SSH sessions there.
+* Changed Stop in Code sessions to also end background agents' use of your apps, and added a Stop button that shows while they use them.
+* Fixed older Code conversations being deleted on Macs because of `cleanupPeriodDays` under `Settings` in a `com.anthropic.claudecode` profile. Claude Code ignores it there again.
+* Fixed the app freezing each time a session started on Windows, after one slow start.
+* Fixed commands being refused in SSH and WSL worktree sessions opened on a subfolder, when the repository has a hook with a relative path.
+* Fixed new worktrees starting from old commits in Bitbucket repositories that use SSH.
+
 **v19.9903.0**
 
 2026-12-10

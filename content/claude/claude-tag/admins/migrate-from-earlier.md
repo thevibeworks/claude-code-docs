@@ -14,7 +14,7 @@ agent:
 
 > Claude Tag replaces the earlier per-user Claude in Slack app in place. See what changes, what stays, how to set the version, and what existing users notice.
 
-If your organization already used the earlier Claude in Slack, including [Claude Code in Slack](https://code.claude.com/docs/en/slack), Claude Tag replaces it. Your existing Slack app and `@Claude` handle stay, and no data migrates. What changes is who Claude acts as and who sets it up.
+If your organization already used the earlier Claude in Slack, including [Claude Code in Slack](https://code.claude.com/docs/en/slack), [Claude Tag](https://claude.com/product/tag) replaces it. Your existing Slack app and `@Claude` handle stay, and no data migrates. What changes is who Claude acts as and who sets it up.
 
 > [!NOTE]
 >

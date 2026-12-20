@@ -8,13 +8,13 @@ Organization discovery lets you find and join your company’s existing Console 
 
 ### Enable discoverability
 
-Admins can manage organization discovery from identity and access settings.
+Admins can manage organization discovery from the **Security** page.
 
 **To enable discoverability:**
 
 1. Log in as an Admin.
 
-2. Go to the **Identity and access** page (platform.claude.com/settings/identity).
+2. Go to the **[Security](https://platform.claude.com/settings/security)** page.
 
 3. Your organization’s domains are listed at the top of the page.
 
@@ -24,7 +24,7 @@ Admins can manage organization discovery from identity and access settings.
 
 ### Configure allowed domains
 
-Admins can specify which email domains are allowed to discover and join the organization by clicking “Add domain” under **Domains** on the identity and access settings page. The organization owner’s domain appears on the **Domains** list automatically. Admins can configure additional allowed domains by adding them to the list, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and .edu domains can’t be added to the list.
+Admins can specify which email domains are allowed to discover and join the organization by clicking “Add domain” under **Domains** on the **Security** page. The organization owner’s domain appears on the **Domains** list automatically. Admins can configure additional allowed domains by adding them to the list, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and .edu domains can’t be added to the list.
 
 ### Choose an approval mode
 

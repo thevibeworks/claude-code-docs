@@ -36,7 +36,7 @@ If you followed the steps above to delete your Console organization but want to 
 
 ### I have an outstanding balance; how can I delete my Console organization?
 
-If you have an outstanding balance, you will see a message during the deletion flow that prompts you to pay the balance first by routing you to the **Billing** page (platform.claude.com/settings/billing).
+If you have an outstanding balance, you will see a message during the deletion flow that prompts you to pay the balance first by routing you to the **Billing** page (platform.claude.com/spending/billing).
 
 You must pay this outstanding balance before you’re able to move forward with the deletion process.
 

@@ -83,12 +83,12 @@ An organization that has enabled HIPAA has one of these configurations. "Covered
 
 What changes depends on where your organization starts:
 
-| **Where you start**                 | **What changes**                                                                                             |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Chat only                           | **Most changes.** Many settings turn off, and some features become unavailable.                              |
-| Claude Code and Cowork (local mode) | **Fewest changes.** Up to four kinds of settings turn off. No feature you can use today becomes unavailable. |
-| HIPAA not enabled                   | **Most changes.** Everything in the chat-only path, plus the limits that come with enabling HIPAA.           |
-| ZDR for Claude Code                 | **Extra steps.** Your account team helps you replace ZDR first. The chat-only changes then apply.            |
+| **Where you start**                 | **What changes**                                                                                                                             |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chat only                           | **Most changes.** Many settings turn off, and some features become unavailable.                                                              |
+| Claude Code and Cowork (local mode) | **Fewest changes.** Some settings turn off. No feature you can use today becomes unavailable.                                                |
+| HIPAA not enabled                   | **Most changes.** Everything in the chat-only path, plus the limits that come with enabling HIPAA.                                           |
+| ZDR for Claude Code                 | **Extra step.** Contact your account team to enable **Apply**. The chat-only changes apply, and ZDR turns off automatically after you apply. |
 
 ---
 
@@ -100,28 +100,28 @@ Use this section if your organization has enabled HIPAA but hasn't applied a HIP
 
 An Owner can turn these back on. Turning a feature on doesn't change whether your BAA covers it. Pages are in **Organization settings**.
 
-| **What turns off**                                                                                  | **Where an Owner turns it back on**                                                                    |
-| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Connectors whose terms no Owner has accepted. Their tool permissions change to **Blocked**          | **Connectors**, one connector at a time. Accept the terms, then set tool permissions again             |
-| The built-in GitHub integration, even if an Owner accepted its terms                                | **Connectors**                                                                                         |
-| Desktop extensions whose terms no Owner has accepted. They're removed from the allowlist            | **Connectors** > **Desktop extension allowlist**. Add each one again                                   |
-| "Always allow" for connector tools that make changes, in Cowork, unified Claude, and cloud sessions | **Capabilities** > **Tool approvals**                                                                  |
-| Network egress, unless an Owner accepted its terms. Your domain list is kept                        | **Capabilities** > **Code execution**                                                                  |
-| Code execution and file creation                                                                    | **Capabilities** > **Code execution**                                                                  |
-| Cowork (local mode)                                                                                 | **Cowork**                                                                                             |
-| "Automatically approve" mode                                                                        | **Capabilities** > **Tool approvals**                                                                  |
-| The Code tab in Claude Desktop                                                                      | **Claude Code** > **Desktop**                                                                          |
-| Dynamic workflows                                                                                   | **Claude Code** > **Dynamic workflows**                                                                |
-| Skills, skill creation, and skill sharing                                                           | **Plugins & skills** > **Policy**                                                                      |
-| Plugins that your organization distributes                                                          | **Plugins**. Distribute each one again                                                                 |
-| Claude in Chrome                                                                                    | **Claude in Chrome**                                                                                   |
-| Inference hooks. **Requests aren't inspected while hooks are off**                                  | **Data and privacy** > **Inference hooks**. Turn on hooks, then **Enforce verdicts**                   |
-| Artifacts, including existing ones. They aren't deleted                                             | **Artifacts**. Accept the notice again                                                                 |
-| Ask your org and interactive content                                                                | **Capabilities** > **Data sources**                                                                    |
-| Connectors in artifacts                                                                             | **Capabilities** > **Visuals**                                                                         |
-| Claude for Microsoft 365: "Let Claude work across apps"                                             | **Office Agents**                                                                                      |
-| Claude Design and Claude Science                                                                    | Each product's own page                                                                                |
-| Cloud session sharing and Computer access                                                           | Sharing: **Data and privacy** > **Sharing**<br>Computer access: **Capabilities** > **Remote sessions** |
+| **What turns off**                                                                                                                          | **Where an Owner turns it back on**                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Connectors whose terms no Owner has accepted. Their tool permissions change to **Blocked**                                                  | **Connectors**, one connector at a time. Accept the terms, then set tool permissions again             |
+| The built-in GitHub integration, even if an Owner accepted its terms                                                                        | **Connectors**                                                                                         |
+| Desktop extensions whose terms no Owner has accepted. They're removed from the allowlist                                                    | **Connectors** > **Desktop extension allowlist**. Add each one again                                   |
+| "Always allow" for connector tools that make changes, in Cowork, unified Claude, and cloud sessions                                         | **Capabilities** > **Tool approvals**                                                                  |
+| Network egress, unless an Owner accepted its terms. Your domain list is kept                                                                | **Capabilities** > **Code execution**                                                                  |
+| Code execution and file creation                                                                                                            | **Capabilities** > **Code execution**                                                                  |
+| Cowork (local mode)                                                                                                                         | **Cowork**                                                                                             |
+| "Automatically approve" mode                                                                                                                | **Capabilities** > **Tool approvals**                                                                  |
+| The Code tab in Claude Desktop                                                                                                              | **Claude Code** > **Desktop**                                                                          |
+| Dynamic workflows                                                                                                                           | **Claude Code** > **Dynamic workflows**                                                                |
+| Skills, skill creation, and skill sharing                                                                                                   | **Plugins & skills** > **Policy**                                                                      |
+| Plugins that your organization distributes                                                                                                  | **Plugins**. Distribute each one again                                                                 |
+| Claude in Chrome                                                                                                                            | **Claude in Chrome**                                                                                   |
+| Inference hooks. **Requests aren't inspected while hooks are off**                                                                          | **Data and privacy** > **Inference hooks**. Turn on hooks, then **Enforce verdicts**                   |
+| Artifacts, including existing ones. They aren't deleted                                                                                     | **Artifacts**. Accept the notice again                                                                 |
+| Ask your org and interactive content                                                                                                        | **Capabilities** > **Data sources**                                                                    |
+| Connectors in artifacts<br>Right now, new artifacts can't use connectors in organizations with HIPAA enabled, even when this setting is on. | **Capabilities** > **Visuals**                                                                         |
+| Claude for Microsoft 365: "Let Claude work across apps"                                                                                     | **Office Agents**                                                                                      |
+| Claude Design and Claude Science                                                                                                            | Each product's own page                                                                                |
+| Cloud session sharing and Computer access                                                                                                   | Sharing: **Data and privacy** > **Sharing**<br>Computer access: **Capabilities** > **Remote sessions** |
 
 Members also need to approve their local scheduled tasks again.
 
@@ -171,7 +171,7 @@ Use this section if your organization already has the HIPAA configuration for Cl
 
 ### What turns off
 
-Only these settings turn off, and only if they're on today. An Owner can turn them back on in **Organization settings**. If none of them is on, nothing you use today turns off.
+These settings turn off if they're on today. An Owner can turn them back on in **Organization settings**.
 
 | **What turns off**                                                                         | **Where an Owner turns it back on**                                                        |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
@@ -182,15 +182,15 @@ Only these settings turn off, and only if they're on today. An Owner can turn th
 
 ### What stays the same
 
-- Cowork (local mode), the Code tab, code execution, Skills, and Claude in Chrome stay as you've set them.
+- Cowork (local mode), code execution, Skills, and Claude in Chrome stay as you've set them. The Code tab in Claude Desktop can turn off when you apply, so have an Owner check the Desktop toggle in **Organization settings > Claude Code** afterward.
 
-- Features that are unavailable today stay unavailable, except the four newly covered features: unified Claude, cloud sessions, cloud scheduled tasks, and Remote Control. They start off until an Owner turns them on.
+- Features that are unavailable today stay unavailable, except the four newly covered features: unified Claude, cloud sessions, cloud scheduled tasks, and Remote Control. They start off until an Owner turns them on. Cloud session sharing also starts off until an Owner turns on **Share cloud sessions** in **Data and privacy**.
 
 - The move itself doesn't delete local work. The cleanup that already runs on members' computers continues.
 
 ### Do these first
 
-1. Record which of the four settings above are on, and each connector's tool permissions.
+1. Record which of the settings above are on, and each connector's tool permissions.
 
 2. Review your own network policy before you turn network egress or GitHub back on. Both can open an outbound path from cloud sessions.
 
@@ -222,7 +222,7 @@ Enabling HIPAA can't be undone from organization settings. Before you enable it,
 
 Use this section if your organization has ZDR for Claude Code. If you want to keep your existing access through ZDR, don't apply the configuration. With ZDR, your BAA covers Claude Code (local mode) through ZDR. It doesn't cover Cowork, unified Claude, cloud sessions, cloud scheduled tasks, or Remote Control.
 
-The configuration is meant to replace ZDR for Claude Code, but applying it doesn't remove ZDR. Contact your Anthropic account team before you change anything. They'll help you switch.
+The configuration replaces ZDR for Claude Code. "Apply" is grayed out until your Anthropic account team enables it, so contact them to get started. After you apply, Anthropic turns ZDR off automatically, usually about an hour later, and cloud features stay unavailable until then. You can't undo this.
 
 When you switch:
 
@@ -331,7 +331,7 @@ Turn on only what your policies allow. To restore a setting that turned off, use
 
 2. **Cloud sessions and Remote Control:** Go to **[Organization settings](https://claude.ai/admin-settings/claude-code)**[> **Claude Code**](https://claude.ai/admin-settings/claude-code). Turn on cloud sessions before Remote Control.
 
-3. **Scheduled tasks:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)**[> **Capabilities**](https://claude.ai/admin-settings/capabilities) > **Remote sessions**. Turn on unified Claude first, or cloud tasks created in chat or Cowork fail. Existing Claude Code routines start running again by themselves when you turn scheduled tasks on, so review them first. Some organizations see **Routines** instead of **Scheduled tasks**.
+3. **Scheduled tasks:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)**[> **Capabilities**](https://claude.ai/admin-settings/capabilities) > **Remote sessions**. Turn on unified Claude first, or cloud tasks created in chat or Cowork fail. Existing Claude Code routines start running again by themselves when you turn scheduled tasks on. Members can only see them once scheduled tasks is on, so review them right after you turn it on. Some organizations see **Routines** instead of **Scheduled tasks**.
 
 4. **Network access and GitHub:** Review your own network policy first. Both can open an outbound path from cloud sessions, and your BAA doesn't cover data that leaves through them.
 

@@ -59,9 +59,8 @@ transcription service, the same infrastructure that powers dictation in
 the Claude apps. The transcribed text displays in real time in the
 composer.
 
-Nothing is transcribed on your device. Audio is streamed to Anthropic,
-which uses a contracted speech-to-text subprocessor to generate the
-transcript. Audio is not retained after transcription; only the
+Nothing is transcribed on your device. Audio is streamed to Anthropic
+for transcription. Audio is not retained after transcription; only the
 resulting text remains in your composer.
 
 ## Why dictation is not available with third-party authentication

@@ -12,7 +12,7 @@ The grant is a JSON Web Token (JWT), sent under the JWT bearer grant type ([RFC 
 
 The deployment’s users create agents and choose the MCP server, scope, and tenant (`aud_tenant`), so make every check on each request:
 
-* The signature is `RS256` or `ES256` under the key set that you trust for `iss`.
+* The signature is `RS256`, `ES256`, `ES384`, or `ES512` under the key set that you trust for `iss`.
 * The grant’s `typ` header is `oauth-wag+jwt`, `aud` holds your issuer URL, `exp` hasn’t passed, and `jti` is new.
 * The `iss` and `agent_id` claims together name an agent that the deployment’s operator listed for you. Don’t go by `sub`, which can change, or by a claim that agents share.
 * The agent can use the MCP server in `resource`.

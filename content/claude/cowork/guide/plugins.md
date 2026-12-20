@@ -82,10 +82,10 @@ The following are the default limits for plugin packages and marketplaces.
 | Limit | Value |
 | - | - |
 | Plugin package size (uncompressed) | 200 MB |
-| Files per plugin package | 5,000 |
+| Files per plugin package | 20,000 |
 | Marketplace repository archive | 512 MB |
-| Plugins per marketplace | 500 |
 | Marketplaces you can add | 25 |
+| Plugins per marketplace you add | 1,000 |
 
 The in-app skill viewer previews individual files up to 1 MB. Larger files appear in the file list as "too large to preview" but are still available to Claude at runtime.
 

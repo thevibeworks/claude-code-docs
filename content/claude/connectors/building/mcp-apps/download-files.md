@@ -128,7 +128,7 @@ You can't tell from the result which of these cases occurred:
 * Claude closed the **Download file** dialog
 * Claude couldn't start the download
 
-If no dialog appeared, check the [file types that Claude refuses](#file-types-that-claude-refuses). Claude can also refuse a request while an approval request is waiting. If the promise rejects and you receive no result, catch the error and [find its cause](#troubleshoot-a-rejected-download-request).
+If no dialog appeared, check the [file types that Claude refuses](#file-types-that-claude-refuses). If the promise rejects and you receive no result, catch the error and [find its cause](#troubleshoot-a-rejected-download-request).
 
 ## File types that Claude refuses
 

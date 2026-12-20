@@ -72,6 +72,10 @@ It’s not possible to create a dedicated password for your Claude account at th
 
 To use your Claude account across multiple devices, enter the same email address you use to log in on your usual device. For example, if you signed up for your Claude account on a web browser, you can access the same account on the Claude mobile apps by entering the same email address when you log in.
 
+### Can I use my Claude account to sign in to other apps?
+
+Yes, in apps that offer it. Signing in confirms who you are and doesn't let the app use your Claude plan. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
+
 ### I have multiple accounts – how can I switch between them?
 
 If you have both an individual Claude account and a Team or Enterprise plan account tied to the same email address, follow these steps to switch to your other account:

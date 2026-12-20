@@ -14,7 +14,7 @@ The sections after those two apply to both account types.
 
 ## Work or school account
 
-Your company or school gives you this account, which is tied to a Microsoft Entra tenant. It connects SharePoint, OneDrive, Outlook, and Teams. If your admin has enabled write tools, Claude can also draft and send emails, manage calendar events, create and update files, and send Teams messages. If you're not sure whether your account qualifies, check with your IT administrator.
+Your company or school gives you this account, which is tied to a Microsoft Entra tenant. It connects SharePoint, OneDrive, Outlook, and Teams. If write tools are on for your organization, Claude can also draft and send emails, manage calendar events, create and update files, and send Teams messages. If you're not sure whether your account qualifies, check with your IT administrator.
 
 ### Before you connect
 
@@ -24,7 +24,7 @@ Before anyone in your organization can connect, an admin needs to set up Microso
 
 Once your admin has finished setup:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Find **Microsoft 365** in the list and click “Add.”
 
@@ -66,7 +66,7 @@ Once your admin has finished setup:
 
 **Write tools**
 
-If your admin has enabled write tools for your organization, Claude can also:
+If write tools are on for your organization, Claude can also:
 
 - Draft, send, and organize email, including managing categories, inbox rules, and automatic replies.
 
@@ -96,7 +96,7 @@ For the full list of permissions the integration requests, see **[Set up the Mic
 
 Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting later doesn't require admin reapproval as long as your admin's consent is still active.
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2. Find Microsoft 365 in your connected services.
 
@@ -122,7 +122,7 @@ Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting l
 
 **Can Claude modify my Microsoft 365 data?**
 
-Only if your admin has enabled write tools. When they're enabled, Claude can draft and send emails, manage calendar events, create and update files, and send Teams messages (a chat message, a post or reply in a channel, or a new chat), always within your existing Microsoft 365 permissions. When they're not enabled, the integration is read-only. Either way, Claude can't change Teams settings or permissions. Attachments also aren't supported in write tools, so Claude can't send, forward, or draft emails with attachments.
+Only if write tools are on for your organization. When they're enabled, Claude can draft and send emails, manage calendar events, create and update files, and send Teams messages (a chat message, a post or reply in a channel, or a new chat), always within your existing Microsoft 365 permissions. When they're not enabled, the integration is read-only. Either way, Claude can't change Teams settings or permissions. Attachments also aren't supported in write tools, so Claude can't send, forward, or draft emails with attachments.
 
 **Does Claude search shared drives and team sites?**
 
@@ -138,7 +138,7 @@ Yes. Claude can search shared mailboxes you have delegate access to in Microsoft
 
 **Why don't I see write tools?**
 
-Write tools require extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+Write tools may need extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
 
 **Why does Claude ask me to confirm before it sends or changes something?**
 
@@ -168,7 +168,7 @@ On Free, Pro, Max, and Ultra plans, you can connect a personal Microsoft account
 
 ### Connect your account
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Find **Microsoft 365** in the list and click “Connect.”
 
@@ -222,7 +222,7 @@ For the full list of permissions a personal account requests, see **[Personal Mi
 
 ### Disconnect your account
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2. Find Microsoft 365 in your connected services.
 
@@ -300,7 +300,7 @@ Files in any other format can't be read. They still appear in search results bec
 
 You can selectively turn off specific tools within Microsoft 365. For example, you might keep document search on but turn off email access. To do this:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2. Click on “Microsoft 365.”
 
@@ -314,7 +314,7 @@ You can also enable or disable Microsoft 365 in a specific conversation.
 
 2. Hover over “Connectors.”
 
-3. Find **Microsoft 365** in the list and toggle it on or off.
+3. Find **Microsoft 365** in the list and toggle it on or off. You can't turn off an app for just one Claude Duet chat.
 
 ### Switch accounts
 
@@ -328,7 +328,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 - **Your permissions apply.** Claude can only access data you can already see in Microsoft 365. If you don't have access to a SharePoint site or aren't a member of a private Teams channel, Claude can't reach that content either.
 
-- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
+- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it. Claude Duet also checks your connected apps every few hours and for its morning brief.
 
 - **You can disconnect any time.** Use the steps for your account to remove Claude's access.
 

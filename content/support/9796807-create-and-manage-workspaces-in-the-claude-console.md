@@ -172,4 +172,4 @@ The Primary Owner can:
 
 - Invite members and assign roles (such as Admin, Billing, and Developer) on the **Members** page (platform.claude.com/settings/members).
 
-- Add a payment method on the **Billing** page (platform.claude.com/settings/billing).
+- Add a payment method on the **Billing** page (platform.claude.com/spending/billing).

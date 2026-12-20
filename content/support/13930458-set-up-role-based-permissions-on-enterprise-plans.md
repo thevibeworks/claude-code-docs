@@ -116,7 +116,15 @@ The **Permissions** tab lists each admin area: Identity & Access, Billing, Analy
 
 - **No access:** The member doesn't see this area in their organization settings.
 
-- **Can view:** View grants read-only access. The member sees the same pages and settings as someone who can manage that area, but every control is disabled or shown as read-only. Use this permission level for compliance reviewers, finance auditors, security teams, or anyone who needs to see the configuration without changing it. Analytics is an exception: It has no "Can manage" level, and "Can view" isn't read-only. Where surveys are available, the member can create, close, and delete surveys, and export responses with each respondent's email. Where smart reports are turned on, the member can also create, share, and delete them.
+- **Can view:** View grants read-only access. The member sees the same pages and settings as someone who can manage that area, but every control is disabled or shown as read-only. Use this permission level for compliance reviewers, finance auditors, security teams, or anyone who needs to see the configuration without changing it.
+
+  - Analytics is an exception: It has no "Can manage" level, and "Can view" isn't read-only.
+
+  - Where surveys are available, the member can create, close, and delete surveys, and export responses with each respondent's email.
+
+  - Where smart reports are turned on, the member can also create, share, and delete them.
+
+  - Where Smart Reports MCP (beta) is turned on, the member can also ask Claude about usage and spend across the whole organization and, if an owner allows it, about individual sessions. To break down answers by group, the role also needs permission to view Identity & Access.
 
 - **Can manage:** Manage grants full read and write access to the area and includes view access.
 
@@ -342,13 +350,13 @@ To assign a per-user monthly spend limit to a group:
 
 3. Click "+."
 
-4. Select a group then add a custom limit.
+4. Select a group, then add a custom limit. If you see "Add individual limit," click it to set the group's limit for each member, and clear the suggested pooled budget if you don't want one.
 
-5. When you’re done, click "Add spend limit."
+5. When you're done, click "Add spend limit" or "Add pooled budget," whichever you see.
 
 Note the following precedence rules:
 
-- Individual limits always override group limits, regardless of which is higher.
+- A member's own limit always overrides group limits, regardless of which is higher.
 
 - If a user belongs to multiple groups with different limits, the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** controls whether the highest or lowest limit applies.
 
@@ -422,7 +430,7 @@ This pulls your IdP groups into Claude so they can be assigned to custom roles.
 
 1. Navigate to **[Organization settings > Groups](https://claude.ai/admin-settings/groups)**
 
-2. Click “Check for updates” in the **SCIM sync** section.
+2. Click "Check for updates" in the **SCIM sync** section.
 
 3. In the dialog that opens, review the preview, which shows changes to members but not groups. Then click "Sync." The sync covers both, so it can affect provisioning and member access.
 
@@ -440,7 +448,7 @@ This pulls your IdP groups into Claude so they can be assigned to custom roles.
 
 - To revoke access, remove them from the IdP group. On the next sync, the permission is removed.
 
-- Click “SCIM sync” in the Groups section to force an immediate sync rather than waiting for the next scheduled sync.
+- Click "SCIM sync" in the Groups section to force an immediate sync rather than waiting for the next scheduled sync.
 
 ---
 

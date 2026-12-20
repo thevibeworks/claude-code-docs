@@ -1,40 +1,16 @@
 # Enable and use web search
 
-You can have Claude search the internet to provide you with up-to-date information and insights when using the following models:
-
-- Fable 5.2
-
-- Haiku 5.5
-
-- Sonnet 5.5
-
-- Opus 5.5
-
-- Fable 5.1
-
-- Opus 5
-
-- Sonnet 5
-
-- Fable 5
-
-- Opus 4.8
-
-- Opus 4.7
-
-- Sonnet 4.6
-
-- Opus 4.6
-
-- Haiku 4.5
+You can have Claude search the internet to provide you with up-to-date information and insights. Web search isn't available with Claude Opus 3.
 
 Web search expands Claude's knowledge with real-time data, helping you make better-informed decisions with current information.
 
-**To access this feature on a Team or Enterprise plan account:**
+**On Team and Enterprise plans:**
 
-An Owner or Primary Owner must first enable web search for the entire workspace in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+Web search is on by default for most new Team and Enterprise plans. On January 15, 2027, it turns on for most existing Enterprise plans where an owner hasn't saved a web search setting. To keep it off, an owner can select "Keep disabled" before that date. Organizations with HIPAA or customer-managed encryption keys (CMEK), and those on K-12 programs, aren't affected.
 
-Once this is enabled at the workspace level, any member of the organization can switch it on while starting a chat by clicking the “+” button in the lower left corner of the chat window and selecting “Web search." Users can toggle this off for chats that don’t require web search capabilities.
+On older Team plans, web search stays off until an owner turns it on. Owners can turn it on or off at any time in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+Once web search is on for your organization, any member of the organization can switch it on while starting a chat by clicking the "+" button in the lower left corner of the chat window and selecting "Web search." Users can toggle this off for chats that don't require web search capabilities.
 
 **Note:** If you have the new Claude experience, there's no web search toggle. Claude searches the web when it helps.
 

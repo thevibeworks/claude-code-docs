@@ -59,7 +59,7 @@ A new skill or plugin can't be used until its scan passes or ends in a warning. 
 
 > [!NOTE]
 >
-> If a new version of a plugin synced from a repository fails the scan, the plugin isn't available to members until a version passes, ends in a warning, or is [allowed](#allow-a-version-past-the-scan).
+> When a new version of a plugin synced from a repository fails the scan, members keep the previous version if the plugin says it's still available. Otherwise, the plugin isn't available to them until a version passes, ends in a warning, or is [allowed](#allow-a-version-past-the-scan).
 
 If you manage your organization's plugins, you also see results in **Organization settings**, on the [**Inventory** tab or the **Plugins** page](https://claude.ai/admin-settings/skills?tab=inventory) and under [**Requests**](https://claude.ai/admin-settings/skills?tab=requests).
 

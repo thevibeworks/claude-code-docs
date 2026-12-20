@@ -109,6 +109,7 @@ Write each entry as an `https` origin in one of three forms:
 
 * You can also add a port to a wildcard entry, such as `https://*.example.com:8443`
 * To embed `example.com` itself, add a separate `https://example.com` entry. A wildcard entry doesn't match that host.
+* For a custom connector, declare each site with no wildcard
 * Omit the path and the trailing slash
 * Write an internationalized host name in its `xn--` form
 
@@ -138,6 +139,7 @@ Choose what the view shows from the list that you read:
 
 * **The list is empty, or it doesn't cover your site's origin**: show a fallback, such as a button that sends [`ui/open-link`](https://claude.com/docs/connectors/building/mcp-apps/external-links)
 * **The list is missing**: Claude hasn't reported what it allowed. Load the `<iframe>`, and keep the fallback on screen.
+* **The list covers your site's origin**: load the `<iframe>`, and keep the fallback on screen. The site also has to [let Claude frame it](#allow-claude-to-frame-your-site).
 
 Don't treat your declaration as a limit on what a view can embed. The reported list can include origins that the listing allows and that you didn't declare for the view.
 
@@ -158,7 +160,7 @@ This response header from the site allows both origins. Replace `c3d80a4ed901ee0
 Content-Security-Policy: frame-ancestors https://c3d80a4ed901ee05b21755a88273b4a4.claudemcpcontent.com https://claude.ai
 ```
 
-The site renders in the view once the [`frameDomains` list that Claude reports to the view](#read-the-allowed-origins-in-the-view) covers the site's origin.
+The site can render in the view once the [`frameDomains` list that Claude reports to the view](#read-the-allowed-origins-in-the-view) covers the site's origin.
 
 Browsers test `frame-ancestors` against every frame above the site, so the site doesn't load if either entry is missing.
 
@@ -214,7 +216,7 @@ An embedded site inherits the sandbox of the view around it, and the browser tre
 * **Navigation**: the site can navigate its own frame and submit forms to its own origin. The site can't navigate the Claude page.
 * **Redirects**: for a redirect in the frame, the destination and each origin that the redirect passes through must be origins that Claude allows
 
-A connector's views load from its own sandbox host under `claudemcpcontent.com`: the same host in every conversation if you set [`ui.domain`](https://claude.com/docs/connectors/building/mcp-apps/getting-started#set-ui-domain-for-claude), and a different host in each if you don't.
+A connector's views load from its own sandbox host under `claudemcpcontent.com`. If you don't set [`ui.domain`](https://claude.com/docs/connectors/building/mcp-apps/getting-started#set-ui-domain-for-claude), each conversation has a different host. If you set it, conversations can share one host, but don't depend on it in every conversation.
 
 ### Sessions and cookies in an embedded site
 

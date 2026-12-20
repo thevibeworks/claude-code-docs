@@ -28,13 +28,15 @@ agent:
 
 * **Pro, Max, and Ultra:** Go to [claude.ai/science](https://claude.ai/science), select **Turn on Claude Science**, and follow the steps to set it up.
 * **Team and Enterprise:** If you're an Owner, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), select **Set up**, and follow the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
+* **HIPAA compliance enabled:** See [HIPAA organizations](#hipaa-organizations).
+* **Zero data retention for Claude Code:** See [Organizations with zero data retention](#organizations-with-zero-data-retention).
 
 ## What you can do with Claude Science in Claude
 
 Point Claude at your raw data and work through your question together. You guide the analysis while Claude cleans the data, writes and runs the code, and makes the figures for your paper. Together, you can:
 
 * **Decide what to test next:** Talk through your results with Claude. It checks papers and scientific databases, proposes hypotheses for you to refine, and designs the experiments with you.
-* **Get figures ready to publish:** Click part of a figure and tell Claude what to change. Explore proteins, molecules, and genome tracks in interactive viewers.
+* **Get figures ready to publish:** Click part of a figure and tell Claude what to change. Explore cell types, gene expression, and proteins in [interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md).
 * **Run large jobs where your data is:** Claude can work [on your lab machine or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), and run AlphaFold2, Boltz-2, and other models on your GPUs.
 * **Check how a result was made:** See [the code that produced it](https://claude.com/docs/claude-science-in-claude/artifacts.md), or download the analysis as a Jupyter notebook to explore in your own tools.
 
@@ -42,7 +44,7 @@ Claude can review the literature and draft your manuscript, too. To [work with y
 
 You can use the **Claude Science** plugin in any field of research. The [**Claude Science: Life sciences**](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#what-each-plugin-covers) plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
 
-Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. Use it in a chat outside a project, or in a project you added from the Claude Science desktop app.
+In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science works in projects that are private to you, but not yet in shared ones. To use a machine connected with remote control, start a chat outside the project.
 
 ## Who can use Claude Science in Claude
 
@@ -52,19 +54,40 @@ Claude Science in Claude is in beta. It isn't available to some Enterprise organ
 
 ## HIPAA organizations
 
-Claude Science is not HIPAA eligible and isn't covered under your Business Associate Agreement (BAA), including the files you add and the code Claude runs on Anthropic's servers. You must keep protected health information out of Claude Science.
+Claude Science is not HIPAA eligible and isn't covered under your Business Associate Agreement (BAA), including the files you add and the code Claude runs on Anthropic's servers. You must keep protected health information (PHI) out of Claude Science. Only give access to members who don't use PHI in Claude.
 
-Where it's available, an Owner can still choose to turn on Claude Science, at your organization's own risk, by accepting this notice during setup.
+You don't need to turn on Claude Science to [let members add their work](https://claude.com/docs/claude-science/migration-faq.md#admin-faqs) from the standalone app, which they can do until March 31, 2027.
+
+### Set up Claude Science in a HIPAA organization
+
+Where it's available, an Owner can still choose to turn on Claude Science, at your organization's own risk:
+
+1. If you don't have the [unified HIPAA configuration](https://support.claude.com/en/articles/17318731) yet, members [back up their Cowork and Claude Code work](https://support.claude.com/en/articles/17318731#h_b88fe29411), then the Primary Owner applies the configuration. This can't be undone, and your organization loses Claude Tag, Claude Code Review, Claude Security, and [some other features](https://support.claude.com/en/articles/17318731#h_a469256e6b). It also [ends zero data retention for Claude Code](https://support.claude.com/en/articles/17318731#h_4ba8fc7e17), if you have it.
+2. At least an hour after it's applied, an Owner goes to [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities) and turns on **Cloud code execution and file creation**, then **Chat and Cowork unified**. If you use custom roles, select only the ones you want, and check that they include **Chat** and **Code execution and file creation**.
+3. An Owner checks that [**Skills**](https://claude.ai/admin-settings/skills?tab=policy) and [**Artifacts**](https://claude.ai/admin-settings/artifacts) are on in **Organization settings**, since applying the configuration can turn them off. Before turning them on, review [what your BAA covers](https://support.claude.com/en/articles/17318731#h_4ac1002022).
+4. An Owner selects **Set up** in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), accepts the notice, and chooses who gets access.
+
+## Organizations with zero data retention
+
+If your organization has zero data retention (ZDR) for Claude Code, you can't use Claude Science in chat. You can use it in Cowork on your own computer, unless your organization also has HIPAA compliance or customer-managed encryption keys enabled. Cowork sessions are [not covered by ZDR](https://code.claude.com/docs/en/zero-data-retention#what-zdr-does-not-cover).
+
+1. An Owner checks that [Cowork is on](https://claude.com/docs/cowork/team-enterprise-legacy.md#turn-cowork-on-or-off), selects **Set up** in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), and turns on [**Members' computers**](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans).
+2. Members add **Claude Science** from **Plugins** or **Customize** in the sidebar, unless an Owner installed it for them.
+3. Members start a Cowork task in the Claude desktop app, version 19.28495.1 or later.
+
+On Enterprise plans, you can also use a server or cluster from Cowork. Go to **Settings > Capabilities** in the desktop app and select **Add compute**. Pick or add a machine to [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh), select **Start new task**, then send the message.
+
+The Reviewer isn't available in Cowork. [Interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md) work there on Enterprise plans, but not yet on Team plans.
 
 ## Compliance API coverage
 
 On Enterprise plans with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) turned on, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls only sessions from the standalone Claude Science desktop app, add the chat endpoints so it also includes Claude Science chats from Claude.
 
-For what these endpoints leave out, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
+For what these endpoints leave out, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return). For Cowork sessions, see [Retrieve session transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-sessions).
 
 ## Check Claude's work
 
-Claude can make mistakes. Check results before you rely on them in research, publication, or decisions. To see how a number or figure was made, ask Claude. To have Claude check its work after it has run code with Claude Science, run the Reviewer from the chat's activity panel.
+Claude can make mistakes. Check results before you rely on them in research, publication, or decisions. To see how a number or figure was made, ask Claude. To have Claude check its work after it has run code with Claude Science, run the Reviewer from the chat's activity panel, or turn on [auto-review](https://claude.com/docs/claude-science-in-claude/core-concepts.md#auto-review), which draws down your usage faster.
 
 Claude Science in Claude is a research tool and isn't intended for clinical or diagnostic use.
 

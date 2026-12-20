@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: qualified
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Your prompts and Claude's outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Your prompts and Claude's outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -419,6 +419,53 @@ Include the `diagnostics` object on every turn. The object is the opt-in: the AP
     puts "cache_miss_reason: #{type}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Nullable,
+      types::{
+          beta::messages::{
+              BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+
+      // Turn 1: opt in with a previous_message_id of null
+      let question = BetaMessageParam::user("Summarize section 1.");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .cache_control(BetaCacheControl::ephemeral())
+          .system(system)
+          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(Nullable::Null))
+          .build();
+      let first = client.beta().messages().create(&params).await?;
+
+      // Turn 2: reference the previous response id
+      let params = params
+          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
+          .add_message(first)
+          .add_message(BetaMessageParam::user("Now summarize section 2."));
+      let second = client.beta().messages().create(params).await?;
+
+      match second.diagnostics {
+          None => println!("No divergence detected."),
+          Some(diagnostics) => match diagnostics.cache_miss_reason {
+              None => println!("Comparison still pending."),
+              Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
+          },
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Streaming
@@ -720,6 +767,32 @@ In streaming responses, `diagnostics` appears on the `message_start` event.
     puts "cache_miss_reason: #{type}"
   end
   ```
+
+  ```rust Rust
+  // Turn 2: stream, referencing the previous response id
+  let params = params
+      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
+      .add_message(first)
+      .add_message(BetaMessageParam::user("Now summarize section 2."));
+  let call = client.beta().messages().create_stream(params);
+  let mut stream = call.accumulate().await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Some(text) = event.text_delta() {
+          print!("{text}");
+          stdout().flush()?;
+      }
+  }
+  println!();
+  let second = stream.final_message().await?;
+
+  match second.diagnostics {
+      None => println!("No divergence detected."),
+      Some(diagnostics) => match diagnostics.cache_miss_reason {
+          None => println!("Comparison still pending."),
+          Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
+      },
+  }
+  ```
 </CodeGroup>
 
 The `message_start` event carries the full `diagnostics` field; see [Response format](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#response-format) for the possible values.
@@ -992,6 +1065,52 @@ In a multi-turn conversation, carry the latest response `id` forward as `previou
     prev_id = response.id
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Nullable,
+      types::{
+          beta::messages::{
+              BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+      let questions = ["Summarize section 1.", "Now section 2.", "Now section 3."];
+
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([])
+          .cache_control(BetaCacheControl::ephemeral())
+          .system(system)
+          .build();
+      let mut previous_id = Nullable::Null;
+
+      for (turn, question) in (1..).zip(questions) {
+          params = params
+              .add_message(BetaMessageParam::user(question))
+              .diagnostics(BetaDiagnosticsParam::new().previous_message_id(previous_id));
+          let response = client.beta().messages().create(&params).await?;
+
+          if let Some(diagnostics) = &response.diagnostics
+              && let Some(reason) = &diagnostics.cache_miss_reason
+          {
+              println!("Turn {turn} cache_miss_reason: {}", reason.kind());
+          }
+
+          previous_id = Nullable::Some(response.id.clone());
+          params = params.add_message(response);
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Response format
@@ -1087,17 +1206,13 @@ Cache diagnostics are available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Not available.
 
-* Availability: Available
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 
@@ -1105,7 +1220,7 @@ Cache diagnostics are available on every model.
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (qualified; excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (qualified; restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Your prompts and Claude’s outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request. [Learn more](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#data-retention) | — |
 
 Applicable endpoints:

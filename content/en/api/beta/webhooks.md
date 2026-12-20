@@ -13,13 +13,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "agent.archived"`
 
-  - `id: string`
+  - `agent_id: string`
 
     ID of the agent that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Created Event Data
 
@@ -27,13 +33,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "agent.created"`
 
-  - `id: string`
+  - `agent_id: string`
 
     ID of the agent that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Deleted Event Data
 
@@ -41,13 +53,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "agent.deleted"`
 
-  - `id: string`
+  - `agent_id: string`
 
     ID of the agent that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Updated Event Data
 
@@ -55,7 +73,7 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "agent.updated"`
 
-  - `id: string`
+  - `agent_id: string`
 
     ID of the agent that triggered the event.
 
@@ -63,19 +81,31 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `workspace_id: string`
 
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Archived Event Data
 
 - `BetaWebhookDeploymentArchivedEventData object`
 
   - `type: "deployment.archived"`
 
-  - `id: string`
+  - `deployment_id: string`
 
     ID of the deployment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Created Event Data
 
@@ -83,13 +113,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "deployment.created"`
 
-  - `id: string`
+  - `deployment_id: string`
 
     ID of the deployment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Deleted Event Data
 
@@ -97,13 +133,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "deployment.deleted"`
 
-  - `id: string`
+  - `deployment_id: string`
 
     ID of the deployment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Paused Event Data
 
@@ -111,13 +153,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "deployment.paused"`
 
-  - `id: string`
+  - `deployment_id: string`
 
     ID of the deployment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Failed Event Data
 
@@ -125,13 +173,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "deployment_run.failed"`
 
-  - `id: string`
+  - `deployment_run_id: string`
 
     ID of the deployment run that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Started Event Data
 
@@ -139,13 +193,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "deployment_run.started"`
 
-  - `id: string`
+  - `deployment_run_id: string`
 
     ID of the deployment run that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Succeeded Event Data
 
@@ -153,7 +213,7 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "deployment_run.succeeded"`
 
-  - `id: string`
+  - `deployment_run_id: string`
 
     ID of the deployment run that triggered the event.
 
@@ -161,19 +221,31 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `workspace_id: string`
 
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Unpaused Event Data
 
 - `BetaWebhookDeploymentUnpausedEventData object`
 
   - `type: "deployment.unpaused"`
 
-  - `id: string`
+  - `deployment_id: string`
 
     ID of the deployment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Updated Event Data
 
@@ -181,7 +253,7 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "deployment.updated"`
 
-  - `id: string`
+  - `deployment_id: string`
 
     ID of the deployment that triggered the event.
 
@@ -189,19 +261,31 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `workspace_id: string`
 
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Environment Archived Event Data
 
 - `BetaWebhookEnvironmentArchivedEventData object`
 
   - `type: "environment.archived"`
 
-  - `id: string`
+  - `environment_id: string`
 
     ID of the environment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Created Event Data
 
@@ -209,13 +293,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "environment.created"`
 
-  - `id: string`
+  - `environment_id: string`
 
     ID of the environment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Deleted Event Data
 
@@ -223,13 +313,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "environment.deleted"`
 
-  - `id: string`
+  - `environment_id: string`
 
     ID of the environment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Updated Event Data
 
@@ -237,13 +333,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "environment.updated"`
 
-  - `id: string`
+  - `environment_id: string`
 
     ID of the environment that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Event
 
@@ -269,175 +371,253 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `type: "session.created"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionPendingEventData object`
 
       - `type: "session.pending"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionRunningEventData object`
 
       - `type: "session.running"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionIdledEventData object`
 
       - `type: "session.idled"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionRequiresActionEventData object`
 
       - `type: "session.requires_action"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionArchivedEventData object`
 
       - `type: "session.archived"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionDeletedEventData object`
 
       - `type: "session.deleted"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionStatusRescheduledEventData object`
 
       - `type: "session.status_rescheduled"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionStatusRunStartedEventData object`
 
       - `type: "session.status_run_started"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionStatusIdledEventData object`
 
       - `type: "session.status_idled"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionStatusTerminatedEventData object`
 
       - `type: "session.status_terminated"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionThreadCreatedEventData object`
 
       - `type: "session.thread_created"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
-
-      - `organization_id: string`
 
       - `session_thread_id: string`
 
         ID of the session thread this event refers to.
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionThreadIdledEventData object`
 
       - `type: "session.thread_idled"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
-
-      - `organization_id: string`
 
       - `session_thread_id: string`
 
         ID of the session thread this event refers to.
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookSessionThreadTerminatedEventData object`
 
       - `type: "session.thread_terminated"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
-
-      - `organization_id: string`
 
       - `session_thread_id: string`
 
@@ -445,111 +625,159 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookSessionOutcomeEvaluationEndedEventData object`
 
       - `type: "session.outcome_evaluation_ended"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookVaultCreatedEventData object`
 
       - `type: "vault.created"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `vault_id: string`
 
         ID of the vault that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookVaultArchivedEventData object`
 
       - `type: "vault.archived"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `vault_id: string`
 
         ID of the vault that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookVaultDeletedEventData object`
 
       - `type: "vault.deleted"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `vault_id: string`
 
         ID of the vault that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookVaultCredentialCreatedEventData object`
 
       - `type: "vault_credential.created"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `vault_credential_id: string`
 
         ID of the vault credential that triggered the event.
-
-      - `organization_id: string`
 
       - `vault_id: string`
 
         ID of the vault that owns this credential.
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookVaultCredentialArchivedEventData object`
 
       - `type: "vault_credential.archived"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `vault_credential_id: string`
 
         ID of the vault credential that triggered the event.
-
-      - `organization_id: string`
 
       - `vault_id: string`
 
         ID of the vault that owns this credential.
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookVaultCredentialDeletedEventData object`
 
       - `type: "vault_credential.deleted"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `vault_credential_id: string`
 
         ID of the vault credential that triggered the event.
-
-      - `organization_id: string`
 
       - `vault_id: string`
 
         ID of the vault that owns this credential.
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookVaultCredentialRefreshFailedEventData object`
 
       - `type: "vault_credential.refresh_failed"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `vault_credential_id: string`
 
         ID of the vault credential that triggered the event.
-
-      - `organization_id: string`
 
       - `vault_id: string`
 
@@ -557,59 +785,89 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookSessionUpdatedEventData object`
 
       - `type: "session.updated"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookAgentCreatedEventData object`
 
       - `type: "agent.created"`
 
-      - `id: string`
+      - `agent_id: string`
 
         ID of the agent that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookAgentArchivedEventData object`
 
       - `type: "agent.archived"`
 
-      - `id: string`
+      - `agent_id: string`
 
         ID of the agent that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookAgentDeletedEventData object`
 
       - `type: "agent.deleted"`
 
-      - `id: string`
+      - `agent_id: string`
 
         ID of the agent that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookDeploymentPausedEventData object`
 
       - `type: "deployment.paused"`
 
-      - `id: string`
+      - `deployment_id: string`
 
         ID of the deployment that triggered the event.
 
@@ -617,11 +875,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookDeploymentRunFailedEventData object`
 
       - `type: "deployment_run.failed"`
 
-      - `id: string`
+      - `deployment_run_id: string`
 
         ID of the deployment run that triggered the event.
 
@@ -629,35 +893,53 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookDeploymentCreatedEventData object`
 
       - `type: "deployment.created"`
 
-      - `id: string`
+      - `deployment_id: string`
 
         ID of the deployment that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookDeploymentUpdatedEventData object`
 
       - `type: "deployment.updated"`
 
-      - `id: string`
+      - `deployment_id: string`
 
         ID of the deployment that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookDeploymentUnpausedEventData object`
 
       - `type: "deployment.unpaused"`
 
-      - `id: string`
+      - `deployment_id: string`
 
         ID of the deployment that triggered the event.
 
@@ -665,11 +947,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookAgentUpdatedEventData object`
 
       - `type: "agent.updated"`
 
-      - `id: string`
+      - `agent_id: string`
 
         ID of the agent that triggered the event.
 
@@ -677,23 +965,35 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookDeploymentArchivedEventData object`
 
       - `type: "deployment.archived"`
 
-      - `id: string`
+      - `deployment_id: string`
 
         ID of the deployment that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookDeploymentRunStartedEventData object`
 
       - `type: "deployment_run.started"`
 
-      - `id: string`
+      - `deployment_run_id: string`
 
         ID of the deployment run that triggered the event.
 
@@ -701,11 +1001,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookDeploymentDeletedEventData object`
 
       - `type: "deployment.deleted"`
 
-      - `id: string`
+      - `deployment_id: string`
 
         ID of the deployment that triggered the event.
 
@@ -713,11 +1019,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookDeploymentRunSucceededEventData object`
 
       - `type: "deployment_run.succeeded"`
 
-      - `id: string`
+      - `deployment_run_id: string`
 
         ID of the deployment run that triggered the event.
 
@@ -725,47 +1037,71 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookEnvironmentCreatedEventData object`
 
       - `type: "environment.created"`
 
-      - `id: string`
+      - `environment_id: string`
 
         ID of the environment that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookEnvironmentUpdatedEventData object`
 
       - `type: "environment.updated"`
 
-      - `id: string`
+      - `environment_id: string`
 
         ID of the environment that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookEnvironmentArchivedEventData object`
 
       - `type: "environment.archived"`
 
-      - `id: string`
+      - `environment_id: string`
 
         ID of the environment that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookEnvironmentDeletedEventData object`
 
       - `type: "environment.deleted"`
 
-      - `id: string`
+      - `environment_id: string`
 
         ID of the environment that triggered the event.
 
@@ -773,35 +1109,53 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookMemoryStoreCreatedEventData object`
 
       - `type: "memory_store.created"`
 
-      - `id: string`
+      - `memory_store_id: string`
 
         ID of the memory store that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookMemoryStoreArchivedEventData object`
 
       - `type: "memory_store.archived"`
 
-      - `id: string`
+      - `memory_store_id: string`
 
         ID of the memory store that triggered the event.
 
       - `organization_id: string`
 
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookMemoryStoreDeletedEventData object`
 
       - `type: "memory_store.deleted"`
 
-      - `id: string`
+      - `memory_store_id: string`
 
         ID of the memory store that triggered the event.
 
@@ -809,95 +1163,149 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
       - `workspace_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookSessionBudgetReachedEventData object`
 
       - `type: "session.budget_reached"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `session_id: string`
 
         ID of the session that triggered the event.
 
-      - `organization_id: string`
-
       - `workspace_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookUserProfileEnforcementActionOpenedEventData object`
 
       - `type: "user_profile.enforcement_action_opened"`
 
-      - `id: string`
-
-        ID of the user profile the enforcement action is on.
-
       - `enforcement_action_id: string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `organization_id: string`
+
+      - `user_profile_id: string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookUserProfileEnforcementActionResolvedEventData object`
 
       - `type: "user_profile.enforcement_action_resolved"`
 
-      - `id: string`
-
-        ID of the user profile the enforcement action is on.
-
       - `enforcement_action_id: string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `organization_id: string`
 
+      - `user_profile_id: string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookUserProfileProgramStatusUpdatedEventData object`
 
       - `type: "user_profile.program_status_updated"`
 
-      - `id: string`
+      - `organization_id: string`
+
+      - `user_profile_id: string`
 
         ID of the user profile that triggered the event.
 
-      - `organization_id: string`
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookExternalKeyFailedEventData object`
 
       - `type: "external_key.failed"`
 
-      - `id: string`
+      - `external_key_id: string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `organization_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookExternalKeyRecoveredEventData object`
 
       - `type: "external_key.recovered"`
 
-      - `id: string`
+      - `external_key_id: string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `organization_id: string`
 
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `BetaWebhookExternalStorageFailedEventData object`
 
       - `type: "external_storage.failed"`
 
-      - `id: string`
+      - `external_storage_id: string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `organization_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `BetaWebhookExternalStorageRecoveredEventData object`
 
       - `type: "external_storage.recovered"`
 
-      - `id: string`
+      - `external_storage_id: string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `organization_id: string`
+
+      - `id: string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Event Data
 
@@ -907,175 +1315,253 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `type: "session.created"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionPendingEventData object`
 
     - `type: "session.pending"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionRunningEventData object`
 
     - `type: "session.running"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionIdledEventData object`
 
     - `type: "session.idled"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionRequiresActionEventData object`
 
     - `type: "session.requires_action"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionArchivedEventData object`
 
     - `type: "session.archived"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionDeletedEventData object`
 
     - `type: "session.deleted"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionStatusRescheduledEventData object`
 
     - `type: "session.status_rescheduled"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionStatusRunStartedEventData object`
 
     - `type: "session.status_run_started"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionStatusIdledEventData object`
 
     - `type: "session.status_idled"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionStatusTerminatedEventData object`
 
     - `type: "session.status_terminated"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionThreadCreatedEventData object`
 
     - `type: "session.thread_created"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
-
-    - `organization_id: string`
 
     - `session_thread_id: string`
 
       ID of the session thread this event refers to.
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionThreadIdledEventData object`
 
     - `type: "session.thread_idled"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
-
-    - `organization_id: string`
 
     - `session_thread_id: string`
 
       ID of the session thread this event refers to.
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookSessionThreadTerminatedEventData object`
 
     - `type: "session.thread_terminated"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
-
-    - `organization_id: string`
 
     - `session_thread_id: string`
 
@@ -1083,111 +1569,159 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookSessionOutcomeEvaluationEndedEventData object`
 
     - `type: "session.outcome_evaluation_ended"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookVaultCreatedEventData object`
 
     - `type: "vault.created"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `vault_id: string`
 
       ID of the vault that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookVaultArchivedEventData object`
 
     - `type: "vault.archived"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `vault_id: string`
 
       ID of the vault that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookVaultDeletedEventData object`
 
     - `type: "vault.deleted"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `vault_id: string`
 
       ID of the vault that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookVaultCredentialCreatedEventData object`
 
     - `type: "vault_credential.created"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `vault_credential_id: string`
 
       ID of the vault credential that triggered the event.
-
-    - `organization_id: string`
 
     - `vault_id: string`
 
       ID of the vault that owns this credential.
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookVaultCredentialArchivedEventData object`
 
     - `type: "vault_credential.archived"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `vault_credential_id: string`
 
       ID of the vault credential that triggered the event.
-
-    - `organization_id: string`
 
     - `vault_id: string`
 
       ID of the vault that owns this credential.
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookVaultCredentialDeletedEventData object`
 
     - `type: "vault_credential.deleted"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `vault_credential_id: string`
 
       ID of the vault credential that triggered the event.
-
-    - `organization_id: string`
 
     - `vault_id: string`
 
       ID of the vault that owns this credential.
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookVaultCredentialRefreshFailedEventData object`
 
     - `type: "vault_credential.refresh_failed"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `vault_credential_id: string`
 
       ID of the vault credential that triggered the event.
-
-    - `organization_id: string`
 
     - `vault_id: string`
 
@@ -1195,59 +1729,89 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookSessionUpdatedEventData object`
 
     - `type: "session.updated"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookAgentCreatedEventData object`
 
     - `type: "agent.created"`
 
-    - `id: string`
+    - `agent_id: string`
 
       ID of the agent that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookAgentArchivedEventData object`
 
     - `type: "agent.archived"`
 
-    - `id: string`
+    - `agent_id: string`
 
       ID of the agent that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookAgentDeletedEventData object`
 
     - `type: "agent.deleted"`
 
-    - `id: string`
+    - `agent_id: string`
 
       ID of the agent that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookDeploymentPausedEventData object`
 
     - `type: "deployment.paused"`
 
-    - `id: string`
+    - `deployment_id: string`
 
       ID of the deployment that triggered the event.
 
@@ -1255,11 +1819,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookDeploymentRunFailedEventData object`
 
     - `type: "deployment_run.failed"`
 
-    - `id: string`
+    - `deployment_run_id: string`
 
       ID of the deployment run that triggered the event.
 
@@ -1267,35 +1837,53 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookDeploymentCreatedEventData object`
 
     - `type: "deployment.created"`
 
-    - `id: string`
+    - `deployment_id: string`
 
       ID of the deployment that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookDeploymentUpdatedEventData object`
 
     - `type: "deployment.updated"`
 
-    - `id: string`
+    - `deployment_id: string`
 
       ID of the deployment that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookDeploymentUnpausedEventData object`
 
     - `type: "deployment.unpaused"`
 
-    - `id: string`
+    - `deployment_id: string`
 
       ID of the deployment that triggered the event.
 
@@ -1303,11 +1891,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookAgentUpdatedEventData object`
 
     - `type: "agent.updated"`
 
-    - `id: string`
+    - `agent_id: string`
 
       ID of the agent that triggered the event.
 
@@ -1315,23 +1909,35 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookDeploymentArchivedEventData object`
 
     - `type: "deployment.archived"`
 
-    - `id: string`
+    - `deployment_id: string`
 
       ID of the deployment that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookDeploymentRunStartedEventData object`
 
     - `type: "deployment_run.started"`
 
-    - `id: string`
+    - `deployment_run_id: string`
 
       ID of the deployment run that triggered the event.
 
@@ -1339,11 +1945,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookDeploymentDeletedEventData object`
 
     - `type: "deployment.deleted"`
 
-    - `id: string`
+    - `deployment_id: string`
 
       ID of the deployment that triggered the event.
 
@@ -1351,11 +1963,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookDeploymentRunSucceededEventData object`
 
     - `type: "deployment_run.succeeded"`
 
-    - `id: string`
+    - `deployment_run_id: string`
 
       ID of the deployment run that triggered the event.
 
@@ -1363,47 +1981,71 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookEnvironmentCreatedEventData object`
 
     - `type: "environment.created"`
 
-    - `id: string`
+    - `environment_id: string`
 
       ID of the environment that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookEnvironmentUpdatedEventData object`
 
     - `type: "environment.updated"`
 
-    - `id: string`
+    - `environment_id: string`
 
       ID of the environment that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookEnvironmentArchivedEventData object`
 
     - `type: "environment.archived"`
 
-    - `id: string`
+    - `environment_id: string`
 
       ID of the environment that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookEnvironmentDeletedEventData object`
 
     - `type: "environment.deleted"`
 
-    - `id: string`
+    - `environment_id: string`
 
       ID of the environment that triggered the event.
 
@@ -1411,35 +2053,53 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookMemoryStoreCreatedEventData object`
 
     - `type: "memory_store.created"`
 
-    - `id: string`
+    - `memory_store_id: string`
 
       ID of the memory store that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookMemoryStoreArchivedEventData object`
 
     - `type: "memory_store.archived"`
 
-    - `id: string`
+    - `memory_store_id: string`
 
       ID of the memory store that triggered the event.
 
     - `organization_id: string`
 
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookMemoryStoreDeletedEventData object`
 
     - `type: "memory_store.deleted"`
 
-    - `id: string`
+    - `memory_store_id: string`
 
       ID of the memory store that triggered the event.
 
@@ -1447,95 +2107,149 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
     - `workspace_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookSessionBudgetReachedEventData object`
 
     - `type: "session.budget_reached"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `session_id: string`
 
       ID of the session that triggered the event.
 
-    - `organization_id: string`
-
     - `workspace_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookUserProfileEnforcementActionOpenedEventData object`
 
     - `type: "user_profile.enforcement_action_opened"`
 
-    - `id: string`
-
-      ID of the user profile the enforcement action is on.
-
     - `enforcement_action_id: string`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `organization_id: string`
+
+    - `user_profile_id: string`
+
+      ID of the user profile the enforcement action is on.
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookUserProfileEnforcementActionResolvedEventData object`
 
     - `type: "user_profile.enforcement_action_resolved"`
 
-    - `id: string`
-
-      ID of the user profile the enforcement action is on.
-
     - `enforcement_action_id: string`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `organization_id: string`
 
+    - `user_profile_id: string`
+
+      ID of the user profile the enforcement action is on.
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookUserProfileProgramStatusUpdatedEventData object`
 
     - `type: "user_profile.program_status_updated"`
 
-    - `id: string`
+    - `organization_id: string`
+
+    - `user_profile_id: string`
 
       ID of the user profile that triggered the event.
 
-    - `organization_id: string`
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookExternalKeyFailedEventData object`
 
     - `type: "external_key.failed"`
 
-    - `id: string`
+    - `external_key_id: string`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `organization_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookExternalKeyRecoveredEventData object`
 
     - `type: "external_key.recovered"`
 
-    - `id: string`
+    - `external_key_id: string`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `organization_id: string`
 
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `BetaWebhookExternalStorageFailedEventData object`
 
     - `type: "external_storage.failed"`
 
-    - `id: string`
+    - `external_storage_id: string`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `organization_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `BetaWebhookExternalStorageRecoveredEventData object`
 
     - `type: "external_storage.recovered"`
 
-    - `id: string`
+    - `external_storage_id: string`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `organization_id: string`
+
+    - `id: string`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Failed Event Data
 
@@ -1543,11 +2257,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "external_key.failed"`
 
-  - `id: string`
+  - `external_key_id: string`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `organization_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Recovered Event Data
 
@@ -1555,11 +2275,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "external_key.recovered"`
 
-  - `id: string`
+  - `external_key_id: string`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `organization_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Failed Event Data
 
@@ -1567,11 +2293,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "external_storage.failed"`
 
-  - `id: string`
+  - `external_storage_id: string`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `organization_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Recovered Event Data
 
@@ -1579,11 +2311,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "external_storage.recovered"`
 
-  - `id: string`
+  - `external_storage_id: string`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `organization_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Archived Event Data
 
@@ -1591,13 +2329,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "memory_store.archived"`
 
-  - `id: string`
+  - `memory_store_id: string`
 
     ID of the memory store that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Created Event Data
 
@@ -1605,13 +2349,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "memory_store.created"`
 
-  - `id: string`
+  - `memory_store_id: string`
 
     ID of the memory store that triggered the event.
 
   - `organization_id: string`
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Deleted Event Data
 
@@ -1619,7 +2369,7 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "memory_store.deleted"`
 
-  - `id: string`
+  - `memory_store_id: string`
 
     ID of the memory store that triggered the event.
 
@@ -1627,19 +2377,31 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `workspace_id: string`
 
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Archived Event Data
 
 - `BetaWebhookSessionArchivedEventData object`
 
   - `type: "session.archived"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Budget Reached Event Data
 
@@ -1647,13 +2409,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.budget_reached"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Created Event Data
 
@@ -1661,13 +2429,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.created"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Deleted Event Data
 
@@ -1675,13 +2449,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.deleted"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Idled Event Data
 
@@ -1689,13 +2469,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.idled"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Outcome Evaluation Ended Event Data
 
@@ -1703,13 +2489,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.outcome_evaluation_ended"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Pending Event Data
 
@@ -1717,13 +2509,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.pending"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Requires Action Event Data
 
@@ -1731,13 +2529,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.requires_action"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Running Event Data
 
@@ -1745,13 +2549,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.running"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Idled Event Data
 
@@ -1759,13 +2569,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.status_idled"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Rescheduled Event Data
 
@@ -1773,13 +2589,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.status_rescheduled"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Run Started Event Data
 
@@ -1787,13 +2609,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.status_run_started"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Terminated Event Data
 
@@ -1801,13 +2629,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.status_terminated"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Created Event Data
 
@@ -1815,17 +2649,23 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.thread_created"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
-
-  - `organization_id: string`
 
   - `session_thread_id: string`
 
     ID of the session thread this event refers to.
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Idled Event Data
 
@@ -1833,17 +2673,23 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.thread_idled"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
-
-  - `organization_id: string`
 
   - `session_thread_id: string`
 
     ID of the session thread this event refers to.
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Terminated Event Data
 
@@ -1851,11 +2697,11 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "session.thread_terminated"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
-
-  - `organization_id: string`
 
   - `session_thread_id: string`
 
@@ -1863,19 +2709,31 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `workspace_id: string`
 
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Updated Event Data
 
 - `BetaWebhookSessionUpdatedEventData object`
 
   - `type: "session.updated"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `session_id: string`
 
     ID of the session that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Opened Event Data
 
@@ -1883,15 +2741,21 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "user_profile.enforcement_action_opened"`
 
-  - `id: string`
-
-    ID of the user profile the enforcement action is on.
-
   - `enforcement_action_id: string`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `organization_id: string`
+
+  - `user_profile_id: string`
+
+    ID of the user profile the enforcement action is on.
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Resolved Event Data
 
@@ -1899,15 +2763,21 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "user_profile.enforcement_action_resolved"`
 
-  - `id: string`
-
-    ID of the user profile the enforcement action is on.
-
   - `enforcement_action_id: string`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `organization_id: string`
+
+  - `user_profile_id: string`
+
+    ID of the user profile the enforcement action is on.
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Program Status Updated Event Data
 
@@ -1915,11 +2785,17 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "user_profile.program_status_updated"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `user_profile_id: string`
 
     ID of the user profile that triggered the event.
 
-  - `organization_id: string`
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Archived Event Data
 
@@ -1927,13 +2803,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "vault.archived"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `vault_id: string`
 
     ID of the vault that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Created Event Data
 
@@ -1941,13 +2823,19 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "vault.created"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `vault_id: string`
 
     ID of the vault that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Archived Event Data
 
@@ -1955,17 +2843,23 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "vault_credential.archived"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `vault_credential_id: string`
 
     ID of the vault credential that triggered the event.
-
-  - `organization_id: string`
 
   - `vault_id: string`
 
     ID of the vault that owns this credential.
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Created Event Data
 
@@ -1973,17 +2867,23 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "vault_credential.created"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `vault_credential_id: string`
 
     ID of the vault credential that triggered the event.
-
-  - `organization_id: string`
 
   - `vault_id: string`
 
     ID of the vault that owns this credential.
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Deleted Event Data
 
@@ -1991,17 +2891,23 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "vault_credential.deleted"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `vault_credential_id: string`
 
     ID of the vault credential that triggered the event.
-
-  - `organization_id: string`
 
   - `vault_id: string`
 
     ID of the vault that owns this credential.
 
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Refresh Failed Event Data
 
@@ -2009,11 +2915,11 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `type: "vault_credential.refresh_failed"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `vault_credential_id: string`
 
     ID of the vault credential that triggered the event.
-
-  - `organization_id: string`
 
   - `vault_id: string`
 
@@ -2021,16 +2927,28 @@ url: https://platform.claude.com/docs/en/api/beta/webhooks
 
   - `workspace_id: string`
 
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Vault Deleted Event Data
 
 - `BetaWebhookVaultDeletedEventData object`
 
   - `type: "vault.deleted"`
 
-  - `id: string`
+  - `organization_id: string`
+
+  - `vault_id: string`
 
     ID of the vault that triggered the event.
 
-  - `organization_id: string`
-
   - `workspace_id: string`
+
+  - `id: string`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.

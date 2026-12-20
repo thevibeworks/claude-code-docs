@@ -24,7 +24,7 @@ A **billing account** is the funding pool that pays for one or more organization
 
 ## Billing account
 
-The page shows the account's available balance if your organization uses self-managed seat tiers and either manages the account or is the only organization on it. Otherwise it says why no balance is shown. The balance is shared by every organization the account funds. Your organization's usage against the account balance is shown on the [Analytics](https://claude.com/docs/government/org-admin/analytics.md) page.
+The page shows the account's available balance if your organization uses self-managed seat tiers and either manages the account or is the only organization on it. Otherwise it says why no balance is shown. The balance is shared by every organization the account funds. Your organization's usage is shown on the [Analytics](https://claude.com/docs/government/org-admin/analytics.md) page.
 
 Under the balance, the page shows:
 

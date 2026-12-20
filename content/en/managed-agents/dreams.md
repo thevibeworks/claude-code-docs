@@ -16,6 +16,7 @@ featureMetadata:
     - claude-opus-5
     - claude-sonnet-5-5
     - claude-sonnet-5
+    - claude-haiku-5-5
     - claude-opus-4-8
     - claude-opus-4-7
     - claude-sonnet-4-6
@@ -169,6 +170,17 @@ The dream produces another **output memory store**, separate from the input. The
   )
   puts dream.id # drm_01...
   ```
+
+  ```rust Rust
+  let params = DreamCreateParams::builder()
+      .add_input(BetaDreamInput::memory_store(store_id))
+      .add_input(BetaDreamInput::sessions([session_a, session_b]))
+      .model("claude-opus-5-5")
+      .instructions("Focus on coding-style preferences; ignore one-off debugging notes.")
+      .build();
+  let mut dream = client.beta().dreams().create(params).await?;
+  println!("{}", dream.id); // drm_01...
+  ```
 </CodeGroup>
 
 Dreaming inputs include the pre-existing memory store and an array of sessions. The model you choose runs the dreaming pipeline. Only [select models](https://platform.claude.com/docs/en/managed-agents/dreams#feature-availability) are supported. You can optionally pass `instructions` (csharp, go: `Instructions`) to steer the dreaming process. See [Steer with instructions](https://platform.claude.com/docs/en/managed-agents/dreams#steer-with-instructions).
@@ -285,6 +297,17 @@ Dreams run asynchronously and typically take minutes to a few hours, driven by t
     dream = client.beta.dreams.retrieve(dream.id)
     puts "status=#{dream.status} input_tokens=#{dream.usage.input_tokens}"
   end
+  ```
+
+  ```rust Rust
+  while let BetaDreamStatus::Pending | BetaDreamStatus::Running = dream.status {
+      tokio::time::sleep(Duration::from_secs(10)).await;
+      dream = client.beta().dreams().retrieve(&dream.id).await?;
+      println!(
+          "status={} input_tokens={}",
+          dream.status, dream.usage.input_tokens
+      );
+  }
   ```
 </CodeGroup>
 
@@ -449,6 +472,26 @@ When `status` (csharp, go: `Status`) reaches `completed`, the `memory_store` ent
     )
   end
   ```
+
+  ```rust Rust
+  // After the dream ends, the output holds the rebuilt memory store
+  let output_store_id = dream
+      .outputs
+      .iter()
+      .find_map(|output| match output {
+          BetaDreamOutput::MemoryStore(store) => Some(&store.memory_store_id),
+          _ => None,
+      })
+      .expect("the dream has a memory store");
+
+  let resource = BetaManagedAgentsSessionResourceParams::memory_store(output_store_id);
+  let params = SessionCreateParams::builder()
+      .agent(agent_id)
+      .environment_id(environment_id)
+      .add_resource(resource)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 The dream itself never deletes or modifies its inputs. On `failed` or `canceled` the output store persists with partial contents so you can inspect what was produced before stopping; clean it up through the Memory Stores API if you don’t need it.
@@ -507,6 +550,10 @@ Cancel moves a `pending` or `running` dream to `canceled` immediately. Canceling
   ```ruby Ruby
   client.beta.dreams.cancel(dream.id)
   ```
+
+  ```rust Rust
+  client.beta().dreams().cancel(&dream.id).await?;
+  ```
 </CodeGroup>
 
 ## Archive a dream
@@ -554,6 +601,10 @@ Archive sets `archived_at` (java, php: `archivedAt`; csharp, go: `ArchivedAt`) o
 
   ```ruby Ruby
   client.beta.dreams.archive(dream.id)
+  ```
+
+  ```rust Rust
+  client.beta().dreams().archive(&dream.id).await?;
   ```
 </CodeGroup>
 
@@ -628,6 +679,14 @@ Returns all non-archived dreams in the workspace, newest first. Use `limit` (csh
     puts "#{it.id} #{it.status}"
   end
   ```
+
+  ```rust Rust
+  let params = DreamListParams::new().limit(20);
+  let mut dreams = client.beta().dreams().list(params).auto_pager();
+  while let Some(dream) = dreams.try_next().await? {
+      println!("{} {}", dream.id, dream.status);
+  }
+  ```
 </CodeGroup>
 
 ## Errors
@@ -657,13 +716,11 @@ Dreams are in research preview on select models.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Research preview | Claude API | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Research preview | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
 
 ### Required beta headers
 

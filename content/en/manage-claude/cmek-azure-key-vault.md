@@ -15,6 +15,7 @@ Let Claude Code set up this feature for you
 In Claude:
 
 * Customer-managed encryption keys (CMEK) are [turned on for your organization](https://platform.claude.com/docs/en/manage-claude/cmek#availability).
+* The Compliance API is on, and Anthropic has [approved your organization for Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 * You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](https://platform.claude.com/settings/organization) in the Claude Console or from the **Organization and access** page under **Organization settings** in claude.ai. Whoever creates the key needs it.
 * You’re an Organization Admin on Claude Platform, or an Owner or Primary Owner on Claude Enterprise.
 * On Claude Platform, you have a workspace that [retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect).
@@ -35,7 +36,7 @@ These steps give Anthropic’s multitenant application access to your key:
 * **Name:** `anthropic-cmek-client-us`
 * **Client ID:** `8635ae1a-3e5d-44e8-a4ed-e0f614466f87`
 
-Use only this client ID and name, never ones sent by email or chat. The application requests no Microsoft Graph permissions.
+Use only this client ID and name, never ones sent by email or chat. The application requests no Microsoft Graph permissions. The role you assign lets it read your key’s metadata and use the key to wrap and unwrap other keys.
 
 ### Check the vault
 
@@ -43,11 +44,12 @@ For the lowest latency, use a vault in `northcentralus` or `eastus2`. Run this f
 
 ```bash
 az keyvault show --name <your-vault-name> \
-  --query "{rbac:properties.enableRbacAuthorization, purge:properties.enablePurgeProtection, pub:properties.publicNetworkAccess, net:properties.networkAcls.defaultAction, ipRules:properties.networkAcls.ipRules, uri:properties.vaultUri, tenantId:properties.tenantId}"
+  --query "{sku:properties.sku.name, rbac:properties.enableRbacAuthorization, purge:properties.enablePurgeProtection, pub:properties.publicNetworkAccess, net:properties.networkAcls.defaultAction, ipRules:properties.networkAcls.ipRules, uri:properties.vaultUri, tenantId:properties.tenantId}"
 ```
 
 | Field | Must be |
 | ----- | ----- |
+| `sku` | `"premium"` for an [AES key](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#choose-a-key-type). `"standard"` supports only software-protected RSA keys. |
 | `rbac` | `true` |
 | `purge` | `true`. If it’s `false` or `null`, turn on purge protection first. You can’t turn it off again. |
 | `pub` | `"Enabled"`. Private endpoints aren’t supported. |
@@ -55,9 +57,21 @@ az keyvault show --name <your-vault-name> \
 
 Copy `uri` (the vault URI) and `tenantId`.
 
+### Choose a key type
+
+For every new key, Anthropic strongly recommends 256-bit AES. An AES key requires a Premium vault. RSA keys are also supported.
+
+| Key type | `--kty` value | Size | Vault `sku` |
+| ----- | ----- | ----- | ----- |
+| AES, hardware-protected (strongly recommended) | `oct-HSM` | 256-bit | Premium |
+| RSA, hardware-protected | `RSA-HSM` | 3072-bit or larger | Premium |
+| RSA, software-protected | `RSA` | 3072-bit or larger | Standard or Premium |
+
+If you already use an RSA key for CMEK, don’t add an AES version to it. Moving an existing key to AES isn’t currently supported.
+
 ### Create the key and grant access
 
-On this page, `<ORGANIZATION_UUID>` is your [Anthropic organization ID](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#prerequisites) in lowercase. To use a key you already have, [add the organization tag](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#organization-tag) first.
+On this page, `<ORGANIZATION_UUID>` is your [Anthropic organization ID](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#prerequisites) in lowercase. To use a key you already have, [add the organization tag](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#organization-tag) first. If the vault’s `net` is `"Deny"`, run this page’s `az keyvault key` commands from an address the vault allows.
 
 <Tabs>
   <Tab title="Azure portal">
@@ -80,47 +94,33 @@ On this page, `<ORGANIZATION_UUID>` is your [Anthropic organization ID](https://
         </Frame>
       </Step>
 
-      <Step title="Open the Create a key page">
-        Open your key vault and select **Keys**. Click **Generate/Import**.
-      </Step>
+      <Step title="Create the key in your vault">
+        In Cloud Shell, switch to Bash and run this command. It creates an AES key, limits it to wrapping and unwrapping, and adds the organization tag.
 
-      <Step title="Create an RSA key in your vault">
-        Set these values:
+        ```bash
+        az keyvault key create \
+          --vault-name <your-vault-name> \
+          --name <your-key-name> \
+          --kty oct-HSM --size 256 \
+          --ops wrapKey unwrapKey \
+          --tags anthropic-org-<ORGANIZATION_UUID>=true
+        ```
 
-        * **Name:** a name for the key
-        * **Key type:** RSA
-        * **RSA key size:** 3072 or larger
+        Replace the placeholders:
 
-        Click the link next to **Tags**.
-      </Step>
+        * **`<your-vault-name>`:** the name of your key vault
+        * **`<your-key-name>`:** a name that no other key in the vault uses (reusing a name adds a new version to the existing key)
+        * **`<ORGANIZATION_UUID>`:** your Anthropic organization ID in lowercase
 
-      <Step title="Add the organization tag">
-        Enter these values:
-
-        * **Tag Name:** `anthropic-org-<ORGANIZATION_UUID>`
-        * **Tag Value:** `true`
-
-        Click **OK**, then click **Create**.
-
-        <Frame caption="Create an RSA key sized 3072 or larger, with the tag anthropic-org-<ORGANIZATION_UUID> set to true.">
-          ![Azure Key Vault Create a key page with RSA, 3072 key size, and the anthropic-org tag set to true.](https://platform.claude.com/docs/images/cmek/azure-create-key-tag.png)
-        </Frame>
-      </Step>
-
-      <Step title="Limit the permitted operations">
-        Open the new key, then open its current version. Under **Permitted operations**, clear every checkbox except **Wrap Key** and **Unwrap Key**. Click **Save**.
-
-        <Frame caption="Restrict permitted operations to Wrap Key and Unwrap Key. The key version shows the organization tag.">
-          ![Azure Key Vault key version with 1 tag and Permitted operations limited to Wrap Key and Unwrap Key.](https://platform.claude.com/docs/images/cmek/azure-permitted-operations-tag.png)
-        </Frame>
+        To create an RSA key instead, replace `--kty oct-HSM --size 256` with `--kty RSA-HSM --size 3072` in a Premium vault or `--kty RSA --size 3072` in any vault.
       </Step>
 
       <Step title="Open the key’s access control">
-        Open the key itself, not the vault. Select its **Access control (IAM)** tab and click **Add > Add role assignment**.
+        Open your key vault and select **Keys**. Open the key itself, not the vault. Select its **Access control (IAM)** tab and click **Add > Add role assignment**.
       </Step>
 
       <Step title="Select the role">
-        On the **Role** tab, select **Key Vault Crypto User**. Click **Next**.
+        On the **Role** tab, select **Key Vault Crypto Service Encryption User**. Click **Next**.
       </Step>
 
       <Step title="Add Anthropic’s service principal">
@@ -149,12 +149,14 @@ On this page, `<ORGANIZATION_UUID>` is your [Anthropic organization ID](https://
         ```
       </Step>
 
-      <Step title="Create an RSA key in your vault">
+      <Step title="Create the key in your vault">
+        This command creates an AES key, limits it to wrapping and unwrapping, and adds the organization tag.
+
         ```bash
         az keyvault key create \
           --vault-name <your-vault-name> \
           --name <your-key-name> \
-          --kty RSA --size 3072 \
+          --kty oct-HSM --size 256 \
           --ops wrapKey unwrapKey \
           --tags anthropic-org-<ORGANIZATION_UUID>=true
         ```
@@ -162,10 +164,10 @@ On this page, `<ORGANIZATION_UUID>` is your [Anthropic organization ID](https://
         Replace the placeholders:
 
         * **`<your-vault-name>`:** the name of your key vault
-        * **`<your-key-name>`:** a name for the key
+        * **`<your-key-name>`:** a name that no other key in the vault uses (reusing a name adds a new version to the existing key)
         * **`<ORGANIZATION_UUID>`:** your Anthropic organization ID in lowercase
 
-        For an HSM-backed key, use `--kty RSA-HSM`.
+        To create an RSA key instead, replace `--kty oct-HSM --size 256` with `--kty RSA-HSM --size 3072` in a Premium vault or `--kty RSA --size 3072` in any vault.
       </Step>
 
       <Step title="Grant the Anthropic service principal access to your key">
@@ -173,7 +175,7 @@ On this page, `<ORGANIZATION_UUID>` is your [Anthropic organization ID](https://
         VAULT_ID=$(az keyvault show --name <your-vault-name> --query id -o tsv)
 
         az role assignment create \
-          --role "Key Vault Crypto User" \
+          --role "Key Vault Crypto Service Encryption User" \
           --assignee-object-id <sp-object-id> \
           --assignee-principal-type ServicePrincipal \
           --scope "${VAULT_ID}/keys/<your-key-name>"
@@ -193,7 +195,7 @@ Whoever adds the key in Claude needs the vault URI, the key name, and the tenant
 
 ### Add the organization tag to a key you already have
 
-Verification fails without the organization tag. The key must be RSA, 3072-bit or larger.
+Verification fails without the organization tag. The key must be one of the [supported types](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#choose-a-key-type).
 
 Instead of creating a key, run this command in the Azure CLI or Cloud Shell. It limits the key to `wrapKey` and `unwrapKey`. It also replaces the current version’s tags, so list any you want to keep in `--tags` as `name=value`.
 

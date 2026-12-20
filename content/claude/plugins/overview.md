@@ -14,7 +14,7 @@ agent:
 
 > Add plugins to Claude: what a plugin adds, where to find and install one, and where it's available across chat, Cowork, and Claude Code.
 
-A plugin packages [skills](https://claude.com/docs/skills/overview.md), [MCP connectors](https://claude.com/docs/connectors/getting-started.md), and [commands and agents](#compare-what-each-plugin-component-adds) so you can add them to Claude as one unit. You add plugins from [**Customize > Plugins**](https://claude.ai/customize/plugins) in claude.ai or the Claude desktop app; **Customize** is the page that holds your connectors, skills, and plugins. Each plugin is saved to your account, so it's also available in Cowork and Claude Code without installing it again.
+A plugin packages [skills](https://claude.com/docs/skills/overview.md), [MCP connectors](https://claude.com/docs/connectors/getting-started.md), and [commands and agents](#compare-what-each-plugin-component-adds) so you can add them to Claude as one unit. You add plugins from [**Plugins**](https://claude.ai/customize/plugins) in claude.ai or the Claude desktop app, or from **Customize > Plugins** if your sidebar shows **Customize**. Each plugin is saved to your account, so it's also available in Cowork and Claude Code without installing it again.
 
 This page is for people using plugins in claude.ai, the Claude desktop app, and Cowork.
 
@@ -38,7 +38,7 @@ A plugin's skills and commands are instructions Claude follows, and its connecto
 * **A local connector**: runs a program on a machine, such as your computer or one in the cloud, rather than reaching a service over the internet. The plugin's page marks it **Runs in each session** or lists it apart from the plugin's other connectors
 * **A mod**: code that runs inside Claude Code and can change what it does and shows. See [Decide whether to trust a mod](https://code.claude.com/docs/en/plugins/mods/overview#decide-whether-to-trust-a-mod)
 
-Anthropic reviews plugins listed in the directory: every version gets automated validation and a security scan, and a person reviews a new listing before it goes live, as [Prepare for review](https://claude.com/docs/directory/publish.md#prepare-for-review) describes. That review doesn't cover a plugin you add from a marketplace URL or upload yourself, so add those only from sources you trust.
+Anthropic checks plugins listed in the directory: every version gets automated validation and a security scan, as [Prepare for review](https://claude.com/docs/directory/publish.md#prepare-for-review) describes. Those checks don't cover a plugin you add from a marketplace URL or upload yourself, so add those only from sources you trust.
 
 On [Team and Enterprise plans](https://claude.com/pricing), an Owner controls which sources members see and whether they can add their own, as [Manage plugins for your organization](https://claude.com/docs/plugins/admin.md) covers.
 
@@ -51,6 +51,17 @@ On [the plugins page](https://claude.ai/customize/plugins), you can add a plugin
 * **Add > Upload plugin**: upload a plugin you have as a folder on your computer, as a `.zip` or `.plugin` file. Zip either the plugin folder itself or its contents; both work as long as the archive holds one `.claude-plugin/plugin.json`
 
 [Plugin feature support across platforms](https://claude.com/docs/plugins/platform-support.md#compare-installation-sync-and-admin-controls) lists the size and count limits.
+
+### Upload a plugin file
+
+If you have a plugin as a file, such as one that someone sent you, you can upload it. Choose only plugins from [sources you trust](#before-you-add-a-plugin), then follow these steps:
+
+1. Open [the plugins page](https://claude.ai/customize/plugins). You can also get there in one of these ways, depending on what you see in Claude:
+   * Select **Plugins** in the sidebar.
+   * Go to **Settings > Plugins**, scroll to the bottom, and select **Find and add more plugins**. If you have no plugins yet, select the **Plugins** link there instead.
+   * If your sidebar shows **Customize**, select it, then **Plugins**.
+2. Select **Add** (or **New**), then **Upload plugin**. On Team and Enterprise plans, if the menu doesn't show **Upload plugin**, ask an Owner whether members can add their own plugins.
+3. Choose your `.zip` or `.plugin` file, then select **Upload**. The plugin then appears in your list of plugins.
 
 ### Find the plugin in each app
 
@@ -117,7 +128,7 @@ A plugin can contain skills, commands, MCP connectors, and agents. Chat, Cowork,
 
 ## Manage installed plugins
 
-After you install a plugin, you can turn it off, remove it, disconnect its connectors, or update it from [**Customize > Plugins**](https://claude.ai/customize/plugins/yours). Plugins that other people share with you are listed there too.
+After you install a plugin, you can turn it off, remove it, disconnect its connectors, or update it from [your plugins](https://claude.ai/customize/plugins/yours). You can also open that list from **Settings > Plugins**, or from **Customize > Plugins** if your sidebar shows **Customize**. Plugins that other people share with you are listed there too.
 
 * **Turn off a plugin**: open the plugin and turn off its toggle. If its page has no toggle, turn the plugin off from its menu. On a page with no toggle, a plugin you added yourself from a marketplace or the directory can't be turned off from its menu. Remove it instead, and [add it again](#find-and-add-a-plugin) when you want it back. To turn a plugin back on, open it and turn it on again
 * **Remove a plugin**: remove it from your account from its menu:
@@ -129,9 +140,9 @@ After you install a plugin, you can turn it off, remove it, disconnect its conne
   1. Go to [the plugins page](https://claude.ai/customize/plugins) and select **Add**, then **Manage marketplaces**.
   2. Open the menu beside the marketplace and select **Remove**.
   3. In the **Remove marketplace?** dialog, which lists any plugins that go with the marketplace, select **Remove**. To get the marketplace back, [add it again](#find-and-add-a-plugin), then add the plugins you want.
-* **Disconnect a bundled connector**: open the plugin's **Connectors** tab, or [**Customize > Connectors**](https://claude.ai/customize/connectors/yours), and disconnect it. The plugin stays installed
+* **Disconnect a bundled connector**: find it under **Connectors** on the plugin's page and disconnect it. The plugin stays installed
 * **Use a plugin someone shared with you**: a plugin that another member of your organization shares with you appears in your list of plugins. If it's turned off, open it and turn it on. [What the people you share with get](https://claude.com/docs/plugins/share.md#what-the-people-you-share-with-get) covers which shares stay off until you turn them on and which can arrive turned on. The plugin stays in your list for as long as that person shares it. To share one of your own, see [Share a plugin with specific people](https://claude.com/docs/plugins/share.md#share-a-plugin-with-specific-people)
-* **Get updates**: plugins from a marketplace or the directory update from their source. After a new version syncs from the source, you get it on your account automatically, with nothing to accept. Claude Code's own marketplaces have a separate auto-update setting. To pull the latest from a marketplace you added, select **Check for updates**. For a marketplace you added yourself from github.com, you can also turn on **Sync automatically**. Marketplaces your organization syncs have their own setting, which [Sync your organization's plugins from a repository](https://claude.com/docs/plugins/org-sync.md) covers
+* **Get updates**: plugins from a marketplace or the directory update from their source. After a new version syncs from the source, you get it on your account automatically, with nothing to accept. If an update to one of the [Claude Science plugins](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#what-each-plugin-covers) adds a website, you still get the update, but the new site may not work until it's [allowed](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#allow-a-new-site-from-a-plugin-update). Claude Code's own marketplaces have a separate auto-update setting. To pull the latest from a marketplace you added, select **Check for updates**. For a marketplace you added yourself from github.com, you can also turn on **Sync automatically**. Marketplaces your organization syncs have their own setting, which [Sync your organization's plugins from a repository](https://claude.com/docs/plugins/org-sync.md) covers
 
 If a plugin you added doesn't appear where you expect it, [Install plugins in Cowork](https://claude.com/docs/cowork/guide/plugins.md) covers how the desktop app loads and updates plugins, and [Synced plugins](https://code.claude.com/docs/en/plugins/loading#synced-plugins) covers Claude Code.
 
@@ -161,11 +172,11 @@ You can make a plugin of your own from **Add** on [the plugins page](https://cla
 
 [Create a plugin with Claude](https://claude.com/docs/plugins/create-with-claude.md) covers both, and [Plugin structure and testing](https://claude.com/docs/plugins/build.md) covers building one as a folder for other people to install. On Team and Enterprise plans, you can then [share the plugin with specific people](https://claude.com/docs/plugins/share.md#share-a-plugin-with-specific-people) or [publish it to your organization](https://claude.com/docs/plugins/share.md#publish-a-plugin-to-your-organization).
 
-You can also submit a plugin you build to Anthropic's directory, where, once it passes review, people on Free, Pro, Max, Ultra, Team, and Enterprise plans can find and add it. [Build your first plugin](https://claude.com/docs/plugins/quickstart.md) builds and tests an example plugin, and [Publish to the directory](https://claude.com/docs/directory/publish.md) covers who can submit and what review involves.
+You can also submit a plugin you build to Anthropic's directory, where, once it's published, people on Free, Pro, Max, Ultra, Team, and Enterprise plans can find and add it. [Build your first plugin](https://claude.com/docs/plugins/quickstart.md) builds and tests an example plugin, and [Publish to the directory](https://claude.com/docs/directory/publish.md) covers who can submit and what review involves.
 
 ## Next steps
 
 * [Plugin feature support across platforms](https://claude.com/docs/plugins/platform-support.md): check which of a plugin's components work in chat, Cowork, the desktop app, and Claude Code
 * [Manage plugins for your organization](https://claude.com/docs/plugins/admin.md): make plugins available, installed by default, or required for members
 * [Install plugins](https://code.claude.com/docs/en/plugins/install) in the Claude Code docs: install and manage plugins from the command line, including the ones synced from your account
-* [Publish to the directory](https://claude.com/docs/directory/publish.md): submit a plugin to the directory, where Anthropic reviews it before it's listed
+* [Publish to the directory](https://claude.com/docs/directory/publish.md): submit a plugin to the directory, where Anthropic checks it before it's listed

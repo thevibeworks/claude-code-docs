@@ -56,6 +56,8 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 
 [Security risks and sandbox boundaries](https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks) explains why these settings matter and what they do not protect against. To review and monitor sessions, see [Review and monitor agent sessions](https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring).
 
+On Amazon Bedrock, some of these settings are not available or have other defaults, so check [what differs on Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) first. For what you secure there, see AWS’s [Security and IAM roles for Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-security.html).
+
 If you use Claude Models on Google Cloud (Anthropic managed), read [Access through Google Cloud IAM](https://platform.claude.com/docs/en/managed-agents/secure-deployment#access-through-google-cloud-iam) before you rely on workspaces to limit access.
 
 The [Claude API skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill) that ships with Claude Code has a `managed-agents-secure` command that checks an agent, its environments, and its vaults against this guide:
@@ -225,6 +227,26 @@ The examples on this page use a support agent. It reads a customer’s ticket, l
       }
     }
   )
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::environments::{
+          BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let networking = BetaLimitedNetworkParams::new().allowed_hosts(["help.example.com"]);
+      let config = BetaCloudConfigParams::new().networking(networking);
+      let params = EnvironmentCreateParams::new("support-agent").config(config);
+      let environment = client.beta().environments().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -792,6 +814,57 @@ The following sample limits `web_fetch` to `help.example.com` with `allowed_doma
       }
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      BetaManagedAgentsAgentToolParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsCustomToolInputSchema,
+      BetaManagedAgentsCustomToolParams, BetaManagedAgentsPermissionPolicy,
+      BetaManagedAgentsReadToolConfigParams, BetaManagedAgentsWebFetchToolConfigParams,
+      BetaManagedAgentsWriteToolConfigParams,
+  };
+  use serde_json::json;
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .enabled(false)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let read = BetaManagedAgentsReadToolConfigParams::new()
+          .enabled(true)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+      let write = BetaManagedAgentsWriteToolConfigParams::new()
+          .enabled(true)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
+          .enabled(true)
+          .allowed_domains(["help.example.com"])
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .default_config(defaults)
+          .add_config(read)
+          .add_config(write)
+          .add_config(web_fetch);
+
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": {
+              "order_id": { "type": "string", "description": "The order ID from the ticket" },
+          },
+          "required": ["order_id"],
+      }))?;
+      let lookup_order = BetaManagedAgentsCustomToolParams::builder()
+          .name("lookup_order")
+          .description(
+              "Look up one order by its ID. Returns the status, the items, and the delivery date.",
+          )
+          .input_schema(schema)
+          .build();
+
+      let tools: Vec<BetaManagedAgentsAgentToolParams> = vec![toolset.into(), lookup_order.into()];
+      Ok(())
+  }
   ```
 </CodeGroup>
 

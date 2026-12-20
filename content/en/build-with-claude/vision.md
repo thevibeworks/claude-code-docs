@@ -35,7 +35,7 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): stable
     Claude Models on Google Cloud (Google managed):
       availability: stable
-      note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+      note: Only base64 image sources. A lower [request size limit](https://platform.claude.com/docs/en/api/overview#request-size-limits) than the Claude API's.
     Microsoft Foundry: stable
 ---
 
@@ -328,6 +328,24 @@ On the API, provide images to Claude as `image` content blocks using one of thre
 
   puts message
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+
+  let question = MessageParam::user([
+      ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 ### URL-based image example
@@ -560,6 +578,23 @@ On the API, provide images to Claude as `image` content blocks using one of thre
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+  let question = MessageParam::user([
+      ImageBlockParam::from_url(image_url).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -897,6 +932,40 @@ To follow the examples with the image that they use, first download the [sample 
   )
 
   puts message.content
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Upload,
+      types::messages::{
+          ContentBlockParam, ImageBlockParam, MessageCreateParams, MessageParam, Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      // Upload the image file
+      let upload = Upload::from_path("vision-example.jpg")
+          .await?
+          .content_type("image/jpeg");
+      let file = client.files().upload(upload).await?;
+
+      // Use the uploaded file in a message
+      let question = MessageParam::user([
+          ImageBlockParam::from_file_id(&file.id).into(),
+          ContentBlockParam::text("Describe this image."),
+      ]);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{:#?}", message.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1267,6 +1336,28 @@ You can include multiple images in a single request, and Claude analyzes them jo
 
   puts message
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+  let image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
+
+  let question = MessageParam::user([
+      ContentBlockParam::text("Image 1:"),
+      ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("Image 2:"),
+      ImageBlockParam::from_base64(image2_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("How are these images different?"),
+  ]);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 In a multi-turn conversation, add new images in later `user` turns the same way. Claude has access to every image from earlier turns, so follow-up questions such as “Are these similar to the first two?” work without including the earlier images again in the new turn’s content.
@@ -1366,6 +1457,22 @@ Always carefully review and verify Claude’s image interpretations, especially 
 
 ***
 
+## Turn off images and PDFs by URL
+
+An organization admin can turn off **Allow images and PDFs by URL** on the [**Capabilities**](https://platform.claude.com/settings/capabilities) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+
+* A Messages API request that includes an image or PDF with a `url` source fails with the error code `organization_media_urls_disabled`.
+* In a [message batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing), each such request gets an `errored` result.
+* In a [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) session, the agent continues without any image or PDF that has a `url` source, including one sent before the setting was turned off. The agent doesn’t get a dropped file back when the setting is turned on again, so send it again in a new message.
+
+Base64-encoded and `file_id` sources keep working.
+
+The setting is available only on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+
+The **Capabilities** page has separate settings for [web search](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool), [web fetch](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool), and the [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#turn-off-the-mcp-connector-for-your-organization).
+
+***
+
 ## FAQ
 
 <AccordionGroup>
@@ -1374,7 +1481,7 @@ Always carefully review and verify Claude’s image interpretations, especially 
   </Accordion>
 
   <Accordion title="Can Claude read image URLs?">
-    Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](https://platform.claude.com/docs/en/build-with-claude/vision#url-based-image-example).
+    Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](https://platform.claude.com/docs/en/build-with-claude/vision#url-based-image-example). An organization admin can [turn off images by URL](https://platform.claude.com/docs/en/build-with-claude/vision#turn-off-images-and-pdfs-by-url).
   </Accordion>
 
   <Accordion title="Is there a limit to the image file size I can upload?">
@@ -1432,24 +1539,44 @@ Vision (images) is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Always on.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) |
-| Available<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | All models |
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available<sup>1</sup> | All models |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available<sup>2</sup> | All models |
+
+1. Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+2. Base64 sources only.
+
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available<sup>1</sup> | All models |
 
 1. Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed)
 
-* Availability: Always on
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available<sup>1</sup> | All models |
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Available<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+1. Only base64 image sources. A lower [request size limit](https://platform.claude.com/docs/en/api/overview#request-size-limits) than the Claude API’s.
 
-1. Base64 sources only.
+#### [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | All models |

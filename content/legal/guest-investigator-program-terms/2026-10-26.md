@@ -11,7 +11,7 @@ latest: true
 
 Effective 2026-10-26
 
-The Anthropic Sciences Guest Investigator Program (the “Program”) is sponsored by Anthropic, PBC (“Anthropic,” “we,” “our,” or “us”). The Program and all applications and participation are subject to and governed by Anthropic’s privacy policy available at https://privacy.claude.com/en/ (“Privacy Policy”) and these terms (together with the Privacy Policy, these “Terms”). By applying to or participating in the Program, you agree to these Terms.
+The Anthropic Sciences Guest Investigator Program (the “Program”) is sponsored by Anthropic, PBC (“Anthropic,” “we,” “our,” or “us”). The Program and all applications and participation are subject to and governed by Anthropic’s privacy policy available at https://www.anthropic.com/legal/privacy (“Privacy Policy”) and these terms (together with the Privacy Policy, these “Terms”). By applying to or participating in the Program, you agree to these Terms.
 
 ## 1. Program
 
@@ -91,7 +91,7 @@ Describe your problem using publicly available information only.
 
 7.2 Publicly Available Data. Anthropic’s work uses publicly available data and information, together with the description of the problem that the Selected Collaborator provides (“Problem Information”). Problem Information must not include Restricted Information. You acknowledge that Problem Information may appear in published Research Outputs.
 
-7.3 Privacy. Anthropic processes personal information of applicants and Selected Collaborators in accordance with the Privacy Policy (see https://privacy.claude.com/en/).
+7.3 Privacy. Anthropic processes personal information of applicants and Selected Collaborators in accordance with the Privacy Policy (see https://www.anthropic.com/legal/privacy).
 
 ## 8. Intellectual Property
 

@@ -22,6 +22,8 @@ Then destroy or replace the resource. After a replacement, set `deletion_protect
 
 Change a resource’s address with `moved` blocks, and stop managing one with a `removed` block with `lifecycle { destroy = false }`. Add `lifecycle { prevent_destroy = true }` to anything that a mistaken plan must never archive.
 
+A `moved` block can’t change a resource’s type: the plan stops with `Unable to Move Resource State`. To change a workspace from `anthropic_workspace` to `anthropic_beta_workspace`, follow the steps on the [`anthropic_beta_workspace`](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs/resources/beta_workspace) reference page.
+
 ## Rename a service account
 
 A rename replaces a service account. To rename one that a federation rule targets:

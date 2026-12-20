@@ -16,7 +16,7 @@ agent:
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
+> Claude Science has moved from the standalone Claude Science desktop app into Claude. Access to the standalone app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027. **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 In the Claude Science desktop app, an artifact is a file Claude saves into the project: a figure, processed dataset, report, notebook, or other output. Artifacts are stored in the app's data folder, on the computer or server where you use the app, and persist until you delete them. Files Claude writes in a session's [workspace folder](https://claude.com/docs/claude-science/core-concepts.md#projects-and-sessions) are temporary. Claude Science clears that folder about 12 hours after Claude's last reply in the session, even if the session is still open. Each [delegated track](https://claude.com/docs/claude-science/core-concepts.md#delegation) has a workspace folder of its own, which is cleared about 6 hours after the track ends. To keep one of these files, ask Claude to save it as an artifact.
 

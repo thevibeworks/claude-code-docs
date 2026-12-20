@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side memory storage where you control data retention.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side memory storage where you control data retention.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -302,6 +302,20 @@ Using the memory tool takes two steps:
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("Help me respond to this customer service ticket.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(2048)
+      .messages([question])
+      .add_tool(MemoryTool20250818::new())
+      .build();
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -732,6 +746,147 @@ Four SDKs provide memory tool helpers that handle the tool interface and the loo
     messages << {role: "assistant", content: message.content} << {role: "user", content: tool_results}
   end
   ```
+
+  ```rust Rust
+  use std::collections::BTreeMap;
+
+  use anthropic::{
+      Client,
+      types::{
+          beta::messages::BetaMemoryTool20250818Command as Command,
+          messages::{MemoryTool20250818, MessageCreateParams, MessageParam, Model, StopReason},
+      },
+  };
+
+  /// An in-memory store that maps memory file paths to their contents.
+  /// Use your own storage in production.
+  type Store = BTreeMap<String, String>;
+
+  fn view(store: &Store, path: &str) -> Result<String, String> {
+      if let Some(text) = store.get(path) {
+          let numbered: String = (1..)
+              .zip(text.lines())
+              .map(|(number, line)| format!("\n{number:6}\t{line}"))
+              .collect();
+          Ok(format!(
+              "Here's the content of {path} with line numbers:{numbered}"
+          ))
+      } else if path == "/memories" {
+          let listing: String = store
+              .keys()
+              .map(|stored| format!("\n1.0K\t{stored}"))
+              .collect();
+          Ok(format!(
+              "Here're the files and directories up to 2 levels deep in {path}, \
+              excluding hidden items and node_modules:\n1.0K\t/memories{listing}"
+          ))
+      } else {
+          Err(format!(
+              "The path {path} does not exist. Please provide a valid path."
+          ))
+      }
+  }
+
+  fn execute_memory(store: &mut Store, command: Command) -> Result<String, String> {
+      let path = command.path().unwrap_or_default().to_string();
+      match command {
+          Command::View(_) => view(store, &path),
+          Command::Create(input) => {
+              store.insert(input.path, input.file_text);
+              Ok(format!("File created successfully at: {path}"))
+          }
+          Command::StrReplace(input) => {
+              let old_str = input.old_str;
+              match store.get_mut(&path) {
+                  Some(text) if text.matches(&old_str).count() > 1 => Err(format!(
+                      "No replacement was performed. Multiple occurrences of \
+                      old_str `{old_str}` in {path}. Please ensure it is unique"
+                  )),
+                  Some(text) if text.contains(&old_str) => {
+                      *text = text.replace(&old_str, &input.new_str.unwrap_or_default());
+                      Ok("The memory file has been edited.".to_string())
+                  }
+                  _ => Err(format!(
+                      "No replacement was performed, \
+                      old_str `{old_str}` did not appear verbatim in {path}."
+                  )),
+              }
+          }
+          Command::Insert(input) => {
+              let Some(text) = store.get_mut(&path) else {
+                  return Err(format!("Error: The path {path} does not exist"));
+              };
+              let mut lines: Vec<_> = text.split('\n').collect();
+              match usize::try_from(input.insert_line) {
+                  Ok(index) if index <= lines.len() => {
+                      lines.splice(index..index, input.insert_text.lines());
+                      *text = lines.join("\n");
+                      Ok(format!("The file {path} has been edited."))
+                  }
+                  _ => Err(format!(
+                      "Error: Invalid `insert_line` parameter: {}. \
+                      It should be within the range of lines of the file: [0, {}]",
+                      input.insert_line,
+                      lines.len()
+                  )),
+              }
+          }
+          Command::Delete(_) => match store.remove(&path) {
+              Some(_) => Ok(format!("Successfully deleted {path}")),
+              None => Err(format!("Error: The path {path} does not exist")),
+          },
+          Command::Rename(input) => {
+              let (old_path, new_path) = (input.old_path, input.new_path);
+              if store.contains_key(&new_path) {
+                  return Err(format!("Error: The destination {new_path} already exists"));
+              }
+              let Some(text) = store.remove(&old_path) else {
+                  return Err(format!("Error: The path {old_path} does not exist"));
+              };
+              store.insert(new_path.clone(), text);
+              Ok(format!("Successfully renamed {old_path} to {new_path}"))
+          }
+          other => Err(format!("Error: unknown command {}", other.kind())),
+      }
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let mut store = Store::new();
+
+      let question = MessageParam::user("Remember that customer Acme Corp prefers email follow-ups.");
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(MemoryTool20250818::new())
+          .build();
+      let mut message = client.messages().create(&params).await?;
+
+      while message.stop_reason == Some(StopReason::ToolUse) {
+          let tool_results: Vec<_> = message
+              .tool_uses()
+              .map(|call| {
+                  let result = match call.parse_input() {
+                      Ok(command) => execute_memory(&mut store, command),
+                      Err(error) => Err(error.to_string()),
+                  };
+                  match result {
+                      Ok(text) => call.result(text),
+                      Err(error) => call.error_result(error),
+                  }
+              })
+              .collect();
+          params = params
+              .add_message(message)
+              .add_message(MessageParam::user(tool_results));
+          message = client.messages().create(&params).await?;
+      }
+      println!("{:#?}", message.content);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The in-memory stores in the Go, PHP, and Ruby examples keep them self-contained: each one dispatches on the `command` field in the `tool_use` block’s `input` and returns the strings described under [Tool commands](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#tool-commands). A production handler also needs the [path validation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#path-traversal-protection) these demonstration stores skip. For the SDKs’ own complete examples, see:
@@ -1054,13 +1209,11 @@ Memory tool is available on every model and eligible for zero data retention and
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-
-| Status | Models |
-| ----- | ----- |
-| Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 
@@ -1068,7 +1221,7 @@ Memory tool is available on every model and eligible for zero data retention and
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side memory storage where you control data retention. | — |
 
 Applicable endpoints:

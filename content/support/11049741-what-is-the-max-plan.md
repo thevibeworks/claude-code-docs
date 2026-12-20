@@ -18,6 +18,8 @@ The Max plan is designed for users who collaborate with Claude frequently and ne
 
 - **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
+- **Claude profile (beta):** Choose a username and add artifacts you've made to your profile. Public profiles aren't available in all regions. Learn more about **[creating a Claude profile and choosing a username](https://support.claude.com/en/articles/18519800-create-a-claude-profile-and-choose-a-username)**.
+
 **Need more usage?** Learn more about the **[Ultra plan](https://support.claude.com/en/articles/17728952)**.
 
 ---

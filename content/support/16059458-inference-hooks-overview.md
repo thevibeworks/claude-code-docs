@@ -2,7 +2,7 @@
 
 Inference hooks lets your compliance team inspect and enforce policy on every prompt, tool call response, and uploaded file text before it reaches Claude.
 
-Inference hooks are generally available to Enterprise plans and cover Claude, Claude Code, Cowork, and all other Claude Enterprise products. They can be turned on and managed by Owners and Primary Owners.
+Inference hooks are generally available to Enterprise plans and cover Claude, Claude Code, Cowork, and all other Claude Enterprise products. They can be turned on and managed by Owners and Primary Owners. Hooks also run in Claude Duet. Test your policy there before you rely on it to block requests.
 
 When you turn on inference hooks, Claude sends every prompt to a server you host before it starts generating a response. With the "Validate tool calls" setting on, it also sends tool calls to that server before they run. Your server checks the prompt against your policy, then answers **allow** or **deny**. Claude waits for that answer before it continues. If your server can't be reached, returns an error, or doesn't answer in time, your **["Failure handling" setting](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration)** decides what happens. By default, the request goes ahead without a check. To block it instead, set "Mode" to "Block the request" under "Failure handling."
 

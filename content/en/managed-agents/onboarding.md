@@ -143,6 +143,15 @@ Once your agent works as expected:
     title: "My first session"
   )
   ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent("agent_01J8XkN5uT3vHpLqRfWdY2")
+      .environment_id("env_01K2mPsT7hNwR4jXuLvCqD8")
+      .title("My first session")
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 ## Availability
@@ -151,13 +160,11 @@ Console agent builder is in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

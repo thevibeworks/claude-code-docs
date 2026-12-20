@@ -81,7 +81,7 @@ Both self-serve and sales-assisted Enterprise plans include the same features an
 | **How to purchase**         | **[Online](https://claude.ai/create/enterprise?utm_source=support&utm_medium=article&utm_content=enterprise-plan_self-serve_intro)** | Through our **[Sales team](https://claude.com/contact-sales?utm_source=support&utm_medium=article&utm_content=enterprise-plan_contact-sales_intro)** |
 | **Minimum number of seats** | 20                                                                                                                                   | 50                                                                                                                                                   |
 | **Payment methods**         | Credit card, ACH\*                                                                                                                   | Credit card†, ACH, invoicing                                                                                                                         |
-| **Accepted currency**       | USD only                                                                                                                             | Multi-currency supported                                                                                                                             |
+| **Accepted currency**       | USD only                                                                                                                             | USD only                                                                                                                                             |
 | **Usage billing**           | Credits purchased upfront                                                                                                            | Billed monthly in arrears                                                                                                                            |
 | **HIPAA-readiness / BAA**   | Available                                                                                                                            | Available                                                                                                                                            |
 
@@ -89,7 +89,9 @@ Both self-serve and sales-assisted Enterprise plans include the same features an
 
 †For sales-assisted invoices of $50,000 or more, only bank transfer (ACH or wire) is available.
 
-**When to contact Sales:** If your organization needs invoicing, dedicated customer success management, or to pay with a currency other than USD, reach out to our **[Sales team](https://claude.com/contact-sales)** to set up a sales-assisted Enterprise plan.
+**When to contact Sales:** If your organization needs invoicing or dedicated customer success management, reach out to our **[Sales team](https://claude.com/contact-sales)** to set up a sales-assisted Enterprise plan.
+
+**Billing currency:** Enterprise is billed in USD on both self-serve and sales-assisted plans. If your Team plan is billed in another currency, **[contact our Sales team](https://claude.com/contact-sales)** to upgrade.
 
 ---
 

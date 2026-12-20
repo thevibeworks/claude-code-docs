@@ -73,12 +73,25 @@ A new app starts in testing. Until it’s live, only people on its **Test users*
 
 ## Set up client authentication
 
-Your back end proves that a request to `auth.claude.com` comes from your app with a client assertion: a short-lived JWT that your identity provider issues to your back end. Anthropic doesn’t issue client secrets for OAuth apps. To set up client authentication:
+Your back end proves that a request to `auth.claude.com` comes from your app by sending a client assertion. A client assertion is a short-lived JWT that your identity provider issues to your back end. To set up client authentication, follow these steps:
 
-1. On the app’s **Client authentication** tab, select your **Identity provider**, the issuer that signs your back end’s tokens, such as AWS, Google Cloud, or Kubernetes. To add one, click **Register a new issuer**, fill it in, and click **Register**, or see [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation).
-2. Set a **Subject pattern** that your back end’s tokens match in their `sub` claim, or set claim conditions under **Advanced match options**. `auth.claude.com` accepts any token from your identity provider that matches them, so make them as narrow as your back end allows. For the pattern’s syntax, see [Rule matching semantics](https://platform.claude.com/docs/en/manage-claude/wif-reference#rule-matching-semantics).
-3. Click **Save**. The tab then displays the **Expected audience**.
-4. Have your identity provider issue your back end’s client assertions with exactly that audience in their `aud` claim. Keep their lifetime short, within your issuer’s [maximum lifetime](https://platform.claude.com/docs/en/manage-claude/wif-reference#jwt-verification), 1 hour by default: anyone who intercepts a client assertion can use it until it expires.
+<Steps>
+  <Step title="Select your identity provider">
+    On the app’s **Client authentication** tab, select your **Identity provider**, the issuer that signs your back end’s tokens, such as AWS, Google Cloud, or Kubernetes. To add one, click **Register a new issuer**, fill it in, and click **Register**, or see [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation).
+  </Step>
+
+  <Step title="Set which tokens match">
+    Set a **Subject pattern** that your back end’s tokens match in their `sub` claim, or set claim conditions under **Advanced match options**. `auth.claude.com` accepts any token from your identity provider that matches them, so make them as narrow as your back end allows. For the pattern’s syntax, see [Rule matching semantics](https://platform.claude.com/docs/en/manage-claude/wif-reference#rule-matching-semantics).
+  </Step>
+
+  <Step title="Save the settings">
+    Click **Save**. The tab then displays the **Expected audience**.
+  </Step>
+
+  <Step title="Issue client assertions">
+    Have your identity provider issue your back end’s client assertions with exactly that audience in their `aud` claim. Keep their lifetime short, within your issuer’s [maximum lifetime](https://platform.claude.com/docs/en/manage-claude/wif-reference#jwt-verification), 1 hour by default: anyone who intercepts a client assertion can use it until it expires.
+  </Step>
+</Steps>
 
 For every claim that a client assertion must contain, see [Client assertion claims](https://platform.claude.com/docs/en/manage-claude/oauth-apps/endpoints-and-parameters#client-assertion-claims).
 
@@ -234,7 +247,7 @@ To give such a customer their own tokens:
 ## Next steps
 
 <CardGroup cols={1}>
-  <Card title="Link your Claude organization button" icon="link" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button">
+  <Card title="Link your Claude organization button" icon="link" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons#linked-billing">
     The button that sends a customer from your product to approve your app
   </Card>
 </CardGroup>

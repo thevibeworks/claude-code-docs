@@ -752,6 +752,93 @@ The following loop shows this placement. Each assistant turn goes back exactly a
 
   puts response.content.find { it.type == :text }&.text
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaStopReason, BetaSystemMessageParam,
+                  BetaSystemMessageParamClearAt, BetaTool, BetaToolResultBlockParam,
+                  BetaToolUseBlock, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+  use schemars::JsonSchema;
+  use serde::Deserialize;
+
+  const BATCH_NUDGE: &str = "First privately list what you need next; then request every item \
+      that doesn't depend on another's result in this one response.";
+
+  // In-memory files stand in for a working directory so the sample runs anywhere.
+  const PYPROJECT: &str = r#"[project]
+  name = "demo"
+  version = "0.1.0"
+  description = "Demo project for the batching example"
+  "#;
+  const README: &str = "\
+  # demo
+
+  A small demo project. Run `demo --help` for usage.
+  ";
+
+  #[derive(Deserialize, JsonSchema)]
+  struct ReadFile {
+      path: String,
+  }
+
+  fn read_file(call: &BetaToolUseBlock) -> BetaToolResultBlockParam {
+      let ReadFile { path } = match call.parse_input::<ReadFile>() {
+          Ok(input) => input,
+          Err(error) => return call.error_result(error.to_string()),
+      };
+      match path.as_str() {
+          "pyproject.toml" => call.result(PYPROJECT),
+          "README.md" => call.result(README),
+          path => call.error_result(format!("File not found: {path}")),
+      }
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let tool = BetaTool::for_type::<ReadFile>("read_file")
+          .description("Read a UTF-8 text file from the working directory.");
+      let question = BetaMessageParam::user("Summarize pyproject.toml and README.md.");
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeFable5_1)
+          .max_tokens(16_000)
+          .messages([question])
+          .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21)
+          .add_tool(tool)
+          .build();
+
+      let mut response = client.beta().messages().create(&params).await?;
+      while response.stop_reason == Some(BetaStopReason::ToolUse) {
+          let tool_results: Vec<_> = response.tool_uses().map(read_file).collect();
+          let nudge = BetaSystemMessageParam::new(BATCH_NUDGE)
+              .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
+          params = params
+              // Append the assistant turn exactly as returned, thinking blocks included.
+              .add_message(response)
+              // Send the tool results as the user turn, then a fresh copy of the nudge as a
+              // turn-scoped system message. Leave earlier copies in place: the API clears them,
+              // so the model sees only the newest one.
+              .add_message(BetaMessageParam::user(tool_results))
+              .add_message(nudge);
+          response = client.beta().messages().create(&params).await?;
+      }
+
+      println!("{}", response.text());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Keep the conversation history append-only

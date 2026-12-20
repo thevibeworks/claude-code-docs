@@ -114,7 +114,7 @@ To get support:
 
 2. Click your initials or name in the lower left corner.
 
-3. Select "Get help."
+3. Select "Help," then select "Get help."
 
 4. Use the support messenger to:
 

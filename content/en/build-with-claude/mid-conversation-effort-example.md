@@ -279,6 +279,46 @@ The example is a single file. The constants control the effort level, the fan-ou
   TURNS_BETWEEN_REFRESHERS = 10
   JOURNAL_PATH = ENV["ORCH_JOURNAL"].to_s.empty? ? "orchestration_journal.json" : ENV["ORCH_JOURNAL"]
   ```
+
+  ```rust Rust
+  // cargo add anthropic serde tokio --features anthropic/schemars,serde/derive,tokio/full
+  // cargo add anyhow futures schemars serde_json sha2 tempfile
+  use std::{collections::HashMap, env, fs, io, process::Stdio, sync::LazyLock, time::Duration};
+
+  use anthropic::{
+      Client,
+      types::messages::{
+          EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason, Tool,
+          ToolBash20250124, ToolResultBlockParam, ToolUseBlock,
+      },
+  };
+  use anyhow::{bail, ensure};
+  use futures::{StreamExt, stream};
+  use schemars::JsonSchema;
+  use serde_json::Value;
+  use sha2::{Digest, Sha256};
+  use tempfile::TempDir;
+  use tokio::{process::Command, time::timeout};
+
+  const MODEL: Model = Model::ClaudeOpus5_5;
+  const EFFORT: EffortLevel = EffortLevel::XHigh;
+
+  const SYSTEM_PROMPT: &str =
+      "You are a helpful general-purpose agent. Answer the user's request directly.";
+
+  const REQUEST_TIMEOUT: Duration = Duration::from_mins(10);
+  const BASH_TIMEOUT: Duration = Duration::from_mins(1);
+  const TOOL_RESULT_MAX_CHARS: usize = 8000;
+  const MAX_CONCURRENT: usize = 10;
+  const TURNS_BETWEEN_REFRESHERS: u32 = 10;
+
+  static DOC_TEST_MODE: LazyLock<bool> = LazyLock::new(|| env::var("DOC_TEST_MODE").is_ok());
+  static MAX_TOTAL_SUBTASKS: LazyLock<usize> = LazyLock::new(|| if *DOC_TEST_MODE { 2 } else { 200 });
+  static MAX_SUBAGENT_TURNS: LazyLock<u32> = LazyLock::new(|| if *DOC_TEST_MODE { 1 } else { 15 });
+  static MAX_MAIN_TURNS: LazyLock<u32> = LazyLock::new(|| if *DOC_TEST_MODE { 1 } else { 30 });
+  static JOURNAL_PATH: LazyLock<String> =
+      LazyLock::new(|| env::var("ORCH_JOURNAL").unwrap_or("orchestration_journal.json".into()));
+  ```
 </CodeGroup>
 
 ## Define the mode reminders
@@ -383,6 +423,19 @@ The reminders are short on purpose. They flip the mode and point at the tool des
     "Orchestration mode is still on. Use the Workflow tool; see its standing consent section."
   MODE_EXIT =
     "Orchestration mode is off. The Workflow tool's standard opt-in rule applies again."
+  ```
+
+  ```rust Rust
+  const MODE_ENTER: &str = "\
+      Orchestration mode is on: optimize for the most exhaustive, correct answer rather than \
+      the fastest one. Use the Workflow tool on every substantive task, sized to the problem's \
+      natural decomposition rather than the maximum the tool allows. See the Workflow tool's \
+      description for standing consent, granularity guidance, and quality patterns. Work solo \
+      only on conversational or trivial turns.";
+  const MODE_REFRESH: &str =
+      "Orchestration mode is still on. Use the Workflow tool; see its standing consent section.";
+  const MODE_EXIT: &str =
+      "Orchestration mode is off. The Workflow tool's standard opt-in rule applies again.";
   ```
 </CodeGroup>
 
@@ -888,6 +941,74 @@ The Workflow tool carries the real behavioral contract: the opt-in rule, the sta
       required: ["summary", "findings"]
     }
   }.freeze
+  ```
+
+  ```rust Rust
+  const WORKFLOW_DESCRIPTION: &str = "\
+  Orchestrate a multiagent workflow: split a large task into independent subtasks \
+  and run them as parallel agents, then collect their results.
+
+  Opt-in: only use this tool when the user explicitly asks for a workflow, or when a \
+  system message confirms that orchestration mode is on.
+
+  Quality patterns: adversarial verification (a second wave of agents checks the first \
+  wave's findings against the source), a completeness critic (one agent hunts for what \
+  the others missed), and multiphase sequencing (understand, design, implement, and \
+  review as separate workflow calls, reading results between phases). A useful default \
+  is hybrid: scout inline first to discover the work-list, then fan out over it.
+
+  Granularity: scope each subtask to a distinct concern, component, or question rather \
+  than per line or per file section. Scale the count to what the user asked for: a \
+  focused review of a module of a few hundred lines rarely needs more than about ten \
+  subtasks; a broad audit of a large codebase can justify more.
+
+  Standing consent: while a system message confirms orchestration mode is on, that \
+  opt-in is standing. Author and run a workflow for every substantive task by default, \
+  and lean toward verifying findings adversarially. Work solo only on conversational \
+  turns or trivial mechanical edits. When a system message says the mode is off, \
+  revert to the opt-in rule above.";
+
+  #[derive(JsonSchema)]
+  struct Workflow {
+      /// Independent subtask prompts to run as parallel agents
+      subtasks: Vec<String>,
+  }
+
+  fn workflow_tool() -> Tool {
+      Tool::for_type::<Workflow>("Workflow").description(WORKFLOW_DESCRIPTION)
+  }
+
+  #[derive(JsonSchema)]
+  struct Report {
+      /// Two or three sentences of synthesis
+      summary: String,
+      findings: Vec<Finding>,
+  }
+
+  #[derive(JsonSchema)]
+  struct Finding {
+      /// The finding, one sentence
+      claim: String,
+      /// How it was verified (file, line, or command output)
+      evidence: String,
+      severity: Severity,
+  }
+
+  #[derive(JsonSchema)]
+  #[schemars(rename_all = "lowercase")]
+  enum Severity {
+      High,
+      Medium,
+      Low,
+      Info,
+  }
+
+  fn report_tool() -> Tool {
+      Tool::for_type::<Report>("report_findings").description(
+          "Report the final findings for your subtask. Call this exactly once, when you are \
+           done investigating; it ends your task.",
+      )
+  }
   ```
 </CodeGroup>
 
@@ -1451,6 +1572,76 @@ The bash handler runs the requested command with a timeout, captures combined st
     end
   end
   ```
+
+  ```rust Rust
+  /// Bash runs where the example was launched. In DOC_TEST_MODE, the docs harness
+  /// points it at a throwaway fixture directory instead, removed on exit.
+  fn enter_fixture_dir() -> io::Result<TempDir> {
+      let dir = TempDir::new()?;
+      let sample = "\
+  def fib(n):
+      return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+  print(fib(10))
+  ";
+      fs::write(dir.path().join("sample.py"), sample)?;
+      env::set_current_dir(&dir)?;
+      Ok(dir)
+  }
+
+  /// Runs a shell command and returns its output. No sandbox: example code only.
+  async fn run_bash(command: &str) -> anyhow::Result<String> {
+      eprintln!("[bash] {command}");
+      // Unset the API credentials and skip ~/.bashrc, which could export them again.
+      let process = Command::new("bash")
+          .args(["--norc", "-c", command])
+          .env_remove("ANTHROPIC_API_KEY")
+          .env_remove("ANTHROPIC_AUTH_TOKEN")
+          .stdin(Stdio::null())
+          .kill_on_drop(true)
+          .output();
+      let finished = match timeout(BASH_TIMEOUT, process).await {
+          Ok(finished) => finished?,
+          Err(_) => bail!("command timed out after {BASH_TIMEOUT:?}"),
+      };
+
+      let bytes = [finished.stdout, finished.stderr].concat();
+      let mut output = String::from_utf8_lossy(&bytes).trim().to_owned();
+      if output.is_empty() {
+          output.push_str("(no output)");
+      }
+      if let Some((end, _)) = output.char_indices().nth(TOOL_RESULT_MAX_CHARS) {
+          output.truncate(end);
+          output += &format!("\n(truncated at {TOOL_RESULT_MAX_CHARS} chars)");
+      }
+      ensure!(finished.status.success(), "({})\n{output}", finished.status);
+      Ok(output)
+  }
+
+  #[derive(Default, serde::Deserialize)]
+  #[serde(default)]
+  struct BashInput {
+      command: String,
+      restart: bool,
+  }
+
+  async fn handle_bash_block(call: &ToolUseBlock) -> ToolResultBlockParam {
+      let BashInput { command, restart } = match call.parse_input() {
+          Ok(input) => input,
+          Err(error) => return call.error_result(format!("bash error: {error}")),
+      };
+      if restart {
+          return call.result("Shell restarted.");
+      }
+      if command.is_empty() {
+          return call.error_result("bash error: no command was provided.");
+      }
+      match run_bash(&command).await {
+          Ok(output) => call.result(output),
+          Err(error) => call.error_result(error.to_string()),
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Run one subagent
@@ -2003,6 +2194,54 @@ Each workflow subtask becomes its own small agent loop with the bash tool, runni
     "(subagent hit the turn limit before finishing)"
   end
   ```
+
+  ```rust Rust
+  /// One subagent: a small nested agent loop with the bash tool plus report_findings.
+  /// Subagents inherit the main loop's effort level.
+  async fn run_subagent(client: &Client, prompt: &str) -> anthropic::Result<String> {
+      let subagent_system = "\
+          You are one agent in a larger parallel fan-out, assigned a single subtask. \
+          Investigate it directly, using bash to check facts rather than guessing, and finish \
+          by calling report_findings exactly once. Return findings, not narration.";
+      let mut params = MessageCreateParams::builder()
+          .model(MODEL)
+          .max_tokens(64_000)
+          .messages([MessageParam::user(prompt)])
+          .system(subagent_system)
+          .output_config(OutputConfig::new().effort(EFFORT))
+          .add_tool(ToolBash20250124::new())
+          .add_tool(report_tool())
+          .build();
+
+      for _ in 0..*MAX_SUBAGENT_TURNS {
+          let request = client.messages().create_stream(&params);
+          let stream = request.timeout(REQUEST_TIMEOUT).accumulate().await?;
+          let response = stream.final_message().await?;
+          params.messages.push(response.clone().into());
+
+          match response.stop_reason {
+              Some(StopReason::ToolUse) => {}
+              Some(StopReason::PauseTurn) => continue,
+              Some(StopReason::MaxTokens) => {
+                  let warning = "(warning: subagent response was truncated at max_tokens)";
+                  return Ok(format!("{}\n\n{warning}", response.text()));
+              }
+              _ => return Ok(response.text()),
+          }
+
+          let mut tool_results = Vec::new();
+          for call in response.tool_uses() {
+              tool_results.push(match call.name.as_str() {
+                  "report_findings" => return Ok(format!("{:#}", call.input)),
+                  "bash" => handle_bash_block(call).await,
+                  name => call.error_result(format!("unknown tool: {name}")),
+              });
+          }
+          params.messages.push(MessageParam::user(tool_results));
+      }
+      Ok("(subagent hit the turn limit before finishing)".into())
+  }
+  ```
 </CodeGroup>
 
 ## Journal results so reruns resume
@@ -2301,6 +2540,45 @@ A fan-out that spawns dozens of subagents is expensive to restart from the begin
     end
     result
   end
+  ```
+
+  ```rust Rust
+  static JOURNAL_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+  async fn load_journal() -> HashMap<String, String> {
+      let contents = tokio::fs::read(&*JOURNAL_PATH).await.unwrap_or_default();
+      serde_json::from_slice(&contents).unwrap_or_default()
+  }
+
+  async fn record(key: String, result: &str) -> io::Result<()> {
+      let _guard = JOURNAL_LOCK.lock().await;
+      let mut journal = load_journal().await;
+      journal.insert(key, result.to_owned());
+      let temp = format!("{}.tmp", *JOURNAL_PATH);
+      tokio::fs::write(&temp, serde_json::to_vec(&journal)?).await?;
+      tokio::fs::rename(temp, &*JOURNAL_PATH).await
+  }
+
+  /// Returns a cached result for this exact prompt, or computes and persists it. This
+  /// makes the fan-out resumable: interrupt the run, rerun it, and only the subtasks
+  /// that never finished are recomputed. Delete the journal file to start fresh.
+  async fn journaled(
+      prompt: &str,
+      compute: impl Future<Output = anthropic::Result<String>>,
+  ) -> anthropic::Result<String> {
+      let digest = Sha256::digest(prompt);
+      let key: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
+      if let Some(cached) = load_journal().await.remove(&key) {
+          eprintln!("[journal] cache hit for {}", &key[..12]);
+          return Ok(cached);
+      }
+      let result = compute.await?;
+      // A failed journal write must not lose the computed result
+      if let Err(error) = record(key, &result).await {
+          eprintln!("[journal] write failed: {error}");
+      }
+      Ok(result)
+  }
   ```
 </CodeGroup>
 
@@ -2939,6 +3217,88 @@ The fan-out accepts up to `MAX_TOTAL_SUBTASKS` prompts, runs them through the jo
     end
     [joined, false]
   end
+  ```
+
+  ```rust Rust
+  /// Accepts the subtasks input in whatever shape the model emits: an array, the array
+  /// JSON-encoded as a single string, or a newline-separated list.
+  fn normalize_subtasks(raw: &Value) -> Vec<String> {
+      let tasks: Vec<&str> = match raw {
+          Value::Array(items) => items.iter().filter_map(Value::as_str).collect(),
+          Value::String(text) => match serde_json::from_str(text) {
+              Ok(decoded) => return normalize_subtasks(&decoded),
+              Err(_) => text.lines().collect(),
+          },
+          _ => Vec::new(),
+      };
+      tasks
+          .into_iter()
+          .map(|task| task.trim().to_owned())
+          .filter(|task| !task.is_empty())
+          .collect()
+  }
+
+  fn verify_prompt_for(subtask: &str, result: &str) -> String {
+      format!(
+          "Adversarially verify the subagent result below: try to REFUTE it. Re-derive the \
+           claims yourself with bash rather than trusting the result, and look for evidence \
+           that contradicts them. Default to refuted if uncertain. Call report_findings with \
+           summary 'refuted: <why>' or 'confirmed: <why>', citing the file:line or command \
+           output that decided it.
+
+  Subtask: {subtask}
+
+  Result to verify:
+  {result}"
+      )
+  }
+
+  async fn run_wave(client: &Client, prompts: &[String]) -> Vec<String> {
+      stream::iter(prompts)
+          .map(|prompt| journaled(prompt, run_subagent(client, prompt)))
+          .buffered(MAX_CONCURRENT)
+          // One failed subagent must not end the run
+          .map(|result| result.unwrap_or_else(|error| format!("(subagent failed: {error})")))
+          .collect()
+          .await
+  }
+
+  /// Runs subtasks as parallel subagents, then runs a second verification wave over
+  /// the results, and returns both. MAX_TOTAL_SUBTASKS bounds how many the model can
+  /// queue; MAX_CONCURRENT bounds how many run at once.
+  async fn run_workflow(client: &Client, call: &ToolUseBlock) -> ToolResultBlockParam {
+      let mut subtasks = normalize_subtasks(&call.input["subtasks"]);
+      let limit = *MAX_TOTAL_SUBTASKS;
+      let dropped = subtasks.len().saturating_sub(limit);
+      subtasks.truncate(limit);
+      if subtasks.is_empty() {
+          return call.error_result("Workflow error: no usable subtasks were provided.");
+      }
+      eprintln!("[workflow] fanning out {} agents", subtasks.len());
+      let results = run_wave(client, &subtasks).await;
+
+      eprintln!("[workflow] verifying {} results", results.len());
+      let verify_prompts: Vec<_> = subtasks
+          .iter()
+          .zip(&results)
+          .map(|(task, result)| verify_prompt_for(task, result))
+          .collect();
+      let verdicts = run_wave(client, &verify_prompts).await;
+
+      let mut sections = Vec::new();
+      if dropped > 0 {
+          sections.push(format!(
+              "(note: {dropped} subtasks beyond MAX_TOTAL_SUBTASKS={limit} were not \
+               run; rerun them in a follow-up Workflow call)"
+          ));
+      }
+      for (index, task) in subtasks.iter().enumerate() {
+          let number = index + 1;
+          sections.push(format!("[agent {number}: {task}]\n{}", results[index]));
+          sections.push(format!("[verify {number}]\n{}", verdicts[index]));
+      }
+      call.result(sections.join("\n\n"))
+  }
   ```
 </CodeGroup>
 
@@ -3840,6 +4200,97 @@ The agent appends the user’s message first, then any system messages that are 
     end
   end
   ```
+
+  ```rust Rust
+  /// An agent loop whose orchestration mode is toggled with mid-conversation system messages.
+  struct ModeAgent {
+      client: Client,
+      params: MessageCreateParams,
+      mode_on: bool,
+      mode_announced: bool,
+      turns_since_reminder: u32,
+  }
+
+  impl ModeAgent {
+      fn new(client: Client) -> Self {
+          let params = MessageCreateParams::builder()
+              .model(MODEL)
+              .max_tokens(64_000)
+              .messages([])
+              .system(SYSTEM_PROMPT) // static for the whole session
+              .output_config(OutputConfig::new().effort(EFFORT))
+              .add_tool(workflow_tool())
+              .add_tool(ToolBash20250124::new())
+              .build();
+          Self {
+              client,
+              params,
+              mode_on: true,
+              mode_announced: false,
+              turns_since_reminder: 0,
+          }
+      }
+
+      /// Turns the mode on or off. The notice is delivered with the next user turn.
+      fn set_mode(&mut self, mode_on: bool) {
+          self.mode_on = mode_on;
+      }
+
+      /// The system message owed on this turn: an exit notice, the full mode text on entry,
+      /// or a one-line refresher every TURNS_BETWEEN_REFRESHERS user turns.
+      fn due_system_message(&mut self) -> Option<MessageParam> {
+          let text = match (self.mode_on, self.mode_announced) {
+              (false, true) => MODE_EXIT,
+              (true, false) => MODE_ENTER,
+              (true, true) if self.turns_since_reminder >= TURNS_BETWEEN_REFRESHERS => MODE_REFRESH,
+              _ => return None,
+          };
+          self.mode_announced = self.mode_on;
+          self.turns_since_reminder = 0;
+          Some(MessageParam::system(text))
+      }
+
+      async fn turn(&mut self, user_input: &str) -> anthropic::Result<String> {
+          // Mid-conversation system messages follow the user turn they apply to, which keeps
+          // the cached prefix ahead of them untouched.
+          self.params.messages.push(MessageParam::user(user_input));
+          if let Some(reminder) = self.due_system_message() {
+              self.params.messages.push(reminder);
+          }
+          self.turns_since_reminder += 1;
+
+          for _ in 0..*MAX_MAIN_TURNS {
+              let request = self.client.messages().create_stream(&self.params);
+              let stream = request.timeout(REQUEST_TIMEOUT).accumulate().await?;
+              let response = stream.final_message().await?;
+              self.params.messages.push(response.clone().into());
+
+              match response.stop_reason {
+                  Some(StopReason::ToolUse) => {}
+                  Some(StopReason::PauseTurn) => continue,
+                  Some(StopReason::MaxTokens) => {
+                      // Drop the truncated assistant message so later turns do not build on it.
+                      self.params.messages.pop();
+                      let warning = "(warning: response was truncated at max_tokens)";
+                      return Ok(format!("{}\n\n{warning}", response.text()));
+                  }
+                  _ => return Ok(response.text()),
+              }
+
+              let mut tool_results = Vec::new();
+              for call in response.tool_uses() {
+                  tool_results.push(match call.name.as_str() {
+                      "Workflow" => run_workflow(&self.client, call).await,
+                      "bash" => handle_bash_block(call).await,
+                      name => call.error_result(format!("unknown tool: {name}")),
+                  });
+              }
+              self.params.messages.push(MessageParam::user(tool_results));
+          }
+          Ok("(hit the main loop turn limit before finishing)".into())
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Run it
@@ -3955,6 +4406,23 @@ The agent appends the user’s message first, then any system messages that are 
   puts agent.turn(task)
   agent.set_mode(false)
   puts agent.turn("Briefly summarize what you found above, no fan-out needed.")
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let default_task = "Explore the current directory, then give a thorough review: what it does, \
+                          code-quality issues, and concrete improvements.";
+      let task = env::args().nth(1).unwrap_or(default_task.into());
+
+      let _fixture_dir = DOC_TEST_MODE.then(enter_fixture_dir).transpose()?;
+      let mut agent = ModeAgent::new(Client::from_env()?);
+      println!("{}", agent.turn(&task).await?);
+      agent.set_mode(false);
+      let follow_up = "Briefly summarize what you found above, no fan-out needed.";
+      println!("{}", agent.turn(follow_up).await?);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

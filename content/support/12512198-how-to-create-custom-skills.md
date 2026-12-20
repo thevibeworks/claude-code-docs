@@ -42,7 +42,7 @@ Instead of writing a skill by hand, you can record yourself doing a task and let
 
   1. Click the "+" button in the composer, then select "Record a skill."
 
-  2. Go to **[Customize > Skills](https://claude.ai/customize/skills)**, click "Add," then select "Record your screen."
+  2. Go to **[your skills](https://claude.ai/customize/skills/yours)**, click "Add," then select "Record your screen."
 
 3. Click "Start recording." To narrate as you work, leave the microphone on. Use the microphone control to mute it or choose a different input.
 
@@ -64,7 +64,7 @@ Claude starts a Cowork task and reviews the recording, then proposes a skill. De
 
 Expand **Content** on the proposal card to read the skill before you decide.
 
-Skills you save from a recording appear in **[Customize > Skills](https://claude.ai/customize/skills)** and work like any other skill. You can edit them, share them, and delete them on the same terms.
+Skills you save from a recording appear in **[your skills list](https://claude.ai/customize/skills/yours)** and work like any other skill. You can edit them, share them, and delete them on the same terms.
 
 ### What's kept from a recording
 
@@ -86,7 +86,7 @@ Every skill consists of a directory containing at minimum a skill.md file, which
 
 **description:** A clear description of what the skill does and when to use it.
 
-- This is critical—Claude uses this to determine when to invoke your skill (200 characters maximum).
+- This is critical—Claude uses this to determine when to invoke your skill (1,024 characters maximum).
 
 - **Example:** Apply Acme Corp brand guidelines to presentations and documents, including official colors, fonts, and logo usage.
 
@@ -210,7 +210,7 @@ my-skill.zip
 
 ### After uploading to Claude
 
-1. Enable the skill in **[Customize > Skills](https://claude.ai/customize/skills)**.
+1. Enable the skill in **[your skills list](https://claude.ai/customize/skills/yours).**
 
 2. Try several different prompts that should trigger it.
 

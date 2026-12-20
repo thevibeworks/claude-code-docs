@@ -26,7 +26,7 @@ To support auto-connect:
 2. [Let customer administrators register a trusted issuer](#support-customer-administrators)
 3. [Add express admin setup](#support-express-admin-setup) (recommended)
 4. [Test your implementation](#test-your-implementation)
-5. [Ask Anthropic to mark your listing](#launch-checklist)
+5. [Declare support on your listing](#launch-checklist)
 
 ## Understand how Enterprise Managed Auth works
 
@@ -60,7 +60,7 @@ Before you add Enterprise Managed Auth, make sure that:
 
 Enterprise Managed Auth sign-ins don't use a client ID and secret that you entered in the developer portal. If Claude is registered with you that way, email `mcp-review@anthropic.com` with your listing's name and its exact server URLs, and don't put the secret in the email.
 
-Enterprise Managed Auth works with [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md). It doesn't apply to authless servers, and isn't available for servers behind an [MCP tunnel](https://claude.com/docs/connectors/mcp-tunnels/overview).
+Enterprise Managed Auth works with [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md). It doesn't apply to authless servers, and isn't available for servers behind an [MCP tunnel](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview).
 
 ## Authorization server requirements
 
@@ -282,7 +282,9 @@ Pick the organization by the kind of assertion you're testing:
 
 [Add the connector for the organization](https://claude.com/docs/connectors/custom/add-unlisted.md#add-the-connector-for-the-organization). If your server is already in the [Connectors Directory](https://claude.com/docs/connectors/directory.md), use a different URL from your listing's, such as a staging deployment. A connector at your listing's URL shows the **Auto-connect** row only after Anthropic marks your listing as supporting Enterprise Managed Auth or enables it for your organization.
 
-To test at your listing's URL before it's marked, add the custom connector at that URL in an organization that doesn't have your connector from the directory. Then email `mcp-review@anthropic.com` to have Enterprise Managed Auth enabled for it. Include your listing's name, whether you need a tenant ID, and the **Organization ID** from [**Organization settings > Organization and access**](https://claude.ai/admin-settings/organization).
+To test at the URL of a published listing before it's marked, add the connector to the organization that owns the listing. Then open the listing in the [developer portal](https://claude.ai/directory/manage). On the **Auto-connect** card, click **Set up auto-connect** next to **Test in your organization** to open the setup.
+
+To test there from another organization, add the custom connector at that URL in an organization that doesn't have your connector from the directory. Then email `mcp-review@anthropic.com` to have Enterprise Managed Auth enabled for it. Include your listing's name, whether you need a tenant ID, and the **Organization ID** from [**Organization settings > Organization and access**](https://claude.ai/admin-settings/organization).
 
 **2. Open the auto-connect setup**
 
@@ -323,19 +325,20 @@ For express admin setup, check that an administrator gets a passing connection t
 
 ## Launch checklist
 
-Anthropic marks only Verified listings as supporting Enterprise Managed Auth, and [Connector verification](https://claude.com/docs/connectors/verification.md#list-your-own-connector) explains how a listing becomes Verified. Before you ask, confirm that:
+Anthropic marks only Verified listings as supporting Enterprise Managed Auth, and [Connector verification](https://claude.com/docs/connectors/verification.md#list-your-own-connector) explains how a listing becomes Verified. Before you declare support, confirm that:
 
 * Every [case to check before launch](#cases-to-check-before-launch) passes for each kind of assertion your server accepts
 * Your admin settings let a customer's administrator set trusted issuers
-* Your setup documentation is published and linked on your directory listing
+* Your listing and your setup documentation are published
 
-Then email `mcp-review@anthropic.com` with:
+Then declare support in the [developer portal](https://claude.ai/directory/manage):
 
-* Your listing's name
-* Whether your server accepts Claude-issued assertions, identity provider-issued assertions, or both
-* The URL of your setup documentation
-* Whether you support express admin setup
-* Whether your server requires a tenant ID (`aud_tenant`), so that administrators see the **Tenant ID** field
+1. Open your listing, and click **Declare support** on the **Auto-connect** card
+2. Select **My server accepts ID-JAG tokens (jwt-bearer grant)**, which checks your server's metadata
+3. Under **Identity sources your server accepts**, select **IdP-managed**, **Claude-issued**, or both
+4. Enter your setup documentation's URL in **Setup guide for admins**, and save
+
+Anthropic reviews the declaration before marking your listing. If your server requires a tenant ID (`aud_tenant`), also email `mcp-review@anthropic.com` so that administrators see the **Tenant ID** field.
 
 ## Related resources
 

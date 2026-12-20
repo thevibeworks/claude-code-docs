@@ -4,7 +4,7 @@ Claude Data turns questions about your company’s data into dashboards, data st
 
 This guide covers connecting your data, creating and refining your work, and sharing it. Claude Data was previously called Claude Dashboards, and dashboards you’ve already made keep working.
 
-Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. Certified queries and live sharing are in beta. On Team plans, Claude Data and both beta features are on by default. On Enterprise plans, Claude Data turns on by default on November 20, 2026, unless an owner has already saved a setting, and both beta features are off by default.
+Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK), zero data retention (ZDR), or a hybrid deployment, certified queries stay off until an owner turns them on.
 
 ## How Claude Data works
 
@@ -46,7 +46,7 @@ Ask Claude in any chat. For example:
 
 ### From the Artifacts tab
 
-1. Go to the "Artifacts" tab. If you have the new look, open "Library," click "New," and select "More."
+1. Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right. If you don't see **Data** in the menu, select "More templates" or "More."
 
 2. Select "Data."
 
@@ -80,11 +80,11 @@ The dashboard returns to that version for everyone who opens it, and the restore
 
 Claude refreshes a dashboard's data when someone opens it and the data is due for a refresh. It doesn't refresh on a schedule, but **Refresh data** intelligently re-queries for data based on specified interval and user access patterns.
 
-## Use certified queries (beta)
+## Use certified queries
 
 Certified queries are the official queries your data team has approved. Claude can reuse them when it builds new dashboards. Charts built on certified queries carry a badge. To check a number, click it or open the data sidebar.
 
-Your data team can certify queries directly in Claude, or use the definitions it already has in dbt, Looker, or Cube (via existing MCP connectors).  To certify queries, you need write access to the Data artifact and permission to manage the plugin marketplace that stores them. By default, Owners and Primary Owners can manage marketplaces. On Enterprise plans, so can users with a custom role that has Libraries set to "Can manage." To let other people certify without giving them control of your other plugins, store your certified queries in their own marketplace. Then give those people the Marketplace manager role for that marketplace (Enterprise plans only).
+People with permission to certify can certify a query on any connector, including dbt, Looker, or Cube.  To certify queries, you need write access to the Data artifact and permission to manage the plugin marketplace that stores them. By default, Owners and Primary Owners can manage marketplaces. On Enterprise plans, so can users with a custom role that has Libraries set to "Can manage." To let other people certify without giving them control of your other plugins, store your certified queries in their own marketplace. Then give those people the Marketplace manager role for that marketplace (Enterprise plans only).
 
 **To certify a query:**
 
@@ -102,17 +102,37 @@ The query shows as certified after a check finishes.
 
 **Note:** If you have permission to certify, publishing your changes updates the certified query. If you don’t, you can still save your changes, but your version won’t have the certified badge. To remove a certification yourself, turn off "Certify query" and click "Save." Dashboards that use that query lose their certified badge.
 
+Certifying a query doesn't grant access to its data. A query still runs with the viewer's connector, or with the sharer's if live sharing is on.
+
+If your plugin syncs from a repository, editors propose queries in a pull request. Synced plugins aren't available to every organization yet.
+
+### Queries certified by a connector
+
+Some tools mark their own metrics as verified. If a connector returns that mark with the results, the query shows "Certified in" and the tool's name, along with who verified it and when, if the tool says. No one in your organization has to certify it. The mark shows only on the dashboard and isn't saved to your certified queries.
+
 ## Share and send your work
 
 Everything you make in Claude Data starts private to you. To share it, open it and click "Share." They can also be shared outside your organization. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
-## Share live results with your organization (beta)
+## Share live results with your organization
 
-Without live sharing, a shared dashboard loads its data with each person's own connections. With live sharing, people in your organization can see results from yours, including saved results. It's limited to the exact queries the dashboard needs, and those can't change without an editor's approval.
+Without live sharing, a shared dashboard loads its data with each person's own connections. With live sharing, people in your organization can see results from yours, including saved results. A dashboard runs the queries the sharer approved, using the sharer's access, so viewers don't need their own connectors.
 
-To turn on live sharing, visit the **Sources** menu on an artifact and select "Your access" next to each MCP connector.
+To turn on live sharing, open **Sources**, open a connector's menu, select "Your access," review the queries, and select "Share access." When you add or change a shared query on the page, you're asked again.
 
-**Important:** Live sharing runs on your access to the data source. Anyone you share the dashboard with sees those results, even if they don’t have access to that source. Check what a dashboard shows before you share it this way.
+**Important:** Live sharing runs on your access to the data source. Before you share this way, keep in mind:
+
+- Viewers in your organization can see everything a shared query returns, even if it isn't on the page or they can't open it at the source.
+
+- Viewers can change a query's parameters, and it runs with your access.
+
+- If you chose "Always allow" in chat, Claude can update your share without asking.
+
+- Shared queries can include tools that change data. Where you can, share from a read-only role.
+
+- People outside your organization don't see shared results.
+
+- Any editor can stop sharing by selecting "Their access." Sharing pauses if you lose access or go 90 days without opening the artifact.
 
 ## Usage
 
@@ -122,4 +142,4 @@ Claude Data counts toward your plan’s usage limits, like the rest of your work
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Owners manage Claude Data in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing are in **Organization settings > Artifacts > Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.

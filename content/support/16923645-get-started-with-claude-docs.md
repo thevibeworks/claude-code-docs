@@ -16,7 +16,7 @@ A doc is a rich-text document saved to your Claude account. It can include headi
 
 Claude starts from the context it already has. When you ask for a doc, Claude can draw on your files, memory, projects, skills, and the apps you've connected, so you don't start from a blank page.
 
-The person who creates a doc is its owner. Anyone the owner shares it with can view, comment on, or edit it. Claude works on a doc only when a signed-in person asks it to, and it can't do anything that person doesn't have permission to do. Every change is attributed to whoever made it, whether that's a person or Claude.
+The person who creates a doc is its owner. Anyone the owner shares it with can view, comment on, or edit it. Claude works on a doc when a signed-in person asks it to, and it can't do anything that person doesn't have permission to do. In Claude Duet, Claude can also create a doc without being asked, such as to help you prepare for a meeting. Every change is attributed to whoever made it, whether that's a person or Claude.
 
 ## Create a doc
 
@@ -36,7 +36,7 @@ Claude asks a few questions before it starts, then drafts the doc on screen. You
 
 ### From the Artifacts tab
 
-1. Go to the **[Artifacts](https://claude.ai/artifacts)** tab. If you have the new look, open "Library" and click "New" instead.
+1. Go to the **[Artifacts](https://claude.ai/artifacts)** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
 2. Select a Docs template from the gallery.
 
@@ -164,7 +164,7 @@ A few things are different for docs:
 
 - **Access levels:** People you share a doc with can view, comment on, or edit it. Viewers can read the doc. Commenters can read and comment on it. Editors can read, edit, and comment on it. People can export most docs you share with them, at any access level. That includes people you invite from outside your organization.
 
-- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude with the address you invited. People who use the link sign in to Claude and can only view the doc. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
+- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude to open the doc. Learn more about **[opening an artifact you were invited to](https://support.claude.com/en/articles/9547008-share-artifacts#h_d1cba1a299)**. People who use the link can only view the doc. Most docs created after 4 PM PT on December 14, 2026 open for them without signing in, and older docs need sign-in. People who aren't signed in won't see comments, charts, diagrams, or some other parts. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
 
 - **People you invite from outside your organization:** They can ask their own Claude to work on the doc, within the access you gave them. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
 
@@ -176,7 +176,7 @@ A few things are different for docs:
 
     **Free, Pro, Max, and Ultra plans:** Share with anyone who has the link. On Pro, Max, and Ultra plans, you can also invite people by email.
 
-Opening a shared doc requires a Claude account.
+People you invite, and people in your organization, need a Claude account to open a doc. Most docs created after 4 PM PT on December 14, 2026 and shared with "Anyone with the link" open without one.
 
 ### Access levels
 

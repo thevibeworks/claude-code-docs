@@ -64,6 +64,8 @@ If the URL doesn't meet these requirements, Cowork sessions that run in the clou
 
 For cloud sessions, make your collector available on port 443, the port that an `https://` URL uses when it names no port. If the URL names another port, such as `:4318`, events from cloud sessions can fail to reach your collector. If your collector listens on another port, put a load balancer or reverse proxy that listens on port 443 in front of it. Then enter the URL of that load balancer or reverse proxy in the **OTLP endpoint** field in **Organization settings > Data and privacy**.
 
+If a firewall in front of your collector filters requests by IP address, allow all of [Anthropic's outbound IP addresses](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses).
+
 > [!WARNING]
 >
 > Because your collector is reachable from the public internet, configure it to require authentication. Use a credential that can only send events, and enter it as a header in the **OTLP headers** field in **Organization settings > Data and privacy**.
@@ -120,7 +122,7 @@ The table shows what events carry on current versions of Claude Desktop, for a C
 | `otlpContentCapture` on the device | Content that events carry |
 | - | - |
 | Not set | No content. Events carry metadata only |
-| Set to a list of [categories](https://claude.com/docs/third-party/claude-desktop/telemetry.md#content-capture) | By default, the content in the listed categories, and model response text when `userPrompts` is listed |
+| Set to a list of [categories](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md#content-capture) | By default, the content in the listed categories, and model response text when `userPrompts` is listed |
 | Set to an empty list, `[]` | No content. Events carry metadata only |
 
 On first-party deployments, some older versions of Claude Desktop send user prompt text, model response text, and the [`toolDetails` content](#security-and-privacy) when the key isn't set.
@@ -135,7 +137,7 @@ The table shows whether these kinds of session follow the [**Content capture**](
 | Cowork session that runs in the cloud and starts from Claude Desktop | The checkboxes, and the key when Claude Desktop sends the key's list as the session starts. A session that starts without the list follows the checkboxes alone. |
 | Cowork session that runs in the cloud and starts on the web or in the mobile app | The checkboxes |
 | Chat in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) | The checkboxes. A chat can carry the content that you select from its first message. |
-| Scheduled task that runs in the cloud | Neither. A run that starts its own session carries metadata only, and a run that continues an existing session carries what that session carries. |
+| Scheduled task that runs in the cloud | The checkboxes and not the key, for a run that starts its own session. With no saved selection, that run carries metadata only. A run that continues an existing session carries what that session carries. |
 | Session on a [third-party deployment](https://claude.com/docs/third-party/claude-desktop/overview.md) | The key |
 
 Sessions that run in the cloud, and chats, send events only to a collector that meets the [collector requirements for cloud sessions](#collector-requirements-for-cloud-sessions).
@@ -163,6 +165,7 @@ In the unified Claude experience, some chats, including Incognito chats, send no
 
 * **Content capture checkboxes, new chats and sessions**: Cowork sessions follow the selection that is saved when they start, and chats can follow it too. A Cowork session that runs on the user's computer reads your selection when it starts, and carries no content if it can't read it.
 * **Content capture checkboxes, chats and cloud sessions that already started**: a later save reaches a session or chat only after it next stops running, not while it stays in use. From then on it carries only content that your saved selection still includes. Clearing a checkbox removes that content, and selecting the checkbox again brings it back. To get content from a checkbox that was clear when a session or chat started, start a new one.
+* **Content capture checkboxes, scheduled tasks in the cloud**: a save also applies to existing tasks, from the next run that starts its own session. If a user continues an earlier run's session, new events can carry content that you selected after that run. With **Full model API traffic** selected, those events can also carry the session's earlier prompts, responses, tool inputs, and tool results.
 * **Content capture checkboxes, sessions on a user's computer that already started**: these sessions can keep the selection that they started with.
 * **Clear**: the **Clear** button under **Monitoring** removes the collector settings and, if the checkboxes show, your selection. New chats, and new sessions in the cloud, then send no events. New Cowork sessions on a user's computer send none once Claude Desktop has loaded the change, and until then they can still send events to the removed collector. Chats, and sessions in the cloud, that are already running can keep sending events, with content, until they stop running, even to a collector that you save in the meantime. Cowork sessions that already started on a user's computer can keep sending events to the removed collector.
 * **Collector settings saved again after Clear**: until you save a selection again, a Cowork session in the cloud that started while a checkbox was selected can carry that content again, even though every checkbox is clear. An empty selection, saved with the **Save with none selected** button, removes the content after the session next stops running.
@@ -200,7 +203,7 @@ To trace all activity triggered by a single prompt, filter your events by a spec
 
 To order a session's events, sort by `event.timestamp` and use `event.sequence` to order events that share a timestamp. A session can stop running between prompts, for example when a task sits idle or Claude Desktop restarts. When the session resumes, it keeps its [`session.id`](#standard-attributes) and `event.sequence` starts over. A later event in the session can therefore carry a lower value than an earlier one, or repeat one.
 
-On third-party deployments, you can additionally enable OpenTelemetry trace export with the [`otlpTracesEnabled`](https://claude.com/docs/third-party/claude-desktop/telemetry#traces-beta) setting (beta). When it is enabled, events emitted while a prompt is processed also carry `trace_id` and `span_id`, linking them to the session's trace spans for end-to-end correlation in your observability backend.
+On third-party deployments, you can additionally enable OpenTelemetry trace export with the [`otlpTracesEnabled`](https://claude.com/docs/third-party/claude-desktop/telemetry-export#traces-beta) setting (beta). When it is enabled, events emitted while a prompt is processed also carry `trace_id` and `span_id`, linking them to the session's trace spans for end-to-end correlation in your observability backend.
 
 ### Standard attributes
 
@@ -219,7 +222,7 @@ Events include these attributes:
 
 > [!NOTE]
 >
-> The account attributes (`organization.id`, `user.account_uuid`, `user.account_id`, and `user.email`) appear on first-party deployments only. On [third-party deployments](https://claude.com/docs/third-party/claude-desktop/overview.md) these attributes are absent; instead, the export carries the signed-in user's identity as the `enduser.id` resource attribute, described under [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry.md#user-attribution). The `process.owner` resource attribute (the operating-system login name) is standard OpenTelemetry process metadata and is present on all deployments.
+> The account attributes (`organization.id`, `user.account_uuid`, `user.account_id`, and `user.email`) appear on first-party deployments only. On [third-party deployments](https://claude.com/docs/third-party/claude-desktop/overview.md) these attributes are absent; instead, the export carries the signed-in user's identity as the `enduser.id` resource attribute, described under [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md#user-attribution). The `process.owner` resource attribute (the operating-system login name) is standard OpenTelemetry process metadata and is present on all deployments.
 
 ### User attributes in cloud sessions
 
@@ -409,7 +412,7 @@ All events are exported with the following resource attributes:
 | `host.arch` | Host architecture (e.g., `arm64`) |
 | `os.type` | Operating system type (e.g., `darwin`) |
 | `os.version` | Operating system version string |
-| `enduser.id` | The signed-in user's identity, on third-party deployments only. Controlled by the [`endUserAttribution`](https://claude.com/docs/third-party/claude-desktop/configuration#enduserattribution) setting; see [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry.md#user-attribution). |
+| `enduser.id` | The signed-in user's identity, on third-party deployments only. Controlled by the [`endUserAttribution`](https://claude.com/docs/third-party/claude-desktop/configuration#enduserattribution) setting; see [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md#user-attribution). |
 | `process.owner` | Operating-system login name |
 
 ## Security and privacy

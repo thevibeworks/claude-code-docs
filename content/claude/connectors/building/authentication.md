@@ -33,8 +33,11 @@ If you already know MCP authorization, these are the places where Claude's OAuth
 
 > [!NOTE]
 >
-> * If some of your tools work without the user's account, see [Lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md) to let people use those right away and sign in only when Claude reaches a tool that needs their account
-> * If you want to support auto-connect, so that an organization's users connect without a consent screen, see [Enterprise Managed Auth](https://claude.com/docs/connectors/building/enterprise-managed-auth.md)
+> These cases are covered on other pages:
+>
+> * **Offering some tools without the user's account**: see [Lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md) to let people use those right away and sign in only when Claude reaches a tool that needs their account
+> * **Connecting an organization's users without a consent screen (auto-connect)**: see [Enterprise Managed Auth](https://claude.com/docs/connectors/building/enterprise-managed-auth.md)
+> * **Letting people sign up with their Claude account while they connect**: see [Add Claude as a sign-in option](https://claude.com/docs/connectors/building/sign-in-with-claude.md)
 
 Use this page to [pick an authentication type](#supported-authentication-types), [register Claude as an OAuth client](#register-claude-as-an-oauth-client), [make discovery and redirects work](#oauth-discovery-and-redirect-uris), and [meet the token endpoint requirements](#token-endpoint-requirements).
 
