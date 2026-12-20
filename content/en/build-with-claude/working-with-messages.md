@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Standard API calls for generating Claude responses.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Standard API calls for generating Claude responses.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -159,6 +159,18 @@ For complete API specifications, see the [Messages API reference](https://platfo
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = MessageCreateParams::new(
+      Model::ClaudeOpus5_5,
+      [MessageParam::user("Hello, Claude")],
+      1024, // max_tokens
+  );
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -327,6 +339,19 @@ Earlier `assistant` messages don’t have to come from Claude. You can write the
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let messages = [
+      MessageParam::user("Hello, Claude"),
+      MessageParam::assistant("Hello!"),
+      MessageParam::user("Can you describe LLMs to me?"),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 ```json Output
@@ -354,11 +379,12 @@ With [message threads](https://platform.claude.com/docs/en/build-with-claude/mes
 
 ### System role in messages
 
-To add a new system instruction partway through a conversation, include a message with `"role": "system"` right after a user turn. That message can’t be the first entry in `messages`. This works on Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Haiku 5.5. See the full [placement rules](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations).
+Where a system instruction goes depends on when it should start to apply:
 
-A mid-conversation system message has the same authority as the top-level `system` field, but because it is appended to the end of the message history, it does not invalidate any cached prefix that came before it. Use the top-level `system` field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later.
+* **From the first turn:** Use the top-level `system` (ruby: `system_`; csharp, go: `System`) field.
+* **Partway through a conversation:** On [supported models](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability), add a message with `"role": "system"` right after a user turn (see the [placement rules](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations)). Leave it there in later requests.
 
-See [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) for the complete guide, including how to combine it with [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
+A [mid-conversation system message](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) has the same authority as the top-level field. Adding one doesn’t invalidate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for what comes before it.
 
 ## Prefilling Claude’s response
 
@@ -511,6 +537,18 @@ The following example runs on Claude Opus 4.5 and sets the format of a multiple-
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let messages = [
+      MessageParam::user("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"),
+      MessageParam::assistant("The answer is ("),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus4_5_20251101, messages, 1);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 ```json Output
@@ -553,16 +591,14 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which constrain the response to follow the schema. With an `enum` in the schema, they also constrain a value to fixed options, apart from its capitalization (see the [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) section of that page).
+* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which make the response follow the schema. With an `enum` in the schema, they also limit a value to fixed options, apart from [enum value capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#enum-value-casing).
 * **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](https://platform.claude.com/docs/en/api/messages/create#create.system).
 * **No preamble:** Ask in the system prompt for a direct answer.
 * **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) section of the Prompting best practices page.
 
 Unlike a prefill, a system prompt instruction doesn’t guarantee how the response starts, so check the response’s text in your code.
 
-The following example sets an output format in the system prompt for the multiple-choice question from the prefill example. It has no `assistant` message, and its system prompt asks for only the answer’s letter.
-
-Thinking is on for the example’s model even though the request has no `thinking` field. Because thinking tokens count toward `max_tokens`, the example sets `max_tokens` to `1024`, not `1`.
+The following example asks the prefill example’s multiple-choice question with no `assistant` message. To keep any explanation out of the reply, the system prompt tells Claude to work out the answer in its [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) and give only the letter. Thinking tokens count toward `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), so the example sets that limit to `1024`, not `1`.
 
 <CodeGroup>
   ```bash cURL
@@ -573,7 +609,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
     -d '{
       "model": "claude-opus-5-5",
       "max_tokens": 1024,
-      "system": "Answer with only the letter of the correct option.",
+      "system": "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       "messages": [
         {"role": "user", "content": "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}
       ]
@@ -584,7 +620,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
   ant messages create \
     --model claude-opus-5-5 \
     --max-tokens 1024 \
-    --system "Answer with only the letter of the correct option." \
+    --system "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer." \
     --message '{role: user, content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}'
   ```
 
@@ -592,7 +628,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
   message = anthropic.Anthropic().messages.create(
       model="claude-opus-5-5",
       max_tokens=1024,
-      system="Answer with only the letter of the correct option.",
+      system="Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       messages=[
           {
               "role": "user",
@@ -614,7 +650,8 @@ Thinking is on for the example’s model even though the request has no `thinkin
   const message = await anthropic.messages.create({
     model: "claude-opus-5-5",
     max_tokens: 1024,
-    system: "Answer with only the letter of the correct option.",
+    system:
+      "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     messages: [
       {
         role: "user",
@@ -636,7 +673,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
   {
       Model = Model.ClaudeOpus5_5,
       MaxTokens = 1024,
-      System = "Answer with only the letter of the correct option.",
+      System = "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       Messages = [
           new UserMessageParam { Content = "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae" }
       ]
@@ -666,7 +703,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
   	Model:     anthropic.ModelClaudeOpus5_5,
   	MaxTokens: 1024,
   	System: []anthropic.TextBlockParam{
-  		{Text: "Answer with only the letter of the correct option."},
+  		{Text: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer."},
   	},
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")),
@@ -694,7 +731,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
   MessageCreateParams params = MessageCreateParams.builder()
       .model(Model.CLAUDE_OPUS_5_5)
       .maxTokens(1024L)
-      .system("Answer with only the letter of the correct option.")
+      .system("Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.")
       .addUserMessage("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")
       .build();
 
@@ -719,7 +756,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
           ['role' => 'user', 'content' => 'What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae'],
       ],
       model: Model::CLAUDE_OPUS_5_5,
-      system: 'Answer with only the letter of the correct option.',
+      system: 'Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.',
   );
   $answer = null;
   foreach ($message->content as $block) {
@@ -740,7 +777,7 @@ Thinking is on for the example’s model even though the request has no `thinkin
   message = client.messages.create(
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
     max_tokens: 1024,
-    system: "Answer with only the letter of the correct option.",
+    system_: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     messages: [
       {
         role: "user",
@@ -753,9 +790,34 @@ Thinking is on for the example’s model even though the request has no `thinkin
   raise "Unexpected answer: #{answer.inspect}" unless %w[A B C].include?(answer)
   puts answer
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      let question =
+          MessageParam::user("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae");
+      let system = "Answer with only the letter of the correct option. Work it out in your thinking \
+          first. The reply is plain text with no Markdown and holds nothing but the answer.";
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .system(system)
+          .build();
+      let message = client.messages().create(params).await?;
+
+      match message.text().trim() {
+          answer @ ("A" | "B" | "C") => println!("{answer}"),
+          answer => anyhow::bail!("Unexpected answer: {answer}"),
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
-The API returns the following response. With the SDK, the example prints only the answer, `C`.
+The API returns a response like the following. With the SDK, the example prints only the answer, `C`.
 
 ```json Output
 {
@@ -777,23 +839,23 @@ The API returns the following response. With the SDK, the example prints only th
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
-    "input_tokens": 60,
-    "output_tokens": 32
+    "input_tokens": 95,
+    "output_tokens": 31
   }
 }
 ```
 
-In this response, a `thinking` block comes before the `text` block, which can occur [when thinking is on](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking). Its `thinking` field is empty unless the request asks for a summary (see the [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display) section of the Thinking page).
+The `thinking` field is empty because the request doesn’t [ask for a summary of the thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display). Thinking is still billed as output, so this response counts 31 output tokens for a one-letter answer. To use fewer, set a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level.
 
-Thinking tokens are billed as output tokens, so `output_tokens` is `32` for a one-letter answer. To use fewer, set a lower [effort level](https://platform.claude.com/docs/en/build-with-claude/effort).
-
-To read the answer, find the `text` block by its `type`, not by its position. Then, trim the text’s whitespace and check that it’s `A`, `B`, or `C`. With the SDK, the example does both.
+On a question this simple, Claude might skip thinking and return only the `text` block. Find that block by its `type`, not by its position. Then, trim the text’s whitespace and check that it’s `A`, `B`, or `C`.
 
 What to do when the check fails depends on the response’s `stop_reason`:
 
 * **`max_tokens`:** The response might have no `text` block. Raise `max_tokens` and send the request again.
 * **`refusal`:** Claude declined to respond. To retry on another model, see [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback).
 * **Any other value:** Send the request again or report the failure.
+
+The example’s model has thinking on by default. To use thinking on a Claude 4.6 or later model that has it [off by default](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), send `thinking: {"type": "adaptive"}`.
 
 ## Vision
 
@@ -1301,6 +1363,39 @@ The following example makes two separate requests with the same image, the first
   )
   puts message_from_url
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::messages::{
+          Base64ImageSourceMediaType, ContentBlockParam, ImageBlockParam, MessageCreateParams,
+          MessageParam, Model,
+      };
+
+      let client = anthropic::Client::from_env()?;
+      let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+
+      // Option 1: base64-encoded image
+      let image_data = reqwest::get(image_url).await?.bytes().await?;
+      let question = MessageParam::user([
+          ImageBlockParam::from_bytes(image_data, Base64ImageSourceMediaType::Jpeg).into(),
+          ContentBlockParam::text("What is in the above image?"),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{message:#?}");
+
+      // Option 2: URL-referenced image
+      let question = MessageParam::user([
+          ImageBlockParam::from_url(image_url).into(),
+          ContentBlockParam::text("What is in the above image?"),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message_from_url = client.messages().create(params).await?;
+      println!("{message_from_url:#?}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```json Output
@@ -1358,7 +1453,11 @@ The Messages API is available on every model and eligible for zero data retentio
 
 ### API support
 
-Available
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| Status | Models |
+| ----- | ----- |
+| Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 
@@ -1366,7 +1465,7 @@ Available
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Standard API calls for generating Claude responses. | — |
 
 Applicable endpoints:

@@ -190,6 +190,38 @@ For example, an `issue_refund` tool takes only the refund’s ID. The function b
   outcome = issue_refund("refund_2abc3def")
   puts "#{outcome[:status]}: #{outcome[:content]}"
   ```
+
+  ```rust Rust
+  use std::collections::HashSet;
+
+  struct ToolOutcome {
+      status: &'static str,
+      content: String,
+  }
+
+  // Runs when Claude calls the issue_refund tool. Your approval system fills
+  // approved_refunds. Nothing in the conversation can write to it.
+  fn issue_refund(refund_id: &str, approved_refunds: &HashSet<String>) -> ToolOutcome {
+      if !approved_refunds.contains(refund_id) {
+          return ToolOutcome {
+              status: "failed",
+              content: format!("Refund {refund_id} has no approval on record. Nothing was paid."),
+          };
+      }
+      // Your payment code goes here. Pay each refund only once.
+      // Take the amount and the payee from your own record of the refund.
+      ToolOutcome {
+          status: "completed",
+          content: format!("Refund {refund_id} is paid."),
+      }
+  }
+
+  fn main() {
+      let approved_refunds = HashSet::new();
+      let outcome = issue_refund("refund_2abc3def", &approved_refunds);
+      println!("{}: {}", outcome.status, outcome.content);
+  }
+  ```
 </CodeGroup>
 
 Your loop puts the returned `status` and `content` in the call’s `tool_result` block.

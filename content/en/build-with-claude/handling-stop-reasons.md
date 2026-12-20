@@ -203,6 +203,23 @@ The most common stop reason. Indicates Claude completed its response naturally.
     end
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::EndTurn) {
+      // Process the complete response
+      println!("{}", response.text());
+  }
+  ```
 </CodeGroup>
 
 If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), Claude can end its turn while a tool call that you answered with `status: "running"` hasn’t finished. The samples on this page don’t wait for such a call, so follow [Continue after Claude ends its turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn) in Make tool calls async instead.
@@ -533,6 +550,39 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
       }
     ]
     ```
+
+    ```rust Rust
+    use anthropic::types::messages::{ContentBlockParam, MessageParam, ToolUseBlockParam};
+    use serde_json::json;
+
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let tool_use = ToolUseBlockParam::builder()
+            .id("toolu_123")
+            .name("calculator")
+            .input(json!({ "operation": "add", "a": 1234, "b": 5678 }))
+            .build();
+
+        // INCORRECT: Adding text immediately after tool_result
+        let messages = [
+            MessageParam::user("Calculate the sum of 1234 and 5678"),
+            MessageParam::assistant([tool_use.clone()]),
+            MessageParam::user([
+                ContentBlockParam::tool_result("toolu_123", "6912"),
+                ContentBlockParam::text("Here's the result"), // Don't add text after tool_result
+            ]),
+        ];
+
+        // CORRECT: Send tool results directly without additional text
+        let messages = [
+            MessageParam::user("Calculate the sum of 1234 and 5678"),
+            MessageParam::assistant([tool_use]),
+            // Only the tool_result, no additional text
+            MessageParam::user([ContentBlockParam::tool_result("toolu_123", "6912")]),
+        ];
+        Ok(())
+    }
+    ```
   </CodeGroup>
 
   If you use async tools and a tool call is still running, don’t use the continuation prompt that follows. Instead, see [If the response is empty](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#if-the-response-is-empty) in Make tool calls async.
@@ -727,6 +777,32 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
       response
     end
     ```
+
+    ```rust Rust
+    async fn handle_empty_response(
+        client: &Client,
+        messages: Vec<MessageParam>,
+    ) -> anthropic::Result<Message> {
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(1024)
+            .messages(messages)
+            .build();
+        let mut response = client.messages().create(&params).await?;
+
+        // Check if response is empty
+        if response.stop_reason == Some(StopReason::EndTurn) && response.content.is_empty() {
+            // INCORRECT: Don't just retry with the empty response
+            // This won't work because Claude already determined it's done
+
+            // CORRECT: Add a continuation prompt in a NEW user message
+            let params = params.add_message(MessageParam::user("Please continue"));
+            response = client.messages().create(params).await?;
+        }
+
+        Ok(response)
+    }
+    ```
   </CodeGroup>
 
   **Best practices:**
@@ -884,6 +960,25 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
     puts "Response was cut off at token limit"
     # Consider making another request to continue
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  // Request with limited tokens
+  let question = MessageParam::user("Explain quantum physics");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(10)
+      .messages([question])
+      .build();
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::MaxTokens) {
+      // Response was truncated
+      println!("Response was cut off at token limit");
+      // Consider making another request to continue
+  }
   ```
 </CodeGroup>
 
@@ -1045,6 +1140,45 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
       end
     end
     ```
+
+    ```rust Rust
+    // cargo add anthropic schemars --features anthropic/schemars
+    use anthropic::{
+        Client,
+        types::messages::{ContentBlock, MessageCreateParams, MessageParam, Model, StopReason, Tool},
+    };
+    use schemars::JsonSchema;
+
+    #[derive(JsonSchema)]
+    struct GetWeather {
+        location: String,
+    }
+
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = Client::from_env()?;
+
+        let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+            .description("Get the current weather in a given location");
+        let question = MessageParam::user("What's the weather in San Francisco?");
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(1024)
+            .messages([question])
+            .add_tool(weather_tool)
+            .build();
+        let mut response = client.messages().create(&params).await?;
+
+        // Check if response was truncated during tool use
+        if response.stop_reason == Some(StopReason::MaxTokens)
+            && let Some(ContentBlock::ToolUse(_)) = response.content.last()
+        {
+            // Send the request with higher max_tokens
+            response = client.messages().create(params.max_tokens(4096)).await?;
+        }
+        Ok(())
+    }
+    ```
   </CodeGroup>
 </Accordion>
 
@@ -1185,6 +1319,25 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
   if response.stop_reason == :stop_sequence
     puts "Stopped at sequence: #{response.stop_sequence}"
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("Generate text until you say END");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .stop_sequences(["END", "STOP"])
+      .build();
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::StopSequence)
+      && let Some(sequence) = response.stop_sequence
+  {
+      println!("Stopped at sequence: {sequence}");
+  }
   ```
 </CodeGroup>
 
@@ -1478,6 +1631,46 @@ Claude is calling a tool that you need to run.
       # Run block.name with block.input and return the result to Claude
     end
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  #[derive(Deserialize, JsonSchema)]
+  struct GetWeather {
+      /// City and state
+      location: String,
+  }
+
+  /// Run a tool and return the result.
+  fn execute_tool(name: &str, input: GetWeather) -> String {
+      format!("Weather in {}: 72°F", input.location)
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location");
+
+      let question = MessageParam::user("What is the weather in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(weather_tool)
+          .build();
+      let response = client.messages().create(params).await?;
+
+      if response.stop_reason == Some(StopReason::ToolUse) {
+          // Extract and run the tool
+          for call in response.tool_uses() {
+              let result = execute_tool(&call.name, call.parse_input()?);
+              // Return result to Claude for final response
+          }
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1778,6 +1971,23 @@ If the response includes a `container`, also send its ID back so that the turn k
     )
   end
   ```
+
+  ```rust Rust
+  let question = MessageParam::user("Search for latest AI news");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20250305::new())
+      .build();
+  let response = client.messages().create(&params).await?;
+
+  if response.stop_reason == Some(StopReason::PauseTurn) {
+      // Continue the conversation by sending the response back
+      let params = params.add_message(response);
+      let continuation = client.messages().create(params).await?;
+  }
+  ```
 </CodeGroup>
 
 Your application should handle `pause_turn` in any agent loop that uses server tools. For a loop that handles repeated pauses and sends the container ID back, see [Implement retry logic for pause\_turn](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#implement-retry-logic-for-pause-turn).
@@ -1924,13 +2134,31 @@ Claude declined to generate a response. Safety classifiers return this stop reas
     # Consider rephrasing or modifying the request
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("[Unsafe request]");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::Refusal) {
+      // Claude declined to respond
+      println!("Claude was unable to process this request");
+      // Consider rephrasing or modifying the request
+  }
+  ```
 </CodeGroup>
 
 On a refusal, the [`stop_details`](https://platform.claude.com/docs/en/api/messages/create#message.stop_details) object identifies the policy category that triggered it. The categories and the full refusal response shape are covered in [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response). `stop_details` is `null` for all stop reasons other than `refusal`.
 
-You can usually get a response to a refused request by retrying it on another Claude model. This works for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5. [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) shows how to set up that retry, server-side or in your client. Claude Haiku 5.5 has no server-side fallback, so set up its retry with [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback). If you build the retry yourself from any of these models except Claude Haiku 5.5, [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) covers how to avoid paying the prompt-cache cost twice.
+You can usually get a response by retrying the refused request on another Claude model. For a `reasoning_extraction` refusal, change the prompt to [keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) instead.
 
-A `reasoning_extraction` refusal is an exception: change the prompt instead of retrying on another model, as [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) says.
+To set up the retry, [pick a fallback approach](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#picking-a-fallback-approach) that your platform and model support. If you build the retry yourself, [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) can save you from paying the prompt-cache cost twice. See [where fallback credit works](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#where-it-works).
 
 ### model\_context\_window\_exceeded
 
@@ -2086,6 +2314,25 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
     # The response is still valid but was limited by context window
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  // Request with maximum tokens to get as much as possible
+  let question = BetaMessageParam::user("Large input that uses most of context window...");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(20_000)
+      .messages([question])
+      .build();
+  let response = client.beta().messages().create(params).await?;
+
+  if response.stop_reason == Some(BetaStopReason::ModelContextWindowExceeded) {
+      // Response hit context window limit before max_tokens
+      println!("Response reached model's context window limit");
+      // The response is still valid but was limited by context window
+  }
+  ```
 </CodeGroup>
 
 ## Best practices for handling stop reasons
@@ -2231,6 +2478,20 @@ Make it a habit to check the `stop_reason` in your response handling logic:
     end
   end
   ```
+
+  ```rust Rust
+  fn handle_response(response: &Message) -> String {
+      match response.stop_reason {
+          Some(StopReason::ToolUse) => handle_tool_use(response),
+          Some(StopReason::MaxTokens) => handle_truncation(response),
+          Some(StopReason::ModelContextWindowExceeded) => handle_context_limit(response),
+          Some(StopReason::PauseTurn) => handle_pause(response),
+          Some(StopReason::Refusal) => handle_refusal(response),
+          // Handle end_turn and other cases
+          _ => response.text(),
+      }
+  }
+  ```
 </CodeGroup>
 
 ### Handle truncated responses gracefully
@@ -2357,6 +2618,18 @@ When a response is truncated because of token limits or the context window, appe
     end
     text
   end
+  ```
+
+  ```rust Rust
+  fn handle_truncated_response(response: &Message) -> String {
+      let text = response.text();
+      let limit = match response.stop_reason {
+          Some(StopReason::MaxTokens) => "max_tokens",
+          Some(StopReason::ModelContextWindowExceeded) => "context window",
+          _ => return text,
+      };
+      format!("{text}\n\n[Response truncated due to {limit} limit]")
+  }
   ```
 </CodeGroup>
 
@@ -2713,6 +2986,55 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
   )
   puts response.stop_reason
   ```
+
+  ```rust Rust
+  async fn handle_server_tool_conversation(
+      client: &Client,
+      user_query: &str,
+      tools: Vec<ToolUnion>,
+      max_requests: usize,
+  ) -> anthropic::Result<Message> {
+      let question = MessageParam::user(user_query);
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .tools(tools)
+          .build();
+      let mut response = client.messages().create(&params).await?;
+
+      for _ in 1..max_requests {
+          if response.stop_reason != Some(StopReason::PauseTurn) {
+              break;
+          }
+
+          // If the tools ran in a container, send its ID back so its files are kept
+          if let Some(container) = &response.container {
+              params = params.container(&container.id);
+          }
+
+          // pause_turn: add the paused response as an assistant message, then continue
+          params = params.add_message(response);
+          response = client.messages().create(&params).await?;
+      }
+
+      // Not paused, or still paused after max_requests requests: return the last response
+      Ok(response)
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let query = "Use the code execution tool to find the 1,000th prime number.";
+      let tools = vec![CodeExecutionTool20250825::new().into()];
+      let response = handle_server_tool_conversation(&client, query, tools, 5).await?;
+      if let Some(stop_reason) = response.stop_reason {
+          println!("{stop_reason}");
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The function returns the last response, which holds only the final part of the turn. To show the whole turn or to continue the conversation, keep the paused responses as well.
@@ -2938,6 +3260,30 @@ It’s important to distinguish between `stop_reason` values and actual errors:
     puts "Server error" if e.status == 500
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+
+  match client.messages().create(params).await {
+      // Handle successful response with stop_reason
+      Ok(response) => {
+          if response.stop_reason == Some(StopReason::MaxTokens) {
+              println!("Response was truncated");
+          }
+      }
+      // Handle actual errors
+      Err(CallError::Api(error)) if error.status() == 429 => println!("Rate limit exceeded"),
+      Err(CallError::Api(error)) if error.status() == 500 => println!("Server error"),
+      Err(error) => return Err(error.into()),
+  }
+  ```
 </CodeGroup>
 
 ## Streaming considerations
@@ -3101,6 +3447,26 @@ When using streaming, `stop_reason` is:
     stop_reason = event.delta.stop_reason
     puts "Stream ended with: #{stop_reason}" if stop_reason
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let MessageStreamEvent::MessageDelta(event) = event
+          && let Some(stop_reason) = event.delta.stop_reason
+      {
+          println!("Stream ended with: {stop_reason}");
+      }
+  }
   ```
 </CodeGroup>
 
@@ -3318,6 +3684,36 @@ Neither the following loop nor the tool runner supports async tools. The loop en
       messages << { role: "user", content: tool_results }
     end
   end
+  ```
+
+  ```rust Rust
+  async fn complete_tool_workflow(
+      client: &Client,
+      user_query: &str,
+      tools: Vec<Tool>,
+  ) -> anthropic::Result<Message> {
+      let question = MessageParam::user(user_query);
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .tools(tools)
+          .build();
+
+      loop {
+          let response = client.messages().create(&params).await?;
+          if response.stop_reason != Some(StopReason::ToolUse) {
+              // Final response
+              return Ok(response);
+          }
+
+          // Run tools and continue
+          let tool_results = execute_tools(&response);
+          params = params
+              .add_message(response)
+              .add_message(MessageParam::user(tool_results));
+      }
+  }
   ```
 </CodeGroup>
 
@@ -3559,6 +3955,40 @@ Neither the following loop nor the tool runner supports async tools. The loop en
     full_response
   end
   ```
+
+  ```rust Rust
+  async fn get_complete_response(
+      client: &Client,
+      prompt: &str,
+      max_attempts: usize,
+  ) -> anthropic::Result<String> {
+      let mut messages = vec![MessageParam::user(prompt)];
+      let mut full_response = String::new();
+
+      for _ in 0..max_attempts {
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(4096)
+              .messages(messages)
+              .build();
+          let response = client.messages().create(params).await?;
+          full_response += &response.text();
+
+          if response.stop_reason != Some(StopReason::MaxTokens) {
+              break;
+          }
+
+          // Continue from where it left off
+          messages = vec![
+              MessageParam::user(prompt),
+              MessageParam::assistant(&full_response),
+              MessageParam::user("Please continue from where you left off."),
+          ];
+      }
+
+      Ok(full_response)
+  }
+  ```
 </CodeGroup>
 
 ### Getting maximum tokens without knowing input size
@@ -3778,6 +4208,40 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
 
     response.content.find { it.type == :text }.text
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::messages::{BetaMessageParam, BetaStopReason, MessageCreateParams},
+          messages::Model,
+      },
+  };
+
+  /// Get as many tokens as possible within the model's context window
+  /// without needing to calculate input token count
+  async fn get_max_possible_tokens(client: &Client, prompt: &str) -> anthropic::Result<String> {
+      let question = BetaMessageParam::user(prompt);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(20_000)
+          .messages([question])
+          .build();
+      let response = client.beta().messages().create(params).await?;
+
+      let outcome = match response.stop_reason {
+          // Got the maximum possible tokens given input size
+          Some(BetaStopReason::ModelContextWindowExceeded) => "context limit reached",
+          // Got exactly the requested tokens
+          Some(BetaStopReason::MaxTokens) => "max_tokens reached",
+          _ => "natural completion",
+      };
+      let tokens = response.usage.output_tokens;
+      println!("Generated {tokens} tokens ({outcome})");
+
+      Ok(response.text())
+  }
   ```
 </CodeGroup>
 

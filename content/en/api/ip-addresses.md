@@ -1,7 +1,7 @@
 ---
 title: IP addresses
 url: https://platform.claude.com/docs/en/api/ip-addresses
-description: Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don't change without notice.
+description: Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don't change without notice. Some traffic uses other addresses.
 ---
 
 This page groups Anthropic’s IP addresses by the direction of traffic, from Anthropic’s point of view:
@@ -19,12 +19,39 @@ Anthropic sends requests to your systems from these fixed IP addresses (for exam
 
 All Anthropic customers share these outbound addresses. A request from them shows that it came through Anthropic, not which customer sent it, so don’t use them as your only access control.
 
+On Claude Platform on AWS, [OpenTelemetry trace deliveries](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) come from other addresses, which can change.
+
 ### IPv4
 
 ```text wrap
 160.79.104.0/21
 153.61.208.0/20
 ```
+
+### Which traffic uses which range
+
+`160.79.104.0/21` carries a mix of traffic. `153.61.208.0/20` contains two smaller ranges, `153.61.208.0/21` and `153.61.216.0/21`. A rule for the `/20` covers both. A rule for `160.79.104.0/21` alone doesn’t cover them.
+
+Each kind of traffic can come from either range listed for it.
+
+* **From `160.79.104.0/21` or `153.61.216.0/21`:**
+
+  * Git hosts
+  * Connectors
+  * Webhooks
+  * Inference hooks
+  * Encryption key services
+  * Identity federation
+  * OpenTelemetry trace deliveries
+  * Claude Tag’s connected services
+
+* **File downloads:** `160.79.104.0/21` or `153.61.208.0/21`.
+
+This list doesn’t cover every kind of traffic.
+
+Claude’s hosted browser uses the addresses listed under `Claude-Agent` at [claude.com/.well-known/sail](https://claude.com/.well-known/sail), which can change over time. For details, see [how Anthropic-hosted browsers identify themselves](https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf).
+
+On Claude Platform on AWS and some other clouds and regions, some calls come from unlisted addresses, which can change.
 
 ## Inbound IP addresses
 

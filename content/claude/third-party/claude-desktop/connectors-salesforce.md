@@ -12,9 +12,9 @@ agent:
 
 # Connect to Salesforce
 
-> Give Claude access to your Salesforce org through Salesforce's plugin and hosted MCP server, set up in the Enterprise Admin Console or your managed configuration with an OAuth client that a Salesforce admin creates.
+> Give Claude access to your Salesforce org through Salesforce's plugin and hosted MCP server, set up in the Enterprise Admin Console or managed configuration.
 
-The Salesforce plugin and Salesforce's hosted MCP server let Claude work with your organization's Salesforce records. The plugin's marketplace is one of the preconfigured [plugin marketplaces](https://claude.com/docs/third-party/claude-desktop/extensions.md#plugin-marketplaces-admin) Claude Desktop offers.
+The Salesforce plugin and Salesforce's hosted MCP server let Claude work with your organization's Salesforce records. The plugin's marketplace is one of the preconfigured [plugin marketplaces](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces.md) Claude Desktop offers.
 
 ## Set up Salesforce
 
@@ -24,22 +24,15 @@ The Salesforce plugin and Salesforce's hosted MCP server let Claude work with yo
 
 **1. Prepare your Salesforce org**
 
-In Salesforce Setup, turn on **Enable MCP Service**. Then enter `MCP Servers` in the **Quick Find** box, select **MCP Servers** under **API Catalog**, click the **Salesforce Servers** tab, and activate the **headless-360** server. Until the server is active, Claude Desktop can't connect to it through the entry you add in step 3, even when a user's Salesforce sign-in succeeds. Salesforce's [Activate MCP Servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/activate-mcp-servers.html) guide covers activation.
+A Salesforce admin does the following in your Salesforce org. In a production org, Salesforce requires usage-based billing first. A sandbox org doesn't need it.
 
-Also in Setup, create an External Client App for Claude Desktop with these OAuth settings:
-
-* The callback URL `http://127.0.0.1:53280/callback`
-* The OAuth scopes `mcp_api` and `refresh_token`
-* Proof Key for Code Exchange (PKCE) required
-* Access tokens issued as JSON Web Tokens (JWTs)
-* **Require Secret for Web Server Flow** and **Require Secret for Refresh Token Flow** not selected
-* An OAuth policy that lets users self-authorize
-
-Copy the app's **Consumer Key**, which is its client ID. With PKCE, Claude Desktop needs no client secret.
+1. Register Claude Desktop as an agent in Salesforce's Headless Toolkit App, following Salesforce's [Set Up Your Org](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/setup-overview.html) guide. Register it as an agent that runs on each user's local machine, not on a provider's server. In the **Redirect URL** field, enter `http://localhost:53280/callback`.
+2. Copy the agent's **Consumer Key**. You enter it when you add the MCP server entry. An agent that runs on a local machine doesn't need the consumer secret.
+3. Activate the **Salesforce** MCP server, following Salesforce's [Activate MCP Servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/activate-mcp-servers.html) guide.
 
 **2. Add the Salesforce marketplace**
 
-**In the Enterprise Admin Console.** Go to [claude.ai](https://claude.ai) → **Organization settings** and open the **Plugins** page under **Desktop 3P**. Under **Plugin marketplaces**, click **Add** and choose **Salesforce** under **From partners**. The new entry has **Source** set to **GitHub**, **Repository** set to `salesforce/salesforce-skills`, and **Ref** set to `claude-prod`, the branch Salesforce publishes its releases to. Leave **Installation** empty and click **Save changes**.
+**In the Enterprise Admin Console.** Go to [claude.ai](https://claude.ai) → **Organization settings** and open the **Plugins** page under **Desktop 3P**. Under **Plugin marketplaces**, click **Add** and choose **Salesforce** under **From partners**. In the new entry, make sure that **Ref** is `claude-prod-ga`. Leave **Installation** empty and click **Save changes**.
 
 **With MDM or a bootstrap server.** Add this entry to the [`allowedPluginMarketplaces`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedpluginmarketplaces) key of your managed configuration or bootstrap response:
 
@@ -47,11 +40,11 @@ Copy the app's **Consumer Key**, which is its client ID. With PKCE, Claude Deskt
 {
   "source": "github",
   "repo": "salesforce/salesforce-skills",
-  "ref": "claude-prod"
+  "ref": "claude-prod-ga"
 }
 ```
 
-Either way the marketplace stays **available**, and each user installs the plugin once, as described in step 4. To install the plugin on every device without user action instead, set the ref to a full 40-character commit SHA and the installation preference to `auto_install`. [Marketplace installation preferences](https://claude.com/docs/third-party/claude-desktop/extensions.md#marketplace-installation-preferences) explains why the SHA is required, and [Roll out marketplace updates](https://claude.com/docs/third-party/claude-desktop/extensions.md#roll-out-marketplace-updates) explains how to move to a newer release.
+Either way the marketplace stays **available**, and each user installs the plugin once, as described in step 4. To install the plugin on every device without user action instead, set the ref to a full 40-character commit SHA and the installation preference to `auto_install`. [Marketplace installation preferences](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces.md#marketplace-installation-preferences) explains why the SHA is required, and [Roll out marketplace updates](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces.md#roll-out-marketplace-updates) explains how to move to a newer release.
 
 **3. Add the Salesforce MCP server**
 
@@ -59,23 +52,25 @@ Either way the marketplace stays **available**, and each user installs the plugi
 
 | Field | Value |
 | - | - |
-| **Name** | `salesforce-h360` |
+| **Name** | `salesforce` |
 | **Transport** | **Streamable HTTP** |
-| **URL** | `https://api.salesforce.com/platform/mcp/v1/platform/headless-360` |
+| **URL** | `https://api.salesforce.com/platform/mcp/v1/platform/headless` |
 | **OAuth** | **Bring your own client** |
 | **Client ID** | The Consumer Key from step 1 |
 | **Authorization server** | `["https://login.salesforce.com"]` |
+| **Callback host** | `localhost` |
 
 **With MDM or a bootstrap server.** Add this entry to the [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) key of your managed configuration or bootstrap response:
 
 ```json theme={null}
 {
-  "name": "salesforce-h360",
+  "name": "salesforce",
   "transport": "http",
-  "url": "https://api.salesforce.com/platform/mcp/v1/platform/headless-360",
+  "url": "https://api.salesforce.com/platform/mcp/v1/platform/headless",
   "oauth": {
     "clientId": "YOUR_CONSUMER_KEY",
-    "authorizationServer": ["https://login.salesforce.com"]
+    "authorizationServer": ["https://login.salesforce.com"],
+    "callbackHost": "localhost"
   }
 }
 ```
@@ -84,10 +79,18 @@ Keep the name exactly as shown. The Salesforce plugin defines an MCP server with
 
 Enter exactly one URL as the authorization server. To send users to your org's My Domain login page instead of the shared Salesforce login page, enter that URL, for example `["https://yourorg.my.salesforce.com"]`.
 
-For a Salesforce sandbox org, complete step 1 in the sandbox and enter the sandbox's login URL as the authorization server, for example `["https://test.salesforce.com"]`. Set the URL to `https://api.salesforce.com/platform/mcp/v1/sandbox/platform/headless-360`.
+For a Salesforce sandbox org, complete step 1 in the sandbox and enter the sandbox's login URL as the authorization server, for example `["https://test.salesforce.com"]`. Set the URL to `https://api.salesforce.com/platform/mcp/v1/sandbox/platform/headless`.
 
 Devices need git installed to fetch the marketplace, and outbound HTTPS access to `github.com`, `api.salesforce.com`, and your Salesforce login host.
 
 **4. Have users install the plugin and connect**
 
-Each user opens **Plugins** in Claude Desktop. In the section that has your marketplace's name, the user selects the Salesforce plugin and clicks **Add** to install it. The user then opens **Plugins > Your plugins > Show all**, clicks **Connect** next to **salesforce-h360**, and signs in to Salesforce in the browser.
+Each user opens **Plugins** in Claude Desktop. In the section that has your marketplace's name, the user selects the Salesforce plugin and clicks **Add** to install it. The user then opens **Plugins > Your plugins > Show all**, clicks **Connect** next to **salesforce**, and signs in to Salesforce in the browser.
+
+## Move from the Salesforce beta
+
+If your MCP server entry's URL ends in `headless-360`, you set up Salesforce's beta. Salesforce retires that server on March 8, 2027. To move before then:
+
+1. Complete all of step 1 of [Set up Salesforce](#set-up-salesforce). You get a new **Consumer Key**.
+2. Change your marketplace entry and your MCP server entry, including any copies in a group's [permission policy](https://claude.com/docs/third-party/claude-desktop/admin-console.md#per-group-permission-policies), to the values in steps 2 and 3.
+3. Have each user install and connect the new Salesforce plugin. The beta's plugin stops working once you change the entries.

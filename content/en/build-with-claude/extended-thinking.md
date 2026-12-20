@@ -269,6 +269,25 @@ Here is an example of using extended thinking in the Messages API:
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question =
+      MessageParam::user("Are there an infinite number of prime numbers such that n mod 4 == 3?");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet4_6, [question], 16_000)
+      .thinking(ThinkingConfigParam::enabled(10_000)); // budget_tokens
+  let response = client.messages().create(params).await?;
+
+  // The response contains summarized thinking blocks and text blocks
+  for block in &response.content {
+      match block {
+          ContentBlock::Thinking(block) => println!("\nThinking summary: {}", block.thinking),
+          ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 To turn on manual extended thinking, add a `thinking` object with `type` set to `enabled` and a `budget_tokens` value.
@@ -358,13 +377,15 @@ Most thinking behavior is mode neutral and documented once on the [Thinking](htt
 You need to migrate off `type: "enabled"` if:
 
 * You use Claude Opus 4.6 or Claude Sonnet 4.6, where `budget_tokens` is deprecated.
-* You use a model numbered 4.7 or higher, where `type: "enabled"` returns a 400 error. Examples include Claude Opus 5.5, Claude Sonnet 5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Fable 5.1, and Claude Haiku 5.5.
+* You use a Claude 4.7 or later model, where `type: "enabled"` returns a 400 error.
 
-Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 support only extended thinking. On these models, `type: "adaptive"` [returns a 400 error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive). Keep `budget_tokens` until you move to a model that supports adaptive thinking.
+To migrate a request:
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) on the Model deprecations page. [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
+1. Set `thinking: {type: "adaptive"}` and remove `budget_tokens`.
+2. Set `output_config.effort` to control reasoning depth. The [default differs by model](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-default-to-medium), so [choose a level](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels) explicitly.
+3. Optional: Remove the `interleaved-thinking-2025-05-14` beta header. Adaptive thinking interleaves automatically.
 
-To migrate, remove `budget_tokens`, set `thinking: {type: "adaptive"}`, and control reasoning depth with `output_config: {effort: ...}` instead of a token budget.
+For example, this request uses a token budget:
 
 ```json
 {
@@ -377,7 +398,7 @@ To migrate, remove `budget_tokens`, set `thinking: {type: "adaptive"}`, and cont
 }
 ```
 
-becomes:
+The migrated request uses `high` effort, the default on Claude Sonnet 4.6:
 
 ```json
 {
@@ -392,15 +413,15 @@ becomes:
 }
 ```
 
-`effort: "high"` is the default on Claude Sonnet 4.6, so omitting it here produces identical behavior; it appears only to show where the depth control lives in adaptive mode. Claude Opus 5.5 and Claude Haiku 5.5 default to `"medium"`, and other models that support effort default to `"high"` (see [Effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels)).
+After you migrate, expect these changes:
 
-Expect a behavioral difference, not only a syntax change. With a fixed budget, Claude thinks at the start of each assistant turn that you don’t prefill. With adaptive thinking, Claude determines whether and how much to think on each request. At lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) settings, it might skip thinking entirely on easy inputs.
+* **Claude might skip thinking.** With a fixed budget, Claude thinks at the start of each assistant turn that you don’t prefill. With adaptive thinking, it determines whether and how much to think on each request. At lower effort levels, it might skip thinking on easy inputs.
+* **The first request can miss the prompt cache.** Switching thinking modes [invalidates cache breakpoints](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching).
+* **A newer model can keep more thinking in context.** Claude Opus 4.5 and Claude 4.6 and later models [keep prior turns’ thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model) and bill them as input. Claude Sonnet 4.5, Claude Haiku 4.5, and earlier models strip them.
 
-You can also remove the `interleaved-thinking-2025-05-14` beta header after migrating because adaptive thinking interleaves automatically.
+If your model supports only extended thinking, `type: "adaptive"` [returns a 400 error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive). This applies to Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, and Claude Opus 4.1. To get adaptive thinking, [migrate to a more recent model](https://platform.claude.com/docs/en/about-claude/models/migration-guide). Until you do, keep `budget_tokens`.
 
-If you also change models, thinking block preservation can change. Claude Opus 4.5 and Claude 4.6 and later models keep prior turns’ thinking blocks in context and bill them as input. Claude Sonnet 4.5, Claude Haiku 4.5, and earlier models strip them. See [Thinking block preservation by model](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model).
-
-Switching modes is a thinking-configuration change, so the first request after the switch invalidates cache breakpoints, as described in [Prompt caching in manual mode](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching).
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) on the Model deprecations page. [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
 
 For full guidance, see [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), and [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 
@@ -426,16 +447,24 @@ Extended thinking is available or deprecated on select models.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Not available. On Claude 4.5 models, Managed Agents turns on manual thinking itself with a fixed budget you can’t change. On newer models it uses adaptive thinking. Use [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) instead.
 
-* Availability: Available
+#### Claude API
 
-| Status | Models |
-| ----- | ----- |
-| Available | Claude Mythos Preview, [Claude Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview), [Claude Opus 4.5](https://platform.claude.com/docs/en/models/opus-4-5/overview) |
-| Deprecated | [Claude Opus 4.6](https://platform.claude.com/docs/en/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Mythos Preview, [Claude Opus 4.5](https://platform.claude.com/docs/en/models/opus-4-5/overview), [Claude Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Deprecated | [Claude Opus 4.6](https://platform.claude.com/docs/en/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview) |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Not available
-* Usage: On Claude 4.5 models, Managed Agents turns on manual thinking itself with a fixed budget you can’t change. On newer models it uses adaptive thinking. Use [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) instead.
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Haiku 4.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Deprecated | Claude Opus 4.6, Claude Sonnet 4.6 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Opus 4.5, Claude Haiku 4.5 |

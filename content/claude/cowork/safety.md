@@ -75,21 +75,21 @@ You choose which local folders Claude can open. Give it a dedicated working fold
 
 ### Websites and what you type
 
-Only give Claude internet access to sites you trust, because malicious instructions can be hidden in a page. We strongly advise against using the built-in browser or Claude in Chrome to manage or take actions involving sensitive information. When you run a Cowork session in the Chrome side panel, Claude can see the page you're on, including pages behind a login. Be deliberate about which tabs are open when you use it, and remember that the session is saved to your history.
+Only give Claude internet access to sites you trust, because malicious instructions can be hidden in a page. We strongly advise against using the built-in browser or Claude in Chrome to manage or take actions involving sensitive information. When you run a Cowork session in the Chrome side panel, Claude can see the page you're on, including pages behind a login. Be deliberate about which tabs are open when you use it, and remember that the session is saved to your history. Claude is designed to ask you before it tries a [CAPTCHA or other human check](https://claude.com/docs/cowork/built-in-browser.md#captchas-and-other-human-checks).
 
-When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about [sensitive information in the built-in browser](https://claude.com/docs/cowork/built-in-browser.md#what-claude-can-see) and [Claude in Chrome](https://support.claude.com/en/articles/12902428).
+When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Claude does see a sign-in code that it finds in your connected apps, such as email, and that code stays in the chat. Learn more about [sensitive information in the built-in browser](https://claude.com/docs/cowork/built-in-browser.md#what-claude-can-see) and [Claude in Chrome](https://support.claude.com/en/articles/12902428).
 
 ### Web links and search
 
 The links Claude can fetch without asking depend on your permission mode. Check [Answer when Claude asks to fetch a web page](https://claude.com/docs/cowork/guide/web-links.md) for how it works in tasks that run on your computer.
 
-Network egress permissions don't apply to web fetch, [web search](https://support.claude.com/en/articles/10684626), or MCPs, including Claude in Chrome. Team and Enterprise owners can turn off web search in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). They can also turn off Claude in Chrome in [**Organization settings**](https://claude.ai/admin-settings/browser-extension).
+Network egress permissions don't apply to web fetch, [web search](https://support.claude.com/en/articles/10684626), [artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), or MCPs, including Claude in Chrome. Team and Enterprise owners can turn off web search in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). They can also turn off Claude in Chrome in [**Organization settings**](https://claude.ai/admin-settings/browser-extension).
 
 ### Connectors, extensions, and plugins
 
 Local MCP servers bundled with plugins and desktop extensions run on your computer with the same permissions as any other program you run. Stick to verified extensions from the Claude Desktop directory, and carefully evaluate the permissions any extension or plugin requests before installing. Check [Connector verification](https://claude.com/docs/connectors/verification.md) for what each label means.
 
-On Enterprise plans, your organization can turn on [skill and plugin scanning](https://claude.com/docs/plugins/scanning.md) to check for malicious content at install.
+On Enterprise plans with [skill and plugin scanning](https://claude.com/docs/plugins/scanning.md) turned on, Claude blocks a skill or plugin that fails the scan, unless someone [allows the version](https://claude.com/docs/plugins/scanning.md#allow-a-version-past-the-scan). Check [What gets scanned](https://claude.com/docs/plugins/scanning.md#what-gets-scanned) for which ones are checked for signs of misuse.
 
 ### Apps on your screen
 

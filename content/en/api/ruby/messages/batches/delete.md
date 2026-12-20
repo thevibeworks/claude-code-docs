@@ -37,7 +37,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `message_batch_id: String`
+
+    ID of the Message Batch.
+
   - `id: String`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -70,6 +76,7 @@ puts(deleted_message_batch)
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```

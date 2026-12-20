@@ -18,7 +18,7 @@ Here are some key indicators that you should employ an LLM such as Claude to sum
   </Accordion>
 
   <Accordion title="You need automated extraction of key metadata">
-    Claude can efficiently extract and categorize important metadata from legal documents, such as parties involved, dates, contract terms, or specific clauses. This automated extraction can help organize information, making it easier to search, analyze, and manage large document sets. It’s especially useful for contract management, compliance checks, or creating searchable databases of legal information. 
+    Claude can efficiently extract and categorize important metadata from legal documents, such as parties involved, dates, contract terms, or specific clauses. This automated extraction can help organize information, making it easier to search, analyze, and manage large document sets. It’s especially useful for contract management, compliance checks, or creating searchable databases of legal information.
   </Accordion>
 
   <Accordion title="You want to generate clear, concise, and standardized summaries">
@@ -117,6 +117,17 @@ For instance, when summarizing a sublease agreement, you might want to extract t
     "Special provisions (furniture, parking, and subletting restrictions)"
   ]
   ```
+
+  ```rust Rust
+  let details_to_extract = [
+      "Parties involved (sublessor, sublessee, and original lessor)",
+      "Property details (address, description, and permitted use)",
+      "Term and rent (start date, end date, monthly rent, and security deposit)",
+      "Responsibilities (utilities, maintenance, and repairs)",
+      "Consent and notices (landlord's consent, and notice requirements)",
+      "Special provisions (furniture, parking, and subletting restrictions)",
+  ];
+  ```
 </CodeGroup>
 
 ### Establish success criteria
@@ -133,7 +144,7 @@ Evaluating the quality of summaries is a notoriously challenging task. Unlike ma
   </Accordion>
 
   <Accordion title="Conciseness">
-     The summary should condense the legal document to its essential points without losing important details.
+    The summary should condense the legal document to its essential points without losing important details.
   </Accordion>
 
   <Accordion title="Consistency">
@@ -157,57 +168,25 @@ See the guide on [establishing success criteria](https://platform.claude.com/doc
 
 ### Select the right Claude model
 
-Model accuracy is extremely important when summarizing legal documents. Claude Opus 5.5 is an excellent choice for use cases such as this where high accuracy is required. If the size and quantity of your documents are large such that costs start to become a concern, you can also try using a smaller model such as Claude Haiku 5.5.
+Legal summaries must be accurate, so start with Claude Opus 5.5. If the size or number of your documents makes cost a concern, try a smaller model such as Claude Haiku 5.5.
 
-To help estimate these costs, the following is a comparison of the cost to summarize 1,000 sublease agreements using Opus and Haiku models:
+The following table estimates the cost to summarize 1,000 sublease agreements of 300,000 characters each.
 
-* **Content size**
+| Estimate | Claude Opus 5.5 | Claude Haiku 5.5 |
+| ----- | ----- | ----- |
+| Input tokens per agreement | 108,000 | 108,000 |
+| Output tokens per summary, including thinking | 6,200 | 3,100 |
+| Price per million input tokens | $4.00 USD | $0.50 USD |
+| Price per million output tokens | $20.00 USD | $2.50 USD |
+| Input cost for 1,000 agreements | $432.00 USD | $54.00 USD |
+| Output cost for 1,000 summaries | $124.00 USD | $7.75 USD |
+| **Total cost** | **$556.00 USD** | **$61.75 USD** |
 
-  * Number of agreements: 1,000
-  * Characters per agreement: 300,000
-  * Total characters: 300M
+The token counts are based on running the example in the [Build a strong prompt](https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt) section on this guide’s sample agreement. On both models in the table, that request used about 105,000 input tokens, or about 1 token per 2.8 characters. The table applies that rate to 300,000 characters.
 
-* **Estimated tokens**
+The Claude Haiku 5.5 estimate uses its [long-prompt prices](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing), because each prompt is over 100,000 tokens. At or under that length, you pay $0.10 USD per million input tokens and $0.50 USD per million output tokens. To see which prices apply to a document, use [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) with the `claude-haiku-5-5` model.
 
-  * Input tokens: 108M, about 108,000 per agreement (about 1 token per 2.8 characters, the rate both models showed on this guide’s sample agreement)
-  * Output tokens per summary, including any thinking tokens, which are billed as output: about 6,200 on Claude Opus 5.5 and 3,100 on Claude Haiku 5.5
-  * Total output tokens: 6.2M on Claude Opus 5.5 and 3.1M on Claude Haiku 5.5
-
-* **Claude Opus 5.5 estimated cost**
-
-  * Input token cost: 108 MTok \* $4.00/MTok = $432.00 USD
-  * Output token cost: 6.2 MTok \* $20.00/MTok = $124.00 USD
-  * Total cost: $432.00 + $124.00 = $556.00 USD
-
-* **Claude Haiku 5.5 estimated cost**, at its prices for prompts over 100,000 tokens
-
-  * Input token cost: 108 MTok \* $0.50/MTok = $54.00 USD
-  * Output token cost: 3.1 MTok \* $2.50/MTok = $7.75 USD
-  * Total cost: $54.00 + $7.75 = $61.75 USD
-
-<Tip>
-  Actual costs might differ from these estimates. The token counts come from running the example in the 
-
-  [Build a strong prompt](https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt)
-
-   section on this guide’s sample agreement, about 105,000 input tokens, and output length varies with the document and from run to run. Each agreement here is one prompt of about 108,000 tokens, over the 100,000-token threshold of Claude Haiku 5.5’s 
-
-  [long-prompt prices](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing)
-
-  . A document whose prompt stays at or under 100,000 tokens pays $0.10 / $0.50 USD per million input / output tokens instead. To see which prices apply, count your documents with 
-
-  [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
-
-   and 
-
-  `model`
-
-   set to 
-
-  `claude-haiku-5-5`
-
-  .
-</Tip>
+Output length varies by document and from run to run, so your cost might differ. To estimate it, summarize a few of your own documents. Multiply each response’s token counts by the model’s rates in [Pricing](https://platform.claude.com/docs/en/about-claude/pricing). Then, scale the average cost to your number of documents.
 
 ### Transform documents into a format that Claude can process
 
@@ -463,11 +442,37 @@ Here is a demonstration of this process on a sample PDF:
   document_text = get_llm_text(pdf_data)
   puts document_text[0, 50_000]
   ```
+
+  ```rust Rust
+  use regex::Regex;
+
+  fn get_llm_text(pdf_data: &[u8]) -> anyhow::Result<String> {
+      let text = pdf_extract::extract_text_from_mem(pdf_data)?;
+
+      // Remove page numbers
+      let text = Regex::new(r"\n\s*\d+\s*\n")?.replace_all(&text, "\n");
+
+      // Remove extra whitespace
+      let text = Regex::new(r"\s+")?.replace_all(&text, " ");
+
+      Ok(text.into_owned())
+  }
+
+  async fn download_document() -> anyhow::Result<String> {
+      // Download the PDF file into memory
+      let url = "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/data/Sample%20Sublease%20Agreement.pdf";
+      let pdf_data = reqwest::get(url).await?.bytes().await?;
+
+      let document_text = get_llm_text(&pdf_data)?;
+      println!("{document_text:.50000}");
+      Ok(document_text)
+  }
+  ```
 </CodeGroup>
 
 In this example, you first download a PDF of a sample sublease agreement used in the Claude Cookbook’s [summarization recipe](https://platform.claude.com/cookbook/capabilities-summarization-guide). This agreement was sourced from a publicly available sublease agreement from the [sec.gov website](https://www.sec.gov/Archives/edgar/data/1045425/000119312507044370/dex1032.htm).
 
-The example uses the `pypdf` (typescript: `pdf-parse`; csharp: `PdfPig`; go: `github.com/ledongthuc/pdf`; java: `org.apache.pdfbox:pdfbox`; php: `smalot/pdfparser`; ruby: `pdf-reader`) library to extract the contents of the PDF and convert it to text. The text data is then cleaned by removing page numbers and extra whitespace.
+The example uses the `pypdf` (typescript: `pdf-parse`; csharp: `PdfPig`; go: `github.com/ledongthuc/pdf`; java: `org.apache.pdfbox:pdfbox`; php: `smalot/pdfparser`; ruby: `pdf-reader`; rust: `pdf-extract`) library to extract the contents of the PDF and convert it to text. The example then cleans the text by removing page numbers and extra whitespace.
 
 ### Build a strong prompt
 
@@ -829,6 +834,56 @@ Here’s an example of how to create a prompt that ensures the generated summari
   sublease_summary = summarize_document(document_text, details_to_extract)
   puts sublease_summary
   ```
+
+  ```rust Rust
+  async fn summarize_document(
+      client: &Client,
+      text: &str,
+      details_to_extract: &[&str],
+  ) -> anthropic::Result<String> {
+      // Format the details to extract to be placed within the prompt's context
+      let details_to_extract_str = details_to_extract.join("\n");
+
+      // Prompt the model to summarize the sublease agreement
+      let prompt = format!(
+          r#"Summarize the following sublease agreement. Focus on these key aspects:
+
+  {details_to_extract_str}
+
+  Provide the summary in bullet points nested within the XML header for each section. For example:
+
+  <parties involved>
+  - Sublessor: [Name]
+  // Add more details as needed
+  </parties involved>
+
+  If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble.
+
+  Sublease agreement text:
+  {text}"#
+      );
+
+      let system = "You are a legal analyst specializing in real estate law, known for highly \
+                    accurate and detailed summaries of sublease agreements.";
+      let question = MessageParam::user(prompt);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .system(system)
+          .build();
+      Ok(client.messages().create(params).await?.text())
+  }
+
+  async fn print_summary(document_text: &str, details_to_extract: &[&str]) -> anthropic::Result<()> {
+      // Initialize the Anthropic client
+      let client = Client::from_env()?;
+
+      let sublease_summary = summarize_document(&client, document_text, details_to_extract).await?;
+      println!("{sublease_summary}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 This code implements a `summarize_document()` (typescript, go, java: `summarizeDocument()`; php: `$summarizeDocument()`; csharp: `SummarizeDocument()`) function that uses Claude to summarize the contents of a sublease agreement. The function accepts a text string and a list of details to extract as inputs. In this example, the code calls the function with the `document_text` (typescript, go, java, csharp: `documentText`; php: `$documentText`) and `details_to_extract` (typescript, go, java, csharp: `detailsToExtract`; php: `$detailsToExtract`) variables that were defined in the previous code snippets.
@@ -847,7 +902,7 @@ Prompting often requires testing and optimization for it to be production ready.
   </Accordion>
 
   <Accordion title="BLEU scores">
-    Although originally developed for machine translation, this metric can be adapted for summarization tasks. BLEU scores measure the precision of n-gram matches between the generated summary and reference summaries. A higher score indicates that the generated summary contains similar phrases and terminology to the reference summary. 
+    Although originally developed for machine translation, this metric can be adapted for summarization tasks. BLEU scores measure the precision of n-gram matches between the generated summary and reference summaries. A higher score indicates that the generated summary contains similar phrases and terminology to the reference summary.
   </Accordion>
 
   <Accordion title="Contextual embedding similarity">
@@ -855,11 +910,7 @@ Prompting often requires testing and optimization for it to be production ready.
   </Accordion>
 
   <Accordion title="LLM-based grading">
-    This method involves using an LLM such as Claude to evaluate the quality of generated summaries against a scoring rubric. The rubric can be tailored to your specific needs, assessing key factors such as accuracy, completeness, and coherence. For implementation guidance, see 
-
-    [Tips for LLM-based grading](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#tips-for-llm-based-grading)
-
-    .
+    This method involves using an LLM such as Claude to evaluate the quality of generated summaries against a scoring rubric. The rubric can be tailored to your specific needs, assessing key factors such as accuracy, completeness, and coherence. For implementation guidance, see [Tips for LLM-based grading](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#tips-for-llm-based-grading).
   </Accordion>
 
   <Accordion title="Human evaluation">
@@ -1321,6 +1372,70 @@ Here’s an example of how to perform meta-summarization:
   long_summary = summarize_long_document(document_text, details_to_extract)
   puts long_summary
   ```
+
+  ```rust Rust
+  fn chunk_text(text: &str, chunk_size: usize) -> Vec<String> {
+      let chars: Vec<_> = text.chars().collect();
+      chars.chunks(chunk_size).map(String::from_iter).collect()
+  }
+
+  async fn summarize_long_document(
+      client: &Client,
+      text: &str,
+      details_to_extract: &[&str],
+  ) -> anthropic::Result<String> {
+      // Format the details to extract to be placed within the prompt's context
+      let details_to_extract_str = details_to_extract.join("\n");
+
+      // Iterate over chunks and summarize each one
+      let mut chunk_summaries = String::new();
+      for chunk in chunk_text(text, 20_000) {
+          chunk_summaries += &summarize_document(client, &chunk, details_to_extract).await?;
+      }
+
+      let final_summary_prompt = format!(
+          r#"You are looking at the chunked summaries of multiple documents that are all related.
+  Combine the following summaries of the document from different truthful sources into a coherent overall summary:
+
+  <chunked_summaries>
+  {chunk_summaries}
+  </chunked_summaries>
+
+  Focus on these key aspects:
+  {details_to_extract_str}
+
+  Provide the summary in bullet points nested within the XML header for each section. For example:
+
+  <parties involved>
+  - Sublessor: [Name]
+  // Add more details as needed
+  </parties involved>
+
+  If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble."#
+      );
+
+      let question = MessageParam::user(final_summary_prompt);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .system("You are a legal expert that summarizes notes on one document.")
+          .build();
+      Ok(client.messages().create(params).await?.text())
+  }
+
+  async fn print_long_summary(
+      document_text: &str,
+      details_to_extract: &[&str],
+  ) -> anthropic::Result<()> {
+      // Initialize the Anthropic client
+      let client = Client::from_env()?;
+
+      let long_summary = summarize_long_document(&client, document_text, details_to_extract).await?;
+      println!("{long_summary}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The `summarize_long_document()` (typescript, go, java: `summarizeLongDocument()`; php: `$summarizeLongDocument()`; csharp: `SummarizeLongDocument()`) function builds upon the earlier `summarize_document()` (typescript, go, java: `summarizeDocument()`; php: `$summarizeDocument()`; csharp: `SummarizeDocument()`) function by splitting the document into smaller chunks and summarizing each chunk individually.
@@ -1346,11 +1461,7 @@ Another advanced technique to improve Claude’s ability to generate summaries i
 4. **Improve iteratively:** Fine-tuning is not a one-time process. As Claude continues to generate summaries, you can iteratively add new examples where it has underperformed, further refining its capabilities. Over time, this continuous feedback loop will result in a model that is highly specialized for your legal summarization tasks.
 
 <Tip>
-  Fine-tuning is currently only available through Amazon Bedrock. Additional details are available in the 
-
-  [AWS launch blog](https://aws.amazon.com/blogs/machine-learning/fine-tune-anthropics-claude-3-haiku-in-amazon-bedrock-to-boost-model-accuracy-and-quality/)
-
-  .
+  Fine-tuning is currently only available through Amazon Bedrock. Additional details are available in the [AWS launch blog](https://aws.amazon.com/blogs/machine-learning/fine-tune-anthropics-claude-3-haiku-in-amazon-bedrock-to-boost-model-accuracy-and-quality/).
 </Tip>
 
 <CardGroup cols={2}>

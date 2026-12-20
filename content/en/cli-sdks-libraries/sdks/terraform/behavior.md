@@ -27,6 +27,8 @@ provider is pinned to organization_id = 00000000-...; refusing to plan or
 apply. Use credentials for that organization or update organization_id
 ```
 
+If you switch organizations, the provider can stop with `Resource belongs to another organization`, but if the plan would create a resource again, applying it leaves the original outside Terraform.
+
 The provider reads its `organization_id` and `workspace_id` arguments only from the provider block. The `ANTHROPIC_ORGANIZATION_ID` and `ANTHROPIC_WORKSPACE_ID` [federation environment variables](https://platform.claude.com/docs/en/manage-claude/wif-reference#environment-variables), and a profile file’s settings of the same names, belong to the credential. A profile’s `workspace_id`, for example, names the workspace to sign in to.
 
 ## Workspace pin
@@ -42,7 +44,7 @@ provider "anthropic" {
 
 Find the ID under [Workspaces in the Claude Console](https://platform.claude.com/settings/workspaces).
 
-The credential determines which workspace the provider acts in, and `workspace_id` only checks it. If the credential acts in a different workspace, the provider stops with an error.
+The credential determines which workspace the provider acts in, and `workspace_id` only checks it. If the credential acts in a different workspace, the provider stops with an error. The exception is a [personal or service account key](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) scoped to the organization, which acts in the workspace that `workspace_id` names. If the key can’t use that workspace, the provider stops with an error.
 
 Which workspace a credential acts in depends on its type and its [OAuth scopes](https://platform.claude.com/docs/en/manage-claude/wif-reference#oauth-scopes):
 
@@ -56,7 +58,7 @@ Which workspace a credential acts in depends on its type and its [OAuth scopes](
 
 The credentials in the last two rows are organization-level. A block that uses one can’t set `workspace_id`.
 
-Some [personal keys and service account keys](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential.
+Some [personal keys and service account keys](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential unless the block sets `workspace_id`. With `workspace_id`, the key can also manage the [organization resources that accept it](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource).
 
 A login with only `org:admin` isn’t tied to a workspace. A federation token with only that scope is tied to one, but you can’t pin it with `workspace_id`. For such a token to manage [organization webhooks](https://platform.claude.com/docs/en/manage-claude/organization-webhooks#before-you-begin), that workspace must be your organization’s [default workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work). The table’s first row says how a federation token gets its workspace.
 
@@ -78,7 +80,9 @@ The organization resources manage your organization’s [workspaces](https://pla
 | `anthropic_federation_rule` | Archives the rule permanently. |
 | `anthropic_federation_rule_workspace` | Disables the rule in that workspace. A rule with `applies_to_all_workspaces` set to `true` stays enabled there, as [Federation rules](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#federation-rules) describes. |
 | `anthropic_external_key` | Deletes the key configuration, but only while no workspace, archived or not, uses the key. Attaching the key to a workspace is one-way. To stop managing the key, use a `removed` block with `lifecycle { destroy = false }`. |
-| `anthropic_beta_telemetry_destination` | Deletes the destination. |
+| `anthropic_telemetry_destination` | Deletes the destination. |
+
+The `anthropic_beta_claude_tag_*` resources manage Claude Tag in Slack for a Claude Enterprise organization. They take an Enterprise Admin API key, not the credentials under [Credentials for each resource](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource). Give them a configuration or a provider block of their own, pinned to the Claude Enterprise organization. If other provider blocks share the configuration, set `profile` in each, so that they don’t pick up that key from `ANTHROPIC_API_KEY` (see [Multiple identities](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)). See [Manage settings with Terraform](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#manage-settings-with-terraform).
 
 Use `anthropic_workspace_member` for people with an organization role such as user or developer. Organization admins and billing members already hold a role in every workspace. The API rejects adding them to a workspace or removing them from one.
 
@@ -97,7 +101,7 @@ These resources set up Claude Managed Agents in the workspace that the provider 
 | `anthropic_beta_memory` | Deletes the document. | [Using agent memory](https://platform.claude.com/docs/en/managed-agents/memory) |
 | `anthropic_beta_deployment` | Archives the deployment permanently, which ends its schedule. | [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) |
 
-Each `beta_` type calls a beta API. The provider sends that API’s [beta header](https://platform.claude.com/docs/en/api/beta-headers) on every call.
+Each `beta_` type calls a beta API. The provider sends any [beta header](https://platform.claude.com/docs/en/api/beta-headers) that every call to the API needs. To send another, such as one that a single argument needs, list it in the type’s `betas` argument, if it has one.
 
 ## Credentials for each resource
 
@@ -123,6 +127,8 @@ To fix the error, give the provider block that manages the resources a credentia
 
 A [personal or service account key](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) scoped to the organization can’t manage Managed Agents resources through the provider. It also can’t manage service accounts, workspace service accounts, or federation resources. To manage workspaces, workspace members, and external keys, its user or service account needs the admin organization role. The key can read OpenTelemetry destinations but can’t create, change, or destroy them. If an apply revokes the credentials that a destination uses at your observability platform, the key can’t give the destination new ones. The destination’s exports then stop.
 
+The limit on Managed Agents resources doesn’t apply if the provider block sets [`workspace_id`](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#workspace-pin).
+
 ## Resources on each cloud platform
 
 On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, the provider block’s `workspace_id` names the workspace that the provider acts in, in place of `organization_id`. That workspace must exist before you run `terraform plan`. Your cloud’s IAM, not `workspace_id`, determines what your cloud credentials can reach.
@@ -133,7 +139,7 @@ Of the resources in the tables under [Resources and what `terraform destroy` doe
 
 * `anthropic_workspace`
 * `anthropic_external_key`
-* `anthropic_beta_telemetry_destination`
+* `anthropic_telemetry_destination`
 * `anthropic_beta_agent`
 * `anthropic_beta_environment`
 * `anthropic_beta_vault`
@@ -145,6 +151,8 @@ Of the resources in the tables under [Resources and what `terraform destroy` doe
 You can also use these:
 
 * `anthropic_beta_skill`
+* `anthropic_beta_telemetry_destination`
+* `anthropic_beta_workspace`
 * `anthropic_compliance_settings`
 * The `anthropic_models` data source
 
@@ -152,7 +160,9 @@ You can also use these:
 
 Of the resources in the tables under [Resources and what `terraform destroy` does](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#resources-and-what-terraform-destroy-does), you can use these on this platform, and any data sources they have:
 
+* `anthropic_workspace`
 * `anthropic_external_key`
+* `anthropic_telemetry_destination`
 * `anthropic_beta_agent`
 * `anthropic_beta_environment`
 * `anthropic_beta_vault`
@@ -165,11 +175,12 @@ Of the resources in the tables under [Resources and what `terraform destroy` doe
 You can also use these:
 
 * `anthropic_beta_skill`
+* `anthropic_beta_telemetry_destination`
+* `anthropic_beta_workspace`
 * `anthropic_compliance_settings`
 * The `anthropic_models` data source
 * The `anthropic_rate_limits` data source
 * The `anthropic_workspace_rate_limits` data source
-* The `anthropic_workspaces` data source
 
 ### Claude Managed Agents on Amazon Bedrock
 

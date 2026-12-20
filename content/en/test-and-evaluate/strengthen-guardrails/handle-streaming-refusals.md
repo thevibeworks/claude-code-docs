@@ -75,7 +75,7 @@ In the event stream, `stop_details` arrives on the `message_delta` event alongsi
 
 ## Reset context after refusal
 
-When you receive **`stop_reason`: `refusal`**, you must reset the conversation context before continuing. You can remove or rephrase the turn that triggered the refusal, or clear the conversation history entirely. Attempting to continue without resetting will result in continued refusals.
+You can continue a conversation after you receive **`stop_reason`: `refusal`**. The API checks each request on its own, so a request that still contains the refused turn can be refused again. To avoid that, reset the context: remove or rephrase the turn that triggered the refusal, or clear the conversation history entirely.
 
 <Note>
   Usage metrics are still provided in the response, even when the response is refused. Whether a refused request is billed depends on when the refusal arrives and its category; see [How refusals are billed](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
@@ -323,6 +323,37 @@ Here’s how to detect and handle streaming refusals in your application:
     puts "Error: #{e.message}"
   end
   ```
+
+  ```rust Rust
+  /// Reset conversation context after refusal
+  fn reset_conversation(messages: &mut Vec<MessageParam>) {
+      messages.clear();
+      println!("Conversation reset due to refusal");
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let mut messages = vec![MessageParam::user("Hello")];
+
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages.clone())
+          .build();
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await? {
+          // Check for refusal in message delta
+          if let MessageStreamEvent::MessageDelta(event) = event
+              && event.delta.stop_reason == Some(StopReason::Refusal)
+          {
+              reset_conversation(&mut messages);
+              break;
+          }
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Current refusal types
@@ -339,8 +370,8 @@ The API currently handles refusals in three different ways:
 
 * **Monitor for refusals:** Include **`stop_reason`: `refusal`** checks in your error handling.
 * **Reset automatically:** Implement automatic context reset when refusals are detected.
-* **Fall back to another model:** Configure [server-side fallback or the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) so refused requests are retried on another Claude model instead of surfacing a refusal to the user. Claude Haiku 5.5 has no server-side fallback, so set up its retry in your client.
-* **Redeem fallback credit on manual retries:** If you build the retry yourself, pass the refusal’s [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token so the retry doesn’t pay the prompt-cache cost twice. Claude Haiku 5.5 refusals carry no fallback credit.
+* **Fall back to another model:** Configure [server-side fallback or the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) so refused requests are retried on another Claude model instead of surfacing a refusal to the user. Claude Mythos 5 and Claude Haiku 5.5 have no server-side fallback, so set up their retries in your client.
+* **Redeem fallback credit on manual retries:** If you build the retry yourself, pass the refusal’s [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token so the retry doesn’t pay the prompt-cache cost twice. Claude Mythos 5 and Claude Haiku 5.5 refusals carry no fallback credit.
 * **Provide custom messaging:** Create user-friendly messages for better UX when refusals occur.
 * **Track refusal patterns:** Monitor refusal frequency to identify potential issues with your prompts.
 
@@ -350,7 +381,7 @@ If you’re adding refusal handling to an existing integration, check the follow
 
 * **Refusals are responses, not errors.** A refusal arrives as a successful HTTP 200 response with `stop_reason`: `"refusal"`, so monitoring built only on error rates won’t surface it. Track refusals as their own signal.
 * **Refusals include structured detail.** On every model, a refusal also includes a `stop_details` object that identifies the policy category behind the decline. See [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response) for the full response shape.
-* **Retry on a different model.** Re-sending a refused request to the same model usually results in another refusal. Instead of only resetting context, retry on a fallback model with [server-side fallback, the SDK middleware, or a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback), and redeem [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) when you build the retry yourself. Claude Haiku 5.5 has no server-side fallback, and its refusals carry no fallback credit, so set up its retry in your client.
+* **Retry on a different model.** Resending a refused request to the same model usually results in another refusal. Instead of only resetting context, retry on a fallback model with [server-side fallback, the SDK middleware, or a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback). When you build the retry yourself, redeem [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit). Claude Mythos 5 and Claude Haiku 5.5 have neither server-side fallback nor fallback credit, so set up their retries in your client.
 * **Check batch results for refusals.** A refused request in a [Message Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing) is returned as a succeeded result with `stop_reason`: `"refusal"`, not as an errored result.
 * **Centralize handling on `stop_reason`.** Branch on `stop_reason`: `"refusal"` rather than on model-specific behavior.
 
@@ -380,20 +411,18 @@ Streaming refusals are available or in beta, depending on the API.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Always on. The stream ends with `stop_reason` `"refusal"`, and `stop_details` (`category` and `explanation`) arrives on the `message_delta` event.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on. A refused turn ends, and the session goes idle. Treat a turn as refused if `stop_details.type` or `stop_reason.type` on the `session.status_idle` event is `"refusal"`. On a refused turn, `stop_reason.type` can be `"end_turn"`. `stop_details` is `null` on any other turn, and can be `null` on a refused turn too.
 
-* Availability: Always on
-* Usage: The stream ends with `stop_reason` `"refusal"`, and `stop_details` (`category` and `explanation`) arrives on the `message_delta` event.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Always on
-* Usage: A refused turn ends, and the session goes idle. Treat a turn as refused if `stop_details.type` or `stop_reason.type` on the `session.status_idle` event is `"refusal"`. On a refused turn, `stop_reason.type` can be `"end_turn"`. `stop_details` is `null` on any other turn, and can be `null` on a refused turn too.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | All models |

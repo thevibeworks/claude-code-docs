@@ -90,7 +90,7 @@ The credits don’t apply to:
 
 - **Separate from your plan limits.** The credits don’t change your usage limits in Claude, Claude Code, or Claude Cowork.
 
-- **Visible in the Console.** All credits appear on the **Billing** page (platform.claude.com/settings/billing) in the Claude Console with their amount and expiry date.
+- **Visible in the Console.** All credits appear on the **Billing** page (platform.claude.com/spending/billing) in the Claude Console with their amount and expiry date.
 
 ## What happens when your credits run out
 
@@ -140,6 +140,6 @@ No. Credits go to a single Console organization.
 
 No. The credits are available on Max, Ultra, and Team plans only.
 
-### Does this cover `claude -p` ?
+### Does this cover claude -p ?
 
 API credits cover `claude -p` and the Claude Agent SDK when you run them yourself with an API key from your linked Claude Console organization, because that usage is billed as Agent SDK usage. When you're signed in with your Claude plan instead, `claude -p` and Agent SDK usage still draw from your plan's usage limits and don't use your API credits. Runs started by the Claude Code GitHub Action, an IDE extension or the Claude desktop app count as Claude Code usage, so API credits don't cover them, even with `-p`.

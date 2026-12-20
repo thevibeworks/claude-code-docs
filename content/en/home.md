@@ -161,7 +161,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.21.0")
+  implementation("com.anthropic:anthropic-java:3.25.0")
   ```
 
   ```java Java
@@ -227,13 +227,43 @@ description: Build with Claude models through the Messages API or Claude Managed
   puts(message.content)
   ```
 
+  ### Rust (beta)
+
+  * [Rust SDK docs](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust)
+  * [crates.io](https://crates.io/crates/anthropic)
+
+  ```bash
+  cargo add anthropic
+  cargo add tokio --features macros,rt-multi-thread
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([MessageParam::user("Hello, Claude")])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
+  ```
+
   ### CLI
 
   * [CLI docs](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
   * [Releases](https://github.com/anthropics/anthropic-cli/releases)
 
   ```bash
-  brew install anthropics/tap/ant
+  curl -fsSL https://platform.claude.com/install/ant.sh | sh
   ```
 
   ```bash CLI
@@ -269,7 +299,7 @@ description: Build with Claude models through the Messages API or Claude Managed
     </HomeFeature>
 
     <HomeFeature title="Structured outputs" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" art="structured-outputs">
-      Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable.
+      Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable.
     </HomeFeature>
 
     <HomeFeature title="Effort" href="https://platform.claude.com/docs/en/build-with-claude/effort" art="effort">
@@ -312,11 +342,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
-  * December 10, 2026: [Admin API project tags](https://platform.claude.com/docs/en/release-notes/overview#admin-api-project-tags) — You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
-  * December 10, 2026: [OpenTelemetry spans for Message Batch requests](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-message-batch-spans) — The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
-  * December 9, 2026: [Permission policies on custom tools](https://platform.claude.com/docs/en/release-notes/overview#custom-tool-permission-policies) — We’ve added permission policies to custom tools in Claude Managed Agents.
-  * December 9, 2026: [Admin API IP allowlist](https://platform.claude.com/docs/en/release-notes/overview#admin-api-ip-allowlist) — You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
-  * December 9, 2026: [Async tools](https://platform.claude.com/docs/en/release-notes/overview#async-tools) — We’ve launched async tools on the Messages API.
+  * December 18, 2026: [Images from MCP tools](https://platform.claude.com/docs/en/release-notes/overview#mcp-tool-images-beta) — We’ve launched images from MCP tools in beta for the MCP connector.
+  * December 18, 2026: [TLS certificates are changing to P-384 keys](https://platform.claude.com/docs/en/release-notes/overview#p-384-tls-certificates) — The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys.
+  * December 18, 2026: [Git-synced plugin updates can wait for their content scan](https://platform.claude.com/docs/en/release-notes/overview#plugins-api-synced-updates-wait-for-scan) — Git-synced updates to organization-owned plugins can now wait for their content scan while members keep the version they have.
+  * December 17, 2026: [Enterprise Frontier Safeguards for your customers](https://platform.claude.com/docs/en/release-notes/overview#enterprise-frontier-safeguards-for-your-customers) — Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers.
+  * December 16, 2026: [OpenTelemetry export is out of beta](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-out-of-beta) — OpenTelemetry export is out of beta, and the telemetry destinations API no longer requires the telemetry-destinations-2026-08-11 beta header.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

@@ -37,7 +37,7 @@ If a condition doesn’t hold, the API still accepts the compaction block on lat
 
 ## Compact again without breaking older thinking
 
-You can [compact again](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-again) and keep turns: the new block covers the old summary and every message that follows it in the compaction request, and any turns you leave out of that request are kept turns of the new block.
+You can [compact again](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-again) and keep turns. The new block covers the old summary and every message that follows it in the compaction request. Any turns you leave out of that request are kept turns of the new block.
 
 For a turn’s thinking to stay valid through two compactions, both must have run on a model with preserved thinking.
 
@@ -149,7 +149,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 2. Summarize the first turn. The second turn stays out of the request.
   summary = client.beta.messages.create(
       model=MODEL,
-      max_tokens=4096,
+      max_tokens=16000,
       system=SYSTEM,
       betas=BETAS,
       thinking=THINKING,
@@ -229,7 +229,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   const summary = await client.beta.messages.create({
     model,
-    max_tokens: 4096,
+    max_tokens: 16000,
     system: systemPrompt,
     betas,
     thinking,
@@ -321,7 +321,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   var summary = await client.Beta.Messages.Create(new MessageCreateParams
   {
       Model = ModelId,
-      MaxTokens = 4096,
+      MaxTokens = 16000,
       System = SystemPrompt,
       Betas = [.. betas],
       Thinking = thinking,
@@ -419,7 +419,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   	Model:     model,
-  	MaxTokens: 4096,
+  	MaxTokens: 16000,
   	System:    system,
   	Betas:     betas,
   	Thinking:  thinking,
@@ -517,7 +517,7 @@ The following program runs the four steps. It prints how many thinking blocks th
       var firstTurn = history.subList(0, 2);
       var summaryParams = MessageCreateParams.builder()
           .model(MODEL)
-          .maxTokens(4096)
+          .maxTokens(16000)
           .system(SYSTEM)
           .betas(BETAS)
           .thinking(THINKING)
@@ -604,7 +604,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   $summary = $client->beta->messages->create(
       model: MODEL,
-      maxTokens: 4096,
+      maxTokens: 16000,
       system: SYSTEM,
       betas: BETAS,
       thinking: $thinking,
@@ -683,7 +683,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 2. Summarize the first turn. The second turn stays out of the request.
   summary = client.beta.messages.create(
     model: MODEL,
-    max_tokens: 4096,
+    max_tokens: 16000,
     system_: SYSTEM,
     betas: BETAS,
     thinking: THINKING,
@@ -710,6 +710,85 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 4. A 200 with no dropped blocks means the kept thinking held.
   puts "Dropped thinking blocks: #{(third.input_transformations || []).length}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaCompactionConfig, BetaContentBlock, BetaMessageParam, BetaStopReason,
+                  BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+  use anyhow::{Context, ensure};
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+
+      // With Error, a thinking block that fails the prefix check makes the request fail with a 400.
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::Error);
+      // Claude Fable 5.1 is the first model that checks sent-back thinking against the conversation.
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeFable5_1)
+          .max_tokens(8192)
+          .messages([])
+          .system("You help plan a recipe app's release. Keep answers short.")
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+          .build();
+
+      // 1. Have a short conversation with thinking on.
+      let question = BetaMessageParam::user("What are the main entities in the app's data model?");
+      params = params.add_message(question);
+      let first = client.beta().messages().create(&params).await?;
+      let question = BetaMessageParam::user(
+          "Testing starts on Tuesday, March 3, 2026, takes 10 weekdays, and pauses on March 9 and \
+           March 16. On which date does it end?",
+      );
+      params = params.add_message(first).add_message(question);
+      let second = client.beta().messages().create(&params).await?;
+      let thinking_blocks = second
+          .content
+          .iter()
+          .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+          .count();
+      println!("Thinking blocks in the kept turn: {thinking_blocks}");
+      params = params.add_message(second);
+
+      // 2. Summarize the first turn. The second turn stays out of the request.
+      let summary_params = params
+          .clone()
+          .max_tokens(16_000)
+          .messages(params.messages[..2].to_vec())
+          .compaction(BetaCompactionConfig::summarize());
+      let summary = client.beta().messages().create(summary_params).await?;
+      let reason = summary.stop_reason.as_ref().context("No stop reason")?;
+      ensure!(
+          *reason == BetaStopReason::Compaction,
+          "No summary: {reason}"
+      );
+
+      // 3. Put the block in front of the kept turn and ask the next question.
+      params.messages.splice(..2, [summary.into()]);
+      let question = BetaMessageParam::user("Which day should the release go out?");
+      params = params.add_message(question);
+      let third = client.beta().messages().create(params).await?;
+
+      // 4. A 200 with no dropped blocks means the kept thinking held.
+      let dropped = third.input_transformations.unwrap_or_default();
+      println!("Dropped thinking blocks: {}", dropped.len());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```text Output wrap
@@ -717,7 +796,9 @@ Thinking blocks in the kept turn: 1
 Dropped thinking blocks: 0
 ```
 
-In production, `"drop_block"` keeps requests succeeding when a condition doesn’t hold, and the response lists each dropped block in `input_transformations` with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#monitor). On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
+In production, you can set `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`) to `"drop_block"` so that requests succeed when a condition doesn’t hold. The response lists each dropped block in `input_transformations` (java, php: `inputTransformations`; csharp, go: `InputTransformations`) with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#monitor).
+
+On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` (java, php: `blockBinding`; csharp, go: `BlockBinding`) works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
 
 ## Availability
 
@@ -725,16 +806,29 @@ Compaction and preserved thinking are in beta on select models.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API, [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
-| Beta | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
-| Beta | [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
-| Beta | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) | [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

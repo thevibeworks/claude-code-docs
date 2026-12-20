@@ -65,23 +65,12 @@ Everything in the request counts toward the context window: the system prompt, e
 
 ## Context window sizes by model
 
-These models have a 1M-token context window:
+Most Claude models have a 1M-token context window. To find your model’s context window and output limit, see the [All models](https://platform.claude.com/docs/en/models/overview#all-models) table.
 
-* Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
-* Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and [Claude Mythos Preview](https://anthropic.com/glasswing)
-* Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, and Claude Opus 4.6
-* Claude Sonnet 5.5, Claude Sonnet 5, and Claude Sonnet 4.6
-* Claude Haiku 5.5
+Before you send a long request, consider its price and size:
 
-Other Claude models have a 200k-token context window.
-
-A single Messages API request to a model with a 1M-token context window can generate up to 128k output tokens (`max_tokens`).
-
-For every model with a 1M-token context window, 1M is the default: you don’t need a beta header, and long-context requests are billed at [standard pricing](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing), except on Claude Haiku 5.5, where prompts over 100,000 tokens cost more.
-
-A single request can include up to 600 images or PDF pages (100 for models with a 200k-token context window). If you send many images or large documents, you might reach [request size limits](https://platform.claude.com/docs/en/api/overview#request-size-limits) before the token limit.
-
-See the [All models](https://platform.claude.com/docs/en/models/overview#all-models) table for context window sizes and output limits by model.
+* **Price:** Long-context requests are billed at [standard pricing](https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing), except on Claude Haiku 5.5, where prompts over 100,000 tokens cost more.
+* **Size:** A single request can include up to 600 images or PDF pages (100 for models with a 200k-token context window). If you send many images or large documents, you might reach [request size limits](https://platform.claude.com/docs/en/api/overview#request-size-limits) before the token limit.
 
 ## The context window with thinking
 
@@ -233,7 +222,7 @@ To reduce the context consumed by the tool definitions themselves, see [Manage t
 
 Only Claude Sonnet 4.5 and Claude Haiku 4.5 have **context awareness:** these models track their remaining context window throughout a conversation. This lets the model manage long-running tasks against the space that remains rather than guess how many tokens are left. Context awareness is automatic: there is nothing for you to enable, and you never send the tags shown in this section yourself. The API injects them.
 
-No other model receives these tags. To give a model an explicit budget, use [task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) on a [model that supports them](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-support). Task budgets are in beta.
+No other model receives these tags. To give a model an explicit budget, use [task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) on a [model that supports them](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-availability). Task budgets are in beta.
 
 Claude Sonnet 4.5 is retired on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). For its retirement date and recommended replacement, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
 

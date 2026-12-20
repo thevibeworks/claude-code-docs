@@ -85,7 +85,7 @@ Verify the signing key fingerprint before trusting it:
 
 - Computer use isn't available.
 
-- Dictation isn't available.
+- Dictation in chats works, but the **Dictate a new chat message** shortcut isn't available. On Free, Pro, Max, and Ultra plans, you can use quick write (beta) to dictate in almost any app on X11. Learn more about **[using quick write in Claude Desktop](https://support.claude.com/en/articles/18981055)**.
 
 - Quick Entry, the global hotkey, works on X11. On native Wayland, it relies on your desktop's GlobalShortcuts portal.
 

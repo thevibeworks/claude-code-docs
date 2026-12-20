@@ -1,6 +1,6 @@
 # Set up the Microsoft 365 connector
 
-This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
+This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. Write tools let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
 
 The Microsoft 365 connector is available on all Claude plans: Free, Pro, Max, Ultra, Team, and Enterprise.
 
@@ -12,7 +12,7 @@ For end-user instructions on connecting and using Microsoft 365 once setup is co
 
 ## Setup overview
 
-Two things need to happen before anyone in your organization can connect Microsoft 365, plus an optional third step if you want to enable write tools:
+Two things need to happen before anyone in your organization can connect Microsoft 365, plus a third step if write tools aren't on after that:
 
 1. **On Team and Enterprise plans:** A Claude organization owner enables the Microsoft 365 connector for the organization.
 
@@ -42,7 +42,7 @@ A Microsoft Entra Global Administrator in your tenant needs to authorize the int
 
 If your Microsoft Entra Global Administrator has a Claude account, they can grant consent during the standard connection flow:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Find **Microsoft 365** and click “Connect.”
 
@@ -100,7 +100,7 @@ When you visit each URL, you'll be prompted to consent to the delegated permissi
 
 - **Team and Enterprise plans:** A Claude organization Owner needs to enable the connector in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**. Then members can connect individually.
 
-- **Free, Pro, Max, and Ultra plans:** Members can connect by navigating to **[Customize > Connectors](https://claude.ai/customize/connectors)**, finding **Microsoft 365**, and clicking “Connect.” They choose “Work or school account,” if they're asked.
+- **Free, Pro, Max, and Ultra plans:** Members can connect by going to **[the connectors page](https://claude.ai/customize/connectors)**, finding **Microsoft 365**, and clicking "Connect." They choose “Work or school account,” if they're asked.
 
 ### Restrict who can use the connector
 
@@ -154,7 +154,7 @@ Write tools let Claude send email, manage drafts and calendar events, update mai
 
 The connector's permission set now includes additional Microsoft Graph scopes to support write tools. If your tenant consented before write tools or the Teams write tools launched, a Microsoft Entra Global Administrator needs to review and approve the updated permission set before write tools activate. Review and approve the updated permissions for the connector in your tenant's **Enterprise Applications** consent flow.
 
-**2. Enable write tools for your organization**
+**2. Choose a setting for each write tool**
 
 Go to **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**, find “Microsoft 365,” and choose a setting for each write tool: **Always allow**, **Always ask** (previously Needs approval), or **Blocked**. Your changes apply as soon as you save. Enterprise plans can enable write tools for a subset of users through **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
@@ -226,7 +226,7 @@ Removing the connector and adding it again doesn't remove the limit. Organizatio
 
 ## Permissions reference
 
-The Microsoft 365 connector uses **delegated permissions**, meaning Claude acts on behalf of each individual user and can only access data that user already has permission to view in Microsoft 365. Permissions are read-only by default. Claude can only send, create, or update content if you enable write tools.
+The Microsoft 365 connector uses **delegated permissions**, meaning Claude acts on behalf of each individual user and can only access data that user already has permission to view in Microsoft 365. If your organization added the connector for the first time after November 9, 2026, write tools start on. If you added it earlier, some or all of your write tools may already be on. To keep Claude read-only, set each write tool to **Blocked**, including any we add later.
 
 During authentication, the integration requests the following permissions:
 
@@ -334,9 +334,9 @@ The Microsoft 365 connector searches SharePoint across the entire tenant using t
 
 - **Sensitivity labels (Enterprise plans):** Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block. Learn more in **[Block files and email from Claude by sensitivity label](https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label)**.
 
-- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
+- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it. Claude Duet also checks your connected apps every few hours and for its morning brief.
 
-- **Revocable access:** Members can disconnect their own integration through **[Customize > Connectors](https://claude.ai/customize/connectors)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**.
+- **Revocable access:** Members can disconnect their own integration from **[their connectors](https://claude.ai/customize/connectors/yours)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**.
 
 For more detail, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-)**.
 
@@ -370,7 +370,7 @@ The connector’s permission set now includes `Team.ReadBasic.All`, which Claude
 
 2. Confirm write tools are enabled in the Microsoft 365 connector configuration, or that the member is covered by a role-based access policy that grants them.
 
-3. Have the member disconnect and reconnect Microsoft 365 in **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+3. Have the member disconnect and reconnect Microsoft 365 from **[their connectors](https://claude.ai/customize/connectors/yours)**.
 
 ### Claude doesn’t find files that SharePoint search finds
 
@@ -446,13 +446,13 @@ The error code tells you what kind of policy it is:
 
 **Exclude Anthropic’s IP ranges from sign-in frequency and location policies**
 
-Because the server-side requests come from Anthropic’s IP ranges, a policy that limits sign-ins to your own network, or that enforces a sign-in frequency, blocks them for every member. Excluding the two Claude applications from the policy isn’t enough on its own. We recommend excluding Anthropic’s IP ranges from the policy as well.
+Because the server-side requests come from Anthropic’s IP ranges, a policy that limits sign-ins to your own network, or that enforces a sign-in frequency, blocks them for every member. Excluding the two Claude applications from the policy isn’t enough on its own. We recommend excluding the two IP ranges in step 1 below from the policy as well. This may not work if the policy has **Strictly enforce location policies** turned on. In that case, leave the people who use the connector out of strict enforcement.
 
 **Note:** Don't use this exclusion for a device compliance policy. The server-side requests carry the device recorded when the member connected, so a device policy still applies to them, and excluding Anthropic’s IP ranges would turn the device check off for the connector. Members blocked by a device policy need to reconnect from a device that meets it. Learn more in the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)**.
 
 If the policy that blocked the request is a sign-in frequency or location policy:
 
-1. In the Microsoft Entra admin center, go to **Conditional Access > Named locations** and create an IP range location. Add every current IPv4 range, in full, from Anthropic’s **[Outbound IP addresses](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses)** list. Leave **Mark as trusted location** unchecked so the exclusion doesn’t affect other policies that use trusted locations. If Anthropic adds a range to that list, add it to this location too.
+1. In the Microsoft Entra admin center, go to **Conditional Access > Named locations** and create an IP range location. Add these two IPv4 ranges: `160.79.104.0/21` and `153.61.216.0/21`. Leave **Mark as trusted location** unchecked so the exclusion doesn’t affect other policies that use trusted locations.
 
 2. Open the policy that blocked the request and go to **Conditions > Locations > Exclude**.
 
@@ -460,9 +460,9 @@ If the policy that blocked the request is a sign-in frequency or location policy
 
 4. Save the policy and wait a few minutes for the change to apply.
 
-5. Have an affected member disconnect and reconnect Microsoft 365 in **Customize > Connectors**.
+5. Have an affected member disconnect and reconnect Microsoft 365 from **[their connectors](https://claude.ai/customize/connectors/yours)**.
 
-**Note:** Excluding the ranges lifts the policy for every request that comes from Anthropic's addresses, which means all Microsoft 365 connector activity for all of your members. For a sign-in frequency policy, this also means the connector's background requests are no longer subject to it, so a connection stays signed in until it expires after 90 days of inactivity. If you'd rather keep the periodic reconnects, leave the policy as it is. Members who are asked to reconnect can sign out of Microsoft in their browser, or use a private browsing window, before reconnecting. If you want to check the effect of a change before making it, clone the policy in report-only mode first.
+**Note:** Excluding the ranges lifts the policy for every request that Entra sees as coming from them, including all Microsoft 365 connector activity for all of your members. For a sign-in frequency policy, this also means the connector's background requests are no longer subject to it, so a connection stays signed in until it expires after 90 days of inactivity. If you'd rather keep the periodic reconnects, leave the policy as it is. Members who are asked to reconnect can sign out of Microsoft in their browser, or use a private browsing window, before reconnecting. If you want to check the effect of a change before making it, clone the policy in report-only mode first.
 
 ---
 

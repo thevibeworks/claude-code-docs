@@ -1305,7 +1305,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   If you want the model to stop generating when it encounters custom strings of text, you can use the `stop_sequences` parameter. If the model encounters one of the custom sequences, the response `stop_reason` value will be `"stop_sequence"` and the response `stop_sequence` value will contain the matched stop sequence.
 
-- `stream: Optional[Literal[false]]`
+- `stream: Optional[bool]`
 
   Whether to incrementally stream the response using server-sent events. When `true`, SDKs return a raw event stream.
 
@@ -4103,7 +4103,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `"frontier_llm"`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `"reasoning_extraction"`
 
@@ -4491,6 +4491,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `CMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `CompactionBlockAmbiguousError` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -4599,6 +4603,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `UserProfileBillingNotAuthorizedError` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -4630,6 +4638,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RampLimitExceededError` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `SchemaCompilationRateLimitExceededError` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `CMEKKeyUnreachableError` (HTTP status 503, error code `cmek_key_unreachable`)
 
@@ -7832,6 +7844,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `RequestBodyTooLargeAfterDecodingError` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
   The compressed request body exceeds the request size limit once decoded.
@@ -10099,7 +10115,7 @@ print(message_tokens_count.input_tokens)
 
   - `toolset_name: Literal["browser"]`
 
-### Browser Javascript Exec Config
+### Browser JavaScript Exec Config
 
 - `class BrowserJavascriptExecConfigParam`
 
@@ -10113,7 +10129,7 @@ print(message_tokens_count.input_tokens)
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Browser Javascript Exec Input
+### Browser JavaScript Exec Input
 
 - `class BrowserJavascriptExecInput`
 
@@ -10129,7 +10145,7 @@ print(message_tokens_count.input_tokens)
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Browser Javascript Exec Tool Use Block
+### Browser JavaScript Exec Tool Use Block
 
 - `class BrowserJavascriptExecToolUseBlock`
 
@@ -22480,7 +22496,7 @@ print(message_tokens_count.input_tokens)
 
       - `"frontier_llm"`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `"reasoning_extraction"`
 
@@ -27694,7 +27710,7 @@ print(message_tokens_count.input_tokens)
 
         - `"frontier_llm"`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `"reasoning_extraction"`
 
@@ -28792,7 +28808,7 @@ print(message_tokens_count.input_tokens)
 
         - `"frontier_llm"`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `"reasoning_extraction"`
 
@@ -29958,7 +29974,7 @@ print(message_tokens_count.input_tokens)
 
           - `"frontier_llm"`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `"reasoning_extraction"`
 
@@ -30362,7 +30378,7 @@ print(message_tokens_count.input_tokens)
 
     - `"frontier_llm"`
 
-      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
     - `"reasoning_extraction"`
 
@@ -30381,6 +30397,12 @@ print(message_tokens_count.input_tokens)
     Human-readable explanation of the refusal.
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `class SchemaCompilationRateLimitExceededErrorDetails`
+
+  - `error_code: Literal["schema_compilation_rate_limit_exceeded"]`
 
 ### Search Result Block Param
 
@@ -32824,7 +32846,7 @@ print(message_tokens_count.input_tokens)
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Tool Search Tool Bm25 20251119
+### Tool Search Tool BM25 20251119
 
 - `class ToolSearchToolBm25_20251119Param`
 
@@ -40559,6 +40581,20 @@ HTTP status 404, error code `thread_not_found`
 
     - `error_code: Literal["thread_not_found"]`
 
+### SchemaCompilationRateLimitExceededError
+
+HTTP status 429, error code `schema_compilation_rate_limit_exceeded`
+
+- `class SchemaCompilationRateLimitExceededError(RateLimitError)`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `error_code: Literal["schema_compilation_rate_limit_exceeded"]`
+
+  - `details: SchemaCompilationRateLimitExceededErrorDetails`
+
+    - `error_code: Literal["schema_compilation_rate_limit_exceeded"]`
+
 ### CompactionUnavailableError
 
 HTTP status 529, error code `compaction_unavailable`
@@ -44510,7 +44546,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     default: message_batch_deleted
 
+  - `message_batch_id: str`
+
+    ID of the Message Batch.
+
   - `id: str`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -44548,6 +44590,7 @@ print(deleted_message_batch.id)
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -45581,7 +45624,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 

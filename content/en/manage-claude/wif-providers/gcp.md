@@ -128,7 +128,7 @@ The wizard creates these resources for you. Use the following values whether you
 
 ## Acquire and use the token
 
-Inside your Google Cloud workload, fetch the identity token from the metadata server, exchange it at `POST /v1/oauth/token`, and use the returned bearer token to call the Claude API. The SDK handles the exchange and refresh loop for you when you supply `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`), as shown in the following examples. Where that option takes a token provider, pass one that returns a fresh identity token from the metadata server.
+Inside your Google Cloud workload, fetch the identity token from the metadata server. Then, exchange it at `POST /v1/oauth/token` and call the Claude API with the returned bearer token. The SDK handles the exchange and refresh loop for you when you supply `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`), as shown in the following examples. Where that option takes a token provider, pass one that returns a fresh identity token from the metadata server.
 
 <CodeGroup>
   ```bash cURL
@@ -454,6 +454,49 @@ Inside your Google Cloud workload, fetch the identity token from the metadata se
     messages: [{role: "user", content: "Hello from Cloud Run"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  // cargo add google-cloud-auth --features idtoken
+  use std::env;
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+  use google_cloud_auth::credentials::idtoken;
+
+  const AUDIENCE: &str = "https://api.anthropic.com";
+
+  async fn fetch_google_identity_token() -> anyhow::Result<String> {
+      let credentials = idtoken::Builder::new(AUDIENCE)
+          .with_include_email()
+          .build()?;
+      Ok(credentials.id_token().await?)
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(fetch_google_identity_token))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from Cloud Run");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

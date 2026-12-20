@@ -27,16 +27,17 @@ The simulator pane drives the simulator directly, so it doesn't need [computer u
 The simulator pane uses Apple's simulator tooling, which the desktop app doesn't include. Before starting a session, make sure you have:
 
 * Claude Desktop v1.24012.0 or later
-* A Mac, since Apple's iOS Simulator runs only on macOS
+* A Mac with macOS 15 or later
 * [Xcode](https://developer.apple.com/xcode/) with the iOS platform installed, which provides the simulator devices. If Xcode lists no simulators yet, see [The simulator pane says no simulators were found](#the-simulator-pane-says-no-simulators-were-found)
   * Xcode 26.x or Xcode 27 is recommended, and the pane works with either. If you have more than one Xcode installed, see [Choose which Xcode the simulator pane uses](#choose-which-xcode-the-simulator-pane-uses)
   * To test on an iPhone Duo, you need Xcode 27.1 or later. See [Test your app on an iPhone Duo](#test-your-app-on-an-iphone-duo) for what else you need.
+  * To test on an Apple TV or Apple Vision Pro simulator, see [Test a tvOS or visionOS app](#test-a-tvos-or-visionos-app) for what else you need
 
 > [!NOTE]
 >
 > On this page, "device" refers to a simulated iPhone or iPad, not physical hardware. You manage these simulator devices in Device Hub on Xcode 27, or under **Window > Devices and Simulators** on Xcode 26 and earlier.
 
-The simulator pane is available in local sessions only. In [cloud](https://code.claude.com/docs/en/desktop.md#run-long-running-tasks-in-the-cloud) and [SSH](https://code.claude.com/docs/en/desktop.md#ssh-sessions) sessions, Claude runs on a machine that can't reach the simulators on your Mac.
+The simulator pane is available in local sessions only. In [cloud](https://code.claude.com/docs/en/desktop.md#run-long-running-tasks-in-the-cloud) and [SSH](https://code.claude.com/docs/en/desktop-ssh.md) sessions, Claude runs on a machine that can't reach the simulators on your Mac.
 
 ### Choose which Xcode the simulator pane uses
 
@@ -88,9 +89,9 @@ If the pane isn't showing a device yet, click **Attach simulator**, or click the
 
 The simulator pane is interactive, not only a viewer. While Claude works, or between tasks, you can:
 
-* Tap and swipe by clicking and dragging on the device screen
-* Press hardware buttons with the same shortcuts as Apple's Simulator app: **Cmd+Shift+H** for Home, **Cmd+L** to lock, **Cmd+Up Arrow** and **Cmd+Down Arrow** for volume
-* Rotate the device a quarter turn clockwise with the rotate button or **Cmd+Right Arrow**
+* Tap and swipe on an iPhone or iPad by clicking and dragging on the device screen
+* Press hardware buttons on an iPhone or iPad with the same shortcuts as Apple's Simulator app: **Cmd+Shift+H** for Home, **Cmd+L** to lock, **Cmd+Up Arrow** and **Cmd+Down Arrow** for volume
+* Rotate an iPhone or iPad a quarter turn clockwise with the pane's rotate button or **Cmd+Right Arrow**
 * Switch which device the pane shows by clicking the device's name at the top of the pane and selecting another device. The list shows each simulator's OS version and whether it's booted
 * Save a screenshot with **Cmd+S** or a screen recording with **Cmd+R**, using the pane's capture buttons or the shortcuts; the files are saved to your Desktop
 * Stop streaming a device without shutting it down by clicking the device's name at the top of the pane and selecting **Detach simulator**, which returns the pane to its **Attach simulator** state
@@ -104,17 +105,32 @@ You and Claude drive the same device, so your taps change the app state Claude s
 You can minimize or close the simulator pane, and Claude can still use the device either way.
 
 * If you minimize the pane, the device stays in view at a small size. To minimize the pane or expand it again, see [Minimize a pane](https://code.claude.com/docs/en/desktop.md#minimize-a-pane).
-* If you close the full-size or minimized pane, the device stays attached and running. To show the device again, [reopen the pane](#open-the-simulator-pane-yourself).
+* If you close the full-size or minimized pane, the device stays attached and running unless it goes [unused long enough to shut down](#when-simulators-shut-down). To show the device again, [reopen the pane](#open-the-simulator-pane-yourself).
 
 ## How sessions manage devices
 
-If your prompt doesn't name a simulator, Claude uses one that's already running, even if another [parallel session](https://code.claude.com/docs/en/desktop.md#work-in-parallel-with-sessions) opened it. To give each session its own simulator, name a different one in each session's prompt.
+When you run [parallel sessions](https://code.claude.com/docs/en/desktop.md#work-in-parallel-with-sessions), the simulator Claude uses in each one depends on whether your prompt names a simulator:
+
+* **Your prompt doesn't name one**: Claude picks a running simulator that no other session is using. Once Claude finishes responding in one session, another session can install its build on the same simulator. Skipping a simulator that another session is using requires Claude Desktop v18.35363.0 or later.
+* **Your prompt names one**: if another session is using that simulator, Claude uses it anyway. To give each session its own simulator, name a different one in each session's prompt, such as iPhone 17 and iPhone 17 Pro.
+
+### When every running simulator is in use
+
+If other sessions are using every running simulator, what happens next depends on a limit of about one running simulator per 8 GB of your Mac's memory:
+
+* **Below the limit**: Claude boots another simulator
+* **At the limit**: Claude boots a shut-down simulator that you named, or one whose device model or iOS version the task needs. Otherwise, if none comes free while Claude does other work, it asks you before booting another.
+
+Asking at the limit requires Claude Desktop v18.35363.0 or later.
+
+### When simulators shut down
 
 Claude Code Desktop shuts down the simulators it booted once they're no longer in use:
 
 * When you quit the app
-* When you archive the session
+* When you archive every session that attached the simulator
 * 10 minutes after you detach a device from its pane
+* After about 60 minutes without use, once Claude is idle in every local session. Use includes a pane showing the device on screen. If attached devices reach one per 8 GB of your Mac's memory, any but the most recently used one can shut down after about 10 minutes without use. Requires Claude Desktop v19.9903.0 or later.
 
 If Device Hub or Apple's Simulator app is running at any of these times, Claude Code Desktop leaves the devices it booted running. When only Device Hub was running and Claude Code Desktop is still open, the devices shut down after Device Hub quits. If Apple's Simulator app was running or you quit Claude Code Desktop before Device Hub quits, Claude Code Desktop doesn't shut them down.
 
@@ -141,20 +157,73 @@ The device attaches and works for your own taps, and Claude's access stays off. 
 
 ### Actions that follow your permission mode
 
-Three actions follow your session's [permission mode](https://code.claude.com/docs/en/permissions.md#permission-modes) even after you allow a device:
+Unless [strict sandbox mode blocks them](#test-your-app-with-strict-sandbox-mode-on), three actions follow your session's [permission mode](https://code.claude.com/docs/en/permissions.md#permission-modes) even after you allow a device:
 
 * Opening a URL on the device, for example to test a deep link or load a page in the device's Safari, because a URL can carry data off the device.
 * Building the app, because `xcodebuild` runs your project's build scripts on your Mac. Checking on a build already in progress doesn't prompt.
 * Installing and launching the app, because Claude can run any app it names, not only the one you're building.
 
+### Test your app with strict sandbox mode on
+
+If [Bash sandboxing](https://code.claude.com/docs/en/sandboxing.md) and [strict sandbox mode](https://code.claude.com/docs/en/sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode) are on in your [user, project, or local settings](https://code.claude.com/docs/en/settings.md#find-or-create-your-settings-files), Claude's simulator tools refuse the [build, run, and open URL actions](#actions-that-follow-your-permission-mode). Those actions are blocked because they would run on your Mac outside the sandbox.
+
+To keep testing with strict sandbox mode on, run your app on a simulator from Xcode, then ask Claude to tap, type, and take screenshots on that simulator.
+
+To let Claude build and run your app, turn strict sandbox mode off, which also lets Claude [retry shell commands outside the sandbox](https://code.claude.com/docs/en/sandbox-setup.md#the-unsandboxed-retry-escape-hatch):
+
+1. In the desktop app, open **Settings > Code** or **Settings > Claude Code**, whichever you see, and turn off the **Strict sandbox mode** toggle. When you turn it off, you change your user settings, which apply across your projects.
+2. Remove `"allowUnsandboxedCommands": false` from the `sandbox` object in any user, project, or local settings file that still sets it. If you commit that edit to `.claude/settings.json`, it also applies to your teammates.
+
 ### Turn off simulator access
 
-You can turn Claude's simulator access off in the desktop app's settings. Organizations have two ways to turn it off for everyone:
+To take away Claude's simulator tools, turn off simulator access in the desktop app's settings.
 
+If the simulator pane shows "Claude's iOS Simulator tools are turned off by your organization.", your organization set one of these settings:
+
+* If your organization requires the [sandbox](https://code.claude.com/docs/en/sandboxing.md), Claude's simulator tools are off on Claude Desktop v5.1231.0 or later. The sandbox is required when an administrator sets `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` in [managed settings](https://code.claude.com/docs/en/managed-settings.md). You can still tap in the simulator pane yourself.
+* If your organization sets Claude Desktop's [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) policy on the Mac, Claude's simulator tools are off on Claude Desktop v5.1231.0 or later.
 * The `disableMobileSimulatorTools` [managed setting](https://code.claude.com/docs/en/desktop.md#managed-settings) blocks Claude's simulator tools. The simulator pane stays usable for your own taps, and the setting can't be overridden from within the app.
-* The `requireCoworkFullVmSandbox` policy key, which runs Claude's tools inside an isolated virtual machine instead of on your Mac, disables the simulator pane and Claude's simulator tools entirely, so the pane can't attach a device while it's set.
 
-Claude tells you when either applies.
+To turn the tools back on, ask your administrator to remove the sandbox requirement, `allowedWorkspaceFolders`, or `disableMobileSimulatorTools`, whichever your organization set. If you're the administrator and you require the sandbox, you can instead [keep simulator tools on with a required sandbox](#keep-simulator-tools-on-with-a-required-sandbox).
+
+If the pane shows "The simulator isn't available while the full VM sandbox is required.", your organization set the `requireCoworkFullVmSandbox` policy key. That key disables the simulator pane and Claude's simulator tools until your administrator removes the key.
+
+### Keep simulator tools on with a required sandbox
+
+If you require the sandbox in managed settings, Claude's iOS Simulator tools are off on Claude Desktop v5.1231.0 or later. To turn them back on and still require the sandbox, set [`allowMobileSimulatorToolsOutsideSandbox`](https://code.claude.com/docs/en/settings-reference#allowmobilesimulatortoolsoutsidesandbox) to `true` in your managed settings.
+
+> [!WARNING]
+>
+> When you set `allowMobileSimulatorToolsOutsideSandbox` to `true`, build scripts and apps that Claude runs with the simulator tools run on the Mac outside the sandbox.
+
+Add the key wherever you require the sandbox, which can be server-managed settings, the Mac, or both:
+
+* **[Server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md)**: add the key if you set `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` there.
+* **The Mac**: add the key if you set `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` in the Mac's [MDM profile or managed settings file](https://code.claude.com/docs/en/managed-settings.md#where-each-mechanism-stores-the-policy). Add it to the `com.anthropic.claudecode` MDM profile if that profile [sets any policy key](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources). Otherwise, add it to the managed settings file.
+
+If you set `disableMobileSimulatorTools` to `true`, or `allowedWorkspaceFolders` on the Mac, remove whichever you set: the tools stay off while either is set, even with `allowMobileSimulatorToolsOutsideSandbox`.
+
+This `managed-settings.json` keeps the required sandbox and turns Claude's simulator tools back on:
+
+```json managed-settings.json theme={null}
+{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false
+  },
+  "allowMobileSimulatorToolsOutsideSandbox": true
+}
+```
+
+On each Mac, have the user quit and reopen Claude Desktop so it reloads managed settings.
+
+To confirm the change, have a developer open the simulator pane and ask Claude to build and run their app.
+
+If the pane still shows "Claude's iOS Simulator tools are turned off by your organization." after a restart, check for a misconfiguration, for example:
+
+* You require the sandbox in server-managed settings and on the Mac, and you set the key in only one. Add it to both.
+* You set the key in the managed settings file on a Mac whose MDM profile sets a policy key. Move it to the profile.
+* You set the key to the string `"true"`. Use the Boolean `true`.
 
 ## Test your app on an iPhone Duo
 
@@ -179,6 +248,45 @@ Run the app on the iPhone Duo simulator and check the settings screen closed, ha
 ### When Claude asks to export Xcode agent skills
 
 Before a layout check on an iPhone Duo, Claude may ask whether to export Xcode's agent skills to your [personal skills folder](https://code.claude.com/docs/en/skills.md#where-skills-live). These skills come with Xcode to guide coding agents, and once they're in that folder, Claude Code loads them in your other projects too. They include a skill for getting your app's layout ready for the iPhone Duo.
+
+## Test a tvOS or visionOS app
+
+You can test a tvOS app on an Apple TV simulator, or a visionOS app on an Apple Vision Pro simulator, in the simulator pane. In addition to the pane's [requirements](#requirements), you need the following:
+
+* Claude Desktop v18.35363.0 or later. If you see an error that ends in `isn’t supported. Use an iPhone or iPad simulator instead.`, open **Claude > Check for Updates…** to update, then restart Claude Desktop.
+* The tvOS simulator runtime for an Apple TV, or the visionOS simulator runtime for an Apple Vision Pro. If it's missing, [download it from Xcode's Components settings](https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components).
+* An Apple TV or Apple Vision Pro simulator. If you don't have one, [create it in Device Hub](https://developer.apple.com/documentation/xcode/managing-your-simulated-and-physical-devices-in-device-hub) on Xcode 27, or under **Window > Devices and Simulators** on Xcode 26 and earlier. From the **Add simulator…** item in the pane's device list, you can create only iOS simulators.
+
+To open an Apple TV or Apple Vision Pro simulator in the pane, tell Claude which simulator to use when you ask it to run your app.
+
+For example, this prompt asks Claude to build a tvOS app and check it on an Apple TV simulator:
+
+```text theme={null}
+Build the app, run it on the Apple TV simulator, and check the settings screen.
+```
+
+You can also [use the pane's controls](#control-the-simulator-yourself) to switch to an Apple TV or Apple Vision Pro simulator, save screenshots and recordings of it, and detach it.
+
+### Control an Apple TV
+
+To control your tvOS app on an Apple TV simulator, click the buttons on the remote next to the TV screen in the simulator pane. To use your keyboard, click the TV screen first. Press the arrow keys to move, **Return** to select, and **Esc** to go back. Select a text field and type to enter text.
+
+To test swipe and long-press gestures, use a physical Apple TV.
+
+### Control an Apple Vision Pro
+
+To use your visionOS app on an Apple Vision Pro simulator, click the simulator's screen in the simulator pane to tap, and type to enter text. Click and hold to pinch and hold, and drag to pinch and drag. To open Home View, click **Home** under the screen. To test a two-handed zoom, ask Claude to zoom.
+
+To look around or move through the simulated room, click an arrow on the **Look** or **Move** pad next to the simulator's screen, or use your mouse or keyboard:
+
+| Action | Mouse | Keyboard, after you click the screen |
+| :- | :- | :- |
+| Look around | Right-drag or **Control**-drag on the screen | **Option** with an arrow key |
+| Move forward, back, or sideways | Scroll on the screen | **Option+Shift** with an arrow key |
+
+To return to the starting view, click the **Reset view** arrow between the **Look** and **Move** pads.
+
+Claude can tap and type in your app, but it can't look around or move through the room. If your app's window is out of view, look or move until you see it, then ask Claude to check the app.
 
 ## Limitations
 

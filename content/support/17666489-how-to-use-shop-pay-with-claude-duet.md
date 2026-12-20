@@ -46,6 +46,8 @@ Claude Duet can see the last four digits of your saved payment methods and your 
 
 - A business may decline or block checkout after you approve the purchase.
 
+- A failed purchase may temporarily appear as pending on the selected payment method.
+
 - Claude Duet can't make recurring payments with Shop Pay.
 
 - Some sites can block Claude Duet from paying. If that happens, you may need to finish the purchase yourself.

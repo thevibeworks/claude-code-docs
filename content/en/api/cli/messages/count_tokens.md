@@ -3084,6 +3084,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
+- `organization_media_urls_disabled` (HTTP status 403)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `request_body_too_large_after_decoding` (HTTP status 413)
 
   The compressed request body exceeds the request size limit once decoded.

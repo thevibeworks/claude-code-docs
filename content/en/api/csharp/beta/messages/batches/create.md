@@ -1160,19 +1160,25 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                   - `string`
 
-                  - `IReadOnlyList<BetaTextBlockParam>`
+                  - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                    - `JsonElement Type = "text"`
+                    - `class BetaTextBlockParam`
 
-                    - `required string Text`
+                    - `class BetaMcpToolResultImageBlockParam`
 
-                      minLength: 1
+                      An image from an MCP tool's result, sent back from an earlier response.
 
-                    - `BetaCacheControlEphemeral? CacheControl`
+                      - `JsonElement Type = "image"`
 
-                      Create a cache control breakpoint at this content block.
+                      - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                    - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                      - `BetaImageTransformationsParam? Transformations`
+
+                        Configures the transformations the server applies to this image before the model observes it.
 
                 - `bool IsError`
 
@@ -1230,7 +1236,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                     instead be a reference to a tool defined earlier in `messages`, or a
                     `tool_definition` object that carries an inline tool definition in
                     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                     offered to the model from this point in the conversation onward.
 
                     - `JsonElement Type = "tool_addition"`
@@ -1274,7 +1280,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         A tool defined by value: `definition` is a `tools` entry (any kind
                         `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                        also requires the `mcp-client-2026-09-15` beta.
+                        also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                         - `JsonElement Type = "tool_definition"`
 
@@ -3350,7 +3356,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -3473,7 +3479,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -4373,49 +4379,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string userProfileID` (header parameter)
 
@@ -4559,8 +4527,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Messages = Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
 using ModelsMessages = Anthropic.Models.Messages;
 
 BatchCreateParams parameters = new()
@@ -4573,10 +4541,7 @@ BatchCreateParams parameters = new()
             Params = new()
             {
                 MaxTokens = 1024,
-                Messages =
-                [
-                    new Messages::BetaUserMessageParam("Hello, world")
-                ],
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
                 Model = ModelsMessages::Model.ClaudeOpus5_5,
                 BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
                 CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
@@ -4602,19 +4567,13 @@ BatchCreateParams parameters = new()
                         {
                             ClearAtLeast = new(0),
                             ClearToolInputs = true,
-                            ExcludeTools =
-                            [
-                                "string"
-                            ],
+                            ExcludeTools = ["string"],
                             Keep = new(0),
                             Trigger = new Messages::BetaInputTokensTrigger(1),
                         },
                     ],
                 },
-                Diagnostics = new()
-                {
-                    PreviousMessageID = "previous_message_id"
-                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
                 FallbackCreditToken = "x",
                 Fallbacks = new Messages::Default(),
                 InferenceGeo = "inference_geo",
@@ -4625,20 +4584,10 @@ BatchCreateParams parameters = new()
                         Name = "name",
                         Url = "url",
                         AuthorizationToken = "authorization_token",
-                        ToolConfiguration = new()
-                        {
-                            AllowedTools =
-                            [
-                                "string"
-                            ],
-                            Enabled = true,
-                        },
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
                     },
                 ],
-                Metadata = new()
-                {
-                    UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b"
-                },
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
                 OutputConfig = new()
                 {
                     Effort = Messages::Effort.Low,
@@ -4646,31 +4595,23 @@ BatchCreateParams parameters = new()
                     {
                         Schema = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
-                    TaskBudget = new()
-                    {
-                        Total = 1024,
-                        Remaining = 0,
-                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
                 },
                 OutputFormat = new()
                 {
                     Schema = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
-                StopSequences =
-                [
-                    "string"
-                ],
+                StopSequences = ["string"],
                 Stream = false,
                 System = new(
-
                     [
                         new Messages::BetaTextBlockParam()
                         {
@@ -4699,10 +4640,7 @@ BatchCreateParams parameters = new()
                     Display = Messages::Display.Summarized,
                 },
                 Thread = new Messages::BetaThreadCreateParams(),
-                ToolChoice = new Messages::BetaToolChoiceAuto()
-                {
-                    DisableParallelToolUse = true
-                },
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
                 Tools =
                 [
                     new Messages::BetaTool()
@@ -4711,33 +4649,33 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "The city and state, e.g. San Francisco, CA",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
-                                { "unit", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
                             },
-                            Required =
-                            [
-                                "location"
-                            ],
+                            Required = ["location"],
                         },
                         Name = "name",
-                        AllowedCallers =
-                        [
-                            Messages::BetaToolAllowedCaller.Direct
-                        ],
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
                         CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                         DeferLoading = true,
                         Description = "Get the current weather in a given location",

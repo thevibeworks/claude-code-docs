@@ -98,6 +98,8 @@ Scheduled tasks run in the cloud, which means Claude can work when you're away f
 
 - **Be specific when a task browses the web.** Name the sites Claude should use and the actions it should take there. This lowers the chance that Claude follows misleading instructions on a page or does something you didn't intend.
 
+- **Be careful with saved logins.** A scheduled task you approve can sign in to a site on your behalf on later runs, including when you're away, usually without asking. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
+
 - **Review outputs after each run.** Check the results of scheduled tasks regularly to make sure Claude is performing as expected. You can review past runs from **[your scheduled tasks page](https://claude.ai/scheduled-task)**.
 
 - **Pause tasks you're not actively using.** If you no longer need a scheduled task, pause or delete it rather than leaving it running in the background.
@@ -140,7 +142,9 @@ When you run a Cowork session in the Chrome side panel, Claude can see the page 
 
 When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about **[sensitive information in the built-in browser](https://support.claude.com/en/articles/16607400)** and **[sensitive information in Claude in Chrome](https://support.claude.com/en/articles/12902428)**.
 
-**Important:** Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
+When Claude needs you to sign in to a site, it can show you a secure sign-in form. The form is designed to keep your password or one-time code out of your chat, but Claude may see it if the site displays it. Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it. Claude sees the codes it finds, and they stay in your chat.
+
+**Important:** Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools, artifacts, or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
 
 **7. Be especially cautious with unfamiliar MCPs and plugins**
 
@@ -164,7 +168,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to <usersafety@anthropic.com> or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information you didn't expect to enter, stop the task and report it to <usersafety@anthropic.com> or use the in-app feedback button. Your reports help us improve our defenses.
 
 ---
 

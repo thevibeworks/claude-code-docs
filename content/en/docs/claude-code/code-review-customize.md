@@ -230,7 +230,10 @@ Code Review counts these settings as protection:
 * **Default branch**: a classic branch protection rule or a ruleset
 * **Any other branch**: a ruleset only
 
-For a ruleset to count, set it to restrict updates or to require pull requests with at least one approval. If you choose pull requests, also set it to dismiss that approval on a new push or require the approval to come after the last push.
+For a ruleset to count, turn on one of these rules:
+
+* **Restrict updates**
+* **Require a pull request before merging**, with at least one required approval. On branches other than the default, also dismiss approvals on a new push or require approval of the last push.
 
 #### What a review reads for each branch setup
 
@@ -251,4 +254,5 @@ If the check run mentions `REVIEW.md`, see [The check run mentions REVIEW.md](ht
 * [Read and request reviews on a pull request](https://code.claude.com/docs/en/code-review-pull-requests.md#severity-levels): what each severity level means and how findings appear
 * [Set up Code Review](https://code.claude.com/docs/en/code-review-setup.md): the review level and when reviews run, which an Owner sets
 * [Review locally with `/code-review`](https://code.claude.com/docs/en/code-review-local): the `/code-review` command, its arguments, and effort levels
+* [Measure reviews with `/eval-builder`](https://code.claude.com/docs/en/eval-builder): score the local `/code-review` command on your past bugs, and compare scores after a root `REVIEW.md` change
 * [Memory](https://code.claude.com/docs/en/memory.md): how `CLAUDE.md` files work across Claude Code

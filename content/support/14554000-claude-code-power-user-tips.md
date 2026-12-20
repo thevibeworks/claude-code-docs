@@ -382,7 +382,7 @@ Run `/config` to set light/dark mode and /terminal-setup to enable **Shift+Enter
 
 ### Voice input
 
-Voice mode is available to all users, including Claude Code Desktop and Cowork. Most of the Claude Code team's coding is done by speaking—you speak roughly 3× faster than you type, and your prompts get more detailed as a result.
+You can dictate your prompts instead of typing them. Most of the Claude Code team's coding is done by speaking—you speak roughly 3× faster than you type, and your prompts get more detailed as a result.
 
 - **CLI:** run `/voice` then hold the space bar
 

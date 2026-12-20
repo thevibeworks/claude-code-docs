@@ -3977,7 +3977,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `"frontier_llm"`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `"reasoning_extraction"`
 
@@ -4345,6 +4345,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `cmek_not_approved` (HTTP status 400)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `compaction_block_ambiguous` (HTTP status 400)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -4453,6 +4457,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `organization_media_urls_disabled` (HTTP status 403)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `user_profile_billing_not_authorized` (HTTP status 403)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -4484,6 +4492,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `ramp_limit_exceeded` (HTTP status 429)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `schema_compilation_rate_limit_exceeded` (HTTP status 429)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `cmek_key_unreachable` (HTTP status 503)
 

@@ -7,7 +7,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundle
 
 **GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
 
-Get the GitHub repositories a Bundle grants Claude read and write access to, by their current names. Read-only access, access to a personal account's repositories, and access that Claude's GitHub App cannot use now are not returned.
+Get the GitHub repositories a Bundle grants Claude write access or read-only access to, by their current names. Access to a personal account's repositories and access that Claude's GitHub App cannot use now are not returned.
 
 ## Path parameters
 
@@ -133,55 +133,17 @@ Get the GitHub repositories a Bundle grants Claude read and write access to, by 
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 ## Returns
 
 - `BetaClaudeTagBundleRepositories object`
 
-  The GitHub repositories a Bundle grants Claude read and write access to.
+  The GitHub repositories a Bundle grants Claude write access or read-only access to.
 
   - `type: "bundle_repositories"`
 
@@ -189,9 +151,13 @@ Get the GitHub repositories a Bundle grants Claude read and write access to, by 
 
     The Bundle's identifier, starting with `capp_`.
 
+  - `read_only_repositories: array of string`
+
+    The repositories with read-only access, spelled and sorted like `repositories`. A repository with write access is only in `repositories`.
+
   - `repositories: array of string`
 
-    Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
+    The repositories with write access. Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
 
 ## Errors
 
@@ -229,6 +195,9 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/re
 ```json
 {
   "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "read_only_repositories": [
+    "acme/docs"
+  ],
   "repositories": [
     "acme/api",
     "acme-labs/*"

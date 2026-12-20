@@ -59,7 +59,18 @@ To make a gateway reached through `ANTHROPIC_BASE_URL` the only destination a ma
 
 While a [gateway credential variable](https://code.claude.com/docs/en/llm-gateway-connect.md#set-the-credential-variable) or `apiKeyHelper` is active, requests carry that credential in place of a developer's claude.ai subscription login, and the subscription's usage limits don't apply to them. Claude Code keeps a saved claude.ai login on the machine but doesn't send it with those requests. That traffic is billed per token to whoever owns the credential the gateway forwards, such as your organization's Anthropic Console account, or your Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry account when the gateway routes there.
 
-[`ANTHROPIC_BASE_URL`](https://code.claude.com/docs/en/llm-gateway-connect#set-the-base-url-and-credential) is the variable that points Claude Code at the gateway. Setting only that variable, without a gateway credential, doesn't replace the subscription. Requests still route through the gateway, but a saved claude.ai login remains the active credential, so its usage limits and billing apply. Gateways that pass this traffic on to Anthropic must forward `Authorization` and the OAuth capability in `anthropic-beta`; see the [request headers reference](https://code.claude.com/docs/en/llm-gateway-protocol.md#request-headers).
+[`ANTHROPIC_BASE_URL`](https://code.claude.com/docs/en/llm-gateway-connect#set-the-base-url-and-credential) is the variable that points Claude Code at the gateway. Setting only that variable, without a gateway credential or [company sign-in](https://code.claude.com/docs/en/llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), doesn't replace the subscription. Requests still route through the gateway, but a saved claude.ai login remains the active credential, so its usage limits and billing apply. Gateways that pass this traffic on to Anthropic must forward `Authorization` and the OAuth capability in `anthropic-beta`; see the [request headers reference](https://code.claude.com/docs/en/llm-gateway-protocol.md#request-headers).
+
+## Keep dynamic workflows off in gateway sessions
+
+If you turn off [dynamic workflows](https://code.claude.com/docs/en/workflows.md) on the [Claude Code admin settings](https://claude.ai/admin-settings/claude-code) page, developers can still run them in sessions where `ANTHROPIC_BASE_URL` points at an LLM gateway. In those sessions, the `Organization policy` line in `/status` reads `not fetched with a custom ANTHROPIC_BASE_URL`. The variable can come from a developer's shell or a settings file, including a repository's `.claude/settings.json`.
+
+To keep workflows off or block gateways, set one of these keys in a [managed settings file or MDM policy](https://code.claude.com/docs/en/managed-settings.md#delivery-mechanisms):
+
+* **Keep workflows off**: set [`disableWorkflows`](https://code.claude.com/docs/en/settings-reference#disableworkflows) to `true`
+* **Block gateways**: set [`allowedProviders`](https://code.claude.com/docs/en/settings-reference#allowedproviders) to `["anthropic"]`. Claude Code then refuses to start a session that uses an LLM gateway or a cloud provider such as Amazon Bedrock. Requires Claude Code v2.1.285 or later.
+
+If you deliver managed settings from [more than one source](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources), such as a file and [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md), set the same key in each source.
 
 ## Related pages
 

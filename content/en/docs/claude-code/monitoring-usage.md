@@ -139,7 +139,7 @@ On machines with managed settings, see [How managed settings lock the OTLP desti
 | `OTEL_LOGS_EXPORT_INTERVAL` | Logs export interval in milliseconds (default: 5000) | `1000`, `10000` |
 | `OTEL_LOG_USER_PROMPTS` | Enable logging of user prompt content (default: disabled) | `1` to enable |
 | `OTEL_LOG_ASSISTANT_RESPONSES` | Enable logging of assistant response text on `assistant_response` events (default: disabled). When unset, falls back to the value of `OTEL_LOG_USER_PROMPTS` | `1` to enable, `0` to keep redacted |
-| `OTEL_LOG_TOOL_DETAILS` | Enable logging of tool parameters and input arguments in tool events and trace span attributes: Bash commands, MCP server and tool names, skill names, user-authored workflow names, and tool input. Also enables custom, plugin, and MCP command names on `user_prompt` events, and real agent, skill, plugin, and MCP server and tool names on the [cost and token counters](#cost-counter) (default: disabled). For Claude Desktop's built-in servers, in sessions Claude Desktop owns, `mcp_server_name`/`mcp_tool_name` emit on `tool_decision`/`tool_result` even with the flag off. The exception requires Claude Code v2.1.214 or later | `1` to enable |
+| `OTEL_LOG_TOOL_DETAILS` | Enable logging of tool parameters in tool events and span attributes: Bash commands, [MCP server and tool names](#audit-mcp-activity), skill names, user-authored workflow names, and tool input (default: disabled). Some span attributes, such as `tool_name`, carry MCP server and tool names whatever you set. In [sessions Claude Desktop owns](#tool-decision-event), `tool_decision`/`tool_result` events still include `mcp_server_name`/`mcp_tool_name` for its in-process servers. See [other details it adds](#security-and-privacy) | `1` to enable, `0` to hide third-party plugin and skill names that can appear in [`plugin.name` and `skill.name`](#cost-counter) when unset |
 | `OTEL_LOG_TOOL_CONTENT` | Enable logging of tool content in the [`tool.output` span event](#tool-output-span-event) (default: disabled). Span attributes carry tool content under [their own gates](#new-context-gates). Requires [tracing](#traces-beta). Content is truncated at the content limit (60 KB by default) | `1` to enable |
 | `OTEL_LOG_MANAGED_SETTINGS` | Add the redacted managed settings, and a SHA-256 digest of the settings before redaction, to [managed settings resolved](#managed-settings-resolved-event) events (default: disabled). A value in project or local settings doesn't turn it on. Requires Claude Code v2.1.274 or later | `1` to enable |
 | `OTEL_LOG_RAW_API_BODIES` | Emit the full Anthropic Messages API request and response JSON as `api_request_body` / `api_response_body` log events (default: disabled). Bodies can include the entire conversation history. Enabling this implies consent to everything `OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_TOOL_DETAILS`, and `OTEL_LOG_TOOL_CONTENT` would reveal. In [Code Mode](https://code.claude.com/docs/en/code-mode.md#trace-calls-from-code), your backend can receive output through the last two that the bodies lack | `1` for inline bodies truncated at the content limit (60 KB by default), or `file:<dir>` for untruncated bodies on disk with a `body_ref` pointer in the event |
@@ -230,23 +230,23 @@ Tracing is off by default. To enable it, set both `CLAUDE_CODE_ENABLE_TELEMETRY=
 
 Spans redact user prompt text, tool input details, and tool content by default. Set `OTEL_LOG_USER_PROMPTS=1`, `OTEL_LOG_TOOL_DETAILS=1`, and `OTEL_LOG_TOOL_CONTENT=1` to include them.
 
-When tracing is active, Bash and PowerShell subprocesses automatically inherit a `TRACEPARENT` environment variable containing the W3C trace context of the active tool execution span. This lets any subprocess that reads `TRACEPARENT` parent its own spans under the same trace, enabling end-to-end distributed tracing through scripts and commands that Claude runs.
+When tracing is active, Claude Code can pass W3C trace context to the services and commands it calls, so they can add their own spans to Claude Code's trace:
 
-When tracing is active and Claude Code is connected directly to the Anthropic API, each model request carries a W3C `traceparent` header set to the `claude_code.llm_request` span's context, and the API's `traceresponse` header is recorded as a span link. Together these connect Claude Code's client-side spans to the server-side trace through any compliant intermediary. Outbound HTTP MCP requests carry `traceparent` the same way. The header is not sent to third-party providers.
+* **Model requests**: Claude Code adds the `traceparent` header to requests from your conversation and subagents sent directly to the Anthropic API, or to Claude Platform on AWS with `ANTHROPIC_AWS_BASE_URL` unset. On Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, or Claude Platform on AWS with `ANTHROPIC_AWS_BASE_URL` set, add it by setting `CLAUDE_CODE_PROPAGATE_TRACEPARENT=1`. The header contains the `claude_code.llm_request` span's context.
+* **MCP requests over `http` or `sse`**: by default, Claude Code adds the `traceparent` header to these requests only when `ANTHROPIC_BASE_URL` is unset or points at the Anthropic API.
+* **Local commands**: by default, Claude Code sets the `TRACEPARENT` environment variable only when `ANTHROPIC_BASE_URL` is unset or points at the Anthropic API. Commands that get it include Bash, PowerShell, hook, and status line commands. For a Bash or PowerShell command that Claude runs, the variable contains the `claude_code.tool.execution` span's context.
 
-By default, the `traceparent` header on model and HTTP MCP requests is sent only when `ANTHROPIC_BASE_URL` is unset or points at the Anthropic API, since some proxies reject unrecognized headers. The subprocess `TRACEPARENT` variable is controlled by the same switch for consistency. If you run Claude Code through a custom `ANTHROPIC_BASE_URL` proxy and want trace context propagated, set `CLAUDE_CODE_PROPAGATE_TRACEPARENT=1`.
+If `ANTHROPIC_BASE_URL` points at a proxy that accepts unrecognized headers, set `CLAUDE_CODE_PROPAGATE_TRACEPARENT=1` to pass trace context to model requests, `http` and `sse` MCP requests, and local commands.
 
 In Agent SDK and non-interactive sessions started with `-p`, Claude Code also reads `TRACEPARENT` and `TRACESTATE` from its own environment when starting each interaction span. This lets an embedding process pass its active W3C trace context into the subprocess so Claude Code's spans appear as children of the caller's distributed trace. Interactive sessions ignore inbound `TRACEPARENT` to avoid accidentally inheriting ambient values from CI or container environments.
 
 The inbound trace context also applies to [events](#events). In Agent SDK and `-p` sessions with `TRACEPARENT` set, each OTLP event log record carries `trace_id` and `span_id` values that join it to your application's trace, even when the traces exporter isn't configured, so your logging backend can correlate events with the rest of the trace.
 
-A record emitted while an interaction is active carries the interaction span's IDs, even when Claude Code emits it outside the span's async context, such as in a permission prompt callback or for a record buffered during startup and exported later. A record emitted with no active interaction span carries the inbound `TRACEPARENT` IDs directly.
-
 #### Span hierarchy
 
 A user prompt that starts a turn opens a `claude_code.interaction` root span. API calls, tool calls, and hook executions are recorded as that span's children.
 
-Tool spans have two child spans of their own: one for the time spent waiting on a permission decision and one for the execution itself. When the Agent tool, or legacy Task tool, spawns a subagent, the subagent's API and tool spans nest under the parent's `claude_code.tool` span.
+Tool spans have two child spans of their own: one for the time spent waiting on a permission decision and one for the execution itself. When the Agent tool, or legacy Task tool, spawns a subagent, the subagent's API and tool spans nest under that tool call's `claude_code.tool.execution` span.
 
 In Code Mode, [calls from code](https://code.claude.com/docs/en/code-mode.md#trace-calls-from-code) nest under the `REPL` tool's `claude_code.tool.execution` span.
 
@@ -256,13 +256,26 @@ claude_code.interaction
 ├── claude_code.hook                    (requires detailed beta tracing)
 └── claude_code.tool
     ├── claude_code.tool.blocked_on_user
-    ├── claude_code.tool.execution
-    └── (Agent tool) subagent claude_code.llm_request / claude_code.tool spans
+    └── claude_code.tool.execution
+        └── (Agent tool) subagent claude_code.llm_request / claude_code.tool spans
 ```
 
 In Agent SDK and `claude -p` sessions, `claude_code.interaction` itself becomes a child of the caller's span when `TRACEPARENT` is set in the environment.
 
 When a `PreToolUse` hook [defers a tool call](https://code.claude.com/docs/en/hooks.md#defer-a-tool-call-for-later), Claude Code saves the trace context of the turn that deferred it. When you resume the session and the tool re-runs, the tool's spans join that earlier turn's trace as children of the turn's `claude_code.interaction` span.
+
+#### Span IDs on events
+
+To match a [`tool_decision`](#tool-decision-event) or [`tool_result`](#tool-result-event) event to its `claude_code.tool` span, join on the `tool_use_id` attribute.
+
+With [tracing](#traces-beta) on, an [event](#events) emitted while a span is active carries that span's `trace_id` and `span_id`.
+
+For example, these events carry the following spans' IDs:
+
+* **`tool_decision`**: the tool call's `claude_code.tool.blocked_on_user` span, when a permission rule, the permission mode, an answer to a permission prompt in the terminal, or an Agent SDK [`canUseTool` callback](https://code.claude.com/docs/en/agent-sdk/user-input) decides the call
+* **`tool_result` in the main session, outside [subagents](https://code.claude.com/docs/en/sub-agents.md) and [Code Mode](https://code.claude.com/docs/en/code-mode.md)**: the `claude_code.interaction` span
+
+In Agent SDK and `claude -p` sessions with `TRACEPARENT` set in the environment, an event emitted with no active span carries the IDs from that variable.
 
 #### Span attributes
 
@@ -297,11 +310,11 @@ Every span carries the [standard attributes](#standard-attributes) plus a `span.
 | `duration_ms` | Wall-clock duration including retries | |
 | `ttft_ms` | Time from request start until the first event of the API's response stream arrives, in milliseconds. That stream event comes before the first token | |
 | `first_content_ms` | Time from request start to the first content block of the successful attempt, in milliseconds. Absent on requests that fell back to the non-streaming path. Requires Claude Code v2.1.268 or later | |
-| `input_tokens` | Input token count from the API usage block. Excludes tokens read from or written to the prompt cache, which are reported in `cache_read_tokens` and `cache_creation_tokens` | |
+| `input_tokens` | Input token count. Excludes tokens read from or written to the prompt cache, which are reported in `cache_read_tokens` and `cache_creation_tokens` | |
 | `output_tokens` | Output token count | |
 | `cache_read_tokens` | Tokens read from prompt cache | |
 | `cache_creation_tokens` | Tokens written to prompt cache | |
-| `request_id` | API request ID. Same value as the `request_id` [event correlation attribute](#event-correlation-attributes) | |
+| `request_id` | API request ID of the final attempt. Same value as that attempt's `request_id` [event correlation attribute](#event-correlation-attributes) | |
 | `gen_ai.response.id` | Same value as `request_id`. OpenTelemetry GenAI semantic convention | |
 | `client_request_id` | Client-generated `x-client-request-id` of the final attempt | |
 | `attempt` | Total attempts made for this request | |
@@ -312,8 +325,9 @@ Every span carries the [standard attributes](#standard-attributes) plus a `span.
 | `response.has_tool_call` | `true` when the response contained tool-use blocks | |
 | `stop_reason` | API response `stop_reason`, such as `end_turn`, `tool_use`, `max_tokens`, `stop_sequence`, `pause_turn`, or `refusal` | |
 | `gen_ai.response.finish_reasons` | Same value as `stop_reason`, wrapped in a string array. OpenTelemetry GenAI semantic convention | |
+| `refusal_category` | [Category](#api-refusal-event) of a refused request, when available. Requires Claude Code v2.1.341 or later | |
 
-Each retry attempt is also recorded as a `gen_ai.request.attempt` span event with `attempt` and `client_request_id` attributes.
+Each retry attempt is also recorded as a `gen_ai.request.attempt` span event with `attempt` and `client_request_id` attributes. From v2.1.349, when Claude Code logs several [`api_request` events](#api-request-event) for one request's attempts, each token count on the `claude_code.llm_request` span is the sum across those events.
 
 **`claude_code.tool`**
 
@@ -324,7 +338,6 @@ Each retry attempt is also recorded as a `gen_ai.request.attempt` span event wit
 | `bash_command_class` | For the Bash tool: category of the command's first program from a fixed list, such as `vcs` or `package_manager`. `other` for a program outside the list, `unparsed` when the line can't be parsed. Requires Claude Code v2.1.268 or later | |
 | `bash_argv0` | For the Bash tool: the command's first program when it's on the same fixed list, such as `git` or `npm`. `other` for any program outside the list. Requires Claude Code v2.1.268 or later | |
 | `duration_ms` | Wall-clock duration including permission wait and execution | |
-| `result_tokens` | Approximate token size of the tool result | |
 | `agent_id` | Identifier of the subagent or teammate that ran the tool. Absent on the main session | |
 | `parent_agent_id` | Identifier of the agent that spawned this one. Absent for the main session and for agents spawned directly from it | |
 | `workflow.run_id` | Run identifier of the Workflow tool run that spawned this agent, prefixed `wf_`. Absent for agents not spawned by a workflow | |
@@ -471,14 +484,7 @@ Organizations with multiple teams or departments can add custom attributes to di
 export OTEL_RESOURCE_ATTRIBUTES="department=engineering,team.id=platform,cost_center=eng-123"
 ```
 
-These custom attributes are included in all metrics and events, allowing you to:
-
-* Filter metrics by team or department
-* Track costs per cost center
-* Create team-specific dashboards
-* Set up alerts for specific teams
-
-Claude Code attaches these values as attributes on every metric datapoint and event record, in addition to sending them in the OTLP resource block. Because most metrics backends expose datapoint attributes as queryable labels, you can group and filter metrics by your custom keys directly. Except for the `vcs.*` [repository attributes](#repository-attributes), custom keys never override the [standard attributes](#standard-attributes) such as `user.id` or `session.id`: when a key collides, Claude Code keeps the built-in value.
+Claude Code attaches these values as attributes on every metric datapoint and event record, in addition to sending them in the OTLP resource block. When a custom key matches a [standard attribute](#standard-attributes) that Claude Code sets, such as `user.id` or `session.id`, datapoints and events keep the built-in value. A custom value can replace the `client.platform` attribute and the `vcs.*` [repository attributes](#repository-attributes).
 
 Each custom key becomes a label on every metric series, so high-cardinality values increase storage cost in your metrics backend. To send custom attributes in the resource block only and omit them from datapoint labels, set `OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES=false`. See [Metrics cardinality control](#metrics-cardinality-control).
 
@@ -508,9 +514,9 @@ Each custom key becomes a label on every metric series, so high-cardinality valu
 
 ### Attribute telemetry to Desktop SSH sessions
 
-To see which remote machine a [Desktop SSH session](https://code.claude.com/docs/en/desktop.md#ssh-sessions) ran on, either set [`OTEL_RESOURCE_INCLUDE_HOST=1`](#identify-the-machine-a-session-ran-on) or [name each machine in a custom attribute](#name-each-remote-machine-in-a-custom-attribute). Choose the custom attribute if you need the name on metric datapoints: with `OTEL_RESOURCE_INCLUDE_HOST=1`, `host.name` appears in the resource block only.
+To see which remote machine a [Desktop SSH session](https://code.claude.com/docs/en/desktop-ssh.md) ran on, either set [`OTEL_RESOURCE_INCLUDE_HOST=1`](#identify-the-machine-a-session-ran-on) or [name each machine in a custom attribute](#name-each-remote-machine-in-a-custom-attribute). Choose the custom attribute if you need the name on metric datapoints: with `OTEL_RESOURCE_INCLUDE_HOST=1`, `host.name` appears in the resource block only.
 
-Set `OTEL_RESOURCE_INCLUDE_HOST` on the remote machine, in the `env` block that turns telemetry on, in the [managed settings file the session reads](https://code.claude.com/docs/en/desktop.md#managed-settings). The [copy of Claude Code that the session runs](https://code.claude.com/docs/en/desktop.md#files-and-processes-on-the-remote-machine) must be v2.1.326 or later. If `host.name` and `host.id` don't arrive, see [Troubleshoot missing host attributes](#troubleshoot-missing-host-attributes).
+Set `OTEL_RESOURCE_INCLUDE_HOST` on the remote machine, in the `env` block that turns telemetry on, in the [managed settings file the session reads](https://code.claude.com/docs/en/desktop.md#managed-settings). The [copy of Claude Code that the session runs](https://code.claude.com/docs/en/desktop-ssh-admin.md#files-and-processes-on-the-remote-machine) must be v2.1.326 or later. If `host.name` and `host.id` don't arrive, see [Troubleshoot missing host attributes](#troubleshoot-missing-host-attributes).
 
 #### Name each remote machine in a custom attribute
 
@@ -538,7 +544,7 @@ If the name that you set in `OTEL_RESOURCE_ATTRIBUTES` doesn't arrive, check for
 * **You set it on the computer that runs Desktop**: Desktop doesn't pass a value you set there to the SSH session
 * **You exported it in `/etc/profile` or another file that only login shells read**: the name arrives when you run `claude` from a login shell, but not in a Desktop SSH session. Desktop doesn't start Claude Code through a login shell. Set the variable under `env` in the [managed settings file](https://code.claude.com/docs/en/desktop.md#managed-settings) on the remote machine instead.
 * **A value has a space inside it**: Claude Code can then leave `host.name` off events and datapoints. To see which value has the space, run `/status` in a session on the remote machine. [Take the space out of the value](#multi-team-organization-support).
-* **Something else already sets the variable**: in a session that the desktop app starts, a variable already set in the launch environment [takes precedence over settings files](https://code.claude.com/docs/en/settings-reference.md#how-env-values-interact-with-your-shell). The [debug log](https://code.claude.com/docs/en/debug-your-config.md) can name an ignored variable. When a third-party Desktop deployment [names an OTLP endpoint](#how-managed-settings-lock-the-otlp-destination) in the environment it provides, that environment carries Desktop's own `OTEL_RESOURCE_ATTRIBUTES`.
+* **Something else already sets the variable**: in a session that the desktop app starts, a variable already set in the launch environment [can take precedence over settings files](https://code.claude.com/docs/en/settings-reference.md#how-env-values-interact-with-your-shell). The [debug log](https://code.claude.com/docs/en/debug-your-config.md) can name an ignored variable. When a third-party Desktop deployment [names an OTLP endpoint](#how-managed-settings-lock-the-otlp-destination) in the environment it provides, that environment carries Desktop's own `OTEL_RESOURCE_ATTRIBUTES`.
 
 ### Example configurations
 
@@ -649,6 +655,8 @@ All metrics and events share these standard attributes:
 | - | - | - |
 | `session.id` | Claude Code's own session ID, which `/clear` replaces | `OTEL_METRICS_INCLUDE_SESSION_ID` (default: true) |
 | `ccr.session.id` | Cloud session identifier, the value of `CLAUDE_CODE_REMOTE_SESSION_ID`, on sessions that run in a [cloud environment](https://code.claude.com/docs/en/cloud-environments.md) | `OTEL_METRICS_INCLUDE_SESSION_ID` (default: true) |
+| `ccr.environment.id` | Environment ID, such as `ccpool_...`, on sessions that run in a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments). Requires Claude Code v2.1.341 or later | Included when available |
+| `ccr.runner.id` | ID of the [self-hosted runner](https://code.claude.com/docs/en/self-hosted-environments#runner-lifecycle) that runs the session. Requires Claude Code v2.1.341 or later | `OTEL_METRICS_INCLUDE_SESSION_ID` (default: true) |
 | `app.version` | Current Claude Code version | `OTEL_METRICS_INCLUDE_VERSION` (default: false) |
 | `app.entrypoint` | How the session was launched, such as `cli`, `sdk-cli`, `sdk-ts`, `sdk-py`, `claude-vscode`, `claude-desktop` for Claude Desktop Code tab sessions outside the cloud, `claude-desktop-3p` for the same sessions on a [third-party deployment](https://claude.com/docs/third-party/claude-desktop/overview), or `claude-in-slack` for Claude Tag sessions. Cloud session values include `remote`, plus `remote_desktop` and `remote_mobile` for sessions you start from Claude Desktop or the mobile app | `OTEL_METRICS_INCLUDE_ENTRYPOINT` (default: false) |
 | `organization.id` | Organization UUID (when authenticated) | Always included when available |
@@ -657,6 +665,7 @@ All metrics and events share these standard attributes:
 | `user.id` | Random anonymous identifier generated on first run and persisted in `~/.claude.json`. It contains no personal information and is not derived from your Claude account. Deleting the file produces a new unrelated value on next run. | Always included |
 | `user.email` | User email address, from your sign-in or, in a [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md), from the session's own credentials | Always included when available |
 | `terminal.type` | Terminal type, such as `iTerm.app`, `vscode`, `cursor`, or `tmux` | Always included when detected |
+| `client.platform` | Where a session in a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments) was started from, such as `web_claude_ai`, `scheduled_trigger`, or `unknown`. Requires Claude Code v2.1.345 or later | Included on self-hosted sessions |
 | Keys from `OTEL_RESOURCE_ATTRIBUTES` | Custom attributes you set, such as `department` or `team.id`. See [Multi-team organization support](#multi-team-organization-support) | `OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES` (default: true) |
 | `vcs.repository.url.full`, `vcs.owner.name`, `vcs.repository.name`, `vcs.provider.name` | The session repository's identity, derived from its `origin` remote. See [Repository attributes](#repository-attributes) | `OTEL_METRICS_INCLUDE_REPOSITORY` (default: false). Requires Claude Code v2.1.269 or later |
 
@@ -760,9 +769,9 @@ Incremented when creating git commits via Claude Code.
 
 #### Cost counter
 
-Incremented after each API request.
+Incremented after API requests. If you use credentials such as an API key, [cloud account](https://code.claude.com/docs/en/third-party-integrations.md), or Enterprise `/login` sign-in, the counter includes [Claude Code's own auto mode classifier requests](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#find-classifier-requests-in-your-usage-data) on v2.1.326 and later. In that case, your totals can step up after you upgrade.
 
-The `agent.name`, `skill.name`, `plugin.name`, `mcp_server.name`, and `mcp_tool.name` attributes each redact some names to a `"custom"` or `"third-party"` placeholder by default. If you set `OTEL_LOG_TOOL_DETAILS=1`, they carry the real names instead. Before v2.1.273, the cost and token counters and the `api_request`, `api_error`, and `api_refusal` events carried the redacted values even with `OTEL_LOG_TOOL_DETAILS=1` set.
+The `agent.name`, `skill.name`, `plugin.name`, `mcp_server.name`, and `mcp_tool.name` attributes can replace a name with a `"custom"` or `"third-party"` placeholder. If you set `OTEL_LOG_TOOL_DETAILS=1`, they carry the real names instead. Before v2.1.273, the cost and token counters and the `api_request`, `api_error`, and `api_refusal` events carried the redacted values even with `OTEL_LOG_TOOL_DETAILS=1` set.
 
 **Attributes**:
 
@@ -772,16 +781,17 @@ The `agent.name`, `skill.name`, `plugin.name`, `mcp_server.name`, and `mcp_tool.
 * `speed`: `"fast"` when the request used fast mode. Absent otherwise
 * `effort`: [Effort level](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) applied to the request: `"low"`, `"medium"`, `"high"`, `"xhigh"`, or `"max"`. Absent when Claude Code sends no effort level, for example on a model that doesn't support effort.
 * `agent.name`: Subagent type that issued the request. Built-in agent names and agents from official-marketplace plugins appear verbatim. Other user-defined agent names are replaced with `"custom"`. Absent when the request was not issued by a named subagent type.
-* `skill.name`: Skill active for the request, set by the Skill tool or a `/` command, or inherited by a spawned subagent. Built-in, bundled, user-defined, and official-marketplace plugin skill names appear verbatim. Third-party plugin skill names are replaced with `"third-party"`. Absent when no skill is active.
-* `plugin.name`: Owning plugin when the active skill or subagent is provided by a plugin, or the plugin whose `$.model` call made the request. Official-marketplace plugin names appear verbatim. Third-party plugin names are replaced with `"third-party"`. Absent for other requests.
+* `skill.name`: Skill active for the request, set by the Skill tool or a `/` command, or inherited by a spawned subagent. Built-in, bundled, user-defined, and official-marketplace plugin skill names appear verbatim. Third-party plugin skill names can be replaced with `"third-party"`, as described under `plugin.name`. Absent when no skill is active.
+* `plugin.name`: Owning plugin when the active skill or subagent is provided by a plugin, or the plugin whose `$.model` call made the request. Official-marketplace plugin names appear verbatim. Third-party plugin names can be replaced with `"third-party"`. Absent for other requests.
+  * From v2.1.348, names of third-party plugins and their skills can appear verbatim in `plugin.name` and `skill.name` when `OTEL_LOG_TOOL_DETAILS` is unset. To hide third-party names in both attributes, set `OTEL_LOG_TOOL_DETAILS=0`.
 * `marketplace.name`: Marketplace the owning plugin was installed from. Only emitted for official-marketplace plugins, even with `OTEL_LOG_TOOL_DETAILS=1` set. Absent otherwise.
-* `mcp_server.name`: MCP server whose tool result this request consumed. Built-in, claude.ai-proxied, and official-registry server names appear verbatim. User-configured server names are replaced with `"custom"`. Absent when the request consumed no MCP tool result. Before v2.1.222, Claude Code set this attribute on every request after an MCP tool call, not only on requests that consumed a tool result, so dashboards that aggregate it show a step down after you upgrade.
+* `mcp_server.name`: MCP server whose tool result this request consumed. Built-in, claude.ai-proxied, and official-registry server names appear verbatim. User-configured server names can be replaced with `"custom"`. Absent when the request consumed no MCP tool result.
   * From v2.1.312, the name of a remote server with a fixed URL that a plugin from Anthropic's official marketplace declares also appears verbatim, as `plugin_<plugin>_<server>`. That name is replaced with `"custom"` when the plugin's marketplace copy didn't come from Anthropic's registered source, such as one mounted from a seed directory in a cloud session.
-* `mcp_tool.name`: MCP tool whose result this request consumed, with the same redaction and version behavior as `mcp_server.name`, except that it can read `"custom"` when `mcp_server.name` shows a `plugin_<plugin>_<server>` name. Absent when the request consumed no MCP tool result.
+* `mcp_tool.name`: MCP tool whose result this request consumed, with the same redaction as `mcp_server.name`, except that the tool name can read `"custom"` when `mcp_server.name` shows a `plugin_<plugin>_<server>` name. Absent when the request consumed no MCP tool result.
 
 #### Token counter
 
-Incremented after each API request.
+Incremented for the same requests as the [cost counter](#cost-counter).
 
 **Attributes**:
 
@@ -795,13 +805,13 @@ Incremented after each API request.
 
 #### Code edit tool decision counter
 
-Incremented when user accepts or rejects Edit, Write, or NotebookEdit tool usage.
+Incremented on Edit, Write, and NotebookEdit permission decisions, including those by a permission mode, rule, or hook. Most Edit and Write calls that a `Read` or `Edit` deny rule refuses don't increment it.
 
 **Attributes**:
 
 * All [standard attributes](#standard-attributes)
 * `tool_name`: Tool name (`"Edit"`, `"Write"`, `"NotebookEdit"`)
-* `decision`: User decision (`"accept"`, `"reject"`)
+* `decision`: Either `"accept"` or `"reject"`
 * `source`: Where the decision came from. One of `"config"`, `"hook"`, `"user_permanent"`, `"user_temporary"`, `"user_abort"`, or `"user_reject"`. See the [Tool decision event](#tool-decision-event) for what each value means.
 * `language`: Programming language of the edited file, such as `"TypeScript"`, `"Python"`, `"JavaScript"`, or `"Markdown"`. Returns `"unknown"` for unrecognized file extensions.
 
@@ -827,8 +837,8 @@ When a user submits a prompt, Claude Code may make multiple API calls and run se
 | `prompt.id` | UUID v4 identifier linking all events produced while processing a user prompt |
 | `event.sequence` | 0-based counter for ordering events, counted per Claude Code process rather than per session |
 | `message.uuid` | UUID of the message as persisted in the session transcript, the `~/.claude/projects/*/*.jsonl` files. Present on `assistant_response`, on `api_response_body`, and on [`user_prompt`](#user-prompt-event) except for command dispatches, which can produce zero or many messages. On `api_response_body`, and on an `assistant_response` event [without a `tool_use_id`](#assistant-response-event), this is the response's final transcript entry, which the next turn's `parentUuid` chains from. Requires Claude Code v2.1.274 or later on `api_response_body` |
-| `request_id` | Server-assigned ID of the API request, read from the `request-id` response header, such as `req_011...`. On a response with no `request-id` header, as on [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), the value comes from the `x-amzn-requestid` header instead. Present on `api_request`, `api_error`, `api_refusal`, `assistant_response`, `api_response_body`, [`tool_result`](#tool-result-event), and [`tool_decision`](#tool-decision-event) when the response carries either header. Matches the same attribute on the `llm_request` trace span. The `x-amzn-requestid` source requires Claude Code v2.1.282 or later |
-| `client_request_id` | Client-generated UUID sent as the `x-client-request-id` request header. Present on `api_request` and `api_error` on first-party API connections; absent on third-party provider backends and when the request was retried through the non-streaming fallback. Pairs a request with its response and remains available for failures such as timeouts that never produced a server `request_id`. Matches the same attribute on the `llm_request` trace span |
+| `request_id` | Server-assigned ID of the API request, read from the `request-id` response header, such as `req_011...`. On a response with no `request-id` header, as on [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), the value comes from the `x-amzn-requestid` header instead. Present on `api_request`, `api_error`, `api_refusal`, `assistant_response`, `api_response_body`, [`tool_result`](#tool-result-event), and [`tool_decision`](#tool-decision-event) when the response carries either header. The `x-amzn-requestid` source requires Claude Code v2.1.282 or later |
+| `client_request_id` | Client-generated UUID sent as the `x-client-request-id` request header. Present on `api_request` and `api_error` on first-party API connections. Absent on third-party provider backends, some background requests, and retries through the non-streaming fallback. Pairs a request with its response and remains available for failures such as timeouts that didn't produce a server `request_id`. Unless the request was cancelled, the `llm_request` trace span has the final attempt's value |
 
 To trace all activity triggered by a prompt, filter your events by a specific `prompt.id` value. This returns the user\_prompt events, any api\_request events, and any tool\_result events that occurred while processing that prompt.
 
@@ -922,7 +932,7 @@ Logged when a tool completes execution. Not emitted if the tool call was rejecte
 
 #### API request event
 
-Logged for each API request to Claude.
+Logged for API responses.
 
 **Event Name**: `claude_code.api_request`
 
@@ -944,6 +954,7 @@ Logged for each API request to Claude.
 * `cache_creation_5m_tokens`, `cache_creation_1h_tokens`: the number of tokens the API response reports as written to the cache with a five-minute [cache lifetime](https://code.claude.com/docs/en/prompt-caching.md#cache-lifetime) and the number written with a one-hour lifetime. Both are `0` when the API response doesn't report them, even when `cache_creation_tokens` is above zero. Requires Claude Code v2.1.300 or later
 * `request_id`: API request ID, such as `"req_011..."`, described under [Event correlation attributes](#event-correlation-attributes).
 * `client_request_id`: Client-generated UUID sent as the `x-client-request-id` request header; see the [event correlation attributes](#event-correlation-attributes) table for when it's present
+* `request_status`: `"cancelled"` if Claude Code stopped reading the response, `"failed"` if the response stream broke, otherwise absent. With either value, `output_tokens` can be an estimate. Requires Claude Code v2.1.349 or later
 * `speed`: `"fast"` or `"normal"`, indicating whether fast mode was active
 * `query_source`: Subsystem that issued the request, such as `"repl_main_thread"`, `"compact"`, or a subagent name
 * `effort`: [Effort level](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) applied to the request: `"low"`, `"medium"`, `"high"`, `"xhigh"`, or `"max"`. Absent when Claude Code sends no effort level, for example on a model that doesn't support effort.
@@ -992,9 +1003,9 @@ Logged when an API request returns `stop_reason: "refusal"`. Refusals arrive on 
 * `attempt`: Retry attempt number. The first attempt is `1`.
 * `effort`: [Effort level](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) applied to the request. Absent when Claude Code sends no effort level, for example on a model that doesn't support effort.
 * `server_fallback_hop`: `true` when the API's server-side model fallback already retried this refusal on a different model, so the user did not see this particular refusal. `false` when the request ended in a refusal. A single turn can emit both a `true` hop event and a later `false` final event when the fallback model also refuses.
-* `has_category`: `true` when the API response carried a `stop_details.category` of `"cyber"`, `"bio"`, `"frontier_llm"`, or `"reasoning_extraction"`. `false` when the response carried no category or a value outside that set. Absent when `server_fallback_hop` is `true`, because hop blocks don't carry `stop_details`.
+* `has_category`: `true` when the refusal came with one of the values listed for the `category` attribute, otherwise `false`. Before v2.1.341, absent when `server_fallback_hop` is `true`.
 * `has_explanation`: `true` when the API response carried a `stop_details.explanation`, otherwise `false`. Absent when `server_fallback_hop` is `true`.
-* `category`: The `stop_details.category` value from the API response. One of `"cyber"`, `"bio"`, `"frontier_llm"`, or `"reasoning_extraction"`. Only present when `OTEL_LOG_TOOL_DETAILS=1` is set and `has_category` is `true`.
+* `category`: The refusal category from the API response. One of `"cyber"`, `"bio"`, `"frontier_llm"`, `"reasoning_extraction"`, or `"general_harms"`. Only present when `has_category` is `true`. Some sessions send it only when you set [`OTEL_LOG_TOOL_DETAILS=1`](https://code.claude.com/docs/en/env-vars#variables). Before v2.1.341, every session requires that variable. The `"general_harms"` value requires Claude Code v2.1.341 or later.
 * `agent.name`, `skill.name`, `plugin.name`, `marketplace.name`, `mcp_server.name`, `mcp_tool.name`: Skill, plugin, agent, and MCP attribution for the request. See [Cost counter](#cost-counter) for definitions and redaction behavior.
 
 #### API request body event
@@ -1044,7 +1055,7 @@ In file mode (`OTEL_LOG_RAW_API_BODIES=file:<dir>`), Claude Code also appends on
 
 #### Tool decision event
 
-Logged when a tool permission decision is made (accept/reject).
+Logged when a tool permission decision is made (accept/reject). Most Read, Write, and Edit calls that a `Read` or `Edit` deny rule refuses are still refused but don't send it.
 
 **Event Name**: `claude_code.tool_decision`
 
@@ -1129,12 +1140,12 @@ Claude Code has stopped sending `claude_code.safety_event`:
 * **v2.1.312 and later**: these versions don't send the event, and no setting turns it on
 * **v2.1.307 through v2.1.311**: a session stops sending the event at its next feature-flag refresh. A session that doesn't [fetch feature flags](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching), such as on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry, can keep sending it.
 
-To see refused tool calls, query [`tool_decision`](#tool-decision-event) events, which show that a call was refused but not always which check refused it.
+For refused tool calls, use the [Tool decision event](#tool-decision-event).
 
 The event details here describe events from v2.1.307 through v2.1.311, where a safety event records [cases](#safety-event-categories) such as these:
 
 * A check refuses a tool call or requires a permission prompt, except for [calls without a safety event](#calls-without-a-safety-event)
-* The [sandbox's network proxy](https://code.claude.com/docs/en/sandboxing.md#network-isolation) refuses a connection or request
+* The [sandbox's network proxy](https://code.claude.com/docs/en/sandbox-reference.md#sandbox-network-proxy) refuses a connection or request
 * A hook blocks a result or the end of a turn
 
 The event exports with the other events and has no separate setting. The event's own attributes hold no command text, file paths, host names, or MCP server and tool names. The record also carries the [standard attributes](#standard-attributes) every event has, which can include `workspace.host_paths` and the [repository attributes](#repository-attributes). To see the command or MCP tool behind an event, set `OTEL_LOG_TOOL_DETAILS=1` and read `tool_parameters` on the matching `tool_decision` event.
@@ -1197,9 +1208,9 @@ These are the event's own attributes when a managed-settings deny rule refuses a
 | `"auto_mode_no_verdict"` | No usable [classifier verdict](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action), such as after a failed request | `reason_code` |
 | `"safety_check"` | A built-in safety check, such as for Read, Edit, or Write outside your [working directories](https://code.claude.com/docs/en/permissions.md#working-directories) | `circuit_breaker` |
 | `"static_analysis"` | How a Bash or Monitor command is written, such as one too complex to analyze | `reason_code` |
-| `"sandbox_override"` | The prompt to [run a command outside the sandbox](https://code.claude.com/docs/en/sandboxing.md#the-unsandboxed-retry-escape-hatch) | `reason_code` |
+| `"sandbox_override"` | The prompt to [run a command outside the sandbox](https://code.claude.com/docs/en/sandbox-setup.md#the-unsandboxed-retry-escape-hatch) | `reason_code` |
 | `"user_rejected"` | Someone declined or dismissed a prompt that had [no category](#prompts-with-no-category) or that only a hook required, or a `canUseTool` callback or `--permission-prompt-tool` tool denied one | `decision_source` |
-| `"sandbox_network"` | The call ran and the [sandbox's network proxy](https://code.claude.com/docs/en/sandboxing.md#network-isolation) refused a connection or request | `sandbox_violation_count` |
+| `"sandbox_network"` | The call ran and the [sandbox's network proxy](https://code.claude.com/docs/en/sandbox-reference.md#sandbox-network-proxy) refused a connection or request | `sandbox_violation_count` |
 | `"sandbox_other"` | Like `"sandbox_network"`, but no refused target reads as a host name or IP address | `sandbox_violation_count` |
 | `"hook_review"` | A hook [blocked the call's result](https://code.claude.com/docs/en/hooks.md#posttooluse-decision-control) or [the end of a turn](https://code.claude.com/docs/en/hooks.md#stop-decision-control) | `hook_event` |
 | `"other"` | A refusal no other value describes | `reason_code` |
@@ -1275,7 +1286,7 @@ Logged when an MCP server connects, disconnects, or fails to connect.
 * `error_code`: Error code when the connection failed
 * `is_plugin`: `true` when the server is provided by a plugin, `false` otherwise
 * `plugin_id_hash` (when `is_plugin` is `true`): Stable hash of the plugin name and marketplace, for grouping events by plugin without exposing the name. Claude Code computes it as described under the [plugin loaded event](#plugin-loaded-event)
-* `plugin.name` (when `is_plugin` is `true`): Name of the plugin that provides the server. For third-party plugins this is the literal string `"third-party"` unless `OTEL_LOG_TOOL_DETAILS=1`; this protects third-party plugin names from appearing in logs by default. Plugins from official Anthropic sources are always identified by name. The `plugin_id_hash` and `plugin.name` attributes flow to your own monitoring backend and are not sent to Anthropic
+* `plugin.name` (when `is_plugin` is `true`): Name of the plugin that provides the server. For third-party plugins this is the literal string `"third-party"` unless `OTEL_LOG_TOOL_DETAILS=1`. Plugins from official Anthropic marketplaces and the built-in bundle are identified by name. The `plugin_id_hash` and `plugin.name` attributes flow to your own monitoring backend and are not sent to Anthropic
 * `server_name` (when `OTEL_LOG_TOOL_DETAILS=1`): Configured server name
 * `error` (when `OTEL_LOG_TOOL_DETAILS=1`): Full error message when the connection failed
 
@@ -1662,8 +1673,6 @@ The `claude_code.cost.usage` metric helps with:
 >
 > Cost metrics are approximations. For official billing data, see [Manage costs for your organization](https://code.claude.com/docs/en/costs.md#manage-costs-for-your-organization).
 
-Claude Code counts each streaming response toward the cost and token metrics exactly once, including when a gateway or proxy behind `ANTHROPIC_BASE_URL` streams usage progressively across multiple frames.
-
 ### Alerting and segmentation
 
 Common alerts to consider:
@@ -1678,7 +1687,7 @@ Per-model breakdowns of commits can only be approximated by joining against the 
 
 ### Detect retry exhaustion
 
-Claude Code retries failed API requests internally and emits a single `claude_code.api_error` event only after it gives up, so the event itself is the terminal signal for that request. Intermediate retry attempts are not logged as separate events.
+Claude Code retries failed API requests internally and emits a single `claude_code.api_error` event only after it gives up, so the event itself is the terminal signal for that request.
 
 The `attempt` attribute on the event records the number of attempts. `CLAUDE_CODE_MAX_RETRIES` defaults to 10 and is capped at 15; with [`CLAUDE_CODE_RETRY_WATCHDOG`](https://code.claude.com/docs/en/env-vars) set, the default is higher and there is no cap.
 
@@ -1686,7 +1695,16 @@ When the request exhausts all retries on a transient error, `attempt` is at most
 
 A lower value can still mean the retries ran out: `attempt` starts again from `1` each time Claude Code re-issues the request after a streaming failure.
 
-To distinguish a session that recovered from one that stalled, group events by `session.id` and check whether a later `api_request` event exists after the error.
+To distinguish a session that recovered from one that stalled, look for a completed request after the `api_error` event:
+
+1. Group events by `session.id`
+2. Count a session as recovered if its main conversation has a later [`api_request` event](#api-request-event) with no `request_status`. The main conversation's `query_source` starts with `repl_main_thread` in an interactive terminal session and is `sdk` in a `claude -p` or Agent SDK session.
+
+### Interpret higher request and token counts after upgrading Claude Code
+
+From v2.1.349, Claude Code logs requests that earlier versions sent without logging, so your dashboards can show higher request counts, token totals, and costs after you upgrade. The added [`api_request` events](#api-request-event) cover cancelled or failed responses, marked with `request_status`, and background requests such as model validation, quota, and API key checks.
+
+To exclude those checks from a count of requests or active users, filter out events whose `query_source` is `"model_validation"`, `"quota_check"`, or `"verify_api_key"`.
 
 ### Event analysis
 
@@ -1728,10 +1746,18 @@ The [standard attributes](#standard-attributes) on each event include the authen
 
 In a session a developer starts, MCP tool calls, Bash commands, and file edits are therefore attributed to that developer. Claude Code doesn't act under a separate service account there; the identity recorded on each event is the developer's own Claude account, or the developer's IdP identity on a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) session. In Claude Tag channel sessions, Claude works as your organization's [shared identity](https://code.claude.com/docs/en/cloud-environments.md#set-the-environment-a-claude-tag-channel-uses) instead.
 
-When Claude Code authenticates with a direct API key, or against Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry, there is no Claude account in the session and only `user.id` and `session.id` are populated. In these deployments, attach user identity yourself with `OTEL_RESOURCE_ATTRIBUTES`, set per user through the [managed settings](#administrator-configuration) file or a launch wrapper. Claude apps gateway sessions need none of this: see [Standard attributes](#standard-attributes) for the identity their exports carry.
+#### Add user identity to API key and cloud provider sessions
 
-```bash theme={null}
-export OTEL_RESOURCE_ATTRIBUTES="enduser.id=jdoe@example.com,enduser.directory_id=S-1-5-21-..."
+When Claude Code authenticates with a direct API key, or against Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry, the only identity attributes are `user.id` and `session.id`. To attach user identity, set `OTEL_RESOURCE_ATTRIBUTES` per user in the [managed settings](#administrator-configuration) file, with any [team attributes](#multi-team-organization-support) in the same value. Claude apps gateway sessions signed in through `/login` already include [user identity](#standard-attributes).
+
+This example adds a user's email address and directory ID to each event:
+
+```json theme={null}
+{
+  "env": {
+    "OTEL_RESOURCE_ATTRIBUTES": "enduser.id=jdoe@example.com,enduser.directory_id=S-1-5-21-..."
+  }
+}
 ```
 
 ### Audit MCP activity
@@ -1772,7 +1798,7 @@ For detection rules, the following table lists signals with the event and attrib
 | Login, logout, and authentication failure | `auth` | `action`, `success`, `error_category` |
 | MCP server connect or failure | `mcp_server_connection` | `status`, `server_name`, `is_plugin`, `error_code` |
 | Plugin installed and its source | `plugin_installed` | `plugin.name`, `marketplace.name`, `marketplace.is_official` |
-| Commands run and files touched | `tool_result` (executed) or `tool_decision` (rejected) with `OTEL_LOG_TOOL_DETAILS=1` | `tool_parameters`; `tool_input` (`tool_result` only) |
+| Commands run and files touched | `tool_result` (executed) or [`tool_decision`](#tool-decision-event) (rejected Bash commands) with `OTEL_LOG_TOOL_DETAILS=1` | `tool_parameters`; `tool_input` (`tool_result` only) |
 | Which managed settings sources a machine runs on, whether its policy helper is healthy, and why a machine refused to start | `managed_settings_resolved` | `managed_settings.trigger`, `managed_settings.sources`, `managed_settings.source_behavior`, `managed_settings.helper.state`, `error.type`; `managed_settings.settings` and `managed_settings.resolved_sha256` with `OTEL_LOG_MANAGED_SETTINGS=1` |
 
 Claude Code emits the raw event stream only. Anomaly detection, baselining, correlation across sessions, and alerting are the responsibility of your SIEM or observability backend.
@@ -1913,7 +1939,7 @@ For a comprehensive guide on measuring return on investment for Claude Code, inc
   * `tool_result` and `tool_decision` events include a `tool_parameters` attribute with Bash commands, MCP server and tool names, and skill names. Fields such as `full_command` are emitted untruncated
   * `tool_result` events additionally include a `tool_input` attribute with file paths, URLs, search patterns, and other arguments. Individual values over 512 characters are truncated and the total is bounded to \~4 K characters
   * `user_prompt` events include the verbatim `command_name` for custom, plugin, and MCP commands
-  * The [cost and token counters](#cost-counter) and the `api_request`, `api_error`, and `api_refusal` events carry real agent, skill, plugin, and MCP server and tool names in their attribution attributes
+  * The [cost and token counters](#cost-counter) and the `api_request`, `api_error`, and `api_refusal` events carry the agent, skill, plugin, and MCP server and tool names they otherwise hide
   * The `claude_code.tool` span carries input-derived attributes such as `file_path`. Under detailed beta tracing it also carries a [`tool_input`](#new-context-gates) attribute
 * Tool content is not logged in trace spans by default. To include it, set `OTEL_LOG_TOOL_CONTENT=1`. The `claude_code.tool` span then carries a [`tool.output` span event](#tool-output-span-event) with raw file contents, Bash command output, and what MCP tools, WebFetch, and WebSearch return, truncated at the content limit (60 KB by default) per attribute. Results from MCP tools, WebFetch, and WebSearch require Claude Code v2.1.283 or later. Tool content also reaches spans through [`new_context`, whose gate differs per span](#new-context-gates). Configure your telemetry backend to filter or redact these attributes as needed
 * Raw Anthropic Messages API request and response bodies aren't logged by default. To include them, set `OTEL_LOG_RAW_API_BODIES` in your shell, user settings, or managed settings. It's ignored in [project and local settings](https://code.claude.com/docs/en/settings-reference.md#variables-claude-code-ignores-in-env).

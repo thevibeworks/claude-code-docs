@@ -1,7 +1,7 @@
 ---
 title: Refusals and fallback
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
-description: How Claude Fable models, Claude Opus models, Claude Sonnet 5.5, and Claude Haiku 5.5 return classifier refusals and how to retry refused requests on a fallback model.
+description: Recognize a refusal from Claude's safety classifiers and retry the request on a fallback model.
 featureMetadata:
   supportedModels:
     - claude-fable-5-2
@@ -24,18 +24,9 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5 include safety classifiers that can decline a request. When that happens, you receive a normal response, not an error, with `stop_reason: "refusal"`. Its `stop_details.category` names the policy area (see [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response)). You can usually still get an answer by sending the same request to another Claude model. This page shows you how to recognize a refusal and how to set up that retry.
+[Some Claude models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#feature-availability) include safety classifiers that can decline a request. When that happens, you receive a normal response, not an error, with `stop_reason: "refusal"`. Its `stop_details.category` (java, php: `stopDetails.category`; csharp, go: `StopDetails.Category`) names the policy area (see [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response)). You can usually still get an answer by sending the same request to another Claude model.
 
-Read this page when you build on any of these models and want declined requests to fall through to another model automatically. It also applies when you have seen `"refusal"` in a response and want to know what to do next.
-
-Related pages:
-
-* [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons): the full list of `stop_reason` values
-* [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit): how to avoid paying the prompt-cache cost twice when you build the retry yourself
-* [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware): the SDK helper that wraps all of this
-* [Fallback and billing recipe](https://platform.claude.com/cookbook/fable-5-fallback-billing-guide): a worked end-to-end example
-
-The simplest setup is in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Set `fallbacks` to `"default"`, and the API retries a declined request on the fallback model Anthropic recommends for its refusal category. For categories with no recommended fallback, the refusal stands. It also stands if you don’t have access to the recommended model. Claude Haiku 5.5 has no server-side fallback, so for it use [client-side fallback with the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) or [write the retry yourself](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
+To retry within one request, use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback), which is in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Set `fallbacks` (csharp, go: `Fallbacks`) to `"default"`, and the API retries a declined request on the model that Anthropic recommends for its refusal category:
 
 <CodeGroup>
   ```bash cURL
@@ -164,9 +155,26 @@ The simplest setup is in beta on the Claude API and on [Claude Models on Google 
 
   puts response.model
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
+      .fallbacks(BetaFallbacksParam::Default)
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.model);
+  ```
 </CodeGroup>
 
-The following sections cover what a refusal response contains, when to use server-side or client-side fallback, and how each is billed.
+If the category has no recommended model, the refusal stands. It also stands if you don’t have access to the recommended model. For Claude Mythos 5 and Claude Haiku 5.5, which have no server-side fallback, use [client-side fallback with the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) or [write the retry yourself](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
+
+For an end-to-end example, see the [Fallback and billing recipe](https://platform.claude.com/cookbook/fable-5-fallback-billing-guide).
 
 ## What a refusal looks like
 
@@ -192,28 +200,30 @@ A refusal is a successful HTTP 200 response with `stop_reason: "refusal"`:
 }
 ```
 
+A refusal can arrive before any output or mid-stream. Treat any partial output as incomplete, and discard it unless a retry continues it.
+
 The `stop_details` object explains the decline:
 
 * **`category`:** names the policy area that triggered the classifier.
-* **`explanation`:** a human-readable description. The text is not stable, so display it rather than parse it.
-* **`recommended_model`:** present only on requests that set `fallbacks` ([server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback), beta). It names a model to retry directly when the API skipped the fallback attempt (for example, the fallback model was rate limited), and is `null` otherwise. It’s a hint, not a guarantee.
-* `category` and `explanation` are both `null` when the refusal does not map to a named category. That `null` is a normal, permanent value, not a placeholder.
-* `stop_details` itself is `null` for every stop reason other than `refusal`.
+* **`explanation`:** a human-readable description, or `null`. The text is not stable, so display it rather than parse it.
+* **`recommended_model`:** present only on requests that use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback), which is in beta. If the fallback model was rate limited or overloaded, this field can name a model to retry directly. Otherwise, it’s `null`. It’s a hint, not a guarantee.
+
+`stop_details` itself is `null` for every stop reason other than `refusal`.
+
+The following table lists the named categories. When a refusal doesn’t map to one, `category` is `null`. That `null` is a normal, permanent value, not a placeholder.
 
 | `category` | What it means | Billed before any output |
 | ----- | ----- | ----- |
-| `"cyber"` | The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.<br /><br />For Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5, this category can also cover research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Benign math work can also trigger it. The [Cyber Verification Program](https://support.claude.com/en/articles/14604842) doesn’t lift these cryptography refusals. | No |
-| `"cryptanalysis"` | The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. This category also covers research aimed at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category. These refusals can have the `"cyber"` category instead, so handle both values. The Cyber Verification Program doesn’t lift them. | No |
+| `"cyber"` | The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category. | No |
+| `"cryptanalysis"` | The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. This category also covers research aimed at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category. The [Cyber Verification Program](https://support.claude.com/en/articles/14604842) doesn’t lift these refusals.<br /><br />This category applies to Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. | No |
 | `"bio"` | The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category. | Yes |
-| `"frontier_llm"` | The request could help with the development of competing AI models, which is restricted under [Anthropic’s commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category. | Yes |
+| `"frontier_llm"` | The request might involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category. | Yes |
 | `"reasoning_extraction"` | The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking). See [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks). | Yes |
 | `"general_harms"` | The request falls under a usage-policy area outside the other named categories. Benign work can also trigger this category. | No |
 
-A refusal can arrive before any output, or mid-stream after partial output. In either case, treat any partial output as incomplete and discard it.
-
 ### Keep reasoning in thinking blocks
 
-A `reasoning_extraction` refusal usually comes from a prompt that asks the model to put its thinking or reasoning in the output, either verbatim or in a fixed format. Common examples:
+Any [model with safety classifiers](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#feature-availability) might return a `reasoning_extraction` refusal. The usual cause is a prompt that asks the model to put its thinking or reasoning in the output, verbatim or in a fixed format. These are common examples:
 
 * A `<thinking>`, `<reasoning>`, or scratchpad section that the model fills in before it answers
 * A `reasoning`, `thinking`, or `trace` field in JSON output or in a tool input
@@ -222,15 +232,12 @@ A `reasoning_extraction` refusal usually comes from a prompt that asks the model
 
 The wording can sit in a system prompt, a skill, or a tool description, so check those too. Earlier assistant turns and examples in the prompt that show reasoning in tags, such as `<thinking>`, might also trigger this refusal.
 
-These models might return this category:
+This category has no recommended fallback model, so change the prompt rather than retry the request. You can still get an explanation or a summary:
 
-* Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
-* Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5
-* Claude Opus 5.5 and Claude Opus 5
-* Claude Sonnet 5.5
-* Claude Haiku 5.5
+* **To have Claude explain its answer:** Ask for a short explanation, the evidence behind a result, or a summary of the actions it took.
+* **To see a summary of Claude’s reasoning:** Set `thinking: {"type": "adaptive", "display": "summarized"}` and read the [`thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking).
 
-You can still ask Claude to explain its answer. Ask for a short explanation, the evidence behind a result, or a summary of the actions it took. To see a summary of the model’s reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the [`thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking). This category has no recommended fallback model, so change the prompt rather than retry the request. If a reworded request is still declined, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) and include the [request ID](https://platform.claude.com/docs/en/api/errors#request-id).
+If a reworded request is still declined, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) and include the [request ID](https://platform.claude.com/docs/en/api/errors#request-id).
 
 ## How refusals are billed
 
@@ -240,7 +247,7 @@ These billing rules apply on every platform.
 
 **Mid-stream refusals:** A mid-stream refusal bills the input tokens and the output already streamed at normal rates.
 
-**Fallback:** When you use fallback, the refusal that triggered it is billed, in addition to the fallback request, when it arrived mid-stream or is in one of the billed categories. [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) compensates for the fallback request’s prompt-cache miss, so you don’t pay to cache the conversation twice. A Claude Haiku 5.5 refusal carries no fallback credit, so a fallback after one pays the full cost of writing the fallback model’s prompt cache. For how server-side fallback reports each attempt, see [Billing and rate limits](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#billing-and-rate-limits).
+**Fallback:** When you use fallback, the refusal that triggered it is billed, in addition to the fallback request, when it arrived mid-stream or is in one of the billed categories. [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) compensates for the fallback request’s prompt-cache miss, so you don’t pay to cache the conversation twice. A Claude Mythos 5 or Claude Haiku 5.5 refusal carries no fallback credit, so a fallback after one pays the full cost of writing the fallback model’s prompt cache. For how server-side fallback reports each attempt, see [Billing and rate limits](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#billing-and-rate-limits).
 
 The billed categories may change as Anthropic keeps measuring and refining its safeguards’ false positive rates. The **Billed before any output** column in the [refusal category table](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response) lists the billed categories.
 
@@ -254,21 +261,21 @@ There are three ways to retry a refused request on another model. The right one 
 | Any platform, using an Anthropic SDK | [Client-side fallback with the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) | Configure once on the client. Retries occur automatically. |
 | Raw HTTP or custom retry logic | [A manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry) with [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) | Full control. Fallback credit keeps the cost down. |
 
-Server-side fallback and the SDK middleware apply fallback credit for you. You only need the [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) page when you build the retry yourself. Claude Haiku 5.5 has neither server-side fallback nor fallback credit, so use the SDK middleware or a manual retry.
+Server-side fallback and the SDK middleware apply fallback credit for you. You only need the [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) page when you build the retry yourself. Claude Mythos 5 and Claude Haiku 5.5 have neither server-side fallback nor fallback credit, so use the SDK middleware or a manual retry.
 
 ## Server-side fallback
 
 Server-side fallback retries a refused request inside a single API call. In the default mode, when the primary model declines and the refusal category has a recommended fallback that you have access to, the API runs the same request on the model Anthropic recommends for that category. You can instead [name up to three fallback models of your own](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#naming-your-own-fallback-models). Either way, you get back one response that names the model that answered, so your user gets an answer in one round trip.
 
 <Note>
-  Server-side fallback is in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed). On platforms without server-side fallback, use [client-side fallback with the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) instead. The `fallbacks` parameter is not supported on the [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) (a batch item that includes it comes back as an errored result). Claude Haiku 5.5 has no server-side fallback: with `fallbacks: "default"`, a declined request stays declined, and a list of fallback models returns a 400 error.
+  Server-side fallback is in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed). On platforms without server-side fallback, use [client-side fallback with the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) instead.
 </Note>
+
+The `fallbacks` parameter is not supported on the [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing). Claude Mythos 5 and Claude Haiku 5.5 have no server-side fallback: with `fallbacks: "default"`, a declined request stays declined, and a list of fallback models returns a 400 error.
 
 ### Making the request
 
-Set the `fallbacks` parameter to the string `"default"` and send the `server-side-fallback-2026-07-01` beta header. The API then applies the requested model’s server-defined default routing, which selects a recommended fallback model based on the refusal category the classifier reports, so refused requests are served without you maintaining a model list as recommendations change.
-
-Default routing never draws the up-front [oversized-image rejection](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#oversized-image-error) for models you did not choose: a routed model that would resize an image marked `"oversized_image": "error"` is dropped from the routing instead, so a marked image is never served resized.
+Set the `fallbacks` (csharp, go: `Fallbacks`) parameter to the string `"default"` and send the `server-side-fallback-2026-07-01` beta header. This default routing picks the recommended fallback for your model and the refusal’s category. You don’t have to maintain a model list as recommendations change.
 
 <CodeGroup>
   ```bash cURL
@@ -497,13 +504,44 @@ Default routing never draws the up-front [oversized-image rejection](https://pla
   model = response.model
   puts JSON.generate({stop_reason:, model:, served_by_fallback:})
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
+      .fallbacks(BetaFallbacksParam::Default)
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
+  let response = client.beta().messages().create(params).await?;
+
+  // A fallback_message entry in usage.iterations means a fallback model ran;
+  // pair it with stop_reason to confirm the fallback served the response.
+  let iterations = response.usage.iterations.unwrap_or_default();
+  let fallback_ran = iterations
+      .iter()
+      .any(|iteration| matches!(iteration, BetaIterationsUsageItem::FallbackMessage(_)));
+  let served_by_fallback = fallback_ran && response.stop_reason != Some(BetaStopReason::Refusal);
+
+  if let Some(stop_reason) = &response.stop_reason {
+      println!("stop_reason: {stop_reason}");
+  }
+  println!("model: {}", response.model);
+  println!("served_by_fallback: {served_by_fallback}");
+  ```
 </CodeGroup>
 
 Anthropic sets safeguards for each model individually and for each policy category, in line with the model’s capability: depending on the category, a flagged request might fall back to a less capable model or be declined. The `"default"` mode encodes these per-model, per-category recommendations for you, so a refused request is retried on the model Anthropic recommends for that category. Fallbacks are visible either way: the response names the model that served it, and the `fallback` content block marks the handoff.
 
 The routing is applied server-side and is not published for each model on the [Models API](https://platform.claude.com/docs/en/api/models/list). To see which model served a refused request, check the response’s top-level `model` field and look for a `fallback_message` entry in `usage.iterations`, as this page’s samples do.
 
-Only a safety classifier decline triggers the fallback. A rate limit, overload, or server error on the requested model is returned to you as-is.
+Keep these limits in mind:
+
+* **Errors:** Only a safety classifier decline triggers the fallback. The API returns a rate limit, overload, or server error on the requested model as-is.
+* **Oversized images:** Default routing skips a fallback model that would resize an image marked `"oversized_image": "error"`. You don’t get the up-front [oversized-image rejection](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#oversized-image-error) for a model you didn’t choose.
 
 <Note>
   The beta header must carry exactly the date `2026-07-01`, which supports both `"default"` and the explicit-list form, or `2026-06-01`, which accepts only the explicit-list form. Under any other `server-side-fallback-*` value, the `fallbacks` parameter is rejected with a 400 error. If you built against an earlier preview of this feature, update the beta header and the request and response shapes together to the ones on this page.
@@ -511,7 +549,7 @@ Only a safety classifier decline triggers the fallback. A rate limit, overload, 
 
 ### Naming your own fallback models
 
-Instead of default routing, you can set `fallbacks` to a list of up to three models. When the requested model declines, the API runs the next model in the chain on the same request. Use this form when you want to control exactly which models serve refused requests, such as pinning a model your application has qualified.
+Instead of default routing, you can set `fallbacks` (csharp, go: `Fallbacks`) to a list of up to three models. When the requested model declines, the API runs the next model in the chain on the same request. Use this form when you want to control exactly which models serve refused requests, such as pinning a model your application has qualified.
 
 Named fallback models count toward the [oversized-image check](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#oversized-image-error). A request whose image block sets `"oversized_image": "error"` is checked up front against the requested model and every named fallback. The request is rejected if any of them would resize that image, and the rejection’s reported rescale target fits them all.
 
@@ -648,6 +686,21 @@ The highlighted lines are the only difference from the default-routing request.
 
   puts response.model
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
+      .fallbacks([BetaFallbackParam::new(Model::ClaudeOpus4_8)])
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.model);
+  ```
 </CodeGroup>
 
 A few rules apply to the `fallbacks` list:
@@ -761,9 +814,16 @@ On a streaming request, the retry occurs on the same stream, and nothing you hav
 
 On a non-streaming request, a mid-output decline behaves differently: the response omits the declined model’s partial output, and the fallback model answers without that output as context. The result looks like a decline before any output, with the `fallback` block first. The declined attempt and its output tokens still appear in `usage.iterations`.
 
-<Note>
-  **Declines during tool use:** completed tool work does not block fallback. When a decline fires after server tools (for example, web search or code execution) have finished executing within a request, the fallback attempt proceeds: the completed tool results carry over, and the fallback model can keep invoking server tools. The one case that does not retry is a streaming decline that fires while a tool-use block of any type (a client tool, a server tool, or an MCP tool call) is still open on the stream: that refusal is returned directly, and if the `fallback-credit-2026-07-01` header is set it still carries a credit token redeemable by continuing the partial response. Non-streaming requests are unaffected; the API clears the partial work and retries before responding.
-</Note>
+### Declines during tool use
+
+You receive the refusal, with no further fallback attempt, in these cases:
+
+* The model calls a server tool (for example, web search or code execution) or an MCP tool and declines after the tool runs in the same request. This applies with or without streaming.
+* On a stream, the model declines while a client, server, or MCP tool-use block is still open.
+
+The refusal usually carries a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token for a retry that you send yourself.
+
+Tool calls from earlier requests don’t block fallback. In other cases, a non-streaming request falls back even when the decline cuts off a tool call. The API clears the partial work and retries before responding.
 
 ### Billing and rate limits
 
@@ -785,7 +845,7 @@ Sticky routing applies to both streaming and non-streaming requests. On a stream
 
 ## Client-side fallback with the SDK middleware
 
-The SDK includes a refusal-fallback middleware. You configure it once on the client with your list of fallback models. Calls through `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) then retry refused requests automatically, on any platform. The middleware also sends the `fallback-credit-2026-07-01` beta header on every request it handles, so retries are repriced without per-request setup. A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
+The Python, TypeScript, C#, Go, Java, PHP, and Ruby SDKs include a refusal-fallback middleware. You configure it once on the client with your list of fallback models. Calls through `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) then retry refused requests automatically, on any platform. The middleware also sends the `fallback-credit-2026-07-01` beta header on every request it handles, so retries are repriced without per-request setup. A Claude Mythos 5 or Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
 
 ### Setting it up
 
@@ -1132,6 +1192,10 @@ Pass `BetaRefusalFallbackMiddleware` (typescript: `betaRefusalFallbackMiddleware
   )
   puts "served by: #{message.model}"
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have the refusal-fallback middleware. Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) or [a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
 </CodeGroup>
 
 For fast mode requests, use `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; ruby: `nil`) for `speed` on each fallback entry, as [Fallback for fast mode requests](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode) shows.
@@ -1139,9 +1203,9 @@ For fast mode requests, use `null` (python: `None`; go: `ExtraFields: map[string
 ### How it behaves
 
 * Retries walk your fallback list in order. A fallback model that itself refuses passes the request to the next entry.
-* When every model in the list has declined, the middleware returns the final refusal (the last model’s refusal response) rather than raising an error.
-* Thinking blocks from Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, or Claude Fable 5 pass through unchanged. Each retry re-sends your original request body, and the only blocks the middleware removes from conversation history on later requests are the `fallback` boundary blocks it added itself. Apart from Claude Mythos 5.2, no other model reads Claude Fable 5.2 blocks. Claude Fable 5.1 and Claude Mythos 5.1 [read Claude Fable 5.1 blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models), and so do Claude Fable 5.2 and Claude Mythos 5.2 on the Claude API and Claude Models on Google Cloud (Google managed). No other model reads them. The API drops any Claude Fable 5.2 or Claude Fable 5.1 block that the fallback model can’t read. The API also drops any Claude Opus 5.5 or Claude Sonnet 5.5 block that the fallback model can’t read (see [Switching models mid-conversation](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models)). On the Claude API and Claude Models on Google Cloud (Google managed), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, and Claude Mythos 5.2 read Claude Haiku 5.5 blocks. The API drops them for a fallback model that can’t read them.
-* Responses served through the middleware include a `fallback` content block at each model boundary, the same as server-side fallback responses. The middleware manages those blocks for you on later requests.
+* When every model in the list has declined, the middleware returns the last model’s refusal rather than raising an error.
+* Each retry sends your request’s thinking blocks unchanged. The API drops any [blocks that the fallback model can’t read](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models).
+* Responses include a `fallback` content block at each model boundary, as they do with server-side fallback. On later requests, the middleware removes those blocks from the conversation history for you.
 * The model that accepted is recorded in `BetaFallbackState` (go: `betafallback.BetaFallbackState`), so follow-up requests that share the state stay pinned to it rather than re-asking a model that refused.
 
 <Note>
@@ -1150,7 +1214,9 @@ For fast mode requests, use `null` (python: `None`; go: `ExtraFields: map[string
 
 ## Writing the retry yourself
 
-Over raw HTTP or with custom retry logic, implement the pattern the middleware wraps:
+A manual retry writes the fallback model’s prompt cache in full, which costs more than reading an existing cache. [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) refunds that cost, so opt in on your original request and redeem the credit on the retry.
+
+To retry a refused request over raw HTTP or with custom logic, follow these steps:
 
 <Steps>
   <Step title="Detect the refusal">
@@ -1158,12 +1224,9 @@ Over raw HTTP or with custom retry logic, implement the pattern the middleware w
   </Step>
 
   <Step title="Re-send on a fallback model">
-    Send the same request with `model` set to a fallback model, such as Claude Opus 4.8. If the refused request sent `thinking: {"type": "between_tools"}`, change `thinking` first: only Claude Sonnet 5.5 accepts that value, so omit `thinking` or set a value the fallback model accepts. [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) under the `2026-07-01` header makes this change for you when it falls back to Claude Sonnet 5. Another model can normally serve a request that Claude Fable 5.2, Claude Fable 5.1, or Claude Fable 5 declines. How you handle the conversation history depends on whether you redeem a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit):
+    Send the same request with `model` set to a fallback model. To redeem the credit, [add the refusal’s credit token](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#the-basic-flow) and use one of the refused model’s [permitted fallback targets](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#permitted-fallback-targets). Change only what the [redemption rules](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#reference) allow.
 
-    * **Not redeeming a credit:** you can leave the earlier `thinking` and `redacted_thinking` blocks in place or strip them to save input tokens. The fallback model normally can’t use them either way. Apart from Claude Mythos 5.2, no other model reads Claude Fable 5.2 blocks. Claude Fable 5.1 and Claude Mythos 5.1 [read Claude Fable 5.1 blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models), and so do Claude Fable 5.2 and Claude Mythos 5.2 on the Claude API and Claude Models on Google Cloud (Google managed). No other model reads them. Only those four models, Claude Fable 5, and Claude Mythos 5 read Claude Fable 5 blocks. The API drops any of these blocks that the fallback model can’t read. It also drops any Claude Opus 5.5 or Claude Sonnet 5.5 block that the fallback model can’t read (see [Switching models mid-conversation](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models)). A retry after a Claude Haiku 5.5 refusal is always in this case. On the Claude API and Claude Models on Google Cloud (Google managed), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, and Claude Mythos 5.2 read Claude Haiku 5.5 blocks, so leave those blocks in place when you fall back to one of those models there. For a fallback model that can’t read them, the API drops them without billing them.
-    * **Redeeming a credit:** change only what [Fields that must match the refused request](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#reference) allows, because redemption compares the two requests. Deleting `speed` keeps the credit. The server handles the earlier model’s thinking blocks on a redemption, so do not strip them.
-
-    Delete `speed` if it’s `"fast"`, as [With a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#with-a-manual-retry) explains.
+    Leave earlier `thinking` and `redacted_thinking` blocks in place. The API drops any [blocks that the fallback model can’t read](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models) and doesn’t bill them.
   </Step>
 
   <Step title="Stay on the fallback model">
@@ -1171,7 +1234,11 @@ Over raw HTTP or with custom retry logic, implement the pattern the middleware w
   </Step>
 </Steps>
 
-A manual retry writes the fallback model’s prompt cache in full, which costs more than reading an existing cache. [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) refunds that cost; redeem it on every retry you build yourself. A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
+The retry differs if the refused request used one of the following:
+
+* **Fast mode:** [Delete `speed` to retry at standard speed](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#with-a-manual-retry). You keep the credit.
+* **The `between_tools` thinking type:** Only Claude Sonnet 5.5 accepts this type, so omit `thinking` or set a value that the fallback model accepts. That change can cause a 400 error unless you [drop the credit token](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#when-a-retry-is-rejected).
+* **Claude Mythos 5 or Claude Haiku 5.5:** Their refusals carry no credit, so you pay the full cost of the cache write.
 
 ## Fallback for fast mode requests
 
@@ -1183,7 +1250,7 @@ When fast mode requests fall back, each attempt runs, and is billed, at fast spe
 
 A `speed` on the attempt’s `fallbacks` entry overrides this, so you know its speed in advance:
 
-* `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; php: `BetaFallbackParam::with(model: $model)->withSpeed(null)`; ruby: `nil`) runs that attempt at standard speed if the request sends the `server-side-fallback-2026-07-01` header.
+* `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; php: `BetaFallbackParam::with(model: $model)->withSpeed(null)`; ruby: `nil`; rust: `Nullable::Null`) runs that attempt at standard speed if the request sends the `server-side-fallback-2026-07-01` header.
 * `"fast"` runs that attempt at fast speed only. Where the model has no fast mode, the API rejects the whole request up front. If your fast mode limit on that model is 0, or you have reached it, you get the previous attempt’s refusal.
 
 With `fallbacks: "default"`, no entry can set `speed`, so name your models to control it.
@@ -1308,6 +1375,10 @@ With this client, a fast mode request on Claude Opus 5.5 that is refused goes to
     ]
   )
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have the refusal-fallback middleware. Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) or [a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### With a manual retry
@@ -1329,12 +1400,12 @@ Read `usage.speed`. On a stream, it keeps the value from the first event. No fie
 
 A refused request in a [Message Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing) comes back as `result.type: "succeeded"` with `stop_reason: "refusal"`. Batch results carry the same `stop_details` object as synchronous responses, so you can detect refusals through either `stop_reason` or `stop_details.type`. One difference: batch refusals don’t mint fallback credits, so `stop_details` on a batch result never includes a `fallback_credit_token`.
 
-Server-side fallback is not available for batches (a batch request that includes `fallbacks` produces a per-item errored result). To retry refused batch items:
+Server-side fallback is not available for batches. To retry refused batch items:
 
 1. Collect the refused items from the results.
-2. Leave the thinking blocks in multi-turn histories in place, or strip them to save input tokens. For a fallback model that can’t read them, the API drops them without billing them, as in [a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
+2. Leave the thinking blocks in multi-turn histories in place, as in [a manual retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#manual-retry).
 3. If a refused item sent `thinking: {"type": "between_tools"}`, omit `thinking` or set a value the fallback model accepts. Only Claude Sonnet 5.5 accepts `between_tools`.
-4. Resubmit them on a fallback model as a new batch or as direct requests.
+4. Resubmit the items on a fallback model as a new batch or as direct requests.
 
 ## Common pitfalls
 
@@ -1372,18 +1443,43 @@ Classifier refusals are available or in beta on select models, depending on the 
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Always on.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on.
 
-* Availability: Always on
+#### Claude API
 
-| Status | Models |
-| ----- | ----- |
-| Available | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Always on
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |

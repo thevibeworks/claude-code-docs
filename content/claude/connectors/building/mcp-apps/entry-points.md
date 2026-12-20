@@ -62,7 +62,7 @@ To test the mark, follow these steps:
 1. [Refresh the tools list](#refresh-the-tools-list-after-you-change-an-entry-point) for your connector
 2. Open the [**Artifacts**](https://claude.ai/artifacts) page in Claude on the web
 
-A listed app appears as its own tile. If you mark many tools on one connector, some of its apps may not get a tile, even if they meet every condition.
+A listed app appears as its own tile, or in the page's **New** menu. If you mark many tools on one connector, some of its apps may not get a tile, even if they meet every condition.
 
 If your app isn't listed, check the [conditions for showing an app](#conditions-for-showing-an-app-on-the-artifacts-page).
 
@@ -76,7 +76,7 @@ A view is one rendered instance of your app's UI in Claude. When a user opens yo
 
 * **Arguments**: make every input optional and show a useful starting state when the arguments are `{}`.
   * Claude can choose a value for an optional input, so don't treat a value as proof of the user's choice.
-* **Conversation**: on the web, the app opens in a new conversation each time a user opens it
+* **Conversation**: on the web, the app opens in a new conversation each time a user opens it from an entry point
 * **Icon**: Claude can show an [icon that you declare](https://claude.com/docs/connectors/building/mcp-apps/design-guidelines.md#declare-an-app-icon-for-claude) on the app's tile and over the open view
 * **Display mode**: on the web, Claude shows the view full screen when the view supports `fullscreen`, so include `fullscreen` if you declare [`availableDisplayModes`](https://claude.com/docs/connectors/building/mcp-apps/design-guidelines#declare-supported-display-modes).
   * Without `fullscreen`, the view appears in the conversation.
@@ -85,7 +85,7 @@ A view is one rendered instance of your app's UI in Claude. When a user opens yo
 ### Set the title, name, and description of the marked tool
 
 * **`title`**: set a `title`, because Claude displays it with the connector's name. Use 60 characters or fewer, and leave out Claude's name and Anthropic's name.
-* **`name`**: don't put two underscores in a row, two dots in a row, or a dot next to an underscore in the `name`. With any of these, Claude lists the app but people can't open it from the entry point.
+* **`name`**: don't put two underscores in a row, two dots in a row, or a dot next to an underscore in the `name`. With any of these, Claude lists the app, but opening it from the entry point can fail.
 * **`description`**: write it for conversations too, because Claude can also call the same tool in a conversation where the connector is turned on
 
 ## Refresh the tools list after you change an entry point

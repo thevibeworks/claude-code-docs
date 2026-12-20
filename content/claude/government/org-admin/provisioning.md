@@ -18,6 +18,8 @@ agent:
 
 Once a SCIM connection is in place, your directory groups appear here and you can map each one to a **seat tier** (a named level of access that determines which Claude models and usage limits a user gets) and a **role** (which controls whether a user can access this admin portal).
 
+You choose from all the groups synced to your tenant, and the mappings you add apply only to your organization's members.
+
 > [!NOTE]
 >
 > The **Group mappings** tab only appears in the navigation if automatic directory provisioning has been set up for your tenant. If you don't see the tab, your tenant administrator has not connected a directory. These cases are covered on other pages:

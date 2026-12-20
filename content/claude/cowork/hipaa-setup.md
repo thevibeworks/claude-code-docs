@@ -14,7 +14,9 @@ agent:
 
 > Prepare members' computers to run Cowork (local mode) under the HIPAA configuration. Covers the Claude Desktop policy, network limits, and local data.
 
-The HIPAA configuration is an organization setting on Claude Enterprise plans, for organizations that handle protected health information (PHI) and have a [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers) with Anthropic. It applies to Claude Code (local mode) and Cowork (local mode), and it restricts features in both products.
+The unified HIPAA configuration is an organization setting on Claude Enterprise plans, for organizations that handle protected health information (PHI) and have a Business Associate Agreement (BAA) with Anthropic. It includes chat, Claude Code (local mode), Cowork (local mode), unified Claude, Claude Code cloud sessions, scheduled tasks that run in the cloud, and Remote Control. It doesn't include Cowork in the cloud outside unified Claude. It also restricts features in these products.
+
+Some organizations have the earlier HIPAA configuration for Claude Code (local mode) and Cowork (local mode) instead. On this page, "the HIPAA configuration" means either one. If your organization has [enabled HIPAA for chat only](https://support.claude.com/en/articles/17318731#h_d7ce2e58e2), it has neither one.
 
 > [!NOTE]
 >
@@ -28,8 +30,8 @@ The HIPAA configuration is an organization setting on Claude Enterprise plans, f
 
 This page is for the IT or security administrator who manages the macOS and Windows computers where members run [Cowork](https://claude.com/docs/cowork/overview.md) in Claude Desktop. Other readers start on a different page:
 
-* **The Primary Owner, who applies the HIPAA configuration**: see [Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731) for what your BAA covers and how to apply the configuration
-* **Administrators who prepare computers for Claude Code in the terminal**: see [Set up Claude Code (local mode) for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup)
+* **The Primary Owner, who applies the HIPAA configuration**: see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731) for what your BAA covers and how to apply the configuration
+* **Administrators who prepare computers for Claude Code in the terminal**: see [Set up Claude Code for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup)
 * **Administrators of a third-party deployment**: see [Legal and compliance](https://claude.com/docs/third-party/claude-desktop/legal.md). The HIPAA configuration doesn't apply to [Claude Desktop on third-party platforms](https://claude.com/docs/third-party/claude-desktop/overview.md)
 
 The table shows when to do each part of the setup:
@@ -37,7 +39,7 @@ The table shows when to do each part of the setup:
 | When | What to do |
 | :- | :- |
 | Before the HIPAA configuration is applied | [Prepare computers](#prepare-computers-before-the-hipaa-configuration-is-applied) |
-| After the HIPAA configuration is applied | Cowork is off until an Owner turns it back on. [Turn Cowork on and confirm the HIPAA configuration](#confirm-the-hipaa-configuration-in-claude-desktop) |
+| After the HIPAA configuration is applied | Applying the configuration can turn Cowork off. [Check that Cowork is on and confirm the HIPAA configuration](#confirm-the-hipaa-configuration-in-claude-desktop) |
 | Ongoing | [Manage Cowork data on each computer](#manage-cowork-data-on-each-computer) |
 | When a member reports an error | [Troubleshoot Cowork on a managed computer](#troubleshoot-cowork-on-a-managed-computer) |
 
@@ -45,11 +47,13 @@ The table shows when to do each part of the setup:
 
 We recommend you start with the tasks in this section and complete them before the Primary Owner applies the HIPAA configuration.
 
+Ask members to back up local work. After the configuration is applied, their computers can permanently delete Cowork (local mode) tasks that have been inactive for 30 days, or for [the cleanup period you set](#when-claude-desktop-deletes-cowork-tasks). Moving from the earlier (local mode) configuration doesn't delete local work. The cleanup that already runs on members' computers continues.
+
 Some tasks need an Owner of your Claude organization, so arrange these requests early:
 
 * **Your organization ID**, for the [Claude Desktop policy](#deploy-the-claude-desktop-policy)
 * **The network setting for Cowork**, in [Limit network access for Cowork shell commands](#limit-network-access-for-cowork-shell-commands)
-* **Turning Cowork back on** after the configuration is applied, in [Confirm the HIPAA configuration in Claude Desktop](#confirm-the-hipaa-configuration-in-claude-desktop)
+* **Checking that Cowork is on** after the configuration is applied, in [Confirm the HIPAA configuration in Claude Desktop](#confirm-the-hipaa-configuration-in-claude-desktop)
 
 ### Update Claude Desktop
 
@@ -117,7 +121,7 @@ The sample writes every value as a string, including `false` and `[]`. [Value ty
 
 #### What each Claude Desktop key does
 
-The table shows what to set each key to and what Claude Desktop enforces for it. The key names link to the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md), which describes third-party deployments. Some of its keys apply only to third-party deployments, such as `coworkEgressAllowedHosts` and `otlpEndpoint`.
+The table shows what to set each key to and what Claude Desktop enforces for it. The key names link to the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md), which describes third-party deployments. Some of its keys apply only to third-party deployments, such as `allowedEgressHosts` and `otlpEndpoint`.
 
 | Key | Value | What Claude Desktop enforces |
 | :- | :- | :- |
@@ -193,6 +197,8 @@ If Cowork tasks need other hosts, such as a package registry, the Owner turns on
 
 If **All domains** is still selected when your organization applies the HIPAA configuration, the VM reaches only `anthropic.com` and `claude.com` hosts, plus your OpenTelemetry collector if Cowork monitoring is set up. Entries in **Additional allowed domains** have no effect. To avoid or undo this, ask the Owner to select a different **Domain allowlist** option.
 
+Applying the unified configuration, including a move from the earlier one, turns off the **Allow network egress** toggle unless an Owner accepted its terms. If Cowork tasks need other hosts, ask an Owner to turn it on. Applying the unified configuration can turn off other settings too. See [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
+
 ### Turn off web search in Cowork
 
 Web search in Cowork follows your organization's web search setting. Applying the HIPAA configuration doesn't change it. If web search is on and your organization's own policy forbids it, turn it off at one of these levels:
@@ -229,23 +235,31 @@ After a member restarts Claude Desktop, Claude can't search the web in Cowork ta
 
 Run this check on one managed computer after the Primary Owner applies the HIPAA configuration.
 
-**1. Ask an Owner to turn Cowork back on**
+**1. Ask an Owner to check that Cowork is on**
 
-Applying the HIPAA configuration turns Cowork off for your organization. Ask an Owner to go to [**Organization settings > Cowork**](https://claude.ai/admin-settings/cowork) and turn on the **Enable for your organization** toggle.
+Applying the HIPAA configuration can turn Cowork off for your organization. Ask an Owner to go to [**Organization settings > Cowork**](https://claude.ai/admin-settings/cowork) and make sure the **Enable for your organization** toggle is on.
 
 **2. Restart Claude Desktop**
 
 Quit Claude Desktop and open it again.
 
-**3. Check the title bar**
+**3. Check the account menu**
 
-Confirm that the title bar shows a **HIPAA configured** label. On a Mac, open the sidebar to see it.
+Confirm that the account menu shows a **HIPAA configured** label. For members without unified Claude, the title bar shows it too. On a Mac, open the sidebar to see the title bar's label.
 
 **4. Check your monitoring events**
 
 If your organization uses [Cowork monitoring](https://claude.com/docs/cowork/monitoring.md), run a Cowork task. Confirm that the events your collector receives contain no prompt text, model responses, or tool inputs.
 
-The [HIPAA feature availability table](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers) lists which Cowork features are off with the HIPAA configuration applied, and which ones an Owner can turn back on.
+The label is the same under either configuration, so it doesn't confirm that the unified one is applied. To confirm it, ask an Owner to go to [**Organization settings > Data and privacy**](https://claude.ai/admin-settings/data-privacy-controls) and look for a **Unified HIPAA configuration** row with a check mark. An organization can have the unified configuration even when that row doesn't show. If the row is missing, ask your Anthropic account team, or [Anthropic Support](https://support.claude.com) if you don't have one.
+
+The [HIPAA feature availability table](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers) lists which Cowork features are off with the earlier (local mode) configuration applied, and which ones an Owner can turn back on. For the unified configuration, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
+
+After unified Claude is on for a member, tasks they start in a conversation run in the cloud. If Cowork is also on for them, a new scheduled task, or a new task in an existing local project, can still run on their computer. To keep some members on Cowork (local mode), set their role to **Custom** and make sure every [custom role](https://support.claude.com/en/articles/13930452) they have includes Cowork and leaves out **Chat and Cowork unified**. A role on **All capabilities** or **All generally available** includes it. When an Owner turns on the **Chat and Cowork unified** toggle, the list of roles that opens selects the custom roles that can have it, so clear these members' roles before confirming.
+
+> [!WARNING]
+>
+> Turning on unified Claude doesn't pause the cleanup on members' computers. Claude Desktop still permanently deletes Cowork (local mode) tasks that stay inactive for longer than [`cleanupPeriodDays`](#when-claude-desktop-deletes-cowork-tasks), which is 30 days by default. Before an Owner turns on unified Claude, ask members to copy any work they need out of their [task folders](#where-cowork-stores-data) to a location your records policy allows.
 
 ## Manage Cowork data on each computer
 
@@ -278,7 +292,7 @@ You can set `cleanupPeriodDays` in Claude Code's [managed settings](https://code
 
 If your organization also uses [server-managed settings](https://code.claude.com/docs/en/server-managed-settings), have an Owner set `cleanupPeriodDays` there too. Claude Desktop reads server-managed settings for this check, and [uses one managed source at a time](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources).
 
-With the HIPAA configuration applied, Claude Desktop deletes Cowork tasks that have been inactive for longer than `cleanupPeriodDays`, including starred and archived ones. Running or opening a task counts as activity. Task folders for background sessions that Dispatch created before your organization applied the HIPAA configuration stay until you delete them.
+With the HIPAA configuration applied, Claude Desktop deletes Cowork tasks that have been inactive for longer than `cleanupPeriodDays`, including starred and archived ones. Running or opening a task counts as activity. Task folders for background sessions that Dispatch created stay until you delete them.
 
 Claude Desktop checks for tasks to delete after it starts, and every six hours while it stays open. The check needs all of these conditions:
 
@@ -287,6 +301,10 @@ Claude Desktop checks for tasks to delete after it starts, and every six hours w
 * **The member is switched to your organization**: while a member stays switched to another organization, your organization's tasks stay on the computer
 * **The computer is online**: an offline computer keeps its data
 * **Claude Desktop can read `cleanupPeriodDays`**: if `managed-settings.json` can't be parsed, Claude Desktop skips the check and deletes nothing. The same happens when no managed value is set and the member's settings file can't be parsed or sets an invalid value
+
+> [!WARNING]
+>
+> With the HIPAA configuration applied, ask members to copy any work they need out of their [task folders](#where-cowork-stores-data) before you give them access to Claude Code. That includes moving them from a **Chat** seat to a **Chat + Claude Code** seat. Afterwards, their computers can permanently delete Cowork (local mode) tasks that have been inactive for longer than `cleanupPeriodDays`, which is 30 days by default.
 
 ### Offboard a member
 
@@ -316,10 +334,10 @@ Claude Desktop can't read the `forceLoginOrgUUID` value in the Claude Desktop po
 
 ### The HIPAA configured label is missing
 
-Restart Claude Desktop, then open the account menu, which shows the same **HIPAA configured** label. If the label is missing from both places, check these causes in order:
+Restart Claude Desktop, then open the account menu. Members who have unified Claude see the label only there. If the account menu doesn't show it, check these causes in order:
 
 1. **The wrong organization**: confirm in the account menu that the member is signed in with their work account. If the menu lists more than one organization, confirm that your Claude Enterprise organization is selected
-2. **The HIPAA configuration isn't applied yet**: ask the Primary Owner to check [**Organization settings > Data and privacy**](https://claude.ai/admin-settings/data-privacy-controls). To find out what that page shows after the configuration is applied, see [Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731)
+2. **The HIPAA configuration isn't applied yet**: ask the Primary Owner to check [**Organization settings > Data and privacy**](https://claude.ai/admin-settings/data-privacy-controls). To find out what that page shows after the configuration is applied, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731)
 
 ### Restrictions remain after a member switches organizations
 
@@ -327,6 +345,6 @@ Restart Claude Desktop. After Claude Desktop has run under the HIPAA configurati
 
 ## Related resources
 
-* [Set up Claude Code (local mode) for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup)
+* [Set up Claude Code for a HIPAA-ready organization](https://code.claude.com/docs/en/hipaa-setup)
 * [Cowork monitoring](https://claude.com/docs/cowork/monitoring.md)
 * [Claude Code managed settings](https://code.claude.com/docs/en/managed-settings)

@@ -37,6 +37,15 @@ To move seats between organizations on the same billing account, lower one and r
 
 If an account shows **Managed by** and an organization's name in place of the number fields, that organization's [Primary Owners](https://claude.com/docs/government/org-admin/users.md#understanding-roles) manage the account's seats.
 
+## Limit a seat tier to some organizations
+
+An organization can place people on a tier from the pool only while it holds seats on that tier. If you can [change the account's seat allocations](#change-seat-allocations), do this for each organization that shouldn't use a tier:
+
+1. If the organization uses the tier, give it enough seats on another one. Then ask its owners to move their [group mappings](https://claude.com/docs/government/org-admin/provisioning.md#group-to-seat-tier), the [**New members start here**](https://claude.com/docs/government/org-admin/seats.md#how-seats-are-assigned-automatically) mark, and [anyone still on the tier](https://claude.com/docs/government/org-admin/users.md#assigning-a-seat-tier) to that one.
+2. On the **Seats** page in the tenant admin portal, set the tier to 0 under the organization's name and click its **Save**.
+
+The organization's owners can still see the tier among the [tiers that the organization has no seats on](https://claude.com/docs/government/org-admin/seat-tiers.md#the-tier-list).
+
 ## How seats affect new users
 
 A new person placed in an organization (by a routing rule on the [Identity and access](https://claude.com/docs/government/tenant-admin/identity-and-access.md) page) can be given a seat automatically: see [How seats are assigned automatically](https://claude.com/docs/government/org-admin/seats.md#how-seats-are-assigned-automatically).

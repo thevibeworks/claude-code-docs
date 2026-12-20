@@ -10,15 +10,15 @@ This guide helps you configure Claude to use Google Workspace as your identity p
 
 - Google Workspace Super Admin access
 
-- Your domain verified in Claude's Identity and access settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
+- Your domain verified in your organization's settings—see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
 
 ## Where to find your configuration values
 
-The ACS URL, Entity ID, and SCIM credentials referenced below are provided in the WorkOS setup flow within your Identity and access settings—not by contacting Support.
+The ACS URL, Entity ID, and SCIM credentials referenced below are provided in the WorkOS setup flow within your organization's settings—not by contacting Support.
 
 - **Team and Enterprise plans:** go to **[claude.ai/admin-settings/identity](https://claude.ai/admin-settings/identity)**
 
-- **Console organizations:** go to **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+- **Console organizations:** go to **[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**
 
 Start the SSO setup flow there and keep it open alongside the Google Admin console as you work through the steps below.
 
@@ -75,6 +75,30 @@ Start the SSO setup flow there and keep it open alongside the Google Admin conso
 1. If you enabled SCIM, check that provisioned people appear in your organization's member list.
 
 2. Have a test user log in via SSO and confirm they land in your organization's workspace.
+
+---
+
+## Change your email domain
+
+When someone signs in with SSO, Google sends the email address from your Claude SAML app's email attribute, and that address determines which Claude account they land in. You can't change the email address on an existing Claude account, so if Google starts sending new addresses, users land in new, empty accounts.
+
+To keep users on their existing accounts, set up Google to keep sending Claude their current addresses.
+
+**Important:** This doesn't work with Google directory sync (SCIM), which always sends the primary email. If you use directory sync, keep the old domain as the primary email for Claude users and add the new domain as an alias.
+
+1. Verify your new domain in Claude, and keep your old domain verified.
+
+2. In Google Workspace, create a custom user attribute and fill it in for everyone assigned to the Claude app. Enter the email address on their Claude account, or their own address if they don't have an account yet. Anyone left blank may not be able to sign in.
+
+3. In your Claude SAML app, change both of these from **Primary email** to your custom attribute: the source of the email attribute (under **Attribute mapping**) and **Name ID** (under **Service provider details**). Both values need to stay the same for each user when their primary email changes.
+
+4. Change the primary email for two or three test users. Have them sign in with SSO and confirm their chats are there.
+
+5. Turn on **Require SSO** for both domains. Without it, users who sign in another way with their new address land in a new, empty account.
+
+6. Change the primary email for everyone else, and keep their old addresses as aliases. Claude still sends account emails, such as data export codes, to the old address.
+
+Keep both settings in place, and fill in the attribute for each new user you assign to the app. For help with custom attributes, contact Google Workspace support.
 
 ---
 

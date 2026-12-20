@@ -293,7 +293,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
     )
 
     type GetWeatherInput struct {
-    	Location string `json:"location" jsonschema:"required,description=The city and state, e.g. San Francisco, CA"`
+    	Location string `json:"location" jsonschema:"required" jsonschema_description:"The city and state, for example, San Francisco, CA"`
     	Unit     string `json:"unit,omitempty" jsonschema:"enum=celsius,enum=fahrenheit,description=Temperature unit"`
     }
 
@@ -607,6 +607,10 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
 
     The `Anthropic::BaseTool` class uses the `doc` method for the tool description and `input_schema` to define the expected parameters. The SDK automatically converts this to the appropriate JSON schema format.
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
+  </Tab>
 </Tabs>
 
 The tool runner doesn’t support [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), a Messages API feature that lets Claude keep working while a slow tool runs. The feature is unrelated to async functions in your code, such as a tool function that you define as async. With the tool runner, Claude waits for each tool’s result. The runner answers a call to the feature’s [wait tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#declare-the-wait-tool) with its error for an unknown tool, such as `Error: Tool 'wait' not found`. A tool function also can’t return a result that says that the tool is still running. To use async tools, write the loop yourself as in [Build an async tool loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop).
@@ -804,6 +808,10 @@ If you don’t need intermediate messages, you can get the final message directl
     all_messages.each { |msg| puts msg.content }
     ```
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
+  </Tab>
 </Tabs>
 
 ## Advanced usage
@@ -865,6 +873,9 @@ When you take over for an iteration, the runner does not append the assistant me
     )
 
     for message in runner:
+        if message.stop_reason != "tool_use":
+            continue
+
         tool_response = runner.generate_tool_call_response()
         if tool_response is not None:
             # append_messages() flags state as modified, so the runner skips its
@@ -927,7 +938,7 @@ When you take over for an iteration, the runner does not append the assistant me
   </Tab>
 
   <Tab title="C#">
-    Calling `SetParams()` or `PushMessages()` flags state as modified, which causes the runner to skip its auto-append for that turn. The C# runner still runs the matched tools for that turn and discards their auto-built results, so a tool you also run yourself inside the loop body runs twice unless you account for it. When you take over, push the assistant message and a tool result yourself. Otherwise the conversation won’t make forward progress. The C# runner always exits when a response has no tool calls, so condition any state mutation on the presence of a `tool_use` block.
+    Calling `SetParams()` or `PushMessages()` flags state as modified, which causes the runner to skip its auto-append for that turn. The runner doesn’t run that turn’s tool calls. When you take over, push the assistant message and a tool result yourself. Otherwise, the conversation won’t make forward progress. The C# runner exits after any stop reason other than `tool_use`, `pause_turn`, or `compaction`, even if you changed its state. Change state only when the stop reason is `tool_use`.
 
     ```csharp
     var runner = client.Beta.Messages.ToolRunner(
@@ -947,9 +958,9 @@ When you take over for an iteration, the runner does not append the assistant me
             .Content.Select(block => block.TryPickToolUse(out var toolUse) ? toolUse : null)
             .FirstOrDefault(toolUse => toolUse is not null);
 
-        if (toolUseBlock is null)
+        if (message.StopReason != "tool_use" || toolUseBlock is null)
         {
-            // No tool call: leave state untouched so the loop exits normally.
+            // No tool call to run: leave state untouched so the loop exits normally.
             continue;
         }
 
@@ -1126,7 +1137,25 @@ When you take over for an iteration, the runner does not append the assistant me
     runner.run_until_finished
     ```
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
+  </Tab>
 </Tabs>
+
+### Changing the request mid-loop
+
+During the loop, you can change the output token limit. Depending on your SDK, you can also [append messages or retry a turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#taking-over-message-history) and [edit a tool result](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#modifying-tool-results) before it’s first sent. To shorten the history, [compact the conversation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#automatic-context-management).
+
+On models that support [mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages), you can also do the following:
+
+* **Change instructions:** [Take over the message history](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#taking-over-message-history) and [append a system message](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#new-instructions) after the turn’s tool results.
+* **Add or remove tools:** Call the runner’s `add_tools()` (typescript, php: `addTools()`; java: `addTool()`; csharp, go: `AddTools()`) or `remove_tools()` (typescript, php: `removeTools()`; java: `removeTool()`; csharp, go: `RemoveTools()`) helper. Both need a runner created with the `inline-tools-2026-09-15` beta, on a [platform that accepts it](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes).
+
+Avoid editing what the runner already sent. An edit can fail for two reasons:
+
+* **Message threads:** The runner uses a [message thread](https://platform.claude.com/docs/en/build-with-claude/message-threads) by default where threads are available. On a thread, you can’t edit the system prompt, the tools, or the [fixed parameters](https://platform.claude.com/docs/en/build-with-claude/message-threads#what-to-send). To lift this limit, [create the runner without a thread](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-more).
+* **Preserved thinking:** On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), editing the system prompt, the tools, or an earlier message invalidates the thinking blocks after it. The next request can get a 400 error, even if you didn’t ask for thinking.
 
 ### Compacting long conversations
 
@@ -1170,7 +1199,9 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response is a dict: {"role": "user", "content": [...]}
@@ -1188,11 +1219,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     ```
 
     <Note>
-      Call 
-
-      `runner.generate_tool_call_response()`
-
-       in the loop to get the tool results and check them for errors before the runner sends them to Claude.
+      Call `runner.generate_tool_call_response()` in the loop to get the tool results and check them for errors before the runner sends them to Claude.
     </Note>
   </Tab>
 
@@ -1208,7 +1235,8 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
         // Check if any tool result has an error
@@ -1229,11 +1257,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     ```
 
     <Note>
-      Call 
-
-      `runner.generateToolResponse()`
-
-       in the loop to get the tool results and check them for errors before the runner sends them to Claude.
+      Call `runner.generateToolResponse()` in the loop to get the tool results and check them for errors before the runner sends them to Claude.
     </Note>
   </Tab>
 
@@ -1340,16 +1364,12 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     ```
 
     <Note>
-      The Ruby tool runner has no hook that returns the tool results. Once 
-
-      `runner.next_message`
-
-       returns, they are the last entry in 
-
-      `runner.params[:messages]`
-
-      , so check them there before the next request sends them to Claude.
+      The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so check them there before the next request sends them to Claude.
     </Note>
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
   </Tab>
 </Tabs>
 
@@ -1375,7 +1395,9 @@ You can modify tool results before they’re sent back to Claude. This is useful
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response is a dict: {"role": "user", "content": [...]}
@@ -1392,15 +1414,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     ```
 
     <Note>
-      Call 
-
-      `runner.generate_tool_call_response()`
-
-       to get the tool result, modify it, and pass it to 
-
-      `runner.append_messages()`
-
-       so the runner does not append the original.
+      Call `runner.generate_tool_call_response()` to get the tool result, modify it, and pass it to `runner.append_messages()` so the runner does not append the original.
     </Note>
   </Tab>
 
@@ -1418,7 +1432,8 @@ You can modify tool results before they’re sent back to Claude. This is useful
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
         // Modify the tool result to add cache control
@@ -1437,11 +1452,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     ```
 
     <Note>
-      Call 
-
-      `runner.generateToolResponse()`
-
-       to get the tool result, then modify it in place. The runner appends the modified result for you.
+      Call `runner.generateToolResponse()` to get the tool result, then modify it in place. The runner appends the modified result for you.
     </Note>
   </Tab>
 
@@ -1613,16 +1624,12 @@ You can modify tool results before they’re sent back to Claude. This is useful
     ```
 
     <Note>
-      The Ruby tool runner has no hook that returns the tool results. Once 
-
-      `runner.next_message`
-
-       returns, they are the last entry in 
-
-      `runner.params[:messages]`
-
-      , so modify them there before the next request sends them to Claude.
+      The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so modify them there before the next request sends them to Claude.
     </Note>
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
   </Tab>
 </Tabs>
 
@@ -1817,13 +1824,17 @@ Enable streaming to process each turn’s response incrementally. Each iteration
     end
     ```
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
+  </Tab>
 </Tabs>
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Strict tool use" icon="check" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">
-    Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+    Enforce JSON Schema compliance on Claude’s tool inputs.
   </Card>
 
   <Card title="Handle tool calls" icon="arrows-left-right" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">
@@ -1845,19 +1856,17 @@ Tool runner is in beta on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: The Python, TypeScript and Go SDKs have a session tool runner that runs your tools for a session’s custom tool calls. The session itself runs the agent loop.
 
-* Availability: Available
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-* Usage: The Python, TypeScript and Go SDKs have a session tool runner that runs your tools for a session’s custom tool calls. The session itself runs the agent loop.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | All models |

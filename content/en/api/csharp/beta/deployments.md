@@ -503,49 +503,11 @@ Create Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -1110,12 +1072,7 @@ DeploymentCreateParams parameters = new()
     InitialEvents =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock(
-                    "Compile yesterday's orders into report.md."
-                ),
-            ]
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
         ),
     ],
     Name = "Daily order report",
@@ -1338,49 +1295,11 @@ List Deployments
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -2128,49 +2047,11 @@ Get Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -2722,10 +2603,7 @@ Get Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRetrieveParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
 
@@ -3292,49 +3170,11 @@ Update Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -3886,10 +3726,7 @@ Update Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentUpdateParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
 
@@ -4078,49 +3915,11 @@ Archive Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -4672,10 +4471,7 @@ Archive Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentArchiveParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentArchiveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Archive(parameters);
 
@@ -4864,49 +4660,11 @@ Run Deployment Now
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -5144,10 +4902,7 @@ Run Deployment Now
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRunParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
 
@@ -5303,49 +5058,11 @@ Pause Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -5897,10 +5614,7 @@ Pause Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentPauseParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
 
@@ -6089,49 +5803,11 @@ Unpause Deployment
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -6683,10 +6359,7 @@ Unpause Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentUnpauseParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentUnpauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Unpause(parameters);
 

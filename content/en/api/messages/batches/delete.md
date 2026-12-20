@@ -45,7 +45,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     default: message_batch_deleted
 
+  - `message_batch_id: string`
+
+    ID of the Message Batch.
+
   - `id: string`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -77,6 +83,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID \
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```

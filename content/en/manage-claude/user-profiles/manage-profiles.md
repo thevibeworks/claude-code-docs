@@ -15,7 +15,7 @@ You need two things:
 
 ## Check whether Anthropic has restricted or banned a user profile
 
-Anthropic can restrict or ban one of your user profiles. An enforcement action (“action”) is a restriction or a ban on a user profile. While an action is open, Anthropic refuses some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
+Anthropic can restrict or ban one of your user profiles. An enforcement action (“action”) is a restriction or a ban on a user profile. While an action is open, Anthropic can refuse some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
 
 * **A restriction** limits how Anthropic serves the end customer until it ends, and some of their requests might still succeed.
 * **A ban** means that Anthropic has stopped serving the end customer where the ban applies and doesn’t plan to serve them there again. It has no end date, and they can’t clear it.
@@ -72,7 +72,7 @@ The following example shows these two fields on a retrieved user profile and lea
 * `opened_at`: When Anthropic opened the action.
 * `expires_at`: When the action ends by itself. It’s `null` when the action has no end date.
 
-Anthropic can add values to these fields, so make sure your code can handle [a value it doesn’t recognize](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-a-field-has-a-value-that-you-dont-recognize). An action drops off the `enforcement_actions` list once it ends, so if you need a history, store the actions you read.
+Anthropic can add values to these fields, so make sure your code can handle a [value it doesn’t recognize](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-a-field-has-a-value-that-you-dont-recognize). An action drops off the `enforcement_actions` list once it ends, so if you need a history, store the actions you read.
 
 Even when `enforcement_status` is `unrestricted`, Anthropic can refuse a request that carries the user profile’s ID for a reason that the enforcement fields don’t show. If you ask Anthropic about a refused request, include its [request ID](https://platform.claude.com/docs/en/api/errors#request-id) and the user profile’s ID.
 
@@ -90,7 +90,7 @@ The following example marks the account as suspended and deletes a `trial_cohort
 
 <CodeGroup>
   <CodeGroupItem>
-    This sample and others like it on this page send an access token from `ANTHROPIC_AUTH_TOKEN`, such as a [workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) token. Set that variable only in the shell where you run them. The SDK and the CLI also read it, and it takes precedence over federation environment variables and federation profiles.
+    This sample and others like it on this page send an access token from `ANTHROPIC_AUTH_TOKEN`, such as a [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) token. Set that variable only in the shell where you run them. The SDK and the CLI also read it, and it takes precedence over federation environment variables and federation profiles.
 
     ```bash cURL
     curl "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
@@ -216,20 +216,33 @@ The following example marks the account as suspended and deletes a `trial_cohort
 
   puts profile
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let details = UserProfileExternalUserDetailsParams::new()
+      .account_status(UserProfileExternalUserAccountStatus::Suspended);
+  let params = UserProfileUpdateParams::new(&profile_id)
+      .external_user_details(details)
+      .metadata([("trial_cohort", "")]);
+  let profile = client.user_profiles().update(params).await?;
+
+  println!("{profile:#?}");
+  ```
 </CodeGroup>
 
 `enforcement_status` is separate from `external_user_details.account_status`, which records your own decision about the account. Anthropic sets `enforcement_status` and `enforcement_actions`, so if a create or update request includes either of these fields, the API returns a `400`.
 
 ## Delete a user profile
 
-[`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/en/api/user_profiles/delete) deletes a user profile and the details you supplied for it, including `name`, `external_user_details`, and `metadata`. It doesn’t remove the trust and safety records that Anthropic keeps about that user profile ID. You can delete user profiles on the Claude API and Claude Platform on AWS.
+[`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/en/api/user_profiles/delete) deletes a user profile and the details you supplied for it, including `name`, `external_user_details`, and `metadata`. It doesn’t remove the trust and safety records that Anthropic keeps about that user profile ID.
 
 A delete doesn’t remove your workspaces or the data stored in them, such as files and message batch results.
 
 Delete a user profile when an end customer closes their account or asks you to erase their data:
 
 * **The end customer leaves:** Stop sending the user profile’s ID on their requests, and then delete the user profile.
-* **The end customer stays with you after an erasure request:** Create a new user profile, switch their requests to its ID, and then delete the old user profile.
+* **The end customer stays with you after an erasure request:** If you offer them zero data retention (ZDR), first see [If you replace a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#replace-a-user-profile). Create a new user profile, switch their requests to its ID, and then delete the old user profile.
 
 If the user profile is attached to a workspace, the API refuses the delete with a `400` until you archive that workspace. Archiving a workspace can’t be undone. It stops all requests through that workspace, and you can no longer reach its files or batch results. Before you switch IDs or delete, see [If the user profile is attached to a workspace](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#if-the-user-profile-is-attached-to-a-workspace).
 
@@ -314,6 +327,14 @@ The following example deletes a user profile:
 
   puts deleted.id
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let deleted = client.user_profiles().delete(profile_id).await?;
+
+  println!("{}", deleted.id);
+  ```
 </CodeGroup>
 
 The response repeats the ID with `"type": "user_profile_deleted"`. If a delete returns a server error, retry it. If the retry returns a `404`, the first delete went through.
@@ -354,7 +375,7 @@ Don’t rely on `updated_at` to spot a change, because changes to `enforcement_s
 
 If a response has neither `enforcement_status` nor `enforcement_actions`, check the request’s `anthropic-beta` header. The `user-profiles-2026-09-04` beta and any earlier user profiles beta leave both fields out and make the `enforcement_status[]` list filter return a `400`. Remove that beta, but keep any other betas.
 
-With the SDK or the CLI, call `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`) instead of `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`). Some releases of the beta namespace add a user profiles beta to the header on their own.
+With the SDK or the CLI, call `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`; rust: `client.user_profiles()`) instead of `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`; rust: `client.beta().user_profiles()`). Some releases of the beta namespace add a user profiles beta to the header on their own.
 
 ### If you use Claude Platform on AWS
 

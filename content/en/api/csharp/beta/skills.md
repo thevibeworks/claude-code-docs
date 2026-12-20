@@ -137,49 +137,11 @@ Create Skill
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -275,6 +237,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `AnthropicStorageQuotaExceededException` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `AnthropicCmekContextUnavailableException` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -286,13 +252,7 @@ using System;
 using System.Text;
 using Anthropic.Models.Beta.Skills;
 
-SkillCreateParams parameters = new()
-{
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
-};
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
 
 var betaSkill = await client.Beta.Skills.Create(parameters);
 
@@ -458,49 +418,11 @@ List Skills
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -750,49 +672,11 @@ Get Skill
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -1035,49 +919,11 @@ Delete Skill
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -1095,7 +941,13 @@ Delete Skill
 
     For Skills, this is always `"skill_deleted"`.
 
+  - `required string SkillID`
+
+    ID of the deleted Skill.
+
   - `required string ID`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -1131,6 +983,7 @@ Console.WriteLine(betaDeletedSkill);
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```
@@ -1147,7 +1000,13 @@ Console.WriteLine(betaDeletedSkill);
 
     For Skills, this is always `"skill_deleted"`.
 
+  - `required string SkillID`
+
+    ID of the deleted Skill.
+
   - `required string ID`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -1378,49 +1237,11 @@ Create Skill Version
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -1488,6 +1309,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `AnthropicStorageQuotaExceededException` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `AnthropicCmekContextUnavailableException` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -1502,10 +1327,7 @@ using Anthropic.Models.Beta.Skills.Versions;
 VersionCreateParams parameters = new()
 {
     SkillID = "skill_id",
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
+    Files = [Encoding.UTF8.GetBytes("Example data")],
 };
 
 var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
@@ -1664,49 +1486,11 @@ List Skill Versions
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -1931,49 +1715,11 @@ Download a skill version's content as a zip archive.
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -1987,11 +1733,7 @@ Download a skill version's content as a zip archive.
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDownloadParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var response = await client.Beta.Skills.Versions.Download(parameters);
 
@@ -2130,49 +1872,11 @@ Get Skill Version
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -2238,11 +1942,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionRetrieveParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionRetrieveParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaSkillVersion = await client.Beta.Skills.Versions.Retrieve(parameters);
 
@@ -2394,49 +2094,11 @@ Delete Skill Version
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -2454,7 +2116,13 @@ Delete Skill Version
 
     For Skill Versions, this is always `"skill_version_deleted"`.
 
+  - `required string SkillVersionID`
+
+    ID of the deleted Skill Version.
+
   - `required string ID`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.
@@ -2477,11 +2145,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDeleteParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDeleteParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaDeletedSkillVersion = await client.Beta.Skills.Versions.Delete(parameters);
 
@@ -2493,6 +2157,7 @@ Console.WriteLine(betaDeletedSkillVersion);
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```

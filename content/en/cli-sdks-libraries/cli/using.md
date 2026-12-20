@@ -44,7 +44,9 @@ ant beta:sessions:events list --session-id session_01...
 
 ## Output formats
 
-`auto` pretty-prints JSON and is the default for commands that create or modify resources. List and retrieve commands default to the [interactive explorer](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#interactive-explorer) when writing to a terminal, and to pretty-printed JSON when piped. Override either default with `--format`:
+`auto` and `json` print indented JSON. `pretty` draws a box around the response for people to read, and its output isn’t JSON.
+
+Commands that create or modify resources default to `auto`. List and retrieve commands default to the [interactive explorer](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#interactive-explorer) when writing to a terminal, and to indented JSON when piped. Override either default with `--format`:
 
 ```bash
 ant models retrieve --model-id claude-opus-5-5 --format yaml
@@ -102,7 +104,7 @@ AGENT_ID=$(ant beta:agents create \
 
 ## Passing request bodies
 
-The right input mechanism depends on the shape of the data: use **flags** for scalar fields and short structured values, pipe a **stdin** document for nested or multiline bodies, and use **`@file` references** to pull file contents into any string or binary field.
+The right input mechanism depends on the shape of the data. Use **flags** for scalar fields and short structured values. Pass a **stdin** document for nested or multiline bodies. Use **`@file` references** to pull file contents into string or binary fields.
 
 ### Flags
 
@@ -127,14 +129,7 @@ ant beta:agents create \
 
 ### Stdin
 
-Pipe a JSON or YAML document to stdin to supply the full request body. The CLI sends every field of the document, including nested fields that no flag matches. It merges the document’s fields with your flags, and flags take precedence. In this example, `version` is the optimistic-locking token that an earlier `retrieve` returned:
-
-```bash
-echo '{"description": "Updated test agent.", "version": 1}' | \
-  ant beta:agents update --agent-id agent_011CYm1BLqPXpQRk5khsSXrs
-```
-
-Heredocs work the same way and are convenient for multiline YAML. Quote the delimiter (as in `<<'YAML'`) to disable variable expansion inside the body.
+To supply the full request body, pass a JSON or YAML document on stdin. The CLI sends every field of the document, including nested fields that no flag matches. It merges the document’s fields with your flags, and flags take precedence. A heredoc is convenient for multiline YAML. Quote the delimiter (as in `<<'YAML'`) to disable variable expansion inside the body.
 
 ```bash
 ant beta:agents create <<'YAML'
@@ -146,6 +141,8 @@ tools:
   - type: agent_toolset_20260401
 YAML
 ```
+
+If another command produces the document, save it to a file, then redirect the file, as in `< body.json`. Don’t pipe it. If the document arrives too late, the CLI can send the request without it and give no warning.
 
 The CLI expands [file references](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#file-references), such as `@./notes.txt`, in a stdin document: it reads the files that the document names and sends their contents in the request.
 
@@ -182,7 +179,12 @@ ant messages create \
   ]}'
 ```
 
-The CLI detects the file type and encodes binary files as base64 automatically. To force a specific encoding use `@file://` for plain text or `@data://` for base64. Escape a literal leading `@` with a backslash (`\@username`).
+The CLI detects the file type and encodes binary files as base64 automatically. To force a specific encoding, use `@file://` for plain text or `@data://` for base64.
+
+In a stdin document or a structured flag value, such as the value of `--message`, escape a leading `@` to send it as text. The escape depends on the quotes in the YAML or JSON itself, not on the shell’s quotes:
+
+* **YAML or JSON with double quotes:** `"\\@username"`
+* **YAML with single quotes or no quotes:** `\@username`
 
 ## Custom headers
 

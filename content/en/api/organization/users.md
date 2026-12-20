@@ -389,7 +389,13 @@ Remove a member from the organization.
 
   default: user_deleted
 
+- `user_id: string`
+
+  ID of the User.
+
 - `id: string`
+
+  **Deprecated**: Use `user_id` instead; `id` always has the same value.
 
   ID of the User.
 
@@ -429,7 +435,8 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 ```json
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "type": "user_deleted"
+  "type": "user_deleted",
+  "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
 }
 ```
 
@@ -505,7 +512,13 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 
     default: user_deleted
 
+  - `user_id: string`
+
+    ID of the User.
+
   - `id: string`
+
+    **Deprecated**: Use `user_id` instead; `id` always has the same value.
 
     ID of the User.
 

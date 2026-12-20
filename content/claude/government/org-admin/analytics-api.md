@@ -25,7 +25,7 @@ The API is off by default. To start using it:
 1. Go to **Settings > Config** in the [organization admin portal](https://claude.com/docs/government/org-admin/overview.md#who-can-access-it), expand **Analytics API** under **Admin Console**, turn on its switch, and click **Save changes**.
 2. [Create an admin API key](https://claude.com/docs/government/org-admin/admin-api-keys.md#create-a-key) with **Usage and cost reports** selected.
 
-A key reads only its own organization, so to cover several organizations, create a key in each. Keys from the tenant admin portal don't read usage.
+A key from the organization admin portal reads only its own organization, so to cover several organizations, create a key in each. A tenant administrator can also create a [tenant usage key](https://claude.com/docs/government/tenant-admin/usage-keys.md) that reads usage across organizations, by whole UTC days and without members.
 
 If **Analytics API** is marked [**Locked by your tenant**](https://claude.com/docs/government/config/overview.md#locks), only a tenant administrator can change it.
 
@@ -160,15 +160,16 @@ The usage and cost responses have these fields.
 
 > [!NOTE]
 >
-> **Anthropic-managed tiers.** If your agency buys seats, usage on those tiers is covered by the seat price, so it adds `0` to `amount`. The API's token and request figures still include it, and the [Analytics](https://claude.com/docs/government/org-admin/analytics.md) page shows these tiers separately.
+> **Anthropic-managed tiers.** If your agency buys seats, usage on those tiers is covered by the seat price, so it adds `0` to `amount`. The API's token and request figures still include it.
 
 ### When totals differ from the Analytics page
 
-A total can differ from the one on the [Analytics](https://claude.com/docs/government/org-admin/analytics.md) page for these reasons:
+For the same UTC days, the API's totals match those on the [Analytics](https://claude.com/docs/government/org-admin/analytics.md) page's [**Breakdown**](https://claude.com/docs/government/org-admin/analytics.md#breakdown-by-member-product-or-model) tab. The page's other totals can differ for these reasons:
 
-* **Anthropic-managed tiers**: see [What the estimated cost covers](#what-the-estimated-cost-covers).
-* **Cached input**: `total_tokens` includes input written to or read from the prompt cache, and the page's token figures don't. The page's input tokens are `uncached_input_tokens`.
-* **Time**: the page shows times in your browser's time zone and includes the latest usage.
+* **Seat tiers**: the API counts [Anthropic-managed and self-managed tiers](https://claude.com/docs/government/org-admin/seat-tiers.md#anthropic-managed-versus-self-managed-tiers) together, and the other totals show one kind at a time.
+* **Cached input**: `total_tokens` includes input written to or read from the prompt cache. Outside the **Breakdown** tab, the page's input tokens leave it out, as `uncached_input_tokens` does.
+* **Time**: the other totals follow your browser's time zone and include the latest usage.
+* **Shared billing accounts**: the **Credit burndown** chart and its CSV file count the spend of all organizations on the [billing account](https://claude.com/docs/government/overview.md#billing-accounts) together, apart from deactivated ones.
 
 ### How current the figures are
 
@@ -205,8 +206,8 @@ An error response is JSON. Its `error` object has a `message`, and can have a `c
 | 400 | `cursor_param_mismatch` | Start again from the first page, without `page`. |
 | 400 | `query_too_large` | Use a shorter range. |
 | 401 | `x-api-key header is required` | Send the key in the `x-api-key` header. A key sent as `Authorization: Bearer` isn't read, so set the header yourself if your client or SDK sends only that. |
-| 401 | `invalid or revoked admin API key` | Check the key, or [create a new one](https://claude.com/docs/government/org-admin/admin-api-keys.md#create-a-key). |
-| 403 | `missing_scope` for `read:analytics` | Use a key from the organization's **Admin API keys** page that was created with **Usage and cost reports**. |
+| 401 | `invalid or revoked admin API key` | Check the key, or [create a new one](https://claude.com/docs/government/org-admin/admin-api-keys.md#create-a-key). [Deactivating an organization](https://claude.com/docs/government/tenant-admin/organizations.md#deactivating-an-organization) revokes its keys. |
+| 403 | `missing_scope` for `read:analytics` | Use a key from the organization's **Admin API keys** page that was created with **Usage and cost reports**. For a key from the tenant admin portal, see [Tenant usage keys](https://claude.com/docs/government/tenant-admin/usage-keys.md). |
 | 403 or 404 | `missing_scope` for `read:compliance_activities`, or `no such Compliance API endpoint` | The request went to the Compliance API's address, so a new key won't help. Send it to the [Analytics API's address](#send-a-request-to-the-analytics-api). |
 | 403 | `tenant_restriction_violation` | See [Tenant restrictions](https://claude.com/docs/government/tenant-admin/tenant-restrictions.md). |
 | 404 | `no such Analytics API endpoint` | Use a path that ends in `/usage` or `/cost`. |

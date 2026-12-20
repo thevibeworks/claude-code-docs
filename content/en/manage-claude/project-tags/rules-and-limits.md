@@ -75,6 +75,7 @@ The Admin API can’t create tag keys or projects. An organization owner also do
 * Archive or restore a value on a tag key’s list
 * Switch a tag key between **Predefined values only** and **Any value**
 * Make a tag key required on newly created projects
+* Allow a tag key on chats and sessions or require it on new ones
 
 ## Rate limits
 

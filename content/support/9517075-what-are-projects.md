@@ -2,7 +2,7 @@
 
 **Note:** A new version of projects is now available in beta, rolling out in stages. We've started moving existing projects for some Pro, Max, and Ultra users to the new version. See **[The new version of projects (beta)](#h_e9fb2a161e)** below.
 
-Projects allow you to create self-contained workspaces with their own chat histories and knowledge bases. Within each project, you can upload documents, provide context, and have focused chats with Claude.
+Projects allow you to create self-contained workspaces with their own chat histories and knowledge bases. Within each project, you can upload documents, provide context, and have focused chats with Claude. Claude Duet can also work with your projects, and you can choose which ones it sees. It can't message classic projects. Learn more about **[using Claude Duet with your projects](https://support.claude.com/en/articles/17631495#h_b19d961867)**.
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
 

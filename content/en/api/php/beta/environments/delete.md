@@ -33,7 +33,13 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     The type of response
 
+  - `string environmentID`
+
+    Environment identifier
+
   - `string id`
+
+    **Deprecated**: Use `environment_id` instead; `id` always has the same value.
 
     Environment identifier
 
@@ -75,6 +81,7 @@ var_dump($betaEnvironmentDeleteResponse);
 ```json
 {
   "id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
 ```

@@ -444,7 +444,7 @@ Each value is a strict object with these fields. An unknown key fails validation
 | `default` | No | Value used when the user provides nothing: a string, number, boolean, or array of strings |
 | `options` | No | For `string`, the values the field accepts, shown as a picker in `/config`. See [Limit a field to fixed options](#limit-a-field-to-fixed-options). Requires Claude Code v2.1.271 or later |
 | `multiple` | No | For `string`, allows an array of strings |
-| `sensitive` | No | If `true`, masks input and stores the value in secure storage instead of `settings.json` |
+| `sensitive` | No | If `true`, masks input and stores the value in [Claude Code's credential store](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) instead of `settings.json` |
 | `min` / `max` | No | Bounds for `number` |
 
 Each option of each enabled plugin also appears as a row in the `/config` panel, except `sensitive` options and `multiple` lists. The `/config` rows require Claude Code v2.1.269 or later.
@@ -495,7 +495,7 @@ If you declare `options` on any field, users on Claude Code versions before v2.1
 
 ### Where values are stored
 
-Non-sensitive values are saved under [`pluginConfigs`](https://code.claude.com/docs/en/settings-reference#pluginconfigs) in the user's `settings.json`. Sensitive values go to the platform's secure credential store instead. The [settings page](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) lists which settings files `pluginConfigs` is read from.
+Non-sensitive values are saved under [`pluginConfigs`](https://code.claude.com/docs/en/settings-reference#pluginconfigs) in the user's `settings.json`. Sensitive values go to [Claude Code's credential store](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) instead.
 
 ### Reference a saved value
 
@@ -558,7 +558,7 @@ This manifest binds a channel to the plugin's `telegram` MCP server and prompts 
 
 ## Environment variables
 
-Claude Code provides three path variables to plugin components. Reference them as `${NAME}` in the fields listed under [Where each variable resolves](#where-each-variable-resolves), and read them as environment variables in the processes that receive them.
+To refer to a plugin's files, its data, or the project, use these path variables in the [fields that resolve them](#where-each-variable-resolves):
 
 | Variable | Resolves to | Use it for |
 | :- | :- | :- |
@@ -566,9 +566,9 @@ Claude Code provides three path variables to plugin components. Reference them a
 | `${CLAUDE_PLUGIN_DATA}` | `~/.claude/plugins/data/<id>/`, created on first reference and kept across plugin updates. `<id>` is the plugin identifier with every character other than a letter, digit, `_`, or `-` replaced by `-` | Installed dependencies such as `node_modules`, generated code, and caches |
 | `${CLAUDE_PROJECT_DIR}` | The project root | Project-local scripts and config files |
 
-`${CLAUDE_PLUGIN_ROOT}` changes when the plugin updates, so don't write state there. For where the root moves and when the old directory is cleaned up, see the [loading page](https://code.claude.com/docs/en/plugins/loading.md).
+To keep files across updates, write them to the `${CLAUDE_PLUGIN_DATA}` directory, because the `${CLAUDE_PLUGIN_ROOT}` path [changes when the plugin updates](https://code.claude.com/docs/en/plugins/loading.md#find-plugins-on-disk).
 
-By default, Claude Code deletes the `${CLAUDE_PLUGIN_DATA}` directory when you uninstall the plugin from the last place it's installed. For `--keep-data` and the other cases where it stays, see [plugin uninstall](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-uninstall).
+By default, Claude Code deletes the `${CLAUDE_PLUGIN_DATA}` directory when you uninstall the plugin's only remaining installation. For `--keep-data` and the other cases where it's kept, see [plugin uninstall](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-uninstall).
 
 ### Where each variable resolves
 

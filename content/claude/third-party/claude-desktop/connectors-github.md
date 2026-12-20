@@ -14,7 +14,9 @@ agent:
 
 > Give Claude access to your organization's GitHub repositories, issues, and pull requests, either through GitHub's hosted MCP server or a server built into the desktop app.
 
-When Claude Desktop is deployed on third-party inference, Claude can work with your organization's GitHub data (repositories, issues, pull requests, and more) through GitHub's open-source [github-mcp-server](https://github.com/github/github-mcp-server). Two connectors are available: a [remote connector](#remote-connector), where the desktop app connects to GitHub's hosted copy of the server, and a [local connector](#local-connector), a copy of the server built into the desktop app. In both cases the device talks to GitHub; no GitHub data or tokens pass through Anthropic's infrastructure.
+When Claude Desktop is deployed on third-party inference, Claude can work with your organization's GitHub data (repositories, issues, pull requests, and more) through GitHub's open-source [github-mcp-server](https://github.com/github/github-mcp-server). With either the [remote connector](#remote-connector) or the [local connector](#local-connector), the device talks to GitHub; no GitHub data or tokens pass through Anthropic's infrastructure.
+
+What Claude reads becomes part of the conversation, which goes to your inference provider. See [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider).
 
 ## Choose a connector
 
@@ -24,10 +26,9 @@ Both connectors expose the same family of GitHub tools; they differ in where the
 | - | - | - |
 | Where the server runs | GitHub's infrastructure | On the user's device, bundled in the app |
 | Authentication | A personal access token you issue and distribute | OAuth device flow; no tokens to issue or distribute |
-| Credential handling | Token delivered through the entry's `headers` or a headers helper script | User signs in; the token is acquired and stored encrypted on the device |
+| Credential handling | Token delivered through a headers helper script | User signs in; the token is acquired and stored encrypted on the device |
 | GitHub Enterprise Server | Not available; github.com only | Supported; set `host` |
 | Tool surface controls | Per-tool [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) | `toolsets`, `readOnly`, and per-tool [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) |
-| Claude Desktop version | Any version that supports managed MCP servers | Requires a version that includes the bundled server |
 
 ## Remote connector
 
@@ -42,15 +43,15 @@ GitHub hosts a copy of github-mcp-server on its own infrastructure. Claude Deskt
 }
 ```
 
-The `headersHelper` executable prints the request headers as a flat JSON object to stdout, for example `{"Authorization": "Bearer GITHUB_PAT"}`, and follows the execution model described under [short-lived credentials with a headers helper](https://claude.com/docs/third-party/claude-desktop/extensions.md#short-lived-credentials-with-a-headers-helper). Use it to fetch a per-user fine-grained token from your secrets manager. A static `headers` object also works, but it puts the same token on every device, so every session acts as that one identity; prefer the helper, a narrowly scoped fine-grained token, or the [local connector](#local-connector), which needs no tokens at all.
+Have the `headersHelper` executable print `{"Authorization": "Bearer GITHUB_PAT"}` to stdout, with the token in place of `GITHUB_PAT`. For where to install the helper and how to write its path on Windows, see [Short-lived credentials with a headers helper](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers.md#short-lived-credentials-with-a-headers-helper).
+
+Use the helper to fetch a per-user fine-grained token from your secrets manager. If users share one token, every session acts as that one identity. Don't put the token in the entry's `headers` object, which is for values that aren't secret. To avoid issuing tokens, use the [local connector](#local-connector).
 
 Check the endpoint URL, the supported authentication methods, and the token scopes your tools need against [GitHub's github-mcp-server documentation](https://github.com/github/github-mcp-server), which is the source of truth for the hosted server.
 
 ## Local connector
 
 Claude Desktop includes a built-in copy of github-mcp-server and runs it as a local process when a `managedMcpServers` entry sets `server` to `github`. The server calls github.com, your GitHub Enterprise Cloud tenant on `ghe.com`, or your GitHub Enterprise Server instance, from the device. Behind a proxy, the server's calls go through the proxy that the app resolves for the host that serves the GitHub API. See [What is and is not routed](https://claude.com/docs/third-party/claude-desktop/network-proxy.md#what-is-and-is-not-routed).
-
-Users sign in to GitHub from the app through the OAuth device flow, so there are no personal access tokens to issue, distribute, or rotate. You register one OAuth app in your GitHub organization and ship its client ID in the entry; each user then authorizes their own sign-in.
 
 ### Set up the local connector
 
@@ -67,7 +68,7 @@ A GitHub App works in place of an OAuth app: put its client ID in the entry's `c
 
 **2. Add the managed entry**
 
-In the Claude Desktop [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), open **Connectors**, select **Add server**, and choose **GitHub** under the **Built-in** group. Enter the client ID from step 1, select **Test this connection** to verify that the bundled server starts and lists its tools, and select **Save**.
+In the Claude Desktop [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), open **Connectors**, select **Add server**, and choose **GitHub** under **Built-in servers**. Enter the client ID from step 1, select **Test this connection** to verify that the bundled server starts and lists its tools, and select **Save Changes**.
 
 If you manage configuration through JSON or a plist directly, add an entry to [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) with the `server` field set to `github`:
 
@@ -94,7 +95,7 @@ In the in-app configuration window, the GitHub form offers the client ID, GitHub
 
 **3. Allow the required network hosts**
 
-The server and the sign-in flow call GitHub from the device, so in addition to the [base egress hosts](https://claude.com/docs/third-party/claude-desktop/telemetry.md#required-egress-paths), devices need outbound HTTPS access to:
+The server and the sign-in flow call GitHub from the device, so in addition to the [base egress hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md), devices need outbound HTTPS access to:
 
 | Host | Purpose |
 | - | - |
@@ -113,6 +114,16 @@ These fields of the entry limit what Claude can do through the local connector, 
 
 * **`readOnly`** removes every write tool from the server. Claude never sees them.
 * **`toolsets`** selects which github-mcp-server tool groups are registered, so you can expose repositories and pull requests without, for example, the Actions tools.
-* **`toolPolicy`** locks the approval state per tool. Without a policy, each call that Claude makes to a write tool needs approval. A few irreversible GitHub actions (merging a pull request, pushing commits, or triggering a workflow, for example) stay at the `ask` setting or a stricter one, no matter what the policy says.
+* **`toolPolicy`** locks the [approval state per tool](#approvals-for-github-write-tools).
 
 The default `repo` OAuth scope grants read and write access to repositories the user can reach, so pair a broad scope with `readOnly` or a restrictive `toolPolicy` rather than relying on the scope alone to keep sessions read-only. A narrower `scope` list, or a GitHub App with minimal permissions, limits what the token itself can do.
+
+### Approvals for GitHub write tools
+
+To decide when Claude asks before it calls one of the local connector's write tools, set `toolPolicy` in the entry:
+
+* **No policy**: Claude asks the user before each call to a write tool outside Auto mode, and the prompt can offer [an approval for the rest of the task](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#approvals-for-built-in-tools).
+* **An `allow` for `"*"` or a wildcard**: the rule doesn't cover seven irreversible tools: `merge_pull_request`, `push_files`, `create_or_update_file`, `delete_file`, `actions_run_trigger`, `pull_request_review_write`, and `delete_repository`. The user can still approve one of them for the rest of a task, unless you set the tool to `ask`.
+* **An `allow` by exact name**: in Claude Desktop 19.28495.1 or later, an `allow` that names one of the seven exactly takes effect, by [the same rules as for the Microsoft 365 send tools](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#approvals-for-send-tools). Such an `allow` that you set earlier takes effect when a device updates, so to have Claude ask before every call, set the tool to `ask` before devices update.
+
+In Claude Desktop 19.39161.1 or later, a task in Auto mode can call write tools without a prompt, including the irreversible ones. To keep the prompt, follow [Write tools in Auto mode](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#write-tools-in-auto-mode) before devices update.

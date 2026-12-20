@@ -16,7 +16,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 ## Create a project
 
-Find **Projects** in the left navigation panel and click the “+” button (or "New," if you see it) to see the three different ways to create a project:
+Find **Projects** in the left navigation panel. If you have the new look and don't see it, open your library and select the "Projects" tab. Then click the "+" button (or "New," if you see it) to see the three different ways to create a project:
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2183720240/6f6ef438913391703598d86d606c/CleanShot+2026-03-20+at+09_11_43.png)
 
@@ -68,7 +68,7 @@ Each project has its own:
 
 Memory is enabled for Cowork projects. This means Claude can remember context from tasks you've run in a project and apply it to future tasks in the same project. What Claude learns in one project doesn’t carry over to other projects.
 
-A project also shares memory with your chats outside of projects. To keep a project’s memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
+A project also shares memory with your chats outside of projects. To keep a project’s memory separate, turn off "Use account memory" under **Memory** on the project's page.
 
 For more information about how memory works, see **[Use Claude’s chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_4eff35bd6a)**.
 

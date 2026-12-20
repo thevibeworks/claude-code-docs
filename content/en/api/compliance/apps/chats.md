@@ -133,7 +133,7 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `data: array of object`
 
-  List of chat metadata sorted chronologically by the request's `order_by` key (default `created_at`), tie break by id
+  List of chat metadata sorted chronologically by the request's `order_by` key (default `created_at`), tie break by id. A page can hold fewer than `limit` chats, even none, while `has_more` is true.
 
   - `id: string`
 
@@ -171,6 +171,10 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
     Project ID this chat belongs to
 
+  - `tags: map[string]`
+
+    The tags set on the chat itself, as each tag key's text mapped to its value's text. A project's tags aren't included. Empty when the chat has no tags, when `deleted_at` is set, while the chat is in a project, or when its tags aren't served, so empty doesn't always mean that the chat has none.
+
   - `updated_at: string`
 
     Last update timestamp. Updated when the chat receives a new message, is moved into or out of a project, or is deleted in claude.ai. Other edits, such as renaming the chat, are not guaranteed to change it.
@@ -197,15 +201,15 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `first_id: string or null`
 
-  Opaque pagination cursor for the first chat in the current result set. Pass as `before_id` on the next request to page backwards. Backward pagination is only supported for per-user queries (`user_ids[]` set); org-wide queries do not accept `before_id`. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
+  Opaque pagination cursor for the start of the current result set. Pass as `before_id` on the next request to page backwards. Backward pagination is only supported for per-user queries (`user_ids[]` set); org-wide queries do not accept `before_id`. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice. Set whenever `has_more` is true, even on an empty page.
 
 - `has_more: boolean`
 
-  Whether more records exist beyond the current result set
+  Whether more records may exist beyond the current result set
 
 - `last_id: string or null`
 
-  Opaque pagination cursor for the last chat in the current result set. Pass as `after_id` on the next request to page forwards. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
+  Opaque pagination cursor for the end of the current result set. Pass as `after_id` on the next request to page forwards. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice. Set whenever `has_more` is true, even on an empty page.
 
 ### Example
 
@@ -233,6 +237,7 @@ curl https://api.anthropic.com/v1/compliance/apps/chats \
         "id": "user_xyz456",
         "email_address": "user@example.com"
       },
+      "tags": {},
       "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789"
     }
   ],
@@ -278,9 +283,15 @@ You can retry the request.
 
   default: claude_chat_deleted
 
-- `id: string`
+- `claude_chat_id: string`
 
   The ID of the Claude chat that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_chat_id` instead; `id` always has the same value.
+
+  Use `claude_chat_id` instead; it has the same value.
 
 ### Example
 
@@ -295,6 +306,7 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID \
 
 ```json
 {
+  "claude_chat_id": "claude_chat_abc123",
   "id": "claude_chat_abc123",
   "type": "claude_chat_deleted"
 }
@@ -344,6 +356,10 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID \
 
     Project ID this chat belongs to
 
+  - `tags: map[string]`
+
+    The tags set on the chat itself, as each tag key's text mapped to its value's text. A project's tags aren't included. Empty when the chat has no tags, when `deleted_at` is set, while the chat is in a project, or when its tags aren't served, so empty doesn't always mean that the chat has none.
+
   - `updated_at: string`
 
     Last update timestamp. Updated when the chat receives a new message, is moved into or out of a project, or is deleted in claude.ai. Other edits, such as renaming the chat, are not guaranteed to change it.
@@ -380,9 +396,15 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID \
 
     default: claude_chat_deleted
 
-  - `id: string`
+  - `claude_chat_id: string`
 
     The ID of the Claude chat that was deleted
+
+  - `id: string`
+
+    **Deprecated**: Use `claude_chat_id` instead; `id` always has the same value.
+
+    Use `claude_chat_id` instead; it has the same value.
 
 ## Chats › Messages
 
@@ -706,6 +728,10 @@ Retrieves message history and file metadata for a specific chat.
 
             Whether the file says that the label encrypts it. Null or absent when the file does not say.
 
+          - `label_name: optional string or null`
+
+            The name that the file gives the label, at most 256 characters. Returned only in file metadata and on the files of chat messages, not in the Activity Feed. It can differ from the label's display name in Microsoft Purview, so use `label_id` to look that up. Null or absent when no name was recorded, for example because the file stores no usable name or was uploaded before Anthropic began recording names.
+
           - `set_at: optional string or null`
 
             When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
@@ -742,11 +768,11 @@ Retrieves message history and file metadata for a specific chat.
 
   - `generated_files: array of object or null`
 
-    Downloadable files the assistant created via tool use (e.g. PDF, spreadsheet, slide deck). Distinct from `files`, which are uploads attached to the message. Download an entry whose id starts with `claude_gen_file_` via `GET /v1/compliance/apps/chats/generated-files/{claude_gen_file_id}/content`, and one whose id starts with `claude_file_` via `GET /v1/compliance/apps/chats/files/{claude_file_id}/content`.
+    Downloadable files the assistant created via tool use (e.g. PDF, spreadsheet, slide deck). Distinct from `files`, which are uploads attached to the message. Download via `GET /v1/compliance/apps/chats/generated-files/{claude_gen_file_id}/content`.
 
     - `id: string`
 
-      Id of the file: either a generated-file id, e.g. 'claude_gen_file_abc123', or a file id, e.g. 'claude_file_abc123'; the prefix tells them apart. Download the first from the generated-files content endpoint and the second from the files content endpoint. Treat everything after the prefix as an opaque string; the encoding may change without notice.
+      Generated-file id, e.g. 'claude_gen_file_abc123'. Treat the whole id as an opaque string; the encoding may change without notice.
 
     - `filename: string`
 
@@ -818,6 +844,10 @@ Retrieves message history and file metadata for a specific chat.
 
   Project ID this chat belongs to
 
+- `tags: map[string]`
+
+  The tags set on the chat itself, as each tag key's text mapped to its value's text. A project's tags aren't included. Empty when the chat has no tags, when `deleted_at` is set, while the chat is in a project, or when its tags aren't served, so empty doesn't always mean that the chat has none.
+
 - `updated_at: string`
 
   Last update timestamp. Updated when the chat receives a new message, is moved into or out of a project, or is deleted in claude.ai. Other edits, such as renaming the chat, are not guaranteed to change it.
@@ -866,6 +896,7 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID/messages
     "id": "user_xyz456",
     "email_address": "user@example.com"
   },
+  "tags": {},
   "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
   "chat_messages": [
     {
@@ -987,7 +1018,7 @@ download the bytes.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for the id of any `project_file` that a project's attachments endpoint returns.
 
 #### Headers
 
@@ -1058,6 +1089,10 @@ download the bytes.
       - `has_protection: optional boolean or null`
 
         Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+      - `label_name: optional string or null`
+
+        The name that the file gives the label, at most 256 characters. Returned only in file metadata and on the files of chat messages, not in the Activity Feed. It can differ from the label's display name in Microsoft Purview, so use `label_id` to look that up. Null or absent when no name was recorded, for example because the file stores no usable name or was uploaded before Anthropic began recording names.
 
       - `set_at: optional string or null`
 
@@ -1151,9 +1186,15 @@ operation that cannot be undone.
 
   default: claude_file_deleted
 
-- `id: string`
+- `claude_file_id: string`
 
   The ID of the file that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_file_id` instead; `id` always has the same value.
+
+  Use `claude_file_id` instead; it has the same value.
 
 #### Example
 
@@ -1168,6 +1209,7 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/files/$CLAUDE_FILE_ID \
 
 ```json
 {
+  "claude_file_id": "claude_file_xyz789",
   "id": "claude_file_xyz789",
   "type": "claude_file_deleted"
 }
@@ -1188,7 +1230,7 @@ downloads as a JPEG copy, which may be resized and has no such metadata.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for the id of any `project_file` that a project's attachments endpoint returns.
 
 #### Headers
 
@@ -1222,7 +1264,7 @@ Use the sibling `/content` endpoint to download the bytes.
 
 - `claude_gen_file_id: string`
 
-  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. An id that does not start with `claude_gen_file_` returns a 400 error. `generated_files` can also list ids that start with `claude_file_`; request those from `GET /v1/compliance/apps/chats/files/{claude_file_id}` instead.
+  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. Treat it as an opaque string; every id listed there is accepted.
 
 #### Headers
 
@@ -1240,9 +1282,9 @@ Use the sibling `/content` endpoint to download the bytes.
 
   Opaque generated-file id, e.g. 'claude_gen_file_abc123'.
 
-- `claude_chat_id: string`
+- `claude_chat_id: string or null`
 
-  The chat this generated file belongs to
+  The chat this generated file belongs to. When several chats use the file, one of them. Null when no chat is recorded for the file.
 
 - `created_at: string or null`
 
@@ -1298,7 +1340,7 @@ Downloads the binary content of a file the assistant created via tool use.
 
 - `claude_gen_file_id: string`
 
-  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. An id that does not start with `claude_gen_file_` returns a 400 error. `generated_files` can also list ids that start with `claude_file_`; request those from `GET /v1/compliance/apps/chats/files/{claude_file_id}/content` instead.
+  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. Treat it as an opaque string; every id listed there is accepted.
 
 #### Headers
 

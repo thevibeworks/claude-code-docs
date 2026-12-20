@@ -16,7 +16,9 @@ cannot be updated here (403).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 ## Path parameters
 
@@ -26,9 +28,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 ## Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -136,53 +144,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 ## Body parameters
 
-- `default_installation_preference: "auto_install" or "available" or "not_available" or "required"`
+- `default_installation_preference: BetaPluginInstallationPreference`
 
   The organization-wide installation setting every Plugin in the marketplace without one of its own gets: one of `required`, `auto_install`, `available`, `not_available`. Once set it can be changed but not removed.
 
@@ -214,7 +184,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `default_installation_preference: "auto_install" or "available" or "not_available" or "required" or null`
+  - `default_installation_preference: BetaPluginInstallationPreference or null`
 
     Organization plugin marketplace: the organization-wide setting every Plugin in it with no setting of its own gets. Null for a member's personal plugin marketplace. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -240,7 +210,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Fixed for the plugin marketplace's lifetime.
 
-  - `owner: BetaPluginOwnerOrganization or BetaPluginOwnerUser`
+  - `owner: BetaPluginOwner`
 
     The organization, or the member whose personal plugin marketplace it is.
 
@@ -264,7 +234,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
         The member's User ID.
 
-  - `source: "directory" or "github" or "gitlab" or 2 more`
+  - `source: BetaPluginMarketplaceSource`
 
     Where the plugin marketplace's Plugins come from: `manual` when they are uploaded; `github`, `gitlab` or `public_git` when they are synchronized from the Git repository the owner connected, into which nothing can be uploaded; `directory` is Anthropic's own catalog, which this API does not list. A value this API does not yet name is returned as stored.
 
@@ -310,7 +280,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/$MARKETPLACE_ID \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "default_installation_preference": "available"
@@ -323,14 +292,14 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/$MARKETPLACE
 {
   "id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "created_at": "2026-03-14T09:26:53.589793Z",
-  "default_installation_preference": "available",
+  "default_installation_preference": "auto_install",
   "last_sync_ended_at": "2026-03-14T09:26:53.589793Z",
   "last_sync_read_sha": "9fceb02d0ae598e95dc970b74767f19372d61af8",
   "name": "engineering-tools",
   "owner": {
     "type": "organization"
   },
-  "source": "github",
+  "source": "directory",
   "sync_status": "success",
   "type": "plugin_marketplace"
 }

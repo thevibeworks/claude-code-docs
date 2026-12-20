@@ -98,12 +98,13 @@ Exercise every tool through the [MCP Inspector](https://modelcontextprotocol.io/
 
 ## Understand how Anthropic reviews connectors
 
-When you submit a server, Anthropic scans it automatically for policy compliance and, by default, lists it in the directory as a [Community connector](https://claude.com/docs/connectors/verification.md). Anthropic may then escalate listings flagged as highly useful to Claude users to Verified review, which is higher touch and slower, and in which reviewers run a functional test of each tool. If your connector needs sign-in, a reviewer emails you to ask for [test access](https://claude.com/docs/connectors/building/testing.md#prepare-a-test-account-for-verified-review). That escalation is assessed automatically, and you don't need to take any action. Every server in the directory must meet the criteria on this page, whichever label it carries.
+When you submit a server, Anthropic scans it automatically for policy compliance and, by default, approves it as a [Community connector](https://claude.com/docs/connectors/verification.md), which you then [publish](https://claude.com/docs/connectors/building/submission.md#after-you-submit). Anthropic may then escalate listings flagged as highly useful to Claude users to Verified review, which is higher touch and slower, and in which reviewers run a functional test of each tool. If your connector needs sign-in, a reviewer emails you to ask for [test access](https://claude.com/docs/connectors/building/testing.md#prepare-a-test-account-for-verified-review). That escalation is assessed automatically. Every server in the directory must meet the criteria on this page, whichever label it carries.
 
 The label is a quality signal shown to users, and your connector's tools run the same way under either label. For a directory connector, an MCP App's [embedded websites](https://claude.com/docs/connectors/building/mcp-apps/embedded-sites.md#where-embedded-sites-load) and [entry points](https://claude.com/docs/connectors/building/mcp-apps/entry-points.md) are available only under a Verified listing.
 
 ## Next steps
 
 * [Submit a connector](https://claude.com/docs/connectors/building/submission.md): what the developer portal asks for at each step
+* [Add Claude as a sign-in option](https://claude.com/docs/connectors/building/sign-in-with-claude.md): let people sign up for your product with their Claude account while they connect
 * [Connector verification](https://claude.com/docs/connectors/verification.md): what the Community and Verified labels mean to the people who install your connector
 * [Manage your directory listing](https://claude.com/docs/connectors/building/managing-your-listing.md): track review status and reviewer feedback after you submit

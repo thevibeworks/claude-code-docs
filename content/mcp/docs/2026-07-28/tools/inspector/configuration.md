@@ -131,6 +131,7 @@ mcp-inspector --cli node build/index.js --config /etc/myserver.conf --verbose --
 | Flag | Meaning |
 | - | - |
 | `--dev` | Run the Vite dev server instead of the pre-built bundle. Useful when working on the Inspector itself. |
+| `--webhook-public-address <url>` | Public base URL MCP servers reach the [Events](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/web.md) webhook receiver at, usually a tunnel you run. `/webhooks/events` is appended unless the value already ends in it. Wins over `MCP_WEBHOOK_PUBLIC_ADDRESS`. |
 
 ## CLI and TUI: OAuth client flags
 
@@ -150,10 +151,10 @@ The whole scripting surface belongs to the CLI. See [CLI client](https://modelco
 
 | Group | Flags |
 | - | - |
-| **What to invoke** | `--method`, `--tool-name`, `--tool-arg`, `--tool-args-json`, `--uri`, `--cursor`, `--prompt-name`, `--prompt-args`, `--log-level`, `--metadata`, `--tool-metadata`, `--rename` |
+| **What to invoke** | `--method`, `--tool-name`, `--tool-arg`, `--tool-args-json`, `--uri`, `--cursor`, `--prompt-name`, `--prompt-args`, `--event-name`, `--event-arg`, `--log-level`, `--metadata`, `--tool-metadata`, `--rename` |
 | **How to run it** | `--connect-timeout`, `--format`, `-q` / `--quiet`, `--output`, `--output-format`, `--app-info`, `--advertise-apps`, `--strict`, `--verify`, `--require-digests`, `--completion <shell>` (`bash`, `zsh`, or `fish`) |
 | **Load test** | `--load` and the `--load-*` flags that shape and judge a run, such as `--load-concurrency`, `--load-duration`, `--load-rate`, `--load-scenario` and `--load-max-p99` (see [Load testing](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/load-testing.md)) |
-| **Auth** | `--use-stored-auth`, `--stored-auth-only`, `--relogin`, `--no-revoke`, `--wait-for-auth`, `--list-stored-auth`, `--print-handoff` |
+| **Auth** | `--use-stored-auth`, `--stored-auth-only`, `--relogin`, `--no-revoke`, `--wait-for-auth`, `--list-stored-auth`, `--print-handoff`, `--dpop`, `--oauth-debug` (see [Authorization](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/authorization.md)) |
 
 ## Environment variables
 
@@ -174,7 +175,7 @@ Some of these are read by the web backend or by `mcpdo` too, as the **Read by** 
 
 | Variable | Read by | Effect |
 | - | - | - |
-| `MCP_CATALOG_PATH` | Web, CLI, TUI, mcpdo | Fallback for `--catalog`. The CLI honors it only when no ad-hoc target is given, so a shell that exports it can still run one-off ad-hoc invocations. The web client and TUI apply it regardless, so combining it with an ad-hoc target is rejected there. |
+| `MCP_CATALOG_PATH` | Web, CLI, TUI, mcpdo | Fallback for `--catalog`. Every client ignores it when `--config` is given. The CLI honors it only when no ad-hoc target is given, so a shell that exports it can still run one-off ad-hoc invocations. The web client and TUI apply it regardless, so combining it with an ad-hoc target is rejected there. |
 | `MCP_CLIENT_CONFIG_PATH` | CLI, TUI, mcpdo | Fallback for `--client-config`. |
 | `MCP_OAUTH_CALLBACK_URL` | CLI, TUI, mcpdo | Fallback for `--callback-url`. |
 | `MCP_STORAGE_DIR` | Web, CLI, TUI, mcpdo | Storage directory. Relocates the OAuth state file (`<dir>/oauth.json`) and the secrets file (`<dir>/secrets.json`). |
@@ -201,6 +202,7 @@ Some of these are read by the web backend or by `mcpdo` too, as the **Read by** 
 | `MCP_APP_ORIGIN_PORT` | Port of the app-origin server used by MCP Apps that declare `_meta.ui.domain`. Defaults to `6278`; `0` asks the OS. |
 | `MCP_SANDBOX_FULL_ADDRESS` | Public URL of the MCP Apps sandbox proxy, for running behind a reverse proxy. |
 | `MCP_APP_ORIGIN_FULL_ADDRESS` | Public origin that `_meta.ui.domain` app documents are served from, for running behind a reverse proxy. |
+| `MCP_WEBHOOK_PUBLIC_ADDRESS` | Public base URL of the Events webhook receiver, which is a `POST /webhooks/events` route on the UI listener. Defaults to `http://<bind host>:<CLIENT_PORT>/webhooks/events`, which a remote server usually cannot reach, so point it at a tunnel or reverse proxy you run. `/webhooks/events` is appended unless the value already ends in it. A value that is not an absolute `http(s)` URL, or carries credentials, a query string or a fragment, is ignored with a warning. `--webhook-public-address` wins over it, and **Client Settings → Webhook receiver** can change it for the life of the process. |
 | `MCP_LOG_FILE` | Append the backend's structured (JSON lines) log to this file. |
 | `INSPECTOR_TLS_KEY_PATH` | PEM private key for the web UI listener. Set together with `INSPECTOR_TLS_CERT_PATH` to serve the UI over `https`. Setting one without the other, an unreadable file, or a key and certificate that are not a usable pair is a startup error. The listener does not fall back to `http`. A blank value counts as unset. Only the UI listener is covered. The sandbox and app-origin listeners stay `http`. The CLI's `--print-handoff` emits an `https://` deep link when both are set. |
 | `INSPECTOR_TLS_CERT_PATH` | PEM certificate (or chain) for the key in `INSPECTOR_TLS_KEY_PATH`. |
@@ -215,6 +217,15 @@ Some of these are read by the web backend or by `mcpdo` too, as the **Read by** 
 > reach it can drive it.
 
 What the token does and does not protect is laid out under [The web backend and its API token](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/security.md#the-web-backend-and-its-api-token).
+
+### Node.js variables
+
+These belong to Node, not the Inspector, but they solve a common connection problem: a server with a self-signed or privately issued certificate (`https://localhost`, say) fails to connect with a generic fetch error. Every client connects from Node, the web client included (from its backend, not the browser), so trusting the certificate in your browser does not help.
+
+| Variable | Effect |
+| - | - |
+| `NODE_EXTRA_CA_CERTS` | PEM file of extra CA certificates (or the self-signed certificate itself) to trust in addition to Node's bundled ones. Read once at startup. **Prefer this.** |
+| `NODE_TLS_REJECT_UNAUTHORIZED` | `0` disables certificate verification for **every** TLS connection the process makes, OAuth servers included. Local development only. |
 
 ### Secret store variables
 
@@ -325,22 +336,27 @@ The Inspector-specific fields and their defaults:
 | `protocolEra` | `legacy` | `legacy`, `auto`, or `modern`. See [Protocol eras](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/protocol-eras.md). |
 | `elicitCapability` | `both` | Elicitation capability advertised to the server: `off`, `url`, `form`, or `both`. Read by `mcpdo` only. |
 | `modernLogLevel` | `debug` | Per-request log level stamped on modern connections, or `off`. Legacy connections ignore it. |
-| `connectionTimeout` | `30000` | Connect-time timeout in ms. `0` disables it. |
+| `connectionTimeout` | `30000` | Connect-time timeout in ms. `0` disables it. Values above `2147483647` (the longest a timer can wait) are clamped to it. |
 | `requestTimeout` | | Per-request timeout in ms. |
 | `taskTtl` | `60000` | TTL in ms for tasks created with **Run as task**. |
 | `autoRefreshOnListChanged` | `false` | Refresh the tools, resources, and prompts lists on `list_changed` instead of only flagging the indicator. |
-| `paginatedLists` | `false` | Fetch the lists one page at a time instead of aggregating every page on load. |
+| `paginatedLists` | `false` | Fetch the lists one page at a time instead of aggregating every page on load. Web only: the TUI always loads every list in full. |
 | `suppressNotificationStream` | `false` | Legacy-era Streamable HTTP only: do not open the standalone `GET` notification stream. |
+| `cookieJar` | `false` | Streamable HTTP and SSE: keep an in-memory cookie jar for the connection, for a server behind a load balancer that routes by cookie affinity. Cookies last one connection, are never written to disk, and are never sent to another origin. |
 | `advertisedExtensions` | | Per-extension overrides of which extensions the Inspector advertises, keyed by extension id. |
 | `maxFetchRequests` | `1000` | HTTP requests kept in the Network log for this server. `0` means unlimited. |
 | `skillCatalogMaxSkills` | `256` | Most skills read in one skills verification run. A positive integer. |
 | `skillCatalogMaxBytes` | `67108864` | Most bytes read across all skills in one skills verification run (64 MiB). A positive integer. |
 | `roots` | | Roots advertised through the `roots` capability, each `{ "uri", "name" }`. |
 | `oauth.clientId` | | OAuth client ID for a static client. |
-| `oauth.clientSecret` | | OAuth client secret for a confidential client. |
+| `oauth.clientSecret` | | OAuth client secret for a confidential client. Kept in the secret store, not in the file. |
+| `oauth.clientPrivateKey` | | Enterprise-managed only: a PKCS#8 PEM or private JWK used for `private_key_jwt` client authentication at the resource authorization server. Kept in the secret store. |
+| `oauth.expectedIssuer` | | Enterprise-managed only: pins the resource authorization server the client credentials belong to. |
 | `oauth.scopes` | | Scopes to request, as one string. |
 | `oauth.enterpriseManaged` | | `true` connects through the enterprise IdP (EMA) instead of standard OAuth. |
 | `oauth.onInsufficientScope` | `reauthorize` | Step-up policy for `403 insufficient_scope`: `reauthorize` or `throw`. |
+| `oauth.dpop` | `false` | Request [DPoP](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/authorization.md#dpop-sender-constrained-tokens)-bound tokens. Only `true` is written. |
+| `oauth.skipIssuerMetadataValidation` | `false` | Accept authorization-server metadata whose `issuer` does not match its URL. Weakens a security check; see [Issuer checks](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/authorization.md#issuer-checks). Only `true` is written. |
 | `oauth.requestRefreshToken` | `true` | Whether the client declares the `refresh_token` grant when it registers. Only `false` is written. |
 | `oauth.scopeOnRefresh` | `false` | Whether a refresh-token request carries `scope`. Only `true` is written. |
 | `oauth.revokeOnClear` | `true` | Whether clearing this server's OAuth state also revokes the grant at the authorization server (RFC 7009). Only `false` is written. |

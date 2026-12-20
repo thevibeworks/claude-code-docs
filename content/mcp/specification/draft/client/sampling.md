@@ -621,15 +621,15 @@ suggest specific models or model families:
 
 For example:
 
-```json theme={null}
+```jsonc theme={null}
 {
   "hints": [
     { "name": "claude-3-sonnet" }, // Prefer Sonnet-class models
-    { "name": "claude" } // Fall back to any Claude model
+    { "name": "claude" }, // Fall back to any Claude model
   ],
   "costPriority": 0.3, // Cost is less important
   "speedPriority": 0.8, // Speed is very important
-  "intelligencePriority": 0.5 // Moderate capability needs
+  "intelligencePriority": 0.5, // Moderate capability needs
 }
 ```
 

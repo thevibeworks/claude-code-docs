@@ -72,7 +72,7 @@ Claude doesn't yet support these MCP features, so don't build a feature that dep
 
 * Resource subscriptions
 * Sampling
-* Advanced or draft capabilities, apart from [file transfers](https://claude.com/docs/connectors/building/files.md), which are in beta
+* Advanced or draft capabilities, apart from [Skills over MCP](https://claude.com/docs/connectors/building/skills.md) and [file transfers](https://claude.com/docs/connectors/building/files.md)
 
 If you plan to list the server in the directory, [Design tools that pass review](https://claude.com/docs/connectors/building/review-criteria.md#design-tools-that-pass-review) covers how to name, describe, and annotate tools.
 
@@ -91,7 +91,7 @@ Once your server advertises file transfers, also follow the [limits on file tran
 
 ### Decide whether to support file uploads and downloads
 
-File transfers, which are in beta, let a tool receive a user's file from Claude or return a file to Claude, with the bytes outside the tool call and its result. To build them, see [Support file uploads and downloads](https://claude.com/docs/connectors/building/files.md).
+File transfers let a tool receive a user's file from Claude or return a file to Claude, with the bytes outside the tool call and its result. To build them, see [Support file uploads and downloads](https://claude.com/docs/connectors/building/files.md).
 
 ### Decide whether to add interactive UI
 
@@ -106,7 +106,7 @@ You test against the real Claude client, not a staging environment. [Test your c
 People add your server to Claude as a connector in one of these ways:
 
 * **As a custom connector**: a user or an organization Owner adds it by entering its URL, with no review by Anthropic
-* **From the directory**: Anthropic lists it in the directory after review, so people find it in Claude. [Publish to the directory](https://claude.com/docs/directory/publish.md) covers who can submit and what review involves
+* **From the directory**: you publish it in the directory after Anthropic approves it, so people find it in Claude. [Publish to the directory](https://claude.com/docs/directory/publish.md) covers who can submit and what review involves
 * **Inside a plugin**: you bundle the server with the skills that teach Claude to use it, so people install both together. See [Plugin structure and testing](https://claude.com/docs/plugins/build.md)
 
 Directory and custom connectors run on the same infrastructure. [Directory connectors vs custom connectors](https://claude.com/docs/connectors/building/directory-vs-custom.md) compares the two and explains when to offer both.

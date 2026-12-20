@@ -35,7 +35,7 @@ Until you have the unified experience, keep using chat and Cowork separately. Se
 
 > [!NOTE]
 >
-> Organizations that use zero data retention (ZDR) can't have the unified experience enabled. With [customer-managed encryption keys (CMEK)](https://support.claude.com/en/articles/15505325-what-are-customer-managed-encryption-keys-cmek), it's off until an Owner or Primary Owner turns it on. If your organization has enabled HIPAA, see [Unified Claude coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers).
+> Organizations that use zero data retention (ZDR) can't have the unified experience enabled. With [customer-managed encryption keys (CMEK)](https://support.claude.com/en/articles/15505325-what-are-customer-managed-encryption-keys-cmek), it's off until an Owner or Primary Owner turns it on. On February 1, 2027, it turns on by default unless an Owner or Primary Owner selects **Keep disabled** in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities) before then. This date doesn't apply to organizations that also use a HIPAA-ready configuration or zero data retention (ZDR). If your organization has enabled HIPAA, see [Unified Claude coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers).
 
 On Pro, Max, and Ultra plans, there are no settings to enable. Your chats, tasks, projects, and settings come with you when your account moves to the unified experience. On these plans, once you're in the unified experience, you can't switch back to separate **Chat** and **Cowork** options.
 
@@ -148,7 +148,7 @@ Cowork's features are available from any conversation, apart from the [limits of
 Look for your work and settings in these places:
 
 * **Chats and Cowork tasks**: together in [**Recents**](https://claude.ai/chats)
-* [**Projects**](https://support.claude.com/en/articles/9517075-what-are-projects): these work in every conversation
+* [**Projects**](https://support.claude.com/en/articles/9517075-what-are-projects): these work in every conversation. When a project moves from your computer to your Claude account, a copy of its memory goes too, if memory is on. See [Local projects moved to your Claude account](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork#h_6a11f1ee1d) for what stays on your computer.
 * [**Memory**](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context): Claude uses memory from your chats in the tasks it works on for you. Memory from Cowork tasks that ran only on your computer stays with those tasks.
 * **Instructions**: set preferences that apply to every conversation in **Instructions for Claude**, under **Settings > Your Claude**. Cowork's **Global instructions** are part of this setting, so check that your instructions are what you want.
 * **Web search**: Claude searches the web when it helps, and there's no toggle to turn on. On Team and Enterprise plans, an Owner can turn web search off for your organization.

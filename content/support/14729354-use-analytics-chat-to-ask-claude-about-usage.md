@@ -116,7 +116,7 @@ When Claude returns a chart, hover over it and click to download it. You can sha
 
 ## Limitations
 
-- **Analytics questions only.** Analytics chat is scoped to your organization’s usage data. If you ask an unrelated question, Claude will suggest starting a regular conversation instead. Web search, file uploads, and connectors aren't available here.
+- **Analytics questions only.** Analytics chat is scoped to your organization’s usage data. If you ask an unrelated question, Claude will suggest starting a regular conversation instead. Web search, file uploads, and connectors aren't available here. To compare usage with data from connected tools, such as a CRM, use **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)** (beta) instead.
 
 - **Your organization only.** Results are always scoped to the organization you’re signed into. Cross-organization comparisons aren’t available.
 

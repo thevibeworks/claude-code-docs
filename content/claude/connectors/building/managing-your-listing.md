@@ -26,7 +26,7 @@ The dashboard uses the same access as submitting. [Who can submit to the directo
 
 ## Track submission status
 
-The dashboard lists each of your organization's submissions with its current status. [Track your submission](https://claude.com/docs/directory/submission-status.md#mcp-connector-statuses) says what each status means and who acts next. Open a submission to see its full details and any reviewer feedback. When reviewers request changes, their feedback appears on the submission's detail page, where you address it and resubmit.
+The dashboard lists each of your organization's submissions with its current status. [Track your submission](https://claude.com/docs/directory/submission-status.md#mcp-connector-statuses) says what each status means and who acts next. Open a submission to see its full details and any reviewer feedback. When Anthropic requests changes, the feedback appears on the submission's detail page, where you address it and resubmit.
 
 A published connector is listed with the **Community** label by default. [Connector verification](https://claude.com/docs/connectors/verification.md#list-your-own-connector) explains how a listing becomes Verified.
 

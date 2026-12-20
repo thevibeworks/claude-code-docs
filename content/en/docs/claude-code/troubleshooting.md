@@ -76,7 +76,7 @@ A Markdown table with more than 200 rows renders its first 200 rows followed by 
 
 ### Auto-compaction stops with a thrashing error
 
-If you see `Autocompact is thrashing: the context refilled to the limit...`, automatic compaction succeeded but a file or tool output immediately refilled the context window several times in a row. Claude Code stops retrying to avoid wasting API calls on a loop that isn't making progress.
+If you see `Autocompact is thrashing: the context refilled to the limit...`, automatic compaction succeeded but the context immediately refilled to the limit several times in a row. One cause is a large file or tool output.
 
 To recover:
 
@@ -214,6 +214,6 @@ If you're experiencing issues not covered here:
 1. Run `/doctor` for a setup checkup and `/mcp` to check MCP server status
 2. Use the `/feedback` command within Claude Code to report problems directly to Anthropic
 3. Check the [GitHub repository](https://github.com/anthropics/claude-code) for known issues
-4. Ask Claude directly about its capabilities and features. Claude has built-in access to its documentation.
+4. Ask Claude directly about its capabilities and features
 
-For account, billing, or subscription problems, contact Anthropic support instead: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](https://platform.claude.com)), click your initials in the lower left, and select **Get help**. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow, including who can reach a human agent on each plan.
+For account, billing, or subscription problems, contact Anthropic support instead. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps and who can reach a human agent on each plan.

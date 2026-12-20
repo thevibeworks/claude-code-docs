@@ -42,6 +42,8 @@ Each routine on the **Scheduled work** tab shows **Created by** (the member who 
 
 The export on the [**Activity** page's](https://claude.ai/admin-settings/claude-tag/audit) **Network events** tab is best effort. A request can go through without an entry in the export, so a missing entry doesn't show that Claude didn't make the request.
 
+For a request that a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic) forwards itself, the entry records Anthropic's answer to the proxy, not that the proxy sent the request, so it has no response status. See [Network events from a self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/data-lifecycle.md#network-events-from-a-self-hosted-agent-proxy).
+
 To find out whether Claude made a request to a connected service, check [that service's audit log](#trace-an-action-to-its-source) as well as the export. On the Enterprise plan with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access) enabled, also check the [session's transcript](#read-claude-tag-session-transcripts), which includes Claude's tool calls and their results.
 
 ## Read Claude Tag session transcripts

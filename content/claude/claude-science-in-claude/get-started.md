@@ -50,11 +50,11 @@ To see what each plugin covers, go to [Connectors and skills](https://claude.com
 
 Bring Claude a question from your research, or [run your first analysis](#run-your-first-analysis). If Claude can't reach a website or database yet, wait a few minutes and start a new chat. If it still can't, see [Troubleshooting](https://claude.com/docs/claude-science-in-claude/troubleshooting.md#when-claude-can%E2%80%99t-reach-a-website-or-database).
 
-After you add the plugins, Claude Science works in chats on your phone, too. To add or manage plugins later, go to [claude.ai/science](https://claude.ai/science) on a computer.
+After you add the plugins, Claude Science works in chats on your phone, too. To explore results in interactive viewers, open the chat on a computer. To add or manage plugins later, go to [claude.ai/science](https://claude.ai/science) on a computer.
 
 ## Run your first analysis
 
-To run an analysis, you need the **Claude Science: Research and analysis** set.
+To run an analysis, you need the **Claude Science: Research and analysis** set. To start without your own data, open an example session at [claude.ai/science](https://claude.ai/science) and send a message at the end to continue it in your own chat.
 
 **1. Attach a file**
 

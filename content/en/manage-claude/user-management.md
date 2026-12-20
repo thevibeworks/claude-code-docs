@@ -24,7 +24,7 @@ The Admin API is a single set of endpoints under `https://api.anthropic.com/v1/o
 | [Members](https://platform.claude.com/docs/en/manage-claude/user-management#members) and [invites](https://platform.claude.com/docs/en/manage-claude/user-management#invites) | Available (see the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) page) | Available (this page) |
 | [Groups](https://platform.claude.com/docs/en/manage-claude/user-management#groups) | Not available | Available (this page) |
 | [Custom roles](https://platform.claude.com/docs/en/manage-claude/user-management#custom-roles) | Not available | Available, read-only (this page) |
-| [Plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api), [project tags](https://platform.claude.com/docs/en/manage-claude/project-tags), and [Claude Tag](https://platform.claude.com/docs/en/manage-claude/claude-tag-api) | Not available | Available in beta |
+| [Plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api), [project tags](https://platform.claude.com/docs/en/manage-claude/project-tags), and [Claude Tag](https://platform.claude.com/docs/en/manage-claude/claude-tag-api) | Not available | Available. Project tags and Claude Tag are in beta. |
 | [IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api) | Available in beta | Available in beta |
 | [Spend limits](https://platform.claude.com/docs/en/manage-claude/spend-limits-api) | Not available | Available |
 | Usage and cost reports | Available through the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) | Available through the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) and the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |
@@ -161,6 +161,18 @@ List the organization’s members, newest first:
   users.auto_paging_each do |user|
     puts "#{user.id}: #{user.email} (#{user.role})"
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = Client::from_env()?;
+
+  let params = UserListParams::new().limit(20);
+  let mut users = client.organization().users().list(params).auto_pager();
+
+  while let Some(user) = users.try_next().await? {
+      println!("{}: {} ({})", user.id, user.email, user.role);
+  }
   ```
 </CodeGroup>
 
@@ -327,6 +339,17 @@ For complete parameter details and response schemas, see [List users](https://pl
     puts "#{user.id}: #{user.email} (#{user.role})"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = UserListParams::new().email("jane@example.com");
+  let mut users = client.organization().users().list(params).auto_pager();
+
+  while let Some(user) = users.try_next().await? {
+      println!("{}: {} ({})", user.id, user.email, user.role);
+  }
+  ```
 </CodeGroup>
 
 ### Get a member
@@ -420,6 +443,20 @@ For complete parameter details and response schemas, see [Get user](https://plat
   puts "id: #{user.id}"
   puts "email: #{user.email}"
   puts "role: #{user.role}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let user = client
+      .organization()
+      .users()
+      .retrieve("user_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", user.id);
+  println!("email: {}", user.email);
+  println!("role: {}", user.role);
   ```
 </CodeGroup>
 
@@ -538,6 +575,28 @@ For complete parameter details and response schemas, see [Update user](https://p
   puts "id: #{user.id}"
   puts "role: #{user.role}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::users::{UserUpdateParams, UserUpdateRole},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = UserUpdateParams::builder()
+          .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+          .role(UserUpdateRole::Managed)
+          .build();
+      let user = client.organization().users().update(params).await?;
+
+      println!("id: {}", user.id);
+      println!("role: {}", user.role);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ### Remove a member
@@ -618,6 +677,18 @@ For complete parameter details and response schemas, see [Remove user](https://p
   removed_user = client.organization.users.remove(user_id)
 
   puts "id: #{removed_user.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let removed_user = client
+      .organization()
+      .users()
+      .remove("user_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", removed_user.user_id);
   ```
 </CodeGroup>
 
@@ -718,6 +789,19 @@ The request has no body. Pass the member’s `id`, which [List members](https://
   user = client.beta.organization.users.sign_out("user_01AbCdEfGhIjKlMnOpQrSt")
 
   puts "id: #{user.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let user = client
+      .beta()
+      .organization()
+      .users()
+      .sign_out("user_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", user.id);
   ```
 </CodeGroup>
 
@@ -953,6 +1037,31 @@ For complete parameter details and response schemas, see [Create invite](https:/
   puts "status: #{invite.status}"
   puts "expires_at: #{invite.expires_at.iso8601}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::invites::{InviteCreateParams, InviteCreateRole},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = InviteCreateParams::builder()
+          .email("newhire@example.com")
+          .role(InviteCreateRole::Managed)
+          .rbac_group_ids(["rbac_group_01UvWxYzAbCdEfGhIjKlMn"])
+          .build();
+      let invite = client.organization().invites().create(params).await?;
+
+      println!("id: {}", invite.id);
+      println!("email: {}", invite.email);
+      println!("status: {}", invite.status);
+      println!("expires_at: {}", invite.expires_at);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -1068,6 +1177,17 @@ For complete parameter details and response schemas, see [List invites](https://
     puts "#{invite.id}: #{invite.email} (#{invite.status})"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = InviteListParams::new().limit(20);
+  let mut invites = client.organization().invites().list(params).auto_pager();
+
+  while let Some(invite) = invites.try_next().await? {
+      println!("{}: {} ({})", invite.id, invite.email, invite.status);
+  }
+  ```
 </CodeGroup>
 
 ### Get an invite
@@ -1162,6 +1282,20 @@ For complete parameter details and response schemas, see [Get invite](https://pl
   puts "email: #{invite.email}"
   puts "status: #{invite.status}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let invite = client
+      .organization()
+      .invites()
+      .retrieve("invite_01QrStUvWxYzAbCdEfGhIj")
+      .await?;
+
+  println!("id: {}", invite.id);
+  println!("email: {}", invite.email);
+  println!("status: {}", invite.status);
+  ```
 </CodeGroup>
 
 ### Withdraw an invite
@@ -1244,6 +1378,18 @@ For complete parameter details and response schemas, see [Delete invite](https:/
   deleted_invite = client.organization.invites.delete(invite_id)
 
   puts "id: #{deleted_invite.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let deleted_invite = client
+      .organization()
+      .invites()
+      .delete("invite_01QrStUvWxYzAbCdEfGhIj")
+      .await?;
+
+  println!("id: {}", deleted_invite.invite_id);
   ```
 </CodeGroup>
 
@@ -1349,6 +1495,22 @@ For complete parameter details and response schemas, see [List groups](https://p
   groups.auto_paging_each do |group|
     puts "#{group.id}: #{group.name} (#{group.source_type})"
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = RbacGroupListParams::new().limit(20);
+  let mut groups = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .list(params)
+      .auto_pager();
+
+  while let Some(group) = groups.try_next().await? {
+      println!("{}: {} ({})", group.id, group.name, group.source_type);
+  }
   ```
 </CodeGroup>
 
@@ -1468,6 +1630,21 @@ For complete parameter details and response schemas, see [Get group](https://pla
   puts "name: #{group.name}"
   puts "source_type: #{group.source_type}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .retrieve("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .await?;
+
+  println!("id: {}", group.id);
+  println!("name: {}", group.name);
+  println!("source_type: {}", group.source_type);
+  ```
 </CodeGroup>
 
 ### Create a group
@@ -1567,6 +1744,21 @@ For complete parameter details and response schemas, see [Create group](https://
 
   puts "id: #{group.id}"
   puts "name: #{group.name}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = RbacGroupCreateParams::new("Engineering");
+  let group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .create(params)
+      .await?;
+
+  println!("id: {}", group.id);
+  println!("name: {}", group.name);
   ```
 </CodeGroup>
 
@@ -1694,6 +1886,22 @@ For complete parameter details and response schemas, see [Update group](https://
   puts "id: #{group.id}"
   puts "name: #{group.name}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = RbacGroupUpdateParams::new("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .name("Platform Engineering");
+  let group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .update(params)
+      .await?;
+
+  println!("id: {}", group.id);
+  println!("name: {}", group.name);
+  ```
 </CodeGroup>
 
 ### Delete a group
@@ -1781,6 +1989,19 @@ For complete parameter details and response schemas, see [Delete group](https://
   deleted_group = client.beta.organization.rbac_groups.delete(rbac_group_id)
 
   puts "id: #{deleted_group.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let deleted_group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .delete("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .await?;
+
+  println!("id: {}", deleted_group.rbac_group_id);
   ```
 </CodeGroup>
 
@@ -1908,6 +2129,23 @@ For complete parameter details and response schemas, see [List group members](ht
   members.auto_paging_each do |member|
     puts "#{member.user_id}: #{member.email}"
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = MemberListParams::new("rbac_group_01UvWxYzAbCdEfGhIjKlMn").limit(100);
+  let mut members = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .members()
+      .list(params)
+      .auto_pager();
+
+  while let Some(member) = members.try_next().await? {
+      println!("{}: {}", member.user_id, member.email);
+  }
   ```
 </CodeGroup>
 
@@ -2042,6 +2280,25 @@ For complete parameter details and response schemas, see [Add group member](http
   puts "user_id: #{member.user_id}"
   puts "email: #{member.email}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = MemberAddParams::builder()
+      .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+      .build();
+  let member = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .members()
+      .add(params)
+      .await?;
+
+  println!("user_id: {}", member.user_id);
+  println!("email: {}", member.email);
+  ```
 </CodeGroup>
 
 ```json
@@ -2160,6 +2417,24 @@ For complete parameter details and response schemas, see [Remove group member](h
 
   puts "user_id: #{removed_member.user_id}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = MemberRemoveParams::builder()
+      .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+      .build();
+  let removed_member = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .members()
+      .remove(params)
+      .await?;
+
+  println!("user_id: {}", removed_member.user_id);
+  ```
 </CodeGroup>
 
 ```json
@@ -2275,6 +2550,22 @@ For complete parameter details and response schemas, see [List roles](https://pl
     puts "#{role.id}: #{role.display_name}"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = RbacRoleListParams::new().limit(20);
+  let mut roles = client
+      .beta()
+      .organization()
+      .rbac_roles()
+      .list(params)
+      .auto_pager();
+
+  while let Some(role) = roles.try_next().await? {
+      println!("{}: {}", role.id, role.display_name);
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -2381,6 +2672,20 @@ For complete parameter details and response schemas, see [Get role](https://plat
 
   puts "id: #{role.id}"
   puts "display_name: #{role.display_name}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let role = client
+      .beta()
+      .organization()
+      .rbac_roles()
+      .retrieve("rbac_role_01CdEfGhIjKlMnOpQrStUv")
+      .await?;
+
+  println!("id: {}", role.id);
+  println!("display_name: {}", role.display_name);
   ```
 </CodeGroup>
 
@@ -2503,6 +2808,23 @@ For complete parameter details and response schemas, see [List role permissions]
   permissions.auto_paging_each do |permission|
     puts permission.action
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = PermissionListParams::new("rbac_role_01CdEfGhIjKlMnOpQrStUv").limit(20);
+  let mut permissions = client
+      .beta()
+      .organization()
+      .rbac_roles()
+      .permissions()
+      .list(params)
+      .auto_pager();
+
+  while let Some(permission) = permissions.try_next().await? {
+      println!("{}", permission.action);
+  }
   ```
 </CodeGroup>
 
@@ -2630,6 +2952,17 @@ For complete parameter details and response schemas, see [List role permissions]
      users.auto_paging_each do |user|
        puts "#{user.id}: #{user.email} (#{user.role})"
      end
+     ```
+
+     ```rust Rust
+     let client = Client::from_env()?;
+
+     let params = UserListParams::new().email("departing@example.com");
+     let mut users = client.organization().users().list(params).auto_pager();
+
+     while let Some(user) = users.try_next().await? {
+         println!("{}: {} ({})", user.id, user.email, user.role);
+     }
      ```
    </CodeGroup>
 

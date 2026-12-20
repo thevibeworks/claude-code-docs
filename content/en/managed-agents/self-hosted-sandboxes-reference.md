@@ -292,6 +292,10 @@ The Python, TypeScript, and Go SDKs provide three helpers at different levels of
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
   </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Work poller
@@ -370,6 +374,10 @@ For a complete example, see [Launch sandboxes from the SDK poller](https://platf
 
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `AgentToolContext`.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `AgentToolContext`.
   </CodeGroupItem>
 </CodeGroup>
 

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "What the last full run could see outside sources.json. Written by the fetcher so a new source arrives as a diff a human reviews, not as a line in an Actions log nobody reads. Stable facts only: a change here is always news. `review` is the actionable list \u2014 domains we could archive today and do not.",
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "domains": {
     "anthropic.com": {
       "status": "fetched: /legal/ only, rest frozen",
@@ -51,6 +51,12 @@
       "serves_sitemap": true,
       "serves_markdown": false
     },
+    "claude.dev": {
+      "status": "UNKNOWN \u2014 seen only as a redirect target",
+      "serves_llms_txt": true,
+      "serves_sitemap": true,
+      "serves_markdown": true
+    },
     "trust.anthropic.com": {
       "status": "UNKNOWN \u2014 seen only as a redirect target",
       "serves_llms_txt": false,
@@ -61,8 +67,10 @@
   "redirect_targets": [
     "academy.claude.com",
     "claude.com",
+    "claude.dev",
     "code.claude.com",
     "platform.claude.com",
+    "support.claude.com",
     "trust.anthropic.com"
   ],
   "github_org_anthropics": {
@@ -90,6 +98,7 @@
       "anthropics/anthropic-sdk-java",
       "anthropics/anthropic-sdk-php",
       "anthropics/anthropic-sdk-ruby",
+      "anthropics/anthropic-sdk-rust",
       "anthropics/apitools",
       "anthropics/argo-cd",
       "anthropics/art-paper-data",
@@ -154,6 +163,7 @@
       "anthropics/prompt-eng-interactive-tutorial",
       "anthropics/python-tblib",
       "anthropics/raft-rs",
+      "anthropics/rattle",
       "anthropics/rayon",
       "anthropics/rclone",
       "anthropics/redis-py",
@@ -174,8 +184,11 @@
       "anthropics/torchtyping",
       "anthropics/triton",
       "anthropics/uplifting-biomolecular-modeling",
+      "anthropics/via-align",
       "anthropics/xls"
     ]
   },
-  "review": []
+  "review": [
+    "claude.dev: reachable and serves .md, but not fetched"
+  ]
 }

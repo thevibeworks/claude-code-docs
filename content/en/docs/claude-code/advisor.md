@@ -16,9 +16,18 @@ agent:
 
 > [!NOTE]
 >
-> The advisor tool is experimental and requires the Anthropic API, [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), or [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md). On Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), it requires Claude Code v2.1.300 or later. It isn't available on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. Behavior, pricing, and availability may change.
+> The advisor tool is deprecated and requires the Anthropic API, [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), or [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md). On Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), it requires Claude Code v2.1.300 or later. It isn't available on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. Behavior, pricing, and availability may change.
 
 The advisor tool lets Claude consult a second, typically stronger model at key moments during a task, such as before committing to an approach, when stuck on a recurring error, or before declaring a task complete. The advisor receives the full conversation, including every tool call and result, and returns guidance that Claude applies before continuing.
+
+> [!WARNING]
+>
+> The advisor in Claude Code is deprecated and turns off on these dates:
+>
+> * **Claude subscriptions and Anthropic Console accounts**: January 5, 2027 UTC, or January 20, 2027 UTC for Enterprise organizations billed through AWS Marketplace
+> * **Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed)**: January 20, 2027 UTC with Claude Code v2.1.353 or later. To stop using the advisor on an earlier version, [turn it off yourself](#turn-the-advisor-off).
+>
+> Claude Code has been optimized to run without Advisor, so we recommend choosing a single strong model with [`/model`](https://code.claude.com/docs/en/model-config#setting-your-model) instead. To keep using the advisor after it turns off, set the [`CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR`](https://code.claude.com/docs/en/env-vars#variables) environment variable to `1`, then restart Claude Code. The variable requires Claude Code v2.1.353 or later.
 
 The advisor runs server-side on Anthropic's infrastructure as a [server tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), available to both subscription and API-billed accounts. You choose which model acts as the advisor, and Claude decides when to call it.
 
@@ -38,7 +47,7 @@ You can set the advisor model in three ways:
 * **`advisorModel` setting**: configure a persistent default in your [settings file](https://code.claude.com/docs/en/settings.md)
 * **`--advisor` flag**: set the advisor for a single session at launch
 
-Each of these enables the advisor for sessions whose main model [supports it](#choose-an-advisor-model). After the session starts, Claude Code shows an `Advisor Tool (experimental) is on and may use more tokens · /advisor` notification. To stop using the advisor, see [Turn the advisor off](#turn-the-advisor-off).
+The advisor requires a main model that [supports it](#choose-an-advisor-model). To stop using the advisor, see [Turn the advisor off](#turn-the-advisor-off).
 
 On some plans, Fable as the advisor also needs your [consent to bill Fable usage to usage credits](https://code.claude.com/docs/en/model-config.md#fable-and-usage-credits). For what happens before you have given that consent, see [Fable advisor and usage credits](#fable-advisor-and-usage-credits).
 
@@ -110,7 +119,7 @@ Claude Code ranks models by capability for the advisor role, and an advisor must
 
 Fable 5.2 requires Claude Code v2.1.321 or later, and Fable 5.1 requires v2.1.257 or later. Fable models require [Fable access](https://code.claude.com/docs/en/model-config.md#work-with-fable). Sonnet 5.5 as the advisor for an Opus 4.7 or Opus 4.8 main model requires Claude Code v2.1.287 or later. Haiku 5.5 as the main model or as the advisor requires Claude Code v2.1.293 or later.
 
-Set the advisor as `fable`, `opus`, or `sonnet`. These aliases resolve to Claude Code's [built-in default version](https://code.claude.com/docs/en/model-config.md#model-aliases) for each model family, which advances with new Claude Code releases. You can also pass a full model ID such as `claude-opus-5-5` or `claude-haiku-5-5`. Haiku 4.5 can call the advisor but can't act as one.
+Set the advisor as `fable`, `opus`, or `sonnet`. These aliases resolve to Claude Code's [default version](https://code.claude.com/docs/en/model-config.md#model-aliases) for each model family. You can also pass a full model ID such as `claude-opus-5-5` or `claude-haiku-5-5`. Haiku 4.5 can call the advisor but can't act as one.
 
 Subagents inherit the configured advisor and apply the same pairing check against their own model.
 
@@ -161,9 +170,9 @@ The advisor always receives the full conversation, and Claude controls the timin
 
 ## Cost
 
-When Claude calls the advisor, the advisor model reads the conversation, so each call consumes tokens at the advisor model's rates in addition to your main model's usage. How those advisor tokens are billed depends on how you pay:
+When Claude calls the advisor, the advisor model reads the conversation, so each call consumes tokens at the advisor model's rates in addition to your main model's usage. How those advisor tokens are billed depends on your account type:
 
-* **API billing**: you pay the advisor model's input and output rates for advisor tokens
+* **API billing**: advisor tokens are billed at the advisor model's input and output rates
 * **Subscription plans**: advisor usage counts toward your plan's usage limits, except that a Fable advisor bills to [usage credits](https://code.claude.com/docs/en/model-config.md#fable-and-usage-credits) on plans where Fable usage does
 
 For how a Fable advisor works with usage credits, see [Fable advisor and usage credits](#fable-advisor-and-usage-credits).
@@ -183,7 +192,7 @@ The advisor model's own read of the conversation is not cached. Each advisor cal
 * **Provider**: the Anthropic API, [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), or [Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md), not Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. On Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), the advisor requires Claude Code v2.1.300 or later.
 * **LLM gateway**: through an [LLM gateway](https://code.claude.com/docs/en/llm-gateway) configured with `ANTHROPIC_BASE_URL`, availability depends on whether the gateway forwards the request intact to the Anthropic API. If the gateway or its upstream doesn't recognize the advisor tool, see [Automatic retry and error forwarding](https://code.claude.com/docs/en/llm-gateway-protocol.md#automatic-retry-and-error-forwarding) for how Claude Code responds.
 * **Supported main model**: Fable, Opus 4.6 or later, Sonnet 4.6 or later, Haiku 4.5, or Haiku 5.5. See [Choose an advisor model](#choose-an-advisor-model) for which advisors each accepts.
-* **Feature-flag fetching**: unless you're on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), the advisor needs a feature flag fetched from Anthropic. A session with a variable that turns fetching off, such as `DISABLE_TELEMETRY`, doesn't have that flag. To check your session, see [which sessions skip the fetch or start without the flag](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching).
+* **Feature-flag fetching**: unless you're on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), the advisor needs a feature flag fetched from Anthropic. A session with a variable that turns fetching off, such as `DISABLE_TELEMETRY`, doesn't have that flag. To check your session, see [which sessions skip the fetch or start without the flag](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching). To use the advisor on the Anthropic API without the flag, set [`CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`](https://code.claude.com/docs/en/env-vars#variables).
 
 ## Turn the advisor off
 

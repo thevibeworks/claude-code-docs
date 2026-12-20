@@ -88,13 +88,41 @@ Import isn't available from Safari. To bring your sites over:
 2. Choose a browser to import from.
 3. Clear any site you don't want, then confirm. Every site starts selected, with banking, email, and sign-in providers labeled and listed first.
 
-To remove saved logins, open the same **⋮** menu and select **Clear browsing data**. You'll need to sign in to your sites again. The browser in Claude Code may be signed out too.
+To sign out of your sites, open the same **⋮** menu and select **Clear browsing data**. You'll need to sign in to your sites again. The browser in Claude Code may be signed out too.
 
 On Team and Enterprise plans, an owner can turn off cookie import. You won't see the option then, but you can still sign in to sites directly.
 
+### Secure sign-in form
+
+When a site asks you to sign in, Claude may show you a secure sign-in form. Check the site's address on the form, then enter your details or decline. The browser fills them in on the site, and the form is designed to keep your password out of your conversation with Claude. It doesn't remove every risk. For example, if a site shows what you entered, Claude may be able to read it.
+
+Once you're signed in, Claude can act as you on that site. The form needs Claude Desktop on macOS or Windows, and isn't available on every site or in every organization. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
+## Sign-in codes
+
+When a site asks for a one-time sign-in code, Claude can show you a secure sign-in form to type it into. The form is designed to keep a code you type out of your chat.
+
+Claude can also find the code in your connected apps, such as email, and offer it for you to approve. Select **Fill in** to use it, or **Type it instead**. Claude sees a code that it finds, and that code stays in the chat. On some sites, you'll need to type the code yourself. Check the site named on the form, and only enter or approve a code you asked for.
+
+Sign-in codes [aren't available in some organizations](https://claude.com/docs/cowork/browser-setup.md#secure-sign-in-form). On Team and Enterprise plans, an owner [controls whether Claude can find codes](https://claude.com/docs/cowork/browser-setup.md#allow-or-block-finding-sign-in-codes).
+
+### PINs, security answers, API keys, and passcodes
+
+Claude can also ask for a PIN, a security answer, or an API key in a secure form, which is designed to keep what you type out of your chat. If the site shows or keeps it on the page, Claude may be able to read it. The form isn't available on every site.
+
+If a page asks for a shared passcode, such as one for an event, Claude can ask you for it or offer one it found. A passcode that Claude finds stays in the chat. Passcodes aren't available in every organization.
+
+PINs, security answers, API keys, and passcodes need the latest version of Claude Desktop. On Team and Enterprise plans, the **One-time sign-in codes** setting must be on for Claude to offer a passcode it found.
+
+## CAPTCHAs and other human checks
+
+Claude is designed to ask you before it tries a CAPTCHA or other human check. In Claude Desktop, select **Let Claude try** to give permission, **Go to the page** to complete the check yourself, or **Dismiss** to have Claude leave it alone. Your permission covers one check on one site, for up to three minutes. **Let Claude try** isn't available on every site or in every task.
+
+On Team and Enterprise plans, an owner has to allow **Let Claude try** first. If you complete a check yourself, tell Claude when you're done. You're responsible for following each site's terms, including any limits on automated access.
+
 ## What Claude can see
 
-The built-in browser is separate from your own browser. Claude doesn't see your saved logins unless you choose to import them.
+The built-in browser is separate from your own browser. In the built-in browser, Claude doesn't see logins from your own browser unless you choose to import them.
 
 When you type into a page in the built-in browser, Claude is designed not to see:
 
@@ -103,7 +131,7 @@ When you type into a page in the built-in browser, Claude is designed not to see
 * One-time codes
 * Other information we detect as sensitive, such as Social Security numbers
 
-Detection won't catch everything. Other sensitive information you enter might enter Claude's context.
+Detection won't catch everything. Other sensitive information you enter might enter Claude's context. Claude does see a [sign-in code that it finds](#sign-in-codes) in your connected apps.
 
 > [!WARNING]
 >

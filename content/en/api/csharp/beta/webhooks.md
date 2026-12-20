@@ -13,13 +13,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "agent.archived"`
 
-  - `required string ID`
+  - `required string AgentID`
 
     ID of the agent that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Created Event Data
 
@@ -27,13 +33,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "agent.created"`
 
-  - `required string ID`
+  - `required string AgentID`
 
     ID of the agent that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Deleted Event Data
 
@@ -41,13 +53,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "agent.deleted"`
 
-  - `required string ID`
+  - `required string AgentID`
 
     ID of the agent that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Agent Updated Event Data
 
@@ -55,7 +73,7 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "agent.updated"`
 
-  - `required string ID`
+  - `required string AgentID`
 
     ID of the agent that triggered the event.
 
@@ -63,19 +81,31 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `required string WorkspaceID`
 
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Archived Event Data
 
 - `class BetaWebhookDeploymentArchivedEventData`
 
   - `JsonElement Type = "deployment.archived"`
 
-  - `required string ID`
+  - `required string DeploymentID`
 
     ID of the deployment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Created Event Data
 
@@ -83,13 +113,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "deployment.created"`
 
-  - `required string ID`
+  - `required string DeploymentID`
 
     ID of the deployment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Deleted Event Data
 
@@ -97,13 +133,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "deployment.deleted"`
 
-  - `required string ID`
+  - `required string DeploymentID`
 
     ID of the deployment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Paused Event Data
 
@@ -111,13 +153,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "deployment.paused"`
 
-  - `required string ID`
+  - `required string DeploymentID`
 
     ID of the deployment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Failed Event Data
 
@@ -125,13 +173,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "deployment_run.failed"`
 
-  - `required string ID`
+  - `required string DeploymentRunID`
 
     ID of the deployment run that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Started Event Data
 
@@ -139,13 +193,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "deployment_run.started"`
 
-  - `required string ID`
+  - `required string DeploymentRunID`
 
     ID of the deployment run that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Run Succeeded Event Data
 
@@ -153,7 +213,7 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "deployment_run.succeeded"`
 
-  - `required string ID`
+  - `required string DeploymentRunID`
 
     ID of the deployment run that triggered the event.
 
@@ -161,19 +221,31 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `required string WorkspaceID`
 
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Deployment Unpaused Event Data
 
 - `class BetaWebhookDeploymentUnpausedEventData`
 
   - `JsonElement Type = "deployment.unpaused"`
 
-  - `required string ID`
+  - `required string DeploymentID`
 
     ID of the deployment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Deployment Updated Event Data
 
@@ -181,7 +253,7 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "deployment.updated"`
 
-  - `required string ID`
+  - `required string DeploymentID`
 
     ID of the deployment that triggered the event.
 
@@ -189,19 +261,31 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `required string WorkspaceID`
 
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Environment Archived Event Data
 
 - `class BetaWebhookEnvironmentArchivedEventData`
 
   - `JsonElement Type = "environment.archived"`
 
-  - `required string ID`
+  - `required string EnvironmentID`
 
     ID of the environment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Created Event Data
 
@@ -209,13 +293,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "environment.created"`
 
-  - `required string ID`
+  - `required string EnvironmentID`
 
     ID of the environment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Deleted Event Data
 
@@ -223,13 +313,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "environment.deleted"`
 
-  - `required string ID`
+  - `required string EnvironmentID`
 
     ID of the environment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Environment Updated Event Data
 
@@ -237,13 +333,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "environment.updated"`
 
-  - `required string ID`
+  - `required string EnvironmentID`
 
     ID of the environment that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Event
 
@@ -269,175 +371,253 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `JsonElement Type = "session.created"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionPendingEventData`
 
       - `JsonElement Type = "session.pending"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionRunningEventData`
 
       - `JsonElement Type = "session.running"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionIdledEventData`
 
       - `JsonElement Type = "session.idled"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionRequiresActionEventData`
 
       - `JsonElement Type = "session.requires_action"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionArchivedEventData`
 
       - `JsonElement Type = "session.archived"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionDeletedEventData`
 
       - `JsonElement Type = "session.deleted"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusRescheduledEventData`
 
       - `JsonElement Type = "session.status_rescheduled"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusRunStartedEventData`
 
       - `JsonElement Type = "session.status_run_started"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusIdledEventData`
 
       - `JsonElement Type = "session.status_idled"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusTerminatedEventData`
 
       - `JsonElement Type = "session.status_terminated"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionThreadCreatedEventData`
 
       - `JsonElement Type = "session.thread_created"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
-
-      - `required string OrganizationID`
 
       - `required string SessionThreadID`
 
         ID of the session thread this event refers to.
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionThreadIdledEventData`
 
       - `JsonElement Type = "session.thread_idled"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
-
-      - `required string OrganizationID`
 
       - `required string SessionThreadID`
 
         ID of the session thread this event refers to.
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionThreadTerminatedEventData`
 
       - `JsonElement Type = "session.thread_terminated"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
-
-      - `required string OrganizationID`
 
       - `required string SessionThreadID`
 
@@ -445,111 +625,159 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
       - `JsonElement Type = "session.outcome_evaluation_ended"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCreatedEventData`
 
       - `JsonElement Type = "vault.created"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string VaultID`
 
         ID of the vault that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultArchivedEventData`
 
       - `JsonElement Type = "vault.archived"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string VaultID`
 
         ID of the vault that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultDeletedEventData`
 
       - `JsonElement Type = "vault.deleted"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string VaultID`
 
         ID of the vault that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialCreatedEventData`
 
       - `JsonElement Type = "vault_credential.created"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string VaultCredentialID`
 
         ID of the vault credential that triggered the event.
-
-      - `required string OrganizationID`
 
       - `required string VaultID`
 
         ID of the vault that owns this credential.
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialArchivedEventData`
 
       - `JsonElement Type = "vault_credential.archived"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string VaultCredentialID`
 
         ID of the vault credential that triggered the event.
-
-      - `required string OrganizationID`
 
       - `required string VaultID`
 
         ID of the vault that owns this credential.
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialDeletedEventData`
 
       - `JsonElement Type = "vault_credential.deleted"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string VaultCredentialID`
 
         ID of the vault credential that triggered the event.
-
-      - `required string OrganizationID`
 
       - `required string VaultID`
 
         ID of the vault that owns this credential.
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialRefreshFailedEventData`
 
       - `JsonElement Type = "vault_credential.refresh_failed"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string VaultCredentialID`
 
         ID of the vault credential that triggered the event.
-
-      - `required string OrganizationID`
 
       - `required string VaultID`
 
@@ -557,59 +785,89 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookSessionUpdatedEventData`
 
       - `JsonElement Type = "session.updated"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookAgentCreatedEventData`
 
       - `JsonElement Type = "agent.created"`
 
-      - `required string ID`
+      - `required string AgentID`
 
         ID of the agent that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookAgentArchivedEventData`
 
       - `JsonElement Type = "agent.archived"`
 
-      - `required string ID`
+      - `required string AgentID`
 
         ID of the agent that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookAgentDeletedEventData`
 
       - `JsonElement Type = "agent.deleted"`
 
-      - `required string ID`
+      - `required string AgentID`
 
         ID of the agent that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentPausedEventData`
 
       - `JsonElement Type = "deployment.paused"`
 
-      - `required string ID`
+      - `required string DeploymentID`
 
         ID of the deployment that triggered the event.
 
@@ -617,11 +875,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentRunFailedEventData`
 
       - `JsonElement Type = "deployment_run.failed"`
 
-      - `required string ID`
+      - `required string DeploymentRunID`
 
         ID of the deployment run that triggered the event.
 
@@ -629,35 +893,53 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentCreatedEventData`
 
       - `JsonElement Type = "deployment.created"`
 
-      - `required string ID`
+      - `required string DeploymentID`
 
         ID of the deployment that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentUpdatedEventData`
 
       - `JsonElement Type = "deployment.updated"`
 
-      - `required string ID`
+      - `required string DeploymentID`
 
         ID of the deployment that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentUnpausedEventData`
 
       - `JsonElement Type = "deployment.unpaused"`
 
-      - `required string ID`
+      - `required string DeploymentID`
 
         ID of the deployment that triggered the event.
 
@@ -665,11 +947,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookAgentUpdatedEventData`
 
       - `JsonElement Type = "agent.updated"`
 
-      - `required string ID`
+      - `required string AgentID`
 
         ID of the agent that triggered the event.
 
@@ -677,23 +965,35 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentArchivedEventData`
 
       - `JsonElement Type = "deployment.archived"`
 
-      - `required string ID`
+      - `required string DeploymentID`
 
         ID of the deployment that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentRunStartedEventData`
 
       - `JsonElement Type = "deployment_run.started"`
 
-      - `required string ID`
+      - `required string DeploymentRunID`
 
         ID of the deployment run that triggered the event.
 
@@ -701,11 +1001,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentDeletedEventData`
 
       - `JsonElement Type = "deployment.deleted"`
 
-      - `required string ID`
+      - `required string DeploymentID`
 
         ID of the deployment that triggered the event.
 
@@ -713,11 +1019,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentRunSucceededEventData`
 
       - `JsonElement Type = "deployment_run.succeeded"`
 
-      - `required string ID`
+      - `required string DeploymentRunID`
 
         ID of the deployment run that triggered the event.
 
@@ -725,47 +1037,71 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookEnvironmentCreatedEventData`
 
       - `JsonElement Type = "environment.created"`
 
-      - `required string ID`
+      - `required string EnvironmentID`
 
         ID of the environment that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookEnvironmentUpdatedEventData`
 
       - `JsonElement Type = "environment.updated"`
 
-      - `required string ID`
+      - `required string EnvironmentID`
 
         ID of the environment that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookEnvironmentArchivedEventData`
 
       - `JsonElement Type = "environment.archived"`
 
-      - `required string ID`
+      - `required string EnvironmentID`
 
         ID of the environment that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookEnvironmentDeletedEventData`
 
       - `JsonElement Type = "environment.deleted"`
 
-      - `required string ID`
+      - `required string EnvironmentID`
 
         ID of the environment that triggered the event.
 
@@ -773,35 +1109,53 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookMemoryStoreCreatedEventData`
 
       - `JsonElement Type = "memory_store.created"`
 
-      - `required string ID`
+      - `required string MemoryStoreID`
 
         ID of the memory store that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookMemoryStoreArchivedEventData`
 
       - `JsonElement Type = "memory_store.archived"`
 
-      - `required string ID`
+      - `required string MemoryStoreID`
 
         ID of the memory store that triggered the event.
 
       - `required string OrganizationID`
 
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookMemoryStoreDeletedEventData`
 
       - `JsonElement Type = "memory_store.deleted"`
 
-      - `required string ID`
+      - `required string MemoryStoreID`
 
         ID of the memory store that triggered the event.
 
@@ -809,95 +1163,149 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
       - `required string WorkspaceID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookSessionBudgetReachedEventData`
 
       - `JsonElement Type = "session.budget_reached"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string SessionID`
 
         ID of the session that triggered the event.
 
-      - `required string OrganizationID`
-
       - `required string WorkspaceID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
       - `JsonElement Type = "user_profile.enforcement_action_opened"`
 
-      - `required string ID`
-
-        ID of the user profile the enforcement action is on.
-
       - `required string EnforcementActionID`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `required string OrganizationID`
+
+      - `required string UserProfileID`
+
+        ID of the user profile the enforcement action is on.
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
       - `JsonElement Type = "user_profile.enforcement_action_resolved"`
 
-      - `required string ID`
-
-        ID of the user profile the enforcement action is on.
-
       - `required string EnforcementActionID`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `required string OrganizationID`
 
+      - `required string UserProfileID`
+
+        ID of the user profile the enforcement action is on.
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
       - `JsonElement Type = "user_profile.program_status_updated"`
 
-      - `required string ID`
+      - `required string OrganizationID`
+
+      - `required string UserProfileID`
 
         ID of the user profile that triggered the event.
 
-      - `required string OrganizationID`
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookExternalKeyFailedEventData`
 
       - `JsonElement Type = "external_key.failed"`
 
-      - `required string ID`
+      - `required string ExternalKeyID`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `required string OrganizationID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookExternalKeyRecoveredEventData`
 
       - `JsonElement Type = "external_key.recovered"`
 
-      - `required string ID`
+      - `required string ExternalKeyID`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `required string OrganizationID`
 
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookExternalStorageFailedEventData`
 
       - `JsonElement Type = "external_storage.failed"`
 
-      - `required string ID`
+      - `required string ExternalStorageID`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `required string OrganizationID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookExternalStorageRecoveredEventData`
 
       - `JsonElement Type = "external_storage.recovered"`
 
-      - `required string ID`
+      - `required string ExternalStorageID`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `required string OrganizationID`
+
+      - `required string ID`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Event Data
 
@@ -907,175 +1315,253 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `JsonElement Type = "session.created"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionPendingEventData`
 
     - `JsonElement Type = "session.pending"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionRunningEventData`
 
     - `JsonElement Type = "session.running"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionIdledEventData`
 
     - `JsonElement Type = "session.idled"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionRequiresActionEventData`
 
     - `JsonElement Type = "session.requires_action"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionArchivedEventData`
 
     - `JsonElement Type = "session.archived"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionDeletedEventData`
 
     - `JsonElement Type = "session.deleted"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusRescheduledEventData`
 
     - `JsonElement Type = "session.status_rescheduled"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusRunStartedEventData`
 
     - `JsonElement Type = "session.status_run_started"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusIdledEventData`
 
     - `JsonElement Type = "session.status_idled"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionStatusTerminatedEventData`
 
     - `JsonElement Type = "session.status_terminated"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionThreadCreatedEventData`
 
     - `JsonElement Type = "session.thread_created"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
-
-    - `required string OrganizationID`
 
     - `required string SessionThreadID`
 
       ID of the session thread this event refers to.
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionThreadIdledEventData`
 
     - `JsonElement Type = "session.thread_idled"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
-
-    - `required string OrganizationID`
 
     - `required string SessionThreadID`
 
       ID of the session thread this event refers to.
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookSessionThreadTerminatedEventData`
 
     - `JsonElement Type = "session.thread_terminated"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
-
-    - `required string OrganizationID`
 
     - `required string SessionThreadID`
 
@@ -1083,111 +1569,159 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
     - `JsonElement Type = "session.outcome_evaluation_ended"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCreatedEventData`
 
     - `JsonElement Type = "vault.created"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string VaultID`
 
       ID of the vault that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultArchivedEventData`
 
     - `JsonElement Type = "vault.archived"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string VaultID`
 
       ID of the vault that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultDeletedEventData`
 
     - `JsonElement Type = "vault.deleted"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string VaultID`
 
       ID of the vault that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialCreatedEventData`
 
     - `JsonElement Type = "vault_credential.created"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string VaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `required string OrganizationID`
 
     - `required string VaultID`
 
       ID of the vault that owns this credential.
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialArchivedEventData`
 
     - `JsonElement Type = "vault_credential.archived"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string VaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `required string OrganizationID`
 
     - `required string VaultID`
 
       ID of the vault that owns this credential.
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialDeletedEventData`
 
     - `JsonElement Type = "vault_credential.deleted"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string VaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `required string OrganizationID`
 
     - `required string VaultID`
 
       ID of the vault that owns this credential.
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookVaultCredentialRefreshFailedEventData`
 
     - `JsonElement Type = "vault_credential.refresh_failed"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string VaultCredentialID`
 
       ID of the vault credential that triggered the event.
-
-    - `required string OrganizationID`
 
     - `required string VaultID`
 
@@ -1195,59 +1729,89 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookSessionUpdatedEventData`
 
     - `JsonElement Type = "session.updated"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookAgentCreatedEventData`
 
     - `JsonElement Type = "agent.created"`
 
-    - `required string ID`
+    - `required string AgentID`
 
       ID of the agent that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookAgentArchivedEventData`
 
     - `JsonElement Type = "agent.archived"`
 
-    - `required string ID`
+    - `required string AgentID`
 
       ID of the agent that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookAgentDeletedEventData`
 
     - `JsonElement Type = "agent.deleted"`
 
-    - `required string ID`
+    - `required string AgentID`
 
       ID of the agent that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentPausedEventData`
 
     - `JsonElement Type = "deployment.paused"`
 
-    - `required string ID`
+    - `required string DeploymentID`
 
       ID of the deployment that triggered the event.
 
@@ -1255,11 +1819,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentRunFailedEventData`
 
     - `JsonElement Type = "deployment_run.failed"`
 
-    - `required string ID`
+    - `required string DeploymentRunID`
 
       ID of the deployment run that triggered the event.
 
@@ -1267,35 +1837,53 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentCreatedEventData`
 
     - `JsonElement Type = "deployment.created"`
 
-    - `required string ID`
+    - `required string DeploymentID`
 
       ID of the deployment that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentUpdatedEventData`
 
     - `JsonElement Type = "deployment.updated"`
 
-    - `required string ID`
+    - `required string DeploymentID`
 
       ID of the deployment that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentUnpausedEventData`
 
     - `JsonElement Type = "deployment.unpaused"`
 
-    - `required string ID`
+    - `required string DeploymentID`
 
       ID of the deployment that triggered the event.
 
@@ -1303,11 +1891,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookAgentUpdatedEventData`
 
     - `JsonElement Type = "agent.updated"`
 
-    - `required string ID`
+    - `required string AgentID`
 
       ID of the agent that triggered the event.
 
@@ -1315,23 +1909,35 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentArchivedEventData`
 
     - `JsonElement Type = "deployment.archived"`
 
-    - `required string ID`
+    - `required string DeploymentID`
 
       ID of the deployment that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookDeploymentRunStartedEventData`
 
     - `JsonElement Type = "deployment_run.started"`
 
-    - `required string ID`
+    - `required string DeploymentRunID`
 
       ID of the deployment run that triggered the event.
 
@@ -1339,11 +1945,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentDeletedEventData`
 
     - `JsonElement Type = "deployment.deleted"`
 
-    - `required string ID`
+    - `required string DeploymentID`
 
       ID of the deployment that triggered the event.
 
@@ -1351,11 +1963,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookDeploymentRunSucceededEventData`
 
     - `JsonElement Type = "deployment_run.succeeded"`
 
-    - `required string ID`
+    - `required string DeploymentRunID`
 
       ID of the deployment run that triggered the event.
 
@@ -1363,47 +1981,71 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookEnvironmentCreatedEventData`
 
     - `JsonElement Type = "environment.created"`
 
-    - `required string ID`
+    - `required string EnvironmentID`
 
       ID of the environment that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookEnvironmentUpdatedEventData`
 
     - `JsonElement Type = "environment.updated"`
 
-    - `required string ID`
+    - `required string EnvironmentID`
 
       ID of the environment that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookEnvironmentArchivedEventData`
 
     - `JsonElement Type = "environment.archived"`
 
-    - `required string ID`
+    - `required string EnvironmentID`
 
       ID of the environment that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookEnvironmentDeletedEventData`
 
     - `JsonElement Type = "environment.deleted"`
 
-    - `required string ID`
+    - `required string EnvironmentID`
 
       ID of the environment that triggered the event.
 
@@ -1411,35 +2053,53 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookMemoryStoreCreatedEventData`
 
     - `JsonElement Type = "memory_store.created"`
 
-    - `required string ID`
+    - `required string MemoryStoreID`
 
       ID of the memory store that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookMemoryStoreArchivedEventData`
 
     - `JsonElement Type = "memory_store.archived"`
 
-    - `required string ID`
+    - `required string MemoryStoreID`
 
       ID of the memory store that triggered the event.
 
     - `required string OrganizationID`
 
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookMemoryStoreDeletedEventData`
 
     - `JsonElement Type = "memory_store.deleted"`
 
-    - `required string ID`
+    - `required string MemoryStoreID`
 
       ID of the memory store that triggered the event.
 
@@ -1447,95 +2107,149 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
     - `required string WorkspaceID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookSessionBudgetReachedEventData`
 
     - `JsonElement Type = "session.budget_reached"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string SessionID`
 
       ID of the session that triggered the event.
 
-    - `required string OrganizationID`
-
     - `required string WorkspaceID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
     - `JsonElement Type = "user_profile.enforcement_action_opened"`
 
-    - `required string ID`
-
-      ID of the user profile the enforcement action is on.
-
     - `required string EnforcementActionID`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `required string OrganizationID`
+
+    - `required string UserProfileID`
+
+      ID of the user profile the enforcement action is on.
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
     - `JsonElement Type = "user_profile.enforcement_action_resolved"`
 
-    - `required string ID`
-
-      ID of the user profile the enforcement action is on.
-
     - `required string EnforcementActionID`
 
       ID (`enac_...`) of the enforcement action that was opened or resolved.
 
     - `required string OrganizationID`
 
+    - `required string UserProfileID`
+
+      ID of the user profile the enforcement action is on.
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
     - `JsonElement Type = "user_profile.program_status_updated"`
 
-    - `required string ID`
+    - `required string OrganizationID`
+
+    - `required string UserProfileID`
 
       ID of the user profile that triggered the event.
 
-    - `required string OrganizationID`
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookExternalKeyFailedEventData`
 
     - `JsonElement Type = "external_key.failed"`
 
-    - `required string ID`
+    - `required string ExternalKeyID`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `required string OrganizationID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookExternalKeyRecoveredEventData`
 
     - `JsonElement Type = "external_key.recovered"`
 
-    - `required string ID`
+    - `required string ExternalKeyID`
 
       ID (`ekey_...`) of the external key that stopped working or works again.
 
     - `required string OrganizationID`
 
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
+
   - `class BetaWebhookExternalStorageFailedEventData`
 
     - `JsonElement Type = "external_storage.failed"`
 
-    - `required string ID`
+    - `required string ExternalStorageID`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `required string OrganizationID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
   - `class BetaWebhookExternalStorageRecoveredEventData`
 
     - `JsonElement Type = "external_storage.recovered"`
 
-    - `required string ID`
+    - `required string ExternalStorageID`
 
       ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
     - `required string OrganizationID`
+
+    - `required string ID`
+
+      **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+      ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Failed Event Data
 
@@ -1543,11 +2257,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "external_key.failed"`
 
-  - `required string ID`
+  - `required string ExternalKeyID`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `required string OrganizationID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Key Recovered Event Data
 
@@ -1555,11 +2275,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "external_key.recovered"`
 
-  - `required string ID`
+  - `required string ExternalKeyID`
 
     ID (`ekey_...`) of the external key that stopped working or works again.
 
   - `required string OrganizationID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Failed Event Data
 
@@ -1567,11 +2293,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "external_storage.failed"`
 
-  - `required string ID`
+  - `required string ExternalStorageID`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `required string OrganizationID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook External Storage Recovered Event Data
 
@@ -1579,11 +2311,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "external_storage.recovered"`
 
-  - `required string ID`
+  - `required string ExternalStorageID`
 
     ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
   - `required string OrganizationID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Archived Event Data
 
@@ -1591,13 +2329,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "memory_store.archived"`
 
-  - `required string ID`
+  - `required string MemoryStoreID`
 
     ID of the memory store that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Created Event Data
 
@@ -1605,13 +2349,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "memory_store.created"`
 
-  - `required string ID`
+  - `required string MemoryStoreID`
 
     ID of the memory store that triggered the event.
 
   - `required string OrganizationID`
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Memory Store Deleted Event Data
 
@@ -1619,7 +2369,7 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "memory_store.deleted"`
 
-  - `required string ID`
+  - `required string MemoryStoreID`
 
     ID of the memory store that triggered the event.
 
@@ -1627,19 +2377,31 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `required string WorkspaceID`
 
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Archived Event Data
 
 - `class BetaWebhookSessionArchivedEventData`
 
   - `JsonElement Type = "session.archived"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Budget Reached Event Data
 
@@ -1647,13 +2409,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.budget_reached"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Created Event Data
 
@@ -1661,13 +2429,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.created"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Deleted Event Data
 
@@ -1675,13 +2449,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.deleted"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Idled Event Data
 
@@ -1689,13 +2469,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.idled"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Outcome Evaluation Ended Event Data
 
@@ -1703,13 +2489,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.outcome_evaluation_ended"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Pending Event Data
 
@@ -1717,13 +2509,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.pending"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Requires Action Event Data
 
@@ -1731,13 +2529,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.requires_action"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Running Event Data
 
@@ -1745,13 +2549,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.running"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Idled Event Data
 
@@ -1759,13 +2569,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.status_idled"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Rescheduled Event Data
 
@@ -1773,13 +2589,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.status_rescheduled"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Run Started Event Data
 
@@ -1787,13 +2609,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.status_run_started"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Status Terminated Event Data
 
@@ -1801,13 +2629,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.status_terminated"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Created Event Data
 
@@ -1815,17 +2649,23 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.thread_created"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
-
-  - `required string OrganizationID`
 
   - `required string SessionThreadID`
 
     ID of the session thread this event refers to.
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Idled Event Data
 
@@ -1833,17 +2673,23 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.thread_idled"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
-
-  - `required string OrganizationID`
 
   - `required string SessionThreadID`
 
     ID of the session thread this event refers to.
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Session Thread Terminated Event Data
 
@@ -1851,11 +2697,11 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "session.thread_terminated"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
-
-  - `required string OrganizationID`
 
   - `required string SessionThreadID`
 
@@ -1863,19 +2709,31 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `required string WorkspaceID`
 
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Session Updated Event Data
 
 - `class BetaWebhookSessionUpdatedEventData`
 
   - `JsonElement Type = "session.updated"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string SessionID`
 
     ID of the session that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Opened Event Data
 
@@ -1883,15 +2741,21 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "user_profile.enforcement_action_opened"`
 
-  - `required string ID`
-
-    ID of the user profile the enforcement action is on.
-
   - `required string EnforcementActionID`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `required string OrganizationID`
+
+  - `required string UserProfileID`
+
+    ID of the user profile the enforcement action is on.
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Enforcement Action Resolved Event Data
 
@@ -1899,15 +2763,21 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "user_profile.enforcement_action_resolved"`
 
-  - `required string ID`
-
-    ID of the user profile the enforcement action is on.
-
   - `required string EnforcementActionID`
 
     ID (`enac_...`) of the enforcement action that was opened or resolved.
 
   - `required string OrganizationID`
+
+  - `required string UserProfileID`
+
+    ID of the user profile the enforcement action is on.
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook User Profile Program Status Updated Event Data
 
@@ -1915,11 +2785,17 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "user_profile.program_status_updated"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string UserProfileID`
 
     ID of the user profile that triggered the event.
 
-  - `required string OrganizationID`
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Archived Event Data
 
@@ -1927,13 +2803,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "vault.archived"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string VaultID`
 
     ID of the vault that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Created Event Data
 
@@ -1941,13 +2823,19 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "vault.created"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string VaultID`
 
     ID of the vault that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Archived Event Data
 
@@ -1955,17 +2843,23 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "vault_credential.archived"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string VaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `required string OrganizationID`
 
   - `required string VaultID`
 
     ID of the vault that owns this credential.
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Created Event Data
 
@@ -1973,17 +2867,23 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "vault_credential.created"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string VaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `required string OrganizationID`
 
   - `required string VaultID`
 
     ID of the vault that owns this credential.
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Deleted Event Data
 
@@ -1991,17 +2891,23 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "vault_credential.deleted"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string VaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `required string OrganizationID`
 
   - `required string VaultID`
 
     ID of the vault that owns this credential.
 
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
 
 ### Beta Webhook Vault Credential Refresh Failed Event Data
 
@@ -2009,11 +2915,11 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `JsonElement Type = "vault_credential.refresh_failed"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string VaultCredentialID`
 
     ID of the vault credential that triggered the event.
-
-  - `required string OrganizationID`
 
   - `required string VaultID`
 
@@ -2021,16 +2927,28 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/webhooks
 
   - `required string WorkspaceID`
 
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.
+
 ### Beta Webhook Vault Deleted Event Data
 
 - `class BetaWebhookVaultDeletedEventData`
 
   - `JsonElement Type = "vault.deleted"`
 
-  - `required string ID`
+  - `required string OrganizationID`
+
+  - `required string VaultID`
 
     ID of the vault that triggered the event.
 
-  - `required string OrganizationID`
-
   - `required string WorkspaceID`
+
+  - `required string ID`
+
+    **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+    ID of the resource named by the prefix of `type`.

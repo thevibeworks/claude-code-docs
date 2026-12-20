@@ -29,7 +29,7 @@ Before you begin, it helps to have gone through our [Build an MCP Server](https:
 > * macOS, Windows, or Linux computer
 > * Latest Python version installed
 > * Latest version of `uv` installed
-> * You must use the Python MCP SDK 2.0.0 or higher
+> * You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/))
 >
 > ## Setting Up Your Environment
 >

@@ -93,6 +93,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `StorageQuotaExceededException` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `CMEKContextUnavailableException` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.

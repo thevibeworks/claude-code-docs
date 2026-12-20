@@ -28,7 +28,9 @@ Check the following before you set a pooled budget:
 
 ## Choose starting amounts
 
-Base your first amounts on last month's actual spend, not an estimate. You need two numbers for the group. Editing limits for a group suggests these automatically. You can also verify them in **Analytics**:
+If the group already has limits, look for "Switch to a pooled budget" when you set the budget. It suggests a pooled budget equal to the group's current limits added together, and it doubles individual limits. If the group doesn't have limits yet, or you don't see that option, use the guidance below.
+
+Base your first amounts on last month's actual spend, not an estimate. You need two numbers for the group. Adding or editing limits for a group can suggest these automatically. You can also verify them in **Analytics**:
 
 - **Last month's spend for the group:** In **Analytics**, filter the members table to the group and add up the spend.
 
@@ -46,25 +48,27 @@ Set the pooled budget and the member monthly limit together from the group's row
 
 2. Scroll to **Spend limits** and select the "By group/tier" tab.
 
-3. Find the group, click the menu button to the right, and select "Edit limit and budget."
+3. Find the group, click the menu button to the right, and select "Edit limit and budget" (or "Edit pooled budget," if you see it).
 
-4. Under **Monthly pooled budget**, select "Set amount." A suggested amount based on the group's recent usage is filled in, and you can change it.
+4. Under **Monthly pooled budget**, enter an amount. If you see "Set amount," select it first: A suggested amount based on the group's recent usage is filled in, and you can change it.
 
-5. Under **Member monthly limit**, click "Use" to apply the suggested limit, or enter your own. If you don't want a member limit, select "No member limit."
+  - If you see "Switch to a pooled budget" instead, click it, then click "Create pooled budget" and skip the remaining steps. This also doubles the group's individual limit and any custom limits set for specific members, up to the pooled budget. You'll see the group's new individual limit before you confirm, but not the new custom limits, so check those afterward.
+
+5. Under **Individual limit** (the member monthly limit), enter an amount, or click "Add individual limit" first if you see it. If you see **Member monthly limit** instead, click "Use" to apply the suggested limit, or enter your own. If you don't want a member limit, select "No member limit" or click "Remove," whichever you see.
 
 6. Click "Save."
 
-If the member monthly limit is too low for the pooled budget, you'll see a warning with an option to raise it.
+If the limit for each member is too low for the pooled budget, you'll see either the lowest limit you can save or a warning with an option to raise it.
 
-If the group doesn't have a spend limit yet, you can set a pooled budget when you add one. On the "By group/tier" tab, click the add button, select the group, set the amount under **Monthly pooled budget**, and click "Add spend limit." A monthly limit is optional.
+If the group doesn't have a spend limit yet, you can set a pooled budget when you add one. On the "By group/tier" tab, click the add button, select the group, set the amount under **Monthly pooled budget**, and click "Add pooled budget" or "Add spend limit," whichever you see. A monthly limit is optional.
 
 ## Change, freeze, or turn off a pooled budget
 
-- **Change the amount:** Select "Edit limit and budget" in the group's row menu and enter a new amount.
+- **Change the amount:** Select "Edit limit and budget" (or "Edit pooled budget," if you see it) in the group's row menu and enter a new amount.
 
-- **Freeze the group:** Set the pooled budget to $0. Group members can no longer spend from this pooled budget.
+- **Freeze the group:** Set the pooled budget to $0, if the screen accepts it. Group members can no longer spend from this pooled budget.
 
-- **Pause the pooled budget:** Select "Paused." The amount is kept but not enforced until you select "Set amount" again. To remove the pool, select "No pooled budget."
+- **Pause the pooled budget:** Select "Paused" if you see it. The amount is kept but not enforced until you select "Set amount" again. To remove the pool, select "No pooled budget," or "Remove budget" in the group's row menu, whichever you see. If you see neither, remove the group's spend limit.
 
 - **Remove the group's spend limit:** This also removes the group's pooled budget.
 
@@ -90,7 +94,7 @@ With a custom order, the first pooled budget in your list with budget remaining 
 
 Check pooled budget usage at any time in the **Pooled budget** column on the "By group/tier" tab in **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**. The column shows each group's pooled budget and how much of it has been used this month. The bar turns amber at 75% and red at 90%. A dash means the group has no pooled budget.
 
-When a pooled budget reaches 50%, 75%, 95%, and 100% of its monthly amount, everyone with the Billing permission gets an email, and a notice for the group appears at the top of Organization settings and on the Usage page. Click "View group" in the notice to go to the group's row, then dismiss the notice once you've acted on it.
+When a pooled budget reaches 50%, 75%, 95%, and 100% of its monthly amount, everyone with the Billing permission gets an email, and a notice for the group appears at the top of Organization settings and on the Usage page. Click "View group" in the notice to go to the group's row, or "Raise budget" if you see it, then dismiss the notice once you've acted on it.
 
 To tell whether your amounts are right, also check the number of requests under **Review requests**. If a pooled budget is 75% used before the 20th of the month, consider raising it by 50%. If users keep requesting more, raise the member monthly limit.
 

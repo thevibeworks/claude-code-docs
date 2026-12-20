@@ -34,24 +34,24 @@ This table below lists the beta and research preview features currently availabl
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------- |
 | **[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**                                                                         | API and developer | Beta       |
 | **[Claude Code Security Center](https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code)**                                     | Claude Code       | Beta       |
-| **[Certified queries in Claude Data](https://support.claude.com/en/articles/17454700)**                                                                          | Artifacts         | Beta       |
-| **[Live sharing in Claude Data](https://support.claude.com/en/articles/17454700)**                                                                               | Artifacts         | Beta       |
-| **[Claude Motion](https://support.claude.com/en/articles/17454997)**                                                                                             | Artifacts         | Beta       |
-| **[Claude Sheets](https://support.claude.com/en/articles/18324300)**                                                                                             | Artifacts         | Beta       |
-| **[Claude Whiteboards](https://support.claude.com/en/articles/18324319)**                                                                                        | Artifacts         | Beta       |
 | **[Explore](https://support.claude.com/en/articles/18944521)**                                                                                                   | Artifacts         | Beta       |
 | **[Claude profiles](https://support.claude.com/en/articles/18519800)**                                                                                           | Artifacts         | Beta       |
 | **[Install artifacts as apps](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)**                                                   | Artifacts         | Beta       |
+| **[Widgets on Android](https://support.claude.com/en/articles/18999073)**                                                                                        | Artifacts         | Beta       |
+| **[Widgets on iPhone and iPad](https://support.claude.com/en/articles/18999074)**                                                                                | Artifacts         | Beta       |
 | **[File upload checks in inference hooks](https://support.claude.com/en/articles/16059458)**                                                                     | Enterprise admin  | Beta       |
 | **[Sensitivity labels in the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#sensitivity-labels)**                     | Enterprise admin  | Beta       |
 | **[Sign members out through the Admin API](https://platform.claude.com/docs/en/manage-claude/user-management#sign-a-member-out-everywhere)**                     | Enterprise admin  | Beta       |
 | **[Self-serve IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist)**                                                                    | Enterprise admin  | Beta       |
 | **[Claude Desktop settings in Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)** | Enterprise admin  | Beta       |
-| **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**                               | Enterprise admin  | Beta       |
+| **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)**                                                                                         | Enterprise admin  | Beta       |
 | **[Personal Finance](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**                                                         | Connectors        | Beta       |
-| **[File transfers with connectors](https://support.claude.com/en/articles/18534325)**                                                                            | Connectors        | Beta       |
+| **[File transfers with connectors in Claude Code on the web](https://support.claude.com/en/articles/18534325)**                                                  | Connectors        | Beta       |
+| **[Sign in to other apps with Claude](https://support.claude.com/en/articles/19079089)**                                                                         | Connectors        | Beta       |
 | **[Projects (new version)](https://support.claude.com/en/articles/18672918)**                                                                                    | Projects          | Beta       |
 | **[Claude Meetings](https://support.claude.com/en/articles/18325154-use-claude-meetings)**                                                                       | Meetings          | Beta       |
+| **[Quick write](https://support.claude.com/en/articles/18981055)**                                                                                               | Claude Desktop    | Beta       |
+| **[Live translation](https://support.claude.com/en/articles/19080023)**                                                                                          | Voice             | Beta       |
 
 **Note:** Availability varies by plan. Check each linked article to confirm which plans support the feature.
 

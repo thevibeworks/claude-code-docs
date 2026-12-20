@@ -74,82 +74,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ## Types
 
 ````ts
-type AnthropicBeta =
-  | (string & {})
-  | "computer-use-2024-10-22"
-  | "computer-use-2025-01-24"
-  | "output-128k-2025-02-19"
-  | "mcp-client-2025-04-04"
-  | "mcp-client-2025-11-20"
-  | "dev-full-thinking-2025-05-14"
-  | "interleaved-thinking-2025-05-14"
-  | "code-execution-2025-05-22"
-  | "context-1m-2025-08-07"
-  | "context-management-2025-06-27"
-  | "model-context-window-exceeded-2025-08-26"
-  | "fast-mode-2026-02-01"
-  | "output-300k-2026-03-24"
-  | "user-profiles-2026-03-24"
-  | "user-profiles-2026-08-18"
-  | "user-profiles-2026-09-04"
-  | "advisor-tool-2026-03-01"
-  | "managed-agents-2026-04-01"
-  | "dreaming-2026-04-21"
-  | "thinking-token-count-2026-05-13"
-  | "server-side-fallback-2026-06-01"
-  | "server-side-fallback-2026-07-01"
-  | "fallback-credit-2026-06-01"
-  | "fallback-credit-2026-07-01"
-  | "agent-memory-2026-07-22"
-  | "mid-conversation-tool-changes-2026-07-01"
-  | "compact-2026-01-12"
-  | "computer-use-2025-11-24"
-  | "mcp-tunnels-2026-06-22"
-  | "structured-outputs-2025-11-13"
-  | "task-budgets-2026-03-13"
-  | "thinking-display-updates-2026-08-18"
-  | "mid-conversation-output-config-2026-07-01"
-  | "thinking-binding-controls-2026-08-01"
-  | "mid-conversation-system-clear-at-2026-08-21"
-  | "compact-2026-09-04"
-  | "inline-tools-2026-09-15"
-  | "mcp-client-2026-09-15"
-  | "ce-plugins-2026-09-01"
-  | "spend-limit-reads-2026-09-26"
-  | "telemetry-destinations-2026-08-11"
-  | "webhooks-2026-10-07"
-  | "admin-user-sign-out-2026-10-08"
-  | "message-threads-2026-08-12"
-  | "analytics-usage-cost-2026-08-24"
-  | "experimental-claude-tag-2026-10-21"
-  | "admin-ip-allowlist-2026-10-22"
-  | "ce-claude-code-managed-settings-2026-10-06"
-  | "ce-connectors-2026-09-16"
-  | "ce-project-tags-2026-10-09"
-  | "efs-2026-10-01"
-  | "google-managed-data-controls-2026-09-01"
-  | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "message-batches-2024-09-24"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "prompt-caching-2024-07-31"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "pdfs-2024-09-25"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "token-counting-2024-11-01"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "token-efficient-tools-2025-02-19"
-  /** @deprecated Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14 */
-  | "files-api-2025-04-14"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "extended-cache-ttl-2025-04-11"
-  /** @deprecated Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02 */
-  | "skills-2025-10-02"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "cache-diagnosis-2026-04-07"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "ce-user-management-2026-07-13";
+type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "user-profiles-billing-2026-10-01";
 
 type BetaMessageBatchResult = BetaMessageBatchSucceededResult | BetaMessageBatchErroredResult | BetaMessageBatchCanceledResult | BetaMessageBatchExpiredResult;
 
@@ -334,12 +259,12 @@ type BetaContentBlock =
   | BetaBashCodeExecutionToolResultBlock
   | BetaTextEditorCodeExecutionToolResultBlock
   | BetaToolSearchToolResultBlock
-  | BetaMCPToolUseBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-  | BetaMCPToolResultBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolUseBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+  | BetaMCPToolResultBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaContainerUploadBlock
   | BetaCompactionBlock // beta header: compact-2026-01-12 or compact-2026-09-04
   | BetaFallbackBlock // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-  | BetaMCPToolListingBlock; // beta header: mcp-client-2026-09-15
+  | BetaMCPToolListingBlock; // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
 
 interface BetaContextManagementResponse {
   /**
@@ -405,7 +330,7 @@ interface BetaRefusalStopDetails {
    * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
    * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
    * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
-   * - `"frontier_llm"`: The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
    * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
    * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
    * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
@@ -756,7 +681,7 @@ interface BetaMCPToolUseBlock {
 
 interface BetaMCPToolResultBlock {
   type: "mcp_tool_result";
-  content: string | Array<BetaTextBlock>;
+  content: string | Array<BetaMCPToolResultContent>;
   is_error: boolean; // default: false
   tool_use_id: string; // pattern: ^[a-zA-Z0-9_-]+$
 }
@@ -767,16 +692,16 @@ interface BetaContainerUploadBlock {
   file_id: string;
 }
 
-/** A compaction block returned when autocompact is triggered. When content is None, it indicates the compaction failed to produce a valid summary (e.g., malformed output from the model). Clients may round-trip compaction blocks with null content; the server treats them as no-ops. */
+/** A summary that stands in for the messages it summarizes. A block that carries a `signature` (the compact-2026-09-04 beta) never has null content. A block without a `signature` has null content when no summary was produced. A block with null content can be sent back as returned, and the server ignores it. */
 interface BetaCompactionBlock {
   type: "compaction";
-  /** Summary of compacted content, or null if compaction failed */
+  /** The summary text, or null when no summary was produced. Never null on a block that carries a `signature`. */
   content: string | null;
   /** Opaque metadata from prior compaction, to be round-tripped verbatim */
   encrypted_content: string | null; // beta header: task-budgets-2026-03-13
   /** Signature over the summary, to be sent back with the block verbatim */
   signature?: string | null; // beta header: compact-2026-09-04
-  /** The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged. */
+  /** Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent. */
   tool_changes?: Array<BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock> | null; // beta header: inline-tools-2026-09-15
 }
 
@@ -1043,6 +968,23 @@ interface BetaToolReferenceBlock {
   tool_name: string; // minLength: 1, maxLength: 256, pattern: ^[a-zA-Z0-9_-]{1,256}$
 }
 
+type BetaMCPToolResultContent =
+  | BetaTextBlock
+  | BetaMCPToolResultImageBlock; // beta header: mcp-client-2026-11-21
+
+/** An image that an MCP tool returned. A `text` block takes the place of an image that is left out. */
+interface BetaMCPToolResultImageBlock {
+  type: "image";
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+}
+
+interface BetaBase64ImageSource {
+  type: "base64";
+  data: string; // format: byte
+  media_type: "image/jpeg" | "image/png" | "image/gif" | "image/webp";
+}
+
 interface BetaFallbackInfo {
   /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
   model: Model;
@@ -1054,7 +996,7 @@ interface BetaFallbackRefusalTrigger {
    * The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
    * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
    * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
-   * - `"frontier_llm"`: The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
    * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
    * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
    * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
@@ -1136,7 +1078,7 @@ type BetaResponseToolUnion =
   | BetaAdvisorTool20260301 // beta header: advisor-tool-2026-03-01
   | BetaToolSearchToolBm25_20251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaWaitTool20261101;
 
 /** A custom tool definition, as sent. */
@@ -1623,7 +1565,7 @@ interface BetaMCPToolset {
   /** Default configuration applied to all tools from this server */
   default_config?: BetaMCPToolDefaultConfig;
   /** The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response. */
-  tools?: Array<BetaMCPToolParam> | null; // beta header: mcp-client-2026-09-15
+  tools?: Array<BetaMCPToolParam> | null; // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
 }
 
 /** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */

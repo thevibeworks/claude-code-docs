@@ -3272,8 +3272,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Messages = Anthropic.Models.Messages;
 using Anthropic.Models.Messages.Batches;
+using Messages = Anthropic.Models.Messages;
 
 BatchCreateParams parameters = new()
 {
@@ -3285,10 +3285,7 @@ BatchCreateParams parameters = new()
             Params = new()
             {
                 MaxTokens = 1024,
-                Messages =
-                [
-                    new Messages::UserMessageParam("Hello, world")
-                ],
+                Messages = [new Messages::UserMessageParam("Hello, world")],
                 Model = Messages::Model.ClaudeOpus5_5,
                 CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                 Container = new Messages::ContainerParams()
@@ -3304,15 +3301,9 @@ BatchCreateParams parameters = new()
                         },
                     ],
                 },
-                Diagnostics = new()
-                {
-                    PreviousMessageID = "previous_message_id"
-                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
                 InferenceGeo = "inference_geo",
-                Metadata = new()
-                {
-                    UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b"
-                },
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
                 OutputConfig = new()
                 {
                     Effort = Messages::Effort.Low,
@@ -3320,19 +3311,15 @@ BatchCreateParams parameters = new()
                     {
                         Schema = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
                 },
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
-                StopSequences =
-                [
-                    "string"
-                ],
+                StopSequences = ["string"],
                 Stream = false,
                 System = new(
-
                     [
                         new Messages::TextBlockParam()
                         {
@@ -3354,12 +3341,9 @@ BatchCreateParams parameters = new()
                 ),
                 Thinking = new Messages::ThinkingConfigAdaptive()
                 {
-                    Display = Messages::Display.Summarized
+                    Display = Messages::Display.Summarized,
                 },
-                ToolChoice = new Messages::ToolChoiceAuto()
-                {
-                    DisableParallelToolUse = true
-                },
+                ToolChoice = new Messages::ToolChoiceAuto() { DisableParallelToolUse = true },
                 Tools =
                 [
                     new Messages::Tool()
@@ -3368,33 +3352,33 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "The city and state, e.g. San Francisco, CA",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
-                                { "unit", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
                             },
-                            Required =
-                            [
-                                "location"
-                            ],
+                            Required = ["location"],
                         },
                         Name = "name",
-                        AllowedCallers =
-                        [
-                            Messages::ToolAllowedCaller.Direct
-                        ],
+                        AllowedCallers = [Messages::ToolAllowedCaller.Direct],
                         CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                         DeferLoading = true,
                         Description = "Get the current weather in a given location",
@@ -4012,7 +3996,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `required string MessageBatchID`
+
+    ID of the Message Batch.
+
   - `required string ID`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -4046,6 +4036,7 @@ Console.WriteLine(deletedMessageBatch);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -4975,7 +4966,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `FrontierLlm("frontier_llm")`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `ReasoningExtraction("reasoning_extraction")`
 
@@ -5276,7 +5267,9 @@ using Anthropic.Models.Messages.Batches;
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 
-await foreach (var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters))
+await foreach (
+    var messageBatchIndividualResponse in client.Messages.Batches.ResultsStreaming(parameters)
+)
 {
     Console.WriteLine(messageBatchIndividualResponse);
 }
@@ -5294,7 +5287,13 @@ await foreach (var messageBatchIndividualResponse in client.Messages.Batches.Res
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `required string MessageBatchID`
+
+    ID of the Message Batch.
+
   - `required string ID`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -6411,7 +6410,7 @@ await foreach (var messageBatchIndividualResponse in client.Messages.Batches.Res
 
             - `FrontierLlm("frontier_llm")`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `ReasoningExtraction("reasoning_extraction")`
 
@@ -7609,7 +7608,7 @@ await foreach (var messageBatchIndividualResponse in client.Messages.Batches.Res
 
           - `FrontierLlm("frontier_llm")`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `ReasoningExtraction("reasoning_extraction")`
 
@@ -8769,7 +8768,7 @@ await foreach (var messageBatchIndividualResponse in client.Messages.Batches.Res
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 

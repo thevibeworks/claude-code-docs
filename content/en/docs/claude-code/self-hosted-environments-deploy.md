@@ -30,9 +30,9 @@ A self-hosted runner executes arbitrary, model-directed code on your infrastruct
 * **Keep the host's GitHub credentials away from sessions**: Claude can use any GitHub credential a session can read, with whatever access that credential grants. Keep the runner host's own broadly scoped GitHub credentials out of anything a session can read. Such a credential can be a personal access token, the token `gh auth login` saves for your account, or a `GH_TOKEN` in the runner's environment.
   * **With [Anthropic-managed git](#use-the-anthropic-git-proxy)**: with such a credential, Claude reaches GitHub directly instead of through Anthropic-managed git.
   * **Without Anthropic-managed git**: a clone credential can stay in the image if you scope it as tightly as [Ship git config in your image](#ship-git-config-in-your-image) describes.
-* **Keep the environment secret off session-running hosts**: the environment secret can register runners and pick up any session queued on the environment. On a fixed fleet it lives on every runner host, where any session's code can read the secret file. Prefer [on-demand runners](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners), where the secret stays on the orchestrator host, which never runs user code, and each runner receives a single-use work order that registers exactly one runner. On a fixed fleet, treat the environment-secret file as readable by every session and rotate the secret after any suspected session compromise.
+* **Keep the environment secret off session-running hosts**: the environment secret can register runners and pick up any session queued on the environment. Prefer [on-demand runners](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners) that start on a different host from the orchestrator that launches them, so the secret stays on the orchestrator host. On a fixed fleet, treat the environment-secret file as readable by every session and rotate the secret after any suspected session compromise.
   * **After a suspected compromise, first revoke the suspect session**: before you stop its runner or revoke the secret, select **Revoke token** in the session's menu on the **Activity** tab. No runner can then resume it.
-  * **Then replace the secret**: have an [Owner](https://code.claude.com/docs/en/cloud-environments.md#organization-shared-environments) create a new secret and revoke the old one from the environment's **Configuration** tab, then roll out the new one. Anthropic refuses every orchestrator and runner on the old secret, on-demand runners from its work orders included. Your runners exit, interrupting their sessions.
+  * **Then replace the secret**: have an [Owner](https://code.claude.com/docs/en/cloud-environments.md#organization-shared-environments) create a new secret and revoke the old one from the environment's **Configuration** tab, then roll out the new one. Anthropic refuses every orchestrator and runner on the old secret, on-demand runners from its [work orders](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners) included. Your runners exit, interrupting their sessions.
 * **Default-deny network egress**: restrict runner and session container outbound traffic at your own network boundary on every environment; [Default-deny egress](#default-deny-egress) covers what to allow and why.
 * **Least-privilege host IAM**: the compute identity attached to the runner host, such as an instance profile or node service account, should grant only what the runner itself needs. Sessions should obtain their own credentials through your wrapper script rather than inheriting the host's.
 * **Block the cloud metadata endpoint from sessions**: keeping sessions off the host identity requires blocking their access to the cloud metadata endpoint, and subnet-level egress policies don't intercept link-local metadata traffic, so block it in the container itself:
@@ -42,6 +42,8 @@ A self-hosted runner executes arbitrary, model-directed code on your infrastruct
   * An explicit deny for `169.254.169.254` in the session container's network namespace
 
   The block applies to your wrapper script and lifecycle hooks too, since they share the container. Authenticate any token exchange with the [session JWT](https://code.claude.com/docs/en/self-hosted-environments-identity.md) against your own token service over allowlisted egress, or use a file-based web identity such as IAM Roles for Service Accounts (IRSA) on Amazon EKS.
+
+  Behind a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy), a session JWT exchange needs a runner that [registers directly](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#register-a-runner-directly-with-anthropic).
 * **Per-runner filesystem isolation**: each runner process gets its own working directory that no other process on the host can read or write. Make `--hooks-dir`, the wrapper script, and the host's `~/.claude/` read-only to the session, either built into the image or mounted read-only.
 * **Dispatch has no per-environment access control**: any member of your Anthropic organization can dispatch a session to any of its environments. If an Owner [routes Claude Tag channels to the environment](https://code.claude.com/docs/en/cloud-environments.md#set-the-environment-a-claude-tag-channel-uses), anyone the [Claude Tag access setting](https://claude.com/docs/claude-tag/admins/restrict-access#restrict-who-can-use-claude) admits can start channel sessions that run there. By default that's anyone in the connected Slack workspace, with or without a Claude account. Treat every runner host as reachable for code execution by everyone who can dispatch to it, and place on a runner host only data and credentials that all of those people are allowed to read. [`--lock-to-account`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) bounds which account's sessions a given host executes, but it doesn't narrow who can dispatch into the environment. To make self-hosted environments the only picker option, an [Owner](https://code.claude.com/docs/en/cloud-environments.md#organization-shared-environments) can hide Anthropic-hosted environments for the whole organization from the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments).
 * **Enforce the repo-settings guard**: choose the guard mode with [`--confine-repo-settings`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags). The default `warn` logs a violation and still spawns the session, `enforce` refuses the session, and `off` disables the scan. The runner scans each repository's committed settings for:
@@ -54,13 +56,13 @@ A self-hosted runner executes arbitrary, model-directed code on your infrastruct
 
 > [!NOTE]
 >
-> If your organization has [IP allowlisting](https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting) enabled, add the public egress addresses of your runners and session containers to the allowlist before you start them. If you run [on-demand runners](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners), add the orchestrator host's address too. Don't rely on the allowlist as a network control for runner or session traffic. Apply default-deny egress at your own network boundary instead.
+> If your organization has [IP allowlisting](https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting) enabled, add the public egress addresses of your runners and session containers to the allowlist before you start them. If you run [on-demand runners](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners), add the orchestrator host's address too. With a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy), add the proxy's outbound address. Don't rely on the allowlist as a network control for runner or session traffic. Apply default-deny egress at your own network boundary instead.
 
 ## Network requirements
 
-The runner and the session children it spawns make outbound connections to the hosts below. Restrict session-container egress to these hosts and the specific internal services sessions need to reach; [Default-deny egress](#default-deny-egress) covers how and why.
+The runner and the session children it spawns make outbound connections to the hosts below. Restrict session-container egress to these hosts and the specific internal services that sessions need to reach; [Default-deny egress](#default-deny-egress) covers how and why. Behind a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy), narrow it further to the [runner egress rule](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#apply-the-runner-egress-rule).
 
-These hosts are always required:
+Without a self-hosted Agent Proxy, these hosts are required:
 
 | Host | Port | Used for |
 | :- | :- | :- |
@@ -98,6 +100,10 @@ These host-side flows do reach `claude.ai`, so run them from a host whose egress
 
 Deploy runner and session containers in a network segment or namespace whose outbound traffic is limited to the hosts in the [network requirements table](#network-requirements), your git host, and the specific internal services sessions need to reach. The product can't verify or enforce this, so apply it at your own network boundary on every environment. Session code is model-directed and can attempt connections to arbitrary hosts; default-deny egress at the network layer bounds where those attempts can land. This applies regardless of permission mode: the default pre-approved tool set already includes `Bash`, so shell egress runs without a prompt even without [auto mode](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#permissions-and-tool-approval).
 
+> [!NOTE]
+>
+> Behind a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy), replace that list of allowed hosts with the [runner egress rule](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#apply-the-runner-egress-rule).
+
 For details on which telemetry each session emits and how to turn it off, see [Telemetry](https://code.claude.com/docs/en/self-hosted-environments-reference.md#telemetry).
 
 ### Authenticate to an egress proxy
@@ -113,11 +119,13 @@ Pick the flag that matches how you produce the `Proxy-Authorization` token:
 
 #### Configurations the runner refuses to start with
 
-Each flag also has an environment variable form, listed beside it in the [runner CLI flags reference](https://code.claude.com/docs/en/self-hosted-environments-reference.md#runner-cli-flags). Before the runner contacts your proxy or the control plane, it checks the flags and their variables, and refuses to start in three cases:
+Each flag also has an environment variable form, listed beside it in the [runner CLI flags reference](https://code.claude.com/docs/en/self-hosted-environments-reference.md#runner-cli-flags). Before the runner contacts your proxy or the control plane, it checks the flags and their variables, and refuses to start in these cases:
 
 * **Both flags set**: one flag plus the other flag's environment variable counts as setting both.
+* **Either flag with `--nested-model-access`**: remove the proxy-authorization flag or turn off `--nested-model-access`.
 * **No proxy URL**: neither `HTTPS_PROXY` nor `HTTP_PROXY` holds an `http://` or `https://` URL. The runner reads both variables in upper or lower case, and doesn't consult `ALL_PROXY`.
 * **Either flag passed to the orchestrator subcommand**: `self-hosted-runner orchestrator` doesn't accept the flags or their environment variables. Pass the flag to each runner the orchestrator starts instead.
+* **Either flag with a self-hosted Agent Proxy URL**: `--agent-proxy-url` or its environment variable is set too. Behind an Agent Proxy, remove the proxy-authorization flag and give the runner a direct path to the Agent Proxy, as [Runner requirements behind the Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#runner-requirements-behind-the-agent-proxy) describes.
 
 #### What the runner changes while a proxy-authorization flag is set
 
@@ -139,6 +147,10 @@ The runner manages repository checkouts but doesn't configure git identity or cr
 For repositories on github.com, you can also start the runner with [`--use-anthropic-git-proxy`](#use-the-anthropic-git-proxy), or set `CLAUDE_RUNNER_USE_GIT_PROXY=1`, to ask Anthropic to serve git for the runner's sessions.
 
 Git version floors on the runner host: [`--configure-git`](#let-the-runner-configure-git) SSH commit signing requires Git 2.34 or later, [`--use-anthropic-git-proxy`](#use-the-anthropic-git-proxy) requires 2.32 or later, and resuming sessions from branches pushed by [`--push-outcome-on-release`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) requires 2.29 or later. Git 2.24 is sufficient if you omit all three and manage git identity yourself.
+
+> [!NOTE]
+>
+> Behind a self-hosted Agent Proxy, see the git version in [Runner requirements behind the Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#runner-requirements-behind-the-agent-proxy). Unless the runner uses Anthropic-managed git or a [`checkout` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#checkout), its HTTPS clone goes through the Agent Proxy without the machine's own git sign-in. Save that credential in a [Claude Tag bundle](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#hosts-that-sessions-reach-through-the-agent-proxy) instead. For the runner's pushes and its lifecycle hooks' clones and pushes, see [Runner traffic that skips the Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#runner-traffic-that-skips-the-agent-proxy).
 
 ### Let the runner configure git
 
@@ -169,6 +181,10 @@ RUN git config --system user.name "Claude" && \
 Without an identity, `git commit` fails with `Please tell me who you are` and sessions can't make progress. You can use your own bot identity instead; the runner doesn't override these values.
 
 Don't bake long-lived or broadly scoped push credentials into a shared runner image: a credential in the image is available to every session the image runs, whoever started it. Instead, mint a short-lived, least-scoped token per session from your [wrapper script](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#wrapper-scripts), using the session creator's identity decoded from the session JWT. Pair it with an ephemeral per-session container, which requires `--capacity 1`, so no credential outlives the session that minted it; see the [hardening section](#harden-your-deployment).
+
+> [!NOTE]
+>
+> Behind a self-hosted Agent Proxy, decoding the session JWT needs a runner that [registers directly](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#register-a-runner-directly-with-anthropic).
 
 If you must configure push credentials at the image level, for example for a read-only deploy key, scope them as tightly as your git host allows:
 
@@ -310,6 +326,10 @@ If your runner image includes the GitHub CLI for sessions to use, have your [wra
 
 With Anthropic-managed git, leave the GitHub CLI out of the image to use the built-in `gh` instead.
 
+> [!NOTE]
+>
+> Behind a self-hosted Agent Proxy, a `GH_TOKEN` in the session doesn't give `gh` access to github.com. See [GitHub tokens and saved credentials behind the Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#github-tokens-and-saved-credentials-behind-the-agent-proxy).
+
 #### Trust a private certificate authority with Anthropic-managed git
 
 This section applies if you set `GIT_SSL_CAINFO` or `GIT_SSL_NO_VERIFY` in the environment of a runner whose sessions use Anthropic-managed git. The handling it describes requires the runner to run Claude Code v2.1.283 or later.
@@ -334,6 +354,10 @@ For git connections that carry a session's token to Anthropic-managed git, the r
 The per-session certificate file needs a system CA bundle at `/etc/ssl/certs/ca-certificates.crt` or `/etc/pki/tls/certs/ca-bundle.crt` on the runner host. It also needs a `GIT_SSL_CAINFO` file that the runner's user can read, that holds PEM `CERTIFICATE` blocks, and that is at most 1 MiB. When the runner can't build the per-session file, it logs a `[runner:warn]` line containing `did not build the certificate file` and the reason. Git then uses your file as it is for Anthropic-managed git. Fix what the line names.
 
 For each session that uses Anthropic-managed git, the runner also logs a `[runner:warn]` line that begins `governed git: GIT_SSL_CAINFO is set` or `governed git: GIT_SSL_NO_VERIFY is set`. The line says what the runner did with that variable for its own git, for git inside the session, and for your lifecycle hooks. It ends with whether you need to change anything.
+
+> [!NOTE]
+>
+> Behind a self-hosted Agent Proxy, the runner also needs to trust the proxy's CAs. See [Trust the CAs of a self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#trust-the-cas-of-a-self-hosted-agent-proxy).
 
 ### Add github.com repositories to Claude Tag channel sessions
 
@@ -422,6 +446,8 @@ docker build \
 ```
 
 The command substitution looks up the current `stable` release number and passes it as the build argument, so running the same command after a new stable release rebuilds the download layer with the newer binary. To pin a specific release for reproducible builds, pass the version number directly as `CLAUDE_CODE_VERSION`. Replace `stable` with `latest` in the lookup URL when you need a release newer than the stable channel, such as one a [newly launched model requires](https://code.claude.com/docs/en/model-config.md).
+
+With a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy), build with Claude Code v2.1.352 or later. For the [egress check script](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#save-the-egress-check-script), also add the `iputils-ping` package.
 
 ## Size CPU and memory for sessions
 
@@ -653,8 +679,6 @@ On `SIGTERM`, the runner stops accepting new sessions. It then begins a graceful
 2. It terminates each session's process tree, including any command Claude was still running, but not [a process still running after its shell command exited](#processes-a-stopped-session-leaves).
 3. It runs the [`post-session` lifecycle hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#post-session).
 
-The runner keeps polling Anthropic throughout the drain. That keeps its sessions assigned to it, so another runner doesn't pick one up while your `post-session` hook is still saving uncommitted work.
-
 The logged time is the sum of these values:
 
 * `--drain-wait-sec` for step 1, 0 seconds by default
@@ -663,20 +687,21 @@ The logged time is the sum of these values:
 * A fixed 15 seconds of headroom
 * 30 more seconds when [`--push-outcome-on-release`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) is set
 
-At default settings that comes to 0 + 5 + 60 + 15 = 80 seconds. A higher `--capacity` doesn't add to it, because the runner drains all of its sessions at the same time.
-
 Allow more time if you set either of these flags:
 
 * **With [`--retire-at`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags)**: leave enough time between the retire time and the time the host stops for typical turns to finish, plus the wait for background tasks that [Runner lifecycle](https://code.claude.com/docs/en/self-hosted-environments#runner-lifecycle) describes, plus the logged time. Compute the retire time at each launch, for example `date +%s` plus the runner's intended lifetime.
-* **With [`--defer-shutdown-max-min`](#defer-the-drain-past-the-first-signal)**: the stop timeout must also cover the minutes you configure and a further wait before the drain starts, 75 seconds at default settings. [Defer the drain past the first signal](#defer-the-drain-past-the-first-signal) explains both. The runner logs this longer time at startup too.
+* **With [`--defer-shutdown-max-min`](#defer-the-drain-past-the-first-signal)**: the stop timeout must also cover the time before the drain starts. See [Size the stop timeout](#size-the-stop-timeout).
 
 ### Let running turns finish before a restart
 
-To let running turns finish before a rolling restart, set `--drain-wait-sec`, and raise your stop timeout to at least that wait plus 80 seconds. With the default wait of `0`, a restart cuts off any turn that's still running, and the session resumes on another runner without its [unpushed work](#resumed-sessions-lose-unpushed-work).
+To let running turns finish before a rolling restart, set `--drain-wait-sec` and raise your stop timeout. With the default wait of `0`, a restart cuts off any turn that's still running, and the session resumes on another runner without its [unpushed work](#resumed-sessions-lose-unpushed-work).
 
-* **`--drain-wait-sec`**: about as long as the turns and background tasks you want to let finish. It's a maximum: the wait ends early if they finish first.
-* **Your stop timeout**: `terminationGracePeriodSeconds` in Kubernetes, `stop_grace_period` in Docker Compose. For example, with `--drain-wait-sec 120`, replace the `90` in the [Kubernetes](#kubernetes) or [Docker Compose](#docker-compose) recipe with `200`.
-* **If you changed other shutdown settings**: the 80 seconds are for default settings. Start one runner with your flags, and use at least the number in its startup line `This runner needs up to`, which includes the wait. With [`--defer-shutdown-max-min`](#defer-the-drain-past-the-first-signal) set, use the larger number in the next startup line, after `Size the stop timeout to at least`. [Shutdown timing](#shutdown-timing) lists what adds to these numbers.
+Choose the wait first, because the stop timeout has to cover it:
+
+* **`--drain-wait-sec`**: about as long as the turns and background tasks you want to let finish. The wait ends early if they finish first.
+* **Your stop timeout**: at least that wait plus 80 seconds at default settings. For example, with `--drain-wait-sec 120`, replace the `90` in the [Kubernetes](#kubernetes) or [Docker Compose](#docker-compose) recipe with `200`.
+
+If you changed other [shutdown settings](#shutdown-timing), start one runner with your flags. Use at least the number in its startup line `This runner needs up to`, which includes the wait. With `--defer-shutdown-max-min` set, use the [larger number](#size-the-stop-timeout) that the runner prints next.
 
 > [!WARNING]
 >
@@ -698,13 +723,13 @@ In the first two stages that follow the signal, the runner releases sessions, an
 * **When the `n` minutes run out**: the runner releases every session it still holds, idle or not. The runner waits for a mid-turn session's turn to end, and up to 60 seconds more for a turn's background tasks, before releasing that session.
 * **When the post-release grace runs out**: the runner drains whatever sessions it still holds, and the control plane requeues each drained session to another runner right away. The post-release grace starts when the `n` minutes run out and is 75 seconds at defaults. If you set `--drain-wait-sec` above 60 seconds, the post-release grace is `--drain-wait-sec` plus 15 seconds instead.
 
-At any stage, the runner exits 0 as soon as it holds no sessions. A second signal cuts the stages short: the runner drains immediately, as it does on the first signal without `--defer-shutdown-max-min`. Once a drain is under way, the next signal force-exits the runner. That holds whether a second signal or the post-release grace running out started the drain.
+At any stage, the runner exits 0 as soon as no sessions remain on it. To [drain](#shutdown-timing) immediately, send a second signal during the first two stages. Once a drain is under way, the next signal force-exits the runner.
 
 #### Size the stop timeout
 
-Give your host's stop timeout at least the sum of three parts: the `n` minutes you configure, the post-release grace, and the drain that [Shutdown timing](#shutdown-timing) describes. With default settings the post-release grace is 75 seconds and the drain takes up to 80 seconds, so allow `n` minutes plus 155 seconds. The runner prints this sum at startup whenever `--defer-shutdown-max-min` is set.
+With `--defer-shutdown-max-min <n>` set, give your host's stop timeout at least the sum of the `n` minutes, the post-release grace, and the [drain](#shutdown-timing). With default settings the post-release grace is 75 seconds and the drain takes up to 80 seconds, so allow `n` minutes plus 155 seconds. The runner prints this sum at startup, after `Size the stop timeout to at least`.
 
-If the stop timeout runs out before the runner finishes, the sessions it still holds get no `post-session` hook. The runner doesn't deregister, so the control plane can take a few minutes and sometimes longer to requeue those sessions. If you can't give the stop timeout that sum, leave `--defer-shutdown-max-min` unset so the runner drains on the first signal instead.
+If the stop timeout runs out before the runner finishes, the sessions it still holds miss their `post-session` hook. If you can't give the stop timeout that sum, leave `--defer-shutdown-max-min` unset so the runner drains on the first signal instead.
 
 ### What reaches a running post-session hook
 
@@ -742,13 +767,16 @@ To use a clone outside `--base-dir`, pass its real path to [`--repository-folder
 What the reuse path does and doesn't guarantee:
 
 * **Clone depth**: build the clone without `--depth`, with or without `--single-branch`. The runner never passes `--depth` when it fetches into a clone with an `origin` remote, even if you set [`CLAUDE_RUNNER_FETCH_DEPTH`](https://code.claude.com/docs/en/self-hosted-environments-reference#environment-variable-only-settings). With a full clone, each session downloads only the commits the clone lacks. With a shallow clone, a session on a branch that forked before the clone's oldest commit downloads that branch's whole history.
-* **Tracked changes reset, untracked files persist**: at `--capacity 1`, each session starts from a hard reset that wipes the previous session's tracked modifications, but the runner never runs `git clean`, so untracked files from the locked owner's earlier sessions stay in the tree.
+* **Tracked changes reset, untracked files persist**: at `--capacity 1`, each session starts from a hard reset that wipes the previous session's tracked modifications. When the runner keeps the clone, untracked files from the locked owner's earlier sessions stay in the tree.
 * **Per-session directories persist too**: alongside the checkout, the runner creates per-session entries under `<base-dir>/_sessions/` for every session it runs. The session's Claude config directory holds a local copy of the conversation transcript. Next to it sit the session's uploaded files, when the session has any. The session directory sits there too: it holds any per-session worktrees and `checkout` hook checkouts while the session runs, and it keeps whatever else Claude wrote in it.
 
   By default the runner leaves these in place when the session ends, so on a disk that outlives the runner process they accumulate. Every session runs as the runner's own user, so any later session that disk serves can read them. If you keep a persistent `--base-dir`, size the volume for that growth. The same applies to any setup that restarts the runner on the same filesystem, including the [Docker Compose recipe](#docker-compose).
 * **With `--remove-session-state`, per-session directories don't persist**: start the runner with [`--remove-session-state`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) to have it delete each session's per-session directories as the session ends. The deletion is best-effort: the directories stay when the runner is killed before its cleanup runs. The canonical clone and files a session wrote elsewhere on the host, such as the temporary directory, stay regardless.
 * **With the git proxy, the reset becomes a checkout**: with [`--use-anthropic-git-proxy`](#use-the-anthropic-git-proxy), the runner sanitizes the clone's `.git/` before each session. It keeps the object store and shallow state, and deletes the index. Without the index, each session starts with a full working-tree checkout instead of a near-instant reset. The runner still fetches into the existing clone rather than cloning the repository again. Submodule pre-warms aren't supported under the proxy.
 * **With the git proxy, a `reftable` pre-warm loses its refs**: when the runner sanitizes `.git/` before each session, it keeps `.git/refs/` and removes the `.git/reftable/` directory. A clone pre-warmed in git's `reftable` ref format loses its refs that way, so pre-warm the clone in git's `files` ref format instead.
+* **Behind a self-hosted Agent Proxy, a runner that takes another session clones again**: this applies without `--use-anthropic-git-proxy`, at `--capacity 1` with `--drain-grace-sec` above its default of `0`. When the next session starts, the runner deletes an HTTPS clone in `--base-dir`, including untracked files and a clone that you supplied. It then clones again through the [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy).
+  * Have sessions push their work before they end.
+  * To keep your clone, move it outside `--base-dir` and pass its path to the runner's [`--repository-folder` flag](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags).
 * **Long clones need no workaround**: the runner bounds each git operation with a 120-second no-progress watchdog and a 30-minute hard cap, not a flat timeout, so a slow cold clone that keeps reporting progress completes.
 
 ### Confirm that the runner uses your clone
@@ -756,6 +784,18 @@ What the reuse path does and doesn't guarantee:
 To confirm that the runner uses your clone, start it with [`--log-level debug`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) and start a session on the repository. The runner logs `Prefetched repo found at` and the clone's path. If it logs `No prefetched repo, fresh init at` instead, it found no usable clone at the path in that line. Check that your clone is at that path, owned by the runner's user, with a remote named `origin`.
 
 If the runner finds your clone and sessions still start slowly, check whether the clone is shallow.
+
+## Prepare your runners for a Claude Code update
+
+Before you update runners to Claude Code v2.1.345 or later, update one runner in a [test environment](https://code.claude.com/docs/en/self-hosted-environments-quickstart.md#set-up-an-environment-and-runner), and check that a session can commit, push, and resume. Make the changes that match your setup before you update the rest:
+
+* **Company root certificates**: v2.1.347 checks them more strictly. If your test runner can't register, get the certificate reissued and replace the old copy.
+* **Unsaved work**: save it in your `post-session` hook for [every exit reason](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#post-session). If you use [`--push-outcome-on-release`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags), give each session a new disk.
+* **Amazon Bedrock or Google Cloud settings**: delete them from the runner image's managed settings file unless you want sessions to bill your cloud account.
+* **Hooks that block tool calls**: if you use [`--trust-workspace false`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags), which ignores a repository's hooks, add them to [managed settings](https://code.claude.com/docs/en/managed-settings.md#choose-a-delivery-mechanism). Use the runner image's file, and server-managed settings if you have them.
+* **Wrapper scripts, for Claude Code or `git`**: pass on every argument you don't block on purpose, and every environment variable except your own secrets. If sessions use your own API key or an LLM gateway, keep your Claude Code wrapper's list of variables. Add `CLAUDE_CODE_IGNORE_PERSISTED_TRUST` and those that [v2.1.339](https://code.claude.com/docs/en/changelog.md#2-1-339) and [v2.1.341](https://code.claude.com/docs/en/changelog.md#2-1-341) name. Update any copy of Claude Code that it starts.
+
+For other changes, such as to the sandbox, plugins, and permission rules, see the [changelog](https://code.claude.com/docs/en/changelog.md).
 
 ## Pin the version
 
@@ -769,6 +809,32 @@ Choose which version your sessions run and when it changes:
 * **To upgrade on-demand runners**: read the [changelog](https://code.claude.com/docs/en/changelog.md) entries between your version and the one you're installing, then change the image your [`spawn-runner` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#the-spawn-runner-hook) starts. Each new runner gets the new version. A runner that's already up, including a standby runner that [`--min-idle`](https://code.claude.com/docs/en/self-hosted-environments-reference#orchestrator-cli-flags) started, keeps its version until it exits. Don't restart it, because its work order is single-use.
 * **If sessions start a different binary**: if you use [`--exec-path`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) or a [`command` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#command) to start a Claude Code binary other than the runner's own, sessions run that binary's version. Update that binary when you update the runner.
 * **Plugins**: plugin marketplaces don't auto-update either; set `FORCE_AUTOUPDATE_PLUGINS=1` in the runner's environment to let plugins auto-update while the binary stays pinned
+
+### Update runners for auto mode
+
+Auto mode's checks are moving from Claude Code to the server. Update runners before [February 16, 2027](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#when-the-fallback-ends). First try these steps on one runner in its own [test environment](https://code.claude.com/docs/en/self-hosted-environments-quickstart.md#set-up-an-environment-and-runner).
+
+If you use [on-demand runners](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners), make these changes in the image and environment variables that your `spawn-runner` hook uses. Don't restart these runners. Wherever these steps say to restart, start a new session on a newly started runner instead.
+
+1. **Check your gateway.** If you use a proxy or gateway, make sure it [passes auto mode's checks through](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#make-the-session-eligible).
+2. **Update Claude Code** to the [latest version](#pin-the-version) (v2.1.345 at minimum), including on runners with server-side checks on.
+3. **Remove settings that turn the checks off:**
+   * `CLAUDE_CODE_AUTO_MODE_SERVER=0`
+   * `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. If your gateway or cloud provider needs this, keep it and set `CLAUDE_CODE_AUTO_MODE_SERVER=1` in the runner's environment, or in managed settings if you set it there.
+
+     If sessions call the Anthropic API directly or through `HTTPS_PROXY`, remove `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` once any proxy accepts [beta features](https://code.claude.com/docs/en/llm-gateway-protocol.md#disable-pre-release-capabilities), because `CLAUDE_CODE_AUTO_MODE_SERVER=1` doesn't override it there.
+4. **Copy connection settings from your repositories to your runners.** After the checks move to the server, auto mode can't use connection settings that come only from a repository's [Claude Code settings](https://code.claude.com/docs/en/settings.md#settings-files-and-who-they-affect). If yours set any of these and you trust them, set them on the runner too, where they apply to every repository:
+
+   * **Amazon Bedrock or Google Cloud:** [follow this guide](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#send-model-requests-to-bedrock-or-agent-platform).
+   * **A proxy or certificates** (such as `HTTPS_PROXY` or `NODE_EXTRA_CA_CERTS`): add them to the runner's environment variables.
+
+   Don't set a gateway address (`ANTHROPIC_BASE_URL`) on the runner, because the runner overwrites it.
+5. **Check your [wrapper script](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#wrapper-scripts).** If it passes only certain environment variables to Claude Code, add `CLAUDE_CODE_AUTO_MODE_SERVER` and any you set in step 4.
+6. **Restart the runner when it's idle,** and [confirm that server-side checks are on](#check-auto-mode-server-review). This test won't tell you if you missed step 4. If the runner logs `Claude Code started without`, follow its advice.
+
+**Update your other runners** the same way. Before you restart them, have sessions [push their work](#resumed-sessions-lose-unpushed-work).
+
+**If sessions break,** have them push their work, undo these changes, and restart the runner when it's idle. This works only until February 16.
 
 ## Scale the fleet
 
@@ -802,13 +868,15 @@ To keep an idle session until processes it left on your host finish, such as `no
 
 These steps assume a non-root runner on a host. If your runner runs as `root`, its sessions can touch the file themselves, so run it as a dedicated user first.
 
-**1. Pick a path for the file**
+**1. Create a directory for the file**
 
-Choose a local regular file, such as `/var/lib/claude-hold/hold-idle`, in a directory sessions can't write to, parent directories included, so a session can't write to it. The runner and its sessions share one OS user, so create that directory first, owned by another user such as `root`, with mode `755`.
+Create a local directory, such as `/var/lib/claude-hold`, with mode `755`, owned by a user other than the runner's, such as `root`. The runner and its sessions share one OS user, so check that this user can't write to the directory or its parent directories.
 
 **2. Start the runner**
 
-From your shell, start the runner with `--hold-idle-file`, `--release-idle-session-min`, and [`--max-hold-min`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags), the cap on a hold, counted from when a session goes idle. Without it, the cap is one day. Set it above `--release-idle-session-min`, or nothing is held. Replace `<writable-dir>` as the [quickstart](https://code.claude.com/docs/en/self-hosted-environments-quickstart.md#set-up-manually) describes. This example releases idle sessions after 30 minutes and releases a held session at most 4 hours after it went idle:
+From your shell, start the runner with `--hold-idle-file`, `--release-idle-session-min`, and `--max-hold-min`. Point `--hold-idle-file` at a regular file in that directory. Replace `<writable-dir>` as the [quickstart](https://code.claude.com/docs/en/self-hosted-environments-quickstart.md#set-up-manually) describes.
+
+This example releases idle sessions after 30 minutes and releases a held session at most 4 hours after it went idle:
 
 ```bash theme={null}
 claude self-hosted-runner \
@@ -818,6 +886,8 @@ claude self-hosted-runner \
   --hold-idle-file /var/lib/claude-hold/hold-idle \
   --max-hold-min 240
 ```
+
+Set [`--max-hold-min`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags), the cap on a hold, above `--release-idle-session-min`, or nothing is held.
 
 **3. Touch the file while the processes run**
 
@@ -833,7 +903,9 @@ The check must stop matching when they finish, or every idle session on that run
 
 **4. Confirm the hold**
 
-While the processes run, check that the file's modification time stays under three minutes old. When a session's idle time runs out, look for `idle release held` in the runner's log. If no such line appears, read `leftover-hold=` in the `watchdog config` line the runner logs at startup, which shows the file and cap, or why nothing is held.
+While the processes run, check that the file's modification time stays under three minutes old.
+
+When a session's idle time runs out, look for `idle release held` in the runner's log. If you don't see it, read `leftover-hold=` in the `watchdog config` line that the runner logs at startup, which shows the file and cap, or why nothing is held.
 
 Three minutes after the last `touch`, the hold ends. Within about a minute more, the log shows `idle release no longer held` and the runner releases the session.
 
@@ -887,6 +959,8 @@ To keep committed work, set [`--push-outcome-on-release`](https://code.claude.co
 > [!WARNING]
 >
 > Before you set the flag, restrict who can push to `claude/*` refs on the source remote. On resume, the runner fetches the previously pushed branch without verifying who pushed it.
+>
+> Behind a self-hosted Agent Proxy, see [Git and GitHub limits behind a self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#git-and-github-limits-behind-a-self-hosted-agent-proxy) first.
 
 Even with the flag set, save this work another way:
 
@@ -899,7 +973,7 @@ Even with the flag set, save this work another way:
 * **A command cut off by a lost runner can run again**: when the session resumes on another runner, Claude sees the interrupted tool call with a result saying its outcome is unknown.
 * **A repository added mid-session can fail to clone**: Claude clones it with `git clone` over HTTPS. On a runner without [`--use-anthropic-git-proxy`](#use-the-anthropic-git-proxy), the clone fails with a git authentication error if nothing on the host can read the repository. Where you can, select every repository the session needs when you create it.
   * **When the session resumes**: a [`checkout` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#checkout) runs for the added repository too, with [`CLAUDE_RUNNER_REPO_REF`](https://code.claude.com/docs/en/self-hosted-environments-configuration#checkout) empty, so make your hook handle that.
-* **Some connectors don't appear in self-hosted sessions**: a connector you haven't yet connected in claude.ai Settings isn't listed in a self-hosted session, and the session won't prompt you to connect it. Connect it in Settings first, then start a fresh session. Adding a connector to an already-running session also doesn't make its tools available to Claude; start a fresh session to pick up a newly added connector.
+* **Some connectors don't appear in self-hosted sessions**: a connector you haven't yet connected in claude.ai Settings isn't listed in a self-hosted session. Connect it in Settings first. Start a fresh session to pick up a newly added connector.
 
 ### Report an issue
 
@@ -1035,9 +1109,9 @@ These also help when you read a failed start:
 
 #### Restart with a wait that grows
 
-How you get a growing wait depends on your supervisor.
+When a runner keeps exiting right after it starts, have your supervisor wait longer before each restart:
 
-* **Kubernetes**: the [Deployment](#kubernetes) on this page needs no change. After a container exits, the kubelet by default waits before it restarts the container, and the wait grows on each restart up to a ceiling. The wait starts over once the container has run for a while without exiting.
+* **Kubernetes**: the kubelet does this by default for the [Deployment](#kubernetes) on this page, and the wait grows on each restart up to a ceiling.
 
   The kubelet applies the same wait after a normal exit when the container ran only briefly. A runner that drains often can therefore show the `CrashLoopBackOff` status too, so read the output before you conclude that the runner can't start. The command below reads the last run's output from one pod of the Deployment:
 
@@ -1046,15 +1120,19 @@ How you get a growing wait depends on your supervisor.
   ```
 
   When the last run was a failed start, the `[runner:fatal]` or `error:` line is among the last lines of the output. To read another pod's last run, name that pod in place of `deploy/claude-runner`.
-* **Docker and Docker Compose**: the [Compose recipe](#docker-compose) on this page needs no change. With `restart: always`, Docker waits longer before each restart of a container that keeps exiting, up to a ceiling. Replace `<container>` with the container's name in the command below, which reads how many times Docker has restarted the container:
+* **Docker and Docker Compose**: with `restart: always`, as in the [Compose recipe](#docker-compose) on this page, Docker waits longer before each restart of a container that keeps exiting, up to a ceiling.
+
+  Replace `<container>` with the container's name in the command below, which reads how many times Docker has restarted the container:
 
   ```bash theme={null}
   docker inspect --format '{{.RestartCount}}' <container>
   ```
 
-  The command prints a number. A number that keeps climbing means Docker keeps restarting the runner.
-* **A systemd unit**: by default systemd waits the same `RestartSec` before every restart and doesn't lengthen it, so a unit with `Restart=always` restarts a runner that can't start at that same interval each time. When the starts come fast enough to reach the unit's start rate limit, five starts in 10 seconds by default, systemd stops restarting the unit. The unit stays stopped until someone starts it again, which systemd allows once the rate limit's interval has passed or after `systemctl reset-failed`. Because `RestartSec` applies to every restart, a longer value also delays the restart after a normal exit. Choose a value that balances the two, and alert on the unit's restart count.
-* **A shell loop or your own supervisor**: apply the same rule yourself. Start with a wait of five seconds. After each run that ended within a minute, double the wait for the next restart, up to five minutes. After a run that lasted a minute or more, go back to five seconds.
+  A number that keeps climbing means Docker keeps restarting the runner.
+* **A systemd unit**: with `Restart=always`, systemd by default waits the same `RestartSec` before every restart, whether after a failed start or a normal exit. Choose a value that suits both, and alert on the unit's restart count.
+
+  If the unit reaches its start rate limit, five starts in 10 seconds by default, systemd stops restarting it. Start it again once the rate limit's interval has passed or after you run `systemctl reset-failed`.
+* **A shell loop or your own supervisor**: start with a wait of five seconds. After each run that ended within a minute, double the wait for the next restart, up to five minutes. After a run that lasted a minute or more, go back to five seconds.
 
 #### Check why the runner keeps exiting
 

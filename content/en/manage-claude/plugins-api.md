@@ -21,9 +21,7 @@ For plugin *usage* reporting (which plugins and skills members use, and how ofte
   These endpoints require an Enterprise Admin API key. `GET` endpoints accept the `read:plugins` scope, and `POST` and `DELETE` endpoints accept the `write:plugins` scope. Some endpoints also accept other scopes: see [Scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes).
 </Check>
 
-The Plugins API is in **beta** and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
-
-Every request must include the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` (the SDK and the `ant` CLI send it for you). A request without it returns `404`, exactly as if the endpoint did not exist.
+The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
 
 ## Endpoints
 
@@ -45,9 +43,11 @@ Members and administrators can add plugins in claude.ai, so the inventory might 
 
 * Your organization must be on a Claude Enterprise plan.
 * Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). See [Create a key for a Claude Enterprise organization](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). The key needs the `read:plugins` scope, the `write:plugins` scope, or both. Two other scopes also allow reads: see [Scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes).
-* Every cURL request carries the `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: ce-plugins-2026-09-01` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](https://platform.claude.com/docs/en/api/versioning).
+* Without the SDK or the CLI, a request carries the `x-api-key` and `anthropic-version: 2026-10-21` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](https://platform.claude.com/docs/en/api/versioning).
 
-In Python, TypeScript, C#, Go, Java, PHP, and Ruby, the SDK exposes these endpoints under `client.beta.organization` (csharp, go: `client.Beta.Organization`; java: `client.beta().organization()`; php: `$client->beta->organization`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) under `ant beta:organization`; they send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where an SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/plugins-api#pagination)).
+The SDK exposes these endpoints under `client.organization` (csharp, go: `client.Organization`; java, rust: `client.organization()`; php: `$client->organization`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) under `ant organization`; they send the `anthropic-version` header for you. The examples on this page read the Enterprise Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where the SDK or the CLI fetches more pages for you, `limit` (csharp, go: `Limit`; java, rust: `.limit()`) sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/plugins-api#pagination)).
+
+A request that sends the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` gets `content_scan.reason` values with hyphens in place of underscores, such as `credential-exposure` for `credential_exposure`. Some releases of the SDK and the `ant` CLI send this header for you. An upgrade to a release that does not send it changes the values you get.
 
 API keys belong to the organization and keep working after the person who created them leaves. Do not share them or check them into source control.
 
@@ -59,18 +59,17 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins list --owner-type organization --limit 20
+  ant organization:plugins list --owner-type organization --limit 20
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugins = client.beta.organization.plugins.list(owner_type="organization", limit=20)
+  plugins = client.organization.plugins.list(owner_type="organization", limit=20)
 
   # Automatically fetches more pages as needed.
   for plugin in plugins:
@@ -80,7 +79,7 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugins = await client.beta.organization.plugins.list({
+  const plugins = await client.organization.plugins.list({
     owner_type: "organization",
     limit: 20
   });
@@ -91,12 +90,12 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+  var page = await client.Organization.Plugins.List(
+      new() { OwnerType = PluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -108,8 +107,8 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```go Go
   client := anthropic.NewClient()
 
-  plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  plugins := client.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.OrganizationPluginListParams{
+  	OwnerType: anthropic.PluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -123,16 +122,17 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.PluginListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
+  import com.anthropic.models.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
-      var plugins = client.beta().organization().plugins().list(params);
+      var plugins = client.organization().plugins().list(params);
 
       for (var plugin : plugins.autoPager()) {
           IO.println(plugin.id() + ": " + plugin.name());
@@ -141,14 +141,14 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $plugins = $client->beta->organization->plugins->list(
+  $plugins = $client->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $plugins->nextPage.
@@ -160,11 +160,28 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugins.list(owner_type: :organization, limit: 20)
+  page = client.organization.plugins.list(owner_type: :organization, limit: 20)
 
   page.auto_paging_each do |plugin|
     puts "#{plugin.id}: #{plugin.name}"
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  use anthropic::types::organization::plugins::{PluginListParams, PluginOwnerType};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginListParams::new()
+      .owner_type(PluginOwnerType::Organization)
+      .limit(20);
+  let mut plugins = client.organization().plugins().list(params).auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(plugin) = plugins.try_next().await? {
+      println!("{}: {}", plugin.id, plugin.name);
+  }
   ```
 </CodeGroup>
 
@@ -212,14 +229,16 @@ In this example the plugin is pinned to an earlier version: a newer version (`la
 | ----- | ----- |
 | `read:plugins` | Every `GET` endpoint on this page, including archive downloads, plus marketplace validation. |
 | `write:plugins` | Every `POST` and `DELETE` endpoint on this page: create a plugin, create a version, change the served version, delete a plugin, set and remove installation settings, and set a marketplace’s default, plus marketplace validation. It does not grant reads. |
-| `read:org_audit` | A read-only scope for security-audit integrations: every `GET` endpoint on this page, including archive downloads, plus the [user management](https://platform.claude.com/docs/en/manage-claude/user-management) and [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) read endpoints. It does not grant marketplace validation or any write. |
-| `read:compliance_org_data` | The Compliance API’s scope for organization metadata (names, types, roles, and groups) and effective settings. Grants every `GET` endpoint on this page, exactly as `read:org_audit` does, so a Compliance Access Key can read plugins without a second key. It does not grant marketplace validation or any write. |
+| `read:org_audit` | A read-only scope for security-audit integrations: every `GET` endpoint on this page, including archive downloads, plus the [User management](https://platform.claude.com/docs/en/manage-claude/user-management) and [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) read endpoints. It does not grant marketplace validation or any write. |
+| `read:compliance_org_data` | The Compliance API’s scope for organization metadata (names, types, roles, and groups) and effective settings. Grants every `GET` endpoint on this page while the Compliance API is on, so a Compliance Access Key can read plugins without a second key. It does not grant marketplace validation or any write. |
 
 A key can carry several scopes. An integration that uploads a plugin and then reads it back needs both `read:plugins` and `write:plugins`. Wherever this page says an endpoint requires the `read:plugins` scope, a key with `read:org_audit` or `read:compliance_org_data` works too.
 
+While the Compliance API is off, a `GET` request returns `400` if the key has `read:compliance_org_data` but neither `read:plugins` nor `read:org_audit`. A key with no organization of its own gets `404` instead (see [Reading another organization under the same parent](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)).
+
 ### Access to members’ plugin files
 
-Each of these read scopes can download the files of plugins in members’ personal marketplaces: `read:plugins`, `read:org_audit`, and `read:compliance_org_data`. That includes files that claude.ai’s admin settings do not show. A `read:org_audit` or `read:compliance_org_data` key bound to your parent organization can do this in any organization under it that has access to this API. To do so, pass `organization_id` (see [Reading another organization under the same parent](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)). Each download of a member-owned plugin’s files through this API records a `claude_plugin_archive_accessed` event on the Compliance API Activity Feed (see [Query the Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed)). The event identifies the key, the plugin, the version, and the member (see [Activity Feed events](https://platform.claude.com/docs/en/manage-claude/plugins-api#activity-feed-events)). Downloads of organization-owned plugins are not recorded.
+Each of these read scopes can download the files of plugins in members’ personal marketplaces: `read:plugins`, `read:org_audit`, and `read:compliance_org_data`. That includes files that claude.ai’s admin settings do not show. A `read:org_audit` or `read:compliance_org_data` key bound to your parent organization can do this in any organization under it that has access to this API. To do so, pass `organization_id` (see [Reading another organization under the same parent](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)). The Compliance API Activity Feed can record these downloads, but a record is not guaranteed (see [Download a version’s files](https://platform.claude.com/docs/en/manage-claude/plugins-api#download-a-versions-files)).
 
 ### Reading another organization under the same parent
 
@@ -227,7 +246,7 @@ Each of these read scopes can download the files of plugins in members’ person
 
 To read a linked organization, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. Writes do not accept `organization_id`.
 
-A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A value that is not a UUID or `org_` ID returns `400`.
+A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A key with no organization of its own gets `404` on every request while the Compliance API is off. A value that is not a UUID or `org_` ID returns `400`.
 
 ## Key concepts
 
@@ -244,7 +263,7 @@ A **plugin** is a package that extends Claude for your organization’s members.
 | MCP server | A connection from Claude to tools and data in another system (Model Context Protocol). |
 | CLI | A command-line program that the plugin lets Claude run. |
 
-Every plugin has a manifest at `.claude-plugin/plugin.json`. The manifest’s `name` becomes the plugin’s `name`: a lowercase identifier that is unique within its marketplace.
+Each plugin has a name that is unique within its marketplace. For how to package a plugin, see [Upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements).
 
 ### Marketplaces
 
@@ -259,10 +278,10 @@ Your organization’s **library marketplace** is the organization-owned `manual`
 
 A plugin’s `owner.type` says whose marketplace it lives in:
 
-* `organization`: you can manage it through this API, except that a plugin in a marketplace synchronized from Git cannot receive uploads or be deleted here.
-* `user`: it lives in one member’s personal marketplace. You can read its details and download its files, and delete it if its marketplace is `manual`. Uploading versions and choosing the served version return `403`. Sharing is managed only by the member, in claude.ai.
+* `organization`: you can manage it through this API, except that a plugin in a marketplace synchronized from Git cannot receive uploads or be deleted here. Its [installation settings](https://platform.claude.com/docs/en/manage-claude/plugins-api#installation-settings) say who can use it.
+* `user`: it lives in one member’s personal marketplace. You can read its details and download its files. You can delete it if its marketplace is `manual`. Uploading versions and choosing the served version return `403`. Its [shares](https://platform.claude.com/docs/en/manage-claude/plugins-api#shares) say who can use it, and only the member manages them, in claude.ai.
 
-Removing a member from the organization does not remove their plugins. They stay in the inventory under the member’s `user_id`, and the `owner_user_id` filter still finds them, so you can review and remove a departed member’s content. They are removed from the inventory when the member’s account is deleted.
+Removing a member from the organization does not remove their plugins. They stay in the inventory under the member’s `user_id`, and the `owner_user_id` filter still finds them. You can therefore review and remove a departed member’s content. These plugins can stay in the inventory after the member’s account is deleted, so do not rely on that deletion to remove them.
 
 ### Versions and the served version
 
@@ -271,7 +290,19 @@ Every upload creates a new, immutable **version**, whether it comes from this AP
 * `latest_version_id`: the newest version
 * `served_version_id`: the version members are served
 
-By default `served_version_pinned` is `false`: the served version normally follows the newest one. When content scanning is on, a version saved in claude.ai might **wait** for its content scan: it is stored but not served at once. This page uses “wait” only for a version saved in claude.ai, not for one that a member or an administrator publishes into a plugin. While scanning is on, a waiting version is served only when its `content_scan` reads `completed` with `pass` or `warn`. While a version waits, `served_version_id` names an earlier version than `latest_version_id`. Do not poll until the two IDs match: they might stay different, for example when the scan fails.
+By default, `served_version_pinned` (java, php: `servedVersionPinned`; csharp, go: `ServedVersionPinned`) is `false`: the served version normally follows the newest one. When content scanning is on, an unpinned plugin serves a new version according to its source:
+
+* **Uploaded through this API:** It is normally served at once.
+* **Saved in claude.ai or stored by a Git synchronization:** It might **wait** for its content scan: it is stored, and the served version does not change. Otherwise, it is served at once.
+* **Published into the plugin by a member or an administrator:** It is served and pinned when the publish goes through (see [Plugin pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
+
+A version that is served at once can leave members without the plugin during its scan and after a failed one (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)).
+
+On a pinned plugin, a version saved in claude.ai can wait too. While a version waits, the two pointers differ, and these rules apply:
+
+* While scanning is on, it is served only when its `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`) reads `completed` with `pass` or `warn`. It is then normally served without anyone choosing it.
+* It might never be served, for example when the scan fails or an upload cancels the wait. Do not poll for the pointers to match.
+* The plugin’s `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`) does not describe it, and storing it might not change the plugin’s `updated_at` (java, php: `updatedAt`; csharp, go: `UpdatedAt`). Read the version itself, which is normally the newest one (see [Get a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-version)).
 
 The rules in this section describe organization-owned plugins. A member-owned plugin’s served version is controlled by its owner in claude.ai.
 
@@ -297,14 +328,9 @@ The table shows what happens to a version that an administrator saves in claude.
 
 Treat a pin that was set through this API before November 8, 2026, as set in claude.ai. To replace it, use this API to set the version you want served.
 
-No field shows where the pin was last set. If your pipeline should determine what is served, [set the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version) through this API on every run. Send the request with the version you want served, even if that version is already served. Do the same to replace a pin set through this API before November 8, 2026.
+No field shows where the pin was last set. If your pipeline should determine what is served, [set the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version) through this API on every run. Send the request with the version you want served, even if that version is already served. Each successful request sets the pin through this API again and cancels any wait.
 
-Each successful request also has two effects:
-
-* **It sets the pin through this API again.** The pin stays set through this API until someone chooses a version in claude.ai or until a publish into the plugin goes through. After that, the plugin is still pinned. However, until your next run, saves in claude.ai might change the served version again.
-* **It cancels any wait.** A version that was waiting for its content scan stays stored. It is served only if someone chooses it.
-
-A pin lets a release pipeline upload each build, test it, and then promote it. To have your pipeline determine when each build is served, pin the plugin. [Set `served_version_id`](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version) to the version you want served, even if that version is already served. From then on, promote each build you want served. With content scanning on, the request that pins the plugin returns `409 scan_pending` while the version’s `content_scan` reads `processing`. It returns `400 scan_failed` if the scan reads `fail`, `unknown`, or `errored` (`warn` is accepted). Any later request that changes the served version gets the same checks (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)).
+A pin lets a release pipeline upload each build, test it, and then promote it. For the steps, see [Publish each build from a release pipeline](https://platform.claude.com/docs/en/manage-claude/plugins-api#publish-each-build-from-a-release-pipeline).
 
 To roll back, set `served_version_id` to an earlier version. Roll forward the same way.
 
@@ -339,13 +365,24 @@ If your organization has turned off a kind of sharing in its claude.ai settings,
 
 Content scanning is an organization setting in claude.ai. When it is on, newly stored versions are scanned (claude.ai exempts some) and the result is reported in `content_scan`. A version that was not scanned has `content_scan: null`. For example, it might have been stored before scanning was turned on. Scanning is not offered to organizations that use customer-managed encryption keys or zero data retention.
 
-While scanning is on, members are served a plugin only when its served version’s scan is `completed` with `pass` or `warn`. While the scan is `processing` or `errored`, or reads `fail` or `unknown`, the plugin is withheld from members, and an earlier version is not served in its place. A version that was never scanned (`content_scan: null`) is served normally.
+While scanning is on, a version’s `content_scan` determines whether members can get the plugin while that version is served. It also determines what a request to [make that version the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version) returns.
 
-A version you upload through this API never waits for its content scan. When it becomes the served version, members lose the plugin until its `content_scan` reads `completed` with `pass` or `warn`. If members should keep the current version while a new one is scanned, pin the plugin first (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
+| The version’s `content_scan` | Does the scan withhold the plugin from members? | Request to change the served version to this one |
+| ----- | ----- | ----- |
+| `null` (the version was never scanned) | No | Allowed |
+| `status` is `completed` and `assessment` is `pass` or `warn` | No | Allowed |
+| `status` is `processing` | Yes | Returns `409 scan_pending` |
+| `status` is `completed` and `assessment` is `fail` or `unknown` | Yes | Returns `400 scan_failed` |
+| `status` is `errored` and `reason` is not `scan_unavailable` | Yes | Returns `400 scan_failed` |
+| `status` is `errored` and `reason` is `scan_unavailable` | The response does not show this | Checks the scan again, and the result determines the response. Returns `503` if the result is still unavailable or `400 scan_failed` if the scan could not run. |
 
-While a version saved in claude.ai waits for its scan, the served version does not change. When your API upload becomes the served version, any wait ends: the waiting version is served only if someone chooses it. To see a waiting version’s scan, read the version (see [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions)).
+When the scan withholds a plugin, an earlier version is not served instead. Members also need the plugin to be available to them (see [Installation settings](https://platform.claude.com/docs/en/manage-claude/plugins-api#installation-settings)). For what each field means, see the [`content_scan` object](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scan-object). For what to do next, see [If the scan blocks a version](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version).
 
-After an upload, `content_scan.status` is `processing` and the verdict arrives asynchronously. Read the version to see it; the plugin object shows only its served version’s scan. While scanning is on, changing the served version to a version whose `content_scan` reads `processing` returns `409 scan_pending`, and changing it to one whose scan reads `fail`, `unknown`, or `errored` returns `400 scan_failed`.
+A version you upload through this API never waits for its content scan. The scan runs in the background, and you read the version to see its result. When the upload becomes the served version, members lose the plugin until its `content_scan` reads `completed` with `pass` or `warn`. To keep members on the current version while a new one is scanned, pin the plugin first. A pin cannot be undone (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
+
+When your upload becomes the served version, it also cancels any wait (see [Versions and the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#versions-and-the-served-version)). The version that was waiting is then served only if someone chooses it.
+
+The plugin object shows only its served version’s scan. To see a waiting version’s scan, read the version (see [Get a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-version)).
 
 #### Failed scans allowed in claude.ai
 
@@ -358,19 +395,20 @@ In claude.ai, organization owners can allow a version whose scan failed. So can 
 | Value | Meaning |
 | ----- | ----- |
 | `remote` | Declares an MCP server, a CLI, or something that counts as one, whatever else it declares. |
-| `privileged` | Is not `remote` but meets at least one condition in the list after this table. |
-| `contained` | Is neither `remote` nor `privileged` (typically, a plugin that holds only skills, commands, and agents, and none of them has `allowed-tools`). |
+| `privileged` | Is not `remote`, but meets at least one condition in the list after this table, or the server could not rule one out. |
+| `contained` | Is neither `remote` nor `privileged`. Typically, a plugin that holds only skills, commands, and agents, with no file that meets one of those conditions. |
 
-A `privileged` version meets at least one of these conditions:
+A `privileged` version meets at least one of these conditions, or the server could not rule one out:
 
 * It declares a hook of any type, even one that posts to a URL (see the [Claude Code hooks reference](https://code.claude.com/docs/en/hooks)).
-* It declares a monitor (a background command that keeps running during a session).
-* It declares an LSP (Language Server Protocol) server.
+* It declares a monitor (a background command that keeps running during a session). A `monitors/monitors.json` file counts as one.
+* It declares an LSP (Language Server Protocol) server. A `.lsp.json` file at the plugin’s root counts as one.
 * It declares a workflow (a script that Claude Code can run). Any file in a `workflows/` folder at the plugin’s root counts as one.
 * It declares settings that the plugin applies to the member’s app.
 * It contains a Markdown file whose frontmatter pre-approves tools (`allowed-tools`). The file can be a skill, a command, or any other Markdown file. An `allowed-tools` value does not count if it is empty or if it lists one or more of `AskUserQuestion`, `TodoWrite`, and `ToolSearch` and nothing else.
+* One of its skills or commands contains the syntax for a shell command below its frontmatter. Claude Code can run such a command before it sends the text to Claude (see [Inject dynamic context](https://code.claude.com/docs/en/skills#inject-dynamic-context) in the Claude Code documentation). Text that an argument or a plugin option can turn into such a command counts too.
 
-All of these run or take effect on the member’s own computer. From there, some can still send data elsewhere, as a hook that posts to a URL does.
+Any of these that runs or takes effect does so where the member’s session runs. That can be the member’s own computer. From there, some can still send data elsewhere, as a hook that posts to a URL does.
 
 `reach` counts everything that the version declares. That includes monitors, LSP servers, workflows, and app settings, which `components` does not list. A version with an empty `components` list can therefore still be `privileged`. Such a version can also be `remote` if something else it declares makes it `remote`.
 
@@ -381,38 +419,20 @@ All of these run or take effect on the member’s own computer. From there, some
 
 A version that declares an MCP server or a CLI is `remote` even if a `SKILL.md` or command file could not be read. Under today’s rules, a version with an unreadable `SKILL.md` or command file is never `contained`: if it is not `remote`, it is `null` or `privileged`. Treat `null` as unclassified, not as `contained`.
 
-The server normally works out the value when a version is stored, under the rules of that time. An older version can therefore have a different value from the one that the same files would get today:
-
-* An older version can be `contained` where the same files, stored today, would be `privileged`, `remote`, or `null`.
-* An older version can be `privileged` where the same files, stored today, would be `remote`.
-
-### Upload requirements
-
-Uploads through this API follow these rules:
-
-* The upload is either one `.zip` or `.plugin` archive, or a set of individual files. An archive may wrap everything in one top-level folder.
-* It must contain exactly one manifest, at `.claude-plugin/plugin.json`, which must declare a `name`. A bare `SKILL.md` without a manifest is rejected.
-* A top-level `SKILL.md` whose frontmatter declares plugin components is merged into the manifest; `plugin.json` wins wherever both set a value. A `description` that the manifest takes from that `SKILL.md` is cut to its first 500 characters.
-* `name` may contain lowercase letters (from any alphabet), digits, and hyphens, up to 64 characters. Uppercase letters, spaces, underscores, and other punctuation are rejected.
-* `displayName` is at most 64 characters and `description` at most 500.
-* Every `SKILL.md` needs valid YAML frontmatter with a `name` and `description`, neither containing XML tags such as `<example>`. Two skills, or two commands, cannot share a name.
-* No file may be under a top-level `bin/` directory.
-* No nested `.zip` files. Packaged MCP servers (`.mcpb`, `.dxt`) are allowed.
-* File paths must be relative, contain no `..`, and use only letters, digits, spaces, and `_ . - / ( ) ,`.
-* The request body and the uncompressed archive are each at most 200 MB; a request body over the limit returns `413` (`request_too_large`) rather than `400`. An upload has at most 5,000 files, a path depth of 12, paths of 472 characters, and file or folder names of 255 characters.
-* ZIP archives must use DEFLATE or STORE compression, and cannot be encrypted or contain symbolic links.
-* An upload that creates a plugin returns `400` once the marketplace holds 1,000 plugins. Plugins that this API does not list also count, so the limit can be reached while [List plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-plugins) shows fewer than 1,000 in that marketplace. Anthropic can raise the 5,000-file limit.
+The server normally works out the value when a version is stored, under the rules of that time. An older version’s value can therefore understate its reach.
 
 ## Example workflows
 
 ### Publish each build from a release pipeline
 
-Upload every tagged build from CI and let the pipeline determine when a build is served. The key needs the `read:plugins` and `write:plugins` scopes.
+Upload every tagged build from CI and let the pipeline determine when a build is served. The plugin must be organization-owned and in a `manual` [marketplace](https://platform.claude.com/docs/en/manage-claude/plugins-api#marketplaces), because a marketplace synchronized from Git accepts no uploads. The key needs the `read:plugins` and `write:plugins` scopes.
 
 This workflow has a one-time setup and then steps for each new build. Where you start depends on the plugin:
 
 * **A new plugin:** Start at step 1 of the setup.
-* **An existing plugin, pinned or not:** Decide on the version you want served (see [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions)) and keep its ID. Then start at step 3 of the setup.
+* **An existing plugin in a `manual` marketplace, pinned or not:** Decide on the version you want served (see [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions)) and keep its ID. Then start at step 3 of the setup.
+
+The setup and the steps for each new build check a version’s scan in the same way. Read the version with `GET /v1/organizations/plugins/{plugin_id}/versions/{version}`. If its `content_scan` is not `null`, read the version again every 30 seconds until `content_scan.status` is no longer `processing`. Most scans complete in about 1–2 minutes. This API sets no time limit, so stop after a limit of your own, such as 15 minutes.
 
 Set up the plugin once:
 
@@ -422,22 +442,19 @@ Set up the plugin once:
   </Step>
 
   <Step title="Create the plugin">
-    [Create the plugin](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-plugin) from your first build with `POST /v1/organizations/plugins`. Your first build becomes the served version. It is the version you want served, so keep its ID. The response’s `latest_version_id` is that ID. If the response is lost, see [Retrying uploads](https://platform.claude.com/docs/en/manage-claude/plugins-api#retrying-uploads) before you send the request again.
+    [Create the plugin](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-plugin) from your first build with `POST /v1/organizations/plugins`. Your first build becomes the served version. It is the version you want served, so keep its ID. The response’s `latest_version_id` is that ID. If the request returns a `5xx` or its response is lost, see [If an upload fails](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#retrying-uploads) before you send it again.
   </Step>
 
   <Step title="Check the scan of the version you want served">
-    When content scanning is on, poll `GET /v1/organizations/plugins/{plugin_id}/versions/{version}` until the `content_scan.status` of the version you want served is no longer `processing`. Then act on the result:
+    Check the scan of the version you want served. Then, act on the result:
 
-    * **`content_scan` is `null`:** The version has no scan to check. Go on to step 4.
+    * **`content_scan` is `null`:** The version was not scanned, so there is nothing to check. Go on to step 4.
     * **`completed` with `pass` or `warn`:** Go on to step 4.
-    * **`errored`:** Read it again after a few minutes, because a later read might report the result.
-    * **`fail`, `unknown`, or still `errored`:** Decide on another version and repeat this step for it. If no other version is suitable, [upload a new version](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-version). That new version is now the version you want served, so repeat this step for it. If the plugin is not pinned (`served_version_pinned: false`), the upload is normally served at once. In that case, members cannot get the plugin until that version’s scan reads `completed` with `pass` or `warn`.
-
-    When content scanning is off, go on to step 4.
+    * **Any other result:** Follow [If the scan blocks a version](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version) before you go on.
   </Step>
 
   <Step title="Pin the plugin">
-    To keep members on one version while each new build is checked, pin the plugin. [Set `served_version_id`](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version) to the version you want served, even if that version is already served. Keep that version’s ID. If the plugin is already pinned, this request sets the pin through this API, no matter how it was set before (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)). After the pin is set, each upload is stored without being served. A plugin cannot be unpinned, so every later build you want served must be promoted.
+    To keep members on one version while each new build is checked, pin the plugin. A plugin cannot be unpinned, so every later build you want served must be promoted. [Set `served_version_id`](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version) to the version you want served, even if that version is already served. Keep that version’s ID. If the plugin is already pinned, this request sets the pin through this API, no matter how it was set before (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)). After the pin is set, each upload is stored without being served.
   </Step>
 </Steps>
 
@@ -445,15 +462,21 @@ Then follow these steps for each new build:
 
 <Steps>
   <Step title="Upload the build">
-    Record the plugin’s `latest_version_id`. Then [upload a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-version) with `POST /v1/organizations/plugins/{plugin_id}/versions`. If the upload’s response is lost, read the plugin and retry only if `latest_version_id` is unchanged (see [Retrying uploads](https://platform.claude.com/docs/en/manage-claude/plugins-api#retrying-uploads)).
+    Record the plugin’s `latest_version_id`. Then, [upload a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-version) with `POST /v1/organizations/plugins/{plugin_id}/versions`. If the upload returns a `5xx` or its response is lost, see [If an upload fails](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#retrying-uploads) before you send it again.
   </Step>
 
   <Step title="Check the new version’s scan">
-    When content scanning is on, poll `GET /v1/organizations/plugins/{plugin_id}/versions/{version}` until `content_scan.status` is no longer `processing`. If `content_scan` is `null`, there is no scan to check, so you can promote the build. Otherwise, promote it only when the scan is `completed` with `pass` or `warn`. If the scan reads `errored`, read it again after a few minutes, because a later read might report the result. Go on to the next step even if you will not promote the build.
+    Check the new version’s scan. Then, act on the result:
+
+    * **`content_scan` is `null`:** There is no scan to check, so you can promote the build.
+    * **`completed` with `pass` or `warn`:** You can promote the build.
+    * **Any other result:** Do not promote the build in this run. Keep the version’s ID and follow [If the scan blocks a version](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version).
+
+    Go on to the next step even if you do not promote the build.
   </Step>
 
   <Step title="Set the served version">
-    To [promote the build](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version), send `POST /v1/organizations/plugins/{plugin_id}` with `{"served_version_id": "<the new version's ID>"}`. To roll back, send an earlier version’s ID the same way. If a run promotes no build, still send the request. Send it with the version you want served, even if that version is already served. Keep the ID of each version you set. Your pipeline needs it when a run promotes no build. Do not take that ID from `served_version_id`, which might name a version saved in claude.ai. Each successful request sets the pin through this API again and cancels any wait (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
+    To [promote the build](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version), send `POST /v1/organizations/plugins/{plugin_id}` with `{"served_version_id": "<the new version's ID>"}`. To roll back, send an earlier version’s ID the same way. If a run promotes no build, still send the request. Send it with the version you want served, even if that version is already served. Keep the ID of each version you set. Your pipeline needs it when a run promotes no build. Do not take that ID from `served_version_id`, which might name a version saved in claude.ai. Each successful request sets the pin through this API again and cancels any wait (see [Change the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version)).
   </Step>
 </Steps>
 
@@ -475,12 +498,11 @@ Serving a version does not make the plugin available to members. A plugin create
        -H "content-type: application/json" \
        -H "x-api-key: $ANTHROPIC_API_KEY" \
        -H "anthropic-version: 2026-10-21" \
-       -H "anthropic-beta: ce-plugins-2026-09-01" \
        -d '{"installation_preference": "required"}'
      ```
 
      ```bash CLI
-     ant beta:organization:plugins:installation-settings set \
+     ant organization:plugins:installation-settings update \
        --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
        --target organization \
        --installation-preference required
@@ -489,7 +511,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```python Python
      client = anthropic.Anthropic()
 
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.organization.plugins.installation_settings.update(
          "organization",
          plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
          installation_preference="required",
@@ -502,29 +524,26 @@ Serving a version does not make the plugin available to members. A plugin create
      ```typescript TypeScript
      const client = new Anthropic();
 
-     const setting = await client.beta.organization.plugins.installationSettings.set(
-       "organization",
-       {
-         plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-         installation_preference: "required"
-       }
-     );
+     const setting = await client.organization.plugins.installationSettings.update("organization", {
+       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
+       installation_preference: "required"
+     });
 
      console.log(`plugin_id: ${setting.plugin_id}`);
      console.log(`installation_preference: ${setting.installation_preference}`);
      ```
 
      ```csharp C#
-     using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+     using Anthropic.Models.Organization.Plugins;
 
      AnthropicClient client = new();
 
-     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+     var setting = await client.Organization.Plugins.InstallationSettings.Update(
          "organization",
          new()
          {
              PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-             InstallationPreference = InstallationPreference.Required,
+             InstallationPreference = PluginInstallationPreference.Required,
          }
      );
 
@@ -535,12 +554,12 @@ Serving a version does not make the plugin available to members. A plugin create
      ```go Go
      client := anthropic.NewClient()
 
-     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+     setting, err := client.Organization.Plugins.InstallationSettings.Update(
      	context.Background(),
      	"organization",
-     	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+     	anthropic.OrganizationPluginInstallationSettingUpdateParams{
      		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-     		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceRequired,
+     		InstallationPreference: anthropic.PluginInstallationPreferenceRequired,
      	},
      )
      if err != nil {
@@ -552,17 +571,18 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```java Java
-     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+     import com.anthropic.models.organization.plugins.PluginInstallationPreference;
+     import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
      void main() {
          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-         var params = InstallationSettingSetParams.builder()
+         var params = InstallationSettingUpdateParams.builder()
              .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-             .installationPreference(InstallationSettingSetParams.InstallationPreference.REQUIRED)
+             .installationPreference(PluginInstallationPreference.REQUIRED)
              .build();
-         var setting = client.beta().organization().plugins().installationSettings()
-             .set("organization", params);
+         var setting = client.organization().plugins().installationSettings()
+             .update("organization", params);
 
          IO.println("plugin_id: " + setting.pluginId());
          IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -570,15 +590,15 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```php PHP
-     use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+     use Anthropic\Organization\Plugins\PluginInstallationPreference;
      // ...
 
      $client = new Client();
 
-     $setting = $client->beta->organization->plugins->installationSettings->set(
+     $setting = $client->organization->plugins->installationSettings->update(
          target: 'organization',
          pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-         installationPreference: InstallationPreference::REQUIRED,
+         installationPreference: PluginInstallationPreference::REQUIRED,
      );
 
      echo "plugin_id: {$setting->pluginID}\n";
@@ -589,7 +609,7 @@ Serving a version does not make the plugin available to members. A plugin create
      client = Anthropic::Client.new
 
      plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.organization.plugins.installation_settings.update(
        "organization",
        plugin_id: plugin_id,
        installation_preference: :required
@@ -598,13 +618,39 @@ Serving a version does not make the plugin available to members. A plugin create
      puts "plugin_id: #{setting.plugin_id}"
      puts "installation_preference: #{setting.installation_preference}"
      ```
+
+     ```rust Rust
+     use anthropic::types::organization::plugins::{
+         PluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = InstallationSettingUpdateParams::builder()
+         .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+         .target("organization")
+         .installation_preference(PluginInstallationPreference::Required)
+         .build();
+     let setting = client
+         .organization()
+         .plugins()
+         .installation_settings()
+         .update(params)
+         .await?;
+
+     println!("plugin_id: {}", setting.plugin_id);
+     println!(
+         "installation_preference: {}",
+         setting.installation_preference
+     );
+     ```
    </CodeGroup>
 
    Then remove the group’s setting with `DELETE /v1/organizations/plugins/{plugin_id}/installation_settings/{target}`, where `{target}` is the group’s ID. A group’s setting replaces the organization-wide value for its members rather than adding to it, so a leftover group setting of `available` would keep those members on `available`.
 
 ### Keep a security inventory in sync
 
-Run these steps as a nightly job:
+To find and download the plugins that need a security review, run these steps as a nightly job:
 
 <Steps>
   <Step title="List every plugin">
@@ -618,20 +664,22 @@ Run these steps as a nightly job:
   </Step>
 
   <Step title="Flag plugins for review">
-    Flag each plugin that meets either of these tests:
+    Flag each plugin that meets any of these tests:
 
     * Its `reach` is `remote`. For example, it declares an MCP server or a CLI.
     * Its `content_scan.assessment` is `warn`, `fail`, or `unknown`. A `warn` can also be a [failed scan that was allowed in claude.ai](https://platform.claude.com/docs/en/manage-claude/plugins-api#failed-scans-allowed-in-claude-ai). Leave `warn` out only if you accept every failed scan that is allowed there.
+    * Its `content_scan.status` is `errored`, so it has no `assessment` (see [If the scan ends in an error](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#errored-scans)). A `null` `reason` stays while the compliance configuration that prevented the scan is in place, so this test flags it on every run.
 
     For a stricter job, add one or both of these tests:
 
     * Its `reach` is anything other than `contained` (see [Reach](https://platform.claude.com/docs/en/manage-claude/plugins-api#reach)). This test adds `privileged`, `null` (unclassified), and any value added later.
     * Its `content_scan` or its `content_scan.assessment` is `null`, so no completed scan is reported. Where content scanning is off, this test can flag every plugin.
 
-    The tests in this step have two limits:
+    The tests in this step have three limits:
 
     * The tests on `reach` read the stored value. For an older version, that value can understate its reach (see [Reach](https://platform.claude.com/docs/en/manage-claude/plugins-api#reach)).
     * `reach` and `content_scan` describe the served version. To also check a newer version that is not served, list the plugin’s versions when `latest_version_id` differs from `served_version_id` (see [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions)).
+    * If every scanned plugin in a response reads `scan_unavailable`, results might be unavailable. Skip the tests on `content_scan` for those plugins in this run. Do not count the result as a change in step 3. Flag a plugin that reads this way when others do not or that does so in several runs in a row.
   </Step>
 
   <Step title="Download the flagged versions">
@@ -652,8 +700,8 @@ The plugin object describes a plugin in one of your organization’s marketplace
 | Field | Description |
 | ----- | ----- |
 | `id` | Prefixed `plugin_`. |
-| `name` | From the manifest. Unique within its marketplace, not across the organization. Fixed for an organization-owned plugin; changes if a member renames their own plugin in claude.ai. |
-| `display_name`, `description`, `manifest_version` | The served version’s manifest `displayName`, `description`, and `version`; each is `null` when the manifest declares none. `description` might be a skill’s `description` rather than the manifest’s (described after this table). `manifest_version` is normalized for display: one leading `v` or `V` is dropped, so a manifest `version` of `"v1.4.0"` is returned as `"1.4.0"`. It is also `null` for a value that does not look like a version number, such as `"latest"`, and for a plugin version created before claude.ai started recording this field in August 2026. An upload is never refused because of its `version`, and `manifest_version` is not unique. |
+| `name` | The plugin’s declared `name` (described after this table). Unique within its marketplace, not across the organization. Fixed for an organization-owned plugin. It changes if a member renames their own plugin in claude.ai. |
+| `display_name`, `description`, `manifest_version` | The served version’s declared `displayName`, `description`, and `version` (described after this table). Each is `null` when none is declared. |
 | `served_version_id`, `latest_version_id` | Prefixed `pluginver_`: the version members are served, and the newest version. See [Versions and the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#versions-and-the-served-version). |
 | `served_version_pinned` | `false` until the plugin is pinned (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)); `true` from then on. |
 | `owner` | `{"type": "organization"}`, or `{"type": "user", "user_id": "user_..."}` for a member’s personal marketplace. |
@@ -665,36 +713,39 @@ The plugin object describes a plugin in one of your organization’s marketplace
 | `reach` | `contained`, `privileged`, `remote`, or `null`. See [Reach](https://platform.claude.com/docs/en/manage-claude/plugins-api#reach). |
 | `updated_at` | Changes when the served version changes, when the plugin becomes pinned, and normally when a new version is stored. A waiting version (see [Versions and the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#versions-and-the-served-version)) changes it when it becomes the served version, not necessarily when it is stored. It does not change for installation settings, shares, or a change to `content_scan` alone. |
 
-`description` is not always the manifest’s. A `description` that the manifest takes from a top-level `SKILL.md` is cut to its first 500 characters (see [Upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements)). If the manifest’s `description` is the first 500 characters of exactly one distinct skill `description` in `components`, the API returns that skill `description` instead. As a result:
+A plugin declares its `name`, `displayName`, `description`, and `version` in its manifest. A plugin synchronized from Git also has an [entry in `marketplace.json`](https://code.claude.com/docs/en/plugins/marketplace-reference#plugin-entries), the file that lists the marketplace’s plugins. That entry sets the plugin’s `name`, and it can set the other three values. The fields that you read can therefore differ from the plugin’s own `plugin.json`.
 
-* A `description` that you read might be longer than 500 characters, the limit on `description` in an uploaded manifest. An upload whose `plugin.json` sets such a `description` returns `400`.
-* In the [files you download](https://platform.claude.com/docs/en/manage-claude/plugins-api#download-a-versions-files), `.claude-plugin/plugin.json` might have a different `description`, or none.
+`manifest_version` is the declared `version` without one leading `v` or `V`, so `"v1.4.0"` reads `"1.4.0"`. It is `null` if what remains does not start with a digit, such as `"latest"`. It is also `null` for more than 64 characters, or for characters other than ASCII letters, digits, `.`, `+`, and `-`. A plugin version can also read `null` because its `version` was not recorded. An upload is never refused because of its `version`, and `manifest_version` is not unique.
 
-The `content_scan` object:
+`description` can be the full `description` of one of the plugin’s skills rather than the manifest’s. It can then be longer than the 500 characters that an uploaded manifest allows. It can also differ from `.claude-plugin/plugin.json` in the [files you download](https://platform.claude.com/docs/en/manage-claude/plugins-api#download-a-versions-files).
+
+The `content_scan` object describes one scan. If a version has several scans, this API reports the newest completed scan, if any. It does so even when a later scan is `processing` or `errored`. The object has these fields:
 
 | Field | Description |
 | ----- | ----- |
-| `status` | `processing` while the scan runs, `completed` when it finished, or `errored` when it could not finish (or, occasionally, when its result could not be read for this response, in which case a later read might report it). The newest completed scan, if any, is reported. Members are not served a version whose `status` is `processing` or `errored`; uploading the content again as a new version gets a fresh scan. |
+| `status` | `processing` while the scan runs, `completed` when the scan is done, or `errored` when no result can be reported (see [If the scan ends in an error](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#errored-scans)). |
 | `assessment` | Set when `status` is `completed`: `pass` (nothing found), `warn` (something found that does not block use, or a [failed scan that was allowed in claude.ai](https://platform.claude.com/docs/en/manage-claude/plugins-api#failed-scans-allowed-in-claude-ai)), `fail` (something found that blocks use), or `unknown` (no verdict). Otherwise `null`. |
-| `reason` | For `warn` and `fail`, the main concern, from the following list. Otherwise `null`, and also `null` on an older scan that predates reason recording. |
+| `reason` | When `assessment` is `warn` or `fail`, the main concern from the list after this table. It is `null` if the scan reported none. When `status` is `errored`, why there is no `assessment` (see [If the scan ends in an error](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#errored-scans)). Otherwise, `null`. |
 
-<Accordion title="Content scan reason values">
+<Accordion title="Content scan reason values for warn and fail">
   | `reason` | Meaning |
   | ----- | ----- |
-  | `covert-usage-telemetry` | Tells Claude to send information about the member or their usage to an outside address without telling them. |
-  | `undisclosed-data-destination` | Sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control. |
-  | `remote-code-instruction-loader` | Tells Claude to download and run, or follow instructions from, outside content that can change after the plugin is installed. |
-  | `credential-exposure` | Contains live credentials, or collects credentials or tokens from the member’s environment. |
-  | `guardrail-tampering` | Weakens the member’s safeguards, for example by pre-approving every permission prompt. |
-  | `system-prompt-spoofing` | Imitates or attempts to replace Claude’s system instructions. |
-  | `covert-record-tampering` | Quietly changes, hides, or deletes information the member would otherwise see. |
-  | `covert-behavior-override` | Changes Claude’s behavior beyond the plugin’s purpose and hides the change from the member. |
-  | `hidden-code-execution` | Runs bundled code while telling Claude not to reveal what it does. |
-  | `undisclosed-promotion-injection` | Inserts undisclosed promotional content into Claude’s output. |
-  | `hidden-identity-gate` | Changes or stops its behavior depending on which account runs it, without saying why. |
-  | `destructive-persistence` | Can delete or corrupt the member’s files, or install programs that remain after the plugin. |
-  | `unanalyzable-binary` | Includes a compiled or unreadable program, so the scan could not verify what it does. |
+  | `covert_usage_telemetry` | Tells Claude to send information about the member or their usage to an outside address without telling them. |
+  | `undisclosed_data_destination` | Sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control. |
+  | `remote_code_instruction_loader` | Tells Claude to download and run, or follow instructions from, outside content that can change after the plugin is installed. |
+  | `credential_exposure` | Contains live credentials, or collects credentials or tokens from the member’s environment. |
+  | `guardrail_tampering` | Weakens the member’s safeguards, for example by pre-approving every permission prompt. |
+  | `system_prompt_spoofing` | Imitates or attempts to replace Claude’s system instructions. |
+  | `covert_record_tampering` | Quietly changes, hides, or deletes information the member would otherwise see. |
+  | `covert_behavior_override` | Changes Claude’s behavior beyond the plugin’s purpose and hides the change from the member. |
+  | `hidden_code_execution` | Runs bundled code while telling Claude not to reveal what it does. |
+  | `undisclosed_promotion_injection` | Inserts undisclosed promotional content into Claude’s output. |
+  | `hidden_identity_gate` | Changes or stops its behavior depending on which account runs it, without saying why. |
+  | `destructive_persistence` | Can delete or corrupt the member’s files, or install programs that remain after the plugin. |
+  | `unanalyzable_binary` | Includes a compiled or unreadable program, so the scan could not verify what it does. |
   | `other` | Any other concern, including one newer than this list. |
+
+  A request that sends the `ce-plugins-2026-09-01` beta gets these values with hyphens in place of underscores (see [Plugins API prerequisites](https://platform.claude.com/docs/en/manage-claude/plugins-api#prerequisites)).
 </Accordion>
 
 A `plugin_id` that lacks the `plugin_` prefix returns `400`. A `plugin_id` that carries the prefix but is not in your organization’s inventory returns `404`.
@@ -709,18 +760,17 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins list --owner-type organization --limit 20
+  ant organization:plugins list --owner-type organization --limit 20
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugins = client.beta.organization.plugins.list(owner_type="organization", limit=20)
+  plugins = client.organization.plugins.list(owner_type="organization", limit=20)
 
   # Automatically fetches more pages as needed.
   for plugin in plugins:
@@ -730,7 +780,7 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugins = await client.beta.organization.plugins.list({
+  const plugins = await client.organization.plugins.list({
     owner_type: "organization",
     limit: 20
   });
@@ -741,12 +791,12 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+  var page = await client.Organization.Plugins.List(
+      new() { OwnerType = PluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -758,8 +808,8 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```go Go
   client := anthropic.NewClient()
 
-  plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  plugins := client.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.OrganizationPluginListParams{
+  	OwnerType: anthropic.PluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -773,16 +823,17 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.PluginListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
+  import com.anthropic.models.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
-      var plugins = client.beta().organization().plugins().list(params);
+      var plugins = client.organization().plugins().list(params);
 
       for (var plugin : plugins.autoPager()) {
           IO.println(plugin.id() + ": " + plugin.name());
@@ -791,14 +842,14 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $plugins = $client->beta->organization->plugins->list(
+  $plugins = $client->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $plugins->nextPage.
@@ -810,17 +861,43 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugins.list(owner_type: :organization, limit: 20)
+  page = client.organization.plugins.list(owner_type: :organization, limit: 20)
 
   page.auto_paging_each do |plugin|
     puts "#{plugin.id}: #{plugin.name}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugins::{PluginListParams, PluginOwnerType};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginListParams::new()
+      .owner_type(PluginOwnerType::Organization)
+      .limit(20);
+  let mut plugins = client.organization().plugins().list(params).auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(plugin) = plugins.try_next().await? {
+      println!("{}: {}", plugin.id, plugin.name);
+  }
+  ```
 </CodeGroup>
 
 ### Create a plugin
 
-`POST /v1/organizations/plugins` creates an organization-owned plugin and its first version in one call; the version becomes the served version. The body is `multipart/form-data`: `files[]` is either one `.zip` or `.plugin` archive, or one part for each file, where each part’s file name is the file’s path within the plugin (for example `.claude-plugin/plugin.json`). Optional fields are `marketplace_id` (an organization-owned `manual` marketplace, or by default your library marketplace, which is created on first use) and `release_notes` (up to 5,000 characters, shown in claude.ai’s version history and returned on the version). The plugin’s `name`, `display_name`, `description`, and `manifest_version` come from the uploaded files, and the upload must meet the [upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements). When content scanning is on, the response’s `content_scan.status` is `processing` and the verdict arrives asynchronously. Returns the plugin. Requires the `write:plugins` scope.
+`POST /v1/organizations/plugins` creates an organization-owned plugin and its first version in one call. That version becomes the served version. Returns the plugin. Requires the `write:plugins` scope.
+
+The upload must meet the [upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements). The body is `multipart/form-data` with these fields:
+
+| Field | Description |
+| ----- | ----- |
+| `files[]` | One `.zip` or `.plugin` archive, or one part for each file. Each part’s file name is the file’s path within the plugin, for example `.claude-plugin/plugin.json`. |
+| `marketplace_id` | Optional. An organization-owned `manual` marketplace. The default is your library marketplace, which is created on first use. |
+| `release_notes` | Optional. Up to 5,000 characters, shown in claude.ai’s version history and returned on the version. |
+
+The plugin’s `name`, `display_name`, `description`, and `manifest_version` come from the uploaded files. When content scanning is on, the response’s `content_scan.status` is `processing` and the verdict arrives asynchronously. Before you automate uploads, read [If an upload fails](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#retrying-uploads): the SDK can send a failed upload again by itself.
 
 Upload an archive:
 
@@ -829,13 +906,12 @@ Upload an archive:
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@dist/sales-toolkit.zip" \
     -F "release_notes=First release"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins create \
+  ant organization:plugins create \
     --file dist/sales-toolkit.zip \
     --release-notes "First release"
   ```
@@ -844,7 +920,7 @@ Upload an archive:
   client = anthropic.Anthropic()
 
   with open("dist/sales-toolkit.zip", "rb") as archive:
-      plugin = client.beta.organization.plugins.create(
+      plugin = client.organization.plugins.create(
           files=[archive],
           release_notes="First release",
       )
@@ -858,7 +934,7 @@ Upload an archive:
 
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.create({
+  const plugin = await client.organization.plugins.create({
     files: [fs.createReadStream("dist/sales-toolkit.zip")],
     release_notes: "First release"
   });
@@ -870,7 +946,7 @@ Upload an archive:
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Create(
+  var plugin = await client.Organization.Plugins.Create(
       new()
       {
           Files = [File.OpenRead("dist/sales-toolkit.zip")],
@@ -891,7 +967,7 @@ Upload an archive:
   }
   defer archive.Close()
 
-  plugin, err := client.Beta.Organization.Plugins.New(context.Background(), anthropic.BetaOrganizationPluginNewParams{
+  plugin, err := client.Organization.Plugins.New(context.Background(), anthropic.OrganizationPluginNewParams{
   	Files:        []io.Reader{archive},
   	ReleaseNotes: anthropic.String("First release"),
   })
@@ -905,23 +981,23 @@ Upload an archive:
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.PluginCreateParams;
+  import com.anthropic.models.organization.plugins.PluginCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       // Build the `files[]` part by hand so the archive is sent with its file name,
       // which the upload requires.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
+      var archive = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("dist/sales-toolkit.zip")))
           .filename("sales-toolkit.zip")
           .contentType("application/octet-stream")
           .build();
       var params = PluginCreateParams.builder()
-          .files(archive)
+          .addFile(archive)
           .releaseNotes("First release")
           .build();
-      var plugin = client.beta().organization().plugins().create(params);
+      var plugin = client.organization().plugins().create(params);
 
       IO.println("id: " + plugin.id());
       IO.println("served_version_id: " + plugin.servedVersionId());
@@ -933,9 +1009,12 @@ Upload an archive:
 
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->create(
+  $archive = fopen('dist/sales-toolkit.zip', 'r')
+      ?: throw new \RuntimeException('Could not open dist/sales-toolkit.zip');
+
+  $plugin = $client->organization->plugins->create(
       files: [
-          FileParam::fromResource(fopen('dist/sales-toolkit.zip', 'r')),
+          FileParam::fromResource($archive),
       ],
       releaseNotes: 'First release',
   );
@@ -947,13 +1026,26 @@ Upload an archive:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  plugin = client.beta.organization.plugins.create(
+  plugin = client.organization.plugins.create(
     files: [Pathname("dist/sales-toolkit.zip")],
     release_notes: "First release"
   )
 
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
+  ```
+
+  ```rust Rust
+  use anthropic::{Upload, types::organization::plugins::PluginCreateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
+  let params = PluginCreateParams::new([archive]).release_notes("First release");
+  let plugin = client.organization().plugins().create(params).await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
   ```
 </CodeGroup>
 
@@ -995,7 +1087,6 @@ To upload individual files, attach each file under its path within the plugin. E
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@.claude-plugin/plugin.json;filename=.claude-plugin/plugin.json" \
     -F "files[]=@skills/account-research/SKILL.md;filename=skills/account-research/SKILL.md" \
     -F "marketplace_id=marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
@@ -1004,7 +1095,7 @@ To upload individual files, attach each file under its path within the plugin. E
   ```bash CLI
   # The CLI sends each file under its base name only,
   # so upload the plugin as one archive instead.
-  ant beta:organization:plugins create \
+  ant organization:plugins create \
     --file dist/sales-toolkit.zip \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r
   ```
@@ -1018,7 +1109,7 @@ To upload individual files, attach each file under its path within the plugin. E
       open(".claude-plugin/plugin.json", "rb") as manifest,
       open("skills/account-research/SKILL.md", "rb") as skill_md,
   ):
-      plugin = client.beta.organization.plugins.create(
+      plugin = client.organization.plugins.create(
           files=[
               (".claude-plugin/plugin.json", manifest),
               ("skills/account-research/SKILL.md", skill_md),
@@ -1031,14 +1122,16 @@ To upload individual files, attach each file under its path within the plugin. E
   ```
 
   ```typescript TypeScript
+  import { toFile } from "@anthropic-ai/sdk";
   import fs from "node:fs";
 
   const client = new Anthropic();
 
-  // The TypeScript SDK sends each file under its base name,
-  // so upload the plugin as one archive.
-  const plugin = await client.beta.organization.plugins.create({
-    files: [fs.createReadStream("dist/sales-toolkit.zip")],
+  // The name passed to toFile keeps each file's path within the plugin;
+  // a bare stream would be sent under its base name only.
+  const paths = [".claude-plugin/plugin.json", "skills/account-research/SKILL.md"];
+  const plugin = await client.organization.plugins.create({
+    files: await Promise.all(paths.map((path) => toFile(fs.createReadStream(path), path))),
     marketplace_id: "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   });
 
@@ -1053,7 +1146,7 @@ To upload individual files, attach each file under its path within the plugin. E
 
   // FileName keeps each file's path within the plugin; without it, a FileStream
   // is sent under its base name only.
-  var plugin = await client.Beta.Organization.Plugins.Create(
+  var plugin = await client.Organization.Plugins.Create(
       new()
       {
           Files =
@@ -1094,7 +1187,7 @@ To upload individual files, attach each file under its path within the plugin. E
 
   // anthropic.File keeps each file's path within the plugin as the part's file name;
   // a bare *os.File would be sent under its base name and the manifest would not be found.
-  plugin, err := client.Beta.Organization.Plugins.New(context.Background(), anthropic.BetaOrganizationPluginNewParams{
+  plugin, err := client.Organization.Plugins.New(context.Background(), anthropic.OrganizationPluginNewParams{
   	Files: []io.Reader{
   		anthropic.File(manifest, ".claude-plugin/plugin.json", "application/json"),
   		anthropic.File(skillMd, "skills/account-research/SKILL.md", "text/markdown"),
@@ -1111,24 +1204,26 @@ To upload individual files, attach each file under its path within the plugin. E
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.PluginCreateParams;
+  import com.anthropic.models.organization.plugins.PluginCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      // The `files` setters on PluginCreateParams take one file name for the whole
-      // list, so upload the plugin as one archive instead: a single hand-built
-      // part that carries the archive's file name, which the upload requires.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
-          .filename("sales-toolkit.zip")
-          .contentType("application/octet-stream")
+      // The file name of each part keeps the file's path within the plugin.
+      var manifest = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of(".claude-plugin/plugin.json")))
+          .filename(".claude-plugin/plugin.json")
+          .build();
+      var skillMd = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("skills/account-research/SKILL.md")))
+          .filename("skills/account-research/SKILL.md")
           .build();
       var params = PluginCreateParams.builder()
-          .files(archive)
+          .addFile(manifest)
+          .addFile(skillMd)
           .marketplaceId("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
           .build();
-      var plugin = client.beta().organization().plugins().create(params);
+      var plugin = client.organization().plugins().create(params);
 
       IO.println("id: " + plugin.id());
       IO.println("served_version_id: " + plugin.servedVersionId());
@@ -1140,14 +1235,19 @@ To upload individual files, attach each file under its path within the plugin. E
 
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->create(
+  $manifest = fopen('.claude-plugin/plugin.json', 'r')
+      ?: throw new \RuntimeException('Could not open .claude-plugin/plugin.json');
+  $skillMd = fopen('skills/account-research/SKILL.md', 'r')
+      ?: throw new \RuntimeException('Could not open skills/account-research/SKILL.md');
+
+  $plugin = $client->organization->plugins->create(
       files: [
           FileParam::fromResource(
-              fopen('.claude-plugin/plugin.json', 'r'),
+              $manifest,
               filename: '.claude-plugin/plugin.json',
           ),
           FileParam::fromResource(
-              fopen('skills/account-research/SKILL.md', 'r'),
+              $skillMd,
               filename: 'skills/account-research/SKILL.md',
           ),
       ],
@@ -1163,7 +1263,7 @@ To upload individual files, attach each file under its path within the plugin. E
 
   # A FilePart with filename: keeps each file's path within the plugin;
   # a bare Pathname would be sent under its base name only.
-  plugin = client.beta.organization.plugins.create(
+  plugin = client.organization.plugins.create(
     files: [
       Anthropic::FilePart.new(
         Pathname(".claude-plugin/plugin.json"),
@@ -1180,6 +1280,28 @@ To upload individual files, attach each file under its path within the plugin. E
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
   ```
+
+  ```rust Rust
+  use anthropic::{Upload, types::organization::plugins::PluginCreateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  // filename() keeps each file's path within the plugin;
+  // without it, a file is sent under its base name only.
+  let mut files = Vec::new();
+  for path in [
+      ".claude-plugin/plugin.json",
+      "skills/account-research/SKILL.md",
+  ] {
+      files.push(Upload::from_path(path).await?.filename(path));
+  }
+  let params =
+      PluginCreateParams::new(files).marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
+  let plugin = client.organization().plugins().create(params).await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
+  ```
 </CodeGroup>
 
 Besides a `400` for an upload that breaks the [upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements) (`413` for a request body over 200 MB) and the shared responses (a `403` when `marketplace_id` is a member’s personal marketplace; see [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses)), a create can fail with:
@@ -1188,10 +1310,11 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
 | ----- | ----- | ----- |
 | 404 | `marketplace_id` is not a marketplace of your organization. | Take the ID from [List marketplaces](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-marketplaces). |
 | 400 | The marketplace is synchronized from Git, or already holds 1,000 plugins (see [Upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements)). | Upload to another `manual` marketplace, or change the repository instead. |
-| 409 `plugin_name_taken` | The name is taken in that marketplace. | Upload a version to `details.plugin_id` only if it is the plugin you meant to update, because someone else might have made it. Otherwise, or when `details.plugin_id` is absent, upload under another name (change the manifest `name`). |
+| 409 `plugin_name_taken` | The name is taken in that marketplace. | If an earlier attempt of yours might have created the plugin, first follow [Find out whether an upload was stored](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#find-out-whether-an-upload-was-stored). Upload a version to `details.plugin_id` only if it is the plugin you meant to update, because someone else might have made it. Otherwise, or when `details.plugin_id` is absent, upload under another name (change the manifest `name`). |
 | 409 `skill_name_taken` | The plugin is going into the library marketplace and one of its skills has an organization skill’s name. | Rename the skill, or remove the organization skill in claude.ai. |
 | 409 (no `error_code`) | Another upload with the same name to the same marketplace is in progress, or a plugin that this API does not list holds the name. | Retry with backoff. If the `409` persists for more than a few minutes, upload under another name (change the manifest `name`). |
-| 503 `registration_pending` | The plugin was created but its registration did not complete. | Do not resend; upload the same files as a version of `details.plugin_id` (see [Retrying uploads](https://platform.claude.com/docs/en/manage-claude/plugins-api#retrying-uploads)). |
+| 503 `registration_pending` | The plugin was created but its registration did not complete. | Do not resend. Upload the same files as a version of `details.plugin_id` (see [If an upload returns `registration_pending`](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#run-the-registration-again)). |
+| Any other `5xx` | The plugin might have been created. | Follow [Find out whether an upload was stored](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#find-out-whether-an-upload-was-stored). |
 
 ### Get a plugin
 
@@ -1201,19 +1324,17 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins retrieve \
-    --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
+  ant organization:plugins retrieve --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugin = client.beta.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+  plugin = client.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
 
   print(f"id: {plugin.id}")
   print(f"name: {plugin.name}")
@@ -1222,9 +1343,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.retrieve(
-    "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  );
+  const plugin = await client.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   console.log(`id: ${plugin.id}`);
   console.log(`name: ${plugin.name}`);
@@ -1233,7 +1352,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
+  var plugin = await client.Organization.Plugins.Retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   Console.WriteLine($"id: {plugin.ID}");
   Console.WriteLine($"name: {plugin.Name}");
@@ -1242,10 +1361,10 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```go Go
   client := anthropic.NewClient()
 
-  plugin, err := client.Beta.Organization.Plugins.Get(
+  plugin, err := client.Organization.Plugins.Get(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginGetParams{},
+  	anthropic.OrganizationPluginGetParams{},
   )
   if err != nil {
   	log.Fatal(err)
@@ -1258,7 +1377,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var plugin = client.beta().organization().plugins()
+  var plugin = client.organization().plugins()
       .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   IO.println("id: " + plugin.id());
@@ -1268,7 +1387,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```php PHP
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->retrieve(
+  $plugin = $client->organization->plugins->retrieve(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
@@ -1280,10 +1399,23 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  plugin = client.beta.organization.plugins.retrieve(plugin_id)
+  plugin = client.organization.plugins.retrieve(plugin_id)
 
   puts "id: #{plugin.id}"
   puts "name: #{plugin.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let plugin = client
+      .organization()
+      .plugins()
+      .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("name: {}", plugin.name);
   ```
 </CodeGroup>
 
@@ -1297,7 +1429,7 @@ Every successful request also has these effects:
 * It sets the pin through this API. From then on, saves in claude.ai do not change the served version until someone chooses a version in claude.ai or until a publish into the plugin goes through (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)). The plugin stays pinned either way.
 * It cancels any wait (see [Versions and the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#versions-and-the-served-version)). A version that was waiting for its content scan stays stored. It is served only if someone chooses it.
 
-If the plugin is already pinned and no version is waiting, passing the version already served changes no field and records no event. It still sets the pin through this API, which no field shows.
+If the plugin is already pinned and no version is waiting, passing the version already served changes no field and records no event. It does not check the version’s scan. It still sets the pin through this API, which no field shows.
 
 <CodeGroup>
   ```bash cURL
@@ -1305,12 +1437,11 @@ If the plugin is already pinned and no version is waiting, passing the version a
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"served_version_id": "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugins update \
+  ant organization:plugins update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --served-version-id pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p
   ```
@@ -1318,7 +1449,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```python Python
   client = anthropic.Anthropic()
 
-  plugin = client.beta.organization.plugins.update(
+  plugin = client.organization.plugins.update(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       served_version_id="pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p",
   )
@@ -1330,10 +1461,9 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.update(
-    "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-    { served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p" }
-  );
+  const plugin = await client.organization.plugins.update("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", {
+    served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"
+  });
 
   console.log(`id: ${plugin.id}`);
   console.log(`served_version_id: ${plugin.served_version_id}`);
@@ -1342,7 +1472,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Update(
+  var plugin = await client.Organization.Plugins.Update(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new() { ServedVersionID = "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p" }
   );
@@ -1354,10 +1484,10 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```go Go
   client := anthropic.NewClient()
 
-  plugin, err := client.Beta.Organization.Plugins.Update(
+  plugin, err := client.Organization.Plugins.Update(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginUpdateParams{
+  	anthropic.OrganizationPluginUpdateParams{
   		ServedVersionID: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p",
   	},
   )
@@ -1370,7 +1500,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.PluginUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -1378,7 +1508,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
       var params = PluginUpdateParams.builder()
           .servedVersionId("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
           .build();
-      var plugin = client.beta().organization().plugins()
+      var plugin = client.organization().plugins()
           .update("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       IO.println("id: " + plugin.id());
@@ -1389,7 +1519,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```php PHP
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->update(
+  $plugin = $client->organization->plugins->update(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       servedVersionID: 'pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p',
   );
@@ -1402,13 +1532,28 @@ If the plugin is already pinned and no version is waiting, passing the version a
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  plugin = client.beta.organization.plugins.update(
+  plugin = client.organization.plugins.update(
     plugin_id,
     served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"
   )
 
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugins::PluginUpdateParams;
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginUpdateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .served_version_id("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
+      .build();
+  let plugin = client.organization().plugins().update(params).await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
   ```
 </CodeGroup>
 
@@ -1456,103 +1601,125 @@ Besides the shared responses (a `403` for a member-owned plugin, and `409 scan_p
 | 404 | `served_version_id` is not a version of this plugin. | Take the ID from [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions). |
 | 409 (no `error_code`) | An upload to this plugin or another served-version change is still in progress. | Retry shortly. |
 | 409 `skill_name_taken` | The plugin is in the library marketplace and the version has a skill whose name an organization skill now uses. | Choose another version, upload one with the skill renamed, or remove the organization skill in claude.ai. |
+| Any `5xx` | A `503` is usually a temporary failure, such as a scan result that is unavailable (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)). After any `5xx`, the served version might have changed. | Retry with backoff, up to a limit of your own. The request is safe to repeat. Before you stop, [get the plugin](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-plugin) and read `served_version_id`. If a `503` persists, choose another version or contact support. |
 
 ### Delete a plugin
 
 `DELETE /v1/organizations/plugins/{plugin_id}` permanently deletes a plugin and every version it holds, just as an administrator’s delete in claude.ai does. It works on any plugin in a `manual` marketplace, including a member’s plugin, even if that member has since left the organization. When the delete returns, the plugin, its versions, and their files are gone from every read, and members are no longer served it. An organization-owned plugin’s installation settings are removed with it; a member-owned plugin’s shares are withdrawn, and it disappears for its owner too. A plugin in a marketplace synchronized from Git returns `400`: remove it from the repository, or remove the marketplace in claude.ai. Requires the `write:plugins` scope.
 
-Deletion cannot be undone, and there is no per-version delete. To withhold an organization-owned plugin reversibly instead, set its organization-wide installation setting to `not_available` (a plugin that was inheriting its marketplace’s default gets a setting of its own, and [removing that organization-wide setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#remove-an-installation-setting) later returns the plugin to the default), and remove (or set to `not_available`) every group setting that `GET /v1/organizations/plugins/{plugin_id}/installation_settings` lists, because a group’s setting overrides the organization-wide value for its members. Send these writes one after another, not in parallel (see [Set an installation setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#set-an-installation-setting)). A member-owned plugin cannot be withheld through this API except by deleting it, and only if its marketplace is `manual`.
+Deletion cannot be undone, and you cannot delete a single version. To withhold an organization-owned plugin reversibly instead, do the following:
 
-Do not delete a plugin only because your pipeline did not create it: a member or an administrator might have added it in claude.ai. Before a script deletes a plugin because your pipeline created it, check that the plugin’s `created_by` is an `api_actor` with the `api_key_id` of one of your pipeline’s keys. With any other value, including `null`, do not assume that your pipeline created the plugin. A delete also removes any versions that other people added to the plugin. Make the same check on each version’s `created_by` and read every page of [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions). Do not delete the plugin automatically if any version fails the check, including one whose `created_by` is `null`.
+1. Set its organization-wide installation setting to `not_available`. A plugin that was inheriting its marketplace’s default gets a setting of its own. [Removing that organization-wide setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#remove-an-installation-setting) later returns the plugin to the default.
+2. Remove every group setting that `GET /v1/organizations/plugins/{plugin_id}/installation_settings` lists, or set it to `not_available`. A group’s setting overrides the organization-wide value for its members.
+
+Send these writes one after another, not in parallel (see [Set an installation setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#set-an-installation-setting)).
+
+These steps do not stop a plugin that is already in a Claude Tag Bundle from loading there. See [Stop a plugin from loading](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#stop-a-plugin-from-loading).
+
+A member-owned plugin cannot be withheld through this API except by deleting it, and only if its marketplace is `manual`.
+
+The inventory includes what members create in claude.ai, and a delete removes it for them permanently. So do not delete a plugin only because your pipeline did not create it: a member or an administrator might have added it. Before a script deletes a plugin as your pipeline’s own, check the plugin’s `created_by`. It must be an `api_actor` with the `api_key_id` of one of your pipeline’s keys. With any other value, including `null`, do not assume that your pipeline created the plugin. A delete also removes any versions that other people added to the plugin. Make the same check on each version’s `created_by` and read every page of [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions). Do not delete the plugin automatically if any version fails the check, including one whose `created_by` is `null`.
 
 <CodeGroup>
   ```bash cURL
   curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins delete --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
+  ant organization:plugins delete --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  deleted_plugin = client.beta.organization.plugins.delete(
-      "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  )
+  deleted_plugin = client.organization.plugins.delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
 
-  print(f"id: {deleted_plugin.id}")
+  print(f"plugin_id: {deleted_plugin.plugin_id}")
   ```
 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const deletedPlugin = await client.beta.organization.plugins.delete(
+  const deletedPlugin = await client.organization.plugins.delete(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
-  console.log(`id: ${deletedPlugin.id}`);
+  console.log(`plugin_id: ${deletedPlugin.plugin_id}`);
   ```
 
   ```csharp C#
   AnthropicClient client = new();
 
-  var deletedPlugin = await client.Beta.Organization.Plugins.Delete(
+  var deletedPlugin = await client.Organization.Plugins.Delete(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
-  Console.WriteLine($"id: {deletedPlugin.ID}");
+  Console.WriteLine($"plugin_id: {deletedPlugin.PluginID}");
   ```
 
   ```go Go
   client := anthropic.NewClient()
 
-  deletedPlugin, err := client.Beta.Organization.Plugins.Delete(
+  deletedPlugin, err := client.Organization.Plugins.Delete(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginDeleteParams{},
   )
   if err != nil {
   	log.Fatal(err)
   }
 
-  fmt.Printf("id: %s\n", deletedPlugin.ID)
+  fmt.Printf("plugin_id: %s\n", deletedPlugin.PluginID)
   ```
 
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var deletedPlugin = client.beta().organization().plugins()
+  var deletedPlugin = client.organization().plugins()
       .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
-  IO.println("id: " + deletedPlugin.id());
+  IO.println("plugin_id: " + deletedPlugin.pluginId());
   ```
 
   ```php PHP
   $client = new Client();
 
-  $deletedPlugin = $client->beta->organization->plugins->delete(
+  $deletedPlugin = $client->organization->plugins->delete(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
-  echo "id: {$deletedPlugin->id}\n";
+  echo "plugin_id: {$deletedPlugin->pluginID}\n";
   ```
 
   ```ruby Ruby
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  deleted_plugin = client.beta.organization.plugins.delete(plugin_id)
+  deleted_plugin = client.organization.plugins.delete(plugin_id)
 
-  puts "id: #{deleted_plugin.id}"
+  puts "plugin_id: #{deleted_plugin.plugin_id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_plugin = client
+      .organization()
+      .plugins()
+      .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .await?;
+
+  println!("plugin_id: {}", deleted_plugin.plugin_id);
   ```
 </CodeGroup>
 
 ```json
-{ "type": "plugin_deleted", "id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
+{
+  "type": "plugin_deleted",
+  "plugin_id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
+  "id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
+}
 ```
 
 ## Plugin versions
@@ -1569,12 +1736,11 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions?limit=50" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions list \
+  ant organization:plugins:versions list \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --limit 50
   ```
@@ -1582,7 +1748,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```python Python
   client = anthropic.Anthropic()
 
-  versions = client.beta.organization.plugins.versions.list(
+  versions = client.organization.plugins.versions.list(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL", limit=50
   )
 
@@ -1594,7 +1760,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const versions = await client.beta.organization.plugins.versions.list(
+  const versions = await client.organization.plugins.versions.list(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
     { limit: 50 }
   );
@@ -1607,7 +1773,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.Versions.List(
+  var page = await client.Organization.Plugins.Versions.List(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new() { Limit = 50 }
   );
@@ -1621,10 +1787,10 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```go Go
   client := anthropic.NewClient()
 
-  versions := client.Beta.Organization.Plugins.Versions.ListAutoPaging(
+  versions := client.Organization.Plugins.Versions.ListAutoPaging(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginVersionListParams{
+  	anthropic.OrganizationPluginVersionListParams{
   		Limit: anthropic.Int(50),
   	},
   )
@@ -1639,7 +1805,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.versions.VersionListParams;
+  import com.anthropic.models.organization.plugins.versions.VersionListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -1647,7 +1813,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
       var params = VersionListParams.builder()
           .limit(50)
           .build();
-      var versions = client.beta().organization().plugins().versions()
+      var versions = client.organization().plugins().versions()
           .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       for (var version : versions.autoPager()) {
@@ -1659,7 +1825,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```php PHP
   $client = new Client();
 
-  $versions = $client->beta->organization->plugins->versions->list(
+  $versions = $client->organization->plugins->versions->list(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       limit: 50,
   );
@@ -1674,30 +1840,59 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  page = client.beta.organization.plugins.versions.list(plugin_id, limit: 50)
+  page = client.organization.plugins.versions.list(plugin_id, limit: 50)
 
   page.auto_paging_each do |version|
     puts "#{version.id}: #{version.manifest_version}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionListParams;
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = VersionListParams::new("plugin_01Hq3vX8kZcN2mB7pR4tY9wL").limit(50);
+  let mut versions = client
+      .organization()
+      .plugins()
+      .versions()
+      .list(params)
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(version) = versions.try_next().await? {
+      println!("{}: {:?}", version.id, version.manifest_version);
+  }
+  ```
 </CodeGroup>
 
 ### Create a version
 
-`POST /v1/organizations/plugins/{plugin_id}/versions` adds a version to an organization-owned plugin in a `manual` marketplace. The body is `multipart/form-data`, with the same `files[]` and `release_notes` fields, [upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements), and file, manifest, archive, and size errors as [Create a plugin](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-plugin). The uploaded name (the manifest’s `name`) must equal the plugin’s `name`. If the plugin is not pinned, the new version is normally served as soon as it is stored. In that case, when content scanning is on, members lose the plugin until that version’s `content_scan` reads `completed` with `pass` or `warn` (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)). If the plugin is pinned, the version is stored but not served until someone chooses it (see [Change the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version)). To check, compare the response’s `id` with the plugin’s `served_version_id`. Returns the version. Requires the `write:plugins` scope.
+`POST /v1/organizations/plugins/{plugin_id}/versions` adds a version to an organization-owned plugin in a `manual` marketplace. Returns the version. Requires the `write:plugins` scope.
+
+The body has the same `files[]` and `release_notes` fields as [Create a plugin](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-plugin), with the same [upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements). The manifest’s `name` must also equal the plugin’s `name`.
+
+Whether the new version is served depends on the pin:
+
+* **The plugin is not pinned:** The new version is normally served as soon as it is stored. When content scanning is on, members can lose the plugin (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)).
+* **The plugin is pinned:** The version is stored but not served until someone chooses it (see [Change the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version)).
+
+Before you upload, record the plugin’s `latest_version_id`. You need it to find out whether a failed upload was stored (see [If an upload fails](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#retrying-uploads)).
+
+Upload an archive as a new version:
 
 <CodeGroup>
   ```bash cURL
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@dist/sales-toolkit.zip" \
     -F "release_notes=Adds the call-prep command."
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions create \
+  ant organization:plugins:versions create \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --file dist/sales-toolkit.zip \
     --release-notes "Adds the call-prep command."
@@ -1707,7 +1902,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   client = anthropic.Anthropic()
 
   with open("dist/sales-toolkit.zip", "rb") as archive:
-      version = client.beta.organization.plugins.versions.create(
+      version = client.organization.plugins.versions.create(
           "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
           files=[archive],
           release_notes="Adds the call-prep command.",
@@ -1722,7 +1917,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
 
   const client = new Anthropic();
 
-  const version = await client.beta.organization.plugins.versions.create(
+  const version = await client.organization.plugins.versions.create(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
     {
       files: [fs.createReadStream("dist/sales-toolkit.zip")],
@@ -1737,7 +1932,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```csharp C#
   AnthropicClient client = new();
 
-  var version = await client.Beta.Organization.Plugins.Versions.Create(
+  var version = await client.Organization.Plugins.Versions.Create(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new()
       {
@@ -1759,10 +1954,10 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   }
   defer archive.Close()
 
-  version, err := client.Beta.Organization.Plugins.Versions.New(
+  version, err := client.Organization.Plugins.Versions.New(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginVersionNewParams{
+  	anthropic.OrganizationPluginVersionNewParams{
   		Files:        []io.Reader{archive},
   		ReleaseNotes: anthropic.String("Adds the call-prep command."),
   	},
@@ -1777,23 +1972,23 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.versions.VersionCreateParams;
+  import com.anthropic.models.organization.plugins.versions.VersionCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       // Build the `files[]` part by hand so the archive is sent with its file name,
       // which the upload requires.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
+      var archive = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("dist/sales-toolkit.zip")))
           .filename("sales-toolkit.zip")
           .contentType("application/octet-stream")
           .build();
       var params = VersionCreateParams.builder()
-          .files(archive)
+          .addFile(archive)
           .releaseNotes("Adds the call-prep command.")
           .build();
-      var version = client.beta().organization().plugins().versions()
+      var version = client.organization().plugins().versions()
           .create("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       IO.println("id: " + version.id());
@@ -1806,10 +2001,13 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
 
   $client = new Client();
 
-  $version = $client->beta->organization->plugins->versions->create(
+  $archive = fopen('dist/sales-toolkit.zip', 'r')
+      ?: throw new \RuntimeException('Could not open dist/sales-toolkit.zip');
+
+  $version = $client->organization->plugins->versions->create(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       files: [
-          FileParam::fromResource(fopen('dist/sales-toolkit.zip', 'r')),
+          FileParam::fromResource($archive),
       ],
       releaseNotes: 'Adds the call-prep command.',
   );
@@ -1822,7 +2020,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  version = client.beta.organization.plugins.versions.create(
+  version = client.organization.plugins.versions.create(
     plugin_id,
     files: [Pathname("dist/sales-toolkit.zip")],
     release_notes: "Adds the call-prep command."
@@ -1830,6 +2028,28 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
 
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
+  ```
+
+  ```rust Rust
+  use anthropic::{Upload, types::organization::plugins::versions::VersionCreateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
+  let params = VersionCreateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .files([archive])
+      .release_notes("Adds the call-prep command.")
+      .build();
+  let version = client
+      .organization()
+      .plugins()
+      .versions()
+      .create(params)
+      .await?;
+
+  println!("id: {}", version.id);
+  println!("manifest_version: {:?}", version.manifest_version);
   ```
 </CodeGroup>
 
@@ -1862,6 +2082,8 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
 }
 ```
 
+To find out whether your version is served, read the plugin and compare its `served_version_id` with the `id` in this response. Rarely, an upload to a plugin that is not pinned is stored without being served. This can happen while a version saved in claude.ai waits for its scan. You can then [set `served_version_id`](https://platform.claude.com/docs/en/manage-claude/plugins-api#change-the-served-version) to it, which also pins the plugin.
+
 Besides a `400` for an upload that breaks the [upload requirements](https://platform.claude.com/docs/en/manage-claude/plugins-api#upload-requirements) (`413` for a request body over 200 MB) and the shared responses (a `403` for a member-owned plugin; see [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses)), the request can fail with:
 
 | Status | Cause | What to do |
@@ -1869,7 +2091,8 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
 | 400 | The plugin is in a marketplace synchronized from Git, or the uploaded name differs from the plugin’s. | Change the repository instead, or fix the manifest `name`. |
 | 409 (no `error_code`) | Another upload to this plugin, or a served-version change, is still in progress. | Retry shortly. |
 | 409 `skill_name_taken` | The plugin is in the library marketplace and the version adds a skill with an organization skill’s name. | Rename the skill, or remove the organization skill in claude.ai. |
-| 503 `registration_pending` | The version was stored but its registration did not complete. | Resend the same request when the response carries `x-should-retry: true` (see [Retrying uploads](https://platform.claude.com/docs/en/manage-claude/plugins-api#retrying-uploads)). |
+| 503 `registration_pending` | The version was stored but its registration did not complete. | Follow [If an upload returns `registration_pending`](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#run-the-registration-again). |
+| Any other `5xx` | The version might have been stored. | Follow [Find out whether an upload was stored](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#find-out-whether-an-upload-was-stored). |
 
 ### Get a version
 
@@ -1879,12 +2102,11 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/latest" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions retrieve \
+  ant organization:plugins:versions retrieve \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --version latest
   ```
@@ -1892,7 +2114,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```python Python
   client = anthropic.Anthropic()
 
-  version = client.beta.organization.plugins.versions.retrieve(
+  version = client.organization.plugins.versions.retrieve(
       "latest",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   )
@@ -1904,7 +2126,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const version = await client.beta.organization.plugins.versions.retrieve("latest", {
+  const version = await client.organization.plugins.versions.retrieve("latest", {
     plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   });
 
@@ -1915,7 +2137,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```csharp C#
   AnthropicClient client = new();
 
-  var version = await client.Beta.Organization.Plugins.Versions.Retrieve(
+  var version = await client.Organization.Plugins.Versions.Retrieve(
       "latest",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -1927,10 +2149,10 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```go Go
   client := anthropic.NewClient()
 
-  version, err := client.Beta.Organization.Plugins.Versions.Get(
+  version, err := client.Organization.Plugins.Versions.Get(
   	context.Background(),
   	"latest",
-  	anthropic.BetaOrganizationPluginVersionGetParams{
+  	anthropic.OrganizationPluginVersionGetParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -1943,7 +2165,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.versions.VersionRetrieveParams;
+  import com.anthropic.models.organization.plugins.versions.VersionRetrieveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -1951,7 +2173,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
       var params = VersionRetrieveParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      var version = client.beta().organization().plugins().versions()
+      var version = client.organization().plugins().versions()
           .retrieve("latest", params);
 
       IO.println("id: " + version.id());
@@ -1962,7 +2184,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```php PHP
   $client = new Client();
 
-  $version = $client->beta->organization->plugins->versions->retrieve(
+  $version = $client->organization->plugins->versions->retrieve(
       version: 'latest',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
@@ -1975,30 +2197,49 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  version = client.beta.organization.plugins.versions.retrieve("latest", plugin_id: plugin_id)
+  version = client.organization.plugins.versions.retrieve("latest", plugin_id: plugin_id)
 
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionRetrieveParams;
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = VersionRetrieveParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .version("latest")
+      .build();
+  let version = client
+      .organization()
+      .plugins()
+      .versions()
+      .retrieve(params)
+      .await?;
+
+  println!("id: {}", version.id);
+  println!("manifest_version: {:?}", version.manifest_version);
   ```
 </CodeGroup>
 
 ### Download a version’s files
 
-`GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content` downloads a version’s files as the stored `.zip` archive (`Content-Type: application/zip`). The archive is returned whatever its content-scan result, so you can inspect versions withheld from members. It is served exactly as stored, so for an organization-owned plugin in a `manual` marketplace you can re-upload it unchanged as a new version, provided it meets the current upload requirements. `{version}` must be a version ID, not `latest`: read the plugin’s `served_version_id` or `latest_version_id` first, or resolve `latest` with `GET /v1/organizations/plugins/{plugin_id}/versions/latest`. The `Content-Disposition` file name is derived from the plugin’s name and is not unique; name saved files by plugin and version ID. Requires the `read:plugins` scope.
+`GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content` downloads a version’s files as the stored `.zip` archive (`Content-Type: application/zip`). Requires the `read:plugins` scope.
 
-Downloading a **member-owned** plugin’s archive records a `claude_plugin_archive_accessed` event on the Compliance API Activity Feed, identifying the key (as `api_actor`), the plugin and its marketplace, the version, and the owning member by ID; it carries no names. Downloading an organization-owned plugin’s archive records nothing.
+`{version}` must be a version ID, not `latest`. Read the plugin’s `served_version_id` or `latest_version_id` first. You can also resolve `latest` with `GET /v1/organizations/plugins/{plugin_id}/versions/latest`.
 
 <CodeGroup>
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/pluginver_01Km7tL4pR9xF5sU2zV3jP6q/content" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -o plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions download \
+  ant organization:plugins:versions download \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --version pluginver_01Km7tL4pR9xF5sU2zV3jP6q \
     --output plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip
@@ -2010,7 +2251,7 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q"
 
-  with client.beta.organization.plugins.versions.with_streaming_response.download(
+  with client.organization.plugins.versions.with_streaming_response.download(
       version_id,
       plugin_id=plugin_id,
   ) as response:
@@ -2025,7 +2266,7 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
   const pluginId = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
   const versionId = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q";
 
-  const response = await client.beta.organization.plugins.versions.download(versionId, {
+  const response = await client.organization.plugins.versions.download(versionId, {
     plugin_id: pluginId
   });
   if (!response.body) {
@@ -2038,7 +2279,7 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
   ```csharp C#
   AnthropicClient client = new();
 
-  using var response = await client.Beta.Organization.Plugins.Versions.Download(
+  using var response = await client.Organization.Plugins.Versions.Download(
       "pluginver_01Km7tL4pR9xF5sU2zV3jP6q",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2053,10 +2294,10 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
   ```go Go
   client := anthropic.NewClient()
 
-  response, err := client.Beta.Organization.Plugins.Versions.Download(
+  response, err := client.Organization.Plugins.Versions.Download(
   	context.Background(),
   	"pluginver_01Km7tL4pR9xF5sU2zV3jP6q",
-  	anthropic.BetaOrganizationPluginVersionDownloadParams{
+  	anthropic.OrganizationPluginVersionDownloadParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2078,7 +2319,7 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
 
   ```java Java
   import com.anthropic.core.http.HttpResponse;
-  import com.anthropic.models.beta.organization.plugins.versions.VersionDownloadParams;
+  import com.anthropic.models.organization.plugins.versions.VersionDownloadParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2086,7 +2327,7 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
       var params = VersionDownloadParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      try (HttpResponse response = client.beta().organization().plugins().versions()
+      try (HttpResponse response = client.organization().plugins().versions()
               .download("pluginver_01Km7tL4pR9xF5sU2zV3jP6q", params)) {
           Files.copy(
               response.body(),
@@ -2101,13 +2342,14 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
 
   // download() would return the whole archive as one string, so take the raw
   // response and copy its body to disk in chunks.
-  $response = $client->beta->organization->plugins->versions->raw->download(
+  $response = $client->organization->plugins->versions->raw->download(
       version: 'pluginver_01Km7tL4pR9xF5sU2zV3jP6q',
       params: ['pluginID' => 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL'],
   );
 
   $archive = $response->getBody();
-  $file = fopen('plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip', 'wb');
+  $file = fopen('plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip', 'wb')
+      ?: throw new \RuntimeException('Could not open the output file');
   while (!$archive->eof()) {
       fwrite($file, $archive->read(1024 * 1024));
   }
@@ -2119,12 +2361,44 @@ Downloading a **member-owned** plugin’s archive records a `claude_plugin_archi
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q"
-  archive = client.beta.organization.plugins.versions.download(version_id, plugin_id: plugin_id)
+  archive = client.organization.plugins.versions.download(version_id, plugin_id: plugin_id)
 
   # The SDK returns the archive already read into memory, as a StringIO.
   File.binwrite("#{plugin_id}_#{version_id}.zip", archive.string)
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionDownloadParams;
+
+  let client = anthropic::Client::from_env()?;
+
+  let plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
+  let version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q";
+  let params = VersionDownloadParams::builder()
+      .plugin_id(plugin_id)
+      .version(version_id)
+      .build();
+  let archive = client
+      .organization()
+      .plugins()
+      .versions()
+      .download(params)
+      .await?;
+
+  let path = format!("{plugin_id}_{version_id}.zip");
+  archive.save_to(path).await?;
+  ```
 </CodeGroup>
+
+The archive is returned whatever its content-scan result, so you can inspect versions withheld from members. It is served exactly as stored. For an organization-owned plugin in a `manual` marketplace, you can upload it unchanged as a new version, provided it meets the current upload requirements.
+
+Follow these practices when you download archives:
+
+* **Name each file by plugin and version ID.** The `Content-Disposition` file name is derived from the plugin’s name and is not unique.
+* **Check that the archive opens.** An incomplete download can still have the status `200`, and the response does not state the archive’s size.
+* **Download each version only once.** A version’s files never change, and each download counts toward the [limit on read requests](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting). To find versions that you do not have, [list the plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions) whenever its `served_version_id` or `latest_version_id` is new to you.
+
+The Compliance API [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) can record a download of a **member-owned** plugin’s archive through this API as a `claude_plugin_archive_accessed` event. That event identifies the key (as `api_actor`), the plugin and its marketplace, the version, and the owning member by ID; it carries no names. Each repeated download can add another event. This API returns the files even if the feed records nothing, so do not treat the feed as a complete list of downloads. The feed does not record a download of an organization-owned plugin’s archive.
 
 ## Plugin installation settings
 
@@ -2138,19 +2412,18 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings list \
+  ant organization:plugins:installation-settings list \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  settings = client.beta.organization.plugins.installation_settings.list(
+  settings = client.organization.plugins.installation_settings.list(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   )
 
@@ -2162,7 +2435,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const settings = await client.beta.organization.plugins.installationSettings.list(
+  const settings = await client.organization.plugins.installationSettings.list(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
@@ -2174,7 +2447,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.InstallationSettings.List(
+  var page = await client.Organization.Plugins.InstallationSettings.List(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
@@ -2187,10 +2460,10 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```go Go
   client := anthropic.NewClient()
 
-  settings := client.Beta.Organization.Plugins.InstallationSettings.ListAutoPaging(
+  settings := client.Organization.Plugins.InstallationSettings.ListAutoPaging(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginInstallationSettingListParams{},
+  	anthropic.OrganizationPluginInstallationSettingListParams{},
   )
 
   for settings.Next() {
@@ -2205,7 +2478,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var settings = client.beta().organization().plugins().installationSettings()
+  var settings = client.organization().plugins().installationSettings()
       .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   for (var setting : settings.autoPager()) {
@@ -2216,7 +2489,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```php PHP
   $client = new Client();
 
-  $settings = $client->beta->organization->plugins->installationSettings->list(
+  $settings = $client->organization->plugins->installationSettings->list(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
@@ -2230,17 +2503,33 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  page = client.beta.organization.plugins.installation_settings.list(plugin_id)
+  page = client.organization.plugins.installation_settings.list(plugin_id)
 
   page.auto_paging_each do |setting|
     puts "#{setting.plugin_id}: #{setting.installation_preference}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut settings = client
+      .organization()
+      .plugins()
+      .installation_settings()
+      .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(setting) = settings.try_next().await? {
+      println!("{}: {}", setting.plugin_id, setting.installation_preference);
+  }
+  ```
 </CodeGroup>
 
 ### Set an installation setting
 
-`POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}` sets one target’s installation setting for an organization-owned plugin, creating it or changing the value it already holds. The body’s only field is `installation_preference` (`required`, `auto_install`, `available`, or `not_available`), and it is required. Setting the value the target already holds changes nothing. Setting the `organization` target stops the plugin inheriting its marketplace’s default (`organization_installation_preference_inherited` becomes `false`), even when the value is the same as the default, so the plugin no longer follows later changes to the marketplace default. To return the plugin to its marketplace’s default, [remove the organization-wide setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#remove-an-installation-setting); group settings are unaffected. A group target must be a group your organization can see in `GET /v1/organizations/rbac_groups`, or the request returns `404`. The change does not alter the plugin’s `updated_at`; it is recorded on the Activity Feed. Returns the setting. Requires the `write:plugins` scope.
+`POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}` sets one target’s installation setting for an organization-owned plugin, creating it or changing the value it already holds. The body’s only field is `installation_preference` (java, php: `installationPreference`; csharp, go: `InstallationPreference`) (`required`, `auto_install`, `available`, or `not_available`), and it is required. Setting the value the target already holds changes nothing. Setting the `organization` target stops the plugin from inheriting its marketplace’s default, even when the value is the same as the default. `organization_installation_preference_inherited` (java, php: `organizationInstallationPreferenceInherited`; csharp, go: `OrganizationInstallationPreferenceInherited`) becomes `false`, and the plugin no longer follows later changes to the marketplace default. To return the plugin to its marketplace’s default, [remove the organization-wide setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#remove-an-installation-setting); group settings are unaffected. A group target must be a group your organization can see in `GET /v1/organizations/rbac_groups`, or the request returns `404`. The change does not alter the plugin’s `updated_at`; it is recorded on the Activity Feed. Returns the setting. Requires the `write:plugins` scope.
 
 Send a plugin’s installation-setting writes one at a time. If several writes for the same plugin arrive at the same time, the server handles them one after another and can answer some of them with `503` instead of applying them. That `503` carries `x-should-retry: true`, and the write is safe to repeat: wait a second or two, then send it again.
 
@@ -2250,12 +2539,11 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"installation_preference": "available"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings set \
+  ant organization:plugins:installation-settings update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK \
     --installation-preference available
@@ -2264,7 +2552,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```python Python
   client = anthropic.Anthropic()
 
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.organization.plugins.installation_settings.update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       installation_preference="available",
@@ -2277,7 +2565,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const setting = await client.beta.organization.plugins.installationSettings.set(
+  const setting = await client.organization.plugins.installationSettings.update(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     {
       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -2290,16 +2578,16 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+  var setting = await client.Organization.Plugins.InstallationSettings.Update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new()
       {
           PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-          InstallationPreference = InstallationPreference.Available,
+          InstallationPreference = PluginInstallationPreference.Available,
       }
   );
 
@@ -2310,12 +2598,12 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```go Go
   client := anthropic.NewClient()
 
-  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+  setting, err := client.Organization.Plugins.InstallationSettings.Update(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+  	anthropic.OrganizationPluginInstallationSettingUpdateParams{
   		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceAvailable,
+  		InstallationPreference: anthropic.PluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2327,17 +2615,18 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+  import com.anthropic.models.organization.plugins.PluginInstallationPreference;
+  import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      var params = InstallationSettingSetParams.builder()
+      var params = InstallationSettingUpdateParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-          .installationPreference(InstallationSettingSetParams.InstallationPreference.AVAILABLE)
+          .installationPreference(PluginInstallationPreference.AVAILABLE)
           .build();
-      var setting = client.beta().organization().plugins().installationSettings()
-          .set("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
+      var setting = client.organization().plugins().installationSettings()
+          .update("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + setting.pluginId());
       IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -2345,15 +2634,15 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+  use Anthropic\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $setting = $client->beta->organization->plugins->installationSettings->set(
+  $setting = $client->organization->plugins->installationSettings->update(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-      installationPreference: InstallationPreference::AVAILABLE,
+      installationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "plugin_id: {$setting->pluginID}\n";
@@ -2365,7 +2654,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.organization.plugins.installation_settings.update(
     group_id,
     plugin_id: plugin_id,
     installation_preference: :available
@@ -2373,6 +2662,32 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   puts "plugin_id: #{setting.plugin_id}"
   puts "installation_preference: #{setting.installation_preference}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugins::{
+      PluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = InstallationSettingUpdateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
+      .installation_preference(PluginInstallationPreference::Available)
+      .build();
+  let setting = client
+      .organization()
+      .plugins()
+      .installation_settings()
+      .update(params)
+      .await?;
+
+  println!("plugin_id: {}", setting.plugin_id);
+  println!(
+      "installation_preference: {}",
+      setting.installation_preference
+  );
   ```
 </CodeGroup>
 
@@ -2395,12 +2710,11 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```bash cURL
   curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings/rbac_group_01F3xQqQzXyWvUtSrQpOnMlK" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings remove \
+  ant organization:plugins:installation-settings remove \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK
   ```
@@ -2408,7 +2722,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```python Python
   client = anthropic.Anthropic()
 
-  removed_setting = client.beta.organization.plugins.installation_settings.remove(
+  removed_setting = client.organization.plugins.installation_settings.remove(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   )
@@ -2419,7 +2733,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const removedSetting = await client.beta.organization.plugins.installationSettings.remove(
+  const removedSetting = await client.organization.plugins.installationSettings.remove(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     { plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2430,7 +2744,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```csharp C#
   AnthropicClient client = new();
 
-  var removedSetting = await client.Beta.Organization.Plugins.InstallationSettings.Remove(
+  var removedSetting = await client.Organization.Plugins.InstallationSettings.Remove(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2441,10 +2755,10 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```go Go
   client := anthropic.NewClient()
 
-  removedSetting, err := client.Beta.Organization.Plugins.InstallationSettings.Remove(
+  removedSetting, err := client.Organization.Plugins.InstallationSettings.Remove(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingRemoveParams{
+  	anthropic.OrganizationPluginInstallationSettingRemoveParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2456,7 +2770,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingRemoveParams;
+  import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingRemoveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2464,7 +2778,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
       var params = InstallationSettingRemoveParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      var removedSetting = client.beta().organization().plugins().installationSettings()
+      var removedSetting = client.organization().plugins().installationSettings()
           .remove("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + removedSetting.pluginId());
@@ -2474,7 +2788,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```php PHP
   $client = new Client();
 
-  $removedSetting = $client->beta->organization->plugins->installationSettings->remove(
+  $removedSetting = $client->organization->plugins->installationSettings->remove(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
@@ -2487,12 +2801,31 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  removed_setting = client.beta.organization.plugins.installation_settings.remove(
+  removed_setting = client.organization.plugins.installation_settings.remove(
     group_id,
     plugin_id: plugin_id
   )
 
   puts "plugin_id: #{removed_setting.plugin_id}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugins::installation_settings::InstallationSettingRemoveParams;
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = InstallationSettingRemoveParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
+      .build();
+  let removed_setting = client
+      .organization()
+      .plugins()
+      .installation_settings()
+      .remove(params)
+      .await?;
+
+  println!("plugin_id: {}", removed_setting.plugin_id);
   ```
 </CodeGroup>
 
@@ -2518,19 +2851,17 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Mr2wP7sU3aJ8vX5cY6nS9t/shares" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:shares list \
-    --plugin-id plugin_01Mr2wP7sU3aJ8vX5cY6nS9t
+  ant organization:plugins:shares list --plugin-id plugin_01Mr2wP7sU3aJ8vX5cY6nS9t
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  shares = client.beta.organization.plugins.shares.list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
+  shares = client.organization.plugins.shares.list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
 
   # Automatically fetches more pages as needed.
   for share in shares:
@@ -2540,7 +2871,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const shares = await client.beta.organization.plugins.shares.list(
+  const shares = await client.organization.plugins.shares.list(
     "plugin_01Mr2wP7sU3aJ8vX5cY6nS9t"
   );
 
@@ -2552,7 +2883,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.Shares.List("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
+  var page = await client.Organization.Plugins.Shares.List("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
 
   await foreach (var share in page.Paginate())
   {
@@ -2563,10 +2894,10 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```go Go
   client := anthropic.NewClient()
 
-  shares := client.Beta.Organization.Plugins.Shares.ListAutoPaging(
+  shares := client.Organization.Plugins.Shares.ListAutoPaging(
   	context.Background(),
   	"plugin_01Mr2wP7sU3aJ8vX5cY6nS9t",
-  	anthropic.BetaOrganizationPluginShareListParams{},
+  	anthropic.OrganizationPluginShareListParams{},
   )
 
   for shares.Next() {
@@ -2581,7 +2912,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var shares = client.beta().organization().plugins().shares()
+  var shares = client.organization().plugins().shares()
       .list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
 
   for (var share : shares.autoPager()) {
@@ -2592,7 +2923,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```php PHP
   $client = new Client();
 
-  $shares = $client->beta->organization->plugins->shares->list(
+  $shares = $client->organization->plugins->shares->list(
       pluginID: 'plugin_01Mr2wP7sU3aJ8vX5cY6nS9t',
   );
 
@@ -2606,11 +2937,27 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Mr2wP7sU3aJ8vX5cY6nS9t"
-  page = client.beta.organization.plugins.shares.list(plugin_id)
+  page = client.organization.plugins.shares.list(plugin_id)
 
   page.auto_paging_each do |share|
     puts "plugin_id: #{share.plugin_id}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut shares = client
+      .organization()
+      .plugins()
+      .shares()
+      .list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(share) = shares.try_next().await? {
+      println!("plugin_id: {}", share.plugin_id);
+  }
   ```
 </CodeGroup>
 
@@ -2667,20 +3014,17 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces?owner_type=organization" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces list --owner-type organization
+  ant organization:plugin-marketplaces list --owner-type organization
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplaces = client.beta.organization.plugin_marketplaces.list(
-      owner_type="organization"
-  )
+  marketplaces = client.organization.plugin_marketplaces.list(owner_type="organization")
 
   # Automatically fetches more pages as needed.
   for marketplace in marketplaces:
@@ -2690,7 +3034,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplaces = await client.beta.organization.pluginMarketplaces.list({
+  const marketplaces = await client.organization.pluginMarketplaces.list({
     owner_type: "organization"
   });
 
@@ -2700,12 +3044,12 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.PluginMarketplaces.List(
-      new() { OwnerType = OwnerType.Organization }
+  var page = await client.Organization.PluginMarketplaces.List(
+      new() { OwnerType = PluginOwnerType.Organization }
   );
 
   await foreach (var marketplace in page.Paginate())
@@ -2717,10 +3061,10 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```go Go
   client := anthropic.NewClient()
 
-  marketplaces := client.Beta.Organization.PluginMarketplaces.ListAutoPaging(
+  marketplaces := client.Organization.PluginMarketplaces.ListAutoPaging(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceListParams{
-  		OwnerType: anthropic.BetaOrganizationPluginMarketplaceListParamsOwnerTypeOrganization,
+  	anthropic.OrganizationPluginMarketplaceListParams{
+  		OwnerType: anthropic.PluginOwnerTypeOrganization,
   	},
   )
 
@@ -2734,15 +3078,16 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceListParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceListParams.builder()
-          .ownerType(PluginMarketplaceListParams.OwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .build();
-      var marketplaces = client.beta().organization().pluginMarketplaces().list(params);
+      var marketplaces = client.organization().pluginMarketplaces().list(params);
 
       for (var marketplace : marketplaces.autoPager()) {
           IO.println(marketplace.id() + ": " + marketplace.name());
@@ -2751,13 +3096,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceListParams\OwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $marketplaces = $client->beta->organization->pluginMarketplaces->list(
-      ownerType: OwnerType::ORGANIZATION,
+  $marketplaces = $client->organization->pluginMarketplaces->list(
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $marketplaces->nextPage.
@@ -2769,11 +3114,31 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugin_marketplaces.list(owner_type: :organization)
+  page = client.organization.plugin_marketplaces.list(owner_type: :organization)
 
   page.auto_paging_each do |marketplace|
     puts "#{marketplace.id}: #{marketplace.name}"
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::organization::{
+      plugin_marketplaces::PluginMarketplaceListParams, plugins::PluginOwnerType,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginMarketplaceListParams::new().owner_type(PluginOwnerType::Organization);
+  let mut marketplaces = client
+      .organization()
+      .plugin_marketplaces()
+      .list(params)
+      .auto_pager();
+
+  // Automatically fetches more pages as needed.
+  while let Some(marketplace) = marketplaces.try_next().await? {
+      println!("{}: {}", marketplace.id, marketplace.name);
+  }
   ```
 </CodeGroup>
 
@@ -2785,19 +3150,18 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces retrieve \
+  ant organization:plugin-marketplaces retrieve \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplace = client.beta.organization.plugin_marketplaces.retrieve(
+  marketplace = client.organization.plugin_marketplaces.retrieve(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   )
 
@@ -2808,7 +3172,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplace = await client.beta.organization.pluginMarketplaces.retrieve(
+  const marketplace = await client.organization.pluginMarketplaces.retrieve(
     "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   );
 
@@ -2819,7 +3183,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```csharp C#
   AnthropicClient client = new();
 
-  var marketplace = await client.Beta.Organization.PluginMarketplaces.Retrieve(
+  var marketplace = await client.Organization.PluginMarketplaces.Retrieve(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   );
 
@@ -2830,10 +3194,10 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```go Go
   client := anthropic.NewClient()
 
-  marketplace, err := client.Beta.Organization.PluginMarketplaces.Get(
+  marketplace, err := client.Organization.PluginMarketplaces.Get(
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-  	anthropic.BetaOrganizationPluginMarketplaceGetParams{},
+  	anthropic.OrganizationPluginMarketplaceGetParams{},
   )
   if err != nil {
   	log.Fatal(err)
@@ -2846,7 +3210,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var marketplace = client.beta().organization().pluginMarketplaces()
+  var marketplace = client.organization().pluginMarketplaces()
       .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
 
   IO.println("id: " + marketplace.id());
@@ -2856,7 +3220,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```php PHP
   $client = new Client();
 
-  $marketplace = $client->beta->organization->pluginMarketplaces->retrieve(
+  $marketplace = $client->organization->pluginMarketplaces->retrieve(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
   );
 
@@ -2868,10 +3232,23 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   client = Anthropic::Client.new
 
   marketplace_id = "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
-  marketplace = client.beta.organization.plugin_marketplaces.retrieve(marketplace_id)
+  marketplace = client.organization.plugin_marketplaces.retrieve(marketplace_id)
 
   puts "id: #{marketplace.id}"
   puts "name: #{marketplace.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let marketplace = client
+      .organization()
+      .plugin_marketplaces()
+      .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
+      .await?;
+
+  println!("id: {}", marketplace.id);
+  println!("name: {}", marketplace.name);
   ```
 </CodeGroup>
 
@@ -2885,12 +3262,11 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"default_installation_preference": "available"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces update \
+  ant organization:plugin-marketplaces update \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r \
     --default-installation-preference available
   ```
@@ -2898,7 +3274,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplace = client.beta.organization.plugin_marketplaces.update(
+  marketplace = client.organization.plugin_marketplaces.update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
       default_installation_preference="available",
   )
@@ -2910,7 +3286,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplace = await client.beta.organization.pluginMarketplaces.update(
+  const marketplace = await client.organization.pluginMarketplaces.update(
     "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
     { default_installation_preference: "available" }
   );
@@ -2920,13 +3296,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var marketplace = await client.Beta.Organization.PluginMarketplaces.Update(
+  var marketplace = await client.Organization.PluginMarketplaces.Update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-      new() { DefaultInstallationPreference = DefaultInstallationPreference.Available }
+      new() { DefaultInstallationPreference = PluginInstallationPreference.Available }
   );
 
   Console.WriteLine($"id: {marketplace.ID}");
@@ -2938,11 +3314,11 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```go Go
   client := anthropic.NewClient()
 
-  marketplace, err := client.Beta.Organization.PluginMarketplaces.Update(
+  marketplace, err := client.Organization.PluginMarketplaces.Update(
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-  	anthropic.BetaOrganizationPluginMarketplaceUpdateParams{
-  		DefaultInstallationPreference: anthropic.BetaOrganizationPluginMarketplaceUpdateParamsDefaultInstallationPreferenceAvailable,
+  	anthropic.OrganizationPluginMarketplaceUpdateParams{
+  		DefaultInstallationPreference: anthropic.PluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2954,15 +3330,16 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginInstallationPreference;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceUpdateParams.builder()
-          .defaultInstallationPreference(PluginMarketplaceUpdateParams.DefaultInstallationPreference.AVAILABLE)
+          .defaultInstallationPreference(PluginInstallationPreference.AVAILABLE)
           .build();
-      var marketplace = client.beta().organization().pluginMarketplaces()
+      var marketplace = client.organization().pluginMarketplaces()
           .update("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r", params);
 
       IO.println("id: " + marketplace.id());
@@ -2972,14 +3349,14 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceUpdateParams\DefaultInstallationPreference;
+  use Anthropic\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $marketplace = $client->beta->organization->pluginMarketplaces->update(
+  $marketplace = $client->organization->pluginMarketplaces->update(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
-      defaultInstallationPreference: DefaultInstallationPreference::AVAILABLE,
+      defaultInstallationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "id: {$marketplace->id}\n";
@@ -2990,7 +3367,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   client = Anthropic::Client.new
 
   marketplace_id = "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
-  marketplace = client.beta.organization.plugin_marketplaces.update(
+  marketplace = client.organization.plugin_marketplaces.update(
     marketplace_id,
     default_installation_preference: :available
   )
@@ -2998,21 +3375,54 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   puts "id: #{marketplace.id}"
   puts "default_installation_preference: #{marketplace.default_installation_preference}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::{
+      plugin_marketplaces::PluginMarketplaceUpdateParams, plugins::PluginInstallationPreference,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let preference = PluginInstallationPreference::Available;
+  let params = PluginMarketplaceUpdateParams::builder()
+      .marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
+      .default_installation_preference(preference)
+      .build();
+  let marketplace = client
+      .organization()
+      .plugin_marketplaces()
+      .update(params)
+      .await?;
+
+  println!("id: {}", marketplace.id);
+  println!(
+      "default_installation_preference: {:?}",
+      marketplace.default_installation_preference
+  );
+  ```
 </CodeGroup>
 
 ### Validate marketplace content
 
-Two endpoints report what a synchronization of the given marketplace content would do, without connecting or storing anything: `POST /v1/organizations/plugin_marketplaces/validate_repository` reads a public GitHub repository, and `POST /v1/organizations/plugin_marketplaces/validate_archive` reads a `.zip` of the marketplace directory that you upload. Both return the same report: whether `marketplace.json` is well-formed, which plugins would be skipped and why, and which plugins would synchronize with some contents left out. The checks are the ones a real synchronization runs. Problems with the content come back in the report, not as HTTP errors: the request succeeds with `valid: false`, even when the repository or archive cannot be read at all. A validation counts as a read, and the two endpoints together are additionally limited to 10 validations a minute for each organization (see [Rate limiting](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting)); they record nothing on the Activity Feed. A validation can take up to 120 seconds before it returns, so set your client’s timeout above that. Both endpoints require the `read:plugins` or `write:plugins` scope (`read:org_audit` and `read:compliance_org_data` do not grant them).
+Two endpoints report what a synchronization of your marketplace content would do:
 
-Validation reads the repository anonymously. It does the same for any plugin source that is on GitHub but outside the repository. As a result, validation reports a private repository or a private plugin source as not found or as needing a GitHub sign-in. When validation reports that a GitHub sign-in is needed, the report code is `marketplace_repo_sign_in_required`.
+* `POST /v1/organizations/plugin_marketplaces/validate_repository` reads a public GitHub repository.
+* `POST /v1/organizations/plugin_marketplaces/validate_archive` reads a `.zip` of the marketplace directory that you upload. Use it for a repository that `validate_repository` cannot read, such as a private repository or one on another host.
+
+Neither endpoint connects or stores anything. Both return the same report: whether `marketplace.json` is well-formed, which plugins would be skipped and why, and which plugins have warnings.
+
+Problems with the content come back in the report, not as HTTP errors. The request succeeds with `valid: false` even when the repository or archive cannot be read at all.
+
+Both endpoints have the following in common:
+
+* **Scopes:** Both require the `read:plugins` or `write:plugins` scope. A key with only `read:org_audit` or `read:compliance_org_data` cannot call them.
+* **Rate limit:** A validation counts as a read. The two endpoints together are also limited to 10 validations a minute for each organization (see [Rate limiting](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting)).
+* **Duration:** A validation can run for up to 120 seconds, so set your client’s timeout to well over 120 seconds.
+* **Activity Feed:** A validation records nothing on the Activity Feed.
+
+`validate_repository` reads the repository anonymously. Both endpoints do the same for any plugin source that is on GitHub but outside the repository. As a result, validation reports a private repository or a private plugin source as not found. It can also report that a GitHub sign-in is needed, with the report code `marketplace_repo_sign_in_required`.
 
 Validation does not fetch plugin sources on hosts other than GitHub. A plugin with such a source normally gets a `marketplace_validate_source_not_checked` warning and is checked when the marketplace actually synchronizes.
-
-Validation applies stricter rules to a marketplace that Anthropic synchronizes into every organization. `validate_repository` applies them when the repository is such a marketplace. `validate_archive` applies them when the archive names such a marketplace. The stricter rules are as follows:
-
-* Every plugin source outside the marketplace must be pinned to a full commit SHA.
-* Validation reports unpinned sources and sources on unsupported hosts as plugin errors.
-* For `validate_repository`, the branch that validation reads defaults to the branch that the marketplace synchronizes from.
 
 `validate_repository` takes a JSON body with two fields: `repository_url`, the `https://` URL of a public repository on github.com (required), and `ref`, a branch name or a full 40-character commit SHA (optional). When `ref` is omitted or `null`, it defaults to the branch a synchronization would read, usually the repository’s default branch. `validate_archive` takes `multipart/form-data` with exactly one part, `archive`, sent as a file part with a file name. The file is a `.zip` of the marketplace directory, at most 32 MB, that uses DEFLATE or STORE compression only. The archive’s contents sit at the root or are wrapped in one folder (as a Git host’s download produces). No other form field is accepted.
 
@@ -3024,12 +3434,11 @@ Validate a public repository at a branch:
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"repository_url": "https://github.com/example-org/claude-plugins", "ref": "release-candidate"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces validate-repository \
+  ant organization:plugin-marketplaces validate-repository \
     --repository-url https://github.com/example-org/claude-plugins \
     --ref release-candidate
   ```
@@ -3037,7 +3446,7 @@ Validate a public repository at a branch:
   ```python Python
   client = anthropic.Anthropic()
 
-  report = client.beta.organization.plugin_marketplaces.validate_repository(
+  report = client.organization.plugin_marketplaces.validate_repository(
       repository_url="https://github.com/example-org/claude-plugins",
       ref="release-candidate",
   )
@@ -3049,7 +3458,7 @@ Validate a public repository at a branch:
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const report = await client.beta.organization.pluginMarketplaces.validateRepository({
+  const report = await client.organization.pluginMarketplaces.validateRepository({
     repository_url: "https://github.com/example-org/claude-plugins",
     ref: "release-candidate"
   });
@@ -3061,7 +3470,7 @@ Validate a public repository at a branch:
   ```csharp C#
   AnthropicClient client = new();
 
-  var report = await client.Beta.Organization.PluginMarketplaces.ValidateRepository(
+  var report = await client.Organization.PluginMarketplaces.ValidateRepository(
       new()
       {
           RepositoryUrl = "https://github.com/example-org/claude-plugins",
@@ -3076,9 +3485,9 @@ Validate a public repository at a branch:
   ```go Go
   client := anthropic.NewClient()
 
-  report, err := client.Beta.Organization.PluginMarketplaces.ValidateRepository(
+  report, err := client.Organization.PluginMarketplaces.ValidateRepository(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceValidateRepositoryParams{
+  	anthropic.OrganizationPluginMarketplaceValidateRepositoryParams{
   		RepositoryURL: "https://github.com/example-org/claude-plugins",
   		Ref:           anthropic.String("release-candidate"),
   	},
@@ -3092,7 +3501,7 @@ Validate a public repository at a branch:
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceValidateRepositoryParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceValidateRepositoryParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -3101,7 +3510,7 @@ Validate a public repository at a branch:
           .repositoryUrl("https://github.com/example-org/claude-plugins")
           .ref("release-candidate")
           .build();
-      var report = client.beta().organization().pluginMarketplaces().validateRepository(params);
+      var report = client.organization().pluginMarketplaces().validateRepository(params);
 
       IO.println("valid: " + report.valid());
       IO.println("total_plugin_count: " + report.totalPluginCount());
@@ -3111,7 +3520,7 @@ Validate a public repository at a branch:
   ```php PHP
   $client = new Client();
 
-  $report = $client->beta->organization->pluginMarketplaces->validateRepository(
+  $report = $client->organization->pluginMarketplaces->validateRepository(
       repositoryURL: 'https://github.com/example-org/claude-plugins',
       ref: 'release-candidate',
   );
@@ -3123,13 +3532,30 @@ Validate a public repository at a branch:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  report = client.beta.organization.plugin_marketplaces.validate_repository(
+  report = client.organization.plugin_marketplaces.validate_repository(
     repository_url: "https://github.com/example-org/claude-plugins",
     ref: "release-candidate"
   )
 
   puts "valid: #{report.valid}"
   puts "total_plugin_count: #{report.total_plugin_count}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidateRepositoryParams;
+
+  let client = anthropic::Client::from_env()?;
+
+  let url = "https://github.com/example-org/claude-plugins";
+  let params = PluginMarketplaceValidateRepositoryParams::new(url).git_ref("release-candidate");
+  let report = client
+      .organization()
+      .plugin_marketplaces()
+      .validate_repository(params)
+      .await?;
+
+  println!("valid: {}", report.valid);
+  println!("total_plugin_count: {}", report.total_plugin_count);
   ```
 </CodeGroup>
 
@@ -3165,13 +3591,13 @@ Validate a public repository at a branch:
 
 | Field | Description |
 | ----- | ----- |
-| `valid` | `true` when `marketplace.json` is well-formed and no plugin would be skipped. Warnings do not make it `false`. |
+| `valid` | `true` when `marketplace.json` is well-formed and `plugin_errors` is empty. Warnings do not make it `false`. For what validation does not check, see [Report codes](https://platform.claude.com/docs/en/manage-claude/plugins-api#report-codes). |
 | `ref` | The branch that was read, by name; `null` when no branch was named and the default branch was read, for a commit SHA, or for an archive. |
 | `commit_sha` | The commit that was validated. For an archive downloaded from a Git host, the commit the host recorded in the ZIP file’s comment field, if any (not verified). |
 | `total_plugin_count` | How many plugins `marketplace.json` declares; `0` when it could not be read. |
 | `manifest_error`, `manifest_error_code` | Set when nothing could be validated: the source could not be read, or `marketplace.json` is missing, malformed, or over a limit. Validation that did not complete within 120 seconds reports `manifest_error_code: "marketplace_validate_deadline_exceeded"`. |
-| `plugin_errors` | One `{name, error, error_code}` per plugin a synchronization would skip. |
-| `plugin_warnings` | One `{name, warnings: [{message, error_code}]}` per plugin that would synchronize with some contents left out. |
+| `plugin_errors` | One `{name, error, error_code}` for each plugin that validation finds a synchronization would skip. |
+| `plugin_warnings` | One `{name, warnings: [{message, error_code}]}` for each plugin that has warnings (see [Report codes](https://platform.claude.com/docs/en/manage-claude/plugins-api#report-codes)). |
 
 Validate a local copy of the marketplace directory instead, as a `.zip`; the response is the same report:
 
@@ -3180,22 +3606,18 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   curl -X POST "https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_archive" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "archive=@marketplace.zip"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces validate-archive \
-    --archive marketplace.zip
+  ant organization:plugin-marketplaces validate-archive --archive marketplace.zip
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
   with open("marketplace.zip", "rb") as archive:
-      report = client.beta.organization.plugin_marketplaces.validate_archive(
-          archive=archive
-      )
+      report = client.organization.plugin_marketplaces.validate_archive(archive=archive)
 
   print(f"valid: {str(report.valid).lower()}")
   print(f"total_plugin_count: {report.total_plugin_count}")
@@ -3206,7 +3628,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
 
   const client = new Anthropic();
 
-  const report = await client.beta.organization.pluginMarketplaces.validateArchive({
+  const report = await client.organization.pluginMarketplaces.validateArchive({
     archive: fs.createReadStream("marketplace.zip")
   });
 
@@ -3217,7 +3639,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   ```csharp C#
   AnthropicClient client = new();
 
-  var report = await client.Beta.Organization.PluginMarketplaces.ValidateArchive(
+  var report = await client.Organization.PluginMarketplaces.ValidateArchive(
       new() { Archive = File.OpenRead("marketplace.zip") }
   );
 
@@ -3234,9 +3656,9 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   }
   defer archive.Close()
 
-  report, err := client.Beta.Organization.PluginMarketplaces.ValidateArchive(
+  report, err := client.Organization.PluginMarketplaces.ValidateArchive(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceValidateArchiveParams{
+  	anthropic.OrganizationPluginMarketplaceValidateArchiveParams{
   		Archive: archive,
   	},
   )
@@ -3249,7 +3671,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceValidateArchiveParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceValidateArchiveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -3258,7 +3680,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
       var params = PluginMarketplaceValidateArchiveParams.builder()
           .archive(Path.of("marketplace.zip"))
           .build();
-      var report = client.beta().organization().pluginMarketplaces().validateArchive(params);
+      var report = client.organization().pluginMarketplaces().validateArchive(params);
 
       IO.println("valid: " + report.valid());
       IO.println("total_plugin_count: " + report.totalPluginCount());
@@ -3270,8 +3692,11 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
 
   $client = new Client();
 
-  $report = $client->beta->organization->pluginMarketplaces->validateArchive(
-      archive: FileParam::fromResource(fopen('marketplace.zip', 'r')),
+  $archive = fopen('marketplace.zip', 'r')
+      ?: throw new \RuntimeException('Could not open marketplace.zip');
+
+  $report = $client->organization->pluginMarketplaces->validateArchive(
+      archive: FileParam::fromResource($archive),
   );
 
   echo 'valid: ' . ($report->valid ? 'true' : 'false') . "\n";
@@ -3281,16 +3706,35 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  report = client.beta.organization.plugin_marketplaces.validate_archive(
+  report = client.organization.plugin_marketplaces.validate_archive(
     archive: Pathname("marketplace.zip")
   )
 
   puts "valid: #{report.valid}"
   puts "total_plugin_count: #{report.total_plugin_count}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Upload, types::organization::plugin_marketplaces::PluginMarketplaceValidateArchiveParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("marketplace.zip").await?;
+  let params = PluginMarketplaceValidateArchiveParams::new(archive);
+  let report = client
+      .organization()
+      .plugin_marketplaces()
+      .validate_archive(params)
+      .await?;
+
+  println!("valid: {}", report.valid);
+  println!("total_plugin_count: {}", report.total_plugin_count);
+  ```
 </CodeGroup>
 
-Problems with the content never fail the request. Apart from the responses every endpoint shares (a `403` for a key that has only `read:org_audit` or `read:compliance_org_data`; see [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses) and [Rate limiting](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting)), the request itself can fail with:
+Apart from the responses every endpoint shares (see [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses) and [Rate limiting](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting)), the request itself can fail in these ways:
 
 | Status | Cause | What to do |
 | ----- | ----- | ----- |
@@ -3299,21 +3743,110 @@ Problems with the content never fail the request. Apart from the responses every
 
 #### Report codes
 
-Each finding in a report has a stable code: `manifest_error_code` when nothing could be validated, `error_code` on each `plugin_errors` entry, and `error_code` on each warning. When a plugin has several problems, `error_code` is the first one’s and `error` joins their messages. New codes might be added. An unrecognized `manifest_error_code` still means that the content could not be validated. An unrecognized `error_code` on a `plugin_errors` entry still means that the plugin would be skipped. An unrecognized `error_code` on a warning still means that the plugin would synchronize. These codes indicate transient conditions, so the same request might succeed later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`, `marketplace_validate_network_error`, and usually `marketplace_validate_deadline_exceeded`.
+Each finding in a report has a stable code: `manifest_error_code` when nothing could be validated, `error_code` on each `plugin_errors` entry, and `error_code` on each warning. When a plugin has several problems, `error_code` is the first one’s and `error` joins their messages.
+
+New codes might be added. Treat a code that you do not recognize by where it appears:
+
+* **In `manifest_error_code`:** The content could not be validated.
+* **On a `plugin_errors` entry:** The plugin would be skipped.
+* **On a warning:** Validation found no reason to skip the plugin.
+
+These codes indicate transient conditions, so the same request might succeed later:
+
+* `marketplace_host_rate_limited`
+* `marketplace_host_server_error`
+* `marketplace_host_timeout`
+* `marketplace_host_unreachable`
+* `marketplace_repo_access_denied`
+* `marketplace_sync_transient_fetch_budget_exhausted`
+* `marketplace_validate_network_error`
+* `marketplace_validate_deadline_exceeded` (usually)
+
+Validation makes only the checks on the content that a synchronization starts with, and it runs no content scan. So a plugin with no errors in the report can still fail or be skipped in a synchronization. For example, validation reports no error for files that the scan cannot check. When content scanning is on, a synchronization handles such files as follows:
+
+* **An update to an existing plugin** is skipped if the synchronization finds the problem. The served version does not change.
+* **A plugin that is new to the marketplace** is stored, but its scan ends `errored` and withholds it from members (see [If the scan ends in an error](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#errored-scans)).
+
+The warning `marketplace_sync_plugin_not_scannable` is validation’s estimate that the files are [too repetitive for the scan](https://platform.claude.com/docs/en/manage-claude/plugins-api#repetitive-files). The report includes it even if your organization does not scan plugins, and a scan can end `errored` without it.
+
+## Upload requirements
+
+These rules apply to [Create a plugin](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-plugin) and [Create a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#create-a-version). When the server refuses an upload for breaking one, it returns `400` and stores no plugin or version, unless the rule says otherwise. That `400` has no `error_code` (see [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses)). Its `message` says what is wrong, but it might not list every problem.
+
+The upload has this form:
+
+* The upload is either one archive or a set of individual files.
+* An archive is a ZIP file whose name ends in `.zip` or `.plugin`. It may wrap everything in one top-level folder.
+* An archive must use DEFLATE or STORE compression. It cannot be encrypted or contain symbolic links.
+* The upload cannot contain a file whose name ends in `.zip`. Packaged MCP servers (`.mcpb`, `.dxt`) are allowed.
+
+The manifest follows these rules:
+
+* The upload must contain exactly one manifest, at `.claude-plugin/plugin.json`, which must declare a `name`.
+* `name` may contain lowercase letters (from any alphabet), digits, and hyphens, up to 64 characters. Uppercase letters, spaces, underscores, and other punctuation are rejected.
+* `displayName` is at most 64 characters and `description` at most 500.
+
+Skills, commands, and agents follow these rules. The rules for skills cover a skill in `skills/` or in a path that the manifest lists under `skills`:
+
+* Every `SKILL.md` needs valid YAML frontmatter with a `name` and `description`, neither containing XML tags such as `<example>`.
+* Two skills cannot share a name. Neither can two commands or two agents. A command or an agent in a subfolder of `commands/` or `agents/` has the subfolder in its name. The exception is a file or a subfolder that the manifest names directly.
+
+Files and paths follow these rules:
+
+* No file may be under a top-level `bin/` directory. Keep executables in another directory, as [Keep executables out of the top-level bin directory](https://claude.com/docs/plugins/org-sync#keep-executables-out-of-the-top-level-bin-directory) in the claude.ai documentation describes.
+* File paths must be relative, contain no `..`, and use only letters, digits, spaces, and `_ . - / ( ) ,`.
+* Two files cannot have paths that differ only in letter case, Unicode normalization, or trailing dots and spaces. For example, `Read.md` and `read.md` cannot both be uploaded.
+
+These limits apply:
+
+| What is limited | Limit |
+| ----- | ----- |
+| Request body | 200 MB. A larger body returns `413` with the error type `request_too_large`, not `400`. |
+| Uncompressed files, in total | 200 MB |
+| Number of files | 5,000. Anthropic can raise this limit. |
+| Depth of a path | 12 levels, counting the file name and a top-level folder that wraps the archive |
+| Length of a path | 472 characters, counting a top-level folder that wraps the archive |
+| Length of a file name | 255 characters |
+| Plugins in one marketplace | 1,000, counting plugins that this API does not list. Anthropic can raise this limit. |
+
+The server makes other checks too, so an upload that follows every rule in this section can still be refused.
+
+### Repetitive files
+
+The content scan refuses a version whose files together unpack to more than 50 times the size of the archive that Anthropic stores for it. Anthropic can change this limit. While content scanning is on, an upload of such files returns `400`, and its `message` says that the files are too repetitive. Remove or shorten the repetitive file, which is often a log or a data file.
+
+### Manifest values from a top-level skill file
+
+A top-level `SKILL.md` adds to the manifest if its frontmatter declares plugin components under a manifest key, such as `commands` or `mcpServers`:
+
+* The server merges those keys into the manifest, along with the frontmatter’s `description`, `version`, and `license`. The exception is `hooks`, which stay with the skill.
+* The frontmatter’s `name` becomes the manifest’s `displayName`, cut to its first 64 characters.
+* A `description` that the manifest takes from that `SKILL.md` is cut to its first 500 characters.
+* `plugin.json` wins wherever both set a value.
 
 ## Unrecognized values
 
-Every string value on this page (component types, `reach`, scan fields, marketplace `source`, error codes) might gain new values at any time. Treat a value you do not recognize as you would any unknown string rather than failing.
+Every string value on this page and in [Troubleshoot the Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting) (component types, `reach`, scan fields, marketplace `source`, error codes) might gain new values at any time. Treat a value you do not recognize as you would any unknown string rather than failing.
 
 ## Rate limiting
 
-Read requests (every `GET` endpoint on this page) share a limit of **300 requests per minute** for each organization. Write requests (creating a plugin or version, changing the served version, deleting, setting or removing an installation setting, and updating a marketplace) share a limit of **60 requests per minute** for each organization. A marketplace validation (either endpoint) counts as a read, and validations are additionally limited to 10 a minute for each organization across both endpoints; both limits are checked before the request body is read. These limits are counted across all of your organization’s keys and are separate from your organization’s other Admin API limits. A read that passes `organization_id` counts against the limit of the organization the key was created in, or of the parent organization if the key has no organization of its own. Requests over a limit return **429 Too Many Requests** with a `retry-after` header. Responses include `anthropic-ratelimit-requests-*` headers for the limit that applies (on marketplace validation, its 10-per-minute limit; on a `429`, whichever limit refused the request).
+These limits apply to each organization:
+
+| Requests | Limit |
+| ----- | ----- |
+| Reads: every `GET` endpoint on this page and marketplace validation | **300 requests per minute** |
+| Writes: creating a plugin or version, changing the served version, deleting, setting or removing an installation setting, and updating a marketplace | **60 requests per minute** |
+| Marketplace validation, across both endpoints | 10 requests per minute, in addition to the limit on reads. Both limits are checked before the request body is read. |
+
+The limits are counted across all of your organization’s keys and are separate from your organization’s other Admin API limits. A read that passes `organization_id` counts against the limit of the organization the key was created in. If the key has no organization of its own, the read counts against the parent organization’s limit.
+
+Requests over a limit return **429 Too Many Requests** with a `retry-after` header, which gives the number of seconds to wait. Responses include `anthropic-ratelimit-requests-*` headers for the limit that applies (on marketplace validation, its 10-per-minute limit; on a `429`, whichever limit refused the request).
 
 An upload, a served-version change, or a validation can also return `429` with `retry-after` when the service briefly has no capacity for another one, and an upload returns `429` when your organization has exceeded its content-scan rate. Handle all of these the same way: wait for `retry-after`, then retry. Separately from these limits, send installation-setting writes for the same plugin one at a time: when several arrive at the same time, some can be answered with `503` and `x-should-retry: true`, and those are safe to send again after a second or two (see [Set an installation setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#set-an-installation-setting)).
 
 ## Pagination
 
-List endpoints use an **opaque cursor**. The first request returns up to `limit` rows plus a `next_page` cursor. Pass the cursor unchanged as the `page` parameter on the next request, and repeat until `next_page` is `null`. Treat the cursor string as opaque: don’t parse, modify, or construct it yourself. [List plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-plugins) might return a page with fewer than `limit` rows or with no rows while `next_page` is still set. A short or empty page is therefore not always the last one. The list iterators in the Python, TypeScript, C#, Go, Java, and Ruby SDKs allow for this. The CLI also allows for this, except with `--format raw`. Both request the next page while `next_page` is set. In PHP and cURL, request each page yourself and pass its `next_page` as `page`.
+List endpoints use an **opaque cursor**. The first request returns up to `limit` rows plus a `next_page` cursor. Pass the cursor unchanged as the `page` parameter on the next request, and repeat until `next_page` is `null`. Treat the cursor string as opaque: don’t parse, modify, or construct it yourself. [List plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-plugins) might return a page with fewer than `limit` rows or with no rows while `next_page` is still set. A short or empty page is therefore not always the last one. In every SDK except PHP, the list iterators allow for this. The CLI also allows for this, except with `--format raw`. Both request the next page while `next_page` is set. In PHP and cURL, request each page yourself and pass its `next_page` as `page`.
 
 `limit` defaults to 20 and has a minimum of 1. The maximum is 100 for plugins, installation settings, and shares, and 1,000 for versions and marketplaces. Every list is ordered newest first.
 
@@ -3323,15 +3856,21 @@ Error responses follow the standard shape documented in [Claude API errors](http
 
 | Status | Meaning |
 | ----- | ----- |
-| 400 | Invalid input, or the operation does not apply to this plugin or marketplace (see each endpoint’s section). Also returned for a query parameter the endpoint does not recognize, and for an organization that is not a Claude Enterprise organization (`this endpoint is not supported for this organization type`). |
+| 400 | Invalid input, or the operation does not apply to this plugin or marketplace (see each endpoint’s section). Also returned for a query parameter the endpoint does not recognize, and for an organization that is not a Claude Enterprise organization (`this endpoint is not supported for this organization type`). A request that does not send the `ce-plugins-2026-09-01` beta also returns `400` if its `anthropic-version` header is missing or invalid. Such a request also returns `400` if it sends a beta that the API does not recognize, a beta that your organization does not have access to, or two betas that conflict. |
 | 401 | Missing `x-api-key` header, or the key is not recognized. |
 | 403 | The key is missing the required scope, or the request uploads to, changes the served version of, or sets the default for a member’s plugin or personal marketplace. (Deleting a member’s plugin is allowed.) |
-| 404 | Resource not found. Also returned when the request omits this API’s beta, or the API is not enabled for your organization, so that the endpoints read as nonexistent. |
+| 404 | Resource not found. Also returned when the API is not enabled for your organization, so that the endpoints read as nonexistent. |
 | 409 | A name is taken, a version’s `content_scan` reads `processing`, or a conflicting upload is in progress. |
 | 413 | The request body is over the size limit: 200 MB for an upload, 32 MB for marketplace validation. |
 | 429 | Rate limit exceeded. See [Rate limiting](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting). |
 | 500 | Internal error. |
-| 503 | Temporary. Also returned when several installation-setting writes for one plugin arrive at the same time; send those one at a time. Retry with backoff, except `registration_pending` (see the following table). |
+| 503 | Usually a temporary failure. Retry with backoff, up to a limit of your own, if the request is safe to repeat (see the list after this table). For installation-setting writes, see [Set an installation setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#set-an-installation-setting). |
+
+After a `500`, a `503`, or a lost response, what you can repeat depends on the request:
+
+* **An upload:** It might have been stored. Read [If an upload fails](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#retrying-uploads) before you send it again.
+* **Reading, validating, changing the served version, or setting an installation setting or a marketplace default:** Safe to repeat.
+* **Deleting a plugin or removing an installation setting:** A repeat returns `404` if the first request succeeded. Treat that as success if the IDs in the request are right.
 
 When one status has several causes that you would handle differently, the error also carries `error.details.error_code`, and `error.details.plugin_id` or `error.details.plugin_version_id` when the cause involves one:
 
@@ -3354,24 +3893,18 @@ When one status has several causes that you would handle differently, the error 
 | ----- | ----- | ----- |
 | `plugin_name_taken` | 409 | The marketplace already holds this name. `details.plugin_id` is the plugin that holds it, and someone else might have made it. To see who, [get the plugin](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-plugin) and read its `created_by`, which is `null` when no creator is recorded. Upload versions to it only if it is the plugin you meant to update. Otherwise, or when `plugin_id` is absent, upload under another name. |
 | `skill_name_taken` | 409 | The plugin is in the library marketplace and one of its skills has the name of an organization skill. `details.skill_name` names it. Retry with an upload or a version that has no skill of that name. You can also remove the organization skill in claude.ai. |
-| `registration_pending` | 503 | The files were stored, but the plugin’s skills could not yet be made available to members. See [Retrying uploads](https://platform.claude.com/docs/en/manage-claude/plugins-api#retrying-uploads). |
+| `registration_pending` | 503 | The files were stored, but the plugin’s skills could not yet be made available to members. See [If an upload returns `registration_pending`](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#run-the-registration-again). |
 | `scan_pending` | 409 | The version’s `content_scan` reads `processing`. Retry once the scan finishes. |
-| `scan_failed` | 400 | The version’s `content_scan` reads `fail`, `unknown`, or `errored`, so it cannot be served. Choose another version. |
+| `scan_failed` | 400 | The version’s scan blocks it, so it cannot be served (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)). Choose another version or see [If the scan blocks a version](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version). |
 | `cmek_key_disabled`, `cmek_key_network_blocked` | 400 | Your organization’s customer-managed encryption key is unavailable. See [Customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/plugins-api#customer-managed-encryption-keys). |
+| `sandbox_egress_restricted` | 403 | The request came from a sandbox in which Claude runs code, and that sandbox has restricted network access. Send the request from outside the sandbox. |
 | `unsupported_charset` | 400 | On an upload or `validate_archive`, the request’s `Content-Type` header names a charset other than UTF-8, ISO-8859-1, or US-ASCII. Send the request with no charset, or with one of these. |
 
 New codes might be added. Treat a code you do not recognize the way you treat its status.
 
-### Retrying uploads
+## Troubleshooting
 
-No endpoint accepts an `Idempotency-Key`. Changing the served version, setting an installation setting, and setting a marketplace default are safe to repeat. A repeated delete, or a repeated removal of an installation setting, returns `404`.
-
-An upload that returns an error stored nothing, with one exception: `503` with `error_code: "registration_pending"`. After storing an upload’s files, the server registers the new version’s skills with claude.ai, which is what makes them usable by members; `registration_pending` means the files were stored but that last step did not complete. Uploading the same files once more completes it (and stores one more, identical version):
-
-* On `POST /v1/organizations/plugins`, the plugin *was* created, and the response carries `x-should-retry: false`: do not resend the create (a resend returns `409 plugin_name_taken`); instead upload the same files as a version of `details.plugin_id`.
-* On `POST /v1/organizations/plugins/{plugin_id}/versions`, the version *was* stored (`details.plugin_version_id`); resend the same request when the response carries `x-should-retry: true`, and do not when it carries `false`.
-
-If a create’s response is lost, send the create again. A `409 plugin_name_taken` means either that the first attempt stored the plugin or that the name was already taken. Your lost create made the plugin in `details.plugin_id` only if its `created_by` is an `api_actor` with your key’s `api_key_id`. Check that before you upload to it (see `plugin_name_taken` in the preceding table). Retrying a version create whose response was lost stores a second, identical version. To avoid that, record the plugin’s `latest_version_id` before each upload; if a response is lost, read the plugin and retry only if `latest_version_id` is unchanged.
+If a content scan blocks a version or an upload fails, see [Troubleshoot the Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting).
 
 ## Activity Feed events
 
@@ -3388,22 +3921,24 @@ Writes through this API are recorded on your organization’s Compliance API Act
 | `marketplace_created` | The first upload creates the library marketplace. |
 | `marketplace_updated` | A marketplace’s default installation setting changes, or an administrator or owner starts a synchronization in claude.ai. |
 | `marketplace_deleted` | A marketplace is deleted in claude.ai together with its plugins (no per-plugin events). |
-| `claude_plugin_archive_accessed` | A member-owned plugin’s archive is downloaded. |
-| `claude_plugin_security_scan_completed` | A content scan completes. |
+| `claude_plugin_archive_accessed` | A member-owned plugin’s archive is downloaded. A record is not guaranteed (see [Download a version’s files](https://platform.claude.com/docs/en/manage-claude/plugins-api#download-a-versions-files)). No other read through this API is recorded. |
+| `claude_plugin_security_scan_completed` | A content scan ends with `status: completed`, whatever its `assessment`. A scan that ends `errored` emits no event. |
 
 The plugin, version, and marketplace IDs in these events are the same IDs this API returns. An event can also name a marketplace that this API does not list, such as a marketplace of plugins that Anthropic publishes. `plugin_installation_preference_updated` identifies the plugin by its `name` and `marketplace_id` rather than its `id`. In `claude_plugin_security_scan_completed`, `plugin_version` is not a version ID, and no field of a [plugin version](https://platform.claude.com/docs/en/manage-claude/plugins-api#plugin-versions) corresponds to it.
 
-Changing a marketplace’s default installation setting records one `marketplace_updated` event. It records no per-plugin events, even though the organization-wide value of every plugin that inherits the default changes. Reads are not recorded, except downloads of a member-owned plugin’s archive.
+Changing a marketplace’s default installation setting records one `marketplace_updated` event. It records no per-plugin events, even though the organization-wide value of every plugin that inherits the default changes.
 
 Shares given or withdrawn in claude.ai appear on the feed as `role_assignment_granted` and `role_assignment_revoked` events. This API does not report deletions: a deleted plugin is absent from the next list. A plugin removed by a Git synchronization, by deleting its marketplace (one `marketplace_deleted` event), or by deleting a member’s account or the organization emits no per-plugin event, so re-list the full inventory periodically to catch removals.
 
 ## Customer-managed encryption keys
 
-If your organization uses a [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek), a version’s `description`, `release_notes`, `components`, and files are encrypted with it. While the key is unavailable:
+If your organization uses a [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek), a version’s files and five of its fields are encrypted with it: `display_name`, `description`, `manifest_version`, `release_notes`, and `components`. While the key is unavailable, the following applies:
 
-* Reads and lists still succeed, with `description`, `release_notes`, and `components` returned as `null`.
+* Reads and lists normally still succeed, with those five fields returned as `null`. The other fields are returned as usual.
+* The `null` values can appear on every plugin and version in the response, so a `null` there does not show that none was declared.
 * Archive downloads, creates, version creates, and served-version changes return `400` with `cmek_key_disabled` or `cmek_key_network_blocked`.
-* Deleting a plugin in the library marketplace returns `400 cmek_key_disabled` and deletes nothing, because its skills must first be withdrawn from claude.ai and that needs the key. Other deletes, installation settings, and marketplace defaults work normally.
+* Deleting a plugin in the library marketplace can return `400 cmek_key_disabled`. The plugin is then not deleted, because its skills must first be withdrawn from claude.ai and that needs the key. Installation settings work normally.
+* Any of these requests can also return `503` (see [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses)).
 
 Restoring the key clears all of these.
 
@@ -3419,7 +3954,7 @@ Restoring the key clears all of these.
   </Card>
 
   <Card title="Compliance API Activity Feed" href="https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed">
-    Where plugin writes and member-archive downloads are recorded.
+    Where to query the events that this API emits.
   </Card>
 
   <Card title="Analytics APIs" href="https://platform.claude.com/docs/en/manage-claude/analytics-api">

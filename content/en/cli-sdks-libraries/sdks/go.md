@@ -7,7 +7,7 @@ description: Install and configure the Anthropic Go SDK with context-based cance
 The Anthropic Go library provides convenient access to the Claude API from applications written in Go.
 
 <Info>
-  For API feature documentation with code examples, see the [API reference](https://platform.claude.com/docs/en/api/overview). This page covers Go-specific SDK features and configuration.
+  This page covers what’s specific to the Go SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [Go API Reference](https://platform.claude.com/docs/en/api/go).
 </Info>
 
 ## Installation
@@ -156,85 +156,141 @@ For authentication options, including Workload Identity Federation, see [Authent
 
   <Accordion title="Tool calling">
     ```go
-    messages := []anthropic.MessageParam{
-    	anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
-    }
+    package main
 
-    toolParams := []anthropic.ToolParam{
-    	{
-    		Name:        "get_coordinates",
-    		Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
-    		InputSchema: GetCoordinatesInputSchema,
-    	},
-    }
-    tools := make([]anthropic.ToolUnionParam, len(toolParams))
-    for i, toolParam := range toolParams {
-    	tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
-    }
+    import (
+    	"context"
+    	"encoding/json"
+    	"fmt"
 
-    for {
-    	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    		Model:     anthropic.ModelClaudeOpus5_5,
-    		MaxTokens: 1024,
-    		Messages:  messages,
-    		Tools:     tools,
-    	})
+    	"github.com/anthropics/anthropic-sdk-go/v2"
+    	"github.com/invopop/jsonschema"
+    )
 
-    	if err != nil {
-    		panic(err)
+    func main() {
+    	client := anthropic.NewClient()
+
+    	content := "Where is San Francisco?"
+
+    	println("[user]: " + content)
+
+    	messages := []anthropic.MessageParam{
+    		anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
     	}
 
-    	print(color("[assistant]: "))
-    	for _, block := range message.Content {
-    		switch block := block.AsAny().(type) {
-    		case anthropic.TextBlock:
-    			println(block.Text)
-    			println()
-    		case anthropic.ToolUseBlock:
-    			inputJSON, _ := json.Marshal(block.Input)
-    			println(block.Name + ": " + string(inputJSON))
-    			println()
+    	toolParams := []anthropic.ToolParam{
+    		{
+    			Name:        "get_coordinates",
+    			Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
+    			InputSchema: GetCoordinatesInputSchema,
+    		},
+    	}
+    	tools := make([]anthropic.ToolUnionParam, len(toolParams))
+    	for i, toolParam := range toolParams {
+    		tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
+    	}
+
+    	for {
+    		message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+    			Model:     anthropic.ModelClaudeOpus5_5,
+    			MaxTokens: 1024,
+    			Messages:  messages,
+    			Tools:     tools,
+    		})
+
+    		if err != nil {
+    			panic(err)
     		}
-    	}
 
-    	messages = append(messages, message.ToParam())
-    	toolResults := []anthropic.ContentBlockParamUnion{}
+    		print(color("[assistant]: "))
+    		for _, block := range message.Content {
+    			switch block := block.AsAny().(type) {
+    			case anthropic.TextBlock:
+    				println(block.Text)
+    				println()
+    			case anthropic.ToolUseBlock:
+    				inputJSON, _ := json.Marshal(block.Input)
+    				println(block.Name + ": " + string(inputJSON))
+    				println()
+    			}
+    		}
 
-    	for _, block := range message.Content {
-    		switch variant := block.AsAny().(type) {
-    		case anthropic.ToolUseBlock:
-    			print(color("[user (" + block.Name + ")]: "))
+    		messages = append(messages, message.ToParam())
+    		toolResults := []anthropic.ContentBlockParamUnion{}
 
-    			var response interface{}
-    			switch block.Name {
-    			case "get_coordinates":
-    				var input struct {
-    					Location string `json:"location"`
+    		for _, block := range message.Content {
+    			switch variant := block.AsAny().(type) {
+    			case anthropic.ToolUseBlock:
+    				print(color("[user (" + block.Name + ")]: "))
+
+    				var response interface{}
+    				switch block.Name {
+    				case "get_coordinates":
+    					var input struct {
+    						Location string `json:"location"`
+    					}
+
+    					err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
+    					if err != nil {
+    						panic(err)
+    					}
+
+    					response = GetCoordinates(input.Location)
     				}
 
-    				err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
+    				b, err := json.Marshal(response)
     				if err != nil {
     					panic(err)
     				}
 
-    				response = GetCoordinates(input.Location)
+    				println(string(b))
+
+    				toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
     			}
 
-    			b, err := json.Marshal(response)
-    			if err != nil {
-    				panic(err)
-    			}
-
-    			println(string(b))
-
-    			toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
     		}
+    		if len(toolResults) == 0 {
+    			break
+    		}
+    		messages = append(messages, anthropic.NewUserMessage(toolResults...))
+    	}
+    }
 
+    type GetCoordinatesInput struct {
+    	Location string `json:"location" jsonschema_description:"The location to look up."`
+    }
+
+    var GetCoordinatesInputSchema = GenerateSchema[GetCoordinatesInput]()
+
+    type GetCoordinateResponse struct {
+    	Long float64 `json:"long"`
+    	Lat  float64 `json:"lat"`
+    }
+
+    func GetCoordinates(location string) GetCoordinateResponse {
+    	return GetCoordinateResponse{
+    		Long: -122.4194,
+    		Lat:  37.7749,
     	}
-    	if len(toolResults) == 0 {
-    		break
+    }
+
+    func GenerateSchema[T any]() anthropic.ToolInputSchemaParam {
+    	reflector := jsonschema.Reflector{
+    		AllowAdditionalProperties: false,
+    		DoNotReference:            true,
     	}
-    	messages = append(messages, anthropic.NewUserMessage(toolResults...))
+    	var v T
+
+    	schema := reflector.Reflect(v)
+
+    	return anthropic.ToolInputSchemaParam{
+    		Properties: schema.Properties,
+    		Required:   schema.Required,
+    	}
+    }
+
+    func color(s string) string {
+    	return fmt.Sprintf("\033[1;%sm%s\033[0m", "33", s)
     }
     ```
   </Accordion>
@@ -244,11 +300,15 @@ For authentication options, including Workload Identity Federation, see [Authent
 
 The Anthropic library uses the [`omitzero`](https://tip.golang.org/doc/go1.24#encodingjsonpkgencodingjson) semantics from the Go 1.24+ `encoding/json` release for request fields.
 
-Required primitive fields (such as `int64` or `string`) feature the tag `` `json:"...,required"` ``. These fields are always serialized, even their zero values.
+Whether the SDK sends a zero value in the body or query depends on the field:
 
-Optional primitive types are wrapped in a `param.Opt[T]`. These fields can be set with the provided constructors, such as `anthropic.String(string)` or `anthropic.Int(int64)`.
+| Field | Struct tag | Zero value |
+| ----- | ----- | ----- |
+| Required primitive, such as `int64` or `string`, or required `time.Time` | `api:"required"` without `omitzero` | Sent |
+| `param.Opt[T]`, the type of most optional primitives | `omitzero` | Sent only if you set it, as in `anthropic.Int(0)` |
+| Map, slice, string enum (such as `Model`), or struct other than `time.Time` | `omitzero` | Left out, even when required |
 
-Any `param.Opt[T]`, map, slice, struct, or string enum uses the tag `` `json:"...,omitzero"` ``. Its zero value is considered omitted.
+The SDK doesn’t check that you set required body or query fields, so it sends an unset `MaxTokens` as `0`. The API can accept that value and [return no output](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache). To set a `param.Opt[T]` field, use a constructor, such as `anthropic.String(string)` or `anthropic.Int(int64)`.
 
 The `param.IsOmitted(any)` function can confirm the presence of any `omitzero` field.
 
@@ -330,33 +390,55 @@ if address := animal.GetOwner().GetAddress(); address != nil {
   `param.SetJSON` requires SDK v1.20.0 or later.
 </Note>
 
-Parameter types (types ending in `Param`, such as `MessageNewParams` or `ToolUnionParam`) are designed for outgoing requests only. They marshal correctly to JSON but do not fully support round-trip deserialization. If you unmarshal raw JSON into a parameter struct, typed union fields such as `OfBashTool20250124` will be nil even when the underlying JSON is valid.
+Parameter types (types with `Param` in their names, such as `MessageNewParams` or `ToolUnionParam`) are designed for outgoing requests only. They marshal correctly to JSON but do not fully support round-trip deserialization. If you unmarshal JSON into a parameter struct and marshal it again, the SDK can lose values without an error. These include keys that the struct doesn’t define, unknown variants of most unions, and explicit nulls on fields that aren’t a `param.Opt[T]`.
 
-If you need to reconstruct parameters from raw JSON (for example, from a database, middleware, or a previous request), call `UnmarshalJSON` to populate non-union fields, then use `param.SetJSON` to attach the raw bytes for correct re-serialization:
+To rebuild parameters from raw JSON (for example, from a database, middleware, or a previous request) without that loss, make two calls:
+
+1. Call `UnmarshalJSON` to fill the struct’s fields so that your code can read them.
+2. Call `param.SetJSON` to attach the raw JSON. For `MessageNewParams`, the SDK then sends that JSON in place of the struct’s body fields, even if you change one.
 
 ```go
-// Serialize params (for example, for storage or forwarding)
-b, err := json.Marshal(original)
-if err != nil {
-	panic(err)
-}
+import (
+	// ...
+	"github.com/anthropics/anthropic-sdk-go/v2/packages/param"
+)
 
-// Later, reconstruct params from the stored JSON
-var params anthropic.MessageNewParams
-if err := params.UnmarshalJSON(b); err != nil {
-	panic(err)
-}
-param.SetJSON(b, &params)
+func main() {
+	original := anthropic.MessageNewParams{
+		Model:     anthropic.ModelClaudeOpus5_5,
+		MaxTokens: 1024,
+		Messages: []anthropic.MessageParam{
+			anthropic.NewUserMessage(anthropic.NewTextBlock("hello")),
+		},
+		Tools: []anthropic.ToolUnionParam{{
+			OfBashTool20250124: &anthropic.ToolBash20250124Param{
+				Type: "bash_20250124",
+				Name: "bash",
+			},
+		}},
+	}
+	// Serialize params (for example, for storage or forwarding)
+	b, err := json.Marshal(original)
+	if err != nil {
+		panic(err)
+	}
 
-// params.Model and other scalar fields are populated by UnmarshalJSON.
-// params.Tools[0].OfBashTool20250124 is nil (the union limitation),
-// but the raw JSON is preserved. When params is marshaled again
-// for the API call, the tools serialize correctly.
-b2, _ := json.Marshal(params)
-fmt.Println(string(b) == string(b2)) // true
+	// Later, reconstruct params from the stored JSON
+	var params anthropic.MessageNewParams
+	if err := params.UnmarshalJSON(b); err != nil {
+		panic(err)
+	}
+	param.SetJSON(b, &params)
+
+	// params now marshals to the stored JSON, not to its fields
+	b2, _ := json.Marshal(params)
+	fmt.Println(string(b) == string(b2)) // true
+}
 ```
 
 For this use case, `param.SetJSON` (available since v1.20.0) is preferred over the more general `param.Override[T](any)` because it doesn’t require spelling out the type parameter and makes the round-trip intent explicit.
+
+To rebuild a value that is itself a union, such as a single `MessageParam` or `ToolUnionParam`, skip step 1. If `UnmarshalJSON` fills a variant, the SDK sends that variant instead of the raw JSON.
 
 ## Response objects
 
@@ -364,7 +446,7 @@ All fields in response structs are ordinary value types (not pointers or wrapper
 
 ```go
 type Animal struct {
-	Name   string `json:"name,nullable"`
+	Name   string `json:"name" api:"nullable"`
 	Owners int    `json:"owners"`
 	Age    int    `json:"age"`
 	JSON   struct {
@@ -470,13 +552,13 @@ if err != nil {
 		println(string(apierr.DumpRequest(true)))  // Prints the serialized HTTP request
 		println(string(apierr.DumpResponse(true))) // Prints the serialized HTTP response
 	}
-	panic(err.Error()) // POST "/v1/messages": 400 Bad Request (Request-ID: req_xxx) { ... }
+	panic(err.Error()) // For an error status, the text includes the status code and any request ID
 }
 ```
 
 To branch on the error code and the HTTP status, see [Handle errors](https://platform.claude.com/docs/en/api/handle-errors).
 
-When other errors occur, they are returned unwrapped; for example, if HTTP transport fails, you might receive `*url.Error` wrapping `*net.OpError`.
+Errors that don’t come from the API have other types. For example, if the SDK can’t connect, use `errors.As` to find a `*url.Error`, which might wrap a `*net.OpError`.
 
 ## Retries
 
@@ -522,7 +604,12 @@ These methods return any other error without a retry even if the response has `x
 
 ## Timeouts
 
-Non-streaming Messages requests time out after 10 minutes by default; other requests have no default timeout. Use context to configure a timeout for a request lifecycle.
+By default, these limits apply to each attempt at a request:
+
+* **Non-streaming Messages requests:** The attempt times out after 10 minutes.
+* **All requests to the Claude API:** The default HTTP client waits at most 10 minutes for the response headers.
+
+Neither limit caps the total length of a stream. To limit a whole call, pass a context that has a timeout.
 
 Note that if a request is [retried](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go#retries), the context timeout does not start over. To set a per-retry timeout, use `option.WithRequestTimeout()`.
 
@@ -555,26 +642,46 @@ By default, a stream that has started fails after 5 minutes with no data. To cha
 
 Avoid setting a large `MaxTokens` value without using streaming as some networks might drop idle connections after a certain period of time, which can cause the request to fail or [time out](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go#timeouts) without receiving a response from Anthropic.
 
-This SDK will also return an error if a non-streaming request is expected to be above roughly 10 minutes long. Calling `.Messages.NewStreaming()` or [setting a custom timeout](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go#timeouts) disables this error.
+The SDK uses `MaxTokens` to estimate how long a non-streaming Messages request could take. If the estimate is over 10 minutes, the SDK doesn’t send the request. It returns the error `streaming is required for operations that may take longer than 10 minutes`. To avoid the error, do either of the following:
+
+* **Stream the response (recommended):** Call `client.Messages.NewStreaming()`.
+* **Set a request timeout:** Pass [`option.WithRequestTimeout()`](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go#timeouts) directly to the client or the request. Any non-zero value prevents the error, so choose one that’s long enough for the response. A timeout on the context doesn’t prevent it. An idle connection can still drop.
+
+If you set a timeout, the default HTTP client still waits at most 10 minutes for the response headers. To wait longer, also pass your own client, such as `&http.Client{}`, with `option.WithHTTPClient()`.
 
 ## File uploads
 
-Request parameters that correspond to file uploads in multipart requests are typed as `io.Reader`. The contents of the `io.Reader` are sent by default as a multipart form part with the file name of `anonymous_file` and content type of `application/octet-stream`. For this reason, the recommended approach is to specify a custom content type with the `anthropic.File(reader io.Reader, filename string, contentType string)` helper. This helper wraps any `io.Reader` with the appropriate file name and content type.
+Request parameters that correspond to file uploads in multipart requests are typed as `io.Reader`. The SDK sends the reader’s contents as a multipart form part with these values:
+
+* **File name:** Empty, unless the reader has a `Filename()` or `Name()` method. A file that `os.Open()` returns has `Name()`, and the SDK sends the part of its path after the last `/`.
+* **Content type:** `application/octet-stream`, unless the reader has a `ContentType()` method.
+
+To set both yourself, wrap the reader with the `anthropic.File()` helper, which takes the reader, a file name, and a content type:
 
 ```go
 // A file from the filesystem
 file, err := os.Open("/path/to/file.json")
-anthropic.FileUploadParams{
-	File: anthropic.File(file, "custom-name.json", "application/json"),
+if err != nil {
+	panic(err)
 }
+defer file.Close()
+fileMetadata, err := client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
+	File: anthropic.File(file, "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
+}
+fmt.Println(fileMetadata.ID)
 
 // A file from a string
-anthropic.FileUploadParams{
+fileMetadata, err = client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
 	File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
 }
+fmt.Println(fileMetadata.ID)
 ```
-
-The file name and content type can also be customized by implementing `Name() string` or `ContentType() string` on the runtime type of `io.Reader`. Note that `os.File` implements `Name() string`, so a file returned by `os.Open` is sent with the file name on disk.
 
 ## Pagination
 
@@ -727,7 +834,7 @@ if err != nil {
 
 #### Undocumented request parameters
 
-To make requests using undocumented parameters, you can use either the `option.WithQuerySet()` or the `option.WithJSONSet()` function.
+To send an undocumented parameter, use `option.WithQuery()` for the query string or `option.WithJSONSet()` for a JSON body. For the body, you can also call `SetExtraFields` on the params struct (see [Request fields](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go#request-fields)). This example, which uses made-up `Foo` types, sets a nested body field with an [sjson path](https://github.com/tidwall/sjson):
 
 ```go
 params := FooNewParams{
@@ -741,9 +848,11 @@ client.Foo.New(context.Background(), params, option.WithJSONSet("data.last_name"
 
 #### Undocumented response properties
 
-To access undocumented response properties, you can either access the raw JSON of the response as a string with `result.JSON.RawJSON()`, or get the raw JSON of a particular field on the result with `result.JSON.Foo.Raw()`.
+To access undocumented response properties, read the raw JSON as a string. In these calls, `message` is a response struct, such as the result of `client.Messages.New()`:
 
-Any fields that are not present on the response struct are saved and can be accessed through `result.JSON.ExtraFields`, which is a `map[string]respjson.Field`.
+* **A property that the struct doesn’t define:** Call `message.JSON.ExtraFields["my_field"].Raw()`. `ExtraFields` is a `map[string]respjson.Field`.
+* **A property that the struct defines:** Call `Raw()` on its `JSON` entry, as in `message.JSON.ID.Raw()`.
+* **The whole response:** Call `message.RawJSON()`.
 
 ## Semantic versioning
 
@@ -762,5 +871,5 @@ Your feedback is welcome; open an [issue](https://github.com/anthropics/anthropi
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-go)
 * [Go package documentation](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2)
-* [API reference](https://platform.claude.com/docs/en/api/overview)
+* [Go API Reference](https://platform.claude.com/docs/en/api/go)
 * [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)

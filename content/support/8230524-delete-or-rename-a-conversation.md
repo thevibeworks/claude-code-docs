@@ -20,11 +20,11 @@ You can delete or rename your conversations with Claude at any time. This articl
 
 **To delete multiple conversations at once:**
 
-1. Go to your recent chats (**[claude.ai/recents](https://claude.ai/recents)**).
+1. Go to **[your recent chats](https://claude.ai/recents)**. In your library, select the "Chats" tab, or set **Type** to "Chats" (on **Recents** if you see tabs), so that "Select all" doesn't pick artifacts too.
 
 2. Hover over the conversation you want to delete and click the "⋮" button on the right side.
 
-3. Click "Select." If you don't see it, click the filter icon first.
+3. Click "Select." If you don't see it, click the filter icon first. If your library has a **Chats** tab, hover over a chat, click "···," then "Select." If your library has tabs but no **Chats** tab, hover over a chat in **Recents** and select its checkbox.
 
 4. Click the checkbox on the left side of additional conversations you want to delete, or click "Select all" at the top.
 
@@ -80,7 +80,7 @@ These steps apply to the Claude for Android, listed on Google Play as Claude by 
 
 ## What happens when you delete a conversation
 
-When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days. Other data associated with your account, like your projects and account information, is kept until you delete it or delete your account.
+When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days. Other data associated with your account, like your projects and account information, is kept until you delete it or delete your account. Claude Duet has its own way to delete data. Learn more about **[deleting your Claude Duet data](https://support.claude.com/en/articles/17631495#h_74900eacac)**.
 
 Learn more about **[how Anthropic deletes your data](https://privacy.claude.com/en/articles/7996878-can-you-delete-data-sent-via-claude)**.
 

@@ -146,7 +146,7 @@ Lay out again on each [`hostcontextchanged`](https://modelcontextprotocol.github
 
 Design for these side panel widths:
 
-* **Opening width**: about half the width of the chat area
+* **Opening width**: about half the width of the chat area by default
 * **Minimum width**: about 320 pixels
 
 Keep controls within [`safeAreaInsets`](https://claude.com/docs/connectors/building/mcp-apps/design-guidelines#safe-areas). In the side panel, Claude reports an inset on the edge next to the conversation.
@@ -165,7 +165,7 @@ If Claude shows no expand button, your organization may not have access. Keep yo
 
 Keep your own full-screen button in the view, and expect this behavior:
 
-* **A `fullscreen` request**: where the side panel isn't available, the view opens full screen when you request `fullscreen`, if Claude offers that mode
+* **A `fullscreen` request**: where the side panel isn't available, the view opens full screen when you request `fullscreen` from a click or key press in the view, if Claude offers that mode
 * **`fullscreen` without `inline`**: in an organization without the side panel, a view that lists `fullscreen` but not `inline` appears in the conversation
 
 ## What happens to an open view when Claude calls a tool
@@ -201,7 +201,7 @@ Claude refused the request, and the view didn't move. Check that the request mee
 The view stays in the conversation in cases such as these:
 
 * **The side panel shows something else**: such as a file, an artifact, or another connector's view
-* **The user closed the side panel**: they closed it earlier in the same conversation, while it showed a view from your connector. This case no longer applies after the user opens one of your connector's views with the expand button, or reloads the page.
+* **The user closed your view**: earlier in the same conversation, they closed the side panel while it showed a view from your connector. Where the panel shows views as tabs, closing the last tab of your connector's views counts too. This case no longer applies after the user opens one of your connector's views with the expand button, or reloads the page.
 * **The side panel can't open**: for example, the window is narrow, or the side panel isn't available in the conversation
 * **The view doesn't support `fullscreen`**: your [`availableDisplayModes`](#declare-the-display-modes-that-a-view-supports) list doesn't include the mode
 

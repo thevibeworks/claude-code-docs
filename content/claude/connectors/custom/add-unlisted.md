@@ -22,7 +22,7 @@ This page is for people adding a connector to their own Claude and for Team and 
 >
 > * If you want a service that's already in the directory, see the [Connectors Directory](https://claude.com/docs/connectors/directory.md) and connect it from there
 > * If you're building the server yourself, see [Build an MCP server for Claude](https://claude.com/docs/connectors/building/index.md)
-> * If your server runs inside your private network, see [MCP tunnels](https://claude.com/docs/connectors/mcp-tunnels/overview)
+> * If your server runs inside your private network, see [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
 
 If you have a server URL, go to [Add a connector by URL](#add-a-connector-by-url). If you have a desktop extension, go to [Install a local connector in the desktop app](#install-a-local-connector-in-the-desktop-app).
 
@@ -41,7 +41,7 @@ You can add any third-party connector as a custom connector as long as you have 
 
 Claude connects to the server from Anthropic's infrastructure, so make sure that Claude can reach it from the public internet on port 443. If the server isn't open to the internet:
 
-* **Server on your private network**: if you're on an Enterprise plan, see whether an [MCP tunnel](https://claude.com/docs/connectors/mcp-tunnels/overview) fits
+* **Server on your private network**: if you're on an Enterprise plan, see whether an [MCP tunnel](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview) fits
 * **Server behind a firewall**: allow the outbound ranges on Anthropic's [IP addresses](https://platform.claude.com/docs/en/api/ip-addresses) page
 
 > [!WARNING]
@@ -216,7 +216,7 @@ Most servers that use bearer tokens reject a value without the `Bearer ` scheme.
 
 ### Turn connectors on or off in a chat
 
-You can turn each connector on or off for a single conversation. Click the **+** button in your chat interface and find the connector under **Connectors** or **Plugins**, then turn it on or off for that conversation.
+You can turn each connector on or off from a conversation. Click the **+** button in your chat interface and find the connector under **Connectors** or **Plugins**, then turn its toggle on or off. Outside a project, turning a connector off also turns it off in your new chats until you turn it back on.
 
 ### Remove a connector
 

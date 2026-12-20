@@ -60,7 +60,7 @@ Each binding block specifies a **context** where the bindings apply:
 | `Settings` | Settings menu |
 | `Confirmation` | Permission and confirmation dialogs |
 | `Tabs` | Tab navigation components |
-| `PermissionPrompt` | Permission prompt you can [report as unwanted](#permission-actions) |
+| `PermissionPrompt` | Permission prompt you can [report as unwanted](#permission-actions), or a [`Blocked by auto mode` prompt](https://code.claude.com/docs/en/auto-mode-config#review-denials) |
 | `Help` | Help menu is visible |
 | `Transcript` | Transcript viewer |
 | `HistorySearch` | History search mode (Ctrl+R) |
@@ -100,6 +100,7 @@ Actions available in the `Global` context:
 | `app:redraw` | (unbound) | Force terminal redraw |
 | `app:toggleTodos` | Ctrl+T | Toggle visibility of Claude's to-do checklist. This is not the [`/tasks`](https://code.claude.com/docs/en/commands) background-task view |
 | `app:toggleTranscript` | Ctrl+O | Toggle verbose transcript |
+| `app:openArtifact` | Ctrl+] | Reopen the session's most recent [artifact](https://code.claude.com/docs/en/artifacts.md#create-an-artifact) |
 
 ### History actions
 
@@ -125,6 +126,7 @@ Actions available in the `Chat` context:
 | `chat:modelPicker` | Meta+P | Open model picker |
 | `chat:fastMode` | Meta+O | Toggle fast mode |
 | `chat:thinkingToggle` | Meta+T | Toggle extended thinking |
+| `chat:workflowKeywordToggle` | Meta+W | Dismiss or restore the [`ultracode` keyword](https://code.claude.com/docs/en/workflows#dismiss-or-turn-off-the-keyword) in the current prompt |
 | `chat:submit` | Enter | Submit message |
 | `chat:queueSubmit` | Ctrl+X Enter | Submit the message, marked to wait its turn: while Claude is working, Claude Code [queues it](https://code.claude.com/docs/en/interactive-mode.md#queue-messages-while-claude-works) and never interrupts the turn. Unlike `chat:submit`, it submits the draft even while an autocomplete suggestion is highlighted. Requires v2.1.247 or later |
 | `chat:sendNow` | Ctrl+Enter, Ctrl+X Ctrl+S | Send your [queued messages](https://code.claude.com/docs/en/interactive-mode.md#queue-messages-while-claude-works), and your draft with them, right away. [When Claude Code sends what you queued](https://code.claude.com/docs/en/interactive-mode.md#when-claude-code-sends-what-you-queued) covers what happens to the turn Claude is working on. When nothing is running, the key submits the draft, and in [shell mode](https://code.claude.com/docs/en/interactive-mode.md#shell-mode-with-prefix) it only queues the command. Terminals that don't report extended keys deliver `Ctrl+Enter` as plain `Enter`, so `Ctrl+X Ctrl+S` is the binding that works in any terminal. Requires v2.1.275 or later |
@@ -199,6 +201,8 @@ Actions for permission dialogs:
 | :- | :- | :- |
 | `permission:toggleDebug` | (unbound) | Claude Code doesn't respond to this action, and a `keybindings.json` that names it remains valid |
 | `permissionPrompt:reportUnwanted` | Ctrl+X R, Ctrl+X Ctrl+R | Report a permission prompt as unwanted when it shows the `report unwanted prompt` hint. The prompt still waits for your answer. To rebind this action, use the `PermissionPrompt` context and only letter keys, with Ctrl or Alt on the first key. Requires v2.1.335 or later. The Ctrl+X Ctrl+R default requires v2.1.337 or later |
+| `permissionPrompt:allowBlocked` | Ctrl+X Y | Allow the command shown in a [`Blocked by auto mode` prompt](https://code.claude.com/docs/en/auto-mode-config#review-denials). When the prompt offers `always allow` or `allow for this session`, this action chooses that option. To rebind this action, use the `PermissionPrompt` context, with Ctrl or Alt on the first key. Requires v2.1.345 or later |
+| `permissionPrompt:allowBlockedOnce` | Ctrl+X O | Choose the `allow once` option for the command shown in a `Blocked by auto mode` prompt. To rebind this action, use the `PermissionPrompt` context, with Ctrl or Alt on the first key. Requires v2.1.345 or later |
 
 ### Transcript actions
 
@@ -240,6 +244,7 @@ Actions available in the `ThemePicker` context:
 | Action | Default | Description |
 | :- | :- | :- |
 | `theme:toggleSyntaxHighlighting` | Ctrl+T | Toggle syntax highlighting |
+| `theme:editCustom` | Ctrl+E | Edit the highlighted [custom theme](https://code.claude.com/docs/en/terminal-config.md#create-a-custom-theme) |
 
 ### Help actions
 
@@ -394,7 +399,7 @@ Actions available in the `Select` context:
 | `select:accept` | Enter | Accept selection |
 | `select:cancel` | Escape | Cancel selection |
 
-In list panels such as `/skills`, `/mcp`, and `/tasks`, Claude Code applies your `select:pageUp`, `select:pageDown`, `select:first`, and `select:last` bindings. In most other lists, such as the `/model` picker, your `select:first` and `select:last` bindings apply. PageUp and PageDown page through the options in those lists regardless of your bindings.
+In list panels such as `/skills`, `/mcp`, and `/tasks`, Claude Code applies your `select:pageUp`, `select:pageDown`, `select:first`, and `select:last` bindings. In most other lists, your `select:first` and `select:last` bindings apply, and the PageUp and PageDown keys page through the options.
 
 Before v2.1.280, those other lists ignored Home, End, and your `select:first` and `select:last` bindings.
 
@@ -456,6 +461,9 @@ Actions available in the `Settings` context. The `select:accept` and `confirm:no
 | Action | Default | Description |
 | :- | :- | :- |
 | `settings:search` | / | Enter search mode |
+| `settings:periodDay` | D | Show the last 24 hours in the [`/usage` plan breakdown](https://code.claude.com/docs/en/costs#plan-usage-breakdown) |
+| `settings:periodWeek` | W | Show the last 7 days in the `/usage` plan breakdown |
+| `settings:sortByTokens` | T | Toggle sorting the `/skills` list by token count |
 | `settings:retry` | R | Retry loading usage data on error |
 | `settings:fixUsage` | F | Send your session the [`/usage` recommendations](https://code.claude.com/docs/en/costs#apply-recommendations-with-the-fix-shortcut) Claude Code can apply, when the `/usage` footer offers a fix. Requires v2.1.305 or later |
 | `select:accept` | Enter, Space | Change the selected setting or open its submenu |
@@ -506,12 +514,13 @@ Actions available in the `Scroll` context when [fullscreen rendering](https://co
 | `scroll:fullPageDown` | (unbound) | Scroll down the full viewport height |
 | `selection:copy` | Ctrl+Shift+C / Cmd+C | Copy the selected text to the clipboard |
 | `selection:clear` | (unbound) | Clear the active text selection. Requires v2.1.234 or later |
-| `selection:extendLeft` | Shift+Left | Extend the active selection one column left |
+| `selection:extendLeft` | Shift+Left | Extend the active selection one column left. At an empty prompt with nothing selected, show a cursor in the conversation. Arrow keys move the cursor, and Shift+arrow keys select text. The cursor requires v2.1.348 or later |
 | `selection:extendRight` | Shift+Right | Extend the active selection one column right |
 | `selection:extendUp` | Shift+Up | Extend the active selection one row up. Scrolls the viewport when the selection reaches the top edge |
 | `selection:extendDown` | Shift+Down | Extend the active selection one row down. Scrolls the viewport when the selection reaches the bottom edge |
 | `selection:extendLineStart` | Shift+Home | Extend the active selection to the start of the line |
 | `selection:extendLineEnd` | Shift+End | Extend the active selection to the end of the line |
+| `selection:openLink` | Ctrl+] | Open the link under the cursor that `selection:extendLeft` shows. Requires v2.1.348 or later |
 
 ## Keystroke syntax
 
@@ -593,7 +602,7 @@ Claude Code binds these default chords on the `ctrl+x` prefix, by context:
 
 * `Chat`: `ctrl+x ctrl+k`, `ctrl+x ctrl+e`, `ctrl+x enter`, `ctrl+x ctrl+a`, `ctrl+x ctrl+s`, `ctrl+x tab`, `ctrl+x ctrl+=`, `ctrl+x ctrl+-`, `ctrl+x ctrl+_`, `ctrl+x =`, and `ctrl+x -`
 * `Task`: `ctrl+x ctrl+b`
-* `PermissionPrompt`: `ctrl+x r` in v2.1.335 or later, and `ctrl+x ctrl+r` in v2.1.337 or later
+* `PermissionPrompt`: `ctrl+x r` in v2.1.335 or later, `ctrl+x ctrl+r` in v2.1.337 or later, and `ctrl+x y` and `ctrl+x o` in v2.1.345 or later
 * `DiffPanel`: `ctrl+x b`
 * `Pane`: `ctrl+x left`, `ctrl+x right`, `ctrl+x up`, `ctrl+x down`, and `ctrl+x x`
 * `PaneField`: `ctrl+x x`
@@ -615,7 +624,9 @@ To reclaim `ctrl+x` itself as a single-key binding, unbind all of them:
       "context": "PermissionPrompt",
       "bindings": {
         "ctrl+x r": null,
-        "ctrl+x ctrl+r": null
+        "ctrl+x ctrl+r": null,
+        "ctrl+x y": null,
+        "ctrl+x o": null
       }
     },
     {

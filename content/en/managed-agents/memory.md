@@ -158,6 +158,13 @@ Give the store a `name` (csharp, go: `Name`) and a `description` (csharp, go: `D
   puts store.id # memstore_01Hx...
   ```
 
+  ```rust Rust
+  let params = MemoryStoreCreateParams::new("User Preferences")
+      .description("Per-user preferences and project context.");
+  let store = client.beta().memory_stores().create(params).await?;
+  println!("{}", store.id); // memstore_01Hx...
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_memory_store" "user_preferences" {
     name        = "User Preferences"
@@ -249,6 +256,16 @@ Pre-load a store with reference material before any agent runs:
     path: "/formatting_standards.md",
     content: "All reports use GAAP formatting. Dates are ISO-8601..."
   )
+  ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryCreateParams::builder()
+      .memory_store_id(&store.id)
+      .path("/formatting_standards.md")
+      .content("All reports use GAAP formatting. Dates are ISO-8601...")
+      .build();
+  memories.create(params).await?;
   ```
 
   ```hcl Terraform
@@ -421,6 +438,18 @@ You can configure `access` (csharp, go: `Access`) as well. It defaults to `read_
     ]
   )
   ```
+
+  ```rust Rust
+  let resource = BetaManagedAgentsMemoryStoreResourceParam::new(&store.id)
+      .access(BetaManagedAgentsMountMode::ReadWrite)
+      .instructions("User preferences and project context. Check before starting any task.");
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(resource)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 <Warning>
@@ -546,6 +575,15 @@ List the memories in a store. Results are returned in a stable, server-defined o
     puts "#{entry.type}  #{entry.path}"
   end
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryListParams::new(&store.id).path_prefix("/");
+  let page = memories.list(params).await?;
+  for item in page.data {
+      println!("{} {}", item.kind(), item.path().unwrap_or_default());
+  }
+  ```
 </CodeGroup>
 
 See the [List memories](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list) reference for full parameters and response schema.
@@ -623,13 +661,23 @@ Fetching an individual memory returns the full content.
   )
   puts retrieved.content
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryRetrieveParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .build();
+  let retrieved = memories.retrieve(params).await?;
+  println!("{}", retrieved.content.unwrap_or_default());
+  ```
 </CodeGroup>
 
 See the [Retrieve a memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/retrieve) reference for full parameters and response schema.
 
 ### Create a memory
 
-`POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`) creates a memory at a given `path` (csharp, go: `Path`). Create does not overwrite; to [update an existing memory](https://platform.claude.com/docs/en/managed-agents/memory#update-a-memory), use `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`).
+`POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`; rust: `client.beta().memory_stores().memories().create()`) creates a memory at a given `path` (csharp, go: `Path`). Create does not overwrite; to [update an existing memory](https://platform.claude.com/docs/en/managed-agents/memory#update-a-memory), use `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`; rust: `client.beta().memory_stores().memories().update()`).
 
 <CodeGroup>
   ```bash cURL
@@ -709,13 +757,23 @@ See the [Retrieve a memory](https://platform.claude.com/docs/en/api/beta/memory_
     content: "Always use tabs, not spaces."
   )
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryCreateParams::builder()
+      .memory_store_id(&store.id)
+      .path("/preferences/formatting.md")
+      .content("Always use tabs, not spaces.")
+      .build();
+  let memory = memories.create(params).await?;
+  ```
 </CodeGroup>
 
 See the [Create a memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/create) reference for full parameters and response schema.
 
 ### Update a memory
 
-`POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`) modifies an existing memory by ID. You can change `content` (csharp, go: `Content`), `path` (csharp, go: `Path`) (a rename), or both. The example renames a memory to an archive path:
+`POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`; rust: `client.beta().memory_stores().memories().update()`) modifies an existing memory by ID. You can change `content` (csharp, go: `Content`), `path` (csharp, go: `Path`) (a rename), or both. The example renames a memory to an archive path:
 
 <CodeGroup>
   ```bash cURL
@@ -791,6 +849,16 @@ See the [Create a memory](https://platform.claude.com/docs/en/api/beta/memory_st
     memory_store_id: store.id,
     path: "/archive/2026_q1_formatting.md"
   )
+  ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryUpdateParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .path("/archive/2026_q1_formatting.md")
+      .build();
+  memories.update(params).await?;
   ```
 </CodeGroup>
 
@@ -892,6 +960,18 @@ To avoid overwriting a concurrent write, pass a `content_sha256` precondition. T
     precondition: {type: "content_sha256", content_sha256: mem.content_sha256}
   )
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let precondition = BetaManagedAgentsPrecondition::content_sha256(&memory.content_sha256);
+  let params = MemoryUpdateParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .content("CORRECTED: Always use 2-space indentation.")
+      .precondition(precondition)
+      .build();
+  memories.update(params).await?;
+  ```
 </CodeGroup>
 
 ### Delete a memory
@@ -958,6 +1038,15 @@ To avoid overwriting a concurrent write, pass a `content_sha256` precondition. T
     memory_store_id: store.id
   )
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryDeleteParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .build();
+  memories.delete(params).await?;
+  ```
 </CodeGroup>
 
 See the [Delete a memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete) reference for full parameters and response schema.
@@ -966,9 +1055,9 @@ See the [Delete a memory](https://platform.claude.com/docs/en/api/beta/memory_st
 
 Every mutation to a memory creates an immutable **memory version** (`memver_...`). Use the version endpoints to audit who changed what and when, to inspect or restore a prior snapshot, and to scrub sensitive content out of history with redact.
 
-Versions belong to the store (not the individual memory) and are not deleted when the memory itself is deleted, so the audit trail also covers deleted memories, subject to the retention described later. Versions are retained for 30 days after they are written; however, the recent versions of a live memory are always kept regardless of age, so memories that change infrequently might retain history beyond 30 days. The live `GET /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.retrieve()`; typescript: `client.beta.memoryStores.memories.retrieve()`; go: `client.Beta.MemoryStores.Memories.Get()`; java: `client.beta().memoryStores().memories().retrieve()`; csharp: `client.Beta.MemoryStores.Memories.Retrieve()`; php: `$client->beta->memoryStores->memories->retrieve()`; cli: `ant beta:memory-stores:memories retrieve`) call always returns the latest version; the version endpoints give you the retained history.
+Versions belong to the store, not the individual memory. Deleting a memory doesn’t delete its versions, so the audit trail also covers deleted memories. Each version is kept for 30 days after it’s written. However, the recent versions of a live memory are always kept, whatever their age. So, memories that change infrequently might retain history beyond 30 days. The live `GET /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.retrieve()`; typescript: `client.beta.memoryStores.memories.retrieve()`; go: `client.Beta.MemoryStores.Memories.Get()`; java: `client.beta().memoryStores().memories().retrieve()`; csharp: `client.Beta.MemoryStores.Memories.Retrieve()`; php: `$client->beta->memoryStores->memories->retrieve()`; cli: `ant beta:memory-stores:memories retrieve`; rust: `client.beta().memory_stores().memories().retrieve()`) call always returns the latest version. The version endpoints give you the retained history.
 
-There is no dedicated restore endpoint; to roll back, retrieve the version you want and write its `content` (csharp, go: `Content`) back with `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`) (or `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`) if the parent memory has been deleted, provided the version you want is still retained).
+There is no dedicated restore endpoint; to roll back, retrieve the version you want and write its `content` (csharp, go: `Content`) back with `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`; rust: `client.beta().memory_stores().memories().update()`) (or `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`; rust: `client.beta().memory_stores().memories().create()`) if the parent memory has been deleted, provided the version you want is still retained).
 
 Past memory versions might be deleted after 30 days. To preserve memory history for longer, export versions through the API.
 
@@ -1086,6 +1175,19 @@ List version history for a store, newest first. The example filters to a single 
 
   version_id = versions.data[1].id
   ```
+
+  ```rust Rust
+  let memory_versions = client.beta().memory_stores().memory_versions();
+  let params = MemoryVersionListParams::new(&store.id).memory_id(&memory.id);
+  let mut versions = memory_versions.list(params).auto_pager();
+  let mut version_ids = Vec::new();
+  while let Some(version) = versions.try_next().await? {
+      println!("{}: {}", version.id, version.operation);
+      version_ids.push(version.id);
+  }
+
+  let version_id = &version_ids[1];
+  ```
 </CodeGroup>
 
 See the [List memory versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list) reference for full parameters and response schema.
@@ -1166,6 +1268,16 @@ Fetching an individual version returns the same fields as the list response plus
   )
   puts version.content
   ```
+
+  ```rust Rust
+  let memory_versions = client.beta().memory_stores().memory_versions();
+  let params = MemoryVersionRetrieveParams::builder()
+      .memory_store_id(&store.id)
+      .memory_version_id(version_id)
+      .build();
+  let version = memory_versions.retrieve(params).await?;
+  println!("{}", version.content.unwrap_or_default());
+  ```
 </CodeGroup>
 
 See the [Retrieve a memory version](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/retrieve) reference for full parameters and response schema.
@@ -1242,6 +1354,15 @@ A version that is the current head of a live memory cannot be redacted. Write a 
     version_id,
     memory_store_id: store.id
   )
+  ```
+
+  ```rust Rust
+  let memory_versions = client.beta().memory_stores().memory_versions();
+  let params = MemoryVersionRedactParams::builder()
+      .memory_store_id(&store.id)
+      .memory_version_id(version_id)
+      .build();
+  memory_versions.redact(params).await?;
   ```
 </CodeGroup>
 
@@ -1322,6 +1443,14 @@ List stores in the workspace. Archived stores are excluded by default; set `incl
     puts "#{memory_store.id} #{memory_store.name} #{memory_store.archived_at}"
   end
   ```
+
+  ```rust Rust
+  let params = MemoryStoreListParams::new().include_archived(true);
+  let mut stores = client.beta().memory_stores().list(params).auto_pager();
+  while let Some(store) = stores.try_next().await? {
+      println!("{} {} {:?}", store.id, store.name, store.archived_at);
+  }
+  ```
 </CodeGroup>
 
 See the [List memory stores](https://platform.claude.com/docs/en/api/beta/memory_stores/list) reference for full parameters and response schema.
@@ -1372,19 +1501,23 @@ Archiving makes a store read-only and prevents it from being attached to new ses
   ```ruby Ruby
   client.beta.memory_stores.archive(store.id)
   ```
+
+  ```rust Rust
+  client.beta().memory_stores().archive(&store.id).await?;
+  ```
 </CodeGroup>
 
 See the [Archive a memory store](https://platform.claude.com/docs/en/api/beta/memory_stores/archive) reference for full parameters and response schema.
 
-To [permanently delete a store](https://platform.claude.com/docs/en/api/beta/memory_stores/delete) along with all of its memories and versions, call `DELETE /v1/memory_stores/{memory_store_id}` (python, ruby: `client.beta.memory_stores.delete()`; typescript: `client.beta.memoryStores.delete()`; go, csharp: `client.Beta.MemoryStores.Delete()`; java: `client.beta().memoryStores().delete()`; php: `$client->beta->memoryStores->delete()`; cli: `ant beta:memory-stores delete`).
+To [permanently delete a store](https://platform.claude.com/docs/en/api/beta/memory_stores/delete) along with all of its memories and versions, call `DELETE /v1/memory_stores/{memory_store_id}` (python, ruby: `client.beta.memory_stores.delete()`; typescript: `client.beta.memoryStores.delete()`; go, csharp: `client.Beta.MemoryStores.Delete()`; java: `client.beta().memoryStores().delete()`; php: `$client->beta->memoryStores->delete()`; cli: `ant beta:memory-stores delete`; rust: `client.beta().memory_stores().delete()`).
 
 ## Best practices for memory management
 
-When a store reaches its 10,000-memory limit, writes to new memories fail: both direct `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`) calls and the agent’s file writes to unmapped paths. Existing memories remain readable and editable. The following practices help you stay well under the limit and recover gracefully if you reach it.
+When a store reaches its 10,000-memory limit, writes to new memories fail: both direct `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`; rust: `client.beta().memory_stores().memories().create()`) calls and the agent’s file writes to unmapped paths. Existing memories remain readable and editable. The following practices help you stay well under the limit and recover gracefully if you reach it.
 
 * **Use focused stores.** Rather than one large general-purpose store, use smaller purpose-built stores: one for each user, one for shared domain knowledge, and one for project-specific context. Each store has its own 10,000-memory limit, so keeping stores scoped reduces the chance any single one fills up.
 
-* **Condense or prune before the store fills up.** Delete stale or redundant memories with `DELETE /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.delete()`; typescript: `client.beta.memoryStores.memories.delete()`; go, csharp: `client.Beta.MemoryStores.Memories.Delete()`; java: `client.beta().memoryStores().memories().delete()`; php: `$client->beta->memoryStores->memories->delete()`; cli: `ant beta:memory-stores:memories delete`). You can also run a [dreaming session](https://platform.claude.com/docs/en/managed-agents/dreams), which consolidates fragmented content into a separate new output store rather than modifying the original. Switch your sessions over to that output store, then archive or delete the original.
+* **Condense or prune before the store fills up.** Delete stale or redundant memories with `DELETE /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.delete()`; typescript: `client.beta.memoryStores.memories.delete()`; go, csharp: `client.Beta.MemoryStores.Memories.Delete()`; java: `client.beta().memoryStores().memories().delete()`; php: `$client->beta->memoryStores->memories->delete()`; cli: `ant beta:memory-stores:memories delete`; rust: `client.beta().memory_stores().memories().delete()`). You can also run a [dreaming session](https://platform.claude.com/docs/en/managed-agents/dreams), which consolidates fragmented content into a separate new output store rather than modifying the original. Switch your sessions over to that output store, then archive or delete the original.
 
 * **Attach a new store when it makes sense.** If a store has grown beyond its useful scope, attach a fresh one for new content and attach the original with `read_only` access. The agent can read from both while only writing to the new one.
 
@@ -1396,21 +1529,37 @@ Memory stores are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta<sup>1</sup> | Claude API |
-| Beta<sup>2</sup> | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
-| Beta<sup>3</sup> | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Beta<sup>4</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 1. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
-2. On Claude Platform on AWS, sessions on self-hosted environments can’t attach memory stores. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
-3. On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported for sessions on self-hosted environments. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
-4. On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` beta header, not `agent-memory-2026-07-22`. The agent reaches a store through memory tools that the service runs, not through a directory mounted in the sandbox. To set this up, follow AWS’s documentation.
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
+
+1. On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` beta header, not `agent-memory-2026-07-22`. The agent reaches a store through memory tools that the service runs, not through a directory mounted in the sandbox. To set this up, follow AWS’s documentation.
+
+#### [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
+
+1. On Claude Platform on AWS, sessions on self-hosted environments can’t attach memory stores. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
+
+1. On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported for sessions on self-hosted environments. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
 
 ### Required beta headers
 
@@ -1420,8 +1569,8 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | Cloud platforms |
 | ----- | ----- |
-| `agent-memory-2026-07-22` | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| `managed-agents-2026-04-01` | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+| `agent-memory-2026-07-22` | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) |
+| `managed-agents-2026-04-01` | Amazon Bedrock |
 
 ### Data handling
 

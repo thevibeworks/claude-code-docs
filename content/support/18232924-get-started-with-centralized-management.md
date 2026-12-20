@@ -100,7 +100,7 @@ These features need a Claude Enterprise organization under your parent organizat
 
 ## Enroll your parent organization
 
-An eligible admin of any child organization can start enrollment at **admin.claude.com**. Eligible admins are the Primary Owner of a Claude Enterprise or Team organization, and the Admins of a Console organization. Enrollment is a short approval flow in which every child organization signs off on who the parent organization admins will be. Everyone proposed who’s still eligible when enrollment completes becomes a parent organization owner. Owners can add admins afterward on the **Admin roles** page.
+An eligible admin of any child organization can start enrollment at **admin.claude.com**. Eligible admins are the Primary Owner of a Claude Enterprise or Team organization, and the Admins of a Console organization. Enrollment is a short approval flow in which every child organization signs off on who the parent organization admins will be. Everyone proposed who's still eligible when enrollment completes becomes a parent organization owner or admin, as chosen in setup. Owners can add admins afterward on the **Admin roles** page.
 
 **Warning:** Enrollment can't be undone, and it can complete as soon as someone starts setup.
 
@@ -172,7 +172,7 @@ To add, route, or remove an identity provider, learn more about **[setting up mu
 
 This page shows parent-level keys, with each key's scopes, organization, creator, and creation date. Keys belong to the parent organization and stay active after the person who created them is removed from it. Keys scoped to a single child organization don't appear here. They stay in that organization's admin settings.
 
-The **Compliance API** switch above the keys turns the Compliance API on or off for every organization under the parent. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
+The **Compliance API** switch above the keys turns the Compliance API on or off for every Claude Enterprise and Claude Platform organization under the parent. The Activity Feed doesn't record most activity in Team organizations, but a key for the parent organization can still read chats and files in Team organizations. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
 
 **Create a key**
 
@@ -180,7 +180,7 @@ Creating keys requires at least one Claude Enterprise organization under the par
 
 1. Select "Create key.”
 
-2. Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
+2. Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner or Primary Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every Claude Enterprise and Claude Platform organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
 
 3. Select "Create.” A key with delete:compliance_user_data can permanently delete data in any organization under the parent, so you confirm it first.
 

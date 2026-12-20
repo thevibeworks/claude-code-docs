@@ -63,7 +63,7 @@ For more, see [security and privacy](https://claude.com/docs/connectors/custom/a
 
 If you build connectors and want yours in the directory, start with the [connector pre-submission checklist](https://claude.com/docs/connectors/building/review-criteria.md) and then [submit your connector](https://claude.com/docs/connectors/building/submission.md).
 
-When you submit a server, Anthropic scans it automatically for policy compliance and, by default, lists it in the directory as a Community connector. Anthropic may then escalate listings flagged as highly useful to Claude users to Verified review, which is higher touch and slower, and in which reviewers run a functional test of each tool. That escalation is assessed automatically. There's no separate application for the **Verified** label, and you don't need to take any action.
+When you submit a server, Anthropic scans it automatically for policy compliance and, by default, approves it as a Community connector, which you then [publish](https://claude.com/docs/connectors/building/submission.md#after-you-submit). Anthropic may then escalate listings flagged as highly useful to Claude users to Verified review, which is higher touch and slower, and in which reviewers run a functional test of each tool. That escalation is assessed automatically. There's no separate application for the **Verified** label.
 
 ## Related resources
 

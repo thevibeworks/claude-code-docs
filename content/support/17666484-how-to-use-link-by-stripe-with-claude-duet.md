@@ -2,7 +2,7 @@
 
 Connect Link, Stripe's digital wallet, to Claude Duet so it can pay for purchases you approve.
 
-Link is available in Claude Duet on Pro, Max, and Ultra plans in the US with a US payment method. It isn't available in Claude, Cowork, or Claude Code for now.
+Link is available in Claude Duet on Pro, Max, and Ultra plans in the US, Brazil, Canada, Japan, Mexico, and Singapore. It isn't available in Claude, Cowork, or Claude Code for now.
 
 Link is separate from the Stripe connector, which lets Claude work in your Stripe account. You can use either one without the other.
 
@@ -38,9 +38,9 @@ Claude Duet can see the last four digits of your saved payment methods and your 
 
 ## Current limitations
 
-- Link is available only in Claude Duet, on Pro, Max, and Ultra plans in the US.
+- Link is available only in Claude Duet, on Pro, Max, and Ultra plans in the US, Brazil, Canada, Japan, Mexico, and Singapore.
 
-- A US payment method is required.
+- Link supports purchases in the currencies listed in the FAQ below.
 
 - Claude Duet can't pay with Link until you approve the amount in the Link app.
 
@@ -85,3 +85,7 @@ No. The Stripe connector lets Claude work in your Stripe account, for example to
 2. Select "Payments," then choose "Link."
 
 3. Select "Disconnect."
+
+### Which currencies can I use with Link?
+
+Link supports purchases in these currencies: Albanian Lek (ALL), Algerian Dinar (DZD), Angolan Kwanza (AOA), Argentine Peso (ARS), Armenian Dram (AMD), Aruban Florin (AWG), Australian Dollar (AUD), Azerbaijani Manat (AZN), Bahamian Dollar (BSD), Bahraini Dinar (BHD), Bangladeshi Taka (BDT), Barbadian Dollar (BBD), Belize Dollar (BZD), Bermudian Dollar (BMD), Bolivian Boliviano (BOB), Bosnia-Herzegovina Convertible Mark (BAM), Botswanan Pula (BWP), Brazilian Real (BRL), British Pound (GBP), Brunei Dollar (BND), Burundian Franc (BIF), Cambodian Riel (KHR), Canadian Dollar (CAD), Cape Verdean Escudo (CVE), Caribbean Guilder (XCG), Cayman Islands Dollar (KYD), Central African CFA Franc (XAF), CFP Franc (XPF), Chilean Peso (CLP), Chinese Yuan (CNY), Colombian Peso (COP), Comorian Franc (KMF), Congolese Franc (CDF), Costa Rican Colón (CRC), Czech Koruna (CZK), Danish Krone (DKK), Djiboutian Franc (DJF), Dominican Peso (DOP), East Caribbean Dollar (XCD), Egyptian Pound (EGP), Ethiopian Birr (ETB), Euro (EUR), Falkland Islands Pound (FKP), Fijian Dollar (FJD), Gambian Dalasi (GMD), Georgian Lari (GEL), Gibraltar Pound (GIP), Guatemalan Quetzal (GTQ), Guinean Franc (GNF), Guyanese Dollar (GYD), Haitian Gourde (HTG), Honduran Lempira (HNL), Hong Kong Dollar (HKD), Hungarian Forint (HUF), Indian Rupee (INR), Indonesian Rupiah (IDR), Israeli New Shekel (ILS), Jamaican Dollar (JMD), Japanese Yen (JPY), Jordanian Dinar (JOD), Kazakhstani Tenge (KZT), Kenyan Shilling (KES), Kuwaiti Dinar (KWD), Kyrgyz Som (KGS), Laotian Kip (LAK), Lebanese Pound (LBP), Lesotho Loti (LSL), Liberian Dollar (LRD), Macanese Pataca (MOP), Macedonian Denar (MKD), Malagasy Ariary (MGA), Malawian Kwacha (MWK), Malaysian Ringgit (MYR), Maldivian Rufiyaa (MVR), Mauritian Rupee (MUR), Mexican Peso (MXN), Moldovan Leu (MDL), Mongolian Tugrik (MNT), Moroccan Dirham (MAD), Mozambican Metical (MZN), Namibian Dollar (NAD), Nepalese Rupee (NPR), New Taiwan Dollar (TWD), New Zealand Dollar (NZD), Nicaraguan Córdoba (NIO), Nigerian Naira (NGN), Norwegian Krone (NOK), Omani Rial (OMR), Pakistani Rupee (PKR), Panamanian Balboa (PAB), Papua New Guinean Kina (PGK), Paraguayan Guarani (PYG), Peruvian Sol (PEN), Philippine Peso (PHP), Polish Zloty (PLN), Qatari Riyal (QAR), Romanian Leu (RON), Rwandan Franc (RWF), Samoan Tala (WST), Saudi Riyal (SAR), Serbian Dinar (RSD), Seychellois Rupee (SCR), Sierra Leonean Leone (SLE), Singapore Dollar (SGD), Solomon Islands Dollar (SBD), Somali Shilling (SOS), South African Rand (ZAR), South Korean Won (KRW), Sri Lankan Rupee (LKR), St. Helena Pound (SHP), Surinamese Dollar (SRD), Swazi Lilangeni (SZL), Swedish Krona (SEK), Swiss Franc (CHF), Tajikistani Somoni (TJS), Tanzanian Shilling (TZS), Thai Baht (THB), Tongan Paʻanga (TOP), Trinidad & Tobago Dollar (TTD), Tunisian Dinar (TND), Turkish Lira (TRY), Ukrainian Hryvnia (UAH), United Arab Emirates Dirham (AED), Uruguayan Peso (UYU), US Dollar (USD), Uzbekistani Som (UZS), Vanuatu Vatu (VUV), Vietnamese Dong (VND), West African CFA Franc (XOF), and Zambian Kwacha (ZMW).

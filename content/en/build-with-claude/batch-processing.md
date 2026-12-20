@@ -433,6 +433,31 @@ You can [create a batch](https://platform.claude.com/docs/en/api/messages/batche
 
   puts batch
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      MessageParam, Model,
+      batches::{BatchCreateRequest, BatchCreateRequestParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let prompts = [
+      ("my-first-request", "Hello, world"),
+      ("my-second-request", "Hi again, friend"),
+  ];
+  let requests = prompts.map(|(custom_id, prompt)| {
+      let question = MessageParam::user(prompt);
+      let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      BatchCreateRequest::builder()
+          .custom_id(custom_id)
+          .params(params)
+          .build()
+  });
+
+  let message_batch = client.messages().batches().create(requests).await?;
+  println!("{message_batch:#?}");
+  ```
 </CodeGroup>
 
 In this example, two separate requests are batched together for asynchronous processing. Each request has a unique `custom_id` and contains the standard parameters you’d use for a Messages API call.
@@ -616,6 +641,23 @@ To poll a Message Batch, you’ll need its `id`, which is provided in the respon
   end
   puts message_batch
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  let message_batch = loop {
+      let batch = client.messages().batches().retrieve(batch_id).await?;
+      if batch.processing_status == MessageBatchProcessingStatus::Ended {
+          break batch;
+      }
+
+      println!("Batch {batch_id} is still processing...");
+      tokio::time::sleep(Duration::from_secs(60)).await;
+  };
+  println!("{message_batch:#?}");
+  ```
 </CodeGroup>
 
 ### Listing all Message Batches
@@ -721,6 +763,17 @@ You can list all Message Batches in your Workspace using the [list endpoint](htt
   client.messages.batches.list(limit: 20).auto_paging_each do |message_batch|
     puts message_batch
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Automatically fetches more pages as needed.
+  let params = BatchListParams::new().limit(20);
+  let mut batches = client.messages().batches().list(params).auto_pager();
+  while let Some(message_batch) = batches.try_next().await? {
+      println!("{message_batch:#?}");
+  }
   ```
 </CodeGroup>
 
@@ -942,6 +995,29 @@ Results of the batch are available for download at the [`results_url`](https://p
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  // Stream results file in memory-efficient chunks, processing one at a time
+  let mut results = client.messages().batches().results(batch_id).await?;
+  while let Some(entry) = results.try_next().await? {
+      let custom_id = entry.custom_id;
+      match entry.result {
+          MessageBatchResult::Succeeded(_) => println!("Success! {custom_id}"),
+          MessageBatchResult::Errored(result) => match result.error.error {
+              // Request body must be fixed before re-sending request
+              ErrorObject::InvalidRequest(_) => println!("Validation error {custom_id}"),
+              // Request can be retried directly
+              _ => println!("Server error {custom_id}"),
+          },
+          MessageBatchResult::Expired(_) => println!("Request expired {custom_id}"),
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 The results are in `.jsonl` format, where each line is a valid JSON object representing the result of a single request in the Message Batch. For each streamed result, you can do something different depending on its `custom_id` and result type. Here is an example set of results:
@@ -1040,6 +1116,15 @@ You can cancel a Message Batch that is currently processing using the [cancel en
   message_batch_id = ENV.fetch("MESSAGE_BATCH_ID")
   message_batch = client.messages.batches.cancel(message_batch_id)
   puts message_batch
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  let message_batch = client.messages().batches().cancel(batch_id).await?;
+  println!("{message_batch:#?}");
   ```
 </CodeGroup>
 
@@ -1560,6 +1645,45 @@ Example of implementing prompt caching in a batch:
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      CacheControl, MessageParam, Model, TextBlockParam,
+      batches::{BatchCreateRequest, BatchCreateRequestParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let instructions = "You are an AI assistant tasked with analyzing literary works. Your goal \
+      is to provide insightful commentary on themes, characters, and writing style.\n";
+  let system = [
+      TextBlockParam::new(instructions),
+      TextBlockParam::new("<the entire contents of Pride and Prejudice>")
+          .cache_control(CacheControl::ephemeral()),
+  ];
+
+  let prompts = [
+      (
+          "my-first-request",
+          "Analyze the major themes in Pride and Prejudice.",
+      ),
+      (
+          "my-second-request",
+          "Write a summary of Pride and Prejudice.",
+      ),
+  ];
+  let requests = prompts.map(|(custom_id, prompt)| {
+      let question = MessageParam::user(prompt);
+      let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .system(system.clone());
+      BatchCreateRequest::builder()
+          .custom_id(custom_id)
+          .params(params)
+          .build()
+  });
+
+  let message_batch = client.messages().batches().create(requests).await?;
+  ```
 </CodeGroup>
 
 In this example, both requests in the batch include identical system messages and the full text of Pride and Prejudice marked with `cache_control` to increase the likelihood of cache hits.
@@ -1574,13 +1698,11 @@ The batch worker additionally throttles `web_search` for each organization so th
 
 ### Extended output (beta)
 
-The `output-300k-2026-03-24` beta header raises the `max_tokens` cap to 300,000 for batch requests using Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, or Claude Haiku 5.5. Include the header to generate outputs far longer than the standard 128k `max_tokens` limit in a single turn.
+Use extended output for long single-turn responses, such as book-length drafts, technical documentation, exhaustive data extraction, large code scaffolds, and long reasoning chains. Send the `output-300k-2026-03-24` beta header to raise a batch request’s `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) cap from 128,000 to 300,000.
 
-Extended output is available on the Message Batches API only, not the synchronous Messages API.
+Extended output works only on the Message Batches API. Use a model that has a batches ceiling in the [output limits table](https://platform.claude.com/docs/en/build-with-claude/thinking#output-limits).
 
-Use extended output for long-form generation such as book-length drafts and technical documentation, exhaustive structured data extraction, large code-generation scaffolds, and long reasoning chains.
-
-A single 300k-token generation can take over an hour to complete, so plan your batch submissions with the 24-hour processing window in mind. Standard batch pricing (50 percent of standard API prices) applies.
+The following example requests extended output from Claude Opus 5.5:
 
 <CodeGroup>
   ```bash cURL
@@ -1772,7 +1894,7 @@ A single 300k-token generation can take over an hour to complete, so plan your b
           [
               'custom_id' => 'long-form-request',
               'params' => [
-                  'model' => 'claude-opus-5-5',
+                  'model' => Model::CLAUDE_OPUS_5_5,
                   'max_tokens' => 300_000,
                   'messages' => [
                       ['role' => 'user', 'content' => 'Write a comprehensive technical guide to building distributed systems, covering architecture patterns, consistency models, fault tolerance, and operational best practices.']
@@ -1806,7 +1928,38 @@ A single 300k-token generation can take over an hour to complete, so plan your b
 
   puts batch
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam,
+              batches::{BatchCreateParams, BatchCreateRequest, BatchCreateRequestParams},
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let prompt = "Write a comprehensive technical guide to building distributed systems, \
+      covering architecture patterns, consistency models, fault tolerance, and operational \
+      best practices.";
+  let question = BetaMessageParam::user(prompt);
+  let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 300_000);
+  let request = BatchCreateRequest::builder()
+      .custom_id("long-form-request")
+      .params(params)
+      .build();
+
+  let batch = BatchCreateParams::new([request]).add_beta(AnthropicBeta::Output300k2026_03_24);
+  let message_batch = client.beta().messages().batches().create(batch).await?;
+  println!("{message_batch:#?}");
+  ```
 </CodeGroup>
+
+A single 300,000-token response can take over an hour, so plan your batches around the 24-hour processing window. Standard [batch pricing](https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing) applies.
 
 ### Best practices for effective batching
 
@@ -1886,17 +2039,13 @@ Batch processing is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Not available.
 
-* Availability: Available
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

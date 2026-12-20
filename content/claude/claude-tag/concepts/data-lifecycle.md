@@ -33,6 +33,8 @@ There are two copies of the work Claude does in Slack. The messages, canvases, f
 
 Deleting or editing a message or file in Slack doesn't remove it from a transcript that already includes it. Messages from other people in the conversation, including guests, become part of the transcript the same way and are held as your organization's data.
 
+For what Anthropic can keep when sessions use a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic), see [network events](#network-events-from-a-self-hosted-agent-proxy), [usage records](#usage-records-for-a-self-hosted-agent-proxy), and [other records](#other-records-anthropic-keeps-for-a-self-hosted-agent-proxy).
+
 ## How long data is kept
 
 Routines that haven't ended, memory, scopes, and account links are kept until one of the actions on this page deletes them. Session transcripts are kept the same way, unless a retention period deletes them.
@@ -119,7 +121,7 @@ The first table covers actions taken in Slack, and the second covers actions tak
 | A member selects **Disconnect** in the Claude app's **Home** tab in Slack | Removes the link between their Slack and Claude accounts and revokes the tokens Claude Tag held for them. Their earlier direct-message conversations and notes, and channel work they started, aren't deleted; those go with the workspace | In channels, yes. One-to-one direct messages and personal connectors stop working for that member until they reconnect |
 | A member is removed from your Claude organization | Nothing is deleted. They lose access within minutes, and routines they set up in one-to-one direct messages are turned off. Their account link, direct-message conversations, and notes stay until the workspace is disconnected | Not to that member |
 | A member deletes their own Claude account | On Team and Enterprise plans, deleting an individual account doesn't remove the Claude Tag data your organization holds about that member, including their direct-message conversations and notes and their account link. A member who wants the link and its tokens removed can select **Disconnect** in Slack before deleting their account | Not to that member |
-| Your Claude organization is deleted | All Claude Tag data for every paired workspace is deleted as part of the organization deletion. The Slack app isn't uninstalled by this, and its installation credential remains until the app is uninstalled, so uninstall it from each workspace in Slack as well | No |
+| Your Claude organization is deleted | All Claude Tag data for every paired workspace is deleted as part of the organization deletion. The Slack app isn't uninstalled by this, and its installation credential remains until the app is uninstalled, so uninstall it from each workspace in Slack as well. Some records about a self-hosted Agent Proxy have no set expiry; see [usage records](#usage-records-for-a-self-hosted-agent-proxy) and [other records](#other-records-anthropic-keeps-for-a-self-hosted-agent-proxy) | No |
 | Your organization adopts Zero Data Retention or another restricted compliance configuration after pairing | Nothing already stored is deleted. Disconnect each workspace to delete its data | No. Claude stops responding in Slack and new pairings are refused; see [Restricted compliance settings block Claude Tag](https://claude.com/docs/claude-tag/admins/troubleshooting.md#restricted-compliance-settings-block-claude-tag) |
 
 ## Direct messages
@@ -129,6 +131,32 @@ A direct-message conversation with Claude is stored the same way a channel threa
 Routines a member set up in a one-to-one direct message belong to that member's Claude account. The member can ask Claude in that direct message to delete one. They are turned off when the member is removed from your Claude organization, and disconnecting the workspace doesn't delete them.
 
 When a member first opens a direct message with Claude, the welcome Claude writes, which suggests channels based on the member's recent public-channel activity, runs as a short session that is stored like any other.
+
+## Network events from a self-hosted Agent Proxy
+
+Network events are the entries in the **Network events** export on the [**Activity** page](https://claude.com/docs/claude-tag/admins/audit.md#what-the-activity-page-lists). For Claude Tag sessions and the sessions and routines they start, Anthropic can keep them, on a [best-effort basis](https://claude.com/docs/claude-tag/admins/audit.md#what-the-network-events-export-can-miss), for outbound requests Claude makes through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) and through a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic). Organizations with some compliance settings get none.
+
+For a request that goes through a self-hosted Agent Proxy, Anthropic can keep a network event when it allows the request, and for most requests it refuses, with these contents:
+
+* **Every event**: the host; for a [check](https://claude.com/docs/claude-tag/concepts/security-and-data.md#request-details-a-self-hosted-agent-proxy-sends-to-anthropic) on one request, its method and its path without the query string; Anthropic's decision and the reason for a refusal; the rule and credential that applied, including the credential's name; the time; and IDs for the session, its Slack threads, the members who posted in them, and the Claude accounts that own and started the session. It holds no headers.
+* **A request the proxy forwards**: the event holds no response status and no body.
+* **GitHub traffic the proxy relays to Anthropic**: the event also holds the response status and up to the first 4 KB of the request body and of the response body. Anthropic removes common secret patterns from those bodies, and the credential values it added from the response body, on a best-effort basis.
+
+If your organization has a data retention period that applies to network events, Anthropic deletes each network event after that period or after 7 days, whichever is later. Otherwise, Anthropic can keep them until your organization is deleted. If you [delete a session through the Compliance API](#delete-a-session-through-the-compliance-api), Anthropic can delete its network events sooner. Other ways of deleting a session can leave them in place.
+
+### Usage records for a self-hosted Agent Proxy
+
+For a request that uses a credential saved in your organization's settings, including one that holds only a secret reference, Anthropic can also keep a usage record, separate from network events. It holds identifiers, such as the session's, the credential's, the member's account ID, and the Slack team, channel, and thread IDs, along with the credential's service type, Anthropic's decision, and a keyed hash of the host. It holds no path, headers, or body. Usage records don't follow your data retention period and have no set expiry.
+
+### Other records Anthropic keeps for a self-hosted Agent Proxy
+
+These records apply to claude.ai/code sessions as well as Claude Tag sessions:
+
+* **Service logs**: Anthropic logs the proxy's calls, with details such as the time, status, user agent, the connecting network address, in some cases the destination, and organization, environment, session, and account IDs, and can keep a copy in its analytics systems.
+* **Agent Proxy keys**: Anthropic keeps each key's label, creator, and dates, but not the key, until your organization is deleted, and keeps a record of each revoked key or token with no set expiry.
+* **Other records**: Anthropic copies details of saved credentials, such as their allowed hosts, type, creator, and last use, but not the secret, to its analytics systems, and can keep records with identifiers for fetches, pushes, and pull requests through Anthropic-managed git, credential sign-in failures, and tokens it issues for model calls. Fetch and push records can include a hash of the repository name. Pull request records include the repository and branch names.
+
+Service logs and the records of fetches, pushes, and pull requests don't follow your data retention period.
 
 ## Delete data or request deletion
 

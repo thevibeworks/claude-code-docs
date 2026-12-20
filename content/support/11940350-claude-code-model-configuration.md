@@ -38,13 +38,13 @@ The simplest way to change models is to use the `/model` command directly within
 
 - Sonnet 4.6, `claude-sonnet-4-6`
 
+  - In the model list, Sonnet 4.6 is available on Team and Enterprise plans only.
+
 - Opus 4.6, `claude-opus-4-6`
 
 - Opus 4.5, `claude-opus-4-5-20251101`
 
 - Haiku 4.5, `claude-haiku-4-5-20251001`
-
-- Sonnet 4.5, `claude-sonnet-4-5-20250929`
 
 ## Change model for current session only
 
@@ -81,8 +81,6 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
   - **For Opus 4.5**:  `claude --model claude-opus-4-5-20251101`
 
   - **For Haiku 4.5:** `claude --model claude-haiku-4-5-20251001`
-
-  - **For Sonnet 4.5**: `claude --model claude-sonnet-4-5-20250929`
 
 ## Change default model for all future sessions
 
@@ -124,8 +122,6 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
 
 - Haiku 4.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-4-5-20251001"' >> ~/.zshrc`
 
-- Sonnet 4.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-5-20250929"' >> ~/.zshrc`
-
 ### For BASH users (Linux)
 
 - Fable 5.2: `echo 'export ANTHROPIC_MODEL="claude-fable-5-2"' >> ~/.bashrc`
@@ -155,8 +151,6 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
 - Opus 4.5: `echo 'export ANTHROPIC_MODEL="claude-opus-4-5-20251101"' >> ~/.bashrc`
 
 - Haiku 4.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-4-5-20251001"' >> ~/.bashrc`
-
-- Sonnet 4.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-5-20250929"' >> ~/.bashrc`
 
 **Step 3)** Apply the changes:
 

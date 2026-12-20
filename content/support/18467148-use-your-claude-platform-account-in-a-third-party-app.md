@@ -46,7 +46,7 @@ Your organization's Admin and Billing members usually get an email that confirms
 
 ## Set a spend limit
 
-Set a monthly limit (Console calls this a spend cap) for each app on the **[Linked platforms](https://platform.claude.com/linked-platforms)** page in the Claude Console. You can also set a default limit that applies to each app separately. It isn’t a shared cap across apps.
+Set a monthly spend limit for each app on the **[Linked platforms page](https://platform.claude.com/linked-platforms)** in the Claude Console. You can also set a default spend limit that applies to each app separately. It isn't a shared limit across apps.
 
 To set a limit for one app, open its page under **Linked platforms**. A limit set there replaces your default limit. Your organization's own monthly limit is under **Spend limits**.
 

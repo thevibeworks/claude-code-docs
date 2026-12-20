@@ -81,7 +81,7 @@ User profile events carry IDs, not the action or the profile. `data.id` is the p
 }
 ```
 
-To see what changed, [retrieve the profile](https://platform.claude.com/docs/en/api/user_profiles/retrieve) with `GET /v1/user_profiles/{id}` (python, ruby: `client.user_profiles.retrieve()`; typescript: `client.userProfiles.retrieve()`; go: `client.UserProfiles.Get()`; java: `client.userProfiles().retrieve()`; csharp: `client.UserProfiles.Retrieve()`; php: `$client->userProfiles->retrieve()`; cli: `ant user-profiles retrieve`), using `data.id`. Its `enforcement_actions` list shows its open actions. Each action has a `type` (`restriction` or `ban`), an `id`, a `reason`, an `opened_at` time, and an `expires_at` time or `null`. `enforcement_status` summarizes them: `banned` while a ban is open, `restricted` while any other action is open, and `unrestricted` when none is. Treat any other value as `restricted`.
+To see what changed, [retrieve the profile](https://platform.claude.com/docs/en/api/user_profiles/retrieve) with `GET /v1/user_profiles/{id}` (python, ruby: `client.user_profiles.retrieve()`; typescript: `client.userProfiles.retrieve()`; go: `client.UserProfiles.Get()`; java: `client.userProfiles().retrieve()`; csharp: `client.UserProfiles.Retrieve()`; php: `$client->userProfiles->retrieve()`; cli: `ant user-profiles retrieve`; rust: `client.user_profiles().retrieve()`), using `data.id`. Its `enforcement_actions` list shows its open actions. Each action has a `type` (`restriction` or `ban`), an `id`, a `reason`, an `opened_at` time, and an `expires_at` time or `null`. `enforcement_status` summarizes them: `banned` while a ban is open, `restricted` while any other action is open, and `unrestricted` when none is. Treat any other value as `restricted`.
 
 Anthropic sends an event only after the profile shows the change, so the profile you retrieve shows that change or a later one. Events might arrive late or out of order, so use the profile’s current state, not the order events arrive in. After `user_profile.enforcement_action_resolved`, the resolved action is no longer in the list. A `404` means the profile was deleted.
 
@@ -427,6 +427,19 @@ Send the `anthropic-beta: webhooks-2026-10-07` header with every request. The SD
     puts "#{endpoint.id}: #{endpoint.url} (#{endpoint.state})"
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = Client::from_env()?;
+
+  let webhooks = client.beta().organization().webhooks();
+  let params = WebhookListParams::new();
+  let mut endpoints = webhooks.list(params).auto_pager();
+
+  while let Some(endpoint) = endpoints.try_next().await? {
+      println!("{}: {} ({})", endpoint.id, endpoint.url, endpoint.state);
+  }
+  ```
 </CodeGroup>
 
 With no endpoints, the API returns an empty list:
@@ -581,6 +594,32 @@ This example creates an endpoint for the two user profile events, which Anthropi
   )
 
   puts endpoint.id
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::organization::webhooks::{WebhookCreateEnabledEvent, WebhookCreateParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = WebhookCreateParams::builder()
+          .url("https://example.com/anthropic-webhooks")
+          .name("Enforcement actions")
+          .enabled_events([
+              WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened,
+              WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved,
+          ])
+          .build();
+      let webhooks = client.beta().organization().webhooks();
+      let endpoint = webhooks.create(params).await?;
+
+      println!("{}", endpoint.id);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

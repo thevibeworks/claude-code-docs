@@ -104,7 +104,10 @@ With the allowlist on, Claude Desktop checks installed extensions against your l
 * **On your list, installed from the directory**: they keep working while Claude Desktop can check them with claude.ai
 * **Installed from the directory and not on your list, or installed from an `.mcpb` file**: Claude Desktop turns them off. The member sees an **Extensions Disabled** dialog, and the extension shows **Disabled** and **Not allowed in your current organization.**
 
-If you add an extension to your list later, members can use it from the directory. A member who installed your extension from an `.mcpb` file needs to install it again from the directory.
+If you add an extension to your list later, members can use it from the directory. For extensions that members already have:
+
+* **Installed from the directory**: if Claude Desktop turned off the extension, it turns back on the next time Claude Desktop checks the allowlist, and the member doesn't need to reinstall it
+* **Installed from an `.mcpb` file**: the member needs to install it again from the directory
 
 > [!NOTE]
 >

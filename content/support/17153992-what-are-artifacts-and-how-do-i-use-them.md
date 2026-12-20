@@ -2,20 +2,18 @@
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
 
-Artifacts are available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and in Claude Code on every plan that includes Claude Code. The Docs, Slides, and Design templates are available on all plans and are on by default. On Enterprise plans, they turn on by default on October 15, 2026, and owners can turn them on before then.
+Artifacts are available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and in Claude Code on every plan that includes Claude Code. The Docs, Slides, Design, Sheets, and Whiteboards templates are available on all plans. Sheets and Whiteboards are rolling out now, so you may not see them yet. The Data template is available on Pro, Max, Ultra, Team, and Enterprise plans. The Motion template is available on Team and Enterprise plans.
 
-The Data template is available on Pro, Max, Ultra, Team, and Enterprise plans. On Enterprise plans, it turns on by default on November 20, 2026, unless an owner has already saved a setting.
-
-The Sheets and Whiteboards templates are in beta on Pro, Max, Ultra, Team, and Enterprise plans. They’re on by default on Team plans and off on Enterprise plans until an owner turns them on. The Motion template is in beta on Team and Enterprise plans. It's on by default on Team plans and off on Enterprise plans until an owner turns it on.
+On Team plans, all templates are on by default. For most Enterprise organizations, Docs, Slides, Design, and Data are on by default, and Sheets, Whiteboards, and Motion turn on by default on January 6, 2027, unless an owner has already saved a setting. On Team and Enterprise plans, an owner can turn artifacts or any template on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
 
 | **Feature**                                   | **Free** | **Pro** | **Max** | **Ultra** | **Team** | **Enterprise** |
 | --------------------------------------------- | -------- | ------- | ------- | --------- | -------- | -------------- |
 | Create artifacts in a chat                    | ✅        | ✅       | ✅       | ✅         | ✅        | ✅              |
 | Start from a Docs, Slides, or Design template | ✅        | ✅       | ✅       | ✅         | ✅        | ✅              |
 | Start from a Data template                    |          | ✅       | ✅       | ✅         | ✅        | ✅              |
-| Start from a Claude Motion template (beta)    |          |         |         |           | ✅        | ✅              |
-| Start from a Sheets template (beta)           |          | ✅       | ✅       | ✅         | ✅        | ✅              |
-| Start from a Whiteboards template (beta)      |          | ✅       | ✅       | ✅         | ✅        | ✅              |
+| Start from a Claude Motion template           |          |         |         |           | ✅        | ✅              |
+| Start from a Sheets template                  | ✅        | ✅       | ✅       | ✅         | ✅        | ✅              |
+| Start from a Whiteboards template             | ✅        | ✅       | ✅       | ✅         | ✅        | ✅              |
 | Connect your apps to an artifact              |          | ✅       | ✅       | ✅         | ✅        | ✅              |
 | Store data in an artifact                     |          | ✅       | ✅       | ✅         | ✅        | ✅              |
 
@@ -45,11 +43,11 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 - **Claude Code:** Publish session output as an artifact, or make designs and docs. See **[Artifacts in Claude Code](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_dca5623bec)** below.
 
-- **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop.
+- **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop. On Pro, Max, and Ultra plans, you can also ask for a home screen widget (beta). Learn more about making widgets on **[iPhone and iPad](https://support.claude.com/en/articles/18999074)** or **[Android](https://support.claude.com/en/articles/18999073)**.
 
 ## Start from a template
 
-Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you have the new look, click the arrow next to **New chat** (or “Create,” if you see it), or click "New" in Library. Learn more about the **[new look in Claude](https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude).**
+Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you see your library instead, open it and pick one there, or click "New" in the top right of the page. If you have the new look, you can also click "Create" under **New chat**. Learn more about the **[new look in Claude](https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude).**
 
 - **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
 
@@ -59,11 +57,11 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 - **Data:** Dashboards, data stories, narrated short videos, and letters built from your data platforms or connected apps, like Salesforce. Claude writes the queries, and each chart shows its query and when it was last refreshed. Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**.
 
-- **Sheets (beta):** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](https://support.claude.com/en/articles/18324300)**.
+- **Sheets:** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](https://support.claude.com/en/articles/18324300)**.
 
-- **Whiteboards (beta):** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](https://support.claude.com/en/articles/18324319)**.
+- **Whiteboards:** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](https://support.claude.com/en/articles/18324319)**.
 
-- **Motion (beta):** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video. Available on Team and Enterprise plans. Learn more in **Get started with Claude Motion**.
+- **Motion:** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video or a GIF. Available on Team and Enterprise plans. Learn more in **[Get started with Claude Motion](https://support.claude.com/en/articles/17454997)**.
 
 Whichever template you start from, the artifact works the same way: edit it by talking to Claude or directly in the artifact, and it updates live as you work. When it's ready, share it or export it.
 
@@ -71,7 +69,7 @@ Designs and decks can use a design system, so new work picks up your colors, fon
 
 ## Find your artifacts
 
-Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
+Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. On Free, Pro, Max, and Ultra plans on the web and Claude Desktop, this page is called "Your library." If it has tabs, select "Artifacts." From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
 
 On Pro, Max, and Ultra plans, this includes interactive animations (beta) that Claude shows in your chats. Learn more about **[interactive animations](https://support.claude.com/en/articles/18938497)**.
 
@@ -95,7 +93,7 @@ An artifact opens in its own window beside your conversation. Artifacts made fro
 
 - In a doc or Markdown document, highlight the text you want changed, click "Edit with Claude," and type your request. Claude makes the edit where you marked it, so you don't have to describe which section you mean.
 
-- Edit an earlier message to create a different version of the chat, with its own artifacts, so you can explore another direction without losing previous work.
+- To try another direction and keep your work, send a new message and ask for a new artifact. Editing an earlier message can replace it and everything after it, and you may not be able to get the later messages back.
 
 **Note:** When Claude drafts content across multiple Markdown files, such as a skill or plugin, you can leave edit requests in several files before submitting. Each request is added to your next message, and the file list shows how many are waiting in each file. Send the message and Claude applies the whole batch in one pass.
 
@@ -127,7 +125,7 @@ Keep in mind:
 
 ## View and export
 
-- **Artifacts made from a template:** Click "Export." Docs export to Word, PDF, Markdown, HTML, plain text, and Google Docs. Decks export to PowerPoint and PDF, or go straight to Google Slides as editable files. Designs export as a .zip, PDF, PowerPoint, or standalone HTML, or go straight to another tool. Animations export as MP4 video.
+- **Artifacts made from a template:** Click "Export." Docs export to Word, PDF, Markdown, HTML, plain text, and Google Docs. Decks export to PowerPoint and PDF, or go straight to Google Slides as editable files. Designs export as a .zip, PDF, PowerPoint, or standalone HTML, or go straight to another tool. Animations export as MP4 video or GIF.
 
 - **Legacy artifacts:** Use the controls at the top of the artifact panel to view the code, copy the content, or download it.
 
@@ -224,9 +222,17 @@ The "Canvas" view, which shows every slide at once, doesn't give a screen reader
 | Next cell (while editing a table)                                          | Tab or Return                                   | Tab or Enter                                    |
 | Finish editing a table                                                     | Escape or Cmd+Return                            | Escape or Ctrl+Enter                            |
 | Move the selected object (free-standing objects only)                      | Arrow keys (Shift for smaller steps)            | Arrow keys (Shift for smaller steps)            |
-| Bring to front, send to back (free-standing objects only)                  | ], [                                            | ], [| | Duplicate the object, or the slide when focus is in the list of thumbnails | Cmd+D | Ctrl+D | | Delete | Delete or Backspace | Delete or Backspace | | Bold, italic, underline (on a text box) | Cmd+B, Cmd+I, Cmd+U | Ctrl+B, Ctrl+I, Ctrl+U | | Undo, redo | Cmd+Z, Cmd+Shift+Z | Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y | | Add a text box | T | T | | Add a rectangle, rounded rectangle, oval, or diamond | R, Shift+R, O, D | R, Shift+R, O, D | | Add a line or a connector | L, Shift+L | L, Shift+L | | Previous slide, next slide (nothing selected) | Left arrow or Page Up, Right arrow or Page Down | Left arrow or Page Up, Right arrow or Page Down | | Zoom in, zoom out, fit to the window | Cmd+Plus, Cmd+Minus, Cmd+0 | Ctrl+Plus, Ctrl+Minus, Ctrl+0 | If the arrow keys don't move an object, it's part of the slide's layout, which positions it for you. Ask Claude to move it. The single-letter shortcuts work when you're not typing and focus isn't on the formatting toolbar or in the properties panel. The new object appears on the slide, selected, and a new text box opens for typing. Cmd+Z (Ctrl+Z on Windows) removes it. For a new text box, press Escape first to finish typing. In the formatting toolbar: the Left arrow and Right arrow keys move between buttons, Home and End move to the first and last, Return or Space uses a button, and Tab or Escape goes back to the object. In the list of thumbnails (the Menu key is the key some Windows keyboards have between the right Alt and Ctrl keys; it opens the menu you'd get with a right-click): | **Action** | **Mac** | **Windows** | | ---------------------------------------------------------- | ----------------------- | ------------------------- | | Previous slide, next slide (the editor shows it as you go) | Left arrow, Right arrow | Left arrow, Right arrow | | First slide, last slide | Home, End | Home, End | | Move onto that slide in the editor | Return | Enter | | Open the slide's menu | Shift+F10 | Shift+F10 or the Menu key | | Delete the slide (a deck keeps at least one) | Delete or Backspace | Delete or Backspace | The slide's menu includes "Duplicate slide," "Add slide after," "Move left," "Move right," "Skip slide," and "Delete slide." "Move left" and "Move right" are how you reorder slides from the keyboard. While presenting: | **Action** | **Key** | | --------------------------------------------- | -------------------------------------------- | | Next slide | Right arrow, Down arrow, Page Down, or Space | | Previous slide | Left arrow, Up arrow, or Page Up | | First or last slide | Home or End | | Jump to that slide, if the deck has that many | 1 to 9 | | Full screen on or off | F | | End the presentation | Escape | **Note:** In Chrome versions 150 to 152, and in Claude Desktop, VoiceOver doesn't read text as you type or move through it in a text box on a slide. Use Chrome 153 or later. --- ## Artifacts that use Claude You can build artifacts that call Claude directly, turning them into small apps. People using your artifact can ask questions, generate content, get coaching, play games, and solve problems, with Claude adapting to what they enter. Describe what you want, Claude writes the code, and the app runs on Anthropic's infrastructure. People using it sign in with their Claude account and interact with their own instance. No API keys are required, and there's no cost to you. Whether your artifact helps 10 people or 10,000, sharing is free, and usage counts against each person's own plan limits rather than yours. On Team and Enterprise plans, people in your organization can use what you share without adding cost for you. New artifacts ask you for permission the first time they want to use Claude. --- ## Connect your apps to an artifact Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop. Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](https://support.claude.com/en/articles/11175166)** you've set up.
+| Bring to front, send to back (free-standing objects only)                  | ], [                                            | ], [| | Duplicate the object, or the slide when focus is in the list of thumbnails | Cmd+D | Ctrl+D | | Delete | Delete or Backspace | Delete or Backspace | | Bold, italic, underline (on a text box) | Cmd+B, Cmd+I, Cmd+U | Ctrl+B, Ctrl+I, Ctrl+U | | Undo, redo | Cmd+Z, Cmd+Shift+Z | Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y | | Add a text box | T | T | | Add a rectangle, rounded rectangle, oval, or diamond | R, Shift+R, O, D | R, Shift+R, O, D | | Add a line or a connector | L, Shift+L | L, Shift+L | | Previous slide, next slide (nothing selected) | Left arrow or Page Up, Right arrow or Page Down | Left arrow or Page Up, Right arrow or Page Down | | Zoom in, zoom out, fit to the window | Cmd+Plus, Cmd+Minus, Cmd+0 | Ctrl+Plus, Ctrl+Minus, Ctrl+0 | If the arrow keys don't move an object, it's part of the slide's layout, which positions it for you. Ask Claude to move it. The single-letter shortcuts work when you're not typing and focus isn't on the formatting toolbar or in the properties panel. The new object appears on the slide, selected, and a new text box opens for typing. Cmd+Z (Ctrl+Z on Windows) removes it. For a new text box, press Escape first to finish typing. In the formatting toolbar: the Left arrow and Right arrow keys move between buttons, Home and End move to the first and last, Return or Space uses a button, and Tab or Escape goes back to the object. In the list of thumbnails (the Menu key is the key some Windows keyboards have between the right Alt and Ctrl keys; it opens the menu you'd get with a right-click): | **Action** | **Mac** | **Windows** | | ---------------------------------------------------------- | ----------------------- | ------------------------- | | Previous slide, next slide (the editor shows it as you go) | Left arrow, Right arrow | Left arrow, Right arrow | | First slide, last slide | Home, End | Home, End | | Move onto that slide in the editor | Return | Enter | | Open the slide's menu | Shift+F10 | Shift+F10 or the Menu key | | Delete the slide (a deck keeps at least one) | Delete or Backspace | Delete or Backspace | The slide's menu includes "Duplicate slide," "Add slide after," "Move left," "Move right," "Skip slide," and "Delete slide." "Move left" and "Move right" are how you reorder slides from the keyboard. While presenting: | **Action** | **Key** | | --------------------------------------------- | -------------------------------------------- | | Next slide | Right arrow, Down arrow, Page Down, or Space | | Previous slide | Left arrow, Up arrow, or Page Up | | First or last slide | Home or End | | Jump to that slide, if the deck has that many | 1 to 9 | | Full screen on or off | F | | End the presentation | Escape | **Note:** In Chrome versions 150 to 152, and in Claude Desktop, VoiceOver doesn't read text as you type or move through it in a text box on a slide. Use Chrome 153 or later. --- ## Artifacts that use Claude You can build artifacts that call Claude directly, turning them into small apps. People using your artifact can ask questions, generate content, get coaching, play games, and solve problems, with Claude adapting to what they enter. Describe what you want, Claude writes the code, and the app runs on Anthropic's infrastructure. People using it sign in with their Claude account and interact with their own instance. No API keys are required, and there's no cost to you. Whether your artifact helps 10 people or 10,000, sharing is free, and usage counts against each person's own plan limits rather than yours. On Team and Enterprise plans, people in your organization can use what you share without adding cost for you. Some artifacts ask you for permission the first time they want to use Claude. On Team and Enterprise plans, an owner can turn off Claude in artifacts for your whole organization with the **AI-powered artifacts** setting in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
 
-The first time an artifact needs a connected app, Claude shows which apps and tools it will use and asks you to approve them. You can turn individual tools off, and your choice carries over to later uses of that artifact. If your organization requires approval for a tool, you're asked each time an artifact uses it, unless "Always allow" is offered and you choose it.
+---
+
+## Connect your apps to an artifact
+
+Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop. Home screen widgets (beta) can also use connected apps, in Claude for iOS and Claude for Android.
+
+Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](https://support.claude.com/en/articles/11175166)** you've set up.
+
+The first time an artifact needs a connected app, Claude shows which apps and tools it will use and asks you to approve them. You can turn individual tools off, and your choice carries over to later uses of that artifact. If your organization requires approval for a tool, you're asked each time an artifact uses it, unless "Always allow" is offered and you choose it. With live sharing, the sharer approves the queries up front instead of each time they run.
 
 **Important:** Everyone connects their own apps, even when using a shared or published artifact. The exception is live sharing, which shows results from the connection of the editor who shared it. On Team and Enterprise plans, an owner can turn this off for your whole organization. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
@@ -234,25 +240,25 @@ The first time an artifact needs a connected app, Claude shows which apps and to
 
 ## Store data in an artifact
 
-Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on the web and Claude Desktop.
+Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on the web and Claude Desktop. Home screen widgets (beta) save what you enter on your phone or tablet instead, and can send it to Claude, a connected app, or a site you allowed.
 
 Artifacts can store data between sessions, so you can build things like journals, trackers, and collaborative tools. Storage is either personal or shared:
 
-- **Personal storage:** Everyone keeps their own private data. In a journal artifact, your entries stay visible only to you.
+- **Personal storage:** Everyone's entries are kept separate. In a journal artifact, other people don't see yours, but the owner or an Editor could change the artifact to read what you've saved.
 
 - **Shared storage:** Everyone sees and works with the same data. In a game leaderboard, everyone sees the same scores.
 
-The first time you use an artifact with shared storage, Claude shows a confirmation explaining that your data will be visible to others using it.
+Legacy artifacts ask you before they change shared data.
 
 **Note:** In legacy artifacts, storage works only after you publish. While you're building and testing, storage operations won't succeed until you publish. New artifacts don't need to be published to store data.
 
 **Storage limits:** By default, an artifact can store up to 100 MB of data and 25,000 documents (saved records), whichever it reaches first.
 
-**Uploaded files:** An artifact can include a control for uploading files, such as images, PDFs, or spreadsheets saved as CSV. The artifact’s owner and people in your organization who can edit it can upload. Each file can be up to 20 MB (2 MB for SVG images), and an artifact can hold up to 5000 files and 1 GB in total.
+**Uploaded files:** An artifact can include a control for uploading files, such as images, PDFs, or spreadsheets saved as CSV. The artifact's owner and people in your organization who can edit it can upload. On Team and Enterprise plans, Contributors in your organization can also upload if the owner or an Editor asks Claude to allow it and publishes the change. This isn't available in organizations with HIPAA-ready configurations. Contributors can list and delete only their own uploads, while Editors in your organization can delete any file. Anyone in your organization who can open the artifact can open files that Contributors upload. People outside your organization can't. Each file can be up to 20 MB (2 MB for SVG images), and an artifact can hold up to 5000 files and 1 GB in total, shared by everyone who uploads.
 
 **Legacy artifacts:** Storage has a 20 MB limit per artifact and accepts text only, no images, files, or binary data. Unpublishing a legacy artifact permanently deletes all its stored data.
 
-**Warning:** Whoever builds an artifact decides which data uses personal storage and which uses shared. Before entering anything sensitive, check whether the artifact uses shared storage.
+**Warning:** Whoever builds an artifact decides which data uses personal storage and which uses shared. Before entering anything sensitive, check whether the artifact uses shared storage and who can edit it.
 
 ---
 

@@ -1866,7 +1866,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -3021,7 +3021,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4109,7 +4109,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `"frontier_llm"`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `"reasoning_extraction"`
 
@@ -4499,6 +4499,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `cmek_not_approved` (HTTP status 400)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `compaction_block_ambiguous` (HTTP status 400)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -4607,6 +4611,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `organization_media_urls_disabled` (HTTP status 403)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `user_profile_billing_not_authorized` (HTTP status 403)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -4638,6 +4646,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `ramp_limit_exceeded` (HTTP status 429)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `schema_compilation_rate_limit_exceeded` (HTTP status 429)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `cmek_key_unreachable` (HTTP status 503)
 
@@ -6567,7 +6579,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -7722,7 +7734,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -7908,6 +7920,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `tool_reference_unresolved` (HTTP status 400)
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+- `organization_media_urls_disabled` (HTTP status 403)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `request_body_too_large_after_decoding` (HTTP status 413)
 
@@ -10233,9 +10249,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
   - `toolset_name: "browser"`
 
-### Browser Javascript Exec Config
+### Browser JavaScript Exec Config
 
-- `BrowserJavascriptExecConfig object`
+- `BrowserJavaScriptExecConfig object`
 
   `javascript_exec`'s config overrides.
 
@@ -10247,9 +10263,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Browser Javascript Exec Input
+### Browser JavaScript Exec Input
 
-- `BrowserJavascriptExecInput object`
+- `BrowserJavaScriptExecInput object`
 
   Execute JavaScript in the page context and return the value of the last
   expression. The code runs with access to the DOM, `window`, and page variables.
@@ -10263,9 +10279,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Browser Javascript Exec Tool Use Block
+### Browser JavaScript Exec Tool Use Block
 
-- `BrowserJavascriptExecToolUseBlock object`
+- `BrowserJavaScriptExecToolUseBlock object`
 
   - `type: "tool_use"`
 
@@ -10303,7 +10319,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         pattern: ^srvtoolu_[a-zA-Z0-9_]+$
 
-  - `input: BrowserJavascriptExecInput`
+  - `input: BrowserJavaScriptExecInput`
 
     Execute JavaScript in the page context and return the value of the last
     expression. The code runs with access to the DOM, `window`, and page variables.
@@ -13723,7 +13739,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     - `toolset_name: "browser"`
 
-  - `BrowserJavascriptExecToolUseBlock object`
+  - `BrowserJavaScriptExecToolUseBlock object`
 
     - `type: "tool_use"`
 
@@ -13737,7 +13753,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Which party invoked the tool call: the model directly, or a server tool on its behalf.
 
-    - `input: BrowserJavascriptExecInput`
+    - `input: BrowserJavaScriptExecInput`
 
       Execute JavaScript in the page context and return the value of the last
       expression. The code runs with access to the DOM, `window`, and page variables.
@@ -13899,7 +13915,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-    - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+    - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
       `javascript_exec`'s config overrides.
 
@@ -14282,7 +14298,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-  - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+  - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
     `javascript_exec`'s config overrides.
 
@@ -22614,7 +22630,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       - `"frontier_llm"`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `"reasoning_extraction"`
 
@@ -24136,7 +24152,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -25293,7 +25309,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -27828,7 +27844,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         - `"frontier_llm"`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `"reasoning_extraction"`
 
@@ -28926,7 +28942,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         - `"frontier_llm"`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `"reasoning_extraction"`
 
@@ -30092,7 +30108,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           - `"frontier_llm"`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `"reasoning_extraction"`
 
@@ -30496,7 +30512,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     - `"frontier_llm"`
 
-      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
     - `"reasoning_extraction"`
 
@@ -30515,6 +30531,12 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
     Human-readable explanation of the refusal.
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `SchemaCompilationRateLimitExceededErrorDetails object`
+
+  - `error_code: "schema_compilation_rate_limit_exceeded"`
 
 ### Search Result Block Param
 
@@ -32958,9 +32980,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Tool Search Tool Bm25 20251119
+### Tool Search Tool BM25 20251119
 
-- `ToolSearchToolBm25_20251119 object`
+- `ToolSearchToolBM25_20251119 object`
 
   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -33823,7 +33845,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -34980,7 +35002,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -36281,7 +36303,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       - `toolset_name: "browser"`
 
-    - `BrowserJavascriptExecToolUseBlock object`
+    - `BrowserJavaScriptExecToolUseBlock object`
 
       - `type: "tool_use"`
 
@@ -36295,7 +36317,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         Which party invoked the tool call: the model directly, or a server tool on its behalf.
 
-      - `input: BrowserJavascriptExecInput`
+      - `input: BrowserJavaScriptExecInput`
 
         Execute JavaScript in the page context and return the value of the last
         expression. The code runs with access to the DOM, `window`, and page variables.
@@ -40653,6 +40675,18 @@ HTTP status 404
 
     - `error_code: "thread_not_found"`
 
+### schema_compilation_rate_limit_exceeded
+
+HTTP status 429
+
+- `error_code: "schema_compilation_rate_limit_exceeded"`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `details: SchemaCompilationRateLimitExceededErrorDetails`
+
+    - `error_code: "schema_compilation_rate_limit_exceeded"`
+
 ### compaction_unavailable
 
 HTTP status 529
@@ -42548,7 +42582,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-          - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+          - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
             `javascript_exec`'s config overrides.
 
@@ -43703,7 +43737,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-      - `ToolSearchToolBm25_20251119 object`
+      - `ToolSearchToolBM25_20251119 object`
 
         - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -44553,6 +44587,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/cancel \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
@@ -44622,7 +44657,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     default: message_batch_deleted
 
+  - `message_batch_id: string`
+
+    ID of the Message Batch.
+
   - `id: string`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -44654,6 +44695,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID \
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -45693,7 +45735,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 

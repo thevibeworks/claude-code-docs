@@ -1,8 +1,8 @@
 # Use Salesforce in Claude
 
-Salesforce in Claude is a plugin that brings your Salesforce accounts, opportunities, and pipeline into Claude. It bundles sales skills built by Salesforce along with the Salesforce and Slack connectors, so you can research an account, prep for a call, review your pipeline, and update Salesforce without leaving Claude.
+Salesforce in Claude is a plugin that brings your Salesforce data into Claude. It bundles skills built by Salesforce with the Salesforce connector, so you can prep for a call, review your pipeline, plan a campaign, or build a quote without leaving Claude.
 
-Salesforce in Claude is available in beta on all paid plans for organizations Salesforce approves through its beta sign-up. It currently works in chat and Claude Cowork (web and desktop).
+Salesforce in Claude is available on Team and Enterprise plans. It works in chat and Claude Cowork (web and desktop).
 
 ## Get started with Salesforce in Claude
 
@@ -10,40 +10,46 @@ After your admin connects Salesforce for the organization, you just need to link
 
 To link your Salesforce account in Claude:
 
-1. Navigate to **[Customize > Plugins](https://preview.claude.ai/new#customize/plugins)**.
+1. Click **Plugins** in the sidebar. If your sidebar says **Customize**, go to **Customize > Plugins > Discover**.
 
-2. Find and open **Salesforce in Claude.**
+2. Search for "Salesforce" and open the plugin named **Salesforce**.
 
-3. Click "Add," then click the toggle to enable the plugin if your admin hasn’t already done so for you.
+3. Click "Add," unless your admin already added it for you.
 
-4. Click "Add to Claude." You’ll see a modal with a link to the AgentExchange public listing.
+4. Click "Finish setup" if prompted, then sign in with your own Salesforce account.
 
-Once connected, you'll sign in with your own Salesforce account. The first time you open the plugin, a setup skill runs automatically. It learns your role and book of business and personalizes the plugin's skills to you. You don't need to configure anything yourself.
+If you can't connect, ask your Claude admin to finish setup and your Salesforce admin to give you access.
 
-Ask Claude a question or give it a task. For example, "Prep me for my renewal call with [account]" or "Show me my accounts that haven't been touched in 30 days."
+Users can type "/" and choose "Configure" to get recommended starting points.
+
+Then ask Claude a question or give it a task. For example, "Review my Salesforce pipeline" or "Use Salesforce to prep me for my call with [account]."
+
+If you used the beta, remove the **Sales Cloud** plugin and disconnect the beta connector once the new one works. If the plugin is required, your admin removes it.
 
 ## What you can do
 
-Salesforce in Claude includes 37 skills for the work account executives do daily, including account research, call prep, pipeline review, and CRM updates.
+The skills you can use depend on your Salesforce licenses and permissions.
 
-Some example workflows you can run are:
+- **Sales:** Get a daily briefing, prep for calls, draft follow-ups, and review your pipeline and renewals.
 
-- **Renewal prep:** Get a brief on an upcoming renewal, pulled from Salesforce, your calendar, and email.
+- **Revenue:** Manage quotes, orders, approvals, and assets.
 
-- **Quarterly business review (QBR) decks:** Turn account data into a draft QBR deck.
+- **Marketing:** Plan campaigns, build segments and flows, and draft content.
 
-- **Pipeline coverage:** Review your pipeline against coverage targets and see which deals need attention.
+- **B2B Commerce:** Review store performance, manage buyer quotes and carts, and place orders you confirm for buyers with a purchase order number.
 
-- **Meeting follow-up:** Turn a call transcript or notes into a follow-up email and proposed Salesforce updates.
+Connect email, calendar, or document services separately for more context.
 
 ## Review and approve changes to Salesforce
 
-Salesforce in Claude only sees what your existing Salesforce permissions already allow. By default, Claude asks you to approve each proposed change before it's written.
+Salesforce in Claude only sees what your existing Salesforce permissions already allow.
 
 To review and approve changes to Salesforce:
 
-1. When Claude proposes a change, it shows you the change before making it.
+1. When Claude asks to use a Salesforce tool, review the request.
 
-2. Review the proposed change.
+2. Select "Allow once," "Always allow," or "Deny."
 
-3. Select "Allow once," "Always allow," or "Deny."
+If you choose "Always allow" for a tool, Claude uses that tool to make changes without asking again, for any skill or request. Choose it only for tools you're comfortable letting Claude use without review.
+
+Review a cadence before you activate it. After it's active, its auto-send email steps email everyone enrolled without asking you again.

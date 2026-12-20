@@ -47,7 +47,7 @@ When the plugin is ready, you can [submit it](https://claude.com/docs/directory/
 
 > [!NOTE]
 >
-> * If you want to connect a tool or install a plugin for yourself, see the [Customize Claude](https://claude.com/docs/extend/overview.md) tab
+> * If you want to connect a tool or install a plugin for yourself, see the [Customize](https://claude.com/docs/extend/overview.md) tab
 > * If you're not sure whether your plugin needs an MCP server at all, see [Decide what to include in your plugin](https://claude.com/docs/connectors/building/what-to-build.md)
 > * If you're distributing only inside your organization, see [Roll out a plugin to your whole organization](https://claude.com/docs/plugins/org-rollout.md)
 > * If you're building only for Claude Code's terminal and IDE users, see the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins/create), which cover what that surface alone supports

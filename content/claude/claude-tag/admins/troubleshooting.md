@@ -44,7 +44,7 @@ What you expected to see while running [setup](https://claude.com/docs/claude-ta
 | A reply from Claude while you're still in setup | A notice that starts "Claude isn't on in this channel yet." | Claude Tag isn't turned on until you finish [Launch Claude Tag](https://claude.com/docs/claude-tag/admins/setup-overview#launch-claude-tag). Finish setup, then mention `@Claude` again. A channel that's turned off after launch gets a different notice; see [Claude is disabled in this channel](#claude-is-disabled-in-this-channel). |
 | A connected tool to work in your test | “I can't reach…” | Claude isn't told about a connector added after the thread started. Ask it to use the service by name, or start a fresh thread. |
 | Claude to respond in Slack | "Claude Tag has been turned off for your Claude organization…" | The **Enable Claude Tag in Slack** switch is off. An Owner turns it on at [`claude.ai/admin-settings/claude-tag`](https://claude.ai/admin-settings/claude-tag). See [the troubleshooting entry](#claude-tag-is-turned-off-for-your-organization). |
-| Claude to respond in Slack | "Claude Tag is unavailable because Routines aren't enabled for your organization…" | Routines isn't enabled for your Claude organization, which Claude Tag requires. An admin turns on [**Organization settings > Capabilities > Remote sessions > Routines**](https://claude.ai/admin-settings/capabilities). Anyone can then mention `@Claude` again. See [the troubleshooting entry](#claude-tag-is-unavailable-because-routines-are-not-enabled). |
+| Claude to respond in Slack | "Claude Tag is unavailable because Routines aren't enabled for your organization…" | If the **Scheduled tasks** switch is off at [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities#claude-code-routines), an admin turns it on, and anyone can then mention `@Claude` again. Otherwise, contact your account team. See [the troubleshooting entry](#claude-tag-is-unavailable-because-routines-are-not-enabled). |
 | Claude to respond in Slack | "Claude in Slack is not available for your organization" or "Claude isn't available for organizations with restricted compliance settings." | The paired Claude organization has a restricted compliance configuration, such as Zero Data Retention (ZDR), that Claude Tag can't run under. No setting lifts the restriction; contact your account team. See [the troubleshooting entry](#restricted-compliance-settings-block-claude-tag). |
 | The **Slack** page or a workspace or channel page to load | "Couldn't load Slack scopes. Reload the page to try again." | Reload the page. See [Couldn't load Slack scopes](#couldn%E2%80%99t-load-slack-scopes). |
 | A reply in your test channel | "Couldn't check this channel just now" | Mention `@Claude` again. See [Couldn't check this channel just now](#couldn%E2%80%99t-check-this-channel-just-now). |
@@ -150,7 +150,7 @@ Claude joined the channel through one of these paths:
 
 * A member selected **Add to channel** on a channel Claude suggested in a direct message. Claude's welcome message, the introduction it posts when a member first opens a direct message with it, suggests a few public channels, each with an **Add to channel** button.
 * A member selected **Approve and post** on a message Claude drafted in a direct message for a public channel it wasn't a member of. When the member approves, Claude posts the message in the channel the member named and joins it. [What Claude can do in other channels](https://claude.com/docs/claude-tag/concepts/how-it-works.md#what-claude-can-do-in-other-channels) covers the flow.
-* The channel's name matches an [auto-join channel pattern](https://claude.com/docs/claude-tag/admins/restrict-access.md#block-or-auto-join-channels-by-name) an admin set, and Claude joined the public channel when it was created or renamed.
+* The channel's name matches an [auto-join channel pattern](https://claude.com/docs/claude-tag/admins/restrict-access.md#block-or-auto-join-channels-by-name) an admin set, and Claude joined the public channel.
 
 Claude performs that join with its own `channels:join` permission, so Slack's audit log records the join as the Claude app and shows no inviter; the member's selection is not visible in Slack's log. Outside these paths, Claude doesn't join a channel unprompted. [What the Claude Slack app can access](https://claude.com/docs/claude-tag/admins/for-slack-admins.md) covers how members add it.
 
@@ -598,11 +598,11 @@ When Claude can't check the setting in the moment, the reply reads "Couldn't ver
 
 **What it means**
 
-Your organization doesn't have Routines enabled, which Claude Tag requires. Anyone who mentions Claude in a channel or DMs it gets this reply, and Claude does no work. The "Couldn't verify" reply means the check couldn't complete rather than that Routines is off.
+Either the **Scheduled tasks** switch is off for your organization, or a restriction on your organization blocks Claude Tag. The reply calls scheduled tasks Routines. Anyone who mentions Claude in a channel or DMs it gets this reply, and Claude does no work. The "Couldn't verify" reply means the check couldn't complete rather than that scheduled tasks are off.
 
 **How to resolve**
 
-An admin goes to [**Organization settings > Capabilities > Remote sessions**](https://claude.ai/admin-settings/capabilities) and turns on the **Routines** toggle. Once Routines is enabled for your organization, mention Claude again; a normal reply means the setting took effect. For the "Couldn't verify" reply, wait a moment and mention Claude again.
+An admin goes to [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities#claude-code-routines) and, if the **Scheduled tasks** switch is off, turns it on. Then mention Claude again; a normal reply means the setting took effect. If the switch is already on, can't be changed, or doesn't clear the reply, contact your account team. For the "Couldn't verify" reply, wait a moment and mention Claude again.
 
 ### Restricted compliance settings block Claude Tag
 
@@ -672,12 +672,27 @@ Claude in a channel says a host isn't allowed, a network request was blocked, or
 
 **What it means**
 
-A channel session's outbound network access is deny-by-default. A host is reachable when a connector or an [allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-a-host-without-a-credential) that applies to the channel allows it, or when the network access setting of the environment the scope's sessions run on allows it; anything else is blocked. Web search is separate and works regardless, so Claude can answer from search while being unable to fetch the same page; enabling web search in claude.ai admin settings doesn't open network access for channels. See [Web search vs. network requests](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests).
+A channel session's outbound network access is deny-by-default. For requests that go through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy), a host is reachable when one of these allows it:
+
+* A connector or an [allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-a-host-without-a-credential) that applies to the channel
+* The network access setting of the environment the scope's sessions run on
+
+Agent Proxy blocks anything else. For commands Claude runs in the sandbox, a [blocked domain](https://claude.com/docs/claude-tag/admins/add-connections.md#block-a-domain) can refuse a request to a host that's otherwise allowed.
+
+Web search is separate and works regardless, so Claude can answer from search while being unable to fetch the same page. Enabling web search in claude.ai admin settings doesn't open network access for channels. See [Web search vs. network requests](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests).
+
+In an Anthropic-hosted environment, the message "blocked by the network egress proxy" comes from Claude's built-in [fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests), and a domain entry or a connector doesn't clear it.
+
+> [!NOTE]
+>
+> For sessions behind a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic), see [Troubleshoot the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting#troubleshoot-the-self-hosted-agent-proxy).
 
 **How to resolve**
 
-* For specific hosts, [add each one as a domain](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain) that applies to the channel, for example with **Add > Domain** on the page of a bundle that applies there. A credential-bearing service belongs in a connector instead.
+* For a page that Claude's fetch tool can't reach in an Anthropic-hosted environment, give the channel an [environment that allows the host](https://claude.com/docs/claude-tag/admins/add-connections.md#broad-web-access-through-the-environment).
+* For specific hosts that a command such as `curl` calls through Agent Proxy, [add each one as a domain](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain) that applies to the channel. For example, use **Add > Domain** on the page of a bundle that applies there. A credential-bearing service belongs in a connector instead.
 * For broad access, pin an organization-scoped environment whose network access level is Full access in the **Environment** setting on the **Advanced** tab of the channel's, workspace's, or **Slack** page; see [the environment entry below](#channel-sessions-use-the-wrong-environment-or-can%E2%80%99t-find-one).
+* For a command's request to a host that's already allowed, check the bundles that apply to the channel for a [blocked domain](https://claude.com/docs/claude-tag/admins/add-connections.md#block-a-domain). On the bundle's page, find the entry with the **Blocked** badge under **What's in it** and select **Edit** or **Remove** from its menu.
 
 Test in a new thread. If the fix worked, the fetch that failed succeeds there.
 

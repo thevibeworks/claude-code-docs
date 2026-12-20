@@ -7,7 +7,7 @@ description: Install and configure the Anthropic PHP SDK with value objects and 
 The Anthropic PHP library provides convenient access to the Claude API from any PHP 8.1.0+ application.
 
 <Info>
-  For API feature documentation with code examples, see the [API reference](https://platform.claude.com/docs/en/api/overview). This page covers PHP-specific SDK features and configuration.
+  This page covers what’s specific to the PHP SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [PHP API Reference](https://platform.claude.com/docs/en/api/php).
 </Info>
 
 ## Installation
@@ -68,6 +68,10 @@ foreach ($stream as $event) {
 Streaming requires an HTTP client that returns the response body incrementally. When Guzzle is the discovered PSR-18 client, the SDK configures it for streaming automatically. With a buffering client, the `foreach` loop yields every event at once when the response completes instead of incrementally; if you observe that symptom, install Guzzle or supply a streaming-capable PSR-18 client through the `streamingTransporter` request option:
 
 ```php
+use Anthropic\RequestOptions;
+use GuzzleHttp\Client as GuzzleClient;
+
+$myStreamingClient = new GuzzleClient(['stream' => true]);
 $client = new Client(
     requestOptions: RequestOptions::with(streamingTransporter: $myStreamingClient),
 );
@@ -90,7 +94,7 @@ Use the `maxRetries` request option to configure or disable retries:
 ```php
 use Anthropic\Messages\Model;
 use Anthropic\RequestOptions;
-// ...
+
 // Configure the default for all requests:
 $client = new Client(requestOptions: RequestOptions::with(maxRetries: 0));
 
@@ -110,7 +114,7 @@ By default, non-streaming requests time out after 10 minutes. Use the `timeout` 
 ```php
 use Anthropic\Messages\Model;
 use Anthropic\RequestOptions;
-// ...
+
 // Configure the default for all requests:
 $client = new Client(requestOptions: RequestOptions::with(timeout: 20));
 
@@ -158,10 +162,6 @@ When your application registers an OpenTelemetry tracer provider, the SDK emits 
 
 You can send undocumented parameters to any endpoint, and read undocumented response properties, as follows:
 
-<Note>
-  The `extra*` parameters of the same name override the documented parameters.
-</Note>
-
 ```php
 <?php
 // ...
@@ -178,6 +178,15 @@ $message = $client->messages->create(
     ),
 );
 ```
+
+Write keys as the API spells them, such as `max_tokens`. If a body key or header matches a documented parameter, the result depends on the option:
+
+* **`extraBodyParams`:** The extra value replaces the whole parameter, including any nested values.
+* **`extraHeaders`:** The extra value replaces the header, even one that the SDK sets by default.
+
+Some headers are exceptions. For example, if the client gets its token from a CLI sign-in or Workload Identity Federation, the SDK sets `Authorization` itself. To send betas, use a beta method’s `betas` parameter instead of an `anthropic-beta` header (see [Beta headers](https://platform.claude.com/docs/en/api/beta-headers)).
+
+Set each query parameter in one place: as a documented parameter or in `extraQueryParams`.
 
 ### Undocumented request parameters
 
@@ -269,5 +278,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-php)
 * [Packagist](https://packagist.org/packages/anthropic-ai/sdk)
-* [API reference](https://platform.claude.com/docs/en/api/overview)
+* [PHP API Reference](https://platform.claude.com/docs/en/api/php)
 * [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)

@@ -84,13 +84,16 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
     ENCRYPTION_KEY=$(openssl rand -base64 32)
     kubectl create namespace cma-server
     kubectl label namespace cma-server pod-security.kubernetes.io/enforce=restricted pod-security.kubernetes.io/enforce-version=latest
-    kubectl -n cma-server create secret generic cma-server-db \
-      --from-literal=PGPASSWORD="$PG_PASSWORD"
-    kubectl -n cma-server create secret generic cma-server-keys \
-      --from-literal=CMA_SERVER__API_KEY="$(openssl rand -hex 32)" \
-      --from-literal=CMA_STORE__CREDENTIALS_ENCRYPTION_KEY="$ENCRYPTION_KEY"
-    kubectl -n cma-server create secret generic cma-server-upstream \
-      --from-literal=ANTHROPIC_API_KEY="$UPSTREAM_KEY"
+    kubectl -n cma-server create secret generic cma-server-db --from-env-file=/dev/stdin <<EOF
+    PGPASSWORD=$PG_PASSWORD
+    EOF
+    kubectl -n cma-server create secret generic cma-server-keys --from-env-file=/dev/stdin <<EOF
+    CMA_SERVER__API_KEY=$(openssl rand -hex 32)
+    CMA_STORE__CREDENTIALS_ENCRYPTION_KEY=$ENCRYPTION_KEY
+    EOF
+    kubectl -n cma-server create secret generic cma-server-upstream --from-env-file=/dev/stdin <<EOF
+    ANTHROPIC_API_KEY=$UPSTREAM_KEY
+    EOF
     ```
 
     Print the encryption key with `echo "$ENCRYPTION_KEY"`, and keep a copy outside the cluster. The server uses this key to encrypt the credentials that it stores, and a restored database needs it. Then delete `secrets.env`. The `cma-server-db` Secret keeps the database password.
@@ -119,13 +122,22 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
     image:
       registry: us-docker.pkg.dev/my-project/cma   # REGISTRY in the build commands
     database:
-      url: host=10.20.0.5 port=5432 user=cma_server dbname=cma_server sslmode=require   # your database's address
+      # If the database doesn't store passwords as SCRAM, leave out require_auth.
+      url: host=10.20.0.5 port=5432 user=cma_server dbname=cma_server sslmode=require require_auth=scram-sha-256   # your database's address
     environments:
       - name: default
         namespace: cma
     ```
 
-    Then install the chart:
+    Add this line at the top level of the file. Replace `1.2.3` with the version that you set as `TAG` in the first step:
+
+    ```yaml
+    release: 1.2.3
+    ```
+
+    Without `release`, the install works, but the chart refuses any later `helm upgrade`, even one that only changes a setting.
+
+    Then, install the chart:
 
     ```bash
     helm install cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
@@ -162,6 +174,8 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
         port: 8400
     ```
 
+    Copy the `release` line from `cma-server-values.yaml` into this file, because this chart also refuses `helm upgrade` without it.
+
     `egress.cmaServer` opens the path to your servers. To compare `publicInternet` with the two other modes, see [What sandboxes can reach](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach).
 
     If your cluster uses one of these DNS setups, add a line to the file:
@@ -169,7 +183,7 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
     * **Cloud DNS for GKE, which Autopilot clusters use:** `gke: {dns: cloudDns}`
     * **NodeLocal DNSCache:** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. To print the address, run `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`.
 
-    Then install the chart:
+    Then, install the chart:
 
     ```bash
     helm install cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
@@ -179,7 +193,7 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
 
 ## Run a session
 
-These steps use a new install’s names. If your server values file has `earlierNames: true`, find the names to use instead in [Kubernetes: the names of your objects](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#object-names).
+These steps use a new install’s names. If your server values file has `earlierNames: true`, find the names to use instead in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
 <Steps>
   <Step title="Forward the server’s port">
@@ -214,8 +228,8 @@ These steps use a new install’s names. If your server values file has `earlier
 
 The server speaks plain HTTP on port 8400, and requests from your applications carry the server API key. Before clients outside the cluster connect, put a load balancer or ingress that terminates TLS in front of the `cma-server` Service. It must:
 
-* Pass request paths through unchanged.
-* Accept request bodies up to 32 MiB.
+* Pass request paths and headers through unchanged.
+* Accept request bodies up to 32 MiB. If you use the Files API, set [higher limits for uploads](https://platform.claude.com/docs/en/managed-agents/self-hosted/files#considerations).
 * Pass responses through unbuffered.
 * Set a default read timeout of 2 minutes. For Git requests, set a read timeout of 10 minutes for paths matching `^/cma-[a-z]+/git/`.
 * Send traffic only to servers that are ready. The `cma-server` Service already does this. A load balancer that reaches the pods directly must probe `/cma-server/readyz` on each pod and skip one that returns `503`.
@@ -236,6 +250,35 @@ This table compares it with the two other modes:
 | `publicInternet` | Your servers, the dispatcher, a DNS server, and the public internet |
 | `gateway` | Your servers, the dispatcher, and, through the egress gateway, the hosts that you list. See [Turn on the gateway on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#turn-on-the-gateway-on-kubernetes). |
 
+### Check that pings are blocked
+
+Some network plugins, such as kube-router in k3s, let pings bypass network policies. Code in a sandbox can then send data to any address in a ping, whichever `egress.mode` you set.
+
+To test your cluster and block pings, follow these steps:
+
+1. List the sandbox pods and their addresses with `kubectl -n cma get pods -l anthropic.com/role=sandbox -o wide`.
+
+2. Pick two running pods in which no session has run a command. If you don’t have two, start two sessions of an agent that has no tools and send each a message.
+
+3. Ping the second pod from the first:
+
+   ```bash
+   kubectl -n cma exec <first-pod-name> -c worker -- ping -c 2 -W 2 <second-pod-address>
+   ```
+
+   If the command reports `100% packet loss`, pings are blocked, and you’re done. Any other error proves nothing, so fix it and repeat the test.
+
+4. If the ping gets an answer, run these commands on each sandbox node and have the node run them at every boot.
+
+   Replace `veth` with the prefix of the pods’ interfaces, which `ip link` shows. If they have a `master`, such as `cni0` on k3s, write that name in place of `veth+`:
+
+   ```bash
+   iptables -w -t mangle -I PREROUTING 1 -i veth+ -p icmp --icmp-type echo-request -j DROP
+   ip6tables -w -t mangle -I PREROUTING 1 -i veth+ -p ipv6-icmp --icmpv6-type echo-request -j DROP
+   ```
+
+5. Repeat the ping and check that it reports `100% packet loss`.
+
 ## Set up the add-on on GKE
 
 Release 0.16.0 needs a cluster on GKE 1.35 and the Agent Sandbox add-on’s `v1alpha1` API. GKE can’t move a cluster back to an earlier minor version. If yours is on 1.36 or later, create a new cluster. A new cluster doesn’t have the `/workspace` volumes of your existing sessions, so copy out any files you need before you delete the old cluster.
@@ -254,20 +297,26 @@ Set `platform` in `cma-values.yaml` to `eks` for Amazon EKS, to `aks` for Azure 
 * **AKS:** A node pool with Pod Sandboxing, with the same label and taint as on Amazon EKS. Put the name of the cluster’s network policy engine (`cilium`, `calico`, or `azure`) in `aks.networkPolicy`. Keep `egress.mode: publicInternet`, the only mode that the chart accepts on AKS. Test the chart on your cluster before agents do real work on it.
 * **Any other cluster:** A RuntimeClass for gVisor or another sandboxed runtime. Put its name in `runtimeClass.name`.
 
+If the nodes of one of these clusters can’t run gVisor or Kata, you can [run sandboxes under `runc`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc). Sandboxes then share their node’s kernel, which isolates them less.
+
 The folder `kubernetes/chart/examples/` in the archive has a complete values file for each kind of cluster.
 
 ## Free a session’s volume
 
-By the chart’s defaults, each session has a 10 GiB volume for `/workspace`. The volume stays after the session’s pod goes away, so the session’s next message finds its files.
+By the chart’s defaults, each session has a 10 GiB volume for `/workspace`. The volume stays after the session’s pod goes away, so the session’s next message finds its files. If an error ends a session, the dispatcher usually deletes that session’s volume within about 5 minutes.
+
+With `dispatcher.retentionDays` set, the dispatcher can delete a volume once its session’s sandbox has been stopped for that many days. The session’s next sandbox then starts without the session’s files in `/workspace`, apart from new clones of its repositories. The dispatcher can keep a volume longer, so archive a session whose files must go.
 
 | To free | Do this |
 | ----- | ----- |
 | One session’s volume | Archive the session after its turn ends. The dispatcher usually deletes the volume within about 5 minutes. |
-| The volumes of sessions that nobody archives | Set `dispatcher.retentionDays` in `cma-values.yaml`. The dispatcher then deletes a volume once its session has been idle for that many days, and the session’s next message starts with an empty `/workspace`. The chart’s default, `0`, keeps every volume. |
+| The volumes of sessions that nobody archives | Set `dispatcher.retentionDays` in `cma-values.yaml`. Days that a sandbox was stopped before you set the value also count, so deletion can start within about 5 minutes after you apply it. The chart’s default, `0`, turns this off. |
+
+Deleting a session also frees its volume, usually within 20 minutes. The dispatcher frees no volumes while it can’t reach your server or while the server refuses its environment key.
+
+Some earlier releases keep the [volumes of deleted sessions](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#deleted-sessions-volumes). Upgrading from one of them permanently deletes those volumes, so first copy out any files that you need.
 
 The commands in this section are for GKE. On another cluster, use `sandboxclaims` in place of `sandboxes`.
-
-Deleting a session might not free its volume, so archive the session first. Delete it only after `kubectl -n cma get sandboxes -l anthropic.com/session-id=<session-id>` lists nothing. An upgrade can delete the volumes of deleted sessions, as [Kubernetes: the volumes of deleted sessions](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deleted-sessions-volumes) says.
 
 If you deleted a session without archiving it and its volume stays, free the volume yourself:
 
@@ -345,6 +394,8 @@ Run the commands in the second terminal from [Run a session](https://platform.cl
 </Steps>
 
 ## Uninstall the stack
+
+If a tool such as Argo CD manages your deployment, turn off its automated sync permanently.
 
 Delete the sandboxes first. `helm uninstall` deletes the network policies that confine sandboxes, but the sandboxes that the dispatcher made for sessions keep running.
 

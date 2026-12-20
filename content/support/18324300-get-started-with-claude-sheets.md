@@ -2,7 +2,7 @@
 
 Claude Sheets is a spreadsheet built into Claude. Ask for a tracker, budget, or model, and Claude builds a working sheet that you, your team, and Claude can edit together. This guide covers creating a sheet, working in it with Claude, importing and exporting data, and sharing it.
 
-Claude Sheets is available in beta on Pro, Max, Ultra, Team, and Enterprise plans. It’s on by default on Team plans. On Enterprise plans, it’s off by default until it’s turned on in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
+Claude Sheets is available on all plans, including Free. This is rolling out now, so you may not see it yet. It's on by default on Team plans. For most Enterprise organizations, it turns on by default on January 6, 2027, unless an owner has already saved a setting. From December 18, an owner can select "Keep disabled" in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)** to keep it off. It stays off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with a HIPAA-ready configuration.
 
 ## How Claude Sheets works
 
@@ -32,7 +32,7 @@ Ask Claude for a sheet in any chat. For example:
 
 ### From the Artifacts tab
 
-1. Go to the **Artifacts** tab. If you have the new look, open "Library" and click "New" instead.
+1. Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
 2. Select the “Sheets” tile.
 
@@ -48,7 +48,7 @@ Say what the sheet is for and what you want to track. If you already have the nu
 
 - **Ask about a range:** Select cells and ask Claude about them, like “Why is this total higher than last month?”
 
-- **Edit directly:** Type in cells, write formulas, and format your data yourself. Claude Sheets includes over 250 functions.
+- **Edit directly:** Type in cells, write formulas, and format your data yourself. Claude Sheets includes more than 350 functions.
 
 - **Comment:** Add comments on cells for your team.
 
@@ -58,9 +58,9 @@ You can do everyday spreadsheet work without asking Claude:
 
 - **Sort:** Right-click a cell and open the sort menu. To sort by several columns, select “Custom sort.” You can sort for yourself or for all users of the sheet.
 
-- **Filter:** Right-click a cell in a table and select “Filter.” You can filter for yourself or for all users of the sheet.
+- **Filter:** Right-click a cell in a table and select "Filter." A filter applies only to you. If you can edit the sheet, you can save the filter as a view that anyone who can open the sheet can pick.
 
-- **Find and replace:** Press Ctrl+H (Cmd+Shift+H on Mac) to find and replace text in the current tab or in the selected cells. Formula results, dropdowns, and checkboxes can’t be changed this way.
+- **Find and replace:** Press Ctrl+H (Cmd+Shift+H on Mac) to find and replace text in the current tab, in all tabs, or in the selected cells. Formula results, dropdowns, and checkboxes can’t be changed this way.
 
 - **Charts:** Select cells with numbers, then select “Insert chart” in the toolbar, or right-click and select “Make chart.” Pick a chart type to add it to your sheet.
 
@@ -68,11 +68,11 @@ You can do everyday spreadsheet work without asking Claude:
 
 - **People:** On Team and Enterprise plans, type @ in a cell, then select a person from your organization. A cell can hold several people: click the cell to add more.
 
-- **Dropdowns, checkboxes, and dates:** Right-click a cell, select “Insert,” then select “Dropdown,” “Checkbox,” or “Date.” Double-click a date to change it in a date picker, unless a formula calculates it.
+- **Dropdowns, checkboxes, and dates:** Right-click a cell, select "Cell type," then select "Dropdown," "Checkbox," or "Date and time." Double-click a date to change it in a date picker, unless a formula calculates it.
 
 - **Rows and columns:** Right-click a row number or column letter to freeze, group, move, or resize it. To merge cells, select them, right-click, and select “Merge cells.”
 
-- **Number formats:** Select “Number format” in the toolbar to show numbers as currency, percentages, dates, and more.
+- **Number formats:** Select "Cell type" in the toolbar to show numbers as currency, percentages, dates, and more.
 
 - **Tables:** When Claude Sheets recognizes a block of cells with a header row as a table, it gives the block a table look and keeps the header in view as you scroll.
 
@@ -98,7 +98,7 @@ If you can edit a sheet, you don’t need the chat for every change:
 
 - **Send a comment to Claude:** When you write a comment, make sure “Send to Claude” is checked.
 
-**Note:** When Claude does the work, it counts toward usage limits. On Team and Enterprise plans, an admin can turn off Sheets in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. Some options, including comments, aren’t available to people from outside your organization.
+**Note:** When Claude does the work, it counts toward usage limits. On Team and Enterprise plans, an Owner or Primary Owner can turn off Sheets in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**. Some options, including comments, aren’t available to people from outside your organization.
 
 ## Undo Claude’s changes
 
@@ -116,11 +116,11 @@ To bring data into a sheet, you can:
 
 - Start from a blank sheet
 
-Pasting from Excel or Google Sheets is also available. To download a sheet, export it as an .xlsx or CSV file. To continue working in another tool, use "Send to."
+Pasting from Excel or Google Sheets is also available. To download a sheet, export it as an .xlsx or CSV file. To continue working in another tool, use "Send to" and choose Google Sheets, Airtable, Smartsheet, monday.com, or Asana. You may be asked to connect the tool first.
 
 ## Share a sheet
 
-Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. They can ask their own Claude to work on the sheet, within the access you gave them. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Usage
 
@@ -130,22 +130,22 @@ Claude Sheets counts toward your plan’s usage limits, like the rest of your wo
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Turn Claude Sheets on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It’s on by default on Team plans and off by default on Enterprise plans. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Turn Claude Sheets on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It's on by default on Team plans. For most Enterprise organizations, it turns on by default on January 6, 2027, unless an owner has already saved a setting. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ## Current limitations
 
-Claude Sheets is in beta and covers common spreadsheet work. We’re adding more over time.
+Claude Sheets covers common spreadsheet work, and we're adding more over time.
 
-- **Size:** A sheet can hold over 500,000 filled cells.
+- **Size:** A sheet can hold up to 1 million filled cells.
 
 - **Charts:** Bar, line, and pie charts are available, as well as a wide range of other chart types Claude can generate.
 
-- **Features not available yet:** Multi-select dropdowns, and PDF export.
+- **Features not available yet:** PDF export.
 
 - **Excel features not supported:** Macros, VBA, Power Query, DAX, and print layout.
 
-- **Live data:** Sheets can’t pull live data from connected apps, and docs, decks, and dashboards can’t use a sheet as a data source.
+- **Live data:** Dashboards can use a sheet as a data source, but docs and decks can't. Connected sheets load data from your connected apps, and you can refresh them. Anyone who can open the sheet can see the data it has loaded, even without access to the source.
 
 - **Platforms:** Web, desktop, Claude for iOS, and Claude for Android.
 
-- **Data controls:** Claude Sheets is a beta product. It isn’t yet available to organizations with HIPAA-ready configurations. In organizations with zero data retention (ZDR) for Claude Code, Claude Sheets is available in chat and Cowork, and isn't covered by zero data retention. It isn't available in Claude Code.
+- **Data controls:** Claude Sheets isn't available to organizations with HIPAA-ready configurations. It's off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR). In organizations with zero data retention (ZDR) for Claude Code, Claude Sheets is available in chat and Cowork, and isn't covered by zero data retention. It isn't available in Claude Code.

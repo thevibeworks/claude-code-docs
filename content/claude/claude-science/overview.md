@@ -16,7 +16,7 @@ agent:
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
+> Claude Science has moved from the standalone Claude Science desktop app into Claude. Access to the standalone app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027. **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 The Claude Science desktop app pairs Claude with an analysis environment on your computer. It's in beta and runs on macOS, Windows, and Linux. It's separate from the Claude desktop app.
 
@@ -39,7 +39,7 @@ Your files stay on the computer or server where you use the app, and code runs i
 
 ## Requirements
 
-* A Claude account on a Pro, Max, Ultra, Team, or Enterprise plan. The [Claude Team plan for scientists](https://claude.com/programs/team-plan-for-scientists) has the Claude Science desktop app on by default. On other Team and Enterprise plans, an Owner must [enable the app for the organization](https://claude.com/docs/claude-science/enable-claude-science.md) first.
+* A Claude account on an Enterprise plan. An Owner must [enable the standalone Claude Science app for the organization](https://claude.com/docs/claude-science/enable-claude-science.md) first. On Pro, Max, Ultra, and Team plans, access to the standalone app ended on December 16, 2026, so see [Claude Science in Claude](https://claude.com/docs/claude-science-in-claude/overview.md) instead.
 * To sign in, you may need an account that has used the Claude Science desktop app before, because new sign-ins to the app are ending. If you can't sign in, you may be able to use Claude Science in Claude instead.
 * A computer or server where the app is already installed. The app is no longer offered for download, including to install it again or on another computer (see [Reinstalling and new computers](https://claude.com/docs/claude-science/update-claude-science.md#reinstalling-and-new-computers)).
 * A country or region where Anthropic offers claude.ai. See [Supported countries and regions](https://www.anthropic.com/supported-countries).
@@ -51,7 +51,7 @@ For Claude to save to granted folders, a Mac also needs Apple's Command Line Too
 
 ## Plans and usage
 
-The Claude Science desktop app is included in Pro, Max, Ultra, Team, and Enterprise plans for accounts that [can sign in](#requirements), with nothing separate to buy. Team and Enterprise Owners control whether the app is available to their members through [an admin setting](https://claude.com/docs/claude-science/enable-claude-science.md). The app isn't available on the Free plan.
+The Claude Science desktop app is included in Enterprise plans until January 8, 2027, for accounts that [can sign in](#requirements), with nothing separate to buy. Owners control whether the app is available to their members through [an admin setting](https://claude.com/docs/claude-science/enable-claude-science.md). On Pro, Max, Ultra, and Team plans, access to the standalone app ended on December 16, 2026.
 
 Your Claude Science usage counts toward the same usage limits as the rest of your Claude plan, including Claude Code and Cowork. In Claude Science, **Settings > Usage** shows how much you've used and when each limit resets.
 

@@ -528,6 +528,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `CMEKNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `CompactionBlockAmbiguousException` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -567,6 +571,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `InferenceGeoRequiredException` (HTTP status 400, error code `inference_geo_required`)
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+- `BetaMCPServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `MediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
 
@@ -636,6 +644,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `BetaOrganizationMCPServersDisabledException` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `UserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -667,6 +683,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RampLimitExceededException` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `SchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `CMEKKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
@@ -1149,6 +1169,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
 
+- `BetaMCPServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
 
   The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
@@ -1180,6 +1204,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `ToolReferenceUnresolvedException` (HTTP status 400, error code `tool_reference_unresolved`)
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+- `BetaOrganizationMCPServersDisabledException` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `RequestBodyTooLargeAfterDecodingException` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
@@ -2042,7 +2074,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     Which party invoked the tool call: the model directly, or a server tool on its behalf.
 
-### Beta Browser Javascript Exec Config
+### Beta Browser JavaScript Exec Config
 
 - `class BetaBrowserJavascriptExecConfig`
 
@@ -2054,7 +2086,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Beta Browser Javascript Exec Input
+### Beta Browser JavaScript Exec Input
 
 - `class BetaBrowserJavascriptExecInput`
 
@@ -2066,7 +2098,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Beta Browser Javascript Exec Tool Use Block
+### Beta Browser JavaScript Exec Tool Use Block
 
 - `class BetaBrowserJavascriptExecToolUseBlock`
 
@@ -4724,7 +4756,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
   - `?string content`
 
-    Summary of compacted content, or null if compaction failed
+    The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
   - `?string encryptedContent`
 
@@ -4736,7 +4768,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
   - `?list<ToolChange> toolChanges`
 
-    The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+    Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
 ### Beta Compaction Block Param
 
@@ -6194,7 +6226,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     - `?string content`
 
-      Summary of compacted content, or null if compaction failed
+      The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
     - `?string encryptedContent`
 
@@ -6206,7 +6238,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     - `?list<ToolChange> toolChanges`
 
-      The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+      Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
   - `class BetaFallbackBlock`
 
@@ -7285,6 +7317,82 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
   - `string toolUseID`
 
+### Beta MCP Tool Result Content
+
+- `class BetaMCPToolResultContent`
+
+  - `class BetaTextBlock`
+
+    - `"text" type`
+
+    - `?list<BetaTextCitation> citations`
+
+      Citations supporting the text block.
+
+      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+    - `string text`
+
+  - `class BetaMCPToolResultImageBlock`
+
+    - `"image" type`
+
+    - `BetaBase64ImageSource source`
+
+      The image's media type and base64 data.
+
+### Beta MCP Tool Result Content Param
+
+- `class BetaMCPToolResultContentParam`
+
+  - `class BetaTextBlockParam`
+
+    - `"text" type`
+
+    - `string text`
+
+    - `?BetaCacheControlEphemeral cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `?list<BetaTextCitationParam> citations`
+
+  - `class BetaMCPToolResultImageBlockParam`
+
+    - `"image" type`
+
+    - `BetaBase64ImageSource source`
+
+      The image's media type and base64 data.
+
+    - `?BetaImageTransformationsParam transformations`
+
+      Configures the transformations the server applies to this image before the model observes it.
+
+### Beta MCP Tool Result Image Block
+
+- `class BetaMCPToolResultImageBlock`
+
+  - `"image" type`
+
+  - `BetaBase64ImageSource source`
+
+    The image's media type and base64 data.
+
+### Beta MCP Tool Result Image Block Param
+
+- `class BetaMCPToolResultImageBlockParam`
+
+  - `"image" type`
+
+  - `BetaBase64ImageSource source`
+
+    The image's media type and base64 data.
+
+  - `?BetaImageTransformationsParam transformations`
+
+    Configures the transformations the server applies to this image before the model observes it.
+
 ### Beta MCP Tool Use Block
 
 - `class BetaMCPToolUseBlock`
@@ -8282,7 +8390,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     - `?int estimatedTokens`
 
-      Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+      Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
     - `string thinking`
 
@@ -10339,7 +10447,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
   - `?int estimatedTokens`
 
-    Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+    Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
   - `string thinking`
 
@@ -10847,7 +10955,7 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
     For a toolset member tool_result, the toolset family of the paired tool_use.
 
-### Beta Tool Search Tool Bm25 20251119
+### Beta Tool Search Tool BM25 20251119
 
 - `class BetaToolSearchToolBm25_20251119`
 
@@ -14515,7 +14623,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `string messageBatchID`
+
+    ID of the Message Batch.
+
   - `string id`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -14557,6 +14671,7 @@ var_dump($betaDeletedMessageBatch);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```

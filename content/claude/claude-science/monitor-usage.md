@@ -16,11 +16,17 @@ agent:
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
+> Claude Science has moved from the standalone Claude Science desktop app into Claude. Access to the standalone app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027. **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 The Claude Science desktop app uses the same seat as the rest of claude.ai, and its usage counts the same way as Claude Code and Cowork usage (see [Plans and usage](https://claude.com/docs/claude-science/overview.md#plans-and-usage)). You can track adoption in Analytics and through the Admin API.
 
-Use of the [Claude Science plugin](https://claude.com/docs/claude-science-in-claude/overview.md) in Claude adds to counts of active members, sessions, and skills, while other counts, such as messages, cover only the standalone app. Spend from the plugin appears under the product where members use it, not under Claude Science.
+Use of the [Claude Science plugin](https://claude.com/docs/claude-science-in-claude/overview.md) in Claude adds to counts of active members, sessions, and skills, while other counts, such as messages, cover only the standalone app.
+
+Once Claude uses one of the plugin's tools or skills in a chat, the rest of that reply counts as Claude Science spend. These count as Chat or Cowork spend:
+
+* Replies that don't use the plugin, even in the same chat
+* Plugin use in organizations with restrictions such as HIPAA or customer-managed encryption keys
+* Plugin use before December 18, 2026
 
 ## Analytics
 

@@ -14,6 +14,8 @@ This article is for organizations that use Anthropic's HIPAA-ready services unde
 
 **[Covered Models](https://support.claude.com/en/articles/15425695-covered-models#h_008eefd6e6)** require 30-day data retention on every platform where they're offered, as part of our safety work, and they can't be accessed from organizations or workspaces with zero data retention (ZDR) enabled, unless Anthropic has enabled ZDR for certain Covered Models for your organization or workspace. Learn about **[data retention practices for Covered Models](https://support.claude.com/en/articles/15425996)**.
 
+**Important:** Enterprise Frontier Safeguards (EFS) is not a HIPAA-eligible service and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to an organization that uses EFS. If your BAA coverage relies on a Legacy Zero Data Retention (ZDR) arrangement, continue to use a Legacy ZDR organization for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on.
+
 Access to newly released Covered Models rolls out in stages on subscription and seat-based Enterprise plans, so a model may not appear for your organization right away—no configuration change is needed. Some Covered Models are available only to approved partners under limited access programs.
 
 ## Coverage at a glance
@@ -60,7 +62,7 @@ To access Covered Models in configurations that aren't covered under the BAA:
 
 - **On a 1P API organization with zero data retention enabled, you have two options:**
 
-  - Enable standard retention in a dedicated workspace: go to the **Data retention** page (platform.claude.com/settings/privacy) and select the workspace from the dropdown menu at the top of the page. Your other workspaces keep ZDR. See **[Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models#h_7008995545)** for instructions.
+  - Enable standard retention in a dedicated workspace: go to the **Data retention** page (platform.claude.com/data-controls/retention) and select the workspace from the dropdown menu at the top of the page. Your other workspaces keep ZDR. See **[Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models#h_7008995545)** for instructions.
 
   - Contact your Anthropic account team to remove ZDR from the organization entirely.
 

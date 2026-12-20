@@ -77,7 +77,7 @@ This tutorial will primarily focus on tools.
 > ### System requirements
 >
 > * Python 3.10 or higher installed.
-> * You must use the Python MCP SDK 2.0.0 or higher.
+> * You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/)).
 >
 > ### Set up your environment
 >

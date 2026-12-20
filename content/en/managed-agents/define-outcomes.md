@@ -306,6 +306,29 @@ Pass the rubric as inline text on `user.define_outcome` (see [Create a session w
   rubric = client.files.upload(file: Pathname.new("/tmp/rubric.md"))
   puts "Uploaded rubric: #{rubric.id}"
   ```
+
+  ```rust Rust
+  use anthropic::Upload;
+  use indoc::indoc;
+
+  let client = anthropic::Client::from_env()?;
+
+  let rubric_text = indoc! {"
+      # DCF Model Rubric
+
+      ## Revenue Projections
+      - Uses historical revenue data from the last 5 fiscal years
+      - Projects revenue for at least 5 years forward
+
+      ## Output Quality
+      - All figures are in a single .xlsx file with clearly labeled sheets
+  "};
+  std::fs::write("/tmp/rubric.md", rubric_text)?;
+
+  let upload = Upload::from_path("/tmp/rubric.md").await?;
+  let rubric = client.files().upload(upload).await?;
+  println!("Uploaded rubric: {}", rubric.id);
+  ```
 </CodeGroup>
 
 ## Create a session with an outcome
@@ -537,6 +560,29 @@ The following examples create a [session](https://platform.claude.com/docs/en/ma
     ]
   )
   ```
+
+  ```rust Rust
+  // Create a session
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .title("Financial analysis on Costco")
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  // Define the outcome. The agent starts working on receipt.
+  let outcome = BetaManagedAgentsUserDefineOutcomeEventParams::builder()
+      .description("Build a DCF model for Costco in .xlsx")
+      .rubric(BetaManagedAgentsRubricParams::text(rubric_text))
+      // or: .rubric(BetaManagedAgentsRubricParams::file(&rubric.id))
+      .max_iterations(5) // optional; default 3, max 20
+      .build();
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .add_event(outcome)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 <Note>
@@ -710,6 +756,15 @@ You can either listen on the [event stream](https://platform.claude.com/docs/en/
     # outc_01a...: satisfied
   end
   ```
+
+  ```rust Rust
+  let session = client.beta().sessions().retrieve(&session.id).await?;
+
+  for outcome in &session.outcome_evaluations {
+      println!("{}: {}", outcome.outcome_id, outcome.result);
+      // outc_01a...: satisfied
+  }
+  ```
 </CodeGroup>
 
 ## Retrieve deliverables
@@ -875,6 +930,24 @@ The agent writes output files to `/mnt/session/outputs/` inside the sandbox. To 
     File.binwrite("/tmp/output.txt", content.read)
   end
   ```
+
+  ```rust Rust
+  // List files produced by this session
+  // scope_id filtering requires the managed-agents beta on the files request
+  let params = FileListParams::new()
+      .scope_id(&session.id)
+      .add_beta(AnthropicBeta::ManagedAgents2026_04_01);
+  let files = client.beta().files().list(params).await?;
+  for file in &files.data {
+      println!("{} {}", file.id, file.filename);
+  }
+
+  // Download a file
+  if let Some(file) = files.data.first() {
+      let content = client.files().download(&file.id).await?;
+      content.save_to("/tmp/output.txt").await?;
+  }
+  ```
 </CodeGroup>
 
 ## Next steps
@@ -899,13 +972,11 @@ Outcomes are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

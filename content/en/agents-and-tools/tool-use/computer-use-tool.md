@@ -6,7 +6,7 @@ featureMetadata:
   betaHeader: computer-use-2025-11-24, computer-use-2025-01-24
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -34,8 +34,9 @@ featureMetadata:
     Claude Models on Google Cloud (Google managed): stable
     Microsoft Foundry: stable
   details:
-    - Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 support computer use through the `computer_toolset_20260801` toolset. They return a 400 error for any computer use tool version they don't accept, such as `computer_20251124` on the Claude API. To move a `computer_20251124` integration to the toolset, see [Migrate from `computer_20251124`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). To move from `computer_20250124`, see [Move computer use to the toolset](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide#computer-use-toolset) in the Claude Haiku 5.5 migration guide.
+    - Some models, such as Claude Opus 5.5 on the Claude API, accept only the `computer_toolset_20260801` toolset and return a 400 error for earlier versions. [Earlier tool versions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions) lists the models that can use an earlier version.
     - Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 4.6, and Claude Opus 4.5 support computer use only through the `computer_20251124` tool version, which requires a beta header; see [Earlier tool versions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions).
+    - To move a `computer_20251124` or `computer_20250124` integration to the toolset, see [Migrate from `computer_20251124`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124).
 ---
 
 <Note>
@@ -275,6 +276,22 @@ Add the computer use toolset to the `tools` array of a [Messages API](https://pl
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("Save a picture of a cat to my desktop.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ComputerToolset20260801::new())
+      .add_tool(ToolTextEditor20250728::new())
+      .add_tool(ToolBash20250124::new())
+      .build();
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -701,6 +718,42 @@ The core of computer use is the “agent loop”: a cycle where Claude requests 
 
     messages
   end
+  ```
+
+  ```rust Rust
+  /// Runs the computer-use agent loop until Claude stops requesting tools
+  /// or the iteration limit is reached.
+  async fn sampling_loop(
+      client: &Client,
+      model: Model,
+      messages: Vec<MessageParam>,
+      max_iterations: usize,
+  ) -> anthropic::Result<Vec<MessageParam>> {
+      let mut params = MessageCreateParams::builder()
+          .model(model)
+          .max_tokens(4096)
+          .messages(messages)
+          .add_tool(ComputerToolset20260801::new())
+          .build();
+
+      for _ in 0..max_iterations {
+          let response = client.messages().create(&params).await?;
+
+          // Run the actions Claude requested, in order, and collect the results
+          let tool_results = process_tool_calls(&response);
+
+          // Add Claude's response to the conversation history
+          params = params.add_message(response);
+          if tool_results.is_empty() {
+              break; // No more tool use; task complete
+          }
+
+          // Send every result back to Claude in a single user message
+          params = params.add_message(MessageParam::user(tool_results));
+      }
+
+      Ok(params.messages)
+  }
   ```
 </CodeGroup>
 
@@ -1249,6 +1302,39 @@ The computer use tool is implemented as a schema-less tool. When using this tool
         end
       end
       ```
+
+      ```rust Rust
+      // Placeholder image data; a real executor captures the screen and returns the PNG bytes
+      const PLACEHOLDER_PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+      fn capture_screenshot() -> Vec<ImageBlockParam> {
+          // screenshot answers with an image block rather than text: return the result content list
+          let image = ImageBlockParam::from_base64(PLACEHOLDER_PNG, Base64ImageSourceMediaType::Png);
+          vec![image]
+      }
+
+      fn click(input: ComputerLeftClickInput) -> String {
+          // coordinate is optional; without it, click where the cursor already is
+          match input.coordinate.as_deref() {
+              Some([x, y]) => format!("clicked at ({x}, {y})"),
+              _ => "clicked at current cursor".to_string(),
+          }
+      }
+
+      fn type_text(input: ComputerTypeInput) -> String {
+          format!("typed: {}", input.text)
+      }
+
+      fn handle_computer_action(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParamContent> {
+          match call.name.as_str() {
+              "screenshot" => Ok(capture_screenshot().into()),
+              "left_click" => Ok(click(call.parse_input()?).into()),
+              "type" => Ok(type_text(call.parse_input()?).into()),
+              // Handle other actions as needed
+              name => anyhow::bail!("Unknown or unimplemented member: {name}"),
+          }
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -1568,6 +1654,39 @@ The computer use tool is implemented as a schema-less tool. When using this tool
         tool_results
       end
       ```
+
+      ```rust Rust
+      const NOT_EXECUTED: &str = "Not executed: an earlier computer action in this turn failed.";
+
+      /// Runs the computer actions in Claude's response in order and answers each
+      /// one. After the first failure, the rest are skipped, because Claude planned
+      /// them assuming the earlier actions succeeded.
+      fn process_tool_calls(response: &Message) -> Vec<ToolResultBlockParam> {
+          let mut tool_results = Vec::new();
+          let mut failed = false;
+          for call in response.tool_uses() {
+              // Only the computer toolset is declared; route other tools here if you add them
+              if call.toolset_name.as_deref() != Some("computer") {
+                  continue;
+              }
+              // result() and error_result() echo the call's toolset_name
+              let result = if failed {
+                  call.error_result(NOT_EXECUTED)
+              } else {
+                  match handle_computer_action(call) {
+                      // A string, or a list of content blocks such as the screenshot image
+                      Ok(content) => call.result(content),
+                      Err(error) => {
+                          failed = true;
+                          call.error_result(format!("Error: {error}"))
+                      }
+                  }
+              };
+              tool_results.push(result);
+          }
+          tool_results
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -1803,6 +1922,33 @@ If your screen is larger than the limit, resize each screenshot before returning
   # When handling Claude's coordinates, scale them back up
   execute_click = ->(x, y) { perform_click(x / scale, y / scale) }
   ```
+
+  ```rust Rust
+  /// Calculates the scale factor to meet API constraints.
+  fn scale_factor(width: f64, height: f64) -> f64 {
+      let long_edge_scale = 1568.0 / width.max(height);
+      let total_pixels_scale = (1_150_000.0 / (width * height)).sqrt();
+
+      long_edge_scale.min(total_pixels_scale).min(1.0)
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let (screen_width, screen_height) = (1512.0, 982.0);
+
+      // When capturing screenshot
+      let scale = scale_factor(screen_width, screen_height);
+      let scaled_width = (screen_width * scale) as u32;
+      let scaled_height = (screen_height * scale) as u32;
+
+      // Resize image to scaled dimensions before sending to Claude
+      let screenshot = capture_and_resize(scaled_width, scaled_height);
+
+      // When handling Claude's coordinates, scale them back up
+      let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 <Note>
@@ -1819,21 +1965,34 @@ When you choose a display resolution and return screenshots:
 
 ### Manage screenshot history
 
-Long agent loops accumulate screenshots quickly (roughly 1,000–1,800 input tokens each). The API’s [request limits](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits) also apply.
+Each screenshot adds roughly 1,000–1,800 input tokens. In a long agent loop, shorten the history before it reaches the API’s [limits on image count and request size](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits):
 
-Once a single request carries more than 20 images, every image in it is held to a stricter per-side limit. A loop that keeps its screenshot history can reach that count. Either resize each screenshot to stay under that limit, or prune older screenshots to keep 20 or fewer in the request.
+* **On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes):** Use [on-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand), which is in beta. Avoid pruning (removing older screenshots), which [invalidates later thinking](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-with-preserved-thinking).
+* **On other models:** [Prune older screenshots](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking).
 
-To keep [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) effective while bounding context:
+[Tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) saves tokens without invalidating thinking, but cleared screenshots still count toward those limits.
 
-* Place one `cache_control` breakpoint after the system prompt and tool definitions, and up to three more on the last `tool_result` block of each of the most recent turns, advancing them each turn. Within a [batch action](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#batch-actions), markers on several blocks act as a single breakpoint, but each still counts toward the limit of four, so use at most one in any turn.
+A request with more than 20 images also has a [stricter limit on each image’s width and height](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits). Screenshots of 1920x1080 or smaller fit it. If yours exceed the limit, resize them before you first send them.
 
-* Prune old screenshots in *batches*, not one each turn. Dropping a screenshot every turn changes the prefix every turn and invalidates the cache. A reasonable default is to keep the last three screenshots and prune every 25 turns, so the prefix stays byte-identical between prune events; if your screenshots exceed the stricter limit, choose an interval that keeps each request at 20 or fewer images.
+To keep [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) effective, put one `cache_control` breakpoint after the system prompt and tool definitions. Put up to three more on the most recent turns, one on each turn’s last `tool_result` block, and advance them every turn. Several breakpoints in a [batch action](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#batch-actions) act as one, but each counts toward the limit of four.
 
-* Avoid client-side pruning on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1. The same goes for Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. On these models, removing an earlier screenshot from a request [invalidates every later thinking block already in the history](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation) of that and every later request.
+#### Prune older screenshots
 
-  * **Instead:** Resize screenshots to stay under the stricter limit. [Tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) saves tokens, but cleared screenshots still count toward [request limits](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits), so use [on-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) before a loop reaches them.
-  * **If you must prune:** Keep [`prefix_mismatch_behavior: "drop_block"`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) set from then on. After each prune, the API drops the invalidated thinking blocks, on that request and every later one. So Claude continues without the thinking that it produced after the pruned screenshot.
-  * **If you must prune on Claude Sonnet 5.5 or Claude Haiku 5.5:** `prefix_mismatch_behavior` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, keep the history append-only or strip every `thinking` and `redacted_thinking` block after the pruned screenshot.
+Remove several screenshots at a time, because removing one every turn invalidates the cache every turn. A reasonable default is to keep the last three screenshots and prune every 25 turns. If your screenshots exceed the stricter limit on width and height, prune often enough to stay at 20 or fewer images.
+
+If you must prune on a model with preserved thinking, also [drop the thinking that pruning invalidates](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-with-preserved-thinking).
+
+#### Drop thinking that pruning invalidates
+
+On a model with preserved thinking, removing a screenshot [invalidates every later thinking block already in the history](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation). A request that includes those blocks can get a 400 error. If you can’t use compaction, [prune several screenshots at a time](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking) and drop the invalid blocks. Claude continues without that reasoning, which [can cost more output tokens](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
+
+To have the API drop them, do the following on the first pruned request and every later one:
+
+1. Send the `thinking-binding-controls-2026-08-01` beta header.
+2. Set `thinking.type` to `"adaptive"`.
+3. Set [`thinking.block_binding.prefix_mismatch_behavior`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) to `"drop_block"`.
+
+The `"drop_block"` setting doesn’t work with a `thinking.type` of `"disabled"` or `"between_tools"`. If you use one of those on a [model that accepts it](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), remove every `thinking` and `redacted_thinking` block after the earliest pruned screenshot instead.
 
 ### Diagnose click issues
 
@@ -1913,6 +2072,13 @@ If clicks miss their targets, the cause is usually one of the following:
         click_at(x, y)
         sleep(wait_time) # Allow UI to update
       end
+      ```
+
+      ```rust Rust
+      async fn click_and_wait(x: i64, y: i64, wait: Duration) {
+          click_at(x, y);
+          tokio::time::sleep(wait).await; // Allow UI to update
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -2043,6 +2209,22 @@ If clicks miss their targets, the cause is usually one of the following:
         [true, nil]
       end
       ```
+
+      ```rust Rust
+      const DISPLAY_WIDTH: i64 = 1024;
+      const DISPLAY_HEIGHT: i64 = 768;
+
+      fn validate_action(call: &ToolUseBlock) -> anyhow::Result<()> {
+          if call.name == "left_click"
+              && let ComputerLeftClickInput { coordinate, .. } = call.parse_input()?
+              && let Some([x, y]) = coordinate.as_deref()
+          {
+              let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
+              anyhow::ensure!(in_bounds, "Coordinates out of bounds");
+          }
+          Ok(())
+      }
+      ```
     </CodeGroup>
   </Accordion>
 
@@ -2112,6 +2294,12 @@ If clicks miss their targets, the cause is usually one of the following:
         LOGGER.info("Action: #{action_type}, Params: #{params}, Result: #{result}")
       end
       ```
+
+      ```rust Rust
+      fn log_action(action_type: &str, params: &serde_json::Value, result: &str) {
+          eprintln!("Action: {action_type}, Params: {params}, Result: {result}");
+      }
+      ```
     </CodeGroup>
   </Accordion>
 </AccordionGroup>
@@ -2120,11 +2308,11 @@ If clicks miss their targets, the cause is usually one of the following:
 
 ## Migrate from `computer_20251124`
 
-A `computer_20251124` integration works without changes on the models listed for that version under [Earlier tool versions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Upgrade the integration before you move it to a model that doesn’t accept `computer_20251124`, such as Claude Opus 5.5 on the Claude API.
+A `computer_20251124` or `computer_20250124` integration works without changes on the models listed for its version under [Earlier tool versions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Upgrade it before you move to a model, such as Claude Opus 5.5 on the Claude API, that accepts the `computer_toolset_20260801` toolset but not your version.
 
-To upgrade, make the following changes together:
+To upgrade from either version, make the following changes together:
 
-1. **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` from your requests. With the SDK, remove `betas` (csharp, go: `Betas`; java: `.addBeta()`) and call the Messages API through the standard client rather than the beta namespace.
+1. **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` or `anthropic-beta: computer-use-2025-01-24` from your requests. With the SDK, remove `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) and call the Messages API through the standard client rather than the beta namespace.
 2. **Change the `tools` entry.** Set `type` to `computer_toolset_20260801` and delete `name`, `display_width_px`, `display_height_px`, `display_number`, and `enable_zoom`. The toolset rejects each of these fields.
 3. **Choose whether to keep zoom enabled.** Zoom is enabled by default on the toolset, whereas `enable_zoom` defaults to `false`. If your environment doesn’t implement zoom, add `"configs": {"zoom": {"enabled": false}}` to keep the previous behavior; otherwise implement it (see [Available actions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#available-actions)).
 4. **Handle every block in a turn.** Update your agent loop to iterate over every `tool_use` block in a response rather than reading only the first, and to dispatch on the block’s `name` together with `toolset_name` instead of on `input.action`. Member inputs no longer contain an `action` field; the remaining fields are unchanged.
@@ -2181,7 +2369,7 @@ The following pair shows a `tool_use` block before and after the change. The act
 
 ## Earlier tool versions
 
-Two earlier versions of the computer use tool are available in beta. Each requires its [beta header](https://platform.claude.com/docs/en/api/beta-headers) on every request, and their parameters are documented in the [beta Messages API reference](https://platform.claude.com/docs/en/api/beta/messages/create). With the SDK, pass the header through `betas` (csharp, go: `Betas`; java: `.addBeta()`) and use the beta namespace; only the computer use tool needs the header, not the bash or text editor tools in the same request.
+Two earlier versions of the computer use tool are available in beta. Each requires its [beta header](https://platform.claude.com/docs/en/api/beta-headers) on every request, and their parameters are documented in the [beta Messages API reference](https://platform.claude.com/docs/en/api/beta/messages/create). With the SDK, pass the header through `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) and use the beta namespace; only the computer use tool needs the header, not the bash or text editor tools in the same request.
 
 | Tool version | Beta header | Use with | Parameters |
 | ----- | ----- | ----- | ----- |
@@ -2269,24 +2457,42 @@ Computer use tool is available or in beta on select models and eligible for zero
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Not available.
 
-* Availability: Available
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | Claude API, [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) | [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Available | [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy) | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview) |
-| Beta | All supported platforms | [Claude Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview), [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/en/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/en/models/opus-4-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/en/models/opus-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/en/models/opus-4-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview), [Claude Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
 
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 4.7, Claude Haiku 4.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 4.6, Claude Haiku 4.5 |
+
+#### [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 4.6, Claude Haiku 4.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Haiku 4.5 |
 
 ### Required beta headers
 
@@ -2296,8 +2502,8 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | Models |
 | ----- | ----- |
-| `computer-use-2025-11-24` | [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/en/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/en/models/opus-4-5/overview) |
-| `computer-use-2025-01-24` | [Claude Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) |
+| `computer-use-2025-11-24` | Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 4.6, Claude Opus 4.5 |
+| `computer-use-2025-01-24` | Claude Haiku 4.5 |
 
 ### Data handling
 
@@ -2305,7 +2511,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic. [Learn more](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#data-retention) | — |
 
 Applicable endpoints:

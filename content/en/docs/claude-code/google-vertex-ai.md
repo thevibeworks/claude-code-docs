@@ -23,12 +23,13 @@ This page covers one of the two ways to use Claude through your Google Cloud pro
 
 > [!NOTE]
 >
-> Use a different page in these cases:
+> If you use Claude Models on Google Cloud (Anthropic managed), or you use Agent Platform in the **Code** tab of the Claude Desktop app, you need different setup steps:
 >
 > * **Claude Models on Google Cloud (Anthropic managed)**: follow [its Claude Code setup page](https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md)
-> * **Not sure which Google Cloud offering you use**: see [Which offering are you using?](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview#which-offering-are-you-using)
 > * **Code tab, when your organization installed the Claude Desktop app**: ask your administrator to [configure the app for Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex)
 > * **Code tab, when you install the Claude Desktop app yourself**: follow the [single-machine setup steps](https://claude.com/docs/third-party/claude-desktop/installation#single-machine-setup) and enter the [connection and model values for Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex#configure-the-app)
+>
+> To check which of the two Google Cloud offerings you use, see [Which offering are you using?](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview#which-offering-are-you-using)
 
 ## Prerequisites
 
@@ -66,7 +67,7 @@ Claude Code supports Google Cloud's Agent Platform [global](https://cloud.google
 
 > [!NOTE]
 >
-> Google Cloud's Agent Platform may not support the Claude Code default models on every endpoint type. Model availability varies across [specific regions](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#genai-partner-models), multi-region locations, and [global endpoints](https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/use-partner-models#supported_models). You may need to switch to a supported location or specify a supported model.
+> Model availability varies across [specific regions](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#genai-partner-models), multi-region locations, and [global endpoints](https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/use-partner-models#supported_models). You may need to switch to a supported location or specify a supported model.
 
 ## Set up manually
 
@@ -95,9 +96,7 @@ Request access to Claude models in Google Cloud's Agent Platform:
 
 ### 3. Configure GCP credentials
 
-Claude Code uses standard Google Cloud authentication.
-
-For more information, see [Google Cloud authentication documentation](https://cloud.google.com/docs/authentication).
+Claude Code uses standard [Google Cloud authentication](https://cloud.google.com/docs/authentication).
 
 Claude Code supports [X.509 certificate-based Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation-with-x509-certificates) through the same Application Default Credentials chain. Set `GOOGLE_APPLICATION_CREDENTIALS` to the path of your credential configuration file.
 
@@ -120,7 +119,7 @@ Claude Code supports automatic credential refresh for GCP through the `gcpAuthRe
 
 Before running the command, Claude Code requests an access token with your current credentials to confirm they're actually expired, and skips the command when they still work.
 
-If the check doesn't finish within five seconds, Claude Code also skips the command and runs it only after a request fails with a credential error. Before v2.1.261, a check that timed out counted as an expired credential, so the command could open your browser at startup even though your credentials were still valid.
+If the check doesn't finish within five seconds, Claude Code also skips the command and runs it only after a request fails with a credential error.
 
 Claude Code shows you the command's output, but can't send the command interactive input. This works well for browser-based authentication flows where the CLI shows a URL and you complete authentication in the browser. The refresh command times out after three minutes if authentication does not complete. If you set `gcpAuthRefresh` in project settings such as `.claude/settings.json`, Claude Code runs it under the same [workspace trust rule as hooks in settings files](https://code.claude.com/docs/en/permissions.md#what-runs-before-you-trust-a-folder), which includes `-p` sessions in folders you've never trusted.
 
@@ -135,19 +134,19 @@ export CLOUD_ML_REGION=global
 export ANTHROPIC_VERTEX_PROJECT_ID=YOUR-PROJECT-ID
 
 # Optional: Override the Agent Platform endpoint URL for custom endpoints or gateways
-# export ANTHROPIC_VERTEX_BASE_URL=https://aiplatform.googleapis.com
+# export ANTHROPIC_VERTEX_BASE_URL=https://aiplatform.googleapis.com/v1
 
 # When CLOUD_ML_REGION=global, override region for models that don't support global endpoints
 # export VERTEX_REGION_CLAUDE_HAIKU_4_5=us-east5
 # export VERTEX_REGION_CLAUDE_4_6_SONNET=europe-west1
 ```
 
-Most model versions have a corresponding `VERTEX_REGION_CLAUDE_*` variable. See the [Environment variables reference](https://code.claude.com/docs/en/env-vars.md#variables) for the full list. Check [Google Cloud's Agent Platform Model Garden](https://console.cloud.google.com/vertex-ai/model-garden) to determine which models support global endpoints versus regional only.
+Most model versions have a corresponding `VERTEX_REGION_CLAUDE_*` variable, listed in the [environment variables reference](https://code.claude.com/docs/en/env-vars.md#variables). Check [Google Cloud's Agent Platform Model Garden](https://console.cloud.google.com/vertex-ai/model-garden) to determine which models support global endpoints versus regional only.
 
-If a region value isn't shaped like a region or location name, Claude Code treats it as unset. For example, Claude Code treats a value containing a slash, dot, or space as unset. Claude Code falls back to a different source for each variable:
+If a region value isn't shaped like a region or location name, such as a value with a slash, dot, or space, Claude Code treats it as unset. Each variable then falls back to a different source:
 
-* `VERTEX_REGION_CLAUDE_*`: Claude Code falls back to `CLOUD_ML_REGION`.
-* `CLOUD_ML_REGION`: Claude Code falls back to `us-east5`.
+* `VERTEX_REGION_CLAUDE_*`: falls back to `CLOUD_ML_REGION`
+* `CLOUD_ML_REGION`: falls back to `us-east5`
 
 [Prompt caching](https://code.claude.com/docs/en/prompt-caching.md) is enabled automatically. To disable it, set `DISABLE_PROMPT_CACHING=1`. To request a 1-hour cache TTL instead of the 5-minute default, set `ENABLE_PROMPT_CACHING_1H=1`; cache writes with a 1-hour TTL are billed at a higher rate. To set different TTLs for your main conversation and for the requests Claude Code makes outside it, [choose the TTL yourself](https://code.claude.com/docs/en/prompt-caching.md#choose-the-ttl-yourself).
 
@@ -157,8 +156,6 @@ Claude Code decides between [MCP tool search](https://code.claude.com/docs/en/mc
 
 * **Claude Opus 4.5, Sonnet 4.5, Haiku 4.5, and later**: Claude Code enables tool search by default.
 * **Earlier models**: Claude Code loads MCP tool definitions upfront, because their Agent Platform serving stacks reject the required beta header. Setting `ENABLE_TOOL_SEARCH=true` doesn't override this.
-
-Set `ENABLE_TOOL_SEARCH=false` to disable tool search on every model.
 
 ### 5. Pin model versions
 
@@ -275,10 +272,6 @@ Assign the `roles/aiplatform.user` role, which includes the required permissions
 For more restrictive permissions, create a custom role with only the permissions above.
 
 For details, see [Google Cloud's Agent Platform IAM documentation](https://cloud.google.com/vertex-ai/docs/general/access-control).
-
-> [!NOTE]
->
-> Create a dedicated GCP project for Claude Code to simplify cost tracking and access control.
 
 ## 1M token context window
 

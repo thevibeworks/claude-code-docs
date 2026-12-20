@@ -5,7 +5,7 @@ description: Encrypt your data using a key you hold in your own key management s
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 With a customer-managed key (CMEK), Anthropic encrypts your data using a key that you hold in your own key management service: AWS KMS, Google Cloud KMS, or Azure Key Vault. Within about an hour of [disabling your key](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#revoke-your-key), Anthropic can no longer decrypt data your key protects.
@@ -16,11 +16,9 @@ In the Claude Console, you attach your key to each [workspace](https://platform.
 
 You need to be an Organization Admin to attach keys.
 
-Your organization also needs access to customer-managed keys. To get access with EFS, follow the “Get access” section of [Set up Enterprise Frontier Safeguards on Claude Platform](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). To get access without EFS, contact your Anthropic account team, as [Who can use CMEK](https://platform.claude.com/docs/en/manage-claude/cmek#availability) describes.
+Your organization also needs access to customer-managed keys. To get access with EFS, follow the “Get access” section of [Set up Enterprise Frontier Safeguards on Claude Platform](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). To get access without EFS, contact your Anthropic account team, as [Who can use CMEK](https://platform.claude.com/docs/en/manage-claude/cmek#availability) describes. You can also [apply for Enterprise Data Controls](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply).
 
-Attaching your first key turns on [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) for your whole organization, unless it’s already on. You can’t turn it off. With Access Transparency on, your organization can’t [call the Claude API directly from a browser](https://platform.claude.com/docs/en/manage-claude/authentication#browser-based-applications).
-
-On Claude Platform on AWS, attaching a key to a workspace turns on Access Transparency for that workspace only.
+Attaching a key to a workspace can turn on [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) for that workspace. You can’t turn Access Transparency off.
 
 A key turns off some features, and [attaching a key is permanent](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key), so Anthropic recommends reading these parts of the customer-managed encryption keys guide first:
 

@@ -74,10 +74,10 @@ holds and what it is scoped to.
 
 | Store | Contents | Scoped to |
 | - | - | - |
-| `claude-chat-history` | Conversation transcripts with their titles and timestamps, and some files in full. A transcript includes the document, email, and calendar content that Claude read. The add-in keeps images, PDFs, `.pptx` files, and `.potx` files that a user attaches, and every file that a user attaches to the chat in Outlook, in a third-party platform deployment, or while code execution is off. It also keeps any other file that Claude downloads to the device to work with, the files of skills a conversation used, and files returned by connectors, as well as data that Claude saves while it works. These files and data can include document content and, in Outlook, email and calendar data from Microsoft Graph. Each saved conversation also keeps the name, type, and size of every attached file and, in Excel, Word, and PowerPoint, the document's file path or URL | One user, one organization, one Office app |
-| `claude-chat-history-second` | The same as `claude-chat-history`. The add-in uses it on a device where the browser couldn't create that database. Both can then hold conversations | One user, one organization, one Office app |
-| `claude-local-skills` | Skills the user uploaded, including any templates bundled with them | The device profile, not the individual user |
-| `claude-mcp-gateways` | Client registrations, and access and refresh tokens, for connectors the user has authorized. An entry made while signed in to an organization that [manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md) also holds the IDs of that organization and of the user's account. Any other entry made in a task pane that [keeps its sign-in apart in Office on the web](#sign-in-and-credentials) also holds the web addresses of the pages that host the task pane, where the browser reports them, and the backend and source of settings that the manifest names | The connector's address, not the individual user. An entry that holds organization and account IDs is also scoped to that organization and account. Any other entry made in a task pane that [keeps its sign-in apart in Office on the web](#sign-in-and-credentials) is kept apart in the same way |
+| `claude-chat-history` | Conversation transcripts with their titles and timestamps, and some files in full. A transcript includes the document, email, and calendar content that Claude read. The add-in keeps images, PDFs, `.pptx` files, and `.potx` files that a user attaches, and every file that a user attaches to the chat in Outlook, in a third-party platform deployment, or while code execution is off. It also keeps any other file that Claude downloads to the device to work with, the files of skills a conversation used, and files returned by connectors, as well as data that Claude saves while it works. These files and data can include document content and, in Outlook, email and calendar data from Microsoft Graph. Each saved conversation also keeps the name, type, and size of every attached file and, in Excel, Word, and PowerPoint, the document's file path or URL | One user, one organization, one Office app. See [What chat history is keyed to](#what-chat-history-is-keyed-to) |
+| `claude-chat-history-second` | The same as `claude-chat-history`. The add-in uses it on a device where the browser couldn't create that database. Both can then hold conversations | The same as `claude-chat-history` |
+| `claude-local-skills` | Skills the user uploaded, including any templates bundled with them, and skills Claude drafted that the user saved locally | The device profile, not the individual user |
+| `claude-mcp-gateways` | Client registrations, and access and refresh tokens, for connectors the user has authorized. An entry made while signed in to an organization that [manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md) also holds the IDs of that organization and of the user's account | The connector's address, not the individual user. An entry that holds organization and account IDs is also scoped to that organization and account |
 | `claude-mail-style` | Claude for Outlook only: learned writing style, draft preferences, and scratchpad | One user |
 | `claude-memory` | Only with a Claude account sign-in, and only when memory is on: notes that Claude saves so it can use them in later conversations, such as the user's role, their feedback on Claude's work, and details of their projects. A note can include content from a document Claude read. Each note holds its file name, its text, the user's ID, and the time it was last changed | One user |
 | `claude-office-inflight` | Crash-detection records. There is one record for each add-in pane that is running a tool call. It holds a random ID for the pane, the conversation's ID, the Office app and its version, the start time, the tool's name, the identifier of the add-in build that started the call, whether an extra protection for the scripts Claude runs was turned on for the pane, and, in Excel, Word, and PowerPoint, the document's file path or URL if it had one when the add-in opened. In place of the name of a connector's tool, or of a tool that the add-in does not have, it holds a fixed label, and it notes that the name was checked. [What the add-in reports when a tool call never finishes](#what-the-add-in-reports-when-a-tool-call-never-finishes) gives what the add-in sends from a record that it finds later. [Data retention](#data-retention) gives when each record is deleted | The device profile, not the individual user |
@@ -88,16 +88,10 @@ Conversations, memory notes, and the Outlook writing style guide are scoped to
 the individual user. Uploaded skills, connector registrations, crash-detection
 records, and conversation parts that earlier versions of the add-in moved out
 of Claude's working context are scoped to the storage location instead, so
-anyone who reaches the same store shares them. There are two exceptions. The
-add-in uses a connector registration that holds organization and account IDs
-only while that account is signed in to that organization. It uses any other
-connector registration made in a task pane that
-[keeps its sign-in apart in Office on the web](#sign-in-and-credentials) only
-in task panes that share what that task pane keeps. Where a connector's server
-refuses a new registration, the add-in can copy the client ID alone from
-another entry. It copies no token, and the user authorizes the connector again.
-The Windows and macOS sections below describe what splits a store on each
-platform.
+anyone who reaches the same store shares them. The exception is a connector
+registration that holds organization and account IDs: the add-in uses it only
+while that account is signed in to that organization. The Windows and macOS sections below describe what splits a store
+on each platform.
 
 This only applies where people share a single operating system account. That
 arrangement already shares the browser profile, saved sessions, and local files
@@ -222,6 +216,13 @@ Local storage also holds the Microsoft Entra ID tokens that Microsoft's sign-in
 library keeps for the add-in, such as the token that Claude for Outlook uses to
 call Microsoft Graph.
 
+While a member is signed in to Claude for Outlook with an organization that
+[manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md),
+the library keeps new tokens for its Microsoft Graph calls only in memory. It
+still saves the tokens from an Amazon Bedrock sign-in in local storage,
+including a Microsoft Graph access token with the `User.Read` permission. The
+library does not remove tokens that it saved in local storage earlier.
+
 What the credential is depends on how users sign in:
 
 * A Claude account sign-in stores an access token, and a refresh token that the
@@ -231,7 +232,11 @@ What the credential is depends on how users sign in:
 * An Amazon Bedrock sign-in stores the user's Entra ID token and sign-in name,
   and short-lived AWS credentials. A Foundry sign-in through Microsoft Entra ID
   stores a short-lived Entra ID access token for the resource that your
-  manifest's Entra scope names. The add-in renews both automatically.
+  manifest's Entra scope names. A
+  [Microsoft sign-in managed from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md#set-up-microsoft-sign-in-for-foundry-or-a-gateway)
+  stores a short-lived token from Microsoft Entra ID for your gateway or Foundry
+  resource, and Microsoft's sign-in library keeps that sign-in's tokens only in
+  memory. The add-in renews all of these automatically.
 * A gateway token or API key that you configure yourself is held until you
   change it. A gateway token from a bootstrap endpoint is fetched again each
   time the add-in loads, shortly before any expiry that the endpoint declares
@@ -245,39 +250,11 @@ add-in from the Enterprise Admin Console. The add-in keeps that sign-in only in
 local storage, so members can be asked to log in again in another Office app.
 Signing out deletes both copies of the sign-in, and the connector tokens, from
 the storage that the add-in is using. Other Claude task panes that share that
-storage sign out too. In Office on the web, a task pane installed from a
-third-party manifest can keep its sign-in apart. On macOS each Office app has
-its own storage, and on Windows two Office apps can have separate storage. An
-Office app with its own storage keeps its sign-in and connector tokens until
-the user signs out there too. Signing out does not delete the tokens that
-Microsoft's sign-in library keeps.
-
-In Office on the web, a task pane installed from a third-party manifest, one
-for a gateway or a cloud provider, keeps its sign-in and connector tokens apart
-from other task panes', where a page other than the Office app's own hosts it,
-such as SharePoint, OneDrive, or Microsoft Teams. It keeps them for that page's
-web address and for each backend or source of settings that the manifest names.
-Task panes under the same web address, with the same backend and source of
-settings, share what they keep, so signing out in one signs out the others. All
-the sites at one SharePoint address, and its OneDrive, count as one web address.
-
-A connector entry that holds organization and account IDs is not kept apart and
-follows that account. A sign-in, or any other connector token, saved by an
-earlier version of the add-in is not carried over to a task pane that keeps its
-sign-in apart, so the user may have to connect again.
-
-Where the browser does not tell the add-in which pages are around the task
-pane, every task pane in Office on the web installed from a third-party
-manifest keeps its sign-in and connector tokens apart, Outlook on the web
-included. It keeps them only by the backend and source of settings that the
-manifest names, whatever page hosts it.
-
-Signing out in a task pane that keeps its sign-in apart deletes what it keeps,
-along with connector tokens that aren't kept apart and any older copy of the
-same gateway or cloud provider sign-in. An older Claude account sign-in stays.
-What a task pane keeps apart stays in place when the user signs out in a task
-pane that does not share it, including one that does not keep its sign-in
-apart.
+storage sign out too. On macOS each Office app has its own storage, and on
+Windows two Office apps can have separate storage. An Office app with its own
+storage keeps its sign-in and connector tokens until the user signs out there
+too. Signing out does not delete the tokens that Microsoft's sign-in library
+keeps.
 
 Signing out also asks Anthropic to revoke the Claude account sign-in that the
 task pane holds, including a sign-in to an organization that
@@ -312,7 +289,8 @@ A sign-in with a claude.ai account, including one to an organization that
 [manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md),
 expires 27 to 30 days after the user signed in, however often they use the
 add-in. Users then sign in again. A sign-in can end sooner, for example when it
-is revoked, or when the user signs out in a task pane that shares its sign-in.
+is revoked, or when the user signs out in a task pane that shares the same
+storage.
 
 If the add-in asks users to sign in with their Claude account each time they
 open it or their browser, the browser or device is probably not keeping the
@@ -376,6 +354,11 @@ stored against a user identity, an organization, and the Office app it was
 created in. The list shows only the conversations that match all three for the
 session in use.
 
+In a third-party platform deployment without a Claude account sign-in, the
+connection must match too: the gateway URL, Foundry resource, Google Cloud
+project, or AWS account. See
+[Change or update your gateway connection](https://claude.com/docs/office-agents/third-party-platforms.md#change-or-update-your-gateway-connection).
+
 When users sign in with a Claude account, that account is the identity. That
 includes deployments managed from the Enterprise Admin Console. In other
 third-party platform deployments there is no Claude account, so the identity
@@ -406,6 +389,7 @@ The table below gives the result for each case.
 | A different person signs in to Office on that device | They see their own conversations, not the previous user's. Where Office doesn't supply the Entra ID sign-in, both people can resolve to the same identity and share one list |
 | The same person opens the add-in on a second device | No conversations. Storage is per device and does not sync |
 | A user's organization changes, such as joining or leaving a team plan | Earlier conversations stop appearing. They remain on disk under the previous organization |
+| A third-party platform deployment without a Claude account sign-in changes its connection, such as to a new gateway URL | Earlier conversations stop appearing until the earlier connection is used again. They still count toward the [50 that each app keeps](#data-retention), so the oldest are deleted as new ones are saved. Signing out to change the connection [deletes Outlook conversations](#outlook-data-deleted-when-a-sign-in-ends) |
 | A deployment moves between a Claude account sign-in and a third-party platform, in either direction, other than the move in the next row | Earlier conversations stop appearing. They remain on disk under the previous identity, and the add-in has no path to reach them |
 | A third-party platform deployment moves to the Enterprise Admin Console | After a member connects, conversations made through that same connection move to their Claude account the next time the add-in loads. Conversations tied to a Microsoft account wait until Office confirms that account. Conversations made through any other connection stop appearing and remain on disk. Signing out first, as the [member steps](https://claude.com/docs/office-agents/admin-console.md#sign-in-as-a-member) ask, deletes all Outlook conversations in the same storage |
 
@@ -527,7 +511,8 @@ review to the paths that carry content off the endpoint.
 | Conversation text, attachments, and the document content Claude is asked to work with | The model endpoint your deployment is configured for. In third-party platform deployments that is your own Vertex AI, Bedrock, Azure, or gateway endpoint |
 | Files that a user attaches, with a Claude account sign-in | Uploaded to Anthropic with the user's Claude sign-in when the user attaches them, before the message is sent. Each file expires 28 days after the add-in uploads it. If Anthropic does not accept an expiry for the user's organization, the add-in uploads the file with no expiry. The add-in does not delete files itself. Earlier versions of the add-in set no expiry on the files they uploaded. The add-in started setting an expiry on September 15, 2026. If the organization's Claude settings turn off "Code execution and file creation", or the add-in can't read those settings, the add-in does not upload files and Claude does not run code on Anthropic's servers. The add-in reads the files on the device and sends what Claude reads from them, and attached images, to the model endpoint |
 | Dictated audio, with a Claude account sign-in | Streamed through Anthropic's server at `pivot.claude.ai` to Anthropic's transcription service while the user dictates. The transcribed text returns the same way. See [Use dictation in Claude for M365](https://claude.com/docs/office-agents/dictation.md) |
-| Chat history, uploaded skills, and connector registrations | Not synced between devices and not backed up on any server. The exception is a skill that a user saves with **Save to claude.ai**, which the add-in stores in the user's Claude account and not on the device. That option appears only when the add-in connects to claude.ai with a Claude account. The add-in still sends the contents of chat history and skills to the model endpoint when Claude uses them, as the rows above describe. Every chat request includes the name and description of each skill that is turned on. With a Claude account sign-in, it also includes the name and description of each plugin the user has turned on, with the names of its skills and connectors, and the organization's Claude settings can turn skills off, which stops both. When Claude uses a skill, the add-in also sends the skill's instructions and Markdown files. With a Claude account sign-in, files attached in a chat are also uploaded to Anthropic, unless code execution is off |
+| Icon search words in PowerPoint, with a Claude account sign-in | When Claude searches Microsoft's icon library, the search words that Claude writes go through Anthropic's server at `pivot.claude.ai` to Microsoft's icon service. The add-in asks Claude for a single noun, such as "chart", but does not limit what Claude writes, so the words can reflect the conversation or the presentation. The request to Microsoft does not include the user's account or email address. Icon search is not available in third-party platform deployments. Earlier versions of the add-in offered it there too |
+| Chat history, uploaded skills, and connector registrations | Not synced between devices and not backed up on any server. The exception is a skill that a user saves with **Save to claude.ai**, which the add-in stores in the user's Claude account and not in `claude-local-skills`. That option appears only when the add-in connects to claude.ai with a Claude account. The add-in still sends the contents of chat history and skills to the model endpoint when Claude uses them, as the rows above describe. Every chat request includes the name and description of each skill that is turned on. With a Claude account sign-in, it also includes the name and description of each plugin the user has turned on, with the names of its skills and connectors, and the organization's Claude settings can turn skills off, which stops both. When Claude uses a skill, the add-in also sends the skill's instructions and Markdown files. With a Claude account sign-in, files attached in a chat are also uploaded to Anthropic, unless code execution is off |
 | Claude for Outlook writing style guide, draft preferences, and scratchpad | Not synced between devices and not backed up on any server. The add-in reads sent mail to build the style guide only when the user has just agreed to it, once for each agreement, and stores no standing agreement. It asks during setup if Claude can already reach the mailbox. Wherever the add-in has a per-user key to mark the guide with, as described in "What chat history is keyed to", Settings has a "Learn my writing style" button under Writing style. The button first says what Claude will read, and the read runs after the user confirms. Learning the style again takes the same button and the same confirmation. Nothing else starts this read: not loading the add-in, a new chat, a change of user, a timer, or an earlier attempt that failed. To build the guide, the add-in sends recent sent mail, with the first recipient's address of each message, to the model endpoint. Earlier versions built the guide without asking. When the chat pane finds such a guide and can tell that it is this user's, it asks whether to use it or delete it, and reads nothing either way. A guide that it cannot tell is this user's, such as one whose Voice pattern or Notes lines the user has edited, stays in the field and is not sent, and Settings says so. If the user has removed enough of a guide's labelled lines, the add-in treats what is left as the user's own text and sends it with chat requests. Learning draft preferences from the user's edits to drafts is off unless Anthropic turns it on. While it is on, the add-in saves the user's edits to drafts on the device, sends them to the model endpoint to build the draft preferences, and adds a summary of the draft preferences to the Instructions field in Settings. Turning it off does not delete edits to drafts or draft preferences already saved on the device, and does not remove a summary already added to the Instructions field. The user can delete that summary in Settings. When the user says in chat how drafts should sound, Claude can propose a change to one line of the Writing style field, or to one sentence of a long line. A card shows the new text and the text it replaces, and the change is saved only if the user allows it. Proposing or saving a change does not start a read of sent mail. Claude does not propose changes if the user has turned off "Let Claude suggest improvements" under Instructions in Settings. Every Outlook chat request includes the Instructions field and any text the user wrote or allowed in the Writing style field. It includes a guide built from sent mail only for the user who agreed to build it or to use it. Versions of the add-in from April 13 to 17, 2026 wrote a short writing-style note into the Instructions field between two marker lines, and chat requests leave that note out. The add-in puts the draft preferences summary on one line between two marker lines. While learning draft preferences is off, chat requests leave out a summary that is still in that form. If those lines have been edited, the add-in may not recognize the summary, and then sends it with the rest of the Instructions field. Every message the user sends in Outlook includes the scratchpad. The user can delete this data from the device, with the exceptions described in [Data retention](#data-retention) |
 | Sign-in credentials | To the services the sign-in is for, with two exceptions described last. A Bedrock sign-in sends the Entra ID token to AWS, which exchanges it for short-lived credentials. A Claude account token also goes to `claude.ai` with feature-flag requests. While the user dictates, it also goes to Anthropic's server at `pivot.claude.ai`, which uses it to open the connection to Anthropic's transcription service. The exceptions: a credential that you put in the query string of the manifest URL also reaches Anthropic's server at `pivot.claude.ai` each time the add-in loads, and the server's request logs record it. A Vertex AI sign-in also returns Google's one-time authorization code to `pivot.claude.ai` in the query string, where request logs can record it. The code cannot be exchanged for a token without your OAuth client secret, so keep the client secret out of the manifest URL query string too. See [Keep credentials out of the manifest URL query string](https://claude.com/docs/office-agents/third-party-platforms.md#keep-credentials-out-of-the-manifest-url-query-string) |
 | Identifiers on model requests | Each request for a model response carries the name of the add-in, a random identifier for the device, and a session ID. For a chat message, the session ID is the conversation's ID. The add-in also sends helper requests to the same endpoint. In every Office app, they summarize a long conversation, write the status line shown while Claude thinks, and, when memory is on, check an entry before Claude saves it. In Word and PowerPoint, they check how the document or a slide looks after Claude edits it, and in Word they also check Claude's reasoning before it edits legal language. In Outlook, they rewrite a passage the user selects in a draft, learn the user's writing style from recent sent mail each time the user agrees to it, and, while learning draft preferences is on, learn draft preferences from the user's edits to drafts. Each helper request carries a session ID made from the kind of helper request, the device identifier, and the date in UTC, so helper requests of one kind from one device on one day share a session ID. With a Claude account sign-in, requests also carry the user's account ID. In third-party platform deployments, requests carry no account ID and no email address. The short test requests that the add-in sends to check which models and features your endpoint supports, such as web search and code execution, carry none of these values |
@@ -539,6 +524,7 @@ review to the paths that carry content off the endpoint.
 | Memory figures on a usage event | The event sent when the browser cannot copy a conversation into storage carries the device's RAM as the browser rounds it, such as 8 GB, and the most memory the browser lets the add-in's scripts use, in 1 GB bands from under 1 GB to 4 GB or more. Only browsers built on Chromium report these two figures, including the WebView2 runtime that Office on Windows uses. In other browsers, including the one Office uses on Mac, the event gives them as unknown |
 | Error reports sent to Sentry, with a Claude account sign-in | The user's account ID, the type of error, where in the add-in's code it happened, the name of the tool that failed, and other details about what failed, such as IDs and counts. A report also lists the hosts the add-in contacted, which can include a connector's host, and the add-in pages visited before the error. It also carries the browser's user agent string whole, which names the operating system and usually the browser and its version. Before sending a report, the add-in removes the error text, a failed tool's input, and the names of files, skills, and connectors from the fields known to carry them. The filter matches field names, so it does not remove such text from a field it does not name. Until November 2026, error reports also included the text of the error and those names, which could include conversation and document content |
 | Error reports sent to Sentry, in third-party platform deployments | Once the add-in has loaded the user's sign-in, each report holds only the type of error, where in the code it happened, the add-in's version, the Office app with its platform and version, the sign-in type, and the name of the built-in tool that failed. Reports sent before that point, such as those from the sign-in page, also include other details about what failed, the hosts the add-in contacted, the add-in pages visited, and the browser's user agent string |
+| Crash reports | A metric sent to Anthropic counts errors that the add-in did not catch, with the Office app and its platform and no identifiers. Crash log records go with the add-in's other logs, to Anthropic or your [custom collector](https://claude.com/docs/office-agents/opentelemetry.md). A crash log record includes the type of error, any HTTP status, where in the add-in's code it happened, the add-in's version, and a session ID, but not the error text. With a Claude account sign-in, the add-in sends the log record only when the organization's settings have loaded and allow third-party analytics. In third-party platform deployments, the add-in sends it unless you manage the add-in from the [Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md) |
 | Diagnostic traces, logs, and metrics sent to Anthropic | Counts, durations, error types, the Office API call that failed, the model, request IDs, the names of built-in tools, the Office app and its platform, and a session ID. Metrics also say whether the open file is the sample file that opens when the add-in is installed and whether it is read-only. For that sample file in Word on Windows or Mac, they also give the view that Word shows it in, whether its address has changed since the add-in opened and, if so, whether the new address still looks like the sample file's, and the newest set of Word desktop APIs that this version of Word supports. In Word, they also give the file's Track Changes setting and the kind of list edit Claude attempted: a new bulleted list, a new numbered list, or an item added to a list. For a new list, they also say whether Word accepted the list's style and whether the new paragraphs came out as one list, each from a fixed set of values. In Outlook, when the user presses the button that opens or inserts an email draft that Claude wrote, and the draft isn't already saved in the mailbox, they also give the size of the draft's HTML as one of five ranges, whether it has a table, whether it has a bulleted or numbered list, and whether the add-in changed how its lines are written to fit Outlook's size limit. Traces also carry the Office version and, with a Claude account sign-in, the organization ID. Before sending traces and logs, the add-in removes every field that is not on an allowlist, so they exclude conversation text, document contents, file names, and the names of your connectors and their tools. Before sending metrics, the add-in removes a list of fields that includes file names and connector names |
 | Diagnostic traces sent to Anthropic's API, with a Claude account sign-in | The add-in can also send its traces, with fewer fields, to `api.anthropic.com`. Those requests carry the user's Claude account token, which identifies the account. The add-in sends them only once it has loaded the organization's settings and they name no custom collector, and Anthropic's records show that the organization is not HIPAA-regulated. Claude for Government does not send them |
 | Telemetry sent to a custom OpenTelemetry collector you configure | A collector set in the claude.ai admin console, in the manifest, in Entra ID claims, or by your bootstrap endpoint receives prompt content and tool inputs and outputs, as [What the collector receives](https://claude.com/docs/office-agents/opentelemetry.md#what-the-collector-receives) describes. That path skips the allowlist filter by design. A collector named in an administrator-managed settings document, such as the one the Enterprise Admin Console delivers, receives only the kinds of content that document selects, and no conversation or tool content if it selects none. While the add-in has a custom collector's settings loaded, traces and logs go only to that collector, and metrics still go to Anthropic. Until a collector set in the claude.ai admin console has loaded, and after a read of it fails until a later read succeeds, traces and logs go to Anthropic through the allowlist filter, as [Claude Enterprise organizations](https://claude.com/docs/office-agents/opentelemetry.md#claude-enterprise-organizations) describes. Once the add-in has loaded a collector address that it refuses, as [Address format](https://claude.com/docs/office-agents/opentelemetry.md#address-format) describes, it sends no traces or logs, to that collector or to Anthropic. Metrics are not affected. See [Audit and observability](https://claude.com/docs/office-agents/enterprise-readiness.md#audit-and-observability) |
@@ -548,7 +534,7 @@ review to the paths that carry content off the endpoint.
 | Which limit a draft that didn't open is over, on a metric | Sent to Anthropic with the add-in's other metrics. In Outlook, when the user presses Open on an email draft that Claude wrote and Outlook doesn't open it, the metric that counts the press can say, from a fixed set of values, which of these the add-in counts as over Outlook's limits: the subject, the number of recipients, one recipient's name or address, or the draft's HTML. Usage events and traces don't include this label |
 | Whether a saved draft that didn't open still exists, on a metric | Sent to Anthropic with the add-in's other metrics. In Outlook, when the user presses Open on a draft that Claude saved in the mailbox and Outlook refuses to open it, the add-in asks Microsoft Graph whether the draft still exists. If Graph doesn't say that the draft is gone, the metric that counts the press says whether Graph said that it still exists or the add-in couldn't find out. Usage events and traces don't include this label. If Graph says that the draft is gone, the metric and usage events say so |
 | Details of Claude's scripts and failed tool calls, on diagnostic traces | For Office.js scripts that Claude asks to run in the Excel add-in's chat, including some that the user then declines, whether the script's text contains `.charts`. For a failed tool call in any add-in, where the error reports them, the Office API's error code, from a fixed list or `other`, and whether the error came from a chart object. These fields hold only those fixed values, never the script or the error's text. They go wherever the add-in sends its other traces. A collector named in an administrator-managed settings document also gets them on log records, even with traces off. The `agent.tool_execution` table in [Configure a custom OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md) lists them |
-| The pane's height on a metric | The add-in sends these values to Anthropic with its other metrics. The metric that counts permission prompts shown in the conversation says how tall the add-in's pane and the conversation in it are, each as one of a few ranges of pixels, and how much of the prompt's heading and buttons is in view. It also says how the prompt's buttons are laid out and whether the prompt is of a more sensitive kind: one that shows a tool's input, carries a security warning, or lists a destructive or security-flagged operation or a search of the mailbox. The metric that counts answered prompts says whether the answer came from a mouse, finger, or pen, from a key pressed on one of the prompt's buttons, or from a key pressed elsewhere in the pane. These are fixed values, never the prompt's text. No other metric carries the heights or how a prompt was answered, and neither do usage events |
+| The pane's height on a metric | The add-in sends these values to Anthropic with its other metrics. The metric that counts permission prompts shown in the conversation says how tall the add-in's pane and the conversation in it are, each as one of a few ranges of pixels, and how much of the prompt's heading and buttons is in view. It also says how the prompt's buttons are laid out and whether the prompt is of a more sensitive kind: one that shows a tool's input, carries a security warning, or lists a destructive or security-flagged operation or a search of the mailbox. The metric that counts answered prompts says whether the answer came from a mouse, finger, or pen, from a key pressed on one of the prompt's buttons, or from a key pressed elsewhere in the pane. It also says whether the Enter key was pressed while the prompt was open and no control in the pane had the keyboard's focus. These are fixed values, never the prompt's text. No other metric carries the heights, how a prompt was answered, or whether Enter was pressed, and neither do usage events |
 | Browser, memory, and storage details on metrics | Sent to Anthropic with the add-in's other metrics. Metrics for a database that is created, opens slowly, opens without its tables, or refuses to open, for a page that stops using one until the page reloads, and for a failed operation on saved chat history, carry the browser's family. For a database that refuses to open, and for a page that stops using one, they also carry the browser's major version. The metric for a conversation that the browser could not copy into storage carries the device's RAM as the browser rounds it, and the memory limit for the add-in's scripts in 1 GB bands. When the browser refuses to save a chat for lack of room, a metric carries how much the add-in has stored in the browser, in broad ranges, not exact figures. No metric carries the storage byte counts |
 
 When you
@@ -559,12 +545,13 @@ members sign in with a Claude account. The following applies to them:
   keeps, which count sessions and crashes, carry the identifiers described for
   a Claude account sign-in.
 * The identifiers on these members' model requests include no account ID and no
-  email address.
+  email address. With Microsoft sign-in, the token that the add-in sends to your
+  gateway or Foundry resource identifies the member.
 * Once a member has connected to your provider, error reports follow the row for
   third-party platform deployments. Before that, they follow the row for a
   Claude account sign-in.
 * Files that these members attach are not uploaded to Anthropic, and dictation
-  is not available to them.
+  and icon search are not available to them.
 * The add-in does not send these members' diagnostic traces to
   `api.anthropic.com`.
 * Your organization's setting that turns off third-party analytics does not
@@ -574,37 +561,43 @@ Until September 23, 2026, Anthropic's server sent usage events to Segment, a
 third-party analytics service. These included the text of rating comments and
 any job role a user typed during onboarding or in a later survey.
 
-With a Claude account sign-in, the add-in stops sending usage events and error
-reports for an organization whose Claude settings turn off third-party
-analytics. Usage events go to Anthropic rather than to a third party, and the
-setting still stops them. The add-in applies the setting once it has loaded the
-organization's settings, so events from before that point, such as those during
-sign-in, can still be sent.
+With a Claude account sign-in, the add-in stops sending error reports and most
+usage events for an organization whose Claude settings turn off third-party
+analytics. Usage events go to Anthropic rather than to a third party. The
+add-in applies the setting once it has loaded the organization's settings, so
+events from before that point, such as those during sign-in, can still be sent.
 
 The setting does not stop the following:
 
-* The session records that Sentry keeps, which count sessions and crashes. They
-  can include the user's account ID, and the add-in sends each with the
-  browser's user agent string.
+* A small set of usage events that can stay on after the add-in loads the
+  organization's settings. These carry no conversation content, file contents,
+  or file names.
+* Session records sent to Sentry before the add-in has loaded the organization's
+  settings. These records count sessions and crashes. They can include the
+  user's account ID, and the add-in sends each with the browser's user agent
+  string.
 * Feature-flag requests, and the feature variants the add-in sends directly to
   Anthropic.
 * The identifiers on model requests.
-* The traces, logs, and metrics sent to Anthropic.
+* The traces, logs, and metrics sent to Anthropic, other than crash log records.
 
 In third-party platform deployments, including those managed from the
 Enterprise Admin Console, no add-in setting stops usage events or error reports.
 You can block the Sentry host listed in the
 [network allowlist](https://claude.com/docs/office-agents/third-party-platforms.md#network-allowlist).
+Blocking it does not stop the crash reports sent to Anthropic.
 
 ## Chat history and skills missing after a Microsoft 365 update on Windows
 
 After the September and October 2026 Microsoft 365 updates for Windows,
 Version 2608 and 2609, Office can open the Claude add-in on a new, empty
-storage folder. The add-in then shows its first-run screens and no longer
-lists earlier chat history or uploaded skills. The Instructions field in
+storage folder. The add-in then no longer lists earlier chat history or
+uploaded skills, and it can ask the user to sign in or show its first-run
+screens again. The Instructions field in
 Settings is empty too, and in Outlook so is the Writing style field. Nothing is
 deleted: the earlier data stays on the device in the folder Office used before,
 but the add-in can't reach it and support can't restore it into the add-in.
+The add-in can also open with empty storage after a later update.
 Anthropic is working with Microsoft on this behavior. In the meantime, these
 are the best options:
 
@@ -614,8 +607,11 @@ are the best options:
   claude.ai**. The icon appears only when the add-in connects to claude.ai
   with a Claude account. In third-party platform deployments, including those
   managed from the Enterprise Admin Console, and in Claude for Government,
-  there is no cloud icon, so keep the original file of each skill you upload.
-* Keep any conversation you need with **⋮ > Download Transcript**.
+  there is no cloud icon, so keep the original file of each skill you upload,
+  and copy the text of a drafted or edited skill from **Edit skill**.
+* Keep a record of any conversation you need with **⋮ > Download Transcript**.
+  You can't load the file back into the add-in. For a long conversation, the
+  file can hold summaries in place of some earlier messages.
 * Keep a copy of your Instructions in a document, so that you can enter them
   again after an update empties them. Each Office app keeps its own: in each
   app you use, open **⋮ > Settings** and copy the text under **Instructions**.
@@ -625,10 +621,11 @@ are the best options:
 ### Restore the earlier store on Windows
 
 These steps are for IT administrators, run on the affected PC in a PowerShell
-session signed in as the user. They copy rather than move, and they leave the
-earlier store's own folders unchanged. They rename the current store's folders
-rather than replace them, so the swap can be undone. Undoing the swap deletes
-the copies and anything the user created in them, as the last step describes.
+session signed in as the user. They copy the earlier store and leave its own
+folders unchanged. They rename the current store's folders rather than replace
+them, so the swap can be undone. Undoing the swap takes the copies out of the
+add-in, with anything the user created in them, as
+[Undo the swap on Windows](#undo-the-swap-on-windows) describes.
 The add-in reads one store at a time, so while the earlier store is in
 place, chats created since the update don't appear.
 
@@ -642,7 +639,7 @@ update stay, and the user enters earlier ones again, from a copy if they kept
 one.
 
 In a third-party platform deployment without a Claude account sign-in, earlier
-conversations can stay unlisted after the swap, for one of two reasons:
+conversations can stay unlisted after the swap, for any of these reasons:
 
 * They were saved under a per-installation identifier, which
   [What chat history is keyed to](#what-chat-history-is-keyed-to) describes. The
@@ -653,6 +650,11 @@ conversations can stay unlisted after the swap, for one of two reasons:
   Office supplies it. An Office build without nested app authentication never
   does, as [What chat history is keyed to](#what-chat-history-is-keyed-to)
   describes.
+* They were saved under a different connection, such as an earlier gateway URL.
+  The add-in lists them when that connection is used again. Signing out to
+  change the connection
+  [deletes Outlook conversations](#outlook-data-deleted-when-a-sign-in-ends),
+  including restored ones.
 
 Leave the current Local Storage folder in place, and don't copy the earlier one
 over it. Local storage is one database for the whole browser profile, so the
@@ -663,7 +665,8 @@ of every other address that uses the profile.
 
 Close every Office app, including Outlook, and run the export script from
 [Export a user's data before a device is rebuilt](#export-a-user%E2%80%99s-data-before-a-device-is-rebuilt)
-with an output folder outside the Office folder. Then list every folder
+with an output folder outside the Office folder. Use a new one each time,
+because the script replaces an earlier export. Then list every folder
 under `%LOCALAPPDATA%\Microsoft\Office\16.0\Wef\webview2` whose name
 starts with `https_pivot.claude.ai_0`, with its size and most recent
 write:
@@ -681,10 +684,14 @@ Get-ChildItem -Recurse -Depth 8 -Directory -Force "$env:LOCALAPPDATA\Microsoft\O
 A store in the older format is a pair of folders whose names end in
 `.indexeddb.leveldb` and `.indexeddb.blob`. The WebView2 runtime may
 instead keep a store in the newer format: one folder named exactly
-`https_pivot.claude.ai_0` inside an `IndexedDB` folder. The export script
-copies only stores in the older format. Before you open any Office app,
-copy each folder of that exact name, with everything in it, into a new
-folder of its own inside the output folder.
+`https_pivot.claude.ai_0` inside an `IndexedDB` folder.
+
+The export script copies only stores in the older format, and it can skip
+one that it doesn't recognize. Before you open any Office app, also copy
+every listed folder, with everything in it, into the output folder. Use one
+new subfolder for each `IndexedDB` folder, and note the path it came from.
+
+[Treat the output folder as a secret](#sign-in-and-credentials).
 
 The listing also shows `.blob` folders, and names that end in `.bak` if
 these steps were run before. Compare the `.indexeddb.leveldb` folders and
@@ -732,8 +739,9 @@ Then copy the earlier store's `.leveldb` and `.blob` folders in under
 their original names.
 
 Open the Office app and the Claude pane: the earlier skills
-appear, and so do the earlier chats, except those saved under a
-per-installation identifier. Have the user download the transcripts they
+appear, and so do the earlier chats. In a third-party platform deployment,
+some chats [can stay unlisted](#restore-the-earlier-store-on-windows).
+Have the user download the transcripts they
 need right away and, where the **Skills** menu offers **Save to
 claude.ai**, save each uploaded skill there, because Office can change the
 folder again after a later update.
@@ -742,17 +750,63 @@ While the swap is in place, the copied folders hold the earlier chats and
 skills and everything the user creates from then on, and the renamed
 folders hold the chats and skills created between the update and the swap.
 
-Undoing the swap permanently deletes the chats the user started or
-continued while the earlier store was in place, so have them download those
-transcripts first. It also takes the earlier skills out of the add-in
-again, except those saved to claude.ai. Where the menu doesn't offer
-**Save to claude.ai**, the user can upload each skill's original file again
-with **Upload skill**, unless your organization turns off skill uploads,
-such as with `skills.authoring` in
+### Undo the swap on Windows
+
+Undoing the swap takes the earlier chats and skills out of the add-in again,
+along with those the user created or changed while the earlier store was in
+place. You can't always put that work back, so first have the user download the
+transcripts they need and save each skill to claude.ai, where it stays.
+
+Where the menu doesn't offer **Save to claude.ai**, the user can upload each
+skill's original file again with **Upload skill**. A skill that Claude drafted
+or that the user edited has no up-to-date file, so have the user copy its text
+before the undo: in the **Skills** menu, hover over the skill and click the
+pencil icon, **Edit skill**.
+
+The menu offers none of these actions if your organization turns off skill
+authoring, such as with `skills.authoring` in
 [`disabled_features`](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)
-or on the Enterprise Admin Console's Office Agents page.
-To undo, close every Office app and delete the copied folders. Check that
-they are gone, then remove `.bak` from the renamed ones.
+or on the Enterprise Admin Console's Office Agents page. In that case, keep the
+folders that you move below.
+
+**1. Check for the renamed store**
+
+Close every Office app and go to the `Default\IndexedDB` folder where you
+renamed the folders. If it has neither
+`https_pivot.claude.ai_0.indexeddb.leveldb.bak` nor
+`https_pivot.claude.ai_0.bak`, stop, and don't move or rename anything.
+
+**2. Move the swapped-in store out**
+
+Create a folder on the same drive, outside the Office folder. Move into it
+every folder whose name starts with `https_pivot.claude.ai_0` and doesn't
+end in `.bak`, including any that appeared during the swap. If a move
+fails, try it again, and don't continue until none is left.
+
+**3. Rename the folders back**
+
+Remove `.bak` from the renamed folders. If a rename fails, try it again,
+and don't move any more folders. Check that no name ends in `.bak` before
+you open an Office app.
+
+The moved folders hold a copy of the earlier store and the only copy of what the
+user created during the swap. That includes chats, skills, connector tokens, and
+Claude's memory notes. In Outlook, it also includes the learned writing style,
+draft preferences, and scratchpad. A downloaded transcript isn't a backup of the
+memory notes or those Outlook items.
+
+[Treat the folders as a secret](#sign-in-and-credentials). Signing out doesn't
+delete anything in them. Delete them only after the user confirms that they no
+longer need anything in them.
+
+If the moved folders include a `.leveldb` folder, you can put that store back.
+Use that folder and any moved `.blob` folder as the earlier store, and follow
+every step under
+[Restore the earlier store on Windows](#restore-the-earlier-store-on-windows)
+again, because Office can change its folder after an update.
+
+A moved folder named exactly `https_pivot.claude.ai_0` holds a store in the
+newer format, which those steps can't restore. Don't copy it in.
 
 ## Export a user's data before a device is rebuilt
 
@@ -771,6 +825,41 @@ Export before any of the following:
   history along with the manifest.
 * Roaming-profile or FSLogix cleanup runs against the user's profile.
 * A browser policy such as `ClearBrowsingDataOnExit` is applied to the device.
+
+The export doesn't cover Office on the web, on either platform, or new Outlook
+on Windows. Have their users
+[save their skills, transcripts, Instructions, and Writing style text](#chat-history-and-skills-missing-after-a-microsoft-365-update-on-windows).
+
+On macOS, the script skips `claude-mail-style` and `claude-chat-history-second`.
+To keep them, close Office and also copy each app's storage folder, such as
+`~/Library/Containers/com.microsoft.Outlook/Data/Library/WebKit/WebsiteData`.
+
+On Windows, the script can miss a store and still finish without an error, and
+it replaces an earlier export in the same folder. Before any of these events on
+a Windows device, follow these steps.
+
+**1. Copy the stores in the Office folder**
+
+Follow the "Back up and list the stores" step under
+[Restore the earlier store on Windows](#restore-the-earlier-store-on-windows),
+which copies every store in Office's `Wef\webview2` folder.
+
+**2. Copy any folders that an undo moved out**
+
+[Undoing a swap](#undo-the-swap-on-windows) moves a store out of the Office
+folder. Search the drive for folder names that start with
+`https_pivot.claude.ai_0`, and skip the Office folder and the output folder.
+Copy each set you find into its own new subfolder of the output folder, and
+note the path it came from.
+
+On both Windows and macOS, keep the copies off the device and outside the user's
+profile, and [treat them as a secret](#sign-in-and-credentials).
+
+If the device is going to another person, confirm that the off-device copy holds
+every folder you copied. Then delete any folders that an undo moved out and, if
+it is on the device, the output folder. The add-in's own storage stays until you
+remove the user's operating system profile or wipe the device, and it
+[can hold credentials](#sign-in-and-credentials).
 
 ## Related
 

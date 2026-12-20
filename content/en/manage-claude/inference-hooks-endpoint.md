@@ -138,6 +138,23 @@ The smallest working integration is a server that reads each request and allows 
   end
   server.start
   ```
+
+  ```rust Rust
+  // Run with: cargo run
+  // Drain the body; transcripts can be megabytes.
+  async fn verdict(_body: Bytes) -> Json<Value> {
+      Json(json!({ "action": "allow" }))
+  }
+
+  #[tokio::main]
+  async fn main() -> std::io::Result<()> {
+      let app = Router::new()
+          .fallback(post(verdict))
+          .layer(DefaultBodyLimit::max(64 * 1024 * 1024));
+      let listener = TcpListener::bind("0.0.0.0:8000").await?;
+      axum::serve(listener, app).await
+  }
+  ```
 </CodeGroup>
 
 <Note>
@@ -497,7 +514,7 @@ Once your organization has a signing secret, every request Anthropic sends is si
 
 [Rotating the secret](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#rotate-your-signing-secret) is an immediate cutover, but requests signed with the previous secret can still arrive for about a minute afterward, plus anything already in flight. Have your AI security server accept signatures from both secrets during the switchover so those stragglers aren’t rejected.
 
-The following samples are server implementations, so there is no shell tab: an AI security server is a long-running HTTPS service rather than a one-shot request. Each sample uses only the language’s standard library; the [Standard Webhooks](https://www.standardwebhooks.com/) project also publishes verification libraries for most languages.
+The following samples are server implementations: an AI security server is a long-running HTTPS service rather than a one-shot request. Where a language’s standard library has HMAC, the sample uses no other library. The [Standard Webhooks](https://www.standardwebhooks.com/) project also publishes verification libraries for most languages.
 
 <CodeGroup exclude="shell">
   ```python Python
@@ -534,6 +551,8 @@ The following samples are server implementations, so there is no shell tab: an A
           key = base64.b64decode(secret.removeprefix("whsec_"), validate=True)
       except ValueError:
           return False  # misconfigured secret: reject rather than crash
+      if not key:
+          return False  # empty key: anyone could forge a signature
 
       payload = f"{message_id}.{timestamp}.".encode() + body
       expected = b"v1," + base64.b64encode(
@@ -580,6 +599,10 @@ The following samples are server implementations, so there is no shell tab: an A
     }
 
     const key = Buffer.from(secret.replace(/^whsec_/, ""), "base64");
+    if (key.length === 0) {
+      return false; // empty key: anyone could forge a signature
+    }
+
     const payload = Buffer.concat([Buffer.from(`${messageId}.${timestamp}.`), body]);
     const expected = Buffer.from(
       "v1," + createHmac("sha256", key).update(payload).digest("base64")
@@ -641,6 +664,10 @@ The following samples are server implementations, so there is no shell tab: an A
           {
               return false; // misconfigured secret: reject rather than crash
           }
+          if (key.Length == 0)
+          {
+              return false; // empty key: anyone could forge a signature
+          }
 
           byte[] payload = [.. Encoding.UTF8.GetBytes($"{messageId}.{timestamp}."), .. body];
           var expected = Encoding.UTF8.GetBytes(
@@ -691,6 +718,9 @@ The following samples are server implementations, so there is no shell tab: an A
   	key, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(secret, "whsec_"))
   	if err != nil {
   		return false
+  	}
+  	if len(key) == 0 {
+  		return false // empty key: anyone could forge a signature
   	}
 
   	mac := hmac.New(sha256.New, key)
@@ -810,6 +840,9 @@ The following samples are server implementations, so there is no shell tab: an A
       if ($key === false) {
           return false;
       }
+      if ($key === '') {
+          return false; // empty key: anyone could forge a signature
+      }
 
       $payload = "{$messageId}.{$timestamp}." . $body;
       $expected = 'v1,' . base64_encode(hash_hmac('sha256', $payload, $key, binary: true));
@@ -854,6 +887,7 @@ The following samples are server implementations, so there is no shell tab: an A
     rescue ArgumentError
       return false # misconfigured secret: reject rather than crash
     end
+    return false if key.empty? # empty key: anyone could forge a signature
 
     # Feed the body separately so its encoding never has to match the prefix's.
     hmac = OpenSSL::HMAC.new(key, "SHA256")
@@ -867,6 +901,54 @@ The following samples are server implementations, so there is no shell tab: an A
         OpenSSL.fixed_length_secure_compare(candidate, expected)
     end
   end
+  ```
+
+  ```rust Rust
+  use std::time::{SystemTime, UNIX_EPOCH};
+
+  use base64::prelude::*;
+  use hmac::{Hmac, KeyInit, Mac};
+  use http::HeaderMap;
+  use sha2::Sha256;
+
+  const TOLERANCE_SECONDS: u64 = 300;
+
+  /// Returns true if the body was signed by Anthropic for this organization.
+  fn verify(secret: &str, headers: &HeaderMap, body: &[u8]) -> bool {
+      // HeaderMap looks names up case-insensitively.
+      let header = |name| headers.get(name)?.to_str().ok();
+      let (Some(message_id), Some(timestamp), Some(signatures)) = (
+          header("webhook-id"),
+          header("webhook-timestamp"),
+          header("webhook-signature"),
+      ) else {
+          return false; // unsigned request: not from Anthropic
+      };
+
+      let now = SystemTime::now().duration_since(UNIX_EPOCH);
+      let (Ok(now), Ok(signed_at)) = (now, timestamp.parse()) else {
+          return false;
+      };
+      if now.as_secs().abs_diff(signed_at) > TOLERANCE_SECONDS {
+          return false; // replayed, or the clocks disagree
+      }
+
+      let key = match BASE64_STANDARD.decode(secret.trim_prefix("whsec_")) {
+          Ok(key) if !key.is_empty() => key,
+          _ => return false, // misconfigured secret: reject rather than crash
+      };
+
+      let mac = Hmac::<Sha256>::new_from_slice(&key)
+          .expect("HMAC takes a key of any length")
+          .chain_update(format!("{message_id}.{timestamp}."))
+          .chain_update(body);
+
+      // verify_slice() compares in constant time.
+      signatures
+          .split_whitespace()
+          .filter_map(|candidate| BASE64_STANDARD.decode(candidate.strip_prefix("v1,")?).ok())
+          .any(|signature| mac.clone().verify_slice(&signature).is_ok())
+  }
   ```
 </CodeGroup>
 
@@ -898,7 +980,7 @@ Enforcement adds your AI security server’s round trip to the latency of every 
 
 ### Source IP addresses
 
-Requests to your AI security server originate from `160.79.106.0/24`, part of Anthropic’s published [outbound IP ranges](https://platform.claude.com/docs/en/api/ip-addresses). Allowlist that block, not the inbound ranges on the same page, which don’t cover it. Allowlisting narrows your server’s exposure, but it is not a substitute for signature verification: the block carries Anthropic egress traffic beyond Inference hooks.
+Requests to your AI security server originate from `160.79.104.0/21` or `153.61.216.0/21`, part of Anthropic’s published [outbound IP ranges](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses). Allowlist those blocks, not the inbound ranges on the same page, which don’t cover all of them. Allowlisting narrows your server’s exposure, but it is not a substitute for signature verification: the blocks carry Anthropic egress traffic beyond Inference hooks.
 
 ## Forward compatibility
 

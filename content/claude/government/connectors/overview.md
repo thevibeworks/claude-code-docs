@@ -55,7 +55,7 @@ Go to **Settings > Config**, open the **Connectors** card, and click **Add conne
 * **Server URL** is the address of the server's MCP endpoint. It must begin with `https://`. Enter the address the server answers on, not one that redirects to it. Claude Desktop [connects to it directly from each member's device](https://claude.com/docs/government/security/security-and-data-handling.md#connectors), so the server, and its sign-in provider if it uses OAuth, must be reachable from those devices. You do not need to ask Anthropic to allow either address.
 * **Transport** selects how Claude talks to the server. Choose HTTP or SSE to match what your server supports.
 * **Authentication** selects how Claude proves who it is to the server:
-  * **None** is for a server that needs no sign-in. If the server asks for sign-in anyway, Claude Desktop [lets each member sign in](https://claude.com/docs/third-party/claude-desktop/extensions.md#oauth-sign-in).
+  * **None** is for a server that needs no sign-in. If the server asks for sign-in anyway, Claude Desktop [lets each member sign in](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#oauth-sign-in).
   * **Header (shared secret)** sends a fixed header (for example, an authorization token) with every request; the value is stored securely and shown as `••••` after you save, and each member's app receives it.
   * **OAuth (members sign in)** has each member sign in on first use, and their tokens stay on their own machine. Choose it when the server's sign-in provider lets apps register themselves (dynamic client registration).
   * **OAuth (pre-registered app)** also has each member sign in, through an app you register with the server's sign-in provider ahead of time. Choose it when the provider has you create an app and copy its client ID.
@@ -66,7 +66,7 @@ When you choose either OAuth option, a confirmation checkbox appears on the fina
 
 ### Register an app for sign-in
 
-For **OAuth (pre-registered app)**, add Claude Desktop's [redirect URI](https://claude.com/docs/third-party/claude-desktop/extensions.md#oauth-sign-in), `http://127.0.0.1:53280/callback`, to the app's registration with your sign-in provider. If the registration uses another port or `localhost`, set **Callback port** or **Callback host** in the wizard to match. Have the app's client ID ready, and for a single-tenant Microsoft Entra app its tenant ID and scope as well.
+For **OAuth (pre-registered app)**, add Claude Desktop's [redirect URI](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#oauth-sign-in), `http://127.0.0.1:53280/callback`, to the app's registration with your sign-in provider. If the registration uses another port or `localhost`, set **Callback port** or **Callback host** in the wizard to match. Have the app's client ID ready, and for a single-tenant Microsoft Entra app its tenant ID and scope as well.
 
 For the Claude Code command-line tool, set **Callback port** to the port you registered for Claude Desktop. Also add `http://localhost:PORT/callback`, with that port, to the registration. A connector with a tenant ID is not delivered to the command-line tool.
 
@@ -92,7 +92,7 @@ A saved connector reaches members as described under [When changes take effect](
 
 ### Connection to server failed
 
-If **Connect** in Claude Desktop shows "Connection to server failed. You can try again.", check first that the device can reach the server's address, that the app you registered lists the redirect URI, and that no other program is using the callback port. When the provider doesn't list the redirect URI, its own error page opens in the member's browser. In the other two cases the member's [`main.log`](https://claude.com/docs/government/deploy-desktop/configure#troubleshooting) records the reason. [How OAuth sign-in works](https://claude.com/docs/third-party/claude-desktop/extensions.md#how-oauth-sign-in-works) lists other causes.
+If **Connect** in Claude Desktop shows "Connection to server failed. You can try again.", check first that the device can reach the server's address, that the app you registered lists the redirect URI, and that no other program is using the callback port. When the provider doesn't list the redirect URI, its own error page opens in the member's browser. In the other two cases the member's [`main.log`](https://claude.com/docs/government/deploy-desktop/configure#troubleshooting) records the reason. [Troubleshoot sign-in](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#troubleshoot-sign-in) lists other causes.
 
 ## Editing and removing a connector
 

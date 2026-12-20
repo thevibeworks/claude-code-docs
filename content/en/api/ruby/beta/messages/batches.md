@@ -1156,23 +1156,27 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 Create a cache control breakpoint at this content block.
 
-              - `content: optional String | Array[BetaTextBlockParam]`
+              - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
                 - `String = String`
 
-                - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+                - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-                  - `type: :text`
+                  - `class BetaTextBlockParam`
 
-                  - `text: String`
+                  - `class BetaMCPToolResultImageBlockParam`
 
-                    minLength: 1
+                    An image from an MCP tool's result, sent back from an earlier response.
 
-                  - `cache_control: optional BetaCacheControlEphemeral | nil`
+                    - `type: :image`
 
-                    Create a cache control breakpoint at this content block.
+                    - `source: BetaBase64ImageSource`
 
-                  - `citations: optional Array[BetaTextCitationParam] | nil`
+                      The image's media type and base64 data.
+
+                    - `transformations: optional BetaImageTransformationsParam | nil`
+
+                      Configures the transformations the server applies to this image before the model observes it.
 
               - `is_error: optional bool`
 
@@ -1230,7 +1234,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                   instead be a reference to a tool defined earlier in `messages`, or a
                   `tool_definition` object that carries an inline tool definition in
                   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                   offered to the model from this point in the conversation onward.
 
                   - `type: :tool_addition`
@@ -1274,7 +1278,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                       A tool defined by value: `definition` is a `tools` entry (any kind
                       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                      also requires the `mcp-client-2026-09-15` beta.
+                      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                       - `type: :tool_definition`
 
@@ -3352,7 +3356,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `class BetaRequestToolRemovalBlock`
@@ -3475,7 +3479,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `class BetaRequestToolRemovalBlock`
@@ -4377,49 +4381,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `user_profile_id: optional String` (header parameter)
 
@@ -4568,7 +4534,11 @@ beta_message_batch = anthropic.beta.messages.batches.create(
   requests: [
     {
       custom_id: "my-custom-id-1",
-      params: {max_tokens: 1024, messages: [{content: "Hello, world", role: :user}], model: Anthropic::Model::CLAUDE_OPUS_5_5}
+      params: {
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      }
     }
   ]
 )
@@ -4725,49 +4695,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `workspace_id: optional String` (header parameter)
 
@@ -5058,49 +4990,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `workspace_id: optional String` (header parameter)
 
@@ -5388,49 +5282,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `workspace_id: optional String` (header parameter)
 
@@ -5711,49 +5567,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `workspace_id: optional String` (header parameter)
 
@@ -5771,7 +5589,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `message_batch_id: String`
+
+    ID of the Message Batch.
+
   - `id: String`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -5804,6 +5628,7 @@ puts(beta_deleted_message_batch)
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -5936,49 +5761,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `:"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `:"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `:"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 - `workspace_id: optional String` (header parameter)
 
@@ -6765,21 +6552,39 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `type: :mcp_tool_result`
 
-            - `content: String | Array[BetaTextBlock]`
+            - `content: String | Array[BetaMCPToolResultContent]`
 
               - `String = String`
 
-              - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+              - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-                - `type: :text`
+                - `class BetaTextBlock`
 
-                - `citations: Array[BetaTextCitation] | nil`
+                - `class BetaMCPToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `type: :image`
 
-                - `text: String`
+                  - `source: BetaBase64ImageSource`
+
+                    The image's media type and base64 data.
+
+                    - `type: :base64`
+
+                    - `data: String`
+
+                      format: byte
+
+                    - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                      - `:"image/jpeg"`
+
+                      - `:"image/png"`
+
+                      - `:"image/gif"`
+
+                      - `:"image/webp"`
 
             - `is_error: bool`
 
@@ -6797,17 +6602,18 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           - `class BetaCompactionBlock`
 
-            A compaction block returned when autocompact is triggered.
+            A summary that stands in for the messages it summarizes.
 
-            When content is None, it indicates the compaction failed to produce a valid
-            summary (e.g., malformed output from the model). Clients may round-trip
-            compaction blocks with null content; the server treats them as no-ops.
+            A block that carries a `signature` (the compact-2026-09-04 beta) never has
+            null content. A block without a `signature` has null content when no
+            summary was produced. A block with null content can be sent back as
+            returned, and the server ignores it.
 
             - `type: :compaction`
 
             - `content: String | nil`
 
-              Summary of compacted content, or null if compaction failed
+              The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
             - `encrypted_content: String | nil`
 
@@ -6819,7 +6625,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `tool_changes: optional Array[BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock] | nil`
 
-              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+              Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
               - `class BetaResponseToolAdditionBlock`
 
@@ -9002,7 +8808,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `:frontier_llm`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `:reasoning_extraction`
 
@@ -9193,7 +8999,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `:frontier_llm`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `:reasoning_extraction`
 
@@ -9907,7 +9713,13 @@ end
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `message_batch_id: String`
+
+    ID of the Message Batch.
+
   - `id: String`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -10904,21 +10716,39 @@ end
 
             - `type: :mcp_tool_result`
 
-            - `content: String | Array[BetaTextBlock]`
+            - `content: String | Array[BetaMCPToolResultContent]`
 
               - `String = String`
 
-              - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+              - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-                - `type: :text`
+                - `class BetaTextBlock`
 
-                - `citations: Array[BetaTextCitation] | nil`
+                - `class BetaMCPToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `type: :image`
 
-                - `text: String`
+                  - `source: BetaBase64ImageSource`
+
+                    The image's media type and base64 data.
+
+                    - `type: :base64`
+
+                    - `data: String`
+
+                      format: byte
+
+                    - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                      - `:"image/jpeg"`
+
+                      - `:"image/png"`
+
+                      - `:"image/gif"`
+
+                      - `:"image/webp"`
 
             - `is_error: bool`
 
@@ -10936,17 +10766,18 @@ end
 
           - `class BetaCompactionBlock`
 
-            A compaction block returned when autocompact is triggered.
+            A summary that stands in for the messages it summarizes.
 
-            When content is None, it indicates the compaction failed to produce a valid
-            summary (e.g., malformed output from the model). Clients may round-trip
-            compaction blocks with null content; the server treats them as no-ops.
+            A block that carries a `signature` (the compact-2026-09-04 beta) never has
+            null content. A block without a `signature` has null content when no
+            summary was produced. A block with null content can be sent back as
+            returned, and the server ignores it.
 
             - `type: :compaction`
 
             - `content: String | nil`
 
-              Summary of compacted content, or null if compaction failed
+              The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
             - `encrypted_content: String | nil`
 
@@ -10958,7 +10789,7 @@ end
 
             - `tool_changes: optional Array[BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock] | nil`
 
-              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+              Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
               - `class BetaResponseToolAdditionBlock`
 
@@ -13141,7 +12972,7 @@ end
 
                 - `:frontier_llm`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `:reasoning_extraction`
 
@@ -13332,7 +13163,7 @@ end
 
             - `:frontier_llm`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `:reasoning_extraction`
 
@@ -14805,21 +14636,39 @@ end
 
           - `type: :mcp_tool_result`
 
-          - `content: String | Array[BetaTextBlock]`
+          - `content: String | Array[BetaMCPToolResultContent]`
 
             - `String = String`
 
-            - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+            - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-              - `type: :text`
+              - `class BetaTextBlock`
 
-              - `citations: Array[BetaTextCitation] | nil`
+              - `class BetaMCPToolResultImageBlock`
 
-                Citations supporting the text block.
+                An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                - `type: :image`
 
-              - `text: String`
+                - `source: BetaBase64ImageSource`
+
+                  The image's media type and base64 data.
+
+                  - `type: :base64`
+
+                  - `data: String`
+
+                    format: byte
+
+                  - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                    - `:"image/jpeg"`
+
+                    - `:"image/png"`
+
+                    - `:"image/gif"`
+
+                    - `:"image/webp"`
 
           - `is_error: bool`
 
@@ -14837,17 +14686,18 @@ end
 
         - `class BetaCompactionBlock`
 
-          A compaction block returned when autocompact is triggered.
+          A summary that stands in for the messages it summarizes.
 
-          When content is None, it indicates the compaction failed to produce a valid
-          summary (e.g., malformed output from the model). Clients may round-trip
-          compaction blocks with null content; the server treats them as no-ops.
+          A block that carries a `signature` (the compact-2026-09-04 beta) never has
+          null content. A block without a `signature` has null content when no
+          summary was produced. A block with null content can be sent back as
+          returned, and the server ignores it.
 
           - `type: :compaction`
 
           - `content: String | nil`
 
-            Summary of compacted content, or null if compaction failed
+            The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
           - `encrypted_content: String | nil`
 
@@ -14859,7 +14709,7 @@ end
 
           - `tool_changes: optional Array[BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock] | nil`
 
-            The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+            Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
             - `class BetaResponseToolAdditionBlock`
 
@@ -17042,7 +16892,7 @@ end
 
               - `:frontier_llm`
 
-                The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
               - `:reasoning_extraction`
 
@@ -17233,7 +17083,7 @@ end
 
           - `:frontier_llm`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `:reasoning_extraction`
 
@@ -18668,21 +18518,39 @@ end
 
         - `type: :mcp_tool_result`
 
-        - `content: String | Array[BetaTextBlock]`
+        - `content: String | Array[BetaMCPToolResultContent]`
 
           - `String = String`
 
-          - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+          - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-            - `type: :text`
+            - `class BetaTextBlock`
 
-            - `citations: Array[BetaTextCitation] | nil`
+            - `class BetaMCPToolResultImageBlock`
 
-              Citations supporting the text block.
+              An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              - `type: :image`
 
-            - `text: String`
+              - `source: BetaBase64ImageSource`
+
+                The image's media type and base64 data.
+
+                - `type: :base64`
+
+                - `data: String`
+
+                  format: byte
+
+                - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                  - `:"image/jpeg"`
+
+                  - `:"image/png"`
+
+                  - `:"image/gif"`
+
+                  - `:"image/webp"`
 
         - `is_error: bool`
 
@@ -18700,17 +18568,18 @@ end
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
         - `type: :compaction`
 
         - `content: String | nil`
 
-          Summary of compacted content, or null if compaction failed
+          The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
         - `encrypted_content: String | nil`
 
@@ -18722,7 +18591,7 @@ end
 
         - `tool_changes: optional Array[BetaResponseToolAdditionBlock | BetaResponseToolRemovalBlock] | nil`
 
-          The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+          Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
           - `class BetaResponseToolAdditionBlock`
 
@@ -20905,7 +20774,7 @@ end
 
             - `:frontier_llm`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `:reasoning_extraction`
 
@@ -21096,7 +20965,7 @@ end
 
         - `:frontier_llm`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `:reasoning_extraction`
 

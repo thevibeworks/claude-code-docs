@@ -6,15 +6,15 @@ This article explains what happens to projects, chats, and skills when a member 
 
 If you are a non-Owner member of a Team or Enterprise plan, you will need to contact an organization Owner to have your account removed.
 
-Removing a user from your organization doesn’t delete their account or data. If you’re an Owner or Primary Owner, you can ask Support to permanently delete a removed user’s account and data:
+Removing a user from your organization doesn’t delete their account or data. If you’re an Owner or Primary Owner, you can ask Support to permanently delete a removed user’s account:
 
 1. If you need a copy of the user’s data, run an organization **[data export](https://support.claude.com/en/articles/13346720)** from the Primary Owner’s account first. The export still includes a removed user’s data. It lists the user’s artifacts as links, not copies. You may not be able to open private ones, and the links stop working once the account is deleted. Data exports don't include the new version of projects (beta) yet.
 
 2. If your organization provisions users through SCIM, remove the user in your identity provider (IdP). Otherwise, they may be provisioned again.
 
-3. **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** from your own email address. Include the user’s email address, and confirm in writing that their account and data should be deleted.
+3. **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** from your own email address. Include the user’s email address, and confirm in writing that their account should be deleted.
 
-**Important:** Deletion is permanent and can’t be undone.
+**Important:** Deletion is permanent and can’t be undone. This also deletes any personal Claude account the user has with that email address, including its chats. It doesn't delete the chats and other data they created in your organization.
 
 ## Delete organization-level accounts
 
@@ -44,7 +44,7 @@ Data exports don't include the new version of projects (beta) yet.
 
 ## Will a user's skills still be accessible after removing them?
 
-Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear under **[Customize > Skills](https://claude.ai/new#settings/customize-skills)**, where they can download them.
+Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear in **[their skills list](https://claude.ai/customize/skills/yours)**, where they can download them.
 
 ## Will a user’s artifacts still be accessible after removing them?
 

@@ -98,7 +98,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
   </Card>
 
   <Card title="Prompting Claude Sonnet 5" icon="lightbulb" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5">
-    Model-specific prompting guidance.
+    Behavioral differences and prompting patterns specific to Claude Sonnet 5.
   </Card>
 
   <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
@@ -110,7 +110,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
   </Card>
 
   <Card title="Context windows" icon="stack" href="https://platform.claude.com/docs/en/build-with-claude/context-windows">
-    Holds 1M tokens by default. How the window is counted and managed.
+    What counts toward the 1M-token context window and how to manage it.
   </Card>
 </CardGroup>
 

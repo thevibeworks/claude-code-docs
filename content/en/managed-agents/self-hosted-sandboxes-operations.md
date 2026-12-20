@@ -48,13 +48,13 @@ For the credentials that replace the organization API key and the environment ke
 
 ## Read queue depth
 
-`GET /v1/environments/{environment_id}/work/stats` (python, typescript, ruby: `client.beta.environments.work.stats()`; go, csharp: `client.Beta.Environments.Work.Stats()`; java: `client.beta().environments().work().stats()`; php: `$client->beta->environments->work->stats()`; cli: `ant beta:environments:work stats`) returns the queue state for an environment:
+`GET /v1/environments/{environment_id}/work/stats` (python, typescript, ruby: `client.beta.environments.work.stats()`; go, csharp: `client.Beta.Environments.Work.Stats()`; java, rust: `client.beta().environments().work().stats()`; php: `$client->beta->environments->work->stats()`; cli: `ant beta:environments:work stats`) returns the queue state for an environment:
 
 | Field | Meaning | Use it to |
 | ----- | ----- | ----- |
 | `depth` (csharp, go: `Depth`) | Items waiting to be claimed. | Scale your worker fleet or alert on backlog. |
 | `pending` (csharp, go: `Pending`) | Items claimed by a worker but not yet acknowledged. The worker helpers acknowledge each item before processing it, so this stays near zero in normal operation. | Detect a worker that stalled between claiming and acknowledging: alert on a sustained non-zero value. |
-| `oldest_queued_at` (java, php: `oldestQueuedAt`; csharp, go: `OldestQueuedAt`) | Timestamp of the oldest item still in the queue, either waiting to be claimed or claimed but not yet acknowledged. `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) when there is no such item. | See how long the oldest item has waited. |
+| `oldest_queued_at` (java, php: `oldestQueuedAt`; csharp, go: `OldestQueuedAt`) | Timestamp of the oldest item still in the queue, either waiting to be claimed or claimed but not yet acknowledged. `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) when there is no such item. | See how long the oldest item has waited. |
 | `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) | Workers that have polled in the last 30 seconds. | Alert on liveness. |
 
 <CodeGroup>
@@ -168,6 +168,22 @@ For the credentials that replace the organization API key and the environment ke
 
   puts "depth=#{stats.depth} pending=#{stats.pending}"
   ```
+
+  ```rust Rust
+  use anthropic::Client;
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+
+      let environment_id = std::env::var("ANTHROPIC_ENVIRONMENT_ID")?;
+      let work = client.beta().environments().work();
+      let stats = work.stats(environment_id).await?;
+
+      println!("depth={} pending={}", stats.depth, stats.pending);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -182,11 +198,11 @@ For the credentials that replace the organization API key and the environment ke
 
 ## Stop a session gracefully
 
-Use `POST /v1/environments/{environment_id}/work/{work_id}/stop` (python, typescript, ruby: `client.beta.environments.work.stop()`; go, csharp: `client.Beta.Environments.Work.Stop()`; java: `client.beta().environments().work().stop()`; php: `$client->beta->environments->work->stop()`; cli: `ant beta:environments:work stop`) to ask the worker handling a specific session to shut it down.
+Use `POST /v1/environments/{environment_id}/work/{work_id}/stop` (python, typescript, ruby: `client.beta.environments.work.stop()`; go, csharp: `client.Beta.Environments.Work.Stop()`; java, rust: `client.beta().environments().work().stop()`; php: `$client->beta->environments->work->stop()`; cli: `ant beta:environments:work stop`) to ask the worker handling a specific session to shut it down.
 
 By default, the work item moves to `stopping`. The worker detects this on its next lease heartbeat, cancels the session’s in-flight tool calls, and confirms the shutdown. The work item then becomes `stopped`. A Python SDK worker can’t cancel a synchronous custom tool (one defined with `@beta_tool`). It first waits up to 150 seconds in total for such calls to finish. Then, it leaves any unfinished tool running and posts an error result for its call.
 
-Pass `force: true` (python: `force=True`; csharp: `Force = true`; go: `BetaSelfHostedWorkStopRequest: anthropic.BetaSelfHostedWorkStopRequestParam{Force: anthropic.Bool(true)}`; java: `.force(true)`; cli: `--force`) to mark the work item `stopped` immediately instead of waiting for the worker’s confirmation. A forced stop doesn’t end an in-flight tool call any sooner, because the worker still detects the stop on its next heartbeat.
+Pass `force: true` (python: `force=True`; csharp: `Force = true`; go: `BetaSelfHostedWorkStopRequest: anthropic.BetaSelfHostedWorkStopRequestParam{Force: anthropic.Bool(true)}`; java, rust: `.force(true)`; cli: `--force`) to mark the work item `stopped` immediately instead of waiting for the worker’s confirmation. A forced stop doesn’t end an in-flight tool call any sooner, because the worker still detects the stop on its next heartbeat.
 
 Because these calls run from your operations tooling rather than the worker host, `ANTHROPIC_WORK_ID` isn’t set automatically. Set it to the target work item’s ID before running the following examples. To find a work item’s ID, call [List Work Items](https://platform.claude.com/docs/en/api/beta/environments/work/list) with the environment key, sent as `Authorization: Bearer $ANTHROPIC_ENVIRONMENT_KEY`. That endpoint rejects your organization API key.
 
@@ -324,6 +340,24 @@ Because these calls run from your operations tooling rather than the worker host
   )
 
   puts work.state
+  ```
+
+  ```rust Rust
+  use anthropic::{Client, types::beta::environments::work::WorkStopParams};
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = WorkStopParams::builder()
+          .environment_id(std::env::var("ANTHROPIC_ENVIRONMENT_ID")?)
+          .work_id(std::env::var("ANTHROPIC_WORK_ID")?)
+          .build();
+      let work = client.beta().environments().work().stop(params).await?;
+
+      println!("{}", work.state);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

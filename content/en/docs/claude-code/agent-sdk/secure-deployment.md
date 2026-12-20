@@ -32,8 +32,68 @@ Claude Code includes several security features that address common concerns. See
 
 * **Permissions system**: Permission rules decide whether a tool call runs, is blocked, or asks for approval first. For the forms a Bash rule misses and how rules combine with permission modes, see [What a Bash rule doesn't match](https://code.claude.com/docs/en/permissions.md#bash-rule-limits) and [Configure permissions](https://code.claude.com/docs/en/agent-sdk/permissions.md). Administrators can also set rules in [managed settings](https://code.claude.com/docs/en/permissions.md#managed-settings).
 * **Critical-path removals**: With the permission mode set to `default`, an `rm` or `rmdir` command recognized as removing your working directory or another [critical path](https://code.claude.com/docs/en/permission-modes.md#critical-paths) needs approval. A matching allow rule doesn't skip that approval. This is a permission gate, not a sandbox. To control what the agent can write, use [filesystem controls](#filesystem-configuration).
+  * Under the sandbox's [auto-allow mode](https://code.claude.com/docs/en/sandbox-setup.md#auto-allow-mode), some critical-path removals in [inline scripts](https://code.claude.com/docs/en/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) run without that approval.
 * **Web search summarization**: Search results are summarized rather than passing raw content directly into the context, reducing the risk of prompt injection from malicious web content.
 * **Sandbox mode**: Bash commands can run in a sandboxed environment that restricts filesystem and network access. See the [sandboxing documentation](https://code.claude.com/docs/en/sandboxing.md) for details.
+
+## Working directories you don't trust
+
+When your application passes a directory in the `cwd` option, such as a repository a user picked or cloned, the session loads project configuration from that directory with no [trust dialog](https://code.claude.com/docs/en/permissions.md#what-runs-before-you-trust-a-folder).
+
+> [!WARNING]
+>
+> If you omit the `settingSources` option or include `"project"` or `"local"` in it, a session can run commands from the working directory when it starts:
+>
+> * `"project"`: the session loads `.claude/settings.json`, runs its [`SessionStart` hooks](https://code.claude.com/docs/en/hooks#sessionstart), and can start the MCP servers in [`.mcp.json`](https://code.claude.com/docs/en/agent-sdk/mcp#add-a-server-from-a-config-file)
+> * `"local"`: the session loads `.claude/settings.local.json` and runs its `SessionStart` hooks
+
+To skip the directory's settings, hooks, and `.mcp.json` servers, pass [`settingSources: ["user"]`](https://code.claude.com/docs/en/agent-sdk/claude-code-features#control-filesystem-settings-with-settingsources), or `setting_sources=["user"]` in Python. User-level hooks and MCP servers of the account that runs the process still run in the working directory. A user-level hook whose command is a relative path, such as `./check.sh`, runs the directory's `check.sh`.
+
+This example sets the `settingSources` option to `["user"]` for a session in the directory the user picked:
+
+```typescript TypeScript theme={null}
+import { query } from "@anthropic-ai/claude-agent-sdk";
+
+for await (const message of query({
+  prompt: "What files are here?",
+  options: {
+    cwd: "/path/to/untrusted-project",
+    // Skip the directory's settings, hooks, and .mcp.json servers
+    settingSources: ["user"],
+  },
+})) {
+  console.log(message);
+}
+```
+
+```python Python theme={null}
+import asyncio
+
+from claude_agent_sdk import ClaudeAgentOptions, query
+
+
+async def main():
+    async for message in query(
+        prompt="What files are here?",
+        options=ClaudeAgentOptions(
+            cwd="/path/to/untrusted-project",
+            # Skip the directory's settings, hooks, and .mcp.json servers
+            setting_sources=["user"],
+        ),
+    ):
+        print(message)
+
+
+asyncio.run(main())
+```
+
+To confirm that the session skips the directory's hooks, point the `cwd` option at a test directory whose `.claude/settings.json` has a `SessionStart` hook that writes a file, then run the example. The file doesn't appear. If you remove the `settingSources` option and run the example again, the file appears.
+
+To also skip the account's user-level hooks and MCP servers, pass `settingSources: []`. If you use the Python SDK, check [Settings sources default](https://code.claude.com/docs/en/agent-sdk/migration-guide.md#settings-sources-default) for the release from which an empty list takes effect. For inputs that still load, such as managed policy settings, see [What settingSources does not control](https://code.claude.com/docs/en/agent-sdk/claude-code-features.md#what-settingsources-does-not-control).
+
+> [!NOTE]
+>
+> If you set the `settingSources` option to `["user"]` or `[]`, Claude can still act in the directory, read its files, and be influenced by what they say. When a directory's contents are untrusted, also apply [isolation technologies](#isolation-technologies).
 
 ## Security principles
 
@@ -90,9 +150,9 @@ The main advantage is simplicity: no Docker configuration, container images, or 
 
 **How it works:**
 
-* **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to block writes outside allowed paths and reads of denied paths
+* **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to apply your write allowlist and read deny list by path
 * **Network**: Runs commands in their own network namespace (Linux) or under a Seatbelt profile (macOS) and routes their traffic through a built-in proxy that allows the configured domains. A connection to an outside host that skips the proxy fails.
-* **Configuration**: JSON-based allowlists for domains and filesystem paths
+* **Configuration**: JSON-based lists of domains and filesystem paths
 
 **Setup:**
 
@@ -102,7 +162,7 @@ For the install, configuration, and launch steps, see [Set up and launch the run
 
 1. **Same-host kernel**: Unlike VMs, sandboxed processes share the host kernel. A kernel vulnerability could theoretically enable escape. For some threat models this is acceptable, but if you need kernel-level isolation, use gVisor or a separate VM.
 
-2. **No TLS inspection**: By default, the proxy enforces the allowlist based on the client-supplied hostname and doesn't terminate or inspect encrypted traffic. Code running inside the sandbox can potentially use [domain fronting](https://en.wikipedia.org/wiki/Domain_fronting) or similar techniques to reach hosts outside the allowlist. If your threat model requires stronger guarantees, use a TLS-terminating proxy that inspects traffic, as [Traffic forwarding](#traffic-forwarding) describes. For more information, see the [sandboxing security limitations](https://code.claude.com/docs/en/sandboxing.md#security-limitations).
+2. **No TLS inspection**: By default, the proxy enforces the allowlist based on the client-supplied hostname and doesn't terminate or inspect encrypted traffic. Code running inside the sandbox can potentially use [domain fronting](https://en.wikipedia.org/wiki/Domain_fronting) or similar techniques to reach hosts outside the allowlist. If your threat model requires stronger guarantees, use a TLS-terminating proxy that inspects traffic, as [Traffic forwarding](#traffic-forwarding) describes. For more information, see the [sandboxing security limitations](https://code.claude.com/docs/en/sandbox-reference.md#sandbox-network-proxy).
 
 3. **Credentials for allowed domains**: If the agent has permissive credentials for an allowed domain, ensure it cannot use that domain to trigger other network requests or to exfiltrate data.
 

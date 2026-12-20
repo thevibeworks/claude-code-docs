@@ -14,7 +14,7 @@ You can't change your billing address in settings. Contact your Anthropic accoun
 
 ### API (usage tiers / self-serve)
 
-Your billing address is tied to your payment method. Update your payment method by navigating to **[Settings > Billing in the Claude Console](https://platform.claude.com/settings/billing)** and clicking the pencil icon to the right of your current card number to change your billing address.
+Your billing address is tied to your payment method. Update your payment method by navigating to the **[Billing page in the Claude Console](https://platform.claude.com/spending/billing)** and clicking the pencil icon to the right of your current card number to change your billing address.
 
 ### Paid API contracts
 

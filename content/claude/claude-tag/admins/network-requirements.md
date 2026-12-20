@@ -12,13 +12,13 @@ agent:
 
 # Network requirements
 
-> Claude Tag reaches your services from Anthropic's published outbound IP addresses, over HTTP and HTTPS only.
+> Claude Tag in an Anthropic-hosted environment reaches your services from Anthropic's published outbound IP addresses, over HTTP and HTTPS only.
 
-If a service you want to connect (a data warehouse, an internal API, a GitHub organization with an IP allow list) restricts access by source IP, add Anthropic's outbound IP addresses to its allowlist. Hand this page to the team that manages it.
+If your sessions run in an Anthropic-hosted environment and a service you want to connect (a data warehouse, an internal API, a GitHub organization with an IP allow list) restricts access by source IP, add Anthropic's outbound IP addresses to its allowlist. For sessions behind a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic), check [where requests come from](#add-anthropic%E2%80%99s-outbound-ip-addresses-to-your-allowlist). Share this page with the team that manages the allowlist.
 
 ## Add Anthropic's outbound IP addresses to your allowlist
 
-Requests from Claude to your services originate from Anthropic's network. The addresses are on [Anthropic's list of outbound IP addresses](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses). Check it when you create the rule.
+In an Anthropic-hosted environment, requests from Claude to your services originate from Anthropic's network. The addresses are on [Anthropic's list of outbound IP addresses](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses). Check it when you create the rule. When sessions run behind a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic), the requests that the proxy forwards come from your own network. Some requests, such as [GitHub traffic the proxy relays](https://claude.com/docs/claude-tag/concepts/security-and-data.md#github-traffic-the-proxy-relays), still come from Anthropic's network.
 
 The addresses are shared across Anthropic services, and dedicated per-organization addresses aren't available, so the allowlist entries admit Anthropic's infrastructure as a whole. Your credential's [allowed websites](https://claude.com/docs/claude-tag/admins/add-connections.md#set-allowed-websites) are what scope which of *your* systems Claude can call. For GitHub, the repositories you granted to the channel do that scoping instead, except that git may still be able to clone public repositories you didn't grant; see [Network egress](https://claude.com/docs/claude-tag/concepts/security-and-data.md#network-egress).
 
@@ -30,9 +30,9 @@ The addresses are shared across Anthropic services, and dedicated per-organizati
 
 > [!WARNING]
 >
-> A connected service must accept traffic from the internet (restricted by IP allowlist if you like). A service reachable only inside your private network can't be connected; private networking such as PrivateLink or VPC peering is not supported.
+> A connected service that Claude reaches from an Anthropic-hosted environment must accept traffic from the internet (restricted by IP allowlist if you like). A service reachable only inside your private network can't be connected from that environment; private networking such as PrivateLink or VPC peering is not supported.
 
-In an Anthropic-hosted environment, every request from a channel's sandbox to your service passes through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy), which carries HTTP and HTTPS only. A service reachable only over another protocol, such as SSH or a database's native wire protocol, can't be connected; put an HTTP API in front of it instead.
+In an Anthropic-hosted environment, [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) carries HTTP and HTTPS only. A service reachable only over another protocol, such as SSH or a database's native wire protocol, can't be connected; put an HTTP API in front of it instead.
 
 ## IP allowlist vs. allowed websites
 

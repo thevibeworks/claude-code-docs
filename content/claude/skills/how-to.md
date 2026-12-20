@@ -381,4 +381,4 @@ After your skill works, you can give it to other people on its own or as part of
 
 * [Skills in Claude Code](https://code.claude.com/docs/en/skills): create and test skills from the Claude Code CLI, including the `/skills` manager
 * [Plugin structure and testing](https://claude.com/docs/plugins/build.md): package your skill as a plugin so other people can install it
-* [Submit your plugin](https://claude.com/docs/plugins/submit.md): submit the plugin to the directory, where Anthropic reviews it before it's listed
+* [Submit your plugin](https://claude.com/docs/plugins/submit.md): submit the plugin to the directory, where Anthropic checks it before it's listed

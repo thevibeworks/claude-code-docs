@@ -175,6 +175,21 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
     puts(block.text) if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  let client = ClientBuilder::from_env()
+      .auth_token(customer_access_token)
+      .build()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
+  ```
 </CodeGroup>
 
 A customer’s access token works on these endpoints only:
@@ -445,6 +460,43 @@ The request is a `refresh_token` grant to `auth.claude.com`. It carries the refr
     JSON.parse(response.body) # the new access_token and refresh_token
   end
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{env, time::Duration};
+
+  use anyhow::{Result, ensure};
+  use serde_json::{Value, json};
+  use tokio::fs;
+
+  async fn refresh_tokens(refresh_token: &str) -> Result<Value> {
+      let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+      let request = json!({
+          "grant_type": "refresh_token",
+          "refresh_token": refresh_token,
+          "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
+          "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+          "client_assertion": assertion.trim(),
+      });
+      let http = reqwest::Client::builder()
+          .redirect(reqwest::redirect::Policy::none())
+          .build()?;
+      let response = http
+          .post("https://auth.claude.com/v1/oauth/token")
+          .json(&request)
+          .timeout(Duration::from_secs(10))
+          .send()
+          .await?;
+      let status = response.status();
+      ensure!(
+          status.is_success(),
+          "Refresh failed: {status} {}",
+          response.text().await?
+      );
+      Ok(response.json().await?) // the new access_token and refresh_token
+  }
+  ```
 </CodeGroup>
 
 The response holds a new access token and a new refresh token. `expires_in` and `refresh_token_expires_in` give their lifetimes in seconds. The new refresh token replaces the one you sent, and the earlier access token stops working within a few minutes.
@@ -541,7 +593,7 @@ These rules then apply:
 * The service account can still manage user profiles and send the requests that you pay for.
 * To go back to the default, turn the same setting off.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 The rest of this page is the detail behind the steps. It covers failed refreshes, a full refresh sample, and how an API key or a refresh affects a running client. A customer who approved only the deprecated scope has no access token of their own: see [If you still use the deprecated scope](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#if-you-still-use-the-deprecated-scope).
 
@@ -1025,6 +1077,83 @@ The following setup defines the shared names. You write `load_tokens()` (typescr
   def save_tokens(connection_id, tokens)
     raise NotImplementedError, "Write the tokens to your secret store."
   end
+  ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{
+      collections::HashMap,
+      env, fmt,
+      sync::{Arc, LazyLock},
+      time::{Duration, Instant, UNIX_EPOCH},
+  };
+
+  use anyhow::{Result, bail, ensure};
+  use reqwest::{StatusCode, redirect, retry};
+  use serde_json::{Value, json};
+  use tokio::{fs, sync::Mutex, time::sleep};
+
+  const TOKEN_URL: &str = "https://auth.claude.com/v1/oauth/token";
+  const CLIENT_ID: &str = "clid_01ABcDeFgHiJkLmNoPqRsTuV";
+  const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+  const REFRESH_MARGIN_SECONDS: u64 = 600;
+  const CONNECT_TIMEOUT: Duration = Duration::from_secs(2);
+  const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
+  // Keep this under the 10-second request timeout.
+  const SECOND_REQUEST_DEADLINE: Duration = Duration::from_secs(4);
+
+  #[derive(Clone, Copy, Debug)]
+  enum HoldReason {
+      Lost,
+      InvalidGrant,
+  }
+
+  #[derive(Clone)]
+  struct ConnectionTokens {
+      refresh_token: String,
+      access_token: String,
+      expires_at: u64,         // Unix seconds
+      refresh_expires_at: u64, // Unix seconds
+      on_hold: bool,           // true: the refresh token might have been used
+      hold_reason: Option<HoldReason>,
+  }
+
+  // Keeps the tokens out of logs.
+  impl fmt::Debug for ConnectionTokens {
+      fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+          formatter.write_str("ConnectionTokens { .. }")
+      }
+  }
+
+  /// The refresh token must not be sent again. Don't handle this by trying again.
+  ///
+  /// If `new_tokens` is set, only the write failed: store those tokens.
+  #[derive(Debug, thiserror::Error)]
+  #[error(
+      "Connection {connection_id} is on hold. {reason} Don't send its refresh token again: that \
+       can end the customer's link. See \"If a refresh fails\" in the Linked billing docs."
+  )]
+  struct RefreshOnHoldError {
+      connection_id: String,
+      reason: String,
+      new_tokens: Option<ConnectionTokens>,
+  }
+
+  /// Reads the JWT that authenticates your app to auth.claude.com.
+  async fn client_assertion() -> Result<String> {
+      let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+      Ok(assertion.trim().to_owned())
+  }
+
+  /// Reads the connection's newest tokens from your secret store.
+  async fn load_tokens(connection_id: &str) -> Result<ConnectionTokens> {
+      unimplemented!("Read the tokens from your secret store.")
+  }
+
+  /// Writes the connection's newest tokens to your secret store.
+  async fn save_tokens(connection_id: &str, tokens: &ConnectionTokens) -> Result<()> {
+      unimplemented!("Write the tokens to your secret store.")
+  }
   ```
 </CodeGroup>
 
@@ -2077,6 +2206,149 @@ The following refresh function uses that setup:
     end
   end
   ```
+
+  ```rust Rust
+  static LOCKS: LazyLock<Mutex<HashMap<String, Arc<Mutex<()>>>>> = LazyLock::new(Mutex::default);
+
+  async fn connection_lock(connection_id: &str) -> Arc<Mutex<()>> {
+      let mut locks = LOCKS.lock().await;
+      locks.entry(connection_id.to_owned()).or_default().clone()
+  }
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      refresh_token: String,
+      access_token: String,
+      expires_in: u64,
+      refresh_token_expires_in: u64,
+  }
+
+  struct Reply {
+      status: StatusCode,
+      has_retry_after: bool,
+      body: Value,
+  }
+
+  impl Reply {
+      /// True for a 5xx response that can follow a refresh that took effect.
+      fn is_lost(&self) -> bool {
+          let refused = self.status == StatusCode::SERVICE_UNAVAILABLE
+              && self.body["type"] == "error"
+              && self.has_retry_after;
+          self.status.is_server_error() && !refused
+      }
+  }
+
+  async fn send_refresh(http: &reqwest::Client, request: &Value) -> reqwest::Result<Reply> {
+      let response = http.post(TOKEN_URL).json(request).send().await?;
+      Ok(Reply {
+          status: response.status(),
+          has_retry_after: response.headers().contains_key("retry-after"),
+          body: serde_json::from_slice(&response.bytes().await?).unwrap_or_default(),
+      })
+  }
+
+  /// Returns a current access token and its expiry time in Unix seconds.
+  ///
+  /// Call this from your schedule. Set `force` to refresh a token that isn't close to its expiry.
+  /// Fails with `RefreshOnHoldError` when the refresh token must not be sent again, and with
+  /// another error for a refusal that keeps it.
+  async fn refresh_connection(connection_id: &str, force: bool) -> Result<(String, u64)> {
+      let hold_error = |reason: &str| RefreshOnHoldError {
+          connection_id: connection_id.to_owned(),
+          reason: reason.to_owned(),
+          new_tokens: None,
+      };
+
+      // This lock works inside one process only.
+      let _guard = connection_lock(connection_id).await.lock_owned().await;
+      let tokens = load_tokens(connection_id).await?;
+      ensure!(
+          !tokens.on_hold,
+          hold_error(&format!(
+              "Reason: {:?}.",
+              tokens.hold_reason.unwrap_or(HoldReason::Lost)
+          ))
+      );
+      if !force && tokens.expires_at > UNIX_EPOCH.elapsed()?.as_secs() + REFRESH_MARGIN_SECONDS {
+          return Ok((tokens.access_token, tokens.expires_at));
+      }
+
+      // Don't add retries: a late retry ends the customer's link.
+      let http = reqwest::Client::builder()
+          .retry(retry::never())
+          .redirect(redirect::Policy::none())
+          .connect_timeout(CONNECT_TIMEOUT)
+          .timeout(REQUEST_TIMEOUT)
+          .build()?;
+      let request = json!({
+          "grant_type": "refresh_token",
+          "refresh_token": tokens.refresh_token,
+          "client_id": CLIENT_ID,
+          "client_assertion_type": JWT_BEARER,
+          "client_assertion": client_assertion().await?,
+      });
+
+      // Hold first, so that the hold stays if the process stops mid-refresh.
+      let held = |reason| ConnectionTokens {
+          on_hold: true,
+          hold_reason: Some(reason),
+          ..tokens.clone()
+      };
+      save_tokens(connection_id, &held(HoldReason::Lost)).await?;
+
+      let issued_at = UNIX_EPOCH.elapsed()?.as_secs();
+      let started = Instant::now();
+      let reply = match send_refresh(&http, &request).await {
+          Ok(reply) if !reply.is_lost() => reply,
+          Err(error) if error.is_connect() => {
+              // The refresh token never left this process, so take the hold off.
+              save_tokens(connection_id, &tokens).await?;
+              bail!(error);
+          }
+          _ if started.elapsed() > SECOND_REQUEST_DEADLINE => {
+              bail!(hold_error("A refresh got no usable answer."));
+          }
+          _ => match send_refresh(&http, &request).await {
+              Ok(reply) if reply.status == StatusCode::OK => reply,
+              Ok(_) => bail!(hold_error("The second refresh failed.")),
+              Err(_) => bail!(hold_error("Two refreshes got no answer.")),
+          },
+      };
+      if reply.body["error"] == "invalid_grant" {
+          save_tokens(connection_id, &held(HoldReason::InvalidGrant)).await?;
+          bail!(hold_error("The refresh returned invalid_grant."));
+      }
+      if reply.status != StatusCode::OK {
+          // A refusal that keeps the refresh token, so take the hold off.
+          save_tokens(connection_id, &tokens).await?;
+          bail!("Refresh failed: {}", reply.status);
+      }
+
+      let body: TokenResponse = serde_json::from_value(reply.body)
+          .map_err(|_| hold_error("The refresh answer could not be read."))?;
+      let tokens = ConnectionTokens {
+          refresh_token: body.refresh_token,
+          access_token: body.access_token,
+          expires_at: issued_at + body.expires_in,
+          refresh_expires_at: issued_at + body.refresh_token_expires_in,
+          on_hold: false,
+          hold_reason: None,
+      };
+      // Retry only the write. Don't refresh again.
+      for attempt in 0..5 {
+          if save_tokens(connection_id, &tokens).await.is_ok() {
+              return Ok((tokens.access_token, tokens.expires_at));
+          }
+          if attempt < 4 {
+              sleep(Duration::from_secs(2_u64.pow(attempt))).await;
+          }
+      }
+      let mut error = hold_error("The refresh succeeded, but the new tokens could not be saved.");
+      error.new_tokens = Some(tokens);
+      Err(error.into())
+  }
+  ```
 </CodeGroup>
 
 ### If an API key can reach the process
@@ -2259,6 +2531,32 @@ Your back end sends each new token to code in the sandbox, over a channel that y
     temporary_file.close
     File.rename(temporary_file.path, File.join(credentials_dir, "#{profile}.json"))
   end
+  ```
+
+  ```rust Rust
+  use std::{fs::DirBuilder, io, os::unix::fs::DirBuilderExt, path::Path};
+
+  use serde_json::json;
+  use tempfile::NamedTempFile;
+
+  /// Run this in the sandbox, as the agent's user.
+  fn write_credentials_file(
+      config_dir: &Path,
+      profile: &str,
+      token: &str,
+      expires_at: u64,
+  ) -> io::Result<()> {
+      let credentials_dir = config_dir.join("credentials");
+      DirBuilder::new()
+          .mode(0o700)
+          .recursive(true)
+          .create(&credentials_dir)?;
+      let body = json!({ "type": "oauth_token", "access_token": token, "expires_at": expires_at });
+      let temporary_file = NamedTempFile::new_in(&credentials_dir)?; // mode 0600
+      serde_json::to_writer(&temporary_file, &body)?;
+      temporary_file.persist(credentials_dir.join(format!("{profile}.json")))?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 

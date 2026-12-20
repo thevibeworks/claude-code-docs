@@ -1,14 +1,14 @@
 ---
-title: Architecture and components
+title: MCP tunnel architecture on Claude Platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/concepts
 description: Canonical names for the parts of an MCP tunnel deployment, the two credential-provisioning modes, and the connection model.
 ---
 
 <Note>
-  MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+  MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
-This page defines the terms used throughout the [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview) documentation. Several components appear under different names in configuration files, container images, and prose; the following tables give one canonical name for each and list the aliases you might encounter.
+This page defines the terms used throughout the [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview) documentation for Claude Platform. Several components appear under different names in configuration files, container images, and prose; the following tables give one canonical name for each and list the aliases you might encounter.
 
 ## Components
 
@@ -70,5 +70,5 @@ sequenceDiagram
 
 ## See also
 
-* [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview) for the security model and shared-responsibility table
+* [MCP tunnels on Claude Platform](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview) for the security model and shared-responsibility table
 * [MCP tunnels reference](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/reference) for proxy configuration fields, certificate requirements, and the setup component

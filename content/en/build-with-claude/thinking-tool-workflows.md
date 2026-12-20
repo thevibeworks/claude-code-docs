@@ -14,20 +14,11 @@ This page walks through a complete two-turn tool-use round trip with thinking en
 
 Each rule links to its full statement:
 
-* [Limit tool choice to `auto` or `none` in manual mode](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use): with manual extended thinking (`thinking: {type: "enabled"}`), `tool_choice` options that force tool use return an error.
-
-* [Check forced tool use on your model in adaptive mode](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use): with adaptive thinking, the result depends on the model:
-
-  * **Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1:** Forced tool use returns a 400 error.
-  * **Other models:** Forced tool use is accepted, and it skips thinking. The response starts with the tool call.
-
+* [Pass thinking blocks back complete and unmodified](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks): when you return a tool result, echo the assistant message exactly as received. Dropping its thinking blocks loses the reasoning in them, even without an error.
 * [Keep one thinking configuration per assistant turn](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use): a tool-use loop is one assistant turn, so change the configuration only between turns.
+* [Limit tool choice to `auto` or `none`](https://platform.claude.com/docs/en/build-with-claude/thinking#response-prefill-and-forced-tool-use): forcing a tool call returns an error with manual [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) (`thinking: {type: "enabled"}`). When [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) is on, [some models return a 400 error](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use), and the rest skip thinking and start with the tool call.
 
-* [Pass thinking blocks back complete and unmodified](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks): when you return a tool result, the thinking blocks from the assistant message must come back with it.
-
-* [Echo the assistant message exactly as received](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks): dropping thinking blocks loses the reasoning in them, even without an error.
-
-The samples use adaptive thinking. On Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, and earlier Claude 4 models, substitute `thinking: {type: "enabled", budget_tokens: N}`. Echo the assistant turn the same way.
+The samples use adaptive thinking. On Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, and Claude Opus 4.1, substitute `thinking: {type: "enabled", budget_tokens: N}`. Echo the assistant turn the same way.
 
 ## Walk through a two-turn tool-use round trip
 
@@ -35,7 +26,7 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
 
 <Steps>
   <Step title="Make the first request with a tool available">
-    Send a request with adaptive thinking enabled and the tool defined. Apart from the `thinking` parameter, this is a standard [tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) request:
+    Send a request that defines the tool and sets `thinking: {"type": "adaptive"}`. Apart from that setting, this is a standard [tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) request:
 
     <CodeGroup>
       ```bash cURL
@@ -285,15 +276,41 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
       )
       puts message
       ```
+
+      ```rust Rust
+      // cargo add anthropic schemars --features anthropic/schemars
+      #[derive(JsonSchema)]
+      struct GetWeather {
+          /// City name
+          location: String,
+      }
+
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
+
+          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+              .description("Get current weather for a location");
+
+          // First request: Claude responds with thinking and tool request
+          let question = MessageParam::user("What's the weather in Paris?");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(16_000)
+              .messages([question])
+              .thinking(ThinkingConfigAdaptive::new())
+              .add_tool(weather_tool)
+              .build();
+          let response = client.messages().create(params).await?;
+          println!("{response:#?}");
+          Ok(())
+      }
+      ```
     </CodeGroup>
   </Step>
 
   <Step title="Capture the content array to echo back">
-    You should see `thinking` and `tool_use` blocks in the response content on a run that includes thinking (on simpler requests, adaptive mode might skip the thinking block). A note Claude writes before the tool call comes back as a `text` block or, on models that write [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates), as another `thinking` block. Keep this content array intact: the next step sends it back verbatim.
-
-    <Note>
-      To see thinking text like this output, add `display: "summarized"` to the request. On models where display defaults to omitted, including Claude Opus 5.5, the `thinking` field otherwise comes back as an empty string with only the `signature` populated. Either way, echo the content array back unchanged; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display).
-    </Note>
+    Keep the response’s content array intact, because the next step sends it back verbatim. When Claude thinks, the array holds a `thinking` block and then a `tool_use` block:
 
     ```json Output
     {
@@ -314,6 +331,12 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
       ]
     }
     ```
+
+    Your response can differ in the following ways. In each case, echo the array back unchanged.
+
+    * **No thinking block:** Claude can skip thinking on a request this simple.
+    * **No thinking text:** On [models that omit the text by default](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display), the block has a `signature` (csharp, go: `Signature`) and an empty `thinking` (csharp, go: `Thinking`) field. To see the text, set `display` (ruby: `display_`; csharp, go: `Display`) to `"summarized"` in your thinking configuration.
+    * **A note before the tool call:** The note comes back as a `text` block or, on models that write [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates), as its own `thinking` block.
   </Step>
 
   <Step title="Return the tool result, echoing the assistant turn verbatim">
@@ -754,6 +777,51 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
       )
 
       puts continuation
+      ```
+
+      ```rust Rust
+      // cargo add anthropic schemars --features anthropic/schemars
+      #[derive(JsonSchema)]
+      struct GetWeather {
+          /// City name
+          location: String,
+      }
+
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
+
+          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+              .description("Get current weather for a location");
+
+          let question = MessageParam::user("What's the weather in Paris?");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(16_000)
+              .messages([question])
+              .thinking(ThinkingConfigAdaptive::new())
+              .add_tool(weather_tool)
+              .build();
+          let response = client.messages().create(&params).await?;
+
+          // This is where your actual weather API call would go
+          // Pretend this is what the weather API returns
+          let temperature = 88;
+          let results: Vec<_> = response
+              .tool_uses()
+              .map(|tool_use| tool_use.result(format!("Current temperature: {temperature}°F")))
+              .collect();
+
+          // Second request: include the assistant turn and the tool result
+          let params = params
+              // Echo the assistant content exactly as received. When a thinking
+              // block is present, it must accompany the tool_use block.
+              .add_message(response)
+              .add_message(MessageParam::user(results));
+          let continuation = client.messages().create(params).await?;
+          println!("{continuation:#?}");
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Step>

@@ -22,13 +22,15 @@ The snippets assume you have registered a UI resource and tool and created an `A
 
 ## Understand how supersession works
 
-Claude serves all widget iframes from a single connector from the same sandbox origin on `*.claudemcpcontent.com`, and the iframe sandbox includes [`allow-same-origin`](https://developer.mozilla.org/docs/Web/HTML/Element/iframe#sandbox). A `BroadcastChannel` opened in one instance therefore reaches every other instance from the same connector in the current conversation. A fixed `ui.domain` widens that scope, as [Channel scope and `ui.domain`](#channel-scope-and-ui-domain) explains.
+Claude serves all widget iframes from a single connector from the same sandbox origin on `*.claudemcpcontent.com`, and the iframe sandbox includes [`allow-same-origin`](https://developer.mozilla.org/docs/Web/HTML/Element/iframe#sandbox). A `BroadcastChannel` opened in one instance therefore reaches every other instance from the same connector in the current conversation. A fixed `ui.domain` can widen that scope, as [Channel scope and `ui.domain`](#channel-scope-and-ui-domain) explains.
 
 The supersession pattern uses that shared `BroadcastChannel` to elect the newest instance:
 
-1. **The server stamps each tool result with an election key**: it returns a `{createdAt, seq}` pair in [`structuredContent`](https://modelcontextprotocol.io/specification/latest/server/tools#structured-content), the typed JSON payload slot of an MCP tool result. `createdAt` is server wall-clock time and `seq` is a monotonic counter. Tool results are stored in the conversation transcript.
+1. **The server stamps each tool result with an election key**: it returns a `{createdAt, seq}` pair in [`structuredContent`](https://modelcontextprotocol.io/specification/latest/server/tools#structured-content), the typed JSON payload slot of an MCP tool result. `createdAt` is server wall-clock time and `seq` is a monotonic counter. When Claude calls the tool, the result is stored in the conversation transcript.
 2. **A widget announces its key on a shared channel**: shortly after `connect()` resolves, the host delivers the tool result that mounted this widget, through the SDK's [`toolresult` event](https://modelcontextprotocol.github.io/ext-apps/api/types/app.AppEventMap.html). The widget opens a `BroadcastChannel` and, if that event carries its key, broadcasts the key.
 3. **A widget that sees a younger sibling marks itself superseded**: it greys out its UI, disables its buttons, and short-circuits all calls that mutate model context or inject messages.
+
+The election covers the copies that are loaded. Claude can unload a copy that's far out of view, so an older copy can become active again when the user scrolls back to it.
 
 ## Mint the election key on the server
 
@@ -55,7 +57,7 @@ registerAppTool(
     const createdAt = Date.now();
     return {
       content: [{ type: "text", text: `Cart rendered with ${list.length} item(s).` }],
-      // The election key travels with the tool result in the transcript.
+      // The election key travels with the tool result.
       structuredContent: { items: list, seq, createdAt },
     };
   },
@@ -64,7 +66,7 @@ registerAppTool(
 
 ### Understand why the key comes from the server
 
-Client mount time doesn't reflect tool-call order. When a user reopens a stored conversation, Claude lazy-mounts widget cells as they scroll into view, so an older widget can mount after a newer one and would rank as newest in an election based on client timestamps. The server-minted key is written into the transcript at tool-call time.
+Client mount time doesn't reflect tool-call order. When a user reopens a stored conversation, Claude lazy-mounts widget cells as they scroll into view, so an older widget can mount after a newer one and would rank as newest in an election based on client timestamps. When Claude calls the tool, the server-minted key is written into the transcript.
 
 ## Run the election in the widget
 
@@ -186,7 +188,7 @@ The election in [Run the election in the widget](#run-the-election-in-the-widget
 `BroadcastChannel` is same-origin only, and whether you set [`_meta.ui.domain`](https://modelcontextprotocol.github.io/ext-apps/api/interfaces/app.McpUiResourceMeta.html#domain) on your resource decides how far that origin extends:
 
 * **Without `ui.domain`, the default**: Claude derives the iframe origin from the conversation and connector, so the broadcast is scoped to a single conversation
-* **With a fixed `ui.domain`**: the origin is shared across every conversation and tab for your connector, so a fixed channel name would let a widget in one conversation supersede a widget in another
+* **With a fixed `ui.domain`**: the origin can be shared across conversations and tabs for your connector. Where it is, a fixed channel name lets a widget in one conversation supersede a widget in another.
 
 Neither `hostContext` nor the tool-call arguments include a Claude-provided conversation ID. If you need both a fixed domain and per-conversation elections, generate your own scope key on the server, such as a UUID minted once per client connection, and return it in `structuredContent` for the widget to append to the channel name.
 
@@ -242,7 +244,7 @@ function isYounger(other: { orderKey: number; seq?: number; instanceId: string; 
 
 ### Cache the key across remounts
 
-On claude.ai on the web, [`hostContext.toolInfo.id`](https://modelcontextprotocol.github.io/ext-apps/api/interfaces/app.McpUiHostContext.html#toolinfo) is the stable tool-use ID, so you can persist the resolved server key to `localStorage` keyed by that ID and reuse it on the next mount without waiting for the `toolresult` event again.
+On claude.ai on the web, [`hostContext.toolInfo.id`](https://modelcontextprotocol.github.io/ext-apps/api/interfaces/app.McpUiHostContext.html#toolinfo) can stay the same when a widget loads again, so you can persist the resolved server key to `localStorage` keyed by that ID and reuse it on the next mount until the `toolresult` event arrives. If that event carries a key, use it from then on.
 
 Treat the `localStorage` cache as an optimization rather than a correctness guarantee. On Claude iOS, `toolInfo.id` is `undefined` when a stored conversation is rehydrated, so there is no stable per-instance cache key. Detect that case and skip the cache.
 

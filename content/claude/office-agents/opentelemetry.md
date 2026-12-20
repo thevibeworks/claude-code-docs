@@ -217,6 +217,8 @@ A record can carry these attributes, in addition to the
 | `error_code` | Error code from Office or from the failed request, when there is one |
 | `http_status` | Status of a failed HTTP request, when there is one |
 | `stack_frames` | Up to three stack frames, each a function name, a script file or URL, and a line number, without the error message. By default the add-in cuts each URL down to its scheme, host, port, and path |
+| `code_position`, `code_positions`, `react.component_positions` | On a `pane_crash` record, where in the add-in's own script files an uncaught error happened, each as a file name, line, and column. [Data storage](https://claude.com/docs/office-agents/data-storage.md) says when the add-in sends crash log records |
+| `ms_since_page_load`, `script_sandbox_locked_down`, `top_level_commits_in_task`, `react.component_stack_state` | On a `pane_crash` record for the add-in's error page, numbers and fixed values that describe the add-in's state |
 | `reason`, `outcome`, `kind`, `attempts`, `count`, `cap` | Values that add detail to some messages, usually a fixed code or a count. A few hold a short phrase from the add-in's code. The `reason` of a settings document the add-in could not read can quote a value from that document |
 | `session_id` | Same value as `session.id` on spans |
 | `surface`, `vendor` | Same values as `agent.surface` and `agent.vendor` on spans |
@@ -722,6 +724,7 @@ request, it is a root span with a trace ID of its own. SpanKind
 | `input_tokens` | Input tokens billed |
 | `output_tokens` | Output tokens billed |
 | `cache_read_tokens` | Tokens served from prompt cache |
+| `cache_creation_tokens` | Tokens written to prompt cache |
 | `stop_reason` | As on `agent.stream` |
 | `error.name` | Exception class name, on failure |
 
@@ -742,7 +745,7 @@ attributes the other `agent.*` spans carry.
 | `compaction.post_tokens` | Token count after summarization |
 | `compaction.tokens_saved` | Delta |
 | `compaction.success` | Boolean |
-| `compaction.trigger` | Currently always `reactive` |
+| `compaction.trigger` | `reactive` when the request was too long, `proactive` when the summary ran ahead of that |
 
 ### file.upload
 

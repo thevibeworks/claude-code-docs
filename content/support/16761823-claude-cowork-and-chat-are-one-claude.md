@@ -38,7 +38,7 @@ Claude can build charts, diagrams, and interactive visuals right in the conversa
 
 ### Use the apps you've connected
 
-Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Slack) work while Claude carries out a task, so it can pull what it needs as it goes. Connect apps in **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Slack) work while Claude carries out a task, so it can pull what it needs as it goes. To connect apps, go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 *Try: "Find last quarter's board deck in my Drive and summarize what changed since."*
 
@@ -46,7 +46,7 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Files and folders:** In Claude Desktop, give Claude access to a folder on your computer so it can read, organize, and create files there.
 
-- **Browsing:** Claude can open sites, read pages, click, and fill in forms, using the browser built into Claude Desktop or your own Chrome browser through Claude in Chrome. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
+- **Browsing:** Claude can open sites, read pages, click, and fill in forms. It can use the browser built into Claude Desktop, your own Chrome browser through Claude in Chrome, or the cloud browser, which runs on Anthropic's servers and is rolling out gradually in beta on Pro, Max, and Ultra plans. Learn more about **[using the built-in browser](https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork)**, **[using the cloud browser](https://support.claude.com/en/articles/18442783-use-the-cloud-browser-in-claude)**, and **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
 - **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
@@ -134,4 +134,4 @@ Not sure where to start? Ask Claude what it can help with.
 
 - **Incognito chats** still work, but Claude can't create files or run code in them.
 
-- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **[Recents](https://claude.ai/chats)**. If you have the new look, you can find them in **Library**.
+- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **Recents** or in your library.

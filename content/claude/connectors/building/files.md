@@ -16,13 +16,14 @@ agent:
 
 File transfers let a tool on your MCP server receive a user's file from Claude (an upload) or return a file to Claude (a download). For example, when a user asks Claude to save a PDF to a folder in your product, your tool receives the PDF. When a user asks for an export from your product, your tool returns the export.
 
-This page is for developers whose remote MCP server already works as a connector in Claude. File transfers are in beta and use an experimental MCP extension, [File Uploads and Downloads](https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/main/specification/draft/file-uploads.md) (`io.modelcontextprotocol/files`). Expect breaking changes to the extension.
+This page is for developers whose remote MCP server already works as a connector in Claude. File transfers use an experimental MCP extension, [File Uploads and Downloads](https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/main/specification/draft/file-uploads.md) (`io.modelcontextprotocol/files`). Expect breaking changes to the extension.
 
 > [!NOTE]
 >
 > These cases are covered on other pages:
 >
 > * **Saving a file from an MCP App's view to the user's device**: see [Download files from your MCP App](https://claude.com/docs/connectors/building/mcp-apps/download-files.md)
+> * **Which Claude apps, plans, and organizations have file transfers**: see [Send files to connected apps and save files from them](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them)
 > * **Building your first MCP server**: see [Build your first MCP server for Claude](https://claude.com/docs/connectors/building/quickstart.md)
 
 First, [check the requirements](#requirements-for-file-transfers) and [advertise the extension](#advertise-the-extension). Then build uploads, downloads, or both:
@@ -37,7 +38,7 @@ Before you build, check that your connector, server, storage, and account meet t
 * **Directory listing**: Claude transfers files for connectors that people add from the [Connectors Directory](https://claude.com/docs/connectors/directory.md). The address that they connect to must exactly match an address on your listing. Adding your server by URL doesn't link the connector to your listing. If a connector isn't linked, Claude sends it no files and removes any files from its tools' results. Your server receives no error.
 * **Server URL**: your listing needs one URL that every user connects to, or a fixed set under [**Multiple URLs**](https://claude.com/docs/connectors/building/authentication.md#servers-with-per-customer-urls). If each customer enters their own URL, such as with a **URL pattern**, Claude doesn't transfer files.
 * **MCP revision**: serve [MCP revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) over Streamable HTTP, along with the revisions that you serve today
-* **Library**: use a version that supports revision 2026-07-28. To receive uploads, it must also let a tool return the `upload_required` result type, which the extension adds. See the tested versions under [SDK support for file transfers](#sdk-support-for-file-transfers). Version 1.32.2 of `@modelcontextprotocol/sdk`, the package that the [quickstart](https://claude.com/docs/connectors/building/quickstart.md) uses, supports neither uploads nor downloads.
+* **Library**: use a version that supports revision 2026-07-28. To receive uploads, it must also let a tool return an `input_required` result with your own `_meta`. See the tested versions under [SDK support for file transfers](#sdk-support-for-file-transfers). Version 1.32.2 of `@modelcontextprotocol/sdk`, the package that the [quickstart](https://claude.com/docs/connectors/building/quickstart.md) uses, supports neither uploads nor downloads.
 * **Storage**: for uploads, your storage must accept a whole file in one `PUT` or `POST` request. For downloads, it must serve a file to a `GET` request, in byte ranges if it can.
 * **Approved hosts**: Anthropic must approve the hosts that store your connector's files. Your connector needs at least one approved host, even if every file goes through your MCP server. [Request approval for your hosts](#request-approval-for-your-hosts) before you build on them. Claude can also get files from your MCP server's own host, and send files to it with [`include` credentials](#targets-with-include-credentials). Claude refuses a URL on any other host, on an IP address, or on another company's storage or CDN host that all its customers share.
 * **Account for testing**: use a Claude account that has access to file transfers. If it doesn't have access, or you aren't sure, email `mcp-review@anthropic.com` with the account's email address and ask to turn on file transfers for testing. For a Team or Enterprise organization, include the **Organization ID** from [**Organization settings > Organization and access**](https://claude.ai/admin-settings/organization). Use made-up files in your tests, not real ones. On Team and Enterprise plans, an Owner must also go to [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors). Under **File transfers**, the Owner turns on the **File uploads to connectors** toggle, the **File downloads from connectors** toggle, or both. Some organizations can't use file transfers, such as those with HIPAA settings, zero data retention, customer-managed encryption keys, an IP allowlist, or a default workspace that keeps data outside the US.
@@ -108,7 +109,9 @@ In your response to `server/discover`, list `io.modelcontextprotocol/files` unde
 }
 ```
 
-Answer `server/discover` well within two seconds, in the same way for every user and on every instance of your server. A `401` for a missing or expired token has no effect on the extension. If any instance responds with another error, such as `-32601`, Claude can stop using the extension with your server for about a day after the last error.
+Answer `server/discover` well within two seconds, in the same way on every instance of your server. Give every account the same response, unless you turn on revision 2026-07-28 account by account. In that case, respond to the accounts that don't have it with [error `-32022`](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning), as a JSON body with HTTP status `400`. In `data.supported`, list the revisions that they can use.
+
+Neither that error nor a `401` for a missing or expired token stops file transfers for other accounts. If any instance responds with another error, such as `-32601`, Claude can stop using the extension with your server, even for other accounts, for about a day after the last error.
 
 ### Check what each call declares
 
@@ -154,7 +157,7 @@ In an upload, Claude calls your tool twice, and the bytes go to your storage bet
 3. Anthropic's servers send the bytes to the target
 4. Claude calls the tool again with the same arguments, and your server runs the tool
 
-The JSON examples of uploads leave out `jsonrpc`, `id`, and `_meta`.
+The JSON examples of uploads leave out `jsonrpc`, `id`, and the request's `_meta`.
 
 ### Mark the file argument
 
@@ -237,21 +240,25 @@ On the first call of an upload, Claude sends the file's details and no bytes:
 }
 ```
 
-Check that the user can write to the destination, and check the quota, the type, and the size. If you can take the file, don't run the tool yet. Respond with a result whose `resultType` is `upload_required`, which asks Claude to send the file. This result is an upload request. List one target for each file that has a `size` above 0 and no `data`:
+Check that the user can write to the destination, and check the quota, the type, and the size. If you can take the file, don't run the tool yet. Respond with an upload request, which asks Claude to send the file. An upload request is a result whose `resultType` is `input_required`, with `requestState` and with upload targets under `io.modelcontextprotocol/files` in its `_meta`. List one target for each file that has a `size` above 0 and no `data`:
 
 ```json theme={null}
 {
   "result": {
-    "resultType": "upload_required",
-    "uploads": [
-      {
-        "fileId": "file-1",
-        "url": "https://upload.example.com/u/01JD3V7K2M?sig=...",
-        "headers": { "Content-Type": "application/pdf" },
-        "credentials": "omit"
+    "resultType": "input_required",
+    "requestState": "...",
+    "_meta": {
+      "io.modelcontextprotocol/files": {
+        "uploads": [
+          {
+            "fileId": "file-1",
+            "url": "https://upload.example.com/u/01JD3V7K2M?sig=...",
+            "headers": { "Content-Type": "application/pdf" },
+            "credentials": "omit"
+          }
+        ]
       }
-    ],
-    "requestState": "..."
+    }
   }
 }
 ```
@@ -259,6 +266,7 @@ Check that the user can write to the destination, and check the quota, the type,
 Return the upload request as your response to Claude's first `tools/call`, and follow these rules:
 
 * **Refusal**: if you can't take the file, return a result with `resultType` `"complete"`, `isError: true`, and a sentence in `content` that the user can act on. Refuse a call in which two files have the same `id`, or a file has `data` that you don't accept.
+* **Input requests**: leave `inputRequests` out. Claude refuses an upload request that also asks for other input.
 * **Target**: set `fileId` to the file's `id`. Claude sends a `PUT` unless you set `method` to `"POST"`. If your MCP server takes the upload itself, list `Content-Type: application/octet-stream`, so that its JSON parser leaves the body alone.
 * **Form uploads**: if your storage takes nothing but `multipart/form-data`, use a target with the extension's [`form` field](https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/main/specification/draft/file-uploads.md#upload-request). Set `method` to `"POST"` and list no `Content-Type` header. The form's fields can carry the authorization and the staging place instead of the URL.
 * **Lifetime**: keep the URL valid for at least 20 minutes after you return it, or 75 minutes if you return several targets. A large file can reach your storage that late.
@@ -268,6 +276,8 @@ Return the upload request as your response to Claude's first `tools/call`, and f
 * **Checksum of an empty body**: if your signed URL's query holds `x-amz-checksum-crc32=AAAAAA%3D%3D`, it names the checksum of an empty body. Create your storage's JavaScript client with `requestChecksumCalculation: "WHEN_REQUIRED"`.
 * **Empty files**: return no target for a file whose `size` is 0. If your schema requires `digest` and the digest doesn't match, return a result with `isError: true`. If no file needs a target, run the tool and return its result.
 * **Repeated calls**: the first call can arrive more than once. Respond with a new target and a new `requestState` each time.
+
+Before the extension adopted `input_required`, an upload request had the `resultType` `upload_required`, with `uploads` directly in the result. Claude accepts both forms.
 
 #### Build the `requestState` value
 
@@ -306,10 +316,10 @@ Follow these rules as you check the files and return the result:
 
 To receive uploads, use the low-level `Server` in the TypeScript or Python SDK. The samples were run with these versions:
 
-* **TypeScript**: `@modelcontextprotocol/server` 2.4.0, served with `createMcpHandler`. Add `"content": []` to the upload request. Without it, the SDK responds with error `-32602`.
-* **Python**: `mcp` 2.3.0. Return results as dictionaries that include `resultType`, and in `tools/list` results also `ttlMs` and `cacheScope`. Put a valid `content` list in each tool result. Without one, the SDK can drop `isError`, and a refusal looks like a success. Don't add `RequestStateBoundary`, which refuses the second call.
+* **TypeScript**: `@modelcontextprotocol/server` 2.4.0, served with `createMcpHandler`
+* **Python**: `mcp` 2.3.0. Return results as dictionaries that include `resultType`, and in `tools/list` results also `ttlMs` and `cacheScope`. Put a valid `content` list in each `complete` result. Without one, the SDK can drop `isError`, and a refusal looks like a success.
 
-In Python, `MCPServer` in `mcp` 2.3.0 and `FastMCP` in `fastmcp` 4.0.10 turn an upload request that a tool returns into an ordinary result, so Claude sends no file.
+In Python, `MCPServer` in `mcp` 2.3.0 and `FastMCP` in `fastmcp` 4.0.10 turn an upload request that a tool returns as a dictionary into an ordinary result, so Claude sends no file.
 
 The samples advertise the extension, require sign-in, read what a call declares, and answer the first call of an upload. They leave out your other tools, empty files, and your checks of the user's permissions, the quota, the type, and the size. Define these names yourself, above the sample:
 
@@ -341,12 +351,22 @@ The samples advertise the extension, require sign-in, read what a call declares,
 >
 > async function firstCall(params: any, ctx: any): Promise<any> {
 >   const { file } = params.arguments;
+>   if (file.data !== undefined) {
+>     return {
+>       resultType: "complete",
+>       isError: true,
+>       content: [{ type: "text", text: "This tool doesn't take a file's data in the call." }]
+>     };
+>   }
 >   const { url, requestState } = await createTarget(params, ctx);
 >   return {
->     resultType: "upload_required",
->     content: [],
->     uploads: [{ fileId: file.id, url, headers: { "Content-Type": file.mimeType }, credentials: "omit" }],
->     requestState
+>     resultType: "input_required",
+>     requestState,
+>     _meta: {
+>       [FILES]: {
+>         uploads: [{ fileId: file.id, url, headers: { "Content-Type": file.mimeType }, credentials: "omit" }]
+>       }
+>     }
 >   };
 > }
 >
@@ -412,16 +432,23 @@ The samples advertise the extension, require sign-in, read what a call declares,
 >
 > async def first_call(params, ctx):
 >     file = params.arguments["file"]
+>     if "data" in file:
+>         return {
+>             "resultType": "complete",
+>             "isError": True,
+>             "content": [{"type": "text", "text": "This tool doesn't take a file's data in the call."}],
+>         }
 >     url, request_state = await create_target(params, ctx)
+>     target = {
+>         "fileId": file["id"],
+>         "url": url,
+>         "headers": {"Content-Type": file["mimeType"]},
+>         "credentials": "omit",
+>     }
 >     return {
->         "resultType": "upload_required",
->         "uploads": [{
->             "fileId": file["id"],
->             "url": url,
->             "headers": {"Content-Type": file["mimeType"]},
->             "credentials": "omit",
->         }],
+>         "resultType": "input_required",
 >         "requestState": request_state,
+>         "_meta": {FILES: {"uploads": [target]}},
 >     }
 >
 > async def call_tool(ctx, params):
@@ -458,9 +485,9 @@ The samples advertise the extension, require sign-in, read what a call declares,
 
 In `firstCall` and `secondCall`, throw the errors that you mean to send, such as `-32602`. The samples turn every other exception there into a result with `isError: true`. In `listTools`, catch exceptions yourself and throw error `-32603` with your own message (in Python, with `from None`). Otherwise, an exception's text can reach Claude or your logs, with any URL in it.
 
-In TypeScript, don't run a body parser on `/mcp`, and don't use `createMcpExpressApp()`, which adds `express.json()`. By default, that parser refuses a call over 100 KiB. Express can also log a call that the parser can't read, including its `requestState`.
+In TypeScript, don't run a body parser on `/mcp` unless your server needs one for [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md#answer-a-protected-call-with-401-before-the-mcp-sdk-runs), and don't use `createMcpExpressApp()`, which adds `express.json()`. By default, that parser refuses a call over 100 KiB. Express can also log a call that the parser can't read, including its `requestState`. For lazy authentication, use `express.json({ limit: "4mb" })` and an Express error handler that doesn't log the request.
 
-To confirm that your library sends the upload request's `resultType`, `uploads`, and `requestState` unchanged, [test your server with curl](#test-your-server-with-curl).
+To confirm that your library sends the upload request's `resultType`, `requestState`, and targets, [test your server with curl](#test-your-server-with-curl).
 
 ## Return a file from a tool
 
@@ -571,7 +598,7 @@ curl --include 'https://mcp.example.com/mcp' \
         "io.modelcontextprotocol/files": {"upload": {}, "download": {}}}}}}}'
 ```
 
-Your server responds with `"resultType": "upload_required"`, a target, and `requestState`. Next, test the rest of the upload:
+Your server responds with an [upload request](#return-an-upload-target). Next, test the rest of the upload:
 
 1. From a machine outside your network, send the file to the target's URL. Replace `FILE` and `URL`, and use your target's method and headers:
 
@@ -614,7 +641,7 @@ After an upload, the file is in your product. After a download, your storage has
 Read the tool result in Claude Code first, because it can say why a transfer failed. Your server isn't told when Claude refuses its response. If the result gives no reason, check which requests reached your server and your storage, and find that symptom in this list:
 
 * **No file moves, and Claude shows no error**: check the [requirements](#requirements-for-file-transfers) and each step of the [test in Claude Code](#test-in-claude-code). Then check for these causes:
-  * Your server responded to `server/discover` with an error in the last day. Wait a day, and start a new session.
+  * Your server responded to `server/discover` with [an error that stops file transfers](#advertise-the-extension) in the last day. Wait a day, and start a new session.
   * `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set. Claude Code doesn't transfer files in that session, so unset all of them.
   * You run Claude Code in print mode (`claude -p`). Start an interactive session instead.
   * You're signed in to another organization. Run `/status` at the Claude Code prompt, and sign in with the account that you added the connector to.

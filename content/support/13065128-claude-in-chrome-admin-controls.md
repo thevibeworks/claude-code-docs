@@ -44,6 +44,10 @@ The list applies to your whole organization, and it also limits which sites Clau
 
 **Note:** The allowlist and blocklist govern what URLs Claude can navigate to and act on. If a user manually types a blocked URL into the built-in browser, the page still loads with a "This site is blocked by your organization's policy" banner and Claude's tools are disabled on that page.
 
+## Control CAPTCHA attempts
+
+Owners can choose whether users can let Claude try CAPTCHAs. It's off by default. Learn more in **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans)**.
+
 ## Enable the Cowork side panel
 
 On Enterprise plans, the Claude in Chrome side panel can run as a Claude Cowork session once it’s enabled for your organization. Side panel sessions are saved to users' history, move with them across surfaces, and support their skills, plugins, and connectors. Until you enable it, users see the classic side panel.
@@ -54,7 +58,7 @@ With the HIPAA configuration applied to Claude Code (local mode) and Cowork (loc
 
 1. Enable Cowork in the cloud for your organization in **[Organization settings > Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 
-2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, turn **Claude in Chrome** on.
+2. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** and, under **Browser access**, turn **Claude in Chrome** on.
 
 3. Deploy the extension through your Chrome management tools, or have users install it from the **Chrome Web Store**.
 
@@ -65,6 +69,12 @@ If your organization already uses Claude in Chrome, users will see the Cowork si
 1Password for Claude lets macOS users complete tasks that require signing in, with 1Password filling the credential directly on the page so Claude never sees the password or one-time code. The integration is off by default for your organization.
 
 Once enabled, eligible users will see the integration surfaced in Claude Desktop. Users also need the 1Password desktop app, the 1Password browser extension, Claude Desktop, and Claude in Chrome installed on a Mac. For setup details and requirements, see **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
+
+## Control one-time sign-in codes
+
+Claude can look for a one-time sign-in code in a user's connected apps, such as email, and ask the user to approve it. To turn this on or off, navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** and find **One-time sign-in codes**. The default depends on your plan.
+
+Users can also enter passwords and codes themselves in a secure sign-in form, which doesn't have its own setting. Learn more about both in **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803)**.
 
 ## Manage user access on Claude Desktop
 

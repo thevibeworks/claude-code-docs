@@ -124,7 +124,7 @@ The credential applies only in that workspace or channel, and a workspace's cred
 
 ### Set allowed websites
 
-List the hosts a credential may be sent to under **Allowed websites** in the connect form. A wildcard works only as the leftmost label, like `*.example.com`; it covers subdomains at any depth but not `example.com` itself. You can't enter `*` alone here; a credential is always limited to specific hosts. To let Claude reach any host without a credential, see [Allow all hosts](#allow-all-hosts).
+List the hosts a credential may be sent to under **Allowed websites** in the connect form. A wildcard works only as the leftmost label, like `*.example.com`. It covers subdomains at any depth but not `example.com` itself. You can't enter `*` alone here. A credential is always limited to specific hosts. To let Claude reach any host through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) without a credential, see [Allow all hosts](#allow-all-hosts).
 
 > [!NOTE]
 >
@@ -212,7 +212,7 @@ After you save a credential, you can narrow it further than its allowed websites
 
 To narrow a credential before any channel can use it, add the connector to a new [bundle](#create-a-bundle), select **Edit** from the menu on its row under **What's in it**, and add the bundle's places last.
 
-Agent Proxy starts applying an edit to a credential or a domain entry within about a minute after you save it, in existing threads as well as new ones. It checks the channel's credentials and domain entries first, then the workspace's, then the organization's, and within each by priority. A request that matches no credential, no domain entry, and nothing in the environment's network access is blocked, apart from [GitHub API requests and git operations](https://claude.com/docs/claude-tag/concepts/security-and-data.md#network-egress), which a separate GitHub proxy handles. Private IP ranges and cloud metadata endpoints stay blocked regardless.
+Agent Proxy starts applying an edit to a credential or a domain entry within about a minute after you save it, in existing threads as well as new ones. It checks the channel's credentials and domain entries first, then the workspace's, then the organization's, and within each by priority. A request that matches no credential, no domain entry, and nothing in the environment's network access is blocked, apart from [GitHub API requests and git operations](https://claude.com/docs/claude-tag/concepts/security-and-data.md#network-egress), which a separate GitHub proxy handles. In an Anthropic-hosted environment, private IP ranges and cloud metadata endpoints stay blocked regardless.
 
 ## Create a bundle
 
@@ -277,62 +277,111 @@ Claude does channel work in an isolated [sandbox](https://claude.com/docs/claude
 * **A [connector](#add-a-connector)**: a credential that applies to the channel. Requests matching its [allowed websites](#set-allowed-websites) pass with that credential attached.
 * **The channel's [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment)**: the compute configuration the channel's sessions run in, which carries its own network access setting, starting at the **Limited access** level that covers common package registries. Requests to hosts it allows pass with no credential; see [Broad web access through the environment](#broad-web-access-through-the-environment).
 
-A host that none of these allows stays unreachable, and when more than one bundle applies to a channel, the entries of all of them apply. Web search is governed by none of them, because searching happens on Anthropic's servers rather than in the sandbox; see [Web search vs. network requests](#web-search-vs-network-requests). Claude's GitHub API requests and git operations are governed by none of them either, because they go through a separate GitHub proxy. That proxy limits them to the repositories you [granted to the channel](https://claude.com/docs/claude-tag/admins/configure-github.md#grant-repository-access), except that git may still be able to clone public repositories you didn't grant.
+In an Anthropic-hosted environment, a host that none of these allows stays unreachable. Apart from [a few cases](https://code.claude.com/docs/en/self-hosted-agent-proxy#path-of-a-session%E2%80%99s-request-through-the-agent-proxy), such as the [Anthropic hosts allowed by default](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference#anthropic-hosts-allowed-by-default), a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic) refuses a request to a host that no domain entry or connector allows.
+
+When more than one bundle applies to a channel, the entries of all of them apply. Web search is governed by none of these settings, because searching happens on Anthropic's servers rather than in the sandbox. See [Web search vs. network requests](#web-search-vs-network-requests).
+
+In an Anthropic-hosted environment, these requests follow other rules:
+
+* **GitHub API requests and git operations**: they go through a separate GitHub proxy, so none of these settings govern them. That proxy limits them to the repositories you [granted to the channel](https://claude.com/docs/claude-tag/admins/configure-github.md#grant-repository-access), except that git may still be able to clone public repositories you didn't grant. For sessions behind a self-hosted Agent Proxy, check the [git and GitHub limits](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy#git-and-github-limits-behind-a-self-hosted-agent-proxy).
+* **Pages Claude opens with its built-in [fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests)**: they follow the [environment's network access setting](#broad-web-access-through-the-environment). Domain entries and connectors apply to requests that go through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy), not to these pages.
 
 ### Add a domain
 
-A domain entry allowlists one hostname for every channel a bundle applies to. After you add it, requests from those channels' sandboxes to that host go through with no credential attached.
+A domain entry allowlists one hostname for every channel a bundle applies to. After you add it, [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) forwards the requests it receives that the entry allows, and the entry attaches no credential to them.
 
 Open the bundle's page from the **Bundles** tab under **Claude's access** in [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag). Under **What's in it**, click **Add** and choose **Domain**. To add the domain for one workspace or channel instead, open that place's page from the **Channels** tab, click **Add** under **Claude's access**, and select **Domain**. Fill in the **Add a domain** dialog and click **Add**:
 
 * **Domain**: the hostname to allow; a wildcard is allowed as the leftmost label, like `*.example.com`, and covers subdomains at any depth but not `example.com` itself
 * **Ports**: `443` unless the service listens on another port
-* **Advanced**: the HTTP methods the entry allows, **Read-only** (`GET`, `HEAD`, and `OPTIONS`) unless you change it. Select **All methods** or **Custom** for a host that needs other methods, such as the `POST` requests an MCP server or `git clone` sends
+* **Advanced**: the HTTP methods the entry allows, **Read-only** (`GET`, `HEAD`, and `OPTIONS`) unless you change it. Select **All methods** or **Custom** for a host that needs other methods, such as the `POST` requests an MCP server or `git clone` sends. To allow only some paths, enter regular expressions such as `^/api/` under **Path patterns (optional)**
 
-For example, to let Claude check a vendor's status page at `status.example.org`, enter `status.example.org` in the **Domain** field and leave the other fields as they are.
+For example, to let Claude check a vendor's status API at `status.example.org`, enter `status.example.org` in the **Domain** field and leave the other fields as they are.
 
-You don't have to predict the full list up front. When a request is blocked, Claude says so in the thread and names the host, with wording like "blocked by the network egress proxy" (that is, by Agent Proxy); add that host here and retry. If the host is listed and Claude still reports it blocked, check these in order:
+Typical entries are hosts the work calls without a key, such as a public API. In an Anthropic-hosted environment, common package registries are usually already reachable through the [environment's **Limited access** default](#broad-web-access-through-the-environment). A host that needs a credential belongs in a [connector](#add-a-connector) instead. Entries appear under **What's in it** with the type **Domain**, and each entry's menu has **Edit** and **Remove**.
 
+#### Allow a host that Claude reports as blocked
+
+You don't have to predict the full list of hosts up front. When [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) blocks a request because nothing allows the host, Claude says so in the thread and names the host. [Add that host as a domain](#add-a-domain) and retry.
+
+In an Anthropic-hosted environment, the message "blocked by the network egress proxy" comes from Claude's built-in [fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests), and a domain entry doesn't clear it. For that message, give the channel an [environment that allows the host](#broad-web-access-through-the-environment).
+
+#### Check a domain entry when the host stays blocked
+
+If a host has a domain entry and Claude still reports it blocked, check these conditions in order:
+
+* **The request didn't come from Claude's fetch tool.** Ask Claude in the thread how it tried to reach the host. In an Anthropic-hosted environment, pages Claude opens with its built-in [fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests) follow the [environment's network access setting](#broad-web-access-through-the-environment).
 * **The bundle applies to the channel.** The bundle's **Where it applies** list must include the channel, its workspace, a channel group that matches it, or **Slack**; see [Attach bundles to workspaces and channels](https://claude.com/docs/claude-tag/admins/attach-to-scope.md).
 * **The entry matches the exact host.** A wildcard like `*.example.com` doesn't cover `example.com` itself, and `www.example.com` and `example.com` are different hosts.
 * **The request didn't move to another host.** If the page redirects, or loads from a CDN or a sign-in host, allow that host too; Claude names the host it was blocked on.
 * **The port is listed.** Needed only when the service listens on something other than 443.
+* **No blocked domain covers the request.** Look for entries with a **Blocked** badge in the bundles that apply to the channel. See [Allowed and blocked domains](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#allowed-and-blocked-domains) for when a block wins.
 * **The method is allowed.** A **Read-only** entry doesn't allow `POST`, `PUT`, `PATCH`, or `DELETE` requests to the host.
 * **A minute has passed since you saved the entry.** Agent Proxy picks up a new entry within about a minute, in existing threads as well as new ones, so retry in the same thread after a short wait.
 * **The bundle applied before the thread started.** A bundle added to a channel after a thread started isn't guaranteed to reach that thread, so start a fresh thread to use its entries.
 * **The request came from a channel, not a DM.** A bundle added to a channel doesn't apply in DMs.
 
-Typical entries are hosts the work calls without a key, such as a docs site or a public API. Common package registries are usually already reachable through the [environment's **Limited access** default](#broad-web-access-through-the-environment), and a host that needs a credential belongs in a [connector](#add-a-connector) instead. Entries appear under **What's in it** with the type **Domain**, and each row's menu has **Edit** and **Remove**.
-
 > [!NOTE]
 >
 > [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) carries only HTTP and HTTPS. A protocol that isn't HTTP, such as SSH, can't cross the proxy, so a domain entry doesn't make a host reachable over SSH.
 
+### Block a domain
+
+Block a domain to stop requests that a channel's sandbox sends through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) to a host that the channel could otherwise reach. For example, you can allow `*.example.com` and block `uploads.example.com` in the same bundle. In an Anthropic-hosted environment, GitHub API requests and git operations aren't affected, because they go through a separate GitHub proxy. For sessions behind a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic), check the [limits of blocking GitHub hosts](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy#limits-of-blocking-github-hosts-at-the-agent-proxy).
+
+> [!NOTE]
+>
+> In an Anthropic-hosted environment, pages Claude opens with its [fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests) follow the [environment's network access setting](#broad-web-access-through-the-environment), and a block doesn't apply to them. To keep that tool from opening a blocked host in new sessions, give the [environment the channel's sessions use](https://claude.com/docs/claude-tag/admins/customize.md#which-environment-a-channel%E2%80%99s-sessions-use) a network access level below **Full access** that leaves the host out.
+
+Open the bundle's page from the **Bundles** tab under **Claude's access** in [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag). Under **What's in it**, click **Add** and choose **Domain**. Select **Block**, fill in the fields, and click **Block domain**:
+
+* **Domain**: the hostname to block. A wildcard such as `*.example.com` covers subdomains but not `example.com` itself
+* **Ports (optional)**: the ports to block. Leave the field empty to block every port
+* **Advanced**: the HTTP methods and paths to block. A new block covers all of them. To block only some paths, enter regular expressions such as `^/api/npm/` under **Path patterns (optional)**. Blocking the whole host is more dependable than matching paths, so leave the **Path patterns (optional)** field empty when you can
+
+The entry appears under **What's in it** with a **Blocked** badge.
+
+To block a domain for one workspace or channel, add the block to a bundle that applies only there. If another bundle allows the same host, see [Allowed and blocked domains](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#allowed-and-blocked-domains) for which entry wins.
+
+#### Requests a blocked domain covers
+
+In an Anthropic-hosted environment, a block applies when Claude runs a command such as `curl` in the sandbox and that command sends a request through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy). It covers those requests in the [channels the bundle applies to](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#choose-where-a-bundle-applies) while Claude works under [its own identity](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-access). A block doesn't cover every request. For example, blocks don't govern [web search](#web-search-vs-network-requests). For stronger control over a host, also leave it out of the [environment's network access setting](#broad-web-access-through-the-environment).
+
 ### Broad web access through the environment
 
-Domain entries allow hosts one at a time. For a channel whose work needs more of the web, the environment setting grants broader access. An [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment) is the sandboxed compute configuration the channel's sessions run in, and it carries its own network access setting.
+Domain entries allow hosts one at a time. For a channel whose work needs more of the web, the environment setting grants broader access. An [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment) is the sandboxed compute configuration the channel's sessions run in, and it carries its own network access setting. In an Anthropic-hosted environment, pages Claude opens with its built-in [fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests) follow that setting.
 
 A new environment's network access level is **Limited access**, which allows a [documented set of package registries and developer hosts](https://code.claude.com/docs/en/cloud-environments#default-allowed-domains). A channel can already reach hosts like `pypi.org` and `registry.npmjs.org` with no domain entry.
 
-To give a workspace or channel broader access, create an organization-shared environment with a more permissive level and set it on that place's page, under **Advanced > Sessions > Environment**, as described in [Configure the environment for a scope](https://claude.com/docs/claude-tag/admins/customize.md#configure-the-environment-for-a-scope). **Full access** allows any domain; see [Network access in the Claude Code docs](https://code.claude.com/docs/en/cloud-environments#network-access) for the other levels.
+> [!NOTE]
+>
+> Where Claude runs with [channel-only access](https://claude.com/docs/claude-tag/admins/restrict-access.md#how-channel-only-works), such as in a [Slack Connect channel](https://claude.com/docs/claude-tag/admins/restrict-access.md#what-access-claude-has-in-a-slack-connect-channel), the environment you set on a scope doesn't apply.
+
+To give a workspace or channel broader access, create an organization-shared environment with a more permissive level. A session runs on one environment, so copy what the work still needs, such as the setup script and environment variables, from the current environment into the new one. Then set the new environment on that place's page, under **Advanced > Sessions > Environment**, as described in [Configure the environment for a scope](https://claude.com/docs/claude-tag/admins/customize.md#configure-the-environment-for-a-scope). Choose the new environment's network access by what the work needs to reach:
+
+* **Any domain**: select **Full**, which the environment list shows as **Full access**. See [Network access in the Claude Code docs](https://code.claude.com/docs/en/cloud-environments#network-access) for the other levels.
+* **Specific hosts**: [list the hosts](https://code.claude.com/docs/en/cloud-environments#allow-specific-domains) in the new environment's network access setting.
+
+Environment changes reach new threads, and a change to an existing environment reaches [every channel that runs on it](https://claude.com/docs/claude-tag/admins/customize.md#which-environment-a-channel%E2%80%99s-sessions-use).
 
 ### Allow all hosts
 
-To allow every host, enter `*` alone as the **Domain** in the **Add a domain** dialog. A `*` entry needs ports assigned. It admits requests to any host on those ports that use a method the entry allows, with no credential attached. A new entry is **Read-only** until you select **All methods** or **Custom** under **Advanced**, as [Add a domain](#add-a-domain) describes.
+To allow every host for requests that go through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy), enter `*` alone as the **Domain** in the **Add a domain** dialog. A `*` entry needs ports assigned. It admits requests to any host on those ports that use a method the entry allows, with no credential attached. A new entry is **Read-only** until you select **All methods** or **Custom** under **Advanced**, as [Add a domain](#add-a-domain) describes.
 
 With `*` active:
 
 * Requests the entry allows, to hosts that no connector covers, go through with no credential attached.
 * A `*` entry never carries a credential, and a connector's credential still travels only to its [allowed websites](#set-allowed-websites).
-* Private and internal network addresses and cloud metadata endpoints remain blocked.
+* Private and internal network addresses and cloud metadata endpoints remain blocked in an Anthropic-hosted environment.
+* A [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference#cloud-services-and-refused-address-ranges) refuses session requests to link-local and known cloud metadata addresses, and connects to private address ranges. Before you add `*` for sessions behind that proxy, see [Hosts that sessions reach through the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup#hosts-that-sessions-reach-through-the-agent-proxy).
 
 ### Web search vs. network requests
 
 Web search needs no domain entry, connector, or environment setting. It's [Anthropic's built-in web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool), and the searching happens on Anthropic's servers rather than in the channel's sandbox, so no allow layer applies.
 
-Opening a page is not part of the search. A search returns content from the pages it matches, which Claude reads and cites; fetching a URL from the sandbox is a network request, and the host needs an allow layer. Claude can answer from a page that search surfaced yet report that it can't open the same link.
+Opening a page isn't part of the search. A search returns content from the pages it matches, which Claude reads and cites. Fetching a URL from the sandbox is a network request, and the host has to be allowed. Claude can answer from a page that search surfaced yet report that it can't open the same link.
 
-If the work needs Claude to open and read pages rather than answer from search results, allow those hosts through the settings above. [Web search vs. network requests](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests) covers the session mechanics behind the split.
+If the work needs Claude to open and read pages rather than answer from search results, allow the hosts that serve those pages. In an Anthropic-hosted environment, give the channel an [environment that allows the hosts](#broad-web-access-through-the-environment). You can also check [which settings apply to pages Claude opens with its built-in fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests).
 
 ## Attach plugins
 

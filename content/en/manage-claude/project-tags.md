@@ -153,6 +153,24 @@ This request lists your organization’s active tag keys, newest first:
     puts "#{tag_key.key}: #{tag_key.id}"
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = Client::from_env()?;
+
+  let params = ProjectTagKeyListParams::new();
+  let mut tag_keys = client
+      .beta()
+      .organization()
+      .apps()
+      .project_tag_keys()
+      .list(params)
+      .auto_pager();
+
+  while let Some(tag_key) = tag_keys.try_next().await? {
+      println!("{}: {}", tag_key.key, tag_key.id);
+  }
+  ```
 </CodeGroup>
 
 The response has one object for each tag key:
@@ -299,6 +317,25 @@ Add a value when a tag key takes only the values on its list and yours isn’t t
   )
 
   puts tag_value.value
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = ValueCreateParams::builder()
+      .project_tag_key_id("tkey_011CApj74oBi3YEPAowfXi4W")
+      .value("CC-4410")
+      .build();
+  let tag_value = client
+      .beta()
+      .organization()
+      .apps()
+      .project_tag_keys()
+      .values()
+      .create(params)
+      .await?;
+
+  println!("{}", tag_value.value);
   ```
 </CodeGroup>
 
@@ -464,6 +501,27 @@ Send the tag key name and the value of each tag that you want to set or change:
     puts "#{key}: #{value}"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = TagUpdateParams::builder()
+      .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+      .tags([("cost_code", "CC-4410"), ("team", "research")])
+      .build();
+  let project_tags = client
+      .beta()
+      .organization()
+      .apps()
+      .projects()
+      .tags()
+      .update(params)
+      .await?;
+
+  for (key, value) in project_tags.tags {
+      println!("{key}: {value}");
+  }
+  ```
 </CodeGroup>
 
 The response has all of the project’s tags after the change:
@@ -584,6 +642,23 @@ To check a change or to see what a project has before you change it, read its ta
   project_tags.tags.each do |key, value|
     puts "#{key}: #{value}"
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let project_tags = client
+      .beta()
+      .organization()
+      .apps()
+      .projects()
+      .tags()
+      .retrieve("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+      .await?;
+
+  for (key, value) in project_tags.tags {
+      println!("{key}: {value}");
+  }
   ```
 </CodeGroup>
 
@@ -731,13 +806,36 @@ To remove a tag, set its tag key to `null`:
     puts "#{key}: #{value}"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = TagUpdateParams::builder()
+      .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+      .tags([("team", None)])
+      .build();
+  let project_tags = client
+      .beta()
+      .organization()
+      .apps()
+      .projects()
+      .tags()
+      .update(params)
+      .await?;
+
+  for (key, value) in project_tags.tags {
+      println!("{key}: {value}");
+  }
+  ```
 </CodeGroup>
 
 The response holds the tags that are left.
 
 ## See usage and cost by project tag
 
-To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai, and group by your tag key. To get them from your own systems, see the sample API request in [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) in the Claude Help Center.
+To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai and group by your tag key. To get usage and cost by project tag from your own systems, see [Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
+
+The spend page’s totals include tags on chats and sessions. To include them in your own reports, see [Include chat and session tags in a report](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags).
 
 ## Considerations
 

@@ -31,9 +31,10 @@ consultants tracking multiple client threads.
 >
 > Claude for Outlook is generally available to Pro, Max, Team,
 > and Enterprise plans.
-> It is not available on the Free plan. If you connect through a
-> [third-party platform](#connect-through-a-third-party-platform), you can use
-> the add-in without a Claude account.
+> It is not available on the Free plan. Claude for Outlook is also generally
+> available if you connect through a
+> [third-party platform](https://claude.com/docs/office-agents/third-party-platforms.md), where you can
+> use the add-in without a Claude account.
 
 ## What you can do
 
@@ -578,6 +579,65 @@ reports. Setting it explicitly is still recommended when your compliance
 program requires the endpoints to be fixed in the reviewed manifest
 rather than derived at runtime. DoD tenants share an authority host with
 GCC High, so `graph_cloud=us-gov-dod` is always required for DoD.
+
+### Stop Claude from deleting mail
+
+As an administrator, you can stop Claude from deleting your users' mail.
+Deleting is on by default. When you turn it off, the add-in refuses these
+actions in every permission mode, and users cannot approve them:
+
+* Moving an email, a draft, or a folder to Deleted Items or Junk Email, or
+  to a folder inside either one.
+* Deleting emails or drafts through the Microsoft 365 connector from inside
+  the add-in.
+
+Claude can still archive, file, flag, and draft mail. When a user asks Claude
+to delete mail, Claude explains that an administrator has turned this off.
+Users can still delete mail themselves in Outlook.
+
+**1. Edit the manifest**
+
+Open the manifest that you deploy, or download it as described in
+[Install from a manifest file](#install-from-a-manifest-file). Search for
+`https://pivot.claude.ai/?`. Add `&amp;disabled_features=mail.delete` to
+the end of every URL that starts this way, or before the `#` if the URL
+has one. If a URL already has `disabled_features`, add `mail.delete` to
+that list instead, as in `disabled_features=thumbs,mail.delete`.
+
+**2. Deploy the manifest**
+
+If you deployed this manifest before, raise the number in its
+`<Version>` element. Upload the file in the Microsoft 365 Admin Center.
+The setting applies only to the add-in installed from this file, so
+remove any deployment from the store, and
+[turn off store installs](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/add-ins-for-outlook/specify-who-can-install-and-manage-add-ins)
+for your users.
+
+**3. Check the setting**
+
+After the update reaches Outlook, ask Claude to delete a test email.
+Claude replies that an administrator has turned off deleting.
+
+If a bootstrap endpoint or your own Entra claims also return
+[`disabled_features`](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls),
+list `mail.delete` there too, since that list replaces the manifest's.
+
+If you turn off any feature in the
+[Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md), the console's list
+also replaces the manifest's. You can't set `mail.delete` in the console, so
+Claude can then delete mail for members who sign in to your organization.
+
+The setting does not cover the following:
+
+* **The Microsoft 365 connector elsewhere**: Claude on the web, Claude
+  Desktop, and any Claude for M365 add-in deployed without the setting can
+  still delete mail through the connector. To prevent that, block the
+  connector's `outlook_trash_thread`, `outlook_batch_delete_messages`, and
+  `outlook_delete_draft` tools in your Claude organization's connector
+  settings.
+* **Other connectors**: their tools for deleting mail still work.
+* **Retention policies**: Claude can file mail into a folder that your
+  retention policy later empties.
 
 ### Connect through a third-party platform
 

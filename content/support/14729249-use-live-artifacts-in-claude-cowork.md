@@ -12,7 +12,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 ## Find your live artifacts
 
-Select "Artifacts" from the sidebar. Live artifacts are marked with a "Cowork" label. Use the "Filter by" dropdown at the top right to narrow the view.
+Select "Artifacts" from the sidebar. If you see your library instead, open it and select the "Artifacts" tab, or choose **Type > Artifacts > All types** if you don't see tabs. Live artifacts are marked with a "Cowork" label. Use the "Filter by" dropdown at the top right to narrow the view.
 
 ## Update a live artifact
 

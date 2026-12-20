@@ -37,7 +37,13 @@ Delete a Credential
 
   - `"vault_credential_deleted" type`
 
+  - `string vaultCredentialID`
+
+    The unique ID of the deleted credential (`vcrd_...`).
+
   - `string id`
+
+    **Deprecated**: Use `vault_credential_id` instead; `id` always has the same value.
 
     The unique ID of the deleted credential (`vcrd_...`).
 
@@ -73,6 +79,7 @@ var_dump($betaManagedAgentsDeletedCredential);
 ```json
 {
   "id": "vcrd_011CZkZEMt8gZan2iYPQfSkw",
-  "type": "vault_credential_deleted"
+  "type": "vault_credential_deleted",
+  "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
 ```

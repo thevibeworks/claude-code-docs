@@ -60,7 +60,7 @@ The following capabilities are default-off for Enterprise plans:
 
 - Explore (in **Organization settings > Artifacts**)
 
-- Standalone Claude Design at claude.ai/design
+- **Claude Design [standalone]** (in **Organization settings > Claude Design**). Users need it on to move or download projects from the standalone version, which closed on December 14, 2026.
 
 ### Per-user spend limits
 

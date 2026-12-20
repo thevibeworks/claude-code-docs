@@ -312,20 +312,20 @@ The response reflects the state at read time; nothing is snapshotted. Changes to
 
 ## Read plugins and plugin marketplaces
 
-Your organization’s plugins and plugin marketplaces are part of the Admin API’s [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) rather than the Compliance API, but a Compliance Access Key with `read:compliance_org_data` can call the Plugins API’s read endpoints directly:
+Your organization’s plugins and plugin marketplaces are part of the Admin API’s [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) rather than the Compliance API. While the Compliance API is on, a Compliance Access Key with `read:compliance_org_data` can call the Plugins API’s read endpoints directly:
 
 * List plugins and retrieve a plugin
 * List a plugin’s versions, retrieve a version, and download a version’s files
 * List a plugin’s installation settings and its shares
 * List plugin marketplaces and retrieve a marketplace
 
-Send the `anthropic-beta: ce-plugins-2026-09-01` header on every request; without it these endpoints return 404 Not Found (see the Plugins API’s [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses)). Each call reads one organization. A key that covers the parent organization reads the linked organization it was created in. To [read a different organization](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), pass the `organization_id` query parameter (a linked organization’s UUID or its `org_`-prefixed ID). A key restricted to one organization reads only that organization. A key with no organization of its own must always pass `organization_id`. These calls count against the Admin API’s [rate limits](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting), not the Compliance API’s.
+Each call reads one organization. A key that covers the parent organization reads the linked organization it was created in. To [read a different organization](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), pass the `organization_id` query parameter (a linked organization’s UUID or its `org_`-prefixed ID). A key restricted to one organization reads only that organization. A key with no organization of its own must always pass `organization_id`. These calls count against the Admin API’s [rate limits](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting), not the Compliance API’s.
 
-Creating or changing plugins, their installation settings, or a marketplace’s settings requires an Admin API key with `write:plugins`. Of the read calls, only downloading the files of a plugin in a member’s personal marketplace records an [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) event (`claude_plugin_archive_accessed`). See the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) guide for each endpoint, request examples, and the [events the API records](https://platform.claude.com/docs/en/manage-claude/plugins-api#activity-feed-events).
+To create, change, or delete plugins, or to change their installation settings or a marketplace’s settings, use an [Enterprise Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) with `write:plugins`. Of the read calls, the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) can record only one: a download of a plugin’s files from a member’s personal marketplace (`claude_plugin_archive_accessed`). See the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) guide for each endpoint, request examples, and the [events the API records](https://platform.claude.com/docs/en/manage-claude/plugins-api#activity-feed-events).
 
 ## Read connectors and connector requests
 
-Your organization’s connectors and its members’ requests for connectors are part of the Admin API’s Connectors API rather than the Compliance API. A Compliance Access Key with `read:compliance_org_data` can call the Connectors API’s read endpoints directly. The Connectors API is in beta for Claude Enterprise organizations, and it isn’t available to organizations with HIPAA readiness enabled.
+Your organization’s connectors and its members’ requests for connectors are part of the Admin API’s Connectors API rather than the Compliance API. While the Compliance API is on, a Compliance Access Key with `read:compliance_org_data` can call the Connectors API’s read endpoints directly. The Connectors API is in beta for Claude Enterprise organizations, and it isn’t available to organizations with HIPAA readiness enabled.
 
 Each path in this table starts with `/v1/organizations`:
 

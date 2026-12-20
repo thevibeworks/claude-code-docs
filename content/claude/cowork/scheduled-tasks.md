@@ -73,6 +73,8 @@ Some scheduled tasks can run in **Skip all approvals**. In that mode, Claude ask
 
 Before you schedule a task, check the connector tools it needs. If you've set a connector tool to **Always ask**, or your organization requires approval for it, a scheduled task that uses it may wait for your answer or finish without the tool. When your organization requires approval for a tool, you can't allow it for all scheduled runs. Check [Have Claude always ask before using a connector tool](https://claude.com/docs/cowork/safety.md#have-claude-always-ask-before-using-a-connector-tool) for the steps.
 
+If a site shows a CAPTCHA, a scheduled task may wait for your answer or finish without that site.
+
 > [!WARNING]
 >
 > Scheduled tasks run when you're not watching. Don't schedule tasks that access sensitive files, send messages on your behalf, make purchases, or take other actions that are difficult to undo. Check [Use Cowork safely](https://claude.com/docs/cowork/safety.md) for more best practices.

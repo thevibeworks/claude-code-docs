@@ -53,6 +53,7 @@ The following safeguards apply and the dropdown will refuse the change if any of
 Use the **Seat tier** dropdown to move a user onto a different tier or back to **Unassigned**. An unassigned user has no model access, but keeps their account and any admin access.
 
 * A tier marked **(at capacity)** has no seats remaining and can't be selected.
+* A tier listed under **No seats in this organization** can't be selected until your organization is [given seats on it](https://claude.com/docs/government/tenant-admin/seats.md#change-seat-allocations).
 * An Owner can't change a [Primary Owner's](#understanding-roles) seat tier.
 * If one of the user's directory groups is mapped to another seat tier, the mapping puts them back on it, so first change the [mapping](https://claude.com/docs/government/org-admin/provisioning.md#group-to-seat-tier) or the user's groups.
 

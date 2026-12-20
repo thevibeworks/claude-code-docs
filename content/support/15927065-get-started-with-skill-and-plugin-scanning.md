@@ -20,7 +20,7 @@ Scanning doesn't apply to:
 
 - Skills you created with Claude and saved before November 13, 2026. They keep working, and the next version you save is scanned.
 
-- Skills shared through a connected MCP server. These follow the same trust model as other MCP tools and aren't covered by scanning.
+- Skills from MCP servers, with two exceptions. Skills from third-party Directory connectors you add on claude.ai are scanned with this setting on or off. Skills from custom connectors are scanned while it's on.
 
 - MCP servers, which aren't scanned at this time.
 

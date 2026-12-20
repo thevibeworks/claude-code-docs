@@ -60,7 +60,7 @@ If Your org is empty, Explore may open on Everyone.
 
 ### What doesn't work in public artifacts
 
-On Everyone, you can't ask Claude, use connected apps, download files, use live features, save changes, or comment. If you're signed in, you can see saved information in most artifacts but can't change it. To use what your plan includes, make your own version. Before a link opens another site, you may see its full address so you can check it.
+On Everyone, you can't use connected apps, download files, use live features, save changes, or comment. If you're signed in, you can see saved information in most artifacts but can't change it. Some let you use Claude, too. You'll be asked first, and it counts toward your Claude usage. To use what your plan includes, make your own version. Before a link opens another site, you may see its full address so you can check it.
 
 For example, if you sign in and open a public task tracker, you can see the saved tasks but you can't add, check off, or delete any, even if the buttons look like they work. If you try in the preview, you may see "Changes aren't saved here." If you make your own version, it starts with no tasks and saves the ones you add.
 
@@ -84,7 +84,7 @@ You can open public artifacts without a Claude account, but you can't see saved 
 
 ## Claude's picks for you
 
-On Team and Enterprise plans, Claude may pick artifacts for you in Your org. They show under "Claude picked for you." Point to one to see a short reason, like "Trending" or "Fits your work." You may also see sections that start with "Because you worked on." Your coworkers don't see your picks.
+On Team and Enterprise plans, Claude may pick artifacts for you in Your org. They show under "Claude picked for you." They may show a short reason, like "Trending" or "Fits your work." You may also see sections that start with "Because you worked on." Your coworkers don't see your picks.
 
 Picks refresh about once a day when you visit. Each refresh counts toward your Claude usage. Select "Uses Claude" next to your picks to see how they work. If you reach your usage limit, your picks won't update until it resets. Automatic refreshes don't use usage credits unless your organization is on usage-based billing.
 
@@ -170,7 +170,7 @@ Artifacts shared with a group show only to that group. Artifacts shared only wit
 
 ### How "Show on Explore" works
 
-- It may already be on, depending on your organization's settings. It may be off by default for older artifacts or for your role.
+- It may already be on, depending on your organization's settings. It may be off by default for older artifacts or for your role. To choose several at once, go to **Your org**, select your photo at the top, then select "Manage your artifacts." If you don't see your photo, select the three dots instead.
 
 - If it was off by default, people you shared with can still see the artifact in their Artifacts lists.
 
@@ -200,7 +200,7 @@ Your organization's artifacts don't appear on Explore or on Claude profiles for 
 
 **Organization settings** don't make your profile public or private, because it belongs to your own account. Learn more about **[Claude profiles and usernames](https://support.claude.com/en/articles/18519800)**.
 
-Profiles are available on Ultra plans.
+Profiles are available on Pro, Max, and Ultra plans.
 
 ### Search engines
 

@@ -54,7 +54,7 @@ Google Cloud's Agent Platform is Google Cloud's Claude endpoint, formerly Vertex
 
 ### Foundry and Claude Platform on AWS
 
-Microsoft Foundry and the [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md) implement the Anthropic Messages format. Claude Code routes to them through their own variables, `ANTHROPIC_FOUNDRY_BASE_URL` and `ANTHROPIC_AWS_BASE_URL`, but a gateway fronting either implements the Anthropic Messages row above. A gateway fronting the Claude Platform on AWS must also forward the `anthropic-workspace-id` header, which [that platform requires on every request](https://code.claude.com/docs/en/claude-platform-on-aws.md).
+Microsoft Foundry and the [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md) implement the Anthropic Messages format. Claude Code routes to them through their own variables, `ANTHROPIC_FOUNDRY_BASE_URL` and `ANTHROPIC_AWS_BASE_URL`, but a gateway fronting either implements the Anthropic Messages row in [API formats](#api-formats). A gateway fronting the Claude Platform on AWS must also forward the `anthropic-workspace-id` header, which [that platform requires on every request](https://code.claude.com/docs/en/claude-platform-on-aws.md).
 
 ### Optional endpoints and startup traffic
 
@@ -92,6 +92,12 @@ Bridging that difference is your gateway's job. [Feature pass-through](#feature-
 
 If your upstream is Amazon Bedrock or Google Cloud's Agent Platform, you can avoid the bridging by exposing that provider's format instead. [Route to a cloud provider through a gateway](https://code.claude.com/docs/en/llm-gateway-connect.md#route-to-a-cloud-provider-through-a-gateway) shows the client configuration for that format.
 
+#### Keep auto mode's server-side review when you forward to Amazon Bedrock
+
+To keep auto mode's [server-side classifier review](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) when your gateway accepts the Anthropic Messages format and forwards to Amazon Bedrock, send the requests to Bedrock's [InvokeModel API](#api-formats) or [Mantle endpoint](https://code.claude.com/docs/en/amazon-bedrock.md#use-the-mantle-endpoint). The review isn't supported through the Converse API.
+
+To ask for the review on InvokeModel, move the `anthropic-beta` header values that Amazon Bedrock accepts, including [the review's value](#beta-header-and-body-field-pairs), into the `anthropic_beta` body field as an array. Keep the `safeguards` field in the body.
+
 ## How the connection method changes client behavior
 
 The way a developer connects to your gateway determines which model IDs, `anthropic-beta` values, and request fields Claude Code sends, and which defaults it applies. Your gateway sees one of three client behaviors:
@@ -102,7 +108,7 @@ The way a developer connects to your gateway determines which model IDs, `anthro
 
 ### Requests and defaults by connection method
 
-The table below compares the three connection methods, one behavior per row. It leaves out Microsoft Foundry and Claude Platform on AWS, which also use the Anthropic Messages format but which Claude Code reaches through their own variables. For those, see the [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md) and [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md) pages.
+This table compares the three connection methods. It omits [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md) and [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), which Claude Code reaches through their own variables.
 
 | Behavior | Amazon Bedrock or Agent Platform format | Anthropic Messages format | Claude apps gateway sign-in |
 | :- | :- | :- | :- |
@@ -110,7 +116,7 @@ The table below compares the three connection methods, one behavior per row. It 
 | `anthropic-beta` values sent | The subset Amazon Bedrock and Agent Platform accept | The full set described under [feature pass-through](#feature-pass-through), unless the developer sets [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`](#disable-pre-release-capabilities) | The subset Amazon Bedrock and Agent Platform accept |
 | Request fields for a model ID Claude Code doesn't recognize, such as a gateway alias | Thinking with a fixed budget rather than adaptive reasoning, and no effort or context management fields. Claude Code still sends [mid-conversation system messages](#feature-pass-through) | Everything current Claude models accept on the Claude API, including adaptive reasoning, effort, and context management, which an Amazon Bedrock or Agent Platform upstream can reject | Same as the Amazon Bedrock or Agent Platform format |
 | One-hour [prompt cache TTL](https://code.claude.com/docs/en/prompt-caching.md#choose-the-ttl-yourself) when a developer opts in | Requested through the `ttl` field in `cache_control`, with no beta value | Requested through the `ttl` field plus an `extended-cache-ttl` value in `anthropic-beta`, which you must forward | Requested through the `ttl` field, with no beta value. See [One-hour prompt cache](https://code.claude.com/docs/en/claude-apps-gateway-config.md#one-hour-prompt-cache) |
-| Model for [background tasks](https://code.claude.com/docs/en/costs.md#background-token-usage) unless `ANTHROPIC_DEFAULT_HAIKU_MODEL` pins one | The default Sonnet model, or the main model once one is selected, as the [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md#4-pin-model-versions) and [Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md#5-pin-model-versions) pages describe | The main model, or the default Haiku model when `ANTHROPIC_API_KEY` or `apiKeyHelper` supplies an Anthropic Console key and `ANTHROPIC_AUTH_TOKEN` is unset | The main model |
+| Model for [background tasks](https://code.claude.com/docs/en/costs.md#background-token-usage) unless `ANTHROPIC_DEFAULT_HAIKU_MODEL` pins one | The default Sonnet model, or the main model once one is selected, as the [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md#4-pin-model-versions) and [Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md#5-pin-model-versions) pages describe | The main model, or the default Haiku model when `ANTHROPIC_API_KEY` or `apiKeyHelper` supplies an Anthropic Console key and `ANTHROPIC_AUTH_TOKEN` is unset | The default Haiku model, or the main model when an [`availableModels`](https://code.claude.com/docs/en/settings-reference#availablemodels) list omits the default Haiku model or [`deniedModels`](https://code.claude.com/docs/en/settings-reference#deniedmodels) lists it. Before v2.1.295, the main model |
 
 For the features each connection supports and the telemetry it sends to Anthropic by default, see [Feature availability](https://code.claude.com/docs/en/feature-availability.md#availability-by-model-provider) and [Default behaviors by API provider](https://code.claude.com/docs/en/data-usage.md#default-behaviors-by-api-provider).
 
@@ -127,16 +133,16 @@ Claude Code includes these headers on API requests. Header names are case-insens
 
 | Header | Description |
 | :- | :- |
-| `Authorization`, `x-api-key` | The developer's gateway credential, in one or both headers depending on which [credential variable](https://code.claude.com/docs/en/llm-gateway-connect.md#set-the-credential-variable) they set. With a claude.ai login and no gateway credential, `Authorization` carries the login's token |
+| `Authorization`, `x-api-key` | The developer's gateway credential, in one or both headers depending on which [credential variable](https://code.claude.com/docs/en/llm-gateway-connect.md#set-the-credential-variable) they set. With [company sign-in](https://code.claude.com/docs/en/llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), `Authorization` carries that sign-in's token. With a claude.ai login and no gateway credential or company sign-in, `Authorization` carries the login's token |
 | `anthropic-version` | API version, currently `2023-06-01`. Amazon Bedrock- and Google Cloud's Agent Platform-format requests also carry the `anthropic_version` body field, whose value is the provider dialect string, not this header's value |
-| `anthropic-beta` | Comma-separated capability values for the request. Forward the header verbatim; don't allowlist individual values, because the set changes with Claude Code releases. When the developer authenticates with a claude.ai login, which is possible when `ANTHROPIC_BASE_URL` is set without a gateway credential variable, this header also carries an OAuth capability that the upstream requires, and stripping it fails those requests with `401` |
+| `anthropic-beta` | Comma-separated capability values for the request. Forward the header verbatim; don't allowlist individual values, because the set changes with Claude Code releases. When the developer authenticates with a claude.ai login, this header also carries an OAuth capability that the upstream requires, and stripping it fails those requests with `401` |
 | `x-claude-code-session-id` | A unique identifier for the current Claude Code session. Use it to aggregate all requests from one session without parsing request bodies |
 | `x-claude-code-agent-id` | Identifier of the [subagent](https://code.claude.com/docs/en/sub-agents.md) that issued the request, present only on requests from an agent Claude Code spawned inside the session. Use it with the session ID to attribute cost to parallel agents |
 | `x-claude-code-parent-agent-id` | Identifier of the agent that spawned the requesting agent, present only for nested agents |
 
 Subagent IDs are generated fresh each time Claude Code spawns a subagent. Teammate agents, the named members of an [agent team](https://code.claude.com/docs/en/agent-teams.md), reuse a stable name-based ID across reconnections. In both cases the ID identifies an agent, not a person or a device, so don't treat the agent ID header as a user identifier.
 
-If your developers set `ANTHROPIC_CUSTOM_HEADERS`, those headers appear on requests as well.
+If your developers set `ANTHROPIC_CUSTOM_HEADERS`, those headers appear on requests as well. With [company sign-in](https://code.claude.com/docs/en/llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), Claude Code drops a custom `Authorization` or `x-api-key` header.
 
 ### Gateway hint headers
 
@@ -191,11 +197,11 @@ Claude Code reads these response headers to detect stalled streams, to decide wh
 
 ## System prompt attribution block
 
-Claude Code prepends a short attribution block to the system prompt containing the client version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn't affect first-party prompt caching. Any other upstream receives it as part of the prompt.
+Claude Code prepends a short attribution block to the system prompt containing the client name and version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn't affect first-party prompt caching. Any other upstream receives it as part of the prompt.
 
 The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content, do the following:
 
-* Forward the `system` array exactly as received, keeping the block first. Prepending another system block or reordering the array defeats the strip, and the block then reaches the model and the prompt cache key.
+* If your gateway adds or moves another system block ahead of the attribution block, the model sees the attribution block and it becomes part of the prompt cache key. Forward the `system` array exactly as received, keeping the block first.
 * Keep the block in its own array entry, and don't convert `system` to a single string. The endpoint treats a merged block that starts with the attribution header as attribution in its entirety and drops everything merged into it, including the rest of the system prompt.
 * If your gateway must reshape system content, set [`CLAUDE_CODE_ATTRIBUTION_HEADER=0`](https://code.claude.com/docs/en/env-vars) so Claude Code omits the block. Anthropic and the cloud providers' Claude endpoints read the block for attribution, so omit it at the client rather than stripping or moving it in the gateway.
 
@@ -231,8 +237,8 @@ A gateway that rewrites or redacts request bodies for content inspection breaks 
 | Beta [tool fields](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | Tool-related beta headers pair with tool schema fields such as `strict` and `defer_loading` | `400` naming the unrecognized tool schema field when the body passes through without its header. For `defer_loading`, see [Retry without tool search](#retry-without-tool-search) | Forward both, or [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities) |
 | [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) and [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | The `output_config` body field carries effort, structured-output format, and task budget settings; each pairs with its own beta header | `400` naming `output_config`, often `Extra inputs are not permitted`, on Amazon Bedrock and Google Cloud's Agent Platform upstreams | Forward the field and its headers together, or have developers set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities), which removes the format and task budget settings but not effort. To remove only the format, they can set [`CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS=1`](https://code.claude.com/docs/en/env-vars) instead, which requires v2.1.288 or later |
 | Mid-conversation system messages | No beta header. Claude Code sends some reminder and attachment text as `role: "system"` entries in `messages` for Claude Opus 4.8, models released after it, and unrecognized model IDs | `400` such as `Unexpected role "system"` | Claude Code [retries without system messages](#automatic-retry-and-error-forwarding). To stop system messages on an alias of a model released before Claude Opus 4.8, add a [`modelOverrides` entry](#settings-for-unrecognized-model-ids) to the settings you distribute |
-| [Effort set per turn](https://code.claude.com/docs/en/prompt-caching.md#changing-effort-level) | On Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and Fable 5.1, a beta header pairs with `output_config.effort` on `role: "system"` entries. An entry is a system message or one with empty content | `400` with `messages.N: system content must contain at least one block` when your gateway strips the field from an empty entry | Forward both, or have developers set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities) to stop the field and the empty entries |
-| [Server-side classifier review](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) in auto mode | The `anthropic-beta` value that asks for the review, currently `dangerous-tool-use-2026-09-03`, pairs with the `safeguards` body field. The review comes back in the response's `safeguard_results` field | Claude Code can fall back to its own classifier requests when the pair or the results are dropped, or tool-use IDs are rewritten. On a `400` that names the value or the field, Claude Code falls back the same way. Developers can then see a [notice about classifier request charges](https://code.claude.com/docs/en/auto-mode-classifier-billing.md). On v2.1.319 or later, developers who connect through `ANTHROPIC_BASE_URL` with [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) turned off by a variable can have no fallback. Claude Code then asks about or denies each action that needs the review. When responses are cut short or the results can't be read, Claude Code [denies actions with no verdict](https://code.claude.com/docs/en/errors.md#the-server-returned-no-safety-verdict) | Forward the header and the field unchanged. If your gateway allows `anthropic-beta` values by name, allow that value and still forward the field. Return responses and streaming events unchanged, including `safeguard_results` and tool-use IDs |
+| [Effort set per turn](https://code.claude.com/docs/en/prompt-caching.md#changing-effort-level) | On models such as Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and Fable 5.1, a beta header pairs with `output_config.effort` on `role: "system"` entries. An entry is a system message or one with empty content | `400` with `messages.N: system content must contain at least one block` when your gateway strips the field from an empty entry | Forward both, or set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities), for example in the `env` block of [managed settings](https://code.claude.com/docs/en/managed-settings.md), to stop the field and the empty entries |
+| [Server-side classifier review](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) in auto mode | The `anthropic-beta` value that asks for the review, currently `dangerous-tool-use-2026-09-03`, pairs with the `safeguards` body field. The review comes back in the response's `safeguard_results` field | Claude Code can fall back to its own classifier requests when the pair or results are removed, tool-use IDs are rewritten, or a `400` names the value or field. [That fallback ends on February 16, 2027](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#when-the-fallback-ends), in Claude Code v2.1.345 or later. From v2.1.319, `ANTHROPIC_BASE_URL` sessions with [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) turned off by a variable can already have no fallback. Cut-short or unreadable responses end in [denials with no verdict](https://code.claude.com/docs/en/errors.md#the-server-returned-no-safety-verdict) | Forward the header and the field unchanged. If your gateway allows `anthropic-beta` values by name, allow that value and still forward the field. Return responses and streaming events unchanged, including `safeguard_results` and tool-use IDs |
 | [Prompt caching](https://code.claude.com/docs/en/prompt-caching.md) | No beta pairing. Claude Code attaches `cache_control` markers to `system` blocks and to `messages` entries, including `role: "system"` entries appended mid-conversation | No error: the conversation bills as uncached input on every turn, visible as high `input_tokens` with little or no cache activity in `usage` | Forward `cache_control` unchanged wherever it appears, and don't convert block-form `system` or message content to plain strings |
 | [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) | No beta pairing; uses the `count_tokens` endpoint | No error: Claude Code falls back to a character-based estimate, so `/context` shows approximate counts | Expose the endpoint for exact token counts |
 
@@ -310,9 +316,15 @@ The developer's requests keep working without any change on the gateway, with th
 
 ### `fallback_check` in `metadata.user_id`
 
-Claude Code adds `"fallback_check":1` to the JSON string in `metadata.user_id` on some of its own classifier requests, when [auto mode's server-side checks](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) don't reach an interactive terminal session. If your gateway forwards `metadata.user_id` and the API's responses unchanged, it needs no change for this key. Don't reject a request that has the key: after some rejections, Claude Code denies the action the request was checking.
+Claude Code adds `"fallback_check":1` to the JSON string in `metadata.user_id` on some of its own classifier requests, when [auto mode's server-side checks](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) don't reach a session. Don't reject a request that has the key: after some rejections, Claude Code denies the action the request was checking.
 
-Where [the API has stopped accepting these requests from an organization](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), it returns a `400` whose `error.details.error_code` is `auto_mode_gateway_check_retired`. Claude Code then asks the developer to approve the action. If your gateway rewrites errors, keep the `400` status and keep `auto_mode_gateway_check_retired` in `error.details.error_code` or the error message.
+Where [the API has stopped accepting these requests from an organization](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), it returns a `400` whose `error.details.error_code` is `auto_mode_gateway_check_retired`. If your gateway rewrites errors, keep the `400` status and keep `auto_mode_gateway_check_retired` in `error.details.error_code` or the error message.
+
+### `cc_entrypoint` in `metadata.user_id`
+
+Claude Code can add a `cc_entrypoint` key to the JSON string in `metadata.user_id` on requests through a gateway. Its value is the client name from the [system prompt attribution block](#system-prompt-attribution-block), such as `cli` or `sdk-ts`. Requests succeed without the key. To pass the name on to the upstream, forward `metadata.user_id` unchanged. Requires Claude Code v2.1.346 or later.
+
+When Claude Code runs with `CLAUDE_CODE_ATTRIBUTION_HEADER=0`, it omits the key along with the attribution block.
 
 ### Disable pre-release capabilities
 
@@ -344,6 +356,45 @@ On Claude Code v2.1.227 or later, your organization can keep [MCP tool search](h
 
 The set of capabilities Claude Code sends grows over releases. For current beta header strings, see the [beta headers reference](https://platform.claude.com/docs/en/api/beta-headers); test your gateway against new Claude Code releases rather than pinning to an observed list.
 
+## Debug auto mode checks
+
+If developers behind your gateway see messages such as [`this session isn't eligible`](https://code.claude.com/docs/en/auto-mode-classifier-billing) or [`Auto mode can't check actions in this session`](https://code.claude.com/docs/en/auto-mode-classifier-billing#stop-approval-prompts-behind-a-gateway), check whether auto mode's [server-side checks](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) reach them. To test Claude Desktop on a third-party provider, follow [Test Auto mode checks on one device](https://claude.com/docs/third-party/claude-desktop/gateway#test-auto-mode-checks-on-one-device).
+
+To test a session, use Claude Code v2.1.345 or later in an affected developer's usual shell. Earlier versions can miss a gateway that changes tool-use IDs. Run `claude --permission-mode auto` through the gateway. Read the **Auto mode server** row in `/status` before the first prompt. Then ask Claude to run a shell command, and read the row again after the reply.
+
+The two values tell you what to check next:
+
+* **`Enabled` both times, and the command ran**: your gateway is returning [`safeguard_results`](#beta-header-and-body-field-pairs). To check tool-use IDs too, [compare a logged request](#compare-a-logged-auto-mode-request). This test covers streamed responses only, so check your gateway's handling of non-streaming responses for the same fields.
+* **`Enabled` both times, but the session shows `auto mode's check had no usable answer` or [`gave no verdict`](https://code.claude.com/docs/en/errors#the-server-returned-no-safety-verdict)**: check for timeouts or buffering that cut responses short. Then check anything that rewrites the response body. For causes outside the gateway, such as a hook, see the linked entry.
+* **`not offered here` in the value**: the checks aren't available to this session, so contact support.
+* **`not offered for this model` in the value**: the session runs on an older Amazon Bedrock model, so switch to a model or inference profile that [auto mode supports](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode).
+* **`Disabled` as soon as the session starts**: Claude Code sends requests without the checks. For the session you're testing, remove [`CLAUDE_CODE_AUTO_MODE_SERVER=0`](https://code.claude.com/docs/en/env-vars) from settings files and the shell. If your gateway accepts beta features, remove [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities) too.
+
+  If your `ANTHROPIC_BASE_URL` gateway needs `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, keep it and set `CLAUDE_CODE_AUTO_MODE_SERVER=1` in the shell or user settings. If managed settings set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, set `CLAUDE_CODE_AUTO_MODE_SERVER=1` there too.
+* **A change to `Disabled` or `Not reaching this session` after Claude replies**: [compare a logged request](#compare-a-logged-auto-mode-request). If you see a **Proxy** row in `/status` and [that proxy](https://code.claude.com/docs/en/network-config.md#proxy-configuration) inspects HTTPS traffic, it can drop fields the checks need. Ask its owner to make the same comparison on both sides of the proxy.
+
+After each change, restart Claude Code and check again.
+
+Fix what you find before [February 16, 2027, when Claude Code's own classifier requests end](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#when-the-fallback-ends).
+
+### Compare a logged auto mode request
+
+To find which header value or field your gateway removes or changes, use its logs from the [session you tested](#debug-auto-mode-checks). Find the first request that reached the gateway with a `safeguards` field, because a session can stop sending that field after a failure.
+
+Compare that request and its response on both sides of the gateway, and [pass through](#beta-header-and-body-field-pairs) any of these that are missing or have a different value:
+
+* The `safeguards` field and the `dangerous-tool-use-2026-09-03` beta value in the request
+* `safeguard_results` in the response's final `message_delta` event, or at the top level of a non-streaming response
+* The `tool_use` IDs in the response. Check these first if developers see `Auto mode couldn't check this action`.
+
+If the upstream's response has no `safeguard_results` field, check that the route ends at a Claude model in a [format the upstream accepts](#format-mismatch-with-the-upstream). The checks also might not [have reached that platform yet](https://code.claude.com/docs/en/auto-mode-classifier-billing.md#why-the-notice-appears).
+
+If developers see `Request too large` or another size error, check your request size limits, because requests with `safeguards` can be up to about 1 MB larger.
+
+### Update Claude Code for custom model names
+
+To keep the checks working when a gateway or Microsoft Foundry model name contains the ID of an older model than it serves, use Claude Code v2.1.348 or later. With a name like that, checks on versions before v2.1.347 can fail for tool calls that a [hook](https://code.claude.com/docs/en/hooks.md) changed and for work that a [subagent](https://code.claude.com/docs/en/sub-agents.md) returns. Skip v2.1.347, which can fail behind some gateways.
+
 ## Model discovery
 
 When `ANTHROPIC_BASE_URL` points at a gateway that exposes the Anthropic Messages format, Claude Code can query the gateway's `/v1/models` endpoint at startup and add the returned models to the `/model` picker. If you or your administrator set `replaceBuiltInOptions` in a [`modelPicker`](https://code.claude.com/docs/en/settings-reference#modelpicker) lineup, Claude Code hides the discovered models from the picker.
@@ -367,10 +418,10 @@ To give a slow gateway longer, set [`CLAUDE_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT
 
 Claude Code sends the discovery request with both credential headers below and omits a header whose value doesn't resolve. Sending both headers requires Claude Code v2.1.248 or later. Earlier versions send only `Authorization` when `ANTHROPIC_AUTH_TOKEN` is set and only `x-api-key` otherwise.
 
-* `Authorization`: `ANTHROPIC_AUTH_TOKEN` as a bearer token, otherwise the [`apiKeyHelper`](https://code.claude.com/docs/en/llm-gateway-connect#rotate-credentials-with-apikeyhelper) value as a bearer token.
-* `x-api-key`: the API key Claude Code resolved, such as `ANTHROPIC_API_KEY`. When a helper value is the only credential, this header carries it too, so the value arrives in both headers.
+* `Authorization`: `ANTHROPIC_AUTH_TOKEN` as a bearer token, otherwise the [`apiKeyHelper`](https://code.claude.com/docs/en/llm-gateway-connect#rotate-credentials-with-apikeyhelper) value as a bearer token. With [company sign-in](https://code.claude.com/docs/en/llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), the sign-in's token instead.
+* `x-api-key`: the API key Claude Code resolved, such as `ANTHROPIC_API_KEY`. When a helper value is the only credential, this header carries it too, so the value arrives in both headers. With company sign-in, Claude Code omits this header.
 
-Claude Code also sends any headers from `ANTHROPIC_CUSTOM_HEADERS`. When a custom header has a non-empty value, Claude Code sends it in place of a built-in header of the same name, matching names case-insensitively.
+Claude Code also sends any headers from `ANTHROPIC_CUSTOM_HEADERS`. When a custom header has a non-empty value, Claude Code sends it in place of a built-in header of the same name, matching names case-insensitively. With company sign-in, it drops a custom `Authorization` or `x-api-key` header.
 
 When neither credential header's value resolves, Claude Code skips discovery and writes a `[gatewayDiscovery] skipped` line to the debug log of a `claude --debug` session. If you supply a credential only through `ANTHROPIC_CUSTOM_HEADERS`, Claude Code still skips discovery.
 

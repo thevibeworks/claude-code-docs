@@ -17,7 +17,7 @@ Use the sibling `/content` endpoint to download the bytes.
 
 - `claude_gen_file_id: string`
 
-  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. An id that does not start with `claude_gen_file_` returns a 400 error. `generated_files` can also list ids that start with `claude_file_`; request those from `GET /v1/compliance/apps/chats/files/{claude_file_id}` instead.
+  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. Treat it as an opaque string; every id listed there is accepted.
 
 ### Headers
 
@@ -35,9 +35,9 @@ Use the sibling `/content` endpoint to download the bytes.
 
   Opaque generated-file id, e.g. 'claude_gen_file_abc123'.
 
-- `claude_chat_id: string`
+- `claude_chat_id: string or null`
 
-  The chat this generated file belongs to
+  The chat this generated file belongs to. When several chats use the file, one of them. Null when no chat is recorded for the file.
 
 - `created_at: string or null`
 
@@ -93,7 +93,7 @@ Downloads the binary content of a file the assistant created via tool use.
 
 - `claude_gen_file_id: string`
 
-  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. An id that does not start with `claude_gen_file_` returns a 400 error. `generated_files` can also list ids that start with `claude_file_`; request those from `GET /v1/compliance/apps/chats/files/{claude_file_id}/content` instead.
+  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. Treat it as an opaque string; every id listed there is accepted.
 
 ### Headers
 
@@ -122,8 +122,8 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/generated-files/$CLAUDE_
   Metadata for GET /v1/compliance/apps/chats/generated-files/{claude_gen_file_id}.
 
   Returns metadata only. Use the sibling `/content` endpoint to download
-  the bytes. The owning chat is included since the id is opaque; to find the
-  specific message that produced the file, fetch
+  the bytes. To find the message that produced the file, when
+  `claude_chat_id` is set, fetch
   `/v1/compliance/apps/chats/{claude_chat_id}/messages` and match on
   `generated_files[].id`.
 
@@ -131,9 +131,9 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/generated-files/$CLAUDE_
 
     Opaque generated-file id, e.g. 'claude_gen_file_abc123'.
 
-  - `claude_chat_id: string`
+  - `claude_chat_id: string or null`
 
-    The chat this generated file belongs to
+    The chat this generated file belongs to. When several chats use the file, one of them. Null when no chat is recorded for the file.
 
   - `created_at: string or null`
 

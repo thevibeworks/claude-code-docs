@@ -22,7 +22,7 @@ If your organization is invoiced through Anthropic sales, usage beyond the credi
 
 1. Log in to the Console with an Admin or Billing role.
 
-2. Go to the **Billing** page (platform.claude.com/settings/billing).
+2. Go to the **Billing** page (platform.claude.com/spending/billing).
 
 3. Click "Buy credits."
 
@@ -34,7 +34,7 @@ Purchased credits are available immediately. Your organization's available credi
 
 Auto-reload purchases additional credits automatically when your balance falls below a threshold you set.
 
-1. Go to the **[Billing page](https://platform.claude.com/settings/billing)**.
+1. Go to the **[Billing page](https://platform.claude.com/spending/billing)**.
 
 2. In the **Credit balance** section, click “Set up auto-reload.” If auto-reload is already on, the button reads “Manage auto-reload.”
 
@@ -60,7 +60,7 @@ Some organizations are billed monthly in arrears instead of buying credits upfro
 
 On monthly invoicing, we aggregate your usage across API calls, Console usage, and any other services associated with your account, and bill it at our standard **[pay-as-you-go pricing](https://claude.com/pricing#api)**. At the end of each calendar month, you'll receive an invoice from Stripe. Enter your payment details in Stripe to pay it.
 
-You can view charges for the current billing period on the **Billing** page (platform.claude.com/settings/billing) in the Claude Console.
+You can view charges for the current billing period on the **Billing** page (platform.claude.com/spending/billing) in the Claude Console.
 
 If you need custom rate limits, monthly invoicing, or hands-on support, **[contact our Sales team](https://claude.com/contact-sales)**.
 
@@ -68,7 +68,7 @@ If you need custom rate limits, monthly invoicing, or hands-on support, **[conta
 
 1. Log in to the Console with an Admin or Billing role.
 
-2. Go to the Billing page (platform.claude.com/settings/billing).
+2. Go to the Billing page (platform.claude.com/spending/billing).
 
 3. Click the pencil icon next to your current payment method.
 

@@ -308,6 +308,57 @@ The wait tool is the last entry:
     {type: "wait_20261101", name: "wait", max_wait_seconds: MAX_WAIT_SECONDS}
   ]
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  use std::{
+      collections::HashMap,
+      time::{Duration, Instant},
+  };
+
+  use anthropic::{
+      Client, ClientBuilder,
+      types::messages::{
+          ContentBlock, Message, MessageCreateParams, MessageParam, Model, StopReason, Tool,
+          ToolResultBlockParam, ToolResultBlockParamStatus as Status, ToolUnion, ToolUseBlock,
+          WaitTool20261101,
+      },
+  };
+  use schemars::JsonSchema;
+  use serde::Deserialize;
+  use tokio::task::{self, JoinSet};
+
+  const MAX_WAIT_SECONDS: u64 = 600;
+
+  #[derive(Deserialize, JsonSchema)]
+  struct RunTests {
+      /// The name of the package
+      package: String,
+  }
+
+  #[derive(JsonSchema)]
+  struct ListPackages {}
+
+  #[derive(Deserialize)]
+  struct Wait {
+      timeout_seconds: Option<u64>,
+  }
+
+  fn tools() -> [ToolUnion; 3] {
+      let run_tests = Tool::for_type::<RunTests>("run_tests")
+          .description("Run the test suite of one package. A run takes minutes.");
+      let list_packages = Tool::for_type::<ListPackages>("list_packages")
+          .description("List the packages in the repository.");
+      let wait = WaitTool20261101::new().max_wait_seconds(MAX_WAIT_SECONDS as i64);
+      [run_tests.into(), list_packages.into(), wait.into()]
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = ClientBuilder::from_env().max_retries(10).build()?;
+      start_loop(&client).await
+  }
+  ```
 </CodeGroup>
 
 ## Track the running calls
@@ -797,6 +848,57 @@ Next, add the code that starts the work, keeps track of the running calls, waits
     results.compact.select { |result| @running.delete(result[:tool_use_id]) }
   end
   ```
+
+  ```rust Rust
+  #[derive(Default)]
+  struct RunningCalls {
+      tasks: JoinSet<anyhow::Result<String>>,
+      // The tool use ID and the package of each task
+      calls: HashMap<task::Id, (String, String)>,
+  }
+
+  async fn run_tests(package: String) -> anyhow::Result<String> {
+      tokio::time::sleep(Duration::from_secs(10)).await;
+      // Real output is untrusted: escape its angle brackets.
+      Ok(format!("{package}: 227 passed, 1 failed (test_login)"))
+  }
+
+  impl RunningCalls {
+      fn start_tests(&mut self, call: &ToolUseBlock) -> ToolResultBlockParam {
+          let Ok(RunTests { package }) = call.parse_input() else {
+              return call.result("Missing input: package").status(Status::Failed);
+          };
+          let started = format!("Started the tests of {package}. They are still running.");
+          let task = self.tasks.spawn(run_tests(package.clone()));
+          self.calls.insert(task.id(), (call.id.clone(), package));
+          call.result(started).status(Status::Running)
+      }
+
+      async fn take_finished(&mut self, seconds: u64) -> Vec<ToolResultBlockParam> {
+          let mut results = Vec::new();
+          let limit = Duration::from_secs(seconds);
+          let first = self.tasks.join_next_with_id();
+          let mut next = tokio::time::timeout(limit, first).await.unwrap_or(None);
+          while let Some(finished) = next {
+              let (task, output) = match finished {
+                  Ok((task, output)) => (task, output),
+                  Err(error) => (error.id(), Err(error.into())),
+              };
+              if let Some((tool_use_id, package)) = self.calls.remove(&task) {
+                  let result = ToolResultBlockParam::new(tool_use_id);
+                  results.push(match output {
+                      Ok(text) => result.content(text),
+                      Err(error) => result
+                          .content(format!("{package}: {error}"))
+                          .status(Status::Failed),
+                  });
+              }
+              next = self.tasks.try_join_next_with_id();
+          }
+          results
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Store the conversation history
@@ -1021,6 +1123,34 @@ The second case comes up when [the response was empty](https://platform.claude.c
     results.each { |result| @last_results[result[:tool_use_id]] = result }
     @messages << {role: "user", content: @last_results.values}
   end
+  ```
+
+  ```rust Rust
+  struct Conversation {
+      messages: Vec<MessageParam>,
+      last_results: Vec<ToolResultBlockParam>,
+  }
+
+  impl Conversation {
+      fn add_response(&mut self, response: Message) {
+          if !response.content.is_empty() {
+              self.messages.push(response.into());
+              self.last_results.clear();
+          }
+      }
+
+      fn add_results(&mut self, results: Vec<ToolResultBlockParam>) {
+          let last_results = &mut self.last_results;
+          if !last_results.is_empty() {
+              self.messages.pop();
+          }
+          for result in results {
+              last_results.retain(|last| last.tool_use_id != result.tool_use_id);
+              last_results.push(result);
+          }
+          self.messages.push(MessageParam::user(last_results.clone()));
+      }
+  }
   ```
 </CodeGroup>
 
@@ -1686,6 +1816,92 @@ These rules also apply:
     end
   end
   ```
+
+  ```rust Rust
+  const MAX_IDLE_SECONDS: u64 = 1800;
+
+  async fn run_loop(
+      client: &Client,
+      conversation: &mut Conversation,
+      running: &mut RunningCalls,
+  ) -> anyhow::Result<()> {
+      loop {
+          let messages = conversation.messages.clone();
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages(messages)
+              .tools(tools())
+              .build();
+          let response = client.messages().create(params).await?;
+          for block in &response.content {
+              if let ContentBlock::Text(block) = block {
+                  println!("{}", block.text);
+              }
+          }
+          if let Some(reason) = &response.stop_reason
+              && !matches!(reason, StopReason::ToolUse | StopReason::EndTurn)
+          {
+              println!("Claude stopped early: {reason}");
+              return Ok(());
+          }
+
+          let calls: Vec<_> = response.tool_uses().collect();
+          if calls.is_empty() {
+              conversation.add_response(response);
+              let late_results = running.take_finished(MAX_IDLE_SECONDS).await;
+              if late_results.is_empty() {
+                  return Ok(());
+              }
+              conversation.add_results(late_results);
+              continue;
+          }
+
+          let limit = if calls.iter().all(|call| call.name == "wait") {
+              calls
+                  .iter()
+                  .filter_map(|call| call.parse_input::<Wait>().ok()?.timeout_seconds)
+                  .fold(MAX_WAIT_SECONDS, u64::min)
+          } else {
+              0
+          };
+
+          let hold_start = Instant::now();
+          let late_results = running.take_finished(limit).await;
+          let held_seconds = hold_start.elapsed().as_secs();
+          let mut results = Vec::new();
+          for call in &calls {
+              match call.name.as_str() {
+                  "run_tests" => results.push(running.start_tests(call)),
+                  "list_packages" => results.push(call.result("api, web")),
+                  "wait" => {} // Answered after every new call has started
+                  name => {
+                      let text = format!("Unknown tool: {name}");
+                      results.push(call.result(text).status(Status::Failed));
+                  }
+              }
+          }
+
+          let wait_answer = if !late_results.is_empty() {
+              "A result arrived.".to_owned()
+          } else if !running.calls.is_empty() {
+              format!("No news. The wait ended after {held_seconds} seconds.")
+          } else {
+              "No call is running.".to_owned()
+          };
+          results.extend(
+              calls
+                  .iter()
+                  .filter(|call| call.name == "wait")
+                  .map(|call| call.result(wait_answer.as_str())),
+          );
+
+          results.extend(late_results);
+          conversation.add_response(response);
+          conversation.add_results(results);
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Start the loop and end the calls
@@ -1903,6 +2119,36 @@ It sends no request. This program then exits and discards `messages`. The result
   ensure
     end_running_calls
   end
+  ```
+
+  ```rust Rust
+  async fn end_running_calls(conversation: &mut Conversation, running: &mut RunningCalls) {
+      let mut unsent = running.take_finished(0).await;
+      running.tasks.shutdown().await;
+      unsent.extend(running.calls.drain().map(|(_, (tool_use_id, package))| {
+          let text = format!(
+              "{package}: This tool call was stopped before it finished. Its outcome is unknown."
+          );
+          ToolResultBlockParam::new(tool_use_id)
+              .content(text)
+              .status(Status::Failed)
+      }));
+      if !unsent.is_empty() {
+          conversation.add_results(unsent);
+      }
+  }
+
+  async fn start_loop(client: &Client) -> anyhow::Result<()> {
+      let question = "Run the tests of the api package and tell me what failed.";
+      let mut conversation = Conversation {
+          messages: vec![MessageParam::user(question)],
+          last_results: Vec::new(),
+      };
+      let mut running = RunningCalls::default();
+      let outcome = run_loop(client, &mut conversation, &mut running).await;
+      end_running_calls(&mut conversation, &mut running).await;
+      outcome
+  }
   ```
 </CodeGroup>
 

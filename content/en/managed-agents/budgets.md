@@ -160,6 +160,22 @@ Pass the optional `budget` (csharp, go: `Budget`) field when you create the sess
   )
   puts "#{session.id} #{session.budget.max_list_cost.amount}" # sesn_01... 125
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("125")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost))
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = &session.budget {
+      println!("{} {}", session.id, budget.max_list_cost.amount); // sesn_01... 125
+  }
+  ```
 </CodeGroup>
 
 The `budget` (csharp, go: `Budget`) object has two fields:
@@ -323,11 +339,24 @@ Update the session with a new `max_list_cost` (java, php: `maxListCost`; csharp,
   )
   puts updated_session.budget.max_list_cost.amount # 500
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("500")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = SessionUpdateParams::new(&session.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost));
+  let updated_session = client.beta().sessions().update(params).await?;
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = &updated_session.budget {
+      println!("{}", budget.max_list_cost.amount); // 500
+  }
+  ```
 </CodeGroup>
 
 ### Remove the budget
 
-Pass `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`) to remove the cap entirely. The work that the budget paused resumes, and the resulting `session.updated` event carries `budget` (csharp, go: `Budget`) set to `null`.
+Pass `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`) to remove the cap entirely. The work that the budget paused resumes, and the resulting `session.updated` event carries `budget` (csharp, go: `Budget`) set to `null`.
 
 <CodeGroup>
   ```bash cURL
@@ -392,6 +421,12 @@ Pass `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: 
   unbudgeted_session = client.beta.sessions.update(session.id, budget: nil)
   p unbudgeted_session.budget # nil
   ```
+
+  ```rust Rust
+  let params = SessionUpdateParams::new(&session.id).budget(Nullable::Null);
+  let unbudgeted_session = client.beta().sessions().update(params).await?;
+  println!("{:?}", unbudgeted_session.budget); // None
+  ```
 </CodeGroup>
 
 <Warning>
@@ -425,7 +460,7 @@ A [deployment](https://platform.claude.com/docs/en/managed-agents/scheduled-depl
 }
 ```
 
-The cap is copied onto each session the deployment starts, so it bounds each run separately rather than the deployment’s cumulative spend. Changing the deployment’s budget applies to sessions the deployment starts afterward, not to sessions already running. Unlike a session, a deployment’s budget can be cleared with `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`) and set again later. See [Set a budget on each run](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments#set-a-budget-on-each-run).
+The cap is copied onto each session the deployment starts, so it bounds each run separately rather than the deployment’s cumulative spend. Changing the deployment’s budget applies to sessions the deployment starts afterward, not to sessions already running. Unlike a session, a deployment’s budget can be cleared with `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`) and set again later. See [Set a budget on each run](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments#set-a-budget-on-each-run).
 
 ## Models without a list price
 
@@ -461,18 +496,13 @@ Session budgets are in beta on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Not available. Use [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) instead.
 
-* Availability: Not available
-* Usage: Use [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) instead.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

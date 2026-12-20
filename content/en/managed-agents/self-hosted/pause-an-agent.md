@@ -28,8 +28,6 @@ To send the requests on this page, you need these:
   A pause ends the sandboxes of the agent’s sessions, idle ones included, and of coordinators’ sessions where the agent is running a command. Unpausing doesn’t bring back their processes, logs, or files outside a `/workspace` volume.
 </Warning>
 
-This page describes servers and sandbox stacks on the current release. On release 0.17.x, a tool call can still run after a pause. On Kubernetes, that release can also delete idle volumes during a pause, so set `dispatcher.retentionDays` to `0` until the sessions run again.
-
 If the console on your server shows [risk detection](https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection), you can use the console instead for an agent that isn’t archived or paused. Under **Agents**, open the agent and check its ID in the URL. Then, click **Pause agent** and confirm.
 
 Send the request with your agent’s ID. The `x-api-key` header in the examples holds the server API key, because a server has no single sign-on by default. With a token, send `Authorization: Bearer $ANTHROPIC_AUTH_TOKEN` instead of that header, here and in later requests:
@@ -63,8 +61,8 @@ The response is the agent with a `status` object, shortened here:
 
 During the pause, your clients see changes such as these:
 
-* **Requests:** New sessions, messages, and tool confirmations get a `400` error whose `error.details.error_code` is `agent_paused`. So do new sessions of a coordinator that [lists the agent as a subagent](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-behave-differently). The server still accepts tool results unless the request also has an interrupt.
-* **Session status:** For each session that hasn’t ended, the `status` (csharp, go: `Status`) field in the response is an object like the agent’s, not a string. The C#, Java, PHP, and Ruby SDKs can throw an error when your code reads it. The next example reads it safely.
+* **Requests:** New sessions, messages, and tool confirmations get a `400` error whose `error.details.error_code` is `agent_paused`. So do new sessions of a coordinator that [lists the agent as a subagent](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#predefined-and-inline-agents). The server still accepts tool results unless the request also has an interrupt.
+* **Session status:** For each session that hasn’t ended, the `status` (csharp, go: `Status`) field in the response is an object like the agent’s, not a string. The C#, Java, PHP, Ruby, and Rust SDKs can throw an error when your code reads it. The next example reads it safely.
 
 The server API key counts as an administrator. With the built-in roles, only an administrator can lift a pause that an administrator set. If an administrator pauses an agent that a non-administrator already paused, the pause becomes the administrator’s.
 
@@ -205,6 +203,27 @@ Run this example until the agent’s `status.type` is `paused`, usually within 3
     puts "#{session.id} #{session.environment_id} #{session[:status]}"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let agents = client.beta().agents();
+  let agent = agents
+      .retrieve("agent_local_011CYm1BLqPXpQRk5khsSXrs")
+      .await?;
+  println!("{}", serde_json::to_value(&agent)?["status"]);
+
+  let params = SessionListParams::new()
+      .agent_id(&agent.id)
+      .include_archived(true);
+  let call = client.beta().sessions().list(params);
+  // unvalidated() accepts a session whose status isn't a string.
+  let mut sessions = call.unvalidated().auto_pager();
+  while let Some(session) = sessions.try_next().await? {
+      let status = serde_json::to_value(&session)?["status"].take();
+      println!("{} {} {status}", session.id()?, session.environment_id()?);
+  }
+  ```
 </CodeGroup>
 
 The console on your server can show the agent’s sessions as **Idle**, even when it labels the agent **Pausing…** or **Paused**.
@@ -229,6 +248,8 @@ Check these points first:
 * **Tools:** Existing sessions keep the tools that they started with. If you changed the agent’s tools, [update each session’s tools](https://platform.claude.com/docs/en/managed-agents/session-operations#updating-the-agent-configuration) while the agent is `paused`, or [archive the session](https://platform.claude.com/docs/en/managed-agents/session-operations#archiving-a-session).
 * **Archiving:** Archiving a session prevents a repeated call, but you can’t undo it, and the session can lose `/workspace` at the stack’s next check, which can come at once. To do it, follow [all the stop steps](https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox), copy the files, and [archive the session](https://platform.claude.com/docs/en/managed-agents/session-operations#archiving-a-session). With the built-in roles, only an administrator can archive it during an administrator’s pause.
 * **Unfinished turns:** If a session’s last model call failed or came back empty, the next message can make the server repeat it. The agent can then call tools before it reads that message. A late or repeated tool result can also restart a failed model call. Archiving the session prevents both. Otherwise, hold back your applications and your own workers until you [end those turns](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#end-unfinished-turns).
+* **Scheduled deployments:** The agent’s [scheduled deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/scheduled-deployments) start sessions again after you unpause. Pause or archive any that you don’t want to run.
+* **Workflow runs:** If a run ends after you unpause, such as at its time limit, the agent can start a turn with no message. To prevent that, [end each session’s runs](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows#end-a-run) and wait until they leave the list of open runs.
 * **Files:** A session that is past its idle limit can lose `/workspace` soon after you unpause. [Reset its idle time](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#files-in-workspace) first.
 * **Risk detection:** Only an administrator can lift an [automatic pause](https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection#pause-agents-automatically), and the next check can pause the agent again. The console calls unpausing **Resume**.
 
@@ -244,7 +265,9 @@ curl "$ANTHROPIC_BASE_URL/v1/agents/agent_local_011CYm1BLqPXpQRk5khsSXrs/unpause
   -H "anthropic-beta: managed-agents-2026-04-01"
 ```
 
-The response is the agent without `status`. Each of its own sessions waits for a message or for the answer to an open call. A coordinator’s session can run the agent’s work at once.
+The response is the agent with a `status.type` of `active`. Each of its own sessions waits for a message or for the answer to an open call unless one of the session’s workflow runs ends. A coordinator’s session can run the agent’s work at once.
+
+Workflow runs that paused with the agent stay paused, and that time counts toward their time limits. To continue a run, send its session a message that asks the agent to resume it.
 
 ### End unfinished turns
 
@@ -294,7 +317,7 @@ Copy files from the running container or pod, or mount the volume read-only. On 
 Idle time can keep counting during a pause:
 
 * **Docker Compose:** The next check after you unpause, hourly or at a restart, can delete a volume that is past the idle limit. `CMA_SANDBOX_WORKSPACE_KEEP` in `.env` sets it, and the default is 7 days.
-* **Kubernetes:** The days of [`dispatcher.retentionDays`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) restart from zero only if the dispatcher recorded the pause. It checks every 5 minutes, and it records a pause only while the setting is above `0`.
+* **Kubernetes:** The days of [`dispatcher.retentionDays`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) restart from zero only if the dispatcher recorded the pause. It checks every 5 minutes, and it records a pause only while the setting is above `0`. If you don’t run the latest release, check [whether this setting can delete files during a pause](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#from-0-17-0).
 
 To reset the idle time, as an administrator, send an [update session request](https://platform.claude.com/docs/en/api/beta/sessions/update) with no changes to each session that is idle or `paused`. For a paused agent, wait for `paused`, and send the requests just before you unpause:
 
@@ -423,5 +446,29 @@ To reset the idle time, as an administrator, send an [update session request](ht
     updated = client.beta.sessions.update(session.id)
     puts "#{updated.id} #{updated.updated_at}"
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::sessions::{BetaManagedAgentsSessionStatus, SessionListParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let sessions = client.beta().sessions();
+      let params = SessionListParams::new()
+          .agent_id("agent_local_011CYm1BLqPXpQRk5khsSXrs")
+          .add_status(BetaManagedAgentsSessionStatus::Idle);
+      // unvalidated() accepts a session whose status isn't a string.
+      let mut idle = sessions.list(params).unvalidated().auto_pager();
+      while let Some(session) = idle.try_next().await? {
+          let updated = sessions.update(session.id()?).unvalidated().await?;
+          println!("{} {}", updated.id()?, updated.updated_at()?);
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>

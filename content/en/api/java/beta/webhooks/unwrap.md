@@ -51,175 +51,253 @@ signature is missing or invalid.
 
       - `JsonValue type = "session.created"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionPendingEventData`
 
       - `JsonValue type = "session.pending"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionRunningEventData`
 
       - `JsonValue type = "session.running"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionIdledEventData`
 
       - `JsonValue type = "session.idled"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionRequiresActionEventData`
 
       - `JsonValue type = "session.requires_action"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionArchivedEventData`
 
       - `JsonValue type = "session.archived"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionDeletedEventData`
 
       - `JsonValue type = "session.deleted"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusRescheduledEventData`
 
       - `JsonValue type = "session.status_rescheduled"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusRunStartedEventData`
 
       - `JsonValue type = "session.status_run_started"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusIdledEventData`
 
       - `JsonValue type = "session.status_idled"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionStatusTerminatedEventData`
 
       - `JsonValue type = "session.status_terminated"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionThreadCreatedEventData`
 
       - `JsonValue type = "session.thread_created"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
-
-      - `String organizationId`
 
       - `String sessionThreadId`
 
         ID of the session thread this event refers to.
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionThreadIdledEventData`
 
       - `JsonValue type = "session.thread_idled"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
-
-      - `String organizationId`
 
       - `String sessionThreadId`
 
         ID of the session thread this event refers to.
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookSessionThreadTerminatedEventData`
 
       - `JsonValue type = "session.thread_terminated"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
-
-      - `String organizationId`
 
       - `String sessionThreadId`
 
@@ -227,111 +305,159 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
       - `JsonValue type = "session.outcome_evaluation_ended"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCreatedEventData`
 
       - `JsonValue type = "vault.created"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String vaultId`
 
         ID of the vault that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultArchivedEventData`
 
       - `JsonValue type = "vault.archived"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String vaultId`
 
         ID of the vault that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultDeletedEventData`
 
       - `JsonValue type = "vault.deleted"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String vaultId`
 
         ID of the vault that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialCreatedEventData`
 
       - `JsonValue type = "vault_credential.created"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String vaultCredentialId`
 
         ID of the vault credential that triggered the event.
-
-      - `String organizationId`
 
       - `String vaultId`
 
         ID of the vault that owns this credential.
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialArchivedEventData`
 
       - `JsonValue type = "vault_credential.archived"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String vaultCredentialId`
 
         ID of the vault credential that triggered the event.
-
-      - `String organizationId`
 
       - `String vaultId`
 
         ID of the vault that owns this credential.
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialDeletedEventData`
 
       - `JsonValue type = "vault_credential.deleted"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String vaultCredentialId`
 
         ID of the vault credential that triggered the event.
-
-      - `String organizationId`
 
       - `String vaultId`
 
         ID of the vault that owns this credential.
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookVaultCredentialRefreshFailedEventData`
 
       - `JsonValue type = "vault_credential.refresh_failed"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String vaultCredentialId`
 
         ID of the vault credential that triggered the event.
-
-      - `String organizationId`
 
       - `String vaultId`
 
@@ -339,59 +465,89 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookSessionUpdatedEventData`
 
       - `JsonValue type = "session.updated"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookAgentCreatedEventData`
 
       - `JsonValue type = "agent.created"`
 
-      - `String id`
+      - `String agentId`
 
         ID of the agent that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookAgentArchivedEventData`
 
       - `JsonValue type = "agent.archived"`
 
-      - `String id`
+      - `String agentId`
 
         ID of the agent that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookAgentDeletedEventData`
 
       - `JsonValue type = "agent.deleted"`
 
-      - `String id`
+      - `String agentId`
 
         ID of the agent that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentPausedEventData`
 
       - `JsonValue type = "deployment.paused"`
 
-      - `String id`
+      - `String deploymentId`
 
         ID of the deployment that triggered the event.
 
@@ -399,11 +555,17 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentRunFailedEventData`
 
       - `JsonValue type = "deployment_run.failed"`
 
-      - `String id`
+      - `String deploymentRunId`
 
         ID of the deployment run that triggered the event.
 
@@ -411,35 +573,53 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentCreatedEventData`
 
       - `JsonValue type = "deployment.created"`
 
-      - `String id`
+      - `String deploymentId`
 
         ID of the deployment that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentUpdatedEventData`
 
       - `JsonValue type = "deployment.updated"`
 
-      - `String id`
+      - `String deploymentId`
 
         ID of the deployment that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentUnpausedEventData`
 
       - `JsonValue type = "deployment.unpaused"`
 
-      - `String id`
+      - `String deploymentId`
 
         ID of the deployment that triggered the event.
 
@@ -447,11 +627,17 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookAgentUpdatedEventData`
 
       - `JsonValue type = "agent.updated"`
 
-      - `String id`
+      - `String agentId`
 
         ID of the agent that triggered the event.
 
@@ -459,23 +645,35 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentArchivedEventData`
 
       - `JsonValue type = "deployment.archived"`
 
-      - `String id`
+      - `String deploymentId`
 
         ID of the deployment that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookDeploymentRunStartedEventData`
 
       - `JsonValue type = "deployment_run.started"`
 
-      - `String id`
+      - `String deploymentRunId`
 
         ID of the deployment run that triggered the event.
 
@@ -483,11 +681,17 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentDeletedEventData`
 
       - `JsonValue type = "deployment.deleted"`
 
-      - `String id`
+      - `String deploymentId`
 
         ID of the deployment that triggered the event.
 
@@ -495,11 +699,17 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookDeploymentRunSucceededEventData`
 
       - `JsonValue type = "deployment_run.succeeded"`
 
-      - `String id`
+      - `String deploymentRunId`
 
         ID of the deployment run that triggered the event.
 
@@ -507,47 +717,71 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookEnvironmentCreatedEventData`
 
       - `JsonValue type = "environment.created"`
 
-      - `String id`
+      - `String environmentId`
 
         ID of the environment that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookEnvironmentUpdatedEventData`
 
       - `JsonValue type = "environment.updated"`
 
-      - `String id`
+      - `String environmentId`
 
         ID of the environment that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookEnvironmentArchivedEventData`
 
       - `JsonValue type = "environment.archived"`
 
-      - `String id`
+      - `String environmentId`
 
         ID of the environment that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookEnvironmentDeletedEventData`
 
       - `JsonValue type = "environment.deleted"`
 
-      - `String id`
+      - `String environmentId`
 
         ID of the environment that triggered the event.
 
@@ -555,35 +789,53 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookMemoryStoreCreatedEventData`
 
       - `JsonValue type = "memory_store.created"`
 
-      - `String id`
+      - `String memoryStoreId`
 
         ID of the memory store that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookMemoryStoreArchivedEventData`
 
       - `JsonValue type = "memory_store.archived"`
 
-      - `String id`
+      - `String memoryStoreId`
 
         ID of the memory store that triggered the event.
 
       - `String organizationId`
 
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookMemoryStoreDeletedEventData`
 
       - `JsonValue type = "memory_store.deleted"`
 
-      - `String id`
+      - `String memoryStoreId`
 
         ID of the memory store that triggered the event.
 
@@ -591,95 +843,149 @@ signature is missing or invalid.
 
       - `String workspaceId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookSessionBudgetReachedEventData`
 
       - `JsonValue type = "session.budget_reached"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String sessionId`
 
         ID of the session that triggered the event.
 
-      - `String organizationId`
-
       - `String workspaceId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
       - `JsonValue type = "user_profile.enforcement_action_opened"`
 
-      - `String id`
-
-        ID of the user profile the enforcement action is on.
-
       - `String enforcementActionId`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `String organizationId`
+
+      - `String userProfileId`
+
+        ID of the user profile the enforcement action is on.
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
       - `JsonValue type = "user_profile.enforcement_action_resolved"`
 
-      - `String id`
-
-        ID of the user profile the enforcement action is on.
-
       - `String enforcementActionId`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `String organizationId`
 
+      - `String userProfileId`
+
+        ID of the user profile the enforcement action is on.
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
       - `JsonValue type = "user_profile.program_status_updated"`
 
-      - `String id`
+      - `String organizationId`
+
+      - `String userProfileId`
 
         ID of the user profile that triggered the event.
 
-      - `String organizationId`
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookExternalKeyFailedEventData`
 
       - `JsonValue type = "external_key.failed"`
 
-      - `String id`
+      - `String externalKeyId`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `String organizationId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookExternalKeyRecoveredEventData`
 
       - `JsonValue type = "external_key.recovered"`
 
-      - `String id`
+      - `String externalKeyId`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `String organizationId`
 
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `class BetaWebhookExternalStorageFailedEventData`
 
       - `JsonValue type = "external_storage.failed"`
 
-      - `String id`
+      - `String externalStorageId`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `String organizationId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `class BetaWebhookExternalStorageRecoveredEventData`
 
       - `JsonValue type = "external_storage.recovered"`
 
-      - `String id`
+      - `String externalStorageId`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `String organizationId`
+
+      - `String id`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 ## Example
 

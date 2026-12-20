@@ -362,6 +362,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `CMEKNotApprovedError` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `CompactionBlockAmbiguousError` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -470,6 +474,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `UserProfileBillingNotAuthorizedError` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -501,6 +509,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RampLimitExceededError` (HTTP status 429, error code `ramp_limit_exceeded`)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `SchemaCompilationRateLimitExceededError` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `CMEKKeyUnreachableError` (HTTP status 503, error code `cmek_key_unreachable`)
 
@@ -642,7 +654,7 @@ interface RefusalStopDetails {
    * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
    * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
    * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
-   * - `"frontier_llm"`: The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
    * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
    * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
    * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
@@ -2851,6 +2863,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `RequestBodyTooLargeAfterDecodingError` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
   The compressed request body exceeds the request size limit once decoded.
@@ -3182,6 +3198,20 @@ HTTP status 404, error code `thread_not_found`
   - `details: ThreadNotFoundErrorDetails`
 
     - `error_code: "thread_not_found"`
+
+### SchemaCompilationRateLimitExceededError
+
+HTTP status 429, error code `schema_compilation_rate_limit_exceeded`
+
+- `class SchemaCompilationRateLimitExceededError extends RateLimitError`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `errorCode: "schema_compilation_rate_limit_exceeded"`
+
+  - `details: SchemaCompilationRateLimitExceededErrorDetails`
+
+    - `error_code: "schema_compilation_rate_limit_exceeded"`
 
 ### CompactionUnavailableError
 
@@ -3751,6 +3781,7 @@ console.log(deletedMessageBatch.id);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -3774,6 +3805,11 @@ interface DeletedMessageBatch {
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
   type: "message_batch_deleted";
   /** ID of the Message Batch. */
+  message_batch_id: string;
+  /**
+   * ID of the Message Batch.
+   * @deprecated Use `message_batch_id` instead; `id` always has the same value.
+   */
   id: string;
 }
 ```
@@ -4957,6 +4993,11 @@ interface MediaProcessingFailedErrorDetails {
   error_code: "media_processing_failed";
   /** The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block. */
   paths: Array<string>;
+}
+
+/** The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header. */
+interface SchemaCompilationRateLimitExceededErrorDetails {
+  error_code: "schema_compilation_rate_limit_exceeded";
 }
 
 /** The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`. */

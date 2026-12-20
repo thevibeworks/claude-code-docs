@@ -126,6 +126,22 @@ Every request must include the [`anthropic-version` header](https://platform.cla
       puts "ranges: #{allowlist.ip_ranges.join(", ")}"
       puts "version: #{allowlist.ip_ranges_version}"
       ```
+
+      ```rust Rust
+      // cargo add anthropic --features admin
+      let client = Client::from_env()?;
+
+      let params = IpAllowlistRetrieveParams::new();
+      let allowlist = client
+          .beta()
+          .organization()
+          .ip_allowlist()
+          .retrieve(params)
+          .await?;
+
+      println!("ranges: {}", allowlist.ip_ranges.join(", "));
+      println!("version: {}", allowlist.ip_ranges_version);
+      ```
     </CodeGroup>
 
     The response has the ranges, a version that identifies this list, and the state of the allowlist:
@@ -268,6 +284,24 @@ Every request must include the [`anthropic-version` header](https://platform.cla
 
       puts "ranges: #{allowlist.ip_ranges.join(", ")}"
       puts "version: #{allowlist.ip_ranges_version}"
+      ```
+
+      ```rust Rust
+      let client = Client::from_env()?;
+
+      let params = IpAllowlistUpdateParams::builder()
+          .ip_ranges(["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"])
+          .ip_ranges_version("09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8")
+          .build();
+      let allowlist = client
+          .beta()
+          .organization()
+          .ip_allowlist()
+          .update(params)
+          .await?;
+
+      println!("ranges: {}", allowlist.ip_ranges.join(", "));
+      println!("version: {}", allowlist.ip_ranges_version);
       ```
     </CodeGroup>
 

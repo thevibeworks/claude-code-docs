@@ -16,7 +16,7 @@ agent:
 
 > **Who this is for:** Organization owners who need to review the seat tiers available to their organization or define their own.
 
-A **seat tier** bundles together which Claude models a user may access and how much they may spend in a given period. Every user sits on exactly one tier (or is unassigned), and the tier they hold controls their day-to-day limits. The **Tiers** page lists every tier available to your organization. To open it, go to **People > Tiers** in the [organization admin portal](https://claude.com/docs/government/org-admin/overview.md#who-can-access-it). Tenant administrators reach that portal through **Switch to org view** in the tenant view's footer.
+A **seat tier** bundles together which Claude models a user may access and how much they may spend in a given period. Every user sits on exactly one tier (or is unassigned). The **Tiers** page lists the tiers available to your organization. A switch below the list also shows the tiers that your organization has no seats on. To open the page, go to **People > Tiers** in the [organization admin portal](https://claude.com/docs/government/org-admin/overview.md#who-can-access-it). Tenant administrators reach that portal through **Switch to org view** in the tenant view's footer.
 
 > [!NOTE]
 >
@@ -25,7 +25,7 @@ A **seat tier** bundles together which Claude models a user may access and how m
 > * **Put a user on a tier**: see [Assigning a seat tier](https://claude.com/docs/government/org-admin/users.md#assigning-a-seat-tier)
 > * **Turn a Claude product on or off**: see [Product availability](https://claude.com/docs/government/config/settings.md#product-availability)
 
-The tiers your organization creates are **self-managed tiers**. They draw from the credits in the [billing account](https://claude.com/docs/government/org-admin/billing.md) your organization spends from, so requests from people on them are refused while the account has no credits or your organization has reached a spend cap. They have no seat limit unless one is set.
+The tiers your organization creates are **self-managed tiers**, and only your organization can use them. They draw from the credits in the [billing account](https://claude.com/docs/government/org-admin/billing.md) your organization spends from, so requests from people on them are refused while the account has no credits or your organization has reached a spend cap. They have no seat limit unless one is set.
 
 > [!NOTE]
 >

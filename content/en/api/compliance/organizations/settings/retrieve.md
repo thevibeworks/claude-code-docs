@@ -16,18 +16,25 @@ reflected. Settings an organization's
 administrators cannot change (for example, ones controlled by Anthropic
 policy or not available to the organization) are omitted from the list.
 Settings that report a compliance arrangement with Anthropic are the
-exception: the HIPAA and Access Transparency settings are always included;
-the API zero data retention setting is reported for Claude Console
-organizations, and the Claude Code zero data retention and customer-managed
-encryption keys (CMEK) settings for Claude Enterprise organizations. Each
-reports whether the arrangement is in place at the organization level; a
-retention setting on an individual workspace is not reflected.
+exception. The HIPAA compliance and Access Transparency settings are always
+included. The API zero data retention setting is reported for Claude Console
+organizations. The Claude Code zero data retention, customer-managed
+encryption keys (CMEK) and US-only inference settings are reported for
+Claude Enterprise organizations, as is the HIPAA configuration for Claude
+Code and Cowork. Each reports whether the arrangement is in place at the
+organization level; a retention setting on an individual workspace is not
+reflected.
 
 The organization must belong to the API key's organization hierarchy;
 unknown organizations and organizations outside the hierarchy return 404.
-The verified_domains and identity_providers settings describe the whole
-parent organization and are returned only to API keys that are not
-restricted to a single organization.
+The verified_domains, identity_providers, organization_creation_blocked,
+connector_domain_guard_enabled and centralized_management_enabled settings
+describe the whole parent organization and are returned only to API keys
+that are not restricted to a single organization. The
+organization_creation_blocked and connector_domain_guard_enabled settings are
+true only while the parent organization has a verified domain. The
+compliance_api_logging_enabled setting reports whether compliance logging is
+on for this organization, and is omitted on plans without the Compliance API.
 
 ## Path parameters
 
@@ -93,21 +100,26 @@ restricted to a single organization.
 
 - `organization_id: string`
 
-- `settings: array of Boolean or Integer or String or 5 more`
+- `settings: array of Boolean or Integer or String or 9 more`
 
   - `Boolean object`
 
     A setting whose enforced value is a single true/false flag.
 
+    `claude_science_enabled` is the setting for the standalone Claude Science
+    desktop app. It can be false while members use Claude Science in Claude.
+
     - `type: optional "boolean"`
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 76 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 119 more`
 
       - `"access_transparency_enabled"`
 
       - `"ai_powered_artifacts_enabled"`
+
+      - `"analytics_api_enabled"`
 
       - `"api_workbench_feedback_collection_enabled"`
 
@@ -119,9 +131,37 @@ restricted to a single organization.
 
       - `"artifact_connectors_enabled"`
 
+      - `"artifact_external_sharing_enabled"`
+
       - `"artifact_install_as_app_enabled"`
 
+      - `"artifact_organization_wide_sharing_enabled"`
+
+      - `"artifact_outside_organization_invites_enabled"`
+
+      - `"artifact_presence_enabled"`
+
+      - `"artifact_publishing_enabled"`
+
+      - `"artifact_type_dashboards_enabled"`
+
+      - `"artifact_type_design_enabled"`
+
+      - `"artifact_type_docs_enabled"`
+
+      - `"artifact_type_slides_enabled"`
+
       - `"ask_your_org_enabled"`
+
+      - `"browser_captcha_attempts_enabled"`
+
+      - `"browser_sign_in_code_lookup_enabled"`
+
+      - `"built_in_browser_data_import_enabled"`
+
+      - `"built_in_browser_enabled"`
+
+      - `"centralized_management_enabled"`
 
       - `"chat_cowork_unified_enabled"`
 
@@ -149,11 +189,15 @@ restricted to a single organization.
 
       - `"claude_code_fast_mode_enabled"`
 
+      - `"claude_code_managed_settings_group_based"`
+
       - `"claude_code_metrics_logging_enabled"`
 
       - `"claude_code_remote_control_enabled"`
 
       - `"claude_code_review_enabled"`
+
+      - `"claude_code_review_tips_enabled"`
 
       - `"claude_code_routines_enabled"`
 
@@ -171,7 +215,13 @@ restricted to a single organization.
 
       - `"claude_for_apple_watch_enabled"`
 
+      - `"claude_in_chrome_enabled"`
+
+      - `"claude_in_slack_direct_messages_enabled"`
+
       - `"claude_in_slack_enabled"`
+
+      - `"claude_in_slack_verified_domain_required"`
 
       - `"claude_science_auto_mode_enabled"`
 
@@ -199,6 +249,18 @@ restricted to a single organization.
 
       - `"code_execution_network_egress_enabled"`
 
+      - `"compliance_api_logging_enabled"`
+
+      - `"computer_access_enabled"`
+
+      - `"connector_domain_guard_enabled"`
+
+      - `"connector_file_downloads_enabled"`
+
+      - `"connector_file_uploads_enabled"`
+
+      - `"connector_requests_enabled"`
+
       - `"connector_tools_default_always_allow"`
 
       - `"content_redaction_enabled"`
@@ -206,6 +268,10 @@ restricted to a single organization.
       - `"cowork_act_without_asking_mode_enabled"`
 
       - `"cowork_auto_mode_enabled"`
+
+      - `"cowork_enabled"`
+
+      - `"cowork_live_artifacts_enabled"`
 
       - `"cowork_mcp_always_allow_enabled"`
 
@@ -215,19 +281,33 @@ restricted to a single organization.
 
       - `"directory_sync_enabled"`
 
+      - `"discoverability_enabled"`
+
+      - `"efficient_mode_enabled"`
+
       - `"frontier_data_use_enabled"`
 
       - `"group_skill_sharing_enabled"`
 
+      - `"hipaa_claude_code_cowork_restrictions_enabled"`
+
       - `"hipaa_compliance_enabled"`
+
+      - `"inference_hooks_enabled"`
 
       - `"inline_visualizations_enabled"`
 
+      - `"invite_link_enabled"`
+
       - `"ip_allowlist_enabled"`
+
+      - `"join_request_auto_approval_enabled"`
 
       - `"location_metadata_enabled"`
 
       - `"managed_mobile_apps_enabled"`
+
+      - `"member_invites_enabled"`
 
       - `"member_usage_dashboard_visible"`
 
@@ -237,11 +317,17 @@ restricted to a single organization.
 
       - `"org_wide_skill_sharing_enabled"`
 
+      - `"organization_creation_blocked"`
+
+      - `"organization_instructions_configured"`
+
       - `"project_sharing_enabled"`
 
       - `"public_mobile_apps_enabled"`
 
       - `"public_projects_enabled"`
+
+      - `"scim_welcome_email_enabled"`
 
       - `"skill_sharing_enabled"`
 
@@ -249,13 +335,23 @@ restricted to a single organization.
 
       - `"skills_over_mcp_enabled"`
 
+      - `"smart_reports_enabled"`
+
       - `"sso_claude_ai_enforced"`
 
       - `"sso_console_enforced"`
 
       - `"sso_enabled"`
 
+      - `"sso_seat_tier_assignment_enabled"`
+
+      - `"support_contact_always_include_admins_owners"`
+
+      - `"support_contacts_enabled"`
+
       - `"third_party_interactive_content_enabled"`
+
+      - `"us_only_inference_enabled"`
 
       - `"user_skill_creation_enabled"`
 
@@ -268,13 +364,17 @@ restricted to a single organization.
   - `Integer object`
 
     A setting whose enforced value is a whole number; null means no limit
-    is in force.
+    or value is in force.
 
     - `type: optional "integer"`
 
       default: integer
 
-    - `name: "account_session_duration_seconds"`
+    - `name: "account_session_duration_seconds" or "claude_code_managed_settings_version"`
+
+      - `"account_session_duration_seconds"`
+
+      - `"claude_code_managed_settings_version"`
 
     - `value: number or null`
 
@@ -287,11 +387,19 @@ restricted to a single organization.
 
       default: string
 
-    - `name: "claude_code_default_worker_environment_id" or "claude_code_default_worker_pool_id"`
+    - `name: "claude_code_default_worker_environment_id" or "claude_code_default_worker_pool_id" or "claude_code_review_level" or 3 more`
 
       - `"claude_code_default_worker_environment_id"`
 
       - `"claude_code_default_worker_pool_id"`
+
+      - `"claude_code_review_level"`
+
+      - `"claude_in_chrome_default_site_policy"`
+
+      - `"claude_in_slack_access_mode"`
+
+      - `"code_execution_domain_allowlist_template"`
 
     - `value: string or null`
 
@@ -303,13 +411,23 @@ restricted to a single organization.
 
       default: string_list
 
-    - `name: "allowed_invite_domains" or "disabled_admin_request_types" or "ip_allowlist_ip_ranges"`
+    - `name: "allowed_invite_domains" or "claude_in_chrome_allowed_sites" or "claude_in_chrome_blocked_sites" or 5 more`
 
       - `"allowed_invite_domains"`
 
+      - `"claude_in_chrome_allowed_sites"`
+
+      - `"claude_in_chrome_blocked_sites"`
+
+      - `"code_execution_domain_allowlist"`
+
       - `"disabled_admin_request_types"`
 
+      - `"discoverable_domains"`
+
       - `"ip_allowlist_ip_ranges"`
+
+      - `"support_contact_designated_groups"`
 
     - `value: array of string`
 
@@ -343,6 +461,28 @@ restricted to a single organization.
     - `name: optional "sso_provisioning_mode"`
 
       default: sso_provisioning_mode
+
+  - `SkillPublishPolicy object`
+
+    What happens when a member publishes a skill or plugin to the organization:
+    `open` publishes it without review, `review` holds it for an administrator's
+    approval, and `off` refuses it. A member's role can limit this further.
+
+    - `type: optional "skill_publish_policy"`
+
+      default: skill_publish_policy
+
+    - `value: "off" or "open" or "review"`
+
+      - `"off"`
+
+      - `"open"`
+
+      - `"review"`
+
+    - `name: optional "claude_ai_skill_publish_policy"`
+
+      default: claude_ai_skill_publish_policy
 
   - `DataRetention object`
 
@@ -388,6 +528,70 @@ restricted to a single organization.
 
       default: data_retention_periods
 
+  - `InferenceHooksConfiguration object`
+
+    The organization's Inference hooks configuration. Present only while
+    `inference_hooks_enabled` is true and an endpoint has been saved. When it is
+    absent, no prompt is inspected.
+
+    - `type: optional "inference_hooks_configuration"`
+
+      default: inference_hooks_configuration
+
+    - `value: object`
+
+      How Inference hooks inspect the organization's prompts. Roles excluded from
+      inspection are not reflected here. The endpoint address, request headers,
+      signing secret and blocked prompt message are never included.
+
+      - `circuit_breaker_tripped: boolean`
+
+        Whether repeated endpoint failures have paused calls to the endpoint. While true, each prompt that would be inspected is handled as one that got no verdict.
+
+      - `deny_message_enabled: boolean`
+
+        Whether the blocked prompt message is turned on. When on, the administrator's message, or a default when none is configured, is added to the error shown for a denied request.
+
+      - `enabled: boolean`
+
+        Whether the organization's endpoint is asked for verdicts. Prompts are inspected only while `validate_prompts` is also true. False while the circuit breaker is tripped.
+
+      - `fail_mode: "fail_closed" or "fail_open"`
+
+        Whether a request that gets no verdict is allowed (`fail_open`) or blocked (`fail_closed`).
+
+        - `"fail_closed"`
+
+        - `"fail_open"`
+
+      - `prompt_verdict_timeout_ms: number`
+
+        The longest wait for a verdict on a prompt, in milliseconds.
+
+      - `rbac_inclusion_enabled: boolean`
+
+        Whether only members of selected custom roles are inspected. While true, requests not tied to a member, such as those made with an API key, are not inspected.
+
+      - `rollout_percentage: number`
+
+        The percentage of requests that are inspected, from 0 to 100.
+
+      - `shadow_mode: boolean`
+
+        Whether verdicts are only recorded. While true, requests are never blocked, whatever `fail_mode` says.
+
+      - `validate_prompts: boolean`
+
+        Whether prompts are inspected while `enabled` is true.
+
+      - `validate_tool_calls: boolean`
+
+        Whether the tool calls of an inspected request also wait for a verdict before they run. False while `validate_prompts` is false.
+
+    - `name: optional "inference_hooks_configuration"`
+
+      default: inference_hooks_configuration
+
   - `VerifiedDomains object`
 
     The domains verified for the organization's parent organization. The
@@ -403,6 +607,10 @@ restricted to a single organization.
       - `domain: string`
 
         The verified domain name.
+
+      - `idp_connection_ids: array of string`
+
+        IDs of the IdP connections this domain routes single sign-on to, in the order they were added to the domain. Each matches an `id` in the identity_providers setting, and can be used only while its single sign-on is enabled. Empty if the domain routes to none.
 
       - `sso_claude_ai_enforced: boolean`
 
@@ -436,13 +644,105 @@ restricted to a single organization.
 
         Whether directory sync through this IdP connection is enabled.
 
+      - `shown_at_sign_in: boolean`
+
+        Whether the sign-in page lists this IdP connection while its single sign-on is enabled. When false, people can still sign in by starting from the identity provider.
+
       - `sso_enabled: boolean`
 
         Whether single sign-on through this IdP connection is enabled.
 
+      - `sso_restricted_to_scim_directory_members: boolean`
+
+        Whether sign-in with this IdP connection is limited to the people its SCIM directory lists as active, apart from primary owners and parent organization owners.
+
     - `name: optional "identity_providers"`
 
       default: identity_providers
+
+  - `DefaultModel object`
+
+    The organization-wide default model. A custom role's own default replaces it for
+    that role's members, and efficient mode replaces it in unified Chat and Cowork.
+    Omitted when there is no single organization-wide default or it is not a publicly
+    available model.
+
+    - `type: optional "default_model"`
+
+      default: default_model
+
+    - `value: object`
+
+      The model and effort level that new conversations start with.
+
+      - `api_name: string or null`
+
+        The default model, or null when the organization uses the model Anthropic recommends.
+
+      - `effort_level: "high" or "low" or "max" or 2 more or null`
+
+        The effort level set for the default model, or null when the model's own default applies.
+
+        - `"high"`
+
+        - `"low"`
+
+        - `"max"`
+
+        - `"medium"`
+
+        - `"xhigh"`
+
+      - `effort_level_enforced: boolean`
+
+        Whether every new conversation on the default model starts at this effort level, even for members who chose another level before.
+
+      - `enforced: boolean`
+
+        Whether every new conversation starts on the default model, even for members who chose another model before.
+
+    - `name: optional "default_model"`
+
+      default: default_model
+
+  - `ModelAccess object`
+
+    The organization-wide access setting for each model that is publicly available
+    without separate approval. What a member can use also depends on their custom
+    roles, on offers the organization redeemed, and on efficient mode in unified Chat
+    and Cowork.
+
+    - `type: optional "model_access"`
+
+      default: model_access
+
+    - `value: array of object`
+
+      - `api_name: string`
+
+        The model.
+
+      - `enabled: boolean`
+
+        Whether the model is turned on for the organization.
+
+      - `max_effort_level: "high" or "low" or "max" or 2 more or null`
+
+        The organization-wide limit on the effort level for the model, or null when none is set.
+
+        - `"high"`
+
+        - `"low"`
+
+        - `"max"`
+
+        - `"medium"`
+
+        - `"xhigh"`
+
+    - `name: optional "model_access"`
+
+      default: model_access
 
 ## Example
 

@@ -47,7 +47,7 @@ The capability tells you when not to ask. It doesn't promise that a person sees 
 In a chat conversation, Claude shows the field types that the [specification](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) allows. Design for these behaviors in a chat conversation:
 
 * **Checks**: validate every answer on your server. Claude checks `required`, lengths, ranges, item counts, choices, and string formats before it sends an answer
-* **Answers**: Claude leaves empty optional fields out of `content`, but an unticked checkbox can come back `false`. Treat `false` and a missing boolean as no. Don't put a boolean field in `required`, because Claude doesn't treat it the same way everywhere
+* **Answers**: Claude can leave an empty optional field out of `content`. If the person clears a text field's default, the field can come back as an empty string. An unticked checkbox can come back `false`. Treat `false` and a missing boolean as no. Don't put a boolean field in `required`, because Claude doesn't treat it the same way everywhere
 * **Other types**: Claude can refuse a form with a type or string format that the specification doesn't allow, nested objects included, and the tool call can then fail
 
 ### Design a link request
@@ -56,7 +56,7 @@ In a chat conversation, Claude shows the URL before the person opens the link. B
 
 * **Address**: use `https`, no user name or password, and an ASCII host name with no label that starts with `xn--`
 * **Destination**: don't link to an Anthropic site. In a chat conversation, Claude refuses links to claude.ai, claude.com, and some other Anthropic sites
-* **Waiting**: when the person continues, Claude sends the tool call again. If the work on your page isn't complete, return a tool error (a result with `isError: true`) that says what is missing. Don't return the same link request again, because the person then sees an identical request with no explanation. An `input_required` result with no `inputRequests` isn't a way to wait, because Claude calls again at once and each call uses up a [round](#design-within-the-elicitation-limits)
+* **Waiting**: when the person continues, Claude sends the tool call again. If the work on your page isn't complete, return a tool error (a result with `isError: true`) that says what is missing. Don't return the same link request again, because the person then sees an identical request with no explanation. An `input_required` result with no `inputRequests` and no [upload targets](https://claude.com/docs/connectors/building/files.md#return-an-upload-target) isn't a way to wait, because Claude calls again at once and each call uses up a [round](#design-within-the-elicitation-limits)
 
 In a chat conversation, when Claude refuses a link, the person can decline but not continue.
 
@@ -66,12 +66,15 @@ On specification version 2026-07-28, Claude shows forms and links from a remote 
 
 * Chat conversations in claude.ai on the web and in the Claude desktop and mobile apps, when the call [declares `elicitation`](#check-what-each-call-declares)
 * Interactive Claude Code sessions in the terminal and local sessions in the Code tab of the Claude desktop app, for servers [added to Claude Code directly](https://code.claude.com/docs/en/mcp#installing-mcp-servers)
-* [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web) at claude.ai/code, for the person who owns the cloud session and has it open, if the session runs on infrastructure that Anthropic manages
-* Cloud sessions in the Code tab of the Claude mobile apps, for the person who owns the session and has it open, if the session runs on infrastructure that Anthropic manages. Don't expect `accept` there for a link, or for a form with a `date`, `date-time`, or multi-select field. Plan for `decline`, `cancel`, or no second call. The [form and time limits for Claude Code on the web](#elicitation-requests-in-claude-code-on-the-web) apply there too. In the Android app, a cloud session doesn't always show a form, so test your form at claude.ai/code
+* Local sessions in the Code tab of the Claude desktop app, for servers added to Claude as connectors, when the call declares `elicitation`
+* The [Claude Code extension for VS Code](https://code.claude.com/docs/en/vs-code), version 2.1.346 or later&#x20;
+* [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web) at claude.ai/code, for the person who owns the cloud session and has it open
+* Cloud sessions in the Code tab of the Claude mobile apps, for the person who owns the session and has it open, if the session runs on infrastructure that Anthropic manages. Don't expect `accept` there for a form with a `date`, `date-time`, or multi-select field. Plan for `decline`, `cancel`, or no second call. The [form and time limits for Claude Code on the web](#elicitation-requests-in-claude-code-on-the-web) apply there too. In the Android app, a cloud session doesn't always show a form or link, so test your request at claude.ai/code
+* Threads in [Claude Code projects](https://code.claude.com/docs/en/claude-projects) on the web and in the Claude desktop app, for the person who owns the project and has the thread open, if the thread runs on infrastructure that Anthropic manages. The [form and time limits for Claude Code on the web](#elicitation-requests-in-claude-code-on-the-web) apply there too
 
 Older versions of the mobile apps don't always show a request, so update the app before you test there.
 
-Don't expect these requests in Cowork where it's separate from chat. In non-interactive mode (`claude -p`) and in scheduled or unattended runs, nobody is there to answer. In local sessions in the desktop app's Code tab, Claude doesn't show requests from servers added to Claude as connectors. For cloud sessions in the desktop app's Code tab, see [Answer an elicitation request in a cloud session](https://code.claude.com/docs/en/mcp#answer-an-elicitation-request-in-a-cloud-session).
+Don't expect these requests in Cowork where it's separate from chat. In non-interactive mode (`claude -p`) and in scheduled or unattended runs, nobody is there to answer. For cloud sessions in the desktop app's Code tab, see [Answer an elicitation request in a cloud session](https://code.claude.com/docs/en/mcp#answer-an-elicitation-request-in-a-cloud-session).
 
 Claude can't always show a request. Your server then sees one of these:
 

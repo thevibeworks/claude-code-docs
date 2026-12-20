@@ -4,7 +4,7 @@ url: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
 description: Connect to remote MCP servers directly from the Messages API without an MCP client, and allowlist, denylist, or configure individual tools.
 featureMetadata:
   status: beta
-  betaHeader: mcp-client-2025-11-20
+  betaHeader: mcp-client-2026-11-21
   zdr:
     eligibility: not-eligible
     note: Data retained according to standard policy.
@@ -53,6 +53,7 @@ Claude’s Model Context Protocol (MCP) connector feature allows you to connect 
 * **Per-tool configuration:** Configure individual tools with custom settings
 * **OAuth authentication:** Support for OAuth Bearer tokens for authenticated servers
 * **Multiple servers:** Connect to multiple MCP servers in a single request
+* **Images:** [Get images from MCP tools](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images), such as charts and screenshots
 
 ## When Claude uses MCP tools
 
@@ -179,11 +180,13 @@ This example enables all tools from an MCP server with default configuration:
   ```
 
   ```csharp C#
+  using Messages = Anthropic.Models.Messages;
+
   AnthropicClient client = new();
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_5,
       MaxTokens = 1000,
       Messages = new List<BetaMessageParam>
       {
@@ -326,6 +329,45 @@ This example enables all tools from an MCP server with default configuration:
 
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
+                  MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("What tools do you have available?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1000)
+          .messages([question])
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .add_beta(AnthropicBeta::McpClient2025_11_20)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## MCP server configuration
@@ -347,7 +389,7 @@ Each MCP server in the `mcp_servers` array defines the connection details:
 | ----- | ----- | ----- | ----- |
 | `type` | string | Yes | Currently only `url` is supported. |
 | `url` | string | Yes | The URL of the MCP server. Must start with `https://`. |
-| `name` | string | Yes | A unique identifier for this MCP server. Must be referenced by exactly one MCPToolset in the `tools` array. |
+| `name` | string | Yes | A unique identifier for this MCP server. Must be referenced by exactly one [MCP toolset](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-toolset-configuration) in the `tools` array. See [Validation rules](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#validation-rules). |
 | `authorization_token` | string | No | OAuth authorization token if required by the MCP server. See [Authentication](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#authentication) for how to obtain one. |
 
 ## MCP toolset configuration
@@ -382,8 +424,7 @@ The MCPToolset lives in the `tools` array and configures which tools from the MC
 | `default_config` | object | No | Default configuration applied to all tools in this set. Individual tool configs in `configs` override these defaults. |
 | `configs` | object | No | Per-tool configuration overrides. Keys are tool names; values are configuration objects. |
 | `cache_control` | object | No | [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) cache breakpoint configuration for this toolset. |
-
-With the `mcp-client-2026-09-15` beta header, an MCPToolset also accepts `tools`, a pinned copy of the server’s tool list. See [Pin an MCP server’s tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list).
+| `tools` | array | No | A pinned copy of the server’s tool list. For its format and the beta header it needs, see [Pin an MCP server’s tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list). |
 
 ### Tool configuration options
 
@@ -430,7 +471,7 @@ Results in:
 
 ### Enable all tools with default configuration
 
-The simplest pattern: enable all tools from a server:
+This toolset enables all tools from a server:
 
 ```json
 {
@@ -515,13 +556,12 @@ In this example:
 The API enforces these validation rules:
 
 * **Server must exist:** The `mcp_server_name` in an MCPToolset must match a server defined in the `mcp_servers` array.
-* **Server must be used:** Every MCP server defined in `mcp_servers` must be referenced by exactly one MCPToolset.
-* **Unique toolset for each server:** Each MCP server can only be referenced by one MCPToolset.
-* **Unknown tool names:** If a tool name in `configs` doesn’t exist on the MCP server, a backend warning is logged but no error is returned (MCP servers might have dynamic tool availability).
+* **Server must have one toolset:** Every MCP server defined in `mcp_servers` must be referenced by exactly one MCPToolset.
+* **Unknown tool names are allowed:** The API accepts a tool name in `configs` that doesn’t exist on the MCP server, because a server’s tools can change.
 
 ## Response content types
 
-When Claude uses MCP tools, the response includes two new content block types:
+When Claude uses MCP tools, the response includes these content block types:
 
 ### MCP tool use block
 
@@ -551,11 +591,27 @@ When Claude uses MCP tools, the response includes two new content block types:
 }
 ```
 
+The block’s `content` holds `text` blocks and, when you [get images from MCP tools](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images), `image` blocks.
+
+## Choose an MCP beta header
+
+You turn on a beta feature with a [beta header](https://platform.claude.com/docs/en/api/beta-headers): send the beta’s name in the request’s `anthropic-beta` HTTP header. To use several beta features in one request, separate their names with commas.
+
+The MCP connector’s beta headers start with `mcp-client`, and each turns on a different version of the connector. Choose one MCP beta header that [your platform accepts](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability), and send it along with any beta headers you need for other features:
+
+| Beta header | [Pinned tool lists](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list) | [Images from tools](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images) |
+| ----- | ----- | ----- |
+| `mcp-client-2026-11-21` | Yes | Yes, except [images the API leaves out](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#handle-images-that-the-api-leaves-out) |
+| `mcp-client-2026-09-15` | Yes | No |
+| `mcp-client-2025-11-20` | No | No |
+
+A request that combines `mcp-client-2026-11-21` with another `mcp-client` header returns a 400 error.
+
 ## Pin an MCP server’s tool list (beta)
 
-An MCP server can change its tools at any time. With the `mcp-client-2026-09-15` beta header, the API records the tool list each server returns, and you can pin that list. That way, a change to a server’s tools doesn’t change what Claude receives partway through a conversation.
+An MCP server can change its tools at any time. With the `mcp-client-2026-09-15` or `mcp-client-2026-11-21` beta header, the API records the tool list each server returns, and you can pin that list. That way, a change to a server’s tools doesn’t change what Claude receives partway through a conversation. If an unpinned list changes, the next request can fail the [prefix check on thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks) and get a 400 error.
 
-This header includes everything `mcp-client-2025-11-20` does. On [platforms that accept it](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability), send it in place of that header.
+Send only [one MCP beta header](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-beta-headers) that your platform accepts.
 
 When the API asks an MCP server for its tools while producing a response, the response starts with an `mcp_tool_listing` block for that server, one block for each server it asked:
 
@@ -577,7 +633,9 @@ When the API asks an MCP server for its tools while producing a response, the re
 }
 ```
 
-If your code reads `content[0]`, skip these blocks. Send the assistant message back unchanged, `mcp_tool_listing` blocks included, and keep sending `mcp-client-2026-09-15` on every request that carries one. Later requests then use the recorded list for that server instead of asking it again.
+When you read the response, check each block’s `type` instead of reading `content[0]`.
+
+To continue the conversation, send the assistant message back unchanged and keep sending the same beta header. The API then uses the recorded list instead of asking the server again.
 
 To pin a list yourself, copy a block’s `tools` into the `tools` field of that server’s MCPToolset. The API then doesn’t ask the server for its tools, and the toolset’s tools are exactly those entries, with `default_config` and `configs` applied:
 
@@ -1158,9 +1216,420 @@ The following example sends one request with an unpinned toolset, copies the ret
   # With a pinned toolset, the response has no mcp_tool_listing block.
   puts second.content.map(&:type).inspect
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaContentBlock, BetaMcpToolParam, BetaMcpToolset, BetaMessageParam,
+                  BetaRequestMcpServerUrlDefinition, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("What tools do you have available?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_beta(AnthropicBeta::McpClient2026_09_15)
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .build();
+
+      // First request: the toolset isn't pinned, so the API asks the server for
+      // its tools and the response starts with an mcp_tool_listing block.
+      let first = client.beta().messages().create(&params).await?;
+
+      let Some(BetaContentBlock::McpToolListing(listing)) = first.content.into_iter().next() else {
+          anyhow::bail!("The response has no mcp_tool_listing block");
+      };
+      let names: Vec<_> = listing.tools.iter().map(|tool| &tool.name).collect();
+      println!("{names:?}");
+
+      // Pin the list: copy the block's tools into the toolset. The API uses
+      // exactly these entries and doesn't ask the server again.
+      let tools: Vec<_> = listing
+          .tools
+          .into_iter()
+          .map(BetaMcpToolParam::from)
+          .collect();
+      let params = params.tools([BetaMcpToolset::new("example-mcp").tools(tools)]);
+      let second = client.beta().messages().create(params).await?;
+
+      // With a pinned toolset, the response has no mcp_tool_listing block.
+      let kinds: Vec<_> = second.content.iter().map(|block| block.kind()).collect();
+      println!("{kinds:?}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 With the `inline-tools-2026-09-15` beta header as well, you can add an MCP server partway through a conversation. See [Add an MCP server mid-conversation](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
+
+## Get images from MCP tools (beta)
+
+Some MCP tools return images, such as charts or screenshots. To get them, send `mcp-client-2026-11-21` as your only [MCP beta header](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-beta-headers). Claude receives each image and the response includes it, unless [the API leaves it out](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#handle-images-that-the-api-leaves-out).
+
+<Warning>
+  An image from an MCP server reaches Claude before your code can inspect it, and it can contain text meant to steer Claude. Connect only servers you trust, and see [Indirect prompt injection](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection).
+</Warning>
+
+This request asks for a chart. Replace the URL and token with those of an MCP server that can draw one:
+
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "Content-Type: application/json" \
+    -H "X-API-Key: $ANTHROPIC_API_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: mcp-client-2026-11-21" \
+    -d @- <<'JSON'
+  {
+    "model": "claude-opus-5-5",
+    "max_tokens": 4096,
+    "messages": [{"role": "user", "content": "Chart our revenue by quarter."}],
+    "mcp_servers": [
+      {
+        "type": "url",
+        "url": "https://example-server.modelcontextprotocol.io/sse",
+        "name": "example-mcp",
+        "authorization_token": "YOUR_TOKEN"
+      }
+    ],
+    "tools": [
+      {
+        "type": "mcp_toolset",
+        "mcp_server_name": "example-mcp"
+      }
+    ]
+  }
+  JSON
+  ```
+
+  ```bash CLI
+  ant beta:messages create --beta mcp-client-2026-11-21 <<'YAML'
+  model: claude-opus-5-5
+  max_tokens: 4096
+  messages:
+    - role: user
+      content: Chart our revenue by quarter.
+  mcp_servers:
+    - type: url
+      url: https://example-server.modelcontextprotocol.io/sse
+      name: example-mcp
+      authorization_token: YOUR_TOKEN
+  tools:
+    - type: mcp_toolset
+      mcp_server_name: example-mcp
+  YAML
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  response = client.beta.messages.create(
+      model="claude-opus-5-5",
+      max_tokens=4096,
+      messages=[{"role": "user", "content": "Chart our revenue by quarter."}],
+      mcp_servers=[
+          {
+              "type": "url",
+              "url": "https://example-server.modelcontextprotocol.io/sse",
+              "name": "example-mcp",
+              "authorization_token": "YOUR_TOKEN",
+          }
+      ],
+      tools=[{"type": "mcp_toolset", "mcp_server_name": "example-mcp"}],
+      betas=["mcp-client-2026-11-21"],
+  )
+
+  print(response)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const response = await client.beta.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 4096,
+    messages: [
+      {
+        role: "user",
+        content: "Chart our revenue by quarter."
+      }
+    ],
+    mcp_servers: [
+      {
+        type: "url",
+        url: "https://example-server.modelcontextprotocol.io/sse",
+        name: "example-mcp",
+        authorization_token: "YOUR_TOKEN"
+      }
+    ],
+    tools: [
+      {
+        type: "mcp_toolset",
+        mcp_server_name: "example-mcp"
+      }
+    ],
+    betas: ["mcp-client-2026-11-21"]
+  });
+
+  console.log(JSON.stringify(response, null, 2));
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta;
+  using Anthropic.Models.Beta.Messages;
+  using Messages = Anthropic.Models.Messages;
+
+  AnthropicClient client = new();
+
+  var response = await client.Beta.Messages.Create(new MessageCreateParams
+  {
+      Model = Messages::Model.ClaudeOpus5_5,
+      MaxTokens = 4096,
+      Messages = [new BetaUserMessageParam { Content = "Chart our revenue by quarter." }],
+      McpServers =
+      [
+          new()
+          {
+              Url = "https://example-server.modelcontextprotocol.io/sse",
+              Name = "example-mcp",
+              AuthorizationToken = "YOUR_TOKEN",
+          },
+      ],
+      Tools = [new BetaMcpToolset("example-mcp")],
+      Betas = [AnthropicBeta.McpClient2026_11_21],
+  });
+
+  Console.WriteLine(response);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_5,
+  	MaxTokens: 4096,
+  	Messages: []anthropic.BetaMessageParam{
+  		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Chart our revenue by quarter.")),
+  	},
+  	MCPServers: []anthropic.BetaRequestMCPServerURLDefinitionParam{
+  		{
+  			URL:                "https://example-server.modelcontextprotocol.io/sse",
+  			Name:               "example-mcp",
+  			AuthorizationToken: anthropic.String("YOUR_TOKEN"),
+  		},
+  	},
+  	Tools: []anthropic.BetaToolUnionParam{
+  		{OfMCPToolset: &anthropic.BetaMCPToolsetParam{
+  			MCPServerName: "example-mcp",
+  		}},
+  	},
+  	Betas: []anthropic.AnthropicBeta{anthropic.AnthropicBetaMCPClient2026_11_21},
+  })
+  if err != nil {
+  	log.Fatal(err)
+  }
+  fmt.Println(response.RawJSON())
+  ```
+
+  ```java Java
+  import com.anthropic.models.beta.AnthropicBeta;
+  import com.anthropic.models.beta.messages.BetaMcpToolset;
+  // ...
+  import com.anthropic.models.beta.messages.BetaRequestMcpServerUrlDefinition;
+  // ...
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      MessageCreateParams params = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096)
+          .addUserMessage("Chart our revenue by quarter.")
+          .addMcpServer(BetaRequestMcpServerUrlDefinition.builder()
+              .url("https://example-server.modelcontextprotocol.io/sse")
+              .name("example-mcp")
+              .authorizationToken("YOUR_TOKEN")
+              .build())
+          .addTool(BetaMcpToolset.builder()
+              .mcpServerName("example-mcp")
+              .build())
+          .addBeta(AnthropicBeta.MCP_CLIENT_2026_11_21)
+          .build();
+
+      BetaMessage response = client.beta().messages().create(params);
+      IO.println(response);
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Beta\AnthropicBeta;
+  // ...
+
+  $client = new Client();
+
+  $response = $client->beta->messages->create(
+      maxTokens: 4096,
+      messages: [
+          ['role' => 'user', 'content' => 'Chart our revenue by quarter.']
+      ],
+      model: Model::CLAUDE_OPUS_5_5,
+      mcpServers: [
+          [
+              'type' => 'url',
+              'url' => 'https://example-server.modelcontextprotocol.io/sse',
+              'name' => 'example-mcp',
+              'authorization_token' => 'YOUR_TOKEN',
+          ],
+      ],
+      tools: [
+          [
+              'type' => 'mcp_toolset',
+              'mcp_server_name' => 'example-mcp',
+          ],
+      ],
+      betas: [AnthropicBeta::MCP_CLIENT_2026_11_21],
+  );
+
+  echo $response;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  response = client.beta.messages.create(
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    max_tokens: 4096,
+    messages: [
+      { role: "user", content: "Chart our revenue by quarter." }
+    ],
+    mcp_servers: [
+      {
+        type: "url",
+        url: "https://example-server.modelcontextprotocol.io/sse",
+        name: "example-mcp",
+        authorization_token: "YOUR_TOKEN"
+      }
+    ],
+    tools: [
+      {
+        type: "mcp_toolset",
+        mcp_server_name: "example-mcp"
+      }
+    ],
+    betas: [Anthropic::AnthropicBeta::MCP_CLIENT_2026_11_21]
+  )
+
+  puts response
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
+                  MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("Chart our revenue by quarter.");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .add_beta(AnthropicBeta::McpClient2026_11_21)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
+  ```
+</CodeGroup>
+
+The response can start with [`mcp_tool_listing` blocks](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#pin-mcp-tool-list), so find the `mcp_tool_result` block by its `type`. Each image in its `content` is a base64 `image` block:
+
+```json
+{
+  "type": "mcp_tool_result",
+  "tool_use_id": "mcptoolu_014Q35RayjACSWkSj4X2yov1",
+  "is_error": false,
+  "content": [
+    {
+      "type": "text",
+      "text": "Revenue by quarter"
+    },
+    {
+      "type": "image",
+      "source": {
+        "type": "base64",
+        "media_type": "image/png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAA..."
+      }
+    }
+  ]
+}
+```
+
+### Continue a conversation that has images
+
+Send the assistant message back unchanged and keep sending `mcp-client-2026-11-21`. With any other `mcp-client` header, a request that has an image in an `mcp_tool_result` block returns a 400 error.
+
+Images you send back count toward the request’s [image limits](https://platform.claude.com/docs/en/build-with-claude/vision#image-limits-and-costs).
+
+### Handle images that the API leaves out
+
+When the API leaves an image out, you and Claude get a `text` block in its place, and the response continues. The block says that an image was left out, but its wording can change. Check each block’s `type` before you read it as an image.
+
+The API always leaves images out in these cases:
+
+* The request doesn’t send `mcp-client-2026-11-21`.
+* The tool reports an error.
+* You use Claude Mythos Preview or a Claude 4.7 or earlier model.
+* You use a Microsoft Foundry deployment [hosted on Azure](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options).
+
+It can also leave them out in cases such as these:
+
+* The image is animated, very small, or in a format other than JPEG, PNG, GIF, or WebP.
+* The images are too large, or there are too many.
+* The tool returns the image after a [fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) takes over.
+* The request turns on [tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing).
+* The request includes a tool or MCP server that the API recognizes as a health or finance service.
+* Your organization or workspace uses [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek), [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency), or [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
 
 ## Multiple MCP servers
 
@@ -1210,7 +1679,7 @@ With many tools available, Claude selects based on tool names and descriptions. 
 
 ## Authentication
 
-For MCP servers that require OAuth authentication, you’ll need to obtain an access token. The MCP connector beta supports passing an `authorization_token` parameter in the MCP server definition. API consumers are expected to handle the OAuth flow and obtain the access token prior to making the API call, and to refresh the token as needed.
+For MCP servers that require OAuth authentication, you need an access token. The MCP connector beta supports passing an `authorization_token` parameter in the MCP server definition. Complete the OAuth flow to get the token before you call the API. Refresh the token as needed.
 
 ### Obtaining an access token for testing
 
@@ -1305,8 +1774,8 @@ Install both the Anthropic SDK and the MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.25.0")
         ```
       </Tab>
 
@@ -1315,12 +1784,12 @@ Install both the Anthropic SDK and the MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.21.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -1341,6 +1810,10 @@ Install both the Anthropic SDK and the MCP SDK:
     ```bash
     bundle add anthropic mcp
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers. To use a remote server’s tools, set the [`mcp_servers` API parameter](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#using-the-mcp-connector-in-the-messages-api).
   </Tab>
 </Tabs>
 
@@ -1392,6 +1865,10 @@ Import the helpers for your language:
 
   # The helpers are exposed on the Anthropic::Mcp module
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers.
+  </CodeGroupItem>
 </CodeGroup>
 
 | Helper | Description |
@@ -1646,6 +2123,10 @@ Convert MCP tools for use with the SDK’s [tool runner](https://platform.claude
   final_message = runner.run_until_finished.last
   puts final_message
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers. To use a remote server’s tools, set the [`mcp_servers` API parameter](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#using-the-mcp-connector-in-the-messages-api).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Use MCP prompts
@@ -1755,6 +2236,10 @@ Convert MCP prompt messages into Claude API message format:
 
   puts response
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers.
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Use MCP resources
@@ -2003,6 +2488,10 @@ Convert MCP resources into content blocks to include in messages, or into file o
   uploaded_file = anthropic.files.upload(file: file)
   puts uploaded_file.id
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have client-side MCP helpers.
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Error handling
@@ -2013,13 +2502,25 @@ The conversion functions fail with `UnsupportedMCPValueError` (go: `UnsupportedV
 
 You can include `mcp_servers` in [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) requests. MCP tool calls through the Batches API are priced the same as those in regular Messages API requests.
 
+## Turn off the MCP connector for your organization
+
+An organization admin can turn off **Allow access to the MCP connector** on the [**Capabilities**](https://platform.claude.com/settings/capabilities) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+
+* A Messages API request that includes `mcp_servers` fails with the error code `organization_mcp_servers_disabled`.
+* In a message batch, each request that includes `mcp_servers` gets an `errored` result.
+* In Claude Managed Agents, [sessions can’t use MCP servers](https://platform.claude.com/docs/en/managed-agents/mcp-connector#when-your-organization-turns-off-the-mcp-connector).
+
+The setting is available only on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+
+The setting doesn’t affect MCP clients that you run yourself. To keep using MCP tools, you can run your own client with the [client-side MCP helpers](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#client-side-mcp-helpers).
+
 ## Data retention
 
 The MCP connector is not covered by ZDR arrangements. Data exchanged with MCP servers, including tool definitions and execution results, is retained according to Anthropic’s standard data retention policy.
 
 ## Migration guide
 
-If you’re using the deprecated `mcp-client-2025-04-04` beta header, follow this guide to migrate to the new version.
+If you’re using the deprecated `mcp-client-2025-04-04` beta header, follow this guide to migrate to `mcp-client-2025-11-20`.
 
 ### Key changes
 
@@ -2137,23 +2638,21 @@ MCP connector is in beta on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Pass `mcp_servers` and a matching `mcp_toolset` in `tools` on each request. For OAuth servers you get and refresh the access token yourself and pass it as `authorization_token`.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Declare MCP servers on the agent. Each session supplies credentials by referencing a vault, so secrets stay out of the agent definition.
 
-* Availability: Available
-* Usage: Pass `mcp_servers` and a matching `mcp_toolset` in `tools` on each request. For OAuth servers you get and refresh the access token yourself and pass it as `authorization_token`.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-* Usage: Declare MCP servers on the agent. Each session supplies credentials by referencing a vault, so secrets stay out of the agent definition.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | All models |
 
 ### Required beta headers
 
@@ -2163,8 +2662,8 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | APIs | Cloud platforms |
 | ----- | ----- | ----- |
-| `mcp-client-2026-09-15` or `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) |
+| `mcp-client-2026-11-21` or `mcp-client-2026-09-15` or `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Claude API, Claude Models on Google Cloud (Anthropic managed) |
+| `mcp-client-2026-11-21` or `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Claude Platform on AWS, Microsoft Foundry |
 
 ### Data handling
 

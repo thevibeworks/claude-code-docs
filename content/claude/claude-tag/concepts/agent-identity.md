@@ -58,13 +58,18 @@ The credentialed request reaches your system, like the warehouse, and the result
 
 ### Agent Proxy
 
-For each outbound request from the sandbox, other than a GitHub API request or a git operation, Agent Proxy checks the destination against three allow layers. A request goes through if any one of them allows it, and a host that none of them allows is blocked. When a domain entry that applies to the channel names the host, the environment's network access setting alone doesn't let through an HTTP method that entry doesn't allow.
+Anthropic runs Agent Proxy for Anthropic-hosted environments. It's separate from a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic), which you run in your own network.
+
+Agent Proxy checks the destination of each outbound request it receives, other than a GitHub API request or a git operation, against three allow layers. A request goes through if any one of them allows it and no [blocked domain](https://claude.com/docs/claude-tag/admins/add-connections.md#block-a-domain) stops it. A host that none of them allows is blocked.
+
+If you allow only some methods or paths on a domain, the environment's network access no longer applies to the requests Agent Proxy receives for that domain. For example, if you allow only `GET` on `example.com`, `POST` is blocked there even if the environment allows everything. Limiting the methods or paths on a [`*` entry](https://claude.com/docs/claude-tag/admins/add-connections#allow-all-hosts) leaves the environment's network access in effect.
 
 | When the destination | Result |
 | :- | :- |
+| Is a [blocked domain](https://claude.com/docs/claude-tag/admins/add-connections.md#block-a-domain) that applies to the channel, and no domain entry or connector at a [narrower scope](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#allowed-and-blocked-domains) allows it | The proxy blocks the request. |
 | Matches a credential's rule, its [allowed websites](https://claude.com/docs/claude-tag/admins/add-connections.md#set-allowed-websites) | The proxy attaches that credential and forwards the request. The credential isn't placed in the sandbox. |
-| Is an [allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-a-host-without-a-credential) that applies to the channel, requested with an HTTP method its domain entry allows, but matches no credential | The proxy forwards the request without a credential. |
-| Is allowed by the network access setting of the [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment) the [scope](https://claude.com/docs/claude-tag/concepts/glossary.md#scope)'s sessions run on | The proxy forwards the request without a credential. |
+| Is an [allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-a-host-without-a-credential) that applies to the channel, requested with an HTTP method and path its domain entry allows, but matches no credential | The proxy forwards the request without a credential. |
+| Is allowed by the network access setting of the [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment) the [scope](https://claude.com/docs/claude-tag/concepts/glossary.md#scope)'s sessions run on, and no domain entry limits that host | The proxy forwards the request without a credential. |
 | Matches none of these | The proxy blocks the request. |
 
 A new environment's network access level defaults to **Limited access**, so a fresh setup can reach a documented set of package registries and developer hosts before an admin has configured anything. The [cloud environments documentation](https://code.claude.com/docs/en/cloud-environments#default-allowed-domains) lists the covered hosts. To narrow that default, pin an environment with a stricter level, such as **No access**.
@@ -79,17 +84,22 @@ For the endpoints and addresses your network team may need to allowlist, see [Ne
 
 A host that none of the three layers above allows is blocked, and Claude names the blocked host in the thread so an admin can add it; see [Give Claude access to your tools](https://claude.com/docs/claude-tag/admins/add-connections.md).
 
-A GitHub API request or a git operation doesn't go through those layers. It goes through a separate GitHub proxy. See [Network egress](https://claude.com/docs/claude-tag/concepts/security-and-data.md#network-egress) for what governs those requests instead.
+In an Anthropic-hosted environment, a GitHub API request or a git operation doesn't go through those layers. It goes through a separate GitHub proxy. See [Network egress](https://claude.com/docs/claude-tag/concepts/security-and-data.md#network-egress) for what governs those requests instead.
 
 ### Web search vs. network requests
 
 Claude can search the web from a channel without any Domains entry. Web search is [Anthropic's built-in web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool), which runs on Anthropic's servers, not code running in the channel's sandbox.
 
-The sandbox sends nothing new for a search. Search requests travel to Anthropic the same way the session's model traffic already does, and the searching happens server-side. The [Agent Proxy](#agent-proxy) rules don't apply to web search; fetching a page or calling a service from the sandbox is an outbound network request and follows them.
+The sandbox sends nothing new for a search. Search requests travel to Anthropic the same way the session's model traffic already does, and the searching happens server-side. The [Agent Proxy](#agent-proxy) rules don't apply to web search.
 
-Searching and opening a page are different actions. A search returns content from the pages it matches, which Claude reads and cites, so it can answer from a page that search surfaced. Opening a URL, whether one you pasted or one a search returned, is a fetch from the sandbox, and the host needs an allow layer. That is why Claude can quote a page it found through search and still report that it can't open the same link.
+Searching and opening a page are different actions. A search returns content from the pages it matches, which Claude reads and cites, so it can answer from a page that search surfaced. Opening a URL, whether one you pasted or one a search returned, is a fetch from the sandbox, and the host has to be allowed. That is why Claude can quote a page it found through search and still report that it can't open the same link.
 
-The web search capability setting in your organization's claude.ai admin settings governs claude.ai chat; it doesn't govern Claude Tag sessions, in channels or DMs. If Claude reports that it can't reach a host from a channel, the fix is a [domain entry](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain) or the scope's [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment), not that setting.
+In an Anthropic-hosted environment, Claude can open a page with its built-in fetch tool or with a command it runs in the sandbox:
+
+* **Fetch tool**: pages Claude opens with its fetch tool follow the [environment's network access setting](https://claude.com/docs/claude-tag/admins/add-connections.md#broad-web-access-through-the-environment). Domain entries, blocked domains, and connectors don't apply to them.
+* **Command**: when a command such as `curl` sends a request through Agent Proxy, the [Agent Proxy](#agent-proxy) rules apply to that request.
+
+The web search capability setting in your organization's claude.ai admin settings governs claude.ai chat. It doesn't govern Claude Tag sessions, in channels or DMs. If Claude reports that it can't reach a host from a channel in an Anthropic-hosted environment, give the channel an [environment that allows the host](https://claude.com/docs/claude-tag/admins/add-connections.md#broad-web-access-through-the-environment). For requests that go through Agent Proxy, you can add a [domain entry](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain) instead.
 
 ### Agent access
 

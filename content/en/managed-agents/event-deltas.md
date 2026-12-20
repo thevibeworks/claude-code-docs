@@ -578,6 +578,72 @@ The following examples opt in to `agent.message` previews and reconcile them wit
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::{
+      BetaManagedAgentsEventDelta as Delta,
+      events::{
+          BetaManagedAgentsAgentMessageContentBlock as Block,
+          BetaManagedAgentsStreamSessionEvents as Event,
+      },
+  };
+
+  // Opt in to agent.message previews on this connection
+  let events = client.beta().sessions().events();
+  let params = EventStreamParams::new(&session.id)
+      .add_event_delta(BetaManagedAgentsDeltaType::AgentMessage);
+  let mut stream = events.stream(params).await?;
+
+  let message =
+      BetaManagedAgentsEventParams::user_message("Describe the repo in one sentence.");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  events.send(params).await?;
+
+  // The Rust SDK has no accumulator helper for these events, so keep the
+  // preview text by event ID, then by content index.
+  let mut previews: HashMap<String, BTreeMap<i64, String>> = HashMap::new();
+
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::EventStart(start) => {
+              let id = start.event.id().unwrap_or_default();
+              println!("event_start             {} {id}", start.event.kind());
+          }
+          Event::EventDelta(event) => {
+              if let Delta::Content(delta) = event.delta {
+                  let preview = previews.entry(event.event_id).or_default();
+                  let block = preview.entry(delta.index.unwrap_or(0)).or_default();
+                  block.push_str(&delta.content.text);
+                  let text: String = preview.values().map(String::as_str).collect();
+                  println!("event_delta             preview: {text:?}");
+              }
+          }
+          Event::AgentMessage(event) => {
+              // The buffered event is the record: it replaces and closes the preview
+              previews.remove(&event.id);
+              let mut text = String::new();
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      text.push_str(&block.text);
+                  }
+              }
+              println!("agent.message           {} {text:?}", event.id);
+          }
+          Event::SpanModelRequestEnd(_) => {
+              // No more deltas are coming. Close any preview whose
+              // buffered event never arrived.
+              for (event_id, _) in previews.drain() {
+                  println!("span.model_request_end  closing preview for {event_id}");
+              }
+          }
+          Event::SessionStatusIdle(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Preview session thread events
@@ -876,6 +942,56 @@ A thread stream’s path ends in `/threads/{thread_id}/stream`. `/events/stream`
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::{
+      BetaManagedAgentsEventDelta as Delta,
+      events::BetaManagedAgentsAgentMessageContentBlock as Block,
+      threads::BetaManagedAgentsStreamSessionThreadEvents as Event,
+  };
+
+  // List the session's threads and pick a child: child threads have a
+  // parent_thread_id, and the primary thread's parent_thread_id is None.
+  let threads = client.beta().sessions().threads();
+  let mut listed = threads.list(&session.id).auto_pager();
+  let child_thread = loop {
+      match listed.try_next().await? {
+          Some(thread) if thread.parent_thread_id.is_some() => break thread,
+          Some(_) => {}
+          None => anyhow::bail!("The session has no child thread"),
+      }
+  };
+
+  // The child thread's stream takes the same event_deltas parameter as the
+  // session stream.
+  let params = EventStreamParams::builder()
+      .session_id(&session.id)
+      .thread_id(&child_thread.id)
+      .add_event_delta(BetaManagedAgentsDeltaType::AgentMessage)
+      .build();
+  let mut stream = threads.events().stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::EventDelta(event) => {
+              if let Delta::Content(delta) = event.delta {
+                  print!("{}", delta.content.text);
+              }
+          }
+          Event::AgentMessage(event) => {
+              // The buffered event is the authoritative record; render its content.
+              println!();
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+              println!();
+          }
+          Event::SessionThreadStatusIdle(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 The read loop exits on [`session.thread_status_idle`](https://platform.claude.com/docs/en/managed-agents/reference#event-types), the event emitted when the session thread’s turn completes and the thread goes idle.
@@ -914,13 +1030,11 @@ Event deltas are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

@@ -2,7 +2,7 @@
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
 
-The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms. It isn't available on the Free plan.
+The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms.
 
 **Updated October 6, 2026.** The Cyber Verification Program (CVP) previously covered Claude Opus 5, 4.8, and 4.7, and Sonnet 5 with a single level of access. CVP now offers three access tiers for Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5.
 
@@ -48,24 +48,24 @@ Defense Access suits most critical infrastructure operators. Operating critical 
 
 ## Availability
 
-| **How you access Claude**               | **Tiers available**                | **What to know**                                                                           |
-| --------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| Pro, Max, and Ultra plans               | Defense                            | For individuals                                                                            |
-| Team plans                              | Defense                            | Access applies to every user                                                               |
-| Enterprise plans                        | All                                | Your admin assigns access by role                                                          |
-| Claude Console (API)                    | All                                | Your admin assigns access by workspace                                                     |
-| Claude Platform on AWS                  | All                                | Link your account before you apply                                                         |
-| Claude Platform on Google Cloud         | All                                | Link your project before you apply                                                         |
-| Google Cloud Agent Platform             | All                                | Link your project before you apply                                                         |
-| Microsoft Foundry                       | All                                | Deploy a Claude model, then link your subscription before you apply                        |
-| Amazon Bedrock                          | All                                | Requires Enterprise Frontier Safeguards (see **Why is access on Amazon Bedrock limited?**) |
-| Third-party platforms powered by Claude | Defense Access and Red Team Access | Reach out to your platform to link your account and apply for access                       |
+| **How you access Claude**               | **Tiers available**                | **What to know**                                                                                                        |
+| --------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Pro, Max, and Ultra plans               | Defense                            | For individuals                                                                                                         |
+| Team plans                              | Defense                            | Access applies to every user                                                                                            |
+| Enterprise plans                        | All                                | Your admin assigns access by role                                                                                       |
+| Claude Console (API)                    | All                                | Your admin assigns access by workspace                                                                                  |
+| Claude Platform on AWS                  | All                                | Link your account before you apply                                                                                      |
+| Claude Platform on Google Cloud         | All                                | Link your project before you apply                                                                                      |
+| Google Cloud Agent Platform             | All                                | Link your project before you apply                                                                                      |
+| Microsoft Foundry                       | All                                | Deploy a Claude model, then link your subscription before you apply                                                     |
+| Amazon Bedrock                          | All                                | Requires a data retention exemption that covers CVP (see **[Why is access on Amazon Bedrock limited?](#h_0990d0dae5)**) |
+| Third-party platforms powered by Claude | Defense Access and Red Team Access | Reach out to your platform to link your account and apply for access                                                    |
 
 ## Data retention
 
-Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization has a data retention exemption for Claude Fable or Claude Mythos models, you can use CVP with zero data retention (ZDR) on all models in the program for internal use.
+Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization had a data retention exemption for Claude Fable or Claude Mythos models made available to you before December 15, 2026, you can use CVP with legacy zero data retention (ZDR) for internal use. Talk to your account team for more information.
 
-Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. **[Register your interest in EFS](https://claude.com/form/enterprise-frontier-safeguards)**.
+Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. Companies can now apply for EFS using the **[form in the Verification Portal](https://portal.anthropic.com/programs/efs-application)**. Individuals can register their interest using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
 
 ## Prepare your application
 
@@ -105,9 +105,9 @@ By default, CVP is only allowed for internal use. A separate application is requ
 
 Ensure your organization can attest it has the following security controls in place: multi-factor authentication (MFA) and API keys replaced at least every seven days.
 
-**Important:** Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)** now.
+**Important:** Starting February 28, 2027, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)** now.
 
-**Action required**: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We'll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
+**Action required**: Cyber Verification Program (CVP) participants with Defense Access must meet the updated security requirements by February 28, 2027. We're giving advance notice of this date. If the requirements aren't met by then, your CVP access will turn off until they are.
 
 You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
 
@@ -146,7 +146,7 @@ If you're applying for Specialized Access, ensure your organization can attest i
 
 ### External use: what to prepare
 
-Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier.
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)**.
 
 | **Type**                                                    | **What it means**                                                                                                                                                                     | **Status**                                                             | **What to have ready**                                                                                                                                                                                                    |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -180,7 +180,7 @@ If you use Claude, Claude Code, or the Claude API directly through Anthropic, fo
 
 ### Apply with a cloud account
 
-If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud Agent Platform, Amazon Bedrock (if eligible for EFS), or Microsoft Foundry, follow these steps:
+If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud Agent Platform, Amazon Bedrock (if you have a data retention exemption that covers CVP), or Microsoft Foundry, follow these steps:
 
 1. Create an Anthropic account if you haven’t already. It’s free and doesn’t require billing information, but you can’t apply until you link a cloud account or buy Claude Console credits.
 
@@ -234,11 +234,13 @@ Then, follow these steps with your cloud provider account:
 
 You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
 
-1. Open **[Cyber productization](https://portal.anthropic.com/programs/cyber-productization)** in the Verification Portal.
+1. Review the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)** that apply to your offering and access tier.
 
-2. Select "Register an offering."
+2. Open Cyber Productization in the Verification Portal.
 
-3. Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
+3. Select "Register an offering."
+
+4. Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
 
 **Note:** You can’t edit or withdraw this application after you submit it. Repeat these steps for each additional service or product.
 
@@ -277,13 +279,13 @@ We may review, narrow, or withdraw program access at any time in our sole discre
 | Enterprise plans                                                               | Assign the program to a custom role (see the instructions under **[Claude Enterprise](#h_99f3c460c0)** below)                                                                                                                                                                                                                                                                                                                                           |
 | Claude Console (API)                                                           | Assign the program to a workspace (see the instructions under **[Claude Console](#h_4a43ff132e)** below)                                                                                                                                                                                                                                                                                                                                                |
 | Claude Platform on AWS, Claude Platform on Google Cloud, and Microsoft Foundry | Log into Verification Portal, then open the Cyber Verification program page. Under "Access on linked accounts" turn on the tier. If you want to add additional accounts, link them through the Verification Portal for **[AWS](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, **[Google Cloud](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, or **[Azure](https://portal.anthropic.com/linked-accounts)**. |
-| Amazon Bedrock                                                                 | Requires Enterprise Frontier Safeguards (EFS) once it's available. When EFS is available, **[link your account](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, then open the Cyber Verification Program page in the Verification Portal. Under **Access on linked accounts**, turn on your tier.                                                                                                                                  |
+| Amazon Bedrock                                                                 | If you have a data retention exemption that covers CVP, **[link your account](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, then open the Cyber Verification Program page in the Verification Portal. Under **Access on linked accounts**, turn on your tier.                                                                                                                                                                    |
 | Google Cloud Agent Platform                                                    | Link your project, turn on your tier, and set up data sharing (see the instructions under **[Google Cloud Agent Platform](#h_251640f98b)** below)                                                                                                                                                                                                                                                                                                       |
 | Third-party platforms                                                          | Open the Cyber Verification Program page in the Verification Portal. Under **[Access on linked accounts](https://portal.anthropic.com/linked-accounts)**, turn on your tier for that platform.                                                                                                                                                                                                                                                          |
 
 #### Claude Console
 
-**Action required**: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We'll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
+**Action required:** Cyber Verification Program (CVP) participants with Defense Access must meet the updated security requirements by February 28, 2027. We're giving advance notice of this date. If the requirements aren't met by then, your CVP access will turn off until they are.
 
 To turn on access to CVP in Claude Console:
 
@@ -295,7 +297,7 @@ To turn on access to CVP in Claude Console:
 
 4. In the **Workspaces** table, turn on the **Access** switch for your workspace.
 
-5. If a cell in the workspace’s row says “Not set,” “Not met,” or “Allowed,” select it and follow the fix. Until December 15, 2026, Defense Access allows only API keys that expire within seven days. After that date, it doesn’t allow API keys. Red Team Access and Specialized Access need API keys turned off.
+5. If a cell in the workspace’s row says “Not set,” “Not met,” or “Allowed,” select it and follow the fix. Until February 28, 2027, Defense Access allows only API keys that expire within seven days. After that date, it doesn’t allow API keys. Red Team Access and Specialized Access need API keys turned off.
 
 6. Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
 
@@ -373,7 +375,7 @@ On Team plans, access applies to your whole organization, so you can’t limit i
 
 ### Why is access on Amazon Bedrock limited?
 
-Bedrock doesn’t yet support human review of automated safety flags, which CVP requires by default. For now, CVP on Bedrock is available only to organizations with a data retention exemption. Once Enterprise Frontier Safeguards (EFS) is available, Bedrock organization in the EFS program can apply for CVP access. To register your interest in EFS, use this **[Enterprise Frontier Safeguards form](https://claude.com/form/enterprise-frontier-safeguards)**. In the interim, we're working to expand CVP to Bedrock customers. Contact your account team to ask about an exemption.
+Bedrock doesn’t yet support human review of automated safety flags, which CVP requires by default. For now, CVP on Bedrock is available only to organizations with a data retention exemption for Claude Fable or Claude Mythos models that covers CVP. We're working to expand CVP to more Bedrock customers. To check whether your exemption covers CVP, contact your account team.
 
 ### How do usage limits work for Claude Mythos models?
 

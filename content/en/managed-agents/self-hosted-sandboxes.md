@@ -195,6 +195,24 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
       puts environment.id
       ```
 
+      ```rust Rust
+      use anthropic::{
+          Client,
+          types::beta::environments::{BetaSelfHostedConfigParams, EnvironmentCreateParams},
+      };
+
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
+
+          let config = BetaSelfHostedConfigParams::new();
+          let params = EnvironmentCreateParams::new("self-hosted").config(config);
+          let environment = client.beta().environments().create(params).await?;
+          println!("{}", environment.id);
+          Ok(())
+      }
+      ```
+
       ```hcl Terraform
       resource "anthropic_beta_environment" "self_hosted" {
         name = "self-hosted"
@@ -221,27 +239,16 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
     Run this on the worker host.
 
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        For Linux environments, download the release binary directly.
-
-        ```bash
-        VERSION=2.19.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -259,7 +266,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
       </Tab>
     </Tabs>
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
     Check the installation:
 
@@ -295,7 +302,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
   </Step>
 
   <Step title="Verify the worker is connected">
-    On your own machine, set `ANTHROPIC_API_KEY` to your Claude API key (not the environment key) and `ANTHROPIC_ENVIRONMENT_ID` (python, ruby: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) to the environment ID. Confirm that `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) is at least 1:
+    On your own machine, set `ANTHROPIC_API_KEY` to your Claude API key (not the environment key) and `ANTHROPIC_ENVIRONMENT_ID` (python, ruby, rust: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) to the environment ID. Confirm that `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) is at least 1:
 
     <CodeGroup>
       ```bash cURL
@@ -370,13 +377,22 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
 
       puts "workers_polling=#{stats.workers_polling}"
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let work = client.beta().environments().work();
+      let stats = work.stats(environment_id).await?;
+
+      println!("workers_polling={}", stats.workers_polling.unwrap_or(0));
+      ```
     </CodeGroup>
 
     If `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) stays at 0, see [Troubleshooting](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations#troubleshooting).
   </Step>
 
   <Step title="Start a session">
-    Set `AGENT_ID` (python, ruby: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) to your agent’s ID. Create a session that targets the environment, then send it a task:
+    Set `AGENT_ID` (python, ruby, rust: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) to your agent’s ID. Create a session that targets the environment, then send it a task:
 
     <CodeGroup>
       ```bash cURL
@@ -569,6 +585,21 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
         ]
       )
       ```
+
+      ```rust Rust
+      let params = SessionCreateParams::builder()
+          .agent(agent_id)
+          .environment_id(environment_id)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+
+      let task = r#"Write the output of "uname -a" to hello.txt in your working directory."#;
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .add_event(BetaManagedAgentsEventParams::user_message(task))
+          .build();
+      client.beta().sessions().events().send(params).await?;
+      ```
     </CodeGroup>
 
     The session waits in the environment’s queue until a worker claims it. If no worker is connected, the session stays queued rather than failing.
@@ -692,14 +723,17 @@ Self-hosted sandboxes are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | [All models](https://platform.claude.com/docs/en/models/overview) |
-| Beta<sup>1</sup> | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
 
 1. You write your own worker, which calls the Environments Work endpoints.
 

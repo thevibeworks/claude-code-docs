@@ -38,6 +38,16 @@ Detection won't catch everything. Other sensitive information you enter might en
 
 **Important:** Don't enter information in the browser that you don't want Claude to see.
 
+### When Claude asks you to sign in
+
+When a task needs you to sign in to a site, Claude can show you a secure sign-in form in Claude Desktop, on the computer where Chrome is open. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually. The form is designed to keep what you enter out of your chat, but Claude may see it if the site displays it.
+
+Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it. Claude sees the codes it finds, and they stay in your chat. On Team and Enterprise plans, they also stay in any compliance logs.
+
+The form and codes work in chats and Cowork tasks when Claude Desktop is open on macOS or Windows. They don't work in Claude Code. They aren't available for some organizations, including those that have enabled HIPAA. The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
+If a page asks for a shared passcode, such as one for an event, Claude can ask you for it or offer one it found. A passcode that Claude finds stays in the chat. Passcodes aren't available in every organization.
+
 ### Regulated data
 
 In organizations that have enabled HIPAA, Claude in Chrome is off by default. An Owner or Primary Owner can turn it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**. Claude in Chrome then can't open any site until an Owner allows specific sites or changes the default site policy. Claude in Chrome is available but not covered under your Business Associate Agreement (BAA), including after an Owner turns it on. We recommend against using Claude in Chrome on pages with regulated data generally.
@@ -86,7 +96,7 @@ It’s unlikely that we’ve captured all sites in these categories, so please r
 
 2. **Understand permissions:** The Cowork side panel defaults to "Automatically approve" mode, where Claude screens its own actions and pauses only when something needs your approval. Switch to "Manually approve" if you want to review every action, and always confirm before Claude handles sensitive or high-risk tasks. Refer to our **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)** to learn more.
 
-3. **Stay alert for suspicious behavior:** If Claude suddenly starts discussing unrelated topics, accessing unexpected websites, or requesting sensitive information, stop the task immediately. This could indicate a prompt injection attempt.
+3. **Stay alert for suspicious behavior:** If Claude suddenly starts discussing unrelated topics, accessing unexpected websites, or requesting sensitive information you didn't expect to enter, stop the task immediately. This could indicate a prompt injection attempt.
 
 4. **Report issues immediately:** Help us improve by flagging any concerning behavior through the in-chat feedback options.
 
@@ -100,13 +110,19 @@ When you open the Claude side panel, Claude takes screenshots of your active bro
 
 - Engaging in stock trading or investment transactions
 
-- Bypassing captchas
+- Trying CAPTCHAs without your permission
 
-- Inputting sensitive data
+- Inputting sensitive data, other than what you enter in the secure sign-in form and one-time codes or passcodes you approve
 
 - Gathering or scraping facial images
 
 **Note:** With 1Password for Claude, Claude can complete tasks that require signing in without handling the credential itself. 1Password fills the login directly, and your passwords and one-time codes never enter Claude's context. See **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
+
+### When a site has a CAPTCHA
+
+When a site has a CAPTCHA or another check that you're human, Claude can ask you what to do. Select "Let Claude try" to give permission, "Go to the page" to complete the check yourself, or "Dismiss" to have Claude leave it alone.
+
+Your permission covers one site for up to three minutes. "Let Claude try" isn't available in every task or on some sites, and there's a daily limit. On Team and Enterprise plans, it's off unless an owner turns it on.
 
 ### Recommendations
 

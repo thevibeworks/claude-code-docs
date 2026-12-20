@@ -2,7 +2,7 @@
 
 Claude can send a file to an app you've connected, and it can save a file that the app offers. For example, Claude can upload a presentation it just made to your cloud storage, or pull in a contract so you can review it together. This article explains where file transfers work, how to use them, and how your files are handled.
 
-File transfers with connectors are in beta. They're rolling out gradually on Pro, Max, and Ultra plans, and off on Team and Enterprise plans until an owner turns them on. The Free plan will follow. They work in Claude on the web, Claude Desktop, Claude for iOS, Claude for Android, and Claude Code.
+File transfers with connectors are available on Pro, Max, and Ultra plans, and off on Team and Enterprise plans until an owner turns them on. They work in Claude on the web, Claude Desktop, Claude for iOS, Claude for Android, and Claude Code. On the Free plan, they work in chats only and aren't on every account yet.
 
 ---
 
@@ -12,15 +12,23 @@ File transfers work in:
 
 - Chats in the new Claude experience on the web, Claude Desktop, and Claude for iOS and Android
 
-- Claude Code in your terminal, in VS Code, and on the web
+- Claude Code in your terminal and in VS Code
+
+- The Code tab in Claude Desktop (paid plans)
+
+- Claude Code on the web (saving only, beta)
 
 File transfers don't work in:
 
 - Incognito chats
 
-- Scheduled tasks
+- The new version of projects (beta)
+
+- Most scheduled tasks in the cloud
 
 - Claude Code sessions started with Remote Control
+
+Saving isn't available in some chats linked to a computer, including when Require trusted devices is on.
 
 ### Which apps you can use
 
@@ -42,13 +50,13 @@ To send a file:
 
 ### When Claude asks before sending
 
-Claude asks before it sends the first file to each app, even in Auto mode or if the connector's tool is set to "Always allow." After that, Claude may send files without asking, depending on your permission settings.
+Claude asks before it sends the first file to each app, even in Auto mode or if the connector's tool is set to "Always allow." After that, Claude may send files without asking, depending on your permission settings. In chats, Claude still asks for some files.
 
 ---
 
 ## Save a file from an app
 
-To save a file, ask Claude for it. For example, "Get the Q3 report from my Finance folder." Saving follows the permission you set for that connector tool.
+To save a file, ask Claude for it. For example, "Get the Q3 report from my Finance folder." Claude usually asks before it saves the first file from each app, even in Auto mode or if the connector's tool is set to "Always allow." After that, saving follows the permission you set for that tool. Scheduled tasks and older versions of Claude Code follow that permission from the start.
 
 ### Files you save in a chat
 
@@ -68,13 +76,13 @@ By default, Claude Code deletes saved files after 30 days, so copy anything you 
 
 - **Claude Code on your computer:** You can send files up to 500 MB each and up to eight files at a time.
 
-- **Chats and Claude Code on the web:** You can send up to 10 files at a time, up to 500 MB in total. Files you attach can be up to 400 MB each.
+- **Chats:** You can send up to 10 files at a time, up to 500 MB in total. Files you attach can be up to 400 MB each. On the Free plan, files you attach can be up to 30 MB each.
 
 If several files are too large together, ask Claude to send them one at a time. Claude can send files but not folders. A photo you attach may be sent as a smaller copy.
 
 ### Files you save
 
-You can save files up to 500 MB each and up to 10 files at a time. Most files have five minutes to download.
+You can save files up to 500 MB each and up to 10 files at a time. On the Free plan, files you save can be up to 30 MB each. Most files have five minutes to download.
 
 Claude Code adds .bin or .txt to some file types, such as .html. To open the file, rename it.
 
@@ -138,17 +146,17 @@ Sending and saving files are both off by default. Owners and Primary Owners can 
 
 3. Ask users to start a new chat or Claude Code session.
 
-Each setting applies to the whole organization. Connector tools you've blocked stay blocked. In chats, members also need Chat and Cowork unified, in **Organization settings > Capabilities**.
+Each setting applies to the whole organization. These settings don't cover files that a connector moves with its own tools, such as Google Drive, Gmail, or Microsoft 365. Connector tools you've blocked stay blocked. In chats, members also need Chat and Cowork unified, in **Organization settings > Capabilities**.
 
 ## Compliance records
 
-On Enterprise plans with the Compliance API enabled, sent files are usually recorded in its activity feed. Saved files may not be recorded. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+On Enterprise plans with the Compliance API enabled, sent and saved files are usually recorded in its activity feed. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
 
 ### Organizations that can't use file transfers
 
 Some organizations can't use file transfers, including:
 
-- Organizations that use HIPAA settings, zero data retention, customer-managed encryption keys, Access Transparency, or an IP allowlist
+- Organizations that use HIPAA settings, zero data retention, customer-managed encryption keys, or Access Transparency
 
 - Organizations whose default workspace keeps data outside the US
 

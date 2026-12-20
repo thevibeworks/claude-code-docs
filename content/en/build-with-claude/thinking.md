@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -103,35 +103,35 @@ If Claude uses tools, thinking can also appear between tool calls. See [Thinking
 
 ## Configuring thinking
 
-On most models, thinking is on by default or needs only one parameter. The following table shows what each model does with each `thinking` value a request can send. A 400 error means the API rejects the request, and [Troubleshooting thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting) has each error and its fix.
+Thinking has two modes: adaptive thinking and [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking). Adaptive thinking lets Claude determine when and how deeply to think. Extended thinking, also called manual mode, uses a token budget that you set.
+
+On most models, thinking is on by default or needs only one parameter. The following table shows which kind of thinking each model uses for each `thinking` value that a request can send. A 400 error means the API rejects the request, and [Troubleshooting thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting) has each error and its fix.
 
 | Model | No `thinking` field | `"adaptive"` | `"enabled"` with `budget_tokens` | `"between_tools"` | `"disabled"` |
 | ----- | ----- | ----- | ----- | ----- | ----- |
-| Claude Opus 5.5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | 400 error |
-| Claude Sonnet 5.5 | Adaptive thinking | Adaptive thinking | 400 error | Up-front thinking off at `high` effort or below | 400 error |
-| Claude Haiku 5.5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | Thinking off at `high` effort or below |
-| Claude Fable 5.2 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | 400 error |
-| Claude Mythos 5.2 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | 400 error |
-| Claude Fable 5.1 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | 400 error |
-| Claude Mythos 5.1 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | 400 error |
-| Claude Fable 5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | 400 error |
-| Claude Mythos 5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | 400 error |
-| Claude Opus 5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | Thinking off at `high` effort or below |
-| Claude Sonnet 5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error | Thinking off |
-| Claude Opus 4.8 | Thinking off | Adaptive thinking | 400 error | 400 error | Thinking off |
-| Claude Opus 4.7 | Thinking off | Adaptive thinking | 400 error | 400 error | Thinking off |
-| Claude Mythos Preview | Adaptive thinking | Adaptive thinking | Extended thinking | 400 error | 400 error |
-| Claude Opus 4.6 | Thinking off | Adaptive thinking | Extended thinking (deprecated) | 400 error | Thinking off |
-| Claude Sonnet 4.6 | Thinking off | Adaptive thinking | Extended thinking (deprecated) | 400 error | Thinking off |
-| Claude Opus 4.5 | Thinking off | 400 error | Extended thinking | 400 error | Thinking off |
-| Claude Sonnet 4.5 | Thinking off | 400 error | Extended thinking | 400 error | Thinking off |
-| Claude Haiku 4.5 | Thinking off | 400 error | Extended thinking | 400 error | Thinking off |
+| Opus 5.5 | Adaptive | Adaptive | 400 error | 400 error | 400 error |
+| Sonnet 5.5 | Adaptive | Adaptive | 400 error | Up-front thinking off at `high` effort or below | 400 error |
+| Haiku 5.5 | Adaptive | Adaptive | 400 error | 400 error | Off at `high` effort or below |
+| Fable 5.2 | Adaptive | Adaptive | 400 error | 400 error | 400 error |
+| Mythos 5.2 | Adaptive | Adaptive | 400 error | 400 error | 400 error |
+| Fable 5.1 | Adaptive | Adaptive | 400 error | 400 error | 400 error |
+| Mythos 5.1 | Adaptive | Adaptive | 400 error | 400 error | 400 error |
+| Fable 5 | Adaptive | Adaptive | 400 error | 400 error | 400 error |
+| Mythos 5 | Adaptive | Adaptive | 400 error | 400 error | 400 error |
+| Opus 5 | Adaptive | Adaptive | 400 error | 400 error | Off at `high` effort or below |
+| Sonnet 5 | Adaptive | Adaptive | 400 error | 400 error | Off |
+| Opus 4.8 | Off | Adaptive | 400 error | 400 error | Off |
+| Opus 4.7 | Off | Adaptive | 400 error | 400 error | Off |
+| Mythos Preview | Adaptive | Adaptive | Extended | 400 error | 400 error |
+| Opus 4.6 | Off | Adaptive | Extended (deprecated) | 400 error | Off |
+| Sonnet 4.6 | Off | Adaptive | Extended (deprecated) | 400 error | Off |
+| Opus 4.5 | Off | 400 error | Extended | 400 error | Off |
+| Sonnet 4.5 | Off | 400 error | Extended | 400 error | Off |
+| Haiku 4.5 | Off | 400 error | Extended | 400 error | Off |
 
 In the table, “at `high` effort or below” means the request works at `low`, `medium`, and `high` effort and returns a 400 error at `xhigh` or `max`.
 
-On Claude 5 and later models and Claude Mythos Preview, thinking is already on and needs no configuration. `display` defaults to `"omitted"` on these models, so the thinking text is hidden until you opt in. Opt in with `thinking: {"type": "adaptive", "display": "summarized"}`, as the following examples do.
-
-On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thinking is off until you set `thinking: {type: "adaptive"}`, which lets Claude determine when and how deeply to think based on the request. The same request, with the [model string](https://platform.claude.com/docs/en/models/overview) swapped, turns it on there. The following examples set `display: "summarized"` so the thinking text is visible, and use a large `max_tokens`:
+On Claude 5 and later models and Claude Mythos Preview, thinking is already on, but its text is [hidden by default](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display). To see a summary, send `thinking: {type: "adaptive", display: "summarized"}`:
 
 <CodeGroup>
   ```bash cURL
@@ -149,7 +149,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
       "messages": [
         {
           "role": "user",
-          "content": "What is the greatest common divisor of 1071 and 462?"
+          "content": "Plan a no-downtime move of a 2 TB orders table."
         }
       ]
     }'
@@ -160,7 +160,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
     --model claude-opus-5-5 \
     --max-tokens 16000 \
     --thinking '{type: adaptive, display: summarized}' \
-    --message '{role: user, content: "What is the greatest common divisor of 1071 and 462?"}'
+    --message '{role: user, content: "Plan a no-downtime move of a 2 TB orders table."}'
   ```
 
   ```python Python
@@ -173,7 +173,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
       messages=[
           {
               "role": "user",
-              "content": "What is the greatest common divisor of 1071 and 462?",
+              "content": "Plan a no-downtime move of a 2 TB orders table.",
           }
       ],
   )
@@ -199,7 +199,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
     messages: [
       {
         role: "user",
-        content: "What is the greatest common divisor of 1071 and 462?"
+        content: "Plan a no-downtime move of a 2 TB orders table."
       }
     ]
   });
@@ -225,7 +225,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
       Messages = [
-          new UserMessageParam { Content = "What is the greatest common divisor of 1071 and 462?" }
+          new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }
       ]
   };
 
@@ -256,7 +256,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
   		},
   	},
   	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is the greatest common divisor of 1071 and 462?")),
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("Plan a no-downtime move of a 2 TB orders table.")),
   	},
   })
   if err != nil {
@@ -285,7 +285,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
           .thinking(ThinkingConfigAdaptive.builder()
               .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
               .build())
-          .addUserMessage("What is the greatest common divisor of 1071 and 462?")
+          .addUserMessage("Plan a no-downtime move of a 2 TB orders table.")
           .build();
 
       Message response = client.messages().create(params);
@@ -313,7 +313,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
       messages: [
           [
               'role' => 'user',
-              'content' => 'What is the greatest common divisor of 1071 and 462?'
+              'content' => 'Plan a no-downtime move of a 2 TB orders table.'
           ]
       ],
       model: Model::CLAUDE_OPUS_5_5,
@@ -348,7 +348,7 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
     messages: [
       {
         role: "user",
-        content: "What is the greatest common divisor of 1071 and 462?"
+        content: "Plan a no-downtime move of a 2 TB orders table."
       }
     ]
   )
@@ -362,27 +362,52 @@ On Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6, thi
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
+  let response = client.messages().create(params).await?;
+
+  for block in &response.content {
+      match block {
+          ContentBlock::Thinking(block) => println!("\nThinking: {}", block.thinking),
+          ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
-The response carries the summarized thinking, then the answer:
+Claude might skip thinking on a simple request. When it does think, the response carries the summary, then the answer:
 
 ```text Output wrap
-Thinking: Use Euclidean algorithm.
-1071 = 2*462 + 147
-462 = 3*147 + 21
-147 = 7*21 + 0
-GCD = 21
+Thinking: I need to plan a zero-downtime move of the 2TB orders table, but the database and target aren't specified. I'll state my assumptions and lay out a plan with branches for the likely cases.
 
-Response: ## Finding GCD of 1071 and 462
+Response: # No-downtime move of a 2 TB orders table
 
-I'll use the **Euclidean algorithm**, repeatedly dividing and taking remainders...
+I'm assuming Postgres or MySQL, moving the table to a new cluster, with live OLTP writes...
 ```
 
 Thinking tokens count toward `max_tokens`, so set it high enough to leave room for both the thinking and the response text. See [Cost control](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#cost-control) on the steering page and [Thinking and the context window](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-the-context-window).
 
+On the following models, thinking is off until you turn it on:
+
+* **Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6:** Send the same request with your [model string](https://platform.claude.com/docs/en/models/overview). Its `type: "adaptive"` turns thinking on.
+* **Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, and Claude Opus 4.1:** Send `type: "enabled"` and a `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`) value instead. These models support only extended thinking. To get adaptive thinking, [migrate to a more recent model](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
+
 ### Turning thinking off
 
-On Claude Sonnet 5, where thinking is on by default, you can turn it off:
+You can’t turn thinking off on many models, and some allow it only at certain [effort](https://platform.claude.com/docs/en/build-with-claude/effort) levels. Find yours in the [per-model table](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), then use the setting that applies:
+
+* **If thinking is off by default:** Omit the `thinking` (csharp, go: `Thinking`) field.
+* **If the model accepts `"disabled"`:** Send `thinking: {type: "disabled"}`.
+* **If it accepts `"between_tools"` (Claude Sonnet 5.5):** Send `thinking: {type: "between_tools"}`, the model’s lowest thinking setting. It turns off only up-front thinking, works at `high` effort or below, and takes no other field.
+* **If it rejects both:** Thinking is always on. To get less of it, lower the effort level.
+
+The following example turns thinking off on Claude Sonnet 5:
 
 <CodeGroup>
   ```bash cURL
@@ -513,33 +538,42 @@ On Claude Sonnet 5, where thinking is on by default, you can turn it off:
     ]
   )
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Summarize this article in one sentence.");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 4096)
+      .thinking(ThinkingConfigParam::disabled());
+  let response = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
-Claude Opus 5 also has thinking on by default and accepts `thinking: {type: "disabled"}` at [effort](https://platform.claude.com/docs/en/build-with-claude/effort) `high` or below. At `xhigh` or `max` effort, thinking cannot be turned off: requests that combine `thinking: {type: "disabled"}` with those effort levels return a 400 error. This restriction is enforced on each request. With thinking disabled, Claude Opus 5 can occasionally emit tool calls as plain text or include internal XML tags in its visible output. See [Running with thinking disabled](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#running-with-thinking-disabled) for prompting mitigations.
+Turning thinking off changes what some models return:
 
-Claude Sonnet 5.5 also has thinking on by default, and it rejects `thinking: {type: "disabled"}` with a 400 error. To turn off up-front thinking, send `thinking: {type: "between_tools"}` instead. It’s the lowest thinking setting on Claude Sonnet 5.5, and it’s accepted at [effort](https://platform.claude.com/docs/en/build-with-claude/effort) `high` or below. The model still returns its [progress updates between tool calls](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates). Without tools, the response contains only text, as with `disabled` on Claude Sonnet 5. See [Running without up-front thinking](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking) for prompting guidance.
+* **Claude Opus 5 with `"disabled"`:** The model can occasionally write tool calls as plain text or include internal XML tags in its output. To reduce both, see [Running with thinking disabled](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#running-with-thinking-disabled).
+* **Claude Sonnet 5.5 with `"between_tools"`:** The model still returns summaries of its [progress updates between tool calls](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates). For prompting guidance, see [Running without up-front thinking](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking).
+* **Claude Haiku 5.5 with `"disabled"`:** The model can skip a tool call that it needs when you also [request JSON output](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#json-output-with-your-own-tools). Try a [lower effort level](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking) before you turn thinking off.
 
-Claude Haiku 5.5 also has thinking on by default and accepts `thinking: {type: "disabled"}` at [effort](https://platform.claude.com/docs/en/build-with-claude/effort) `high` or below. At `xhigh` or `max` effort, that combination returns a 400 error. To get less thinking, lower the effort level first. With thinking off, the model can skip a tool call it needs when you also request JSON output. A [per-message `output_config.effort`](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) that differs from the level in effect also returns a 400 error while thinking is off. See [Use effort to control thinking](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking) and [Use adaptive thinking with JSON output and your own tools](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#json-output-with-your-own-tools).
+In all three cases, a [per-message effort change](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#errors) can return a 400 error.
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, and Claude Mythos Preview reject `thinking: {type: "disabled"}`. Thinking can’t be turned off on these models.
-
-To check whether a model accepts `"disabled"` or `"between_tools"` before you send a request, read its `capabilities.thinking.types.disabled.supported` or `capabilities.thinking.types.between_tools.supported` value from the Models API. [Using the Models API](https://platform.claude.com/docs/en/models/overview#using-the-models-api) describes both fields.
-
-If your model supports only extended thinking (see the [per-model configuration table](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#supported-models)), configure it with `type: "enabled"` and a `budget_tokens` value instead. The [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) page covers that configuration. And if any thinking configuration comes back with a 400 error, [Troubleshooting thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting) matches each error message to its fix.
+To check in code which setting a model accepts, read `capabilities.thinking.types.disabled.supported` and `capabilities.thinking.types.between_tools.supported` from the [Models API](https://platform.claude.com/docs/en/models/overview#using-the-models-api).
 
 ## Reading thinking output
 
 ### Controlling thinking display
 
-The `display` field on the thinking configuration controls how thinking content is returned in API responses. `display` works in both modes: set it alongside `type: "adaptive"` or `type: "enabled"`. It accepts these values:
+The `display` (ruby: `display_`; csharp, go: `Display`) field controls the text that you receive in thinking blocks. Set it alongside `type: "adaptive"` or `type: "enabled"`, the only types that accept it.
 
-* `"summarized"`: thinking blocks contain [summarized thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking) text, a readable summary of Claude’s reasoning. This is the default on Claude Opus 4.6, Claude Sonnet 4.6, and earlier models.
-* `"omitted"`: thinking blocks are returned with an empty `thinking` field. The `signature` field still carries the encrypted full thinking for multi-turn continuity (see [Thinking encryption](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-encryption)). This is the default on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Opus 4.8, Claude Opus 4.7, [Claude Mythos Preview](https://anthropic.com/glasswing), and Claude Haiku 5.5.
-* `"updates"` (beta): reasoning blocks are returned with an empty `thinking` field, as with `"omitted"`, and the short [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) some models write between tool calls come back as readable text. Requires the beta header `thinking-display-updates-2026-08-18`.
+| Value | Text you receive | Use it to |
+| ----- | ----- | ----- |
+| `"summarized"` | A [summary of Claude’s reasoning](https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking) | Read or show the reasoning |
+| `"omitted"` | None | Show only the answer |
+| `"updates"` (beta) | Only the [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) that some models write | Show status between tool calls |
 
-Set `display: "omitted"` when your application doesn’t surface thinking content to users. The primary benefit is faster time-to-first-text-token when streaming: the server skips streaming thinking tokens entirely and delivers only the signature, so the final text response starts streaming sooner.
+The default is `"omitted"` on Claude 4.7 and later models and [Claude Mythos Preview](https://anthropic.com/glasswing). On Claude 4.6 and earlier models, it’s `"summarized"`. A value in beta needs the beta header given in its linked section.
 
-With `display: "omitted"`, the response contains `thinking` blocks with an empty `thinking` field:
+With `"omitted"`, the API sends no thinking text, so a streamed answer starts sooner. Each block’s `thinking` (csharp, go: `Thinking`) field is empty, and its `signature` (csharp, go: `Signature`) still carries the [encrypted full thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-encryption):
 
 ```json Output
 {
@@ -557,34 +591,28 @@ With `display: "omitted"`, the response contains `thinking` blocks with an empty
 }
 ```
 
-Keep the following in mind when working with omitted thinking:
+The following rules apply whichever value you set:
 
-* You’re still charged for the full thinking tokens. Omitting reduces latency, not cost.
-* If you pass thinking blocks back in multi-turn conversations, pass them unchanged. The server decrypts the `signature` to reconstruct the original thinking for prompt construction (see [Preserving thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks)). Any text you place in the `thinking` field of a round-tripped omitted block is ignored.
-* `display` is invalid with `thinking.type: "disabled"` (there is nothing to display) and with `thinking.type: "between_tools"` (Claude Sonnet 5.5 only), which accepts no other field. With `between_tools`, progress updates still come back with summary text, as they do under `display: "updates"` (see [Progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates)).
-* When you use `thinking.type: "adaptive"` and the model skips thinking for a simple request, no thinking block is produced regardless of `display`.
-* When streaming with `display: "omitted"`, no thinking text is streamed. Each thinking block streams a `thinking_delta` with an empty `thinking` string, then its `signature_delta`. With `display: "updates"`, only [progress-update blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) stream `thinking_delta` events that carry text. See [Streaming thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking) for the event sequence.
-
-<Note>
-  The `signature` field is identical whichever `display` value you set. Switching `display` values between turns in a conversation is supported.
-</Note>
+* **Billing:** You’re charged for the full thinking tokens, so the billed output token count doesn’t match the text that you see. Omitting the text reduces latency, not cost.
+* **Later turns:** [Pass thinking blocks back](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks) unchanged, even empty ones. The API rebuilds the original thinking from the signature.
+* **Changing the value:** You can switch values between turns. The signature is the same for all of them.
 
 ### Summarized thinking
 
-When `display` is `"summarized"`, the thinking text you receive is a summary of Claude’s full thinking process rather than the raw chain of thought. Summarized thinking provides the full intelligence benefits of thinking while preventing misuse. No `display` setting returns the raw chain of thought.
+To see a summary of Claude’s reasoning, set `display: "summarized"` and read the `thinking` blocks. No display setting returns the raw chain of thought. Summarized thinking provides the full intelligence benefits of thinking while preventing misuse.
 
 Keep the following in mind when working with summarized thinking:
 
-* You’re charged for the full thinking tokens generated by the original request, not the summary tokens. The billed output token count does not match the count of tokens you see in the response.
-* On Claude Opus 4.6, Claude Sonnet 4.6, and earlier models, the first few lines of thinking output are more verbose, providing detailed reasoning that’s particularly helpful for prompt engineering purposes. [Claude Mythos Preview](https://anthropic.com/glasswing) summarizes from the first token, so its thinking blocks do not show this verbose preamble.
-* Summarization preserves the key ideas of Claude’s thinking process with minimal added latency, so summaries can stream as they arrive.
-* Summarization is processed by a different model from the one you target in your requests. The thinking model does not receive the summarized output.
+* **Cost:** The summary’s tokens aren’t billed. The full thinking tokens are.
+* **Source:** A different model writes the summary, which preserves the key ideas. The thinking model doesn’t receive it.
+* **Timing:** Summarization adds minimal latency, so summaries can stream as they arrive.
+* **Detail:** On Claude 4.6 and earlier models, the first few lines are more detailed, which helps with prompt engineering. Claude Mythos Preview summarizes from the first token, so it has no detailed opening.
+
+Don’t ask Claude to put its internal reasoning in the response text. If you do, any [model with safety classifiers](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#feature-availability) might [refuse the request](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response) with `stop_details.category: "reasoning_extraction"`. For what to ask for instead, see [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 
 <Note>
   In rare cases where you need access to full thinking output, [contact Anthropic sales](mailto:sales@anthropic.com).
 </Note>
-
-To see a summary of the model’s reasoning, read the `thinking` blocks with `display` set to `"summarized"`, rather than prompting for reasoning in the response text. Some models might refuse a request that asks for their internal reasoning as part of the response text. The refusal has `stop_details.category: "reasoning_extraction"`. For the list of these models and what to ask for instead, see [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks). For the field reference, see [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response).
 
 ### Streaming thinking
 
@@ -598,9 +626,9 @@ Thinking works with [streaming](https://platform.claude.com/docs/en/build-with-c
     * Thinking block opens: content\_block\_start
       * Then, by the display setting
         * display: "summarized"
-          * thinking\_delta events stream the thinking summary
+          * thinking\_delta events carry the thinking summary
         * display: "omitted"
-          * an empty thinking\_delta, no thinking text
+          * thinking\_delta events carry no text
     * a single signature\_delta arrives, then content\_block\_stop closes it
     * Text block opens: content\_block\_start
     * text\_delta events stream the response
@@ -626,7 +654,7 @@ The following examples stream a response with adaptive thinking, printing thinki
       "messages": [
         {
           "role": "user",
-          "content": "What is the greatest common divisor of 1071 and 462?"
+          "content": "Plan a no-downtime move of a 2 TB orders table."
         }
       ]
     }'
@@ -637,7 +665,7 @@ The following examples stream a response with adaptive thinking, printing thinki
     --model claude-opus-5-5 \
     --max-tokens 16000 \
     --thinking '{type: adaptive, display: summarized}' \
-    --message '{role: user, content: "What is the greatest common divisor of 1071 and 462?"}' \
+    --message '{role: user, content: "Plan a no-downtime move of a 2 TB orders table."}' \
     --stream \
     --format jsonl
   ```
@@ -652,7 +680,7 @@ The following examples stream a response with adaptive thinking, printing thinki
       messages=[
           {
               "role": "user",
-              "content": "What is the greatest common divisor of 1071 and 462?",
+              "content": "Plan a no-downtime move of a 2 TB orders table.",
           }
       ],
   ) as stream:
@@ -676,7 +704,7 @@ The following examples stream a response with adaptive thinking, printing thinki
     model: "claude-opus-5-5",
     max_tokens: 16000,
     thinking: { type: "adaptive", display: "summarized" },
-    messages: [{ role: "user", content: "What is the greatest common divisor of 1071 and 462?" }]
+    messages: [{ role: "user", content: "Plan a no-downtime move of a 2 TB orders table." }]
   });
 
   for await (const event of stream) {
@@ -706,7 +734,7 @@ The following examples stream a response with adaptive thinking, printing thinki
       Model = Model.ClaudeOpus5_5,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
-      Messages = [new UserMessageParam { Content = "What is the greatest common divisor of 1071 and 462?" }]
+      Messages = [new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }]
   };
 
   await foreach (var rawEvent in client.Messages.CreateStreaming(parameters))
@@ -741,7 +769,7 @@ The following examples stream a response with adaptive thinking, printing thinki
   		},
   	},
   	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is the greatest common divisor of 1071 and 462?")),
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("Plan a no-downtime move of a 2 TB orders table.")),
   	},
   })
 
@@ -776,7 +804,7 @@ The following examples stream a response with adaptive thinking, printing thinki
           .thinking(ThinkingConfigAdaptive.builder()
               .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
               .build())
-          .addUserMessage("What is the greatest common divisor of 1071 and 462?")
+          .addUserMessage("Plan a no-downtime move of a 2 TB orders table.")
           .build();
 
       try (var streamResponse = client.messages().createStreaming(params)) {
@@ -817,7 +845,7 @@ The following examples stream a response with adaptive thinking, printing thinki
   $stream = $client->messages->createStream(
       maxTokens: 16000,
       messages: [
-          ['role' => 'user', 'content' => 'What is the greatest common divisor of 1071 and 462?']
+          ['role' => 'user', 'content' => 'Plan a no-downtime move of a 2 TB orders table.']
       ],
       model: Model::CLAUDE_OPUS_5_5,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
@@ -853,7 +881,7 @@ The following examples stream a response with adaptive thinking, printing thinki
     # The request still sends display.
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
-      { role: "user", content: "What is the greatest common divisor of 1071 and 462?" }
+      { role: "user", content: "Plan a no-downtime move of a 2 TB orders table." }
     ]
   )
 
@@ -866,9 +894,33 @@ The following examples stream a response with adaptive thinking, printing thinki
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          MessageStreamEvent::ContentBlockStart(event) => {
+              println!("\nStarting {} block...", event.content_block.kind());
+          }
+          MessageStreamEvent::ContentBlockDelta(event) => match event.delta {
+              ContentBlockDelta::Thinking(delta) => print!("{}", delta.thinking),
+              ContentBlockDelta::Text(delta) => print!("{}", delta.text),
+              _ => {}
+          },
+          _ => {}
+      }
+      stdout().flush()?;
+  }
+  ```
 </CodeGroup>
 
-To reassemble complete thinking blocks with their signatures after streaming, use your SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`), instead of concatenating deltas yourself.
+To reassemble complete thinking blocks with their signatures after streaming, use your SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`; rust: `.accumulate()`), instead of concatenating deltas yourself.
 
 <Accordion title="Full streaming event trace">
   ```sse Output
@@ -879,12 +931,9 @@ To reassemble complete thinking blocks with their signatures after streaming, us
   data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
 
   event: content_block_delta
-  data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
+  data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to plan a zero-downtime move of the 2TB orders table, but the database and target aren't specified. I'll state my assumptions and lay out a plan with branches for the likely cases."}}
 
-  event: content_block_delta
-  data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n462 = 3 × 147 + 21\n147 = 7 × 21 + 0\n\nSo GCD(1071, 462) = 21"}}
-
-  // Additional thinking deltas...
+  // Any additional thinking deltas...
 
   event: content_block_delta
   data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b..."}}
@@ -896,7 +945,7 @@ To reassemble complete thinking blocks with their signatures after streaming, us
   data: {"type": "content_block_start", "index": 1, "content_block": {"type": "text", "text": ""}}
 
   event: content_block_delta
-  data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "The greatest common divisor of 1071 and 462 is **21**."}}
+  data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "# No-downtime move of a 2 TB orders table"}}
 
   // Additional text deltas...
 
@@ -911,9 +960,11 @@ To reassemble complete thinking blocks with their signatures after streaming, us
   ```
 </Accordion>
 
-When `display: "omitted"` is set, the thinking block opens, a `thinking_delta` with an empty `thinking` string arrives, a single `signature_delta` follows, and the block closes. Text streaming starts immediately after:
+With `display: "summarized"`, as in the preceding examples, the `thinking_delta` events carry the summary.
 
-```sse Output
+With `display: "omitted"`, the block has one or more empty `thinking_delta` events, then its `signature_delta`. Text starts streaming as soon as the block closes:
+
+```sse Output wrap
 event: content_block_start
 data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
 
@@ -932,7 +983,7 @@ data: {"type":"content_block_start","index":1,"content_block":{"type":"text","te
 
 With `display: "updates"` (in beta), reasoning blocks stream as they do under `"omitted"`. Each [progress-update block](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) streams its text as `thinking_delta` events before the `tool_use` block it introduces. A pause of several seconds before the progress-update block opens is normal:
 
-```sse Output
+```sse Output wrap
 event: content_block_start
 data: {"type":"content_block_start","index":1,"content_block":{"type":"thinking","thinking":"","signature":""}}
 
@@ -951,33 +1002,27 @@ data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use"
 
 Under `"updates"`, treat a block as a progress update as soon as one of its `thinking_delta` events carries non-empty text.
 
-<Note>
-  When using streaming with thinking enabled, you might notice that text sometimes arrives in larger chunks alternating with smaller, token-by-token delivery. This is expected behavior, especially for thinking content.
-
-  The streaming system processes content in batches, which can delay and group streaming events into this “chunky” delivery pattern.
-</Note>
-
-For general streaming mechanics, see [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming).
+The API streams content in batches, so text can arrive after a delay and in uneven chunks, especially in thinking blocks. For general streaming mechanics, see [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming).
 
 ## Thinking and effort
 
 The `thinking` parameter controls whether Claude thinks in [thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking) before answering; the `effort` parameter controls how much work Claude puts into the whole response, which in adaptive mode includes how often and how deeply it thinks. Don’t pass `adaptive` as an `effort` value: `adaptive` is a thinking mode, not an effort level.
 
-To learn what each effort level does to thinking behavior, see the [per-level thinking behavior table](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#effort-levels) on the [Steering thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost) page. The [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) page documents the parameter itself, including which levels each model supports. On Claude Opus 4.5, the only extended-thinking-only model that supports effort, effort composes with `budget_tokens`. See [Budget rules and tuning](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#budget-rules-and-tuning).
+Pick the control that matches your goal:
 
-With the two controls separated this way, pick the one that matches your goal:
+* **Lower cost or latency:** Lower the effort level first. It scales the whole response down, thinking included.
+* **Get more frequent or deeper thinking:** Raise the effort level, or see [Steering how often Claude thinks](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#tuning-thinking-behavior).
+* **Skip thinking:** [Turn thinking off](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off). If your model doesn’t allow that, lower the effort level.
+* **Cap each request’s output:** Set `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), which is a strict limit. Effort is soft guidance.
 
-* **Lower cost or latency on a thinking-enabled workload:** lower `effort` first. It scales the whole response down, thinking included.
-* **Claude is thinking too rarely or too shallowly:** raise `effort`, or see [Steering how often Claude thinks](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#tuning-thinking-behavior) on the steering page.
-* **You need thinking fully off:** use `thinking: {type: "disabled"}` on models that allow it (see the [per-model configuration table](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#supported-models)). Claude Sonnet 5.5 rejects `"disabled"`. Its lowest setting is `thinking: {type: "between_tools"}`, which turns off up-front thinking.
-* **You need a hard ceiling on spend:** use `max_tokens`. Effort is soft guidance. `max_tokens` is a strict limit.
+To choose a level, compare [how each level affects thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#effort-levels). The [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) page lists the levels that each model supports. Among models that have only extended thinking, Claude Opus 4.5 alone supports effort, which [works together with the thinking budget](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#budget-rules-and-tuning).
 
 ## Thinking with tool use
 
 Thinking works alongside [tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), letting Claude reason through tool selection and process tool results. Two constraints apply:
 
-1. **Tool choice limitation (manual mode):** tool use with manual extended thinking (`thinking: {type: "enabled"}`) only supports `tool_choice: {"type": "auto"}` (the default) or `tool_choice: {"type": "none"}`. Using `tool_choice: {"type": "any"}` or `tool_choice: {"type": "tool", "name": "..."}` results in an error because these options force tool use, which is incompatible with manual extended thinking. Adaptive thinking, including on models where thinking is on by default, supports forced tool use, except on Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1 (see [Response prefill and forced tool use](https://platform.claude.com/docs/en/build-with-claude/thinking#response-prefill-and-forced-tool-use)). Where forced tool use is accepted, the response starts with the tool call and has no `thinking` block.
-2. **Preserving thinking blocks:** when you return tool results, you must pass the thinking blocks from the assistant message back to the API, complete and unmodified. See [Preserving thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks).
+1. **Tool choice:** Use `tool_choice: {"type": "auto"}` (the default) or `tool_choice: {"type": "none"}`. Forcing tool use either returns an error or skips thinking, depending on the model and the thinking mode. See [Response prefill and forced tool use](https://platform.claude.com/docs/en/build-with-claude/thinking#response-prefill-and-forced-tool-use).
+2. **Preserving thinking blocks:** When you return tool results, you must pass the thinking blocks from the assistant message back to the API, complete and unmodified. See [Preserving thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks).
 
 **A tool-use loop is one assistant turn.** From the model’s perspective, an assistant turn ends only when Claude completes its full response, which might include multiple tool calls and results. This whole sequence is a single assistant turn:
 
@@ -988,11 +1033,7 @@ User: [tool_result: "20°C, sunny"]
 Assistant: [text: "The weather in Paris is 20°C and sunny"]
 ```
 
-The entire turn runs in a single thinking mode: you can’t toggle thinking in the middle of a turn, including during the tool-use loop. In extended (manual) mode, the API additionally enforces that the final assistant turn of a thinking-enabled request starts with a thinking block. Adaptive mode relaxes this: no assistant turn needs to start with one.
-
-**Mid-turn conflicts degrade gracefully.** If you toggle thinking mid-turn (for example, between sending a tool call and returning its result), the API doesn’t error. Instead, it silently disables thinking for that request. To preserve model quality, the API might strip thinking blocks that would create an invalid turn structure, or disable thinking when the conversation history is incompatible with thinking being enabled. To confirm whether thinking was active, check for the presence of `thinking` blocks in the response.
-
-**Toggle between turns, not within them.** Plan your thinking strategy at the start of each turn. Complete the assistant turn, then change the thinking configuration for the next one:
+**Toggle thinking between turns, not within them.** Thinking stays on or off, and in one mode, for the entire turn. Complete the assistant turn, then change the thinking configuration for the next one:
 
 ```text wrap
 User: "What's the weather?"
@@ -1003,7 +1044,11 @@ User: "What about tomorrow?"
 Assistant: [thinking] + [text: "..."] (thinking enabled - new turn)
 ```
 
-Toggling thinking modes also invalidates prompt caching. See [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching).
+Toggling thinking or changing its mode invalidates prompt caching. See [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching).
+
+**Mid-turn conflicts degrade gracefully.** If you toggle thinking mid-turn, such as between a tool call and its result, the API turns thinking off for that request and returns no error. To confirm that thinking was on, check the response for `thinking` blocks.
+
+The API might also strip thinking blocks or turn thinking off if the conversation history doesn’t fit the thinking mode. With extended thinking, the final assistant turn must start with a thinking block. With adaptive thinking, no turn needs to.
 
 ### Preserving thinking blocks
 
@@ -1030,30 +1075,14 @@ For a worked example with code in every SDK, see [Walk through a two-turn tool-u
 
 ### Interleaved thinking
 
-Interleaved thinking lets Claude think between tool calls, reasoning about each tool result before acting on it. With interleaved thinking, Claude can:
+Interleaved thinking lets Claude think between tool calls, so it can reason about each result before it determines what to do next. Claude can chain tool calls without it: interleaving changes where thinking blocks appear, not whether calls can chain.
 
-* Reason about the results of a tool call before determining what to do next
-* Chain multiple tool calls with reasoning steps in between
-* Make more nuanced decisions based on intermediate results
+With [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), interleaving is automatic. On the following models, reasoning between tool calls always appears in thinking blocks:
 
-<Note>
-  Consecutive tool calls do not require interleaved thinking. Claude can chain tool calls with or without interleaved thinking. Interleaving changes where thinking blocks appear between tool calls, not whether tool calls can chain.
-</Note>
-
-With adaptive thinking, interleaved thinking is automatic on [every model that supports adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking). On the following models, reasoning between tool calls always appears in thinking blocks:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Mythos 5.1
-* Claude Fable 5
-* Claude Mythos 5
-* Claude Mythos Preview
-* Claude Opus 5.5
-* Claude Opus 5
+* Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
+* Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and Claude Mythos Preview
+* Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, and Claude Opus 4.7
 * Claude Sonnet 5.5
-* Claude Opus 4.8
-* Claude Opus 4.7
 
 On models using manual extended thinking, interleaving requires a beta header and changes how the thinking budget is counted. [Interleaved thinking in manual mode](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#interleaved-thinking) covers the per-model rules and platform-specific header behavior.
 
@@ -1063,9 +1092,14 @@ For a worked comparison showing what interleaved thinking changes in a two-tool 
 
 ### Progress updates between tool calls
 
-On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Fable 5, the model can write a progress update between tool calls. A progress update is a note on what the model just found and what it’s about to do next, written for the person watching the agent rather than as reasoning. Each one comes back as its own `thinking` block with its own `signature`, separate from any reasoning block at the same point. It sits immediately before the `tool_use` or `server_tool_use` block it introduces. At most one progress update precedes each tool call, and the model can skip any of them. Progress updates aren’t [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking): they appear whether or not reasoning blocks appear between tool calls, and a response can contain both.
+A progress update is a note for the person watching an agent, separate from the model’s reasoning. It says what the model just found and what it’s about to do next. The following models can write one between tool calls:
 
-What a progress-update block contains depends on [`display`](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display):
+* Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
+* Claude Mythos 5.2 and Claude Mythos 5.1
+* Claude Opus 5.5
+* Claude Sonnet 5.5
+
+An update comes back as its own signed `thinking` block, immediately before the `tool_use` or `server_tool_use` block that it introduces. A short one can come back as a `text` block instead. What a progress-update block contains depends on the [display setting](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display):
 
 | `display` | Reasoning blocks | Progress-update blocks |
 | ----- | ----- | ----- |
@@ -1073,13 +1107,11 @@ What a progress-update block contains depends on [`display`](https://platform.cl
 | `"updates"` (beta) | Empty `thinking` field | Summary text |
 | `"summarized"` | Summary text | Summary text, not distinguishable from a reasoning block |
 
-On Claude Sonnet 5.5, the lowest thinking setting is `thinking: {type: "between_tools"}`. It turns off up-front thinking, and each progress update comes back with its summary text, as it would under `display: "updates"`. `between_tools` is accepted only at [effort](https://platform.claude.com/docs/en/build-with-claude/effort) `high` or below. At `xhigh` or `max`, a request with it returns a 400 error. `between_tools` takes no other field: `display`, `budget_tokens`, or `block_binding` sent with it returns a 400 error. The setting works on every platform that offers Claude Sonnet 5.5. Pass the blocks back unchanged: a progress-update block you send back gives the model the full note it wrote, not the summary.
-
-Use `display: "updates"` for an agent interface that keeps reasoning hidden and shows the user a status line at each step. Under it, any `thinking` block with non-empty text is a progress update, so render those and nothing else. It’s in beta and requires the beta header `thinking-display-updates-2026-08-18`. To send the header on a cloud platform, see [Beta features on other platforms](https://platform.claude.com/docs/en/api/beta-headers#beta-features-on-other-platforms). Without the header, the API rejects the value with the same 400 `invalid_request_error` as an unknown `display` value.
+To show progress updates and keep the reasoning hidden, set `display: "updates"` and send the beta header `thinking-display-updates-2026-08-18`:
 
 ```json
 {
-  "model": "claude-fable-5-1",
+  "model": "claude-opus-5-5",
   "max_tokens": 16000,
   "thinking": { "type": "adaptive", "display": "updates" },
   "tools": [
@@ -1105,7 +1137,7 @@ Use `display: "updates"` for an agent interface that keeps reasoning hidden and 
 }
 ```
 
-Under `"updates"`, the start of the response that follows a `tool_result` looks like this. The first block is reasoning and stays empty, as it would under `"omitted"`. The second carries text, so it’s a progress update. Under `"summarized"` both blocks carry text, and under `"omitted"` both are empty.
+Any `thinking` block with text is then a progress update, so render those blocks along with the `text` blocks. In the following response to a `tool_result`, the first block is reasoning and the second is a progress update:
 
 ```json Output
 {
@@ -1130,14 +1162,25 @@ Under `"updates"`, the start of the response that follows a `tool_result` looks 
 }
 ```
 
-Keep the following in mind when working with progress updates:
+Handle progress updates as follows:
 
-* Pass progress-update blocks back unchanged with the rest of the assistant turn, like any other `thinking` block.
-* The text you receive is a summary of the progress update, normally a sentence or two. Don’t rely on its length. The progress update counts toward `usage.output_tokens` at its full length, not the summary’s.
-* A progress-update block can come back with an empty `thinking` field under any `display` value. Render nothing for an empty block. Under `"updates"` it looks the same as an empty reasoning block and needs no separate handling.
-* When a response stops on `max_tokens`, `model_context_window_exceeded`, or `stop_sequence` soon after a tool call or tool result, its last block can be a progress-update block standing in for the work the model hadn’t completed. Under `"updates"` and `"summarized"` its text is exactly `This part of the response was interrupted before it finished.` and you can show it like any other update. Under `"omitted"` it’s empty. To continue, pass the assistant turn back unchanged and append a new `user` message (with a `tool_result` for each `tool_use` block in that turn).
-* When streaming, expect a pause of several seconds before a progress-update block opens. See the `"updates"` trace in [Streaming thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking).
-* These models write fewer progress updates at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort) and in long tool chains. If your interface depends on them, see [Ask for user-facing progress updates](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#ask-for-user-facing-progress-updates). For Claude Opus 5.5 and Claude Sonnet 5.5, see User-facing progress updates in [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates) or [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#user-facing-progress-updates). For Claude Fable 5.2, see [Keep users informed during long turns](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#keep-users-informed-during-long-turns).
+* **Don’t expect one at every step:** A tool call has at most one update, with or without [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking). A model might write fewer at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort) and in long tool chains. To prompt for more, find your model’s guide in [Model-specific guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-specific-guidance).
+* **Don’t display empty blocks:** A progress-update block can be empty with any display setting.
+* **Allow for any length:** The summary of a note is normally a sentence or two, but that isn’t guaranteed.
+* **Expect a pause when you stream:** Several seconds can pass before a progress-update block opens. For the events, see [Streaming thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking).
+* **Pass every block back unchanged:** Include the empty ones. The model gets the full note that it wrote, not the summary. The full note is also what counts toward your output tokens.
+
+Without its beta header, `"updates"` returns the same 400 `invalid_request_error` as an unknown value. To send the header on a cloud platform, see [Beta features on other platforms](https://platform.claude.com/docs/en/api/beta-headers#beta-features-on-other-platforms).
+
+With [`"between_tools"` on Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off), omit `display` (ruby: `display_`; csharp, go: `Display`). Updates come back with their summary text, as they do under `"updates"`.
+
+#### Continuing an interrupted response
+
+A response might stop on `max_tokens`, `model_context_window_exceeded`, or `stop_sequence` soon after a tool call or tool result. Its last block can then be a progress update that stands in for the unfinished work, and you can show it like any other.
+
+Under `"updates"` and `"summarized"`, its text is exactly `This part of the response was interrupted before it finished.` Under `"omitted"`, it’s empty.
+
+To continue, pass the assistant turn back unchanged and append a new `user` message. Include a `tool_result` for each `tool_use` block in that turn.
 
 ### Thinking block preservation by model
 
@@ -1153,25 +1196,19 @@ Preservation brings two benefits:
 
 The tradeoff is context usage: long conversations consume more context space on keep-all models, because retained thinking blocks count as input like any other conversation history (see [Thinking and the context window](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-the-context-window)). The behavior is automatic in both regimes. Keep passing complete, unmodified thinking blocks back, as described in [Preserving thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks). To override the default in either direction, use [thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing).
 
-**Switching models mid-conversation.** Keep passing thinking blocks back unchanged when you switch models, for example after a [classifier refusal fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback). A thinking block is readable only by the model that produced it and certain other models. The API ignores or drops the blocks that the target model can’t read (see [Switch models and back](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models)). The following list says, for each model in it, what the model reads and which models read its blocks:
+## Switching models mid-conversation
 
-* **Claude Fable 5.2 and Claude Mythos 5.2:** On the Claude API and Claude Models on Google Cloud (Google managed), they read each other’s thinking blocks. There, they also read blocks from other models, including Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. No other model reads Claude Fable 5.2 or Claude Mythos 5.2 blocks. So a switch from either to a model outside this pair drops the earlier turns’ reasoning.
-* **Claude Fable 5.1 and Claude Mythos 5.1:** They read each other’s thinking blocks and those of [earlier models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning), except Claude Mythos Preview’s. On the Claude API and Claude Models on Google Cloud (Google managed), Claude Fable 5.2 and Claude Mythos 5.2 also read their blocks. No other model does. A switch to Claude Fable 5.1 or Claude Mythos 5.1 from a model whose blocks they read keeps the conversation’s reasoning. A switch from either to a model that can’t read their blocks drops it.
-* **Claude Opus 5.5:** It reads thinking blocks from Claude Opus 5 and from [earlier Claude Opus, Claude Sonnet, and Claude Haiku models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#earlier-models). On the Claude API and Claude Models on Google Cloud (Google managed), it also reads them from Claude Sonnet 5.5 and Claude Haiku 5.5. It doesn’t read them from the Claude Fable and Claude Mythos models. On the Claude API, Claude Fable 5.1 and Claude Mythos 5.1 read Claude Opus 5.5’s blocks. On the Claude API and Claude Models on Google Cloud (Google managed), Claude Fable 5.2 and Claude Mythos 5.2 also read them. A switch from Claude Opus 5.5 up to Claude Fable 5.1 on the Claude API keeps the earlier turns’ reasoning. A switch from Claude Fable 5.1 to Claude Opus 5.5 drops it.
-* **Claude Sonnet 5.5:** It reads thinking blocks from Claude Sonnet 5, Claude Opus 4.8, Claude Haiku 4.5, and [earlier Claude Opus, Claude Sonnet, and Claude Haiku models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#earlier-models). On the Claude API and Claude Models on Google Cloud (Google managed), it also reads them from Claude Haiku 5.5. It doesn’t read them from Claude Opus 5, Claude Opus 5.5, or any Claude Fable or Claude Mythos model. On those two platforms, Claude Opus 5.5, Claude Fable 5.2, and Claude Mythos 5.2 read Claude Sonnet 5.5’s blocks. No other model does. A switch from Claude Sonnet 5.5 up to one of those three models there keeps the earlier turns’ reasoning. Any other switch away from Claude Sonnet 5.5 drops it.
-* **Claude Haiku 5.5:** It reads thinking blocks from Claude Sonnet 5, Claude Opus 4.8, Claude Haiku 4.5, and [earlier Claude Opus, Claude Sonnet, and Claude Haiku models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#earlier-models). It doesn’t read them from Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5.5, or any Claude Fable or Claude Mythos model. Four models read Claude Haiku 5.5’s blocks: Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, and Claude Mythos 5.2. They do so on the Claude API and Claude Models on Google Cloud (Google managed). No other model does.
+When you [switch models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models), such as after a [classifier refusal fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback), keep passing thinking blocks back unchanged. If you strip them, you lose any reasoning that the new model can read. You also lose [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), which requires an unchanged request body.
 
-Don’t strip thinking blocks when you switch. The API drops unreadable ones without billing them, and a model that reads them still gets them. Stripping also loses [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), which requires the body unchanged.
+Each model reads only its own blocks and those of certain other models. The API ignores or drops the rest and doesn’t bill them. To find out whether a switch keeps the reasoning, check the [table of model switches](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
 
 ## Preserved thinking
 
-On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), each request that sends thinking blocks back gets a [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check). If your code changes `system`, `tools`, or an earlier message, every thinking block that already follows the change fails the prefix check. Then the request can get a 400 error.
-
-Two other rules drop blocks, with no error. A model reads only some other models’ thinking blocks (see [Switch models and back](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models)). And blocks from some models work only in the account that produced them, or in one linked to it (see [Accounts and cloud platforms](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#account-bound-thinking)).
-
-The models with preserved thinking are Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5.
+On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), a thinking block is tied to what came before it: the system prompt, the tools, and the earlier messages. If your code changes any of those and sends the block back, the block fails a [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check). The request can then get a 400 error.
 
 For what counts as a change and what to send instead, see [Prefix checks on thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks). If a request failed with “The block is bound to a different conversation”, go to [Fix a thinking block bound to a different conversation](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation).
+
+Besides the prefix check, two rules drop blocks with no error. A model reads only some other models’ thinking blocks (see [Switch models and back](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models)). And blocks from some models work only in the account that produced them or in one linked to it (see [Accounts and cloud platforms](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#account-bound-thinking)).
 
 ## Thinking and prompt caching
 
@@ -1352,11 +1389,20 @@ If your code filters content blocks by type (for example, `block.type == "thinki
 
 ### Sampling parameters
 
-On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, and Claude Haiku 5.5, non-default `temperature`, `top_p`, or `top_k` values return a 400 error on every request, regardless of whether thinking is used. On these models, the `top_p` default is `0.99`, so a `top_p` of `1` returns a 400 error, and so does a request that includes both `temperature` and `top_p`, even at their defaults. See [Remove sampling parameters](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide#remove-sampling-parameters). Starting with [API version `2026-10-21`](https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters), a request that includes `temperature`, `top_p`, or `top_k` at any value returns a 400 error on every model. On older models in API versions before `2026-10-21`, the restriction applies only while thinking is on: `temperature` and `top_k` are incompatible with thinking, and `top_p` is allowed at values between 0.95 and 1.
+Omit `temperature`, `top_p`, and `top_k`. In [API version `2026-10-21`](https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters) and later, a request that includes any of them returns a 400 error on every model. In earlier API versions, the limits depend on the model:
+
+* **Claude 4.7 and later models and Claude Mythos Preview:** A non-default value returns a 400 error, whether or not thinking is on. The `temperature` default is `1`. The `top_p` default is `0.99`, so a `top_p` of `1` fails. Sending both `temperature` and `top_p` fails even at their defaults.
+* **Claude 4.6 and earlier models:** While thinking is on, you can change only `top_p`, and it must be between `0.95` and `1`.
 
 ### Response prefill and forced tool use
 
-Claude 4.6 and later models and Claude Mythos Preview reject a prefilled final assistant turn with a 400 error, whether or not thinking is on (see [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported)). On earlier models, you can’t prefill the assistant response while thinking is on. Forced tool use (`tool_choice: {"type": "any"}` or `{"type": "tool", ...}`) is incompatible with manual extended thinking but works with adaptive thinking. The exceptions are Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1, which reject forced tool use on every request with a 400 error. On those models, use `tool_choice: {"type": "auto"}` with [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) or [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead. Where forced tool use is accepted, the response starts with the tool call and has no `thinking` block. To let the model think before it calls a tool, use `tool_choice: {"type": "auto"}` and say in the prompt when to use the tool. See [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use).
+Claude 4.6 and later models and Claude Mythos Preview reject a prefilled final assistant turn with a 400 error, with or without thinking. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). On earlier models, the API accepts a text prefill but runs that request with thinking off.
+
+To let Claude think before it calls a tool, use `tool_choice: {"type": "auto"}` and say in the prompt when to use the tool. Forcing tool use (`{"type": "any"}` or `{"type": "tool", ...}`) either fails or skips thinking:
+
+* **[Models that reject forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use):** The request always returns a 400 error. To get output that matches a schema, use [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) or [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead.
+* **Other models, with extended thinking:** The request returns an error.
+* **Other models, with adaptive thinking:** The response starts with the tool call and has no `thinking` block.
 
 ### Output limits
 
@@ -1387,7 +1433,7 @@ To read a model’s limits programmatically, see [Using the Models API](https://
 
 ### Long requests
 
-The SDK requires streaming when `max_tokens` is greater than 21,333, to avoid HTTP timeouts on long-running requests. This is a client-side validation, not an API restriction. If you don’t need to process events incrementally, use `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`) with `.get_final_message()` (typescript: `.finalMessage()`; ruby: `.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`) to get the complete `Message` object without assembling it from individual events yourself. See [Get the final message without handling events](https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events). Expect longer response times when thinking is active, because generating thinking blocks adds processing time. For workloads that push thinking above roughly 32k tokens per request, use [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) to avoid networking issues: such requests can run long enough to hit system timeouts and open connection limits.
+The SDK requires streaming when `max_tokens` is greater than 21,333, to avoid HTTP timeouts on long-running requests. This is a client-side validation, not an API restriction. If you don’t need to process events incrementally, use `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`; rust: `.create_stream()`) with `.get_final_message()` (typescript: `.finalMessage()`; ruby: `.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`; rust: `.accumulate()`) to get the complete `Message` object without assembling it from individual events yourself. See [Get the final message without handling events](https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events). Expect longer response times when thinking is active, because generating thinking blocks adds processing time. For workloads that push thinking above roughly 32k tokens per request, use [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) to avoid networking issues: such requests can run long enough to hit system timeouts and open connection limits.
 
 ## Next steps
 
@@ -1419,23 +1465,21 @@ Thinking is available on every model and eligible for zero data retention and HI
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: On by default. `thinking: {"type": "disabled"}` turns it off on models that accept that value. Where it is off by default, set `thinking` to turn it on.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on. Managed Agents sets the thinking configuration; the agent definition has no `thinking` field.
 
-* Availability: On by default
-* Usage: `thinking: {"type": "disabled"}` turns it off on models that accept that value. Where it is off by default, set `thinking` to turn it on.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Always on
-* Usage: Managed Agents sets the thinking configuration; the agent definition has no `thinking` field.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | All models |
 
 ### Data handling
 
@@ -1443,7 +1487,7 @@ Thinking is available on every model and eligible for zero data retention and HI
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 
 Applicable endpoints:
 

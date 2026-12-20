@@ -77,7 +77,7 @@ The following badges can appear on a person's row:
 
 - Delegates can share their reports with other members of your organization and download them, the same way admins can.
 
-- The attributed view, which shows user emails and session IDs, only appears when your organization's **Allow attribution to individual users** setting is on.
+- The attributed view, which shows user emails and session IDs, only appears when your organization's **Allow attribution to individual org members** setting is on.
 
 - The same privacy guardrails apply to reports delegates run. Learn more about **[privacy guardrails in smart reports](https://support.claude.com/en/articles/16893491-get-started-with-smart-reports#h_7b22bb48c1)**.
 
@@ -90,6 +90,8 @@ Delegates cannot:
 - See reports other people ran, unless someone shares the report with them
 
 - Rename, archive, or delete reports
+
+- Ask Claude about your organization's usage with Smart Reports MCP (beta)
 
 - Open **Manage access** or change who can run reports
 
@@ -115,4 +117,4 @@ They aren't on the **Custom roles** access level, which custom roles (including 
 
 ### Can a delegate see individual users' names or emails?
 
-Only if your organization's **Allow attribution to individual users** setting is on. It is off by default.
+Emails and session IDs show only if your organization's **Allow attribution to individual org members** setting is on. It's off by default. When it's off, Claude also removes names from report text, but it can miss one.

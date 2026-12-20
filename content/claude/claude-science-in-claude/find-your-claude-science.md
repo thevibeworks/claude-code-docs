@@ -14,7 +14,7 @@ agent:
 
 > Find which Claude Science you have, the desktop app or Claude Science in Claude, by how you got it and where you open it.
 
-The Claude Science desktop app is a separate app that runs on your computer or on a Linux server. Claude Science in Claude adds tools for scientific research to your chats in Claude on web, desktop, and mobile. The Claude Science desktop app works until December 16, 2026 (January 8, 2027 for Enterprise plans). Each has its own documentation.
+The Claude Science desktop app is a separate app that runs on your computer or on a Linux server. Claude Science in Claude adds tools for scientific research to your chats in Claude on web, desktop, and mobile. Each has its own documentation. Access to the Claude Science desktop app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027.
 
 On screen, both are called **Claude Science**, so check how you got it and where you open it.
 

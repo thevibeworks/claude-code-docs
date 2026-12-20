@@ -4,7 +4,7 @@ Custom connectors using remote MCP are available on Claude, Cowork, and Claude D
 
 ## What are custom connectors?
 
-Custom connectors let you connect Claude directly to the tools and data sources that matter most to your workflows. This enables Claude to operate within your favorite software and draw insights from the complete context of your external tools. With custom connectors, Claude can't use file transfers, a beta feature that sends files to connected apps and saves files from them.
+Custom connectors let you connect Claude directly to the tools and data sources that matter most to your workflows. This enables Claude to operate within your favorite software and draw insights from the complete context of your external tools. With custom connectors, Claude can't use file transfers, which send files to connected apps and save files from them.
 
 You can:
 
@@ -30,11 +30,13 @@ Remote MCP servers give models access to internet-hosted tools and data, transfo
 
 When you add a custom connector, Claude connects to your remote MCP server from Anthropic's cloud infrastructure, rather than from your local device. This is true across every Claude client, including claude.ai, Claude Desktop, Cowork, and the mobile apps.
 
-This means your MCP server must be reachable over the public internet from Anthropic's IP ranges. Servers hosted on a private corporate network, behind a VPN, or blocked by a firewall won't connect, even if you can reach them from your own machine. Your server must also be reachable on the standard HTTPS port (443). Claude can't connect to a URL that specifies another port (for example, <https://example.com:8443/mcp>).
+This means your MCP server must be reachable over the public internet from Anthropic's IP ranges, unless your organization connects it through an MCP tunnel. Without a tunnel, servers hosted on a private corporate network, behind a VPN, or blocked by a firewall won't connect, even if you can reach them from your own machine. Your server must also be reachable on the standard HTTPS port (443). Claude can't connect to a URL that specifies another port (for example, <https://example.com:8443/mcp>).
 
 ### If your server is on a private network
 
-You’ll need to allowlist Anthropic's IP addresses in your firewall so inbound connections from Claude can reach your server. See **[Anthropic IP addresses](https://platform.claude.com/docs/en/api/ip-addresses)** for the current ranges.
+You can allowlist Anthropic's IP addresses in your firewall so inbound connections from Claude can reach your server. See **[Anthropic IP addresses](https://platform.claude.com/docs/en/api/ip-addresses)** for the current ranges.
+
+On Enterprise plans, you can use an MCP tunnel instead, so you don't need to open inbound ports. MCP tunnels aren't available to HIPAA-ready organizations. To get access, contact your Anthropic account team. Learn more about **[MCP tunnels](https://support.claude.com/en/articles/14290952)**.
 
 ### Why this applies to Cowork and Claude Desktop
 
@@ -74,7 +76,7 @@ Before members of Team and Enterprise plans can configure custom connectors, an 
 
 **Steps for members after connector is configured:**
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Find the custom connector your Owner added in the list. It usually has a "Custom" label.
 
@@ -86,7 +88,7 @@ Before members of Team and Enterprise plans can configure custom connectors, an 
 
 If you are using an individual Pro or Max plan, follow these steps to add a custom connector:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Click "+ Add" then “Add custom connector.”
 
@@ -114,7 +116,7 @@ You can enable connectors for individual conversations via the “+” button on
 
 You can remove a custom connector by following these steps:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
   1. Team and Enterprise Owners and Primary Owners can do this on their organization's behalf in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**. On Enterprise plans, people with a custom role that includes Manage access to Libraries can too.
 

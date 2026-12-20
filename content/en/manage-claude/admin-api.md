@@ -19,8 +19,8 @@ If your company has a Claude Console organization, you can use the Admin API wit
 Claude Enterprise (claude.ai) organizations call the Admin API with an Enterprise Admin API key created in claude.ai. From this page, only the members, invites, and [organization info](https://platform.claude.com/docs/en/manage-claude/admin-api#accessing-organization-info) endpoints apply to them. Outside this page, they can also call the following APIs and endpoints:
 
 * The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api), which is in beta and takes a key with the `read:analytics` scope.
-* Enterprise-only endpoints: groups, custom-role reads, and the [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api).
-* The [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api), the [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), the [project tag endpoints](https://platform.claude.com/docs/en/manage-claude/project-tags), and the [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings), which are Enterprise-only and in beta.
+* Enterprise-only endpoints: groups, custom-role reads, the [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api), and the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api).
+* The [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), the [project tag endpoints](https://platform.claude.com/docs/en/manage-claude/project-tags), and the [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings), which are Enterprise-only and in beta.
 * The [IP allowlist endpoints](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api), which are in beta and are also available to Claude Console organizations.
 
 For members, invites, groups, and custom roles, see [User management](https://platform.claude.com/docs/en/manage-claude/user-management).
@@ -37,7 +37,7 @@ The Admin API accepts any of these three credentials:
 
 An Admin API key covers most endpoints, but the service-account, federation-issuer, and federation-rule endpoints accept only an `org:admin` OAuth token. The following examples call the [organization info endpoint](https://platform.claude.com/docs/en/manage-claude/admin-api#accessing-organization-info) with an OAuth token and with an Admin API key.
 
-The SDK exposes the endpoints on this page under `client.organization` (csharp, go: `client.Organization`; java: `client.organization()`; php: `$client->organization`), and the `ant` CLI under `ant organization`. The examples on this page use the default client, which reads an Admin API key from `ANTHROPIC_API_KEY` or an OAuth bearer token from `ANTHROPIC_AUTH_TOKEN`. The comments in each list example say whether it fetches more pages or reads only the first. For each endpoint’s parameters and responses, see the [Admin API reference](https://platform.claude.com/docs/en/api/organization).
+The SDK exposes the endpoints on this page under `client.organization` (csharp, go: `client.Organization`; java, rust: `client.organization()`; php: `$client->organization`), and the `ant` CLI under `ant organization`. The examples on this page use the default client, which reads an Admin API key from `ANTHROPIC_API_KEY` or an OAuth bearer token from `ANTHROPIC_AUTH_TOKEN`. The comments in each list example say whether it fetches more pages or reads only the first. For each endpoint’s parameters and responses, see the [Admin API reference](https://platform.claude.com/docs/en/api/organization).
 
 ### OAuth bearer token
 
@@ -145,6 +145,17 @@ Call the Admin API with the exported token:
   puts "id: #{organization.id}"
   puts "name: #{organization.name}"
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = Client::from_env()?;
+
+  let params = OrganizationRetrieveParams::new();
+  let organization = client.organization().retrieve(params).await?;
+
+  println!("id: {}", organization.id);
+  println!("name: {}", organization.name);
+  ```
 </CodeGroup>
 
 The token in `ANTHROPIC_AUTH_TOKEN` is short-lived, and nothing renews it there. When requests start to return 401, follow these steps:
@@ -245,6 +256,16 @@ To create an Admin API key for your organization type, see [Admin API keys and t
 
   puts "id: #{organization.id}"
   puts "name: #{organization.name}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = OrganizationRetrieveParams::new();
+  let organization = client.organization().retrieve(params).await?;
+
+  println!("id: {}", organization.id);
+  println!("name: {}", organization.name);
   ```
 </CodeGroup>
 
@@ -384,6 +405,18 @@ List the members of your organization:
     puts "#{user.id}: #{user.email} (#{user.role})"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = UserListParams::new().limit(10);
+  let mut users = client.organization().users().list(params).auto_pager();
+
+  // Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+  while let Some(user) = users.try_next().await? {
+      println!("{}: {} ({})", user.id, user.email, user.role);
+  }
+  ```
 </CodeGroup>
 
 Update a member’s role:
@@ -499,6 +532,28 @@ Update a member’s role:
   puts "id: #{user.id}"
   puts "role: #{user.role}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::users::{UserUpdateParams, UserUpdateRole},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = UserUpdateParams::builder()
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .role(UserUpdateRole::Developer)
+          .build();
+      let user = client.organization().users().update(params).await?;
+
+      println!("id: {}", user.id);
+      println!("role: {}", user.role);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Remove a member from the organization:
@@ -575,6 +630,18 @@ Remove a member from the organization:
   removed_user = client.organization.users.remove(user_id)
 
   puts "id: #{removed_user.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let removed_user = client
+      .organization()
+      .users()
+      .remove("user_01WxYzAbCdEfGhJkMnPqRsTu")
+      .await?;
+
+  println!("id: {}", removed_user.user_id);
   ```
 </CodeGroup>
 
@@ -706,6 +773,30 @@ Invite a user to your organization:
   puts "status: #{invite.status}"
   puts "expires_at: #{invite.expires_at.iso8601}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::invites::{InviteCreateParams, InviteCreateRole},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = InviteCreateParams::builder()
+          .email("user@example.com")
+          .role(InviteCreateRole::Developer)
+          .build();
+      let invite = client.organization().invites().create(params).await?;
+
+      println!("id: {}", invite.id);
+      println!("email: {}", invite.email);
+      println!("status: {}", invite.status);
+      println!("expires_at: {}", invite.expires_at);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 List pending, accepted, and expired invites:
@@ -812,6 +903,18 @@ List pending, accepted, and expired invites:
     puts "#{invite.id}: #{invite.email} (#{invite.status})"
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = InviteListParams::new().limit(10);
+  let mut invites = client.organization().invites().list(params).auto_pager();
+
+  // Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+  while let Some(invite) = invites.try_next().await? {
+      println!("{}: {} ({})", invite.id, invite.email, invite.status);
+  }
+  ```
 </CodeGroup>
 
 Delete an invite:
@@ -892,6 +995,18 @@ Delete an invite:
   deleted_invite = client.organization.invites.delete(invite_id)
 
   puts "id: #{deleted_invite.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let deleted_invite = client
+      .organization()
+      .invites()
+      .delete("invite_015gWxHNr6h6TdRPZTmuCGnn")
+      .await?;
+
+  println!("id: {}", deleted_invite.invite_id);
   ```
 </CodeGroup>
 
@@ -1037,6 +1152,34 @@ Add a member to a workspace:
   puts "user_id: #{member.user_id}"
   puts "workspace_role: #{member.workspace_role}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{NoBillingWorkspaceRole, members::MemberAddParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = MemberAddParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .add(params)
+          .await?;
+
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 List the members of a workspace:
@@ -1161,6 +1304,23 @@ List the members of a workspace:
   members.data.each do |member|
     puts "#{member.user_id}: #{member.workspace_role}"
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = MemberListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").limit(10);
+  let mut members = client
+      .organization()
+      .workspaces()
+      .members()
+      .list(params)
+      .auto_pager();
+
+  // Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+  while let Some(member) = members.try_next().await? {
+      println!("{}: {}", member.user_id, member.workspace_role);
+  }
   ```
 </CodeGroup>
 
@@ -1295,6 +1455,34 @@ Update a workspace member’s role:
   puts "user_id: #{member.user_id}"
   puts "workspace_role: #{member.workspace_role}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = MemberUpdateParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(WorkspaceRole::WorkspaceAdmin)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .update(params)
+          .await?;
+
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Remove a member from a workspace:
@@ -1398,6 +1586,23 @@ Remove a member from a workspace:
   )
 
   puts "user_id: #{removed_member.user_id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = MemberRemoveParams::builder()
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+      .build();
+  let removed_member = client
+      .organization()
+      .workspaces()
+      .members()
+      .remove(params)
+      .await?;
+
+  println!("user_id: {}", removed_member.user_id);
   ```
 </CodeGroup>
 
@@ -1546,6 +1751,30 @@ List the active API keys in a workspace:
     puts "#{api_key.id}: #{api_key.name} (#{api_key.status})"
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::api_keys::{ApiKeyListParams, ApiKeyListStatus},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = ApiKeyListParams::new()
+          .limit(10)
+          .status(ApiKeyListStatus::Active)
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ");
+      let mut api_keys = client.organization().api_keys().list(params).auto_pager();
+
+      // Automatically fetches more pages as needed, so `limit` sets the page size, not the total.
+      while let Some(api_key) = api_keys.try_next().await? {
+          println!("{}: {} ({})", api_key.id, api_key.name, api_key.status);
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Rename or deactivate an API key:
@@ -1683,6 +1912,28 @@ Rename or deactivate an API key:
   puts "name: #{api_key.name}"
   puts "status: #{api_key.status}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::organization::api_keys::{ApiKeyUpdateParams, ApiKeyUpdateStatus},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = ApiKeyUpdateParams::new("apikey_01Rj2N8SVvo6BePZj99NhmiT")
+          .status(ApiKeyUpdateStatus::Inactive)
+          .name("New Key Name");
+      let api_key = client.organization().api_keys().update(params).await?;
+
+      println!("id: {}", api_key.id);
+      println!("name: {}", api_key.name);
+      println!("status: {}", api_key.status);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ### Service accounts
@@ -1777,6 +2028,16 @@ The `/v1/organizations/me` endpoint returns the organization that your credentia
   puts "id: #{organization.id}"
   puts "name: #{organization.name}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = OrganizationRetrieveParams::new();
+  let organization = client.organization().retrieve(params).await?;
+
+  println!("id: {}", organization.id);
+  println!("name: {}", organization.name);
+  ```
 </CodeGroup>
 
 ```json
@@ -1830,6 +2091,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.c
 * The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) endpoints, which are in beta: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
 * The usage endpoint of the legacy [Usage and Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api): `/v1/organizations/usage_report/messages`.
 * The [Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api) endpoints that read limits: `GET /v1/organizations/rate_limits` and `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
+* The endpoints of the [telemetry destinations API](https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations), to [send OpenTelemetry traces](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli) to your observability platform.
 
 ## Best practices
 

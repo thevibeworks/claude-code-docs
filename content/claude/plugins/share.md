@@ -35,7 +35,7 @@ You can get the plugin to specific people, to your organization's library, to so
 
 * **Share**: specific people in your organization get the plugin from you directly
 * **Publish to org**: the plugin goes to your organization's library, where an Owner decides who can find and install it. See [Publish a plugin to your organization](#publish-a-plugin-to-your-organization)
-* **The plugin file**: someone in another organization or on a personal plan adds the `.plugin` file or a zip of the plugin with **Add > Upload plugin**. It becomes a separate plugin on their account
+* **The plugin file**: someone in another organization or on a personal plan adds the `.plugin` file or a zip of the plugin with [**Add > Upload plugin**](https://claude.com/docs/plugins/overview.md#upload-a-plugin-file). It becomes a separate plugin on their account
 * **A marketplace or the directory**: for a wider audience, put the plugin in a Git repository as a folder, as [Plugin structure and testing](https://claude.com/docs/plugins/build.md) describes, then share it through [your own marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) or [the directory](https://claude.com/docs/directory/publish.md)
 
 ### Share the plugin

@@ -36,7 +36,7 @@ Your organization must be on a Claude Enterprise plan. See [How am I billed for 
 * **Usage-based Enterprise plans:** You don’t need to set up [usage credits](https://support.claude.com/en/articles/12005970).
 * **Seat-based Enterprise plans:** Turn on usage credits in [claude.ai Organization settings](https://claude.ai/admin-settings/usage). The toggle is labeled **Turn on usage credits** or **Enable extra usage**. For the steps, see [Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970). If you can’t turn on the toggle, ask your primary owner, an organization owner, or your Anthropic account team for help.
 
-The SDK exposes these endpoints under `client.beta.organization.spend_limits` (typescript: `client.beta.organization.spendLimits`; csharp, go: `client.Beta.Organization.SpendLimits`; java: `client.beta().organization().spendLimits()`; php: `$client->beta->organization->spendLimits`), and the `ant` CLI under `ant beta:organization:spend-limits`. Both send the `anthropic-version` header for you. The examples read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. The SDK and the CLI fetch more pages for you as you go through the results, so `limit` sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/spend-limits-api#pagination)).
+The SDK exposes these endpoints under `client.beta.organization.spend_limits` (typescript: `client.beta.organization.spendLimits`; csharp, go: `client.Beta.Organization.SpendLimits`; java: `client.beta().organization().spendLimits()`; php: `$client->beta->organization->spendLimits`; rust: `client.beta().organization().spend_limits()`), and the `ant` CLI under `ant beta:organization:spend-limits`. Both send the `anthropic-version` header for you. The examples read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. The SDK and the CLI fetch more pages for you as you go through the results, so `limit` sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/spend-limits-api#pagination)).
 
 ## Quick start
 
@@ -169,6 +169,28 @@ List every member’s effective monthly spend limit and period-to-date spend:
       puts "#{scope.user_id}: #{effective_limit.period_to_date_spend} of #{amount}"
     end
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = Client::from_env()?;
+
+  let params = EffectiveListParams::new().limit(20);
+  let mut effective_limits = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .effective()
+      .list(params)
+      .auto_pager();
+
+  while let Some(effective_limit) = effective_limits.try_next().await? {
+      if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+          let spend = effective_limit.period_to_date_spend;
+          let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+          println!("{}: {spend} of {amount}", scope.user_id);
+      }
+  }
   ```
 </CodeGroup>
 
@@ -372,6 +394,27 @@ For complete parameter details and response schemas, see [List effective spend l
     end
   end
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = EffectiveListParams::new().limit(20);
+  let mut effective_limits = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .effective()
+      .list(params)
+      .auto_pager();
+
+  while let Some(effective_limit) = effective_limits.try_next().await? {
+      if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+          let spend = effective_limit.period_to_date_spend;
+          let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+          println!("{}: {spend} of {amount}", scope.user_id);
+      }
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -499,6 +542,21 @@ For complete parameter details and response schemas, see [Retrieve a spend limit
   puts "id: #{spend_limit.id}"
   puts "amount: #{amount}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let spend_limit = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .retrieve("spl_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  let amount = spend_limit.amount.as_deref().unwrap_or("none");
+  println!("id: {}", spend_limit.id);
+  println!("amount: {amount}");
+  ```
 </CodeGroup>
 
 ### Set a per-user override
@@ -625,6 +683,36 @@ For complete parameter details and response schemas, see [Create a spend limit](
   puts "id: #{spend_limit.id}"
   puts "amount: #{spend_limit.amount}"
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::organization::spend_limits::{SpendLimitSetParams, SpendLimitSetScope},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = SpendLimitSetParams::builder()
+          .scope(SpendLimitSetScope::user("user_01AbCdEfGh"))
+          .amount("75000")
+          .build();
+      let spend_limit = client
+          .beta()
+          .organization()
+          .spend_limits()
+          .set(params)
+          .await?;
+
+      println!("id: {}", spend_limit.id);
+      println!(
+          "amount: {}",
+          spend_limit.amount.as_deref().unwrap_or("none")
+      );
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -722,6 +810,19 @@ For complete parameter details and response schemas, see [Delete a spend limit](
   deleted_spend_limit = client.beta.organization.spend_limits.delete("spl_01RsTuVwXyZaBcDeFgHiJk")
 
   puts "id: #{deleted_spend_limit.id}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let deleted_spend_limit = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .delete("spl_01RsTuVwXyZaBcDeFgHiJk")
+      .await?;
+
+  println!("id: {}", deleted_spend_limit.spend_limit_id);
   ```
 </CodeGroup>
 
@@ -843,6 +944,36 @@ For complete parameter details and response schemas, see [List spend limit incre
     puts "#{increase_request.id}: #{increase_request.status}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::organization::spend_limits::increase_requests::{
+          BetaSpendLimitIncreaseRequestStatus, IncreaseRequestListParams,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = IncreaseRequestListParams::new()
+          .status([BetaSpendLimitIncreaseRequestStatus::Pending])
+          .limit(50);
+      let mut increase_requests = client
+          .beta()
+          .organization()
+          .spend_limits()
+          .increase_requests()
+          .list(params)
+          .auto_pager();
+
+      while let Some(increase_request) = increase_requests.try_next().await? {
+          println!("{}: {}", increase_request.id, increase_request.status);
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Each pending request carries a live `spend_summary` showing the requester’s current effective spend limit and period-to-date spend, enough to decide without a separate lookup.
@@ -940,6 +1071,21 @@ For complete parameter details and response schemas, see [Retrieve a spend limit
 
   puts "id: #{increase_request.id}"
   puts "status: #{increase_request.status}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let increase_request = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .increase_requests()
+      .retrieve("slir_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", increase_request.id);
+  println!("status: {}", increase_request.status);
   ```
 </CodeGroup>
 
@@ -1065,6 +1211,26 @@ For complete parameter details and response schemas, see [Approve a spend limit 
   puts "id: #{increase_request.id}"
   puts "status: #{increase_request.status}"
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = IncreaseRequestApproveParams::builder()
+      .spend_limit_increase_request_id("slir_01AbCdEfGhIjKlMnOpQrSt")
+      .amount("75000")
+      .suppress_notification(true)
+      .build();
+  let increase_request = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .increase_requests()
+      .approve(params)
+      .await?;
+
+  println!("id: {}", increase_request.id);
+  println!("status: {}", increase_request.status);
+  ```
 </CodeGroup>
 
 ### Deny an increase request
@@ -1182,6 +1348,23 @@ For complete parameter details and response schemas, see [Deny a spend limit inc
 
   puts "id: #{increase_request.id}"
   puts "status: #{increase_request.status}"
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params =
+      IncreaseRequestDenyParams::new("slir_01AbCdEfGhIjKlMnOpQrSt").suppress_notification(true);
+  let increase_request = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .increase_requests()
+      .deny(params)
+      .await?;
+
+  println!("id: {}", increase_request.id);
+  println!("status: {}", increase_request.status);
   ```
 </CodeGroup>
 
@@ -1311,6 +1494,36 @@ Run a scheduled job that fetches pending requests, applies your organization’s
        puts "#{increase_request.id}: #{increase_request.status}"
      end
      ```
+
+     ```rust Rust
+     use anthropic::{
+         Client,
+         types::beta::organization::spend_limits::increase_requests::{
+             BetaSpendLimitIncreaseRequestStatus, IncreaseRequestListParams,
+         },
+     };
+
+     #[tokio::main]
+     async fn main() -> anthropic::Result<()> {
+         let client = Client::from_env()?;
+
+         let params = IncreaseRequestListParams::new()
+             .status([BetaSpendLimitIncreaseRequestStatus::Pending])
+             .limit(100);
+         let mut increase_requests = client
+             .beta()
+             .organization()
+             .spend_limits()
+             .increase_requests()
+             .list(params)
+             .auto_pager();
+
+         while let Some(increase_request) = increase_requests.try_next().await? {
+             println!("{}: {}", increase_request.id, increase_request.status);
+         }
+         Ok(())
+     }
+     ```
    </CodeGroup>
 
    Each request carries the requester’s `actor.user_id` and a live `spend_summary` with their current effective `amount` and `period_to_date_spend`, enough to decide without a separate lookup.
@@ -1434,6 +1647,26 @@ Run a scheduled job that fetches pending requests, applies your organization’s
 
      puts "id: #{increase_request.id}"
      puts "status: #{increase_request.status}"
+     ```
+
+     ```rust Rust
+     let client = Client::from_env()?;
+
+     let params = IncreaseRequestApproveParams::builder()
+         .spend_limit_increase_request_id("slir_01AbCdEfGhIjKlMnOpQrSt")
+         .amount("75000")
+         .suppress_notification(true)
+         .build();
+     let increase_request = client
+         .beta()
+         .organization()
+         .spend_limits()
+         .increase_requests()
+         .approve(params)
+         .await?;
+
+     println!("id: {}", increase_request.id);
+     println!("status: {}", increase_request.status);
      ```
    </CodeGroup>
 
@@ -1608,6 +1841,42 @@ Find members approaching their cap so you can raise it before they’re blocked.
        end
      end
      ```
+
+     ```rust Rust
+     use anthropic::{
+         Client, Timestamp,
+         types::beta::organization::analytics::{
+             BetaAnalyticsActor, BetaAnalyticsActorType,
+             cost::{BetaAnalyticsCostGroupBy, CostListParams},
+         },
+     };
+
+     #[tokio::main]
+     async fn main() -> anthropic::Result<()> {
+         let client = Client::from_env()?;
+
+         let params = CostListParams::builder()
+             .starting_at(Timestamp::try_from("2026-06-01T00:00:00Z")?)
+             .actor_types([BetaAnalyticsActorType::UserActor])
+             .group_by([BetaAnalyticsCostGroupBy::Actor])
+             .limit(1000)
+             .build();
+         let mut cost_rows = client
+             .beta()
+             .organization()
+             .analytics()
+             .cost()
+             .list(params)
+             .auto_pager();
+
+         while let Some(cost_row) = cost_rows.try_next().await? {
+             if let Some(BetaAnalyticsActor::User(actor)) = cost_row.group.actor {
+                 println!("{}: {}", actor.user_id, cost_row.cost.amount);
+             }
+         }
+         Ok(())
+     }
+     ```
    </CodeGroup>
 
    Each row contains `group.actor.user_id`, `group.actor.email_address`, and `cost.amount` (the member’s spend in minor units of the row’s `cost.currency`, such as cents).
@@ -1756,6 +2025,29 @@ Find members approaching their cap so you can raise it before they’re blocked.
          puts "#{scope.user_id}: #{effective_limit.period_to_date_spend} of #{amount}"
        end
      end
+     ```
+
+     ```rust Rust
+     let client = Client::from_env()?;
+
+     let params = EffectiveListParams::new()
+         .user_ids(["user_01AbCdEfGh", "user_01JkLmNoPq"])
+         .limit(100);
+     let mut effective_limits = client
+         .beta()
+         .organization()
+         .spend_limits()
+         .effective()
+         .list(params)
+         .auto_pager();
+
+     while let Some(effective_limit) = effective_limits.try_next().await? {
+         if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+             let spend = effective_limit.period_to_date_spend;
+             let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+             println!("{}: {spend} of {amount}", scope.user_id);
+         }
+     }
      ```
    </CodeGroup>
 
@@ -1954,6 +2246,47 @@ Surface members whose spend has jumped week over week.
        end
      end
      ```
+
+     ```rust Rust
+     use anthropic::{
+         Client, Timestamp,
+         types::beta::organization::analytics::{
+             BetaAnalyticsActor, BetaAnalyticsActorType, BetaAnalyticsTimeBucketWidth,
+             cost::{BetaAnalyticsCostGroupBy, CostListParams},
+         },
+     };
+
+     #[tokio::main]
+     async fn main() -> anthropic::Result<()> {
+         let client = Client::from_env()?;
+
+         let params = CostListParams::builder()
+             .starting_at(Timestamp::try_from("2026-06-09T00:00:00Z")?)
+             .ending_at(Timestamp::try_from("2026-06-23T00:00:00Z")?)
+             .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+             .actor_types([BetaAnalyticsActorType::UserActor])
+             .group_by([BetaAnalyticsCostGroupBy::Actor])
+             .limit(1000)
+             .build();
+         let mut cost_rows = client
+             .beta()
+             .organization()
+             .analytics()
+             .cost()
+             .list(params)
+             .auto_pager();
+
+         while let Some(cost_row) = cost_rows.try_next().await? {
+             if let Some(BetaAnalyticsActor::User(actor)) = cost_row.group.actor {
+                 println!(
+                     "{} {}: {}",
+                     actor.user_id, cost_row.starting_at, cost_row.cost.amount
+                 );
+             }
+         }
+         Ok(())
+     }
+     ```
    </CodeGroup>
 
    With `time_bucket_width` set, each member has one row for each day with usage. Go through every page to collect every member’s full series.
@@ -2112,6 +2445,40 @@ Give an incident responder room to work while an incident is open: raise their s
        end
      end
      ```
+
+     ```rust Rust
+     use anthropic::{
+         Client,
+         types::beta::organization::spend_limits::{
+             BetaSpendLimitPeriod, BetaSpendSummaryScope, effective::EffectiveListParams,
+         },
+     };
+
+     #[tokio::main]
+     async fn main() -> anthropic::Result<()> {
+         let client = Client::from_env()?;
+
+         let params = EffectiveListParams::new()
+             .user_ids(["user_01AbCdEfGh"])
+             .period([BetaSpendLimitPeriod::Monthly]);
+         let mut effective_limits = client
+             .beta()
+             .organization()
+             .spend_limits()
+             .effective()
+             .list(params)
+             .auto_pager();
+
+         while let Some(effective_limit) = effective_limits.try_next().await? {
+             if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+                 let spend = effective_limit.period_to_date_spend;
+                 let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+                 println!("{}: {spend} of {amount}", scope.user_id);
+             }
+         }
+         Ok(())
+     }
+     ```
    </CodeGroup>
 
 2. Raise the cap:
@@ -2245,6 +2612,39 @@ Give an incident responder room to work while an incident is open: raise their s
      puts "id: #{spend_limit.id}"
      puts "amount: #{spend_limit.amount}"
      ```
+
+     ```rust Rust
+     use anthropic::{
+         Client,
+         types::beta::organization::spend_limits::{
+             BetaSpendLimitPeriod, SpendLimitSetParams, SpendLimitSetScope,
+         },
+     };
+
+     #[tokio::main]
+     async fn main() -> anthropic::Result<()> {
+         let client = Client::from_env()?;
+
+         let params = SpendLimitSetParams::builder()
+             .scope(SpendLimitSetScope::user("user_01AbCdEfGh"))
+             .amount("500000")
+             .period(BetaSpendLimitPeriod::Monthly)
+             .build();
+         let spend_limit = client
+             .beta()
+             .organization()
+             .spend_limits()
+             .set(params)
+             .await?;
+
+         println!("id: {}", spend_limit.id);
+         println!(
+             "amount: {}",
+             spend_limit.amount.as_deref().unwrap_or("none")
+         );
+         Ok(())
+     }
+     ```
    </CodeGroup>
 
 3. If responders need broader access during an incident, pre-provision an incident-responders group whose [custom role](https://platform.claude.com/docs/en/manage-claude/user-management#custom-roles) grants it, and add the member for the duration:
@@ -2358,6 +2758,25 @@ Give an incident responder room to work while an incident is open: raise their s
 
      puts "user_id: #{member.user_id}"
      puts "rbac_group_id: #{member.rbac_group_id}"
+     ```
+
+     ```rust Rust
+     let client = Client::from_env()?;
+
+     let params = MemberAddParams::builder()
+         .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+         .user_id("user_01AbCdEfGh")
+         .build();
+     let member = client
+         .beta()
+         .organization()
+         .rbac_groups()
+         .members()
+         .add(params)
+         .await?;
+
+     println!("user_id: {}", member.user_id);
+     println!("rbac_group_id: {}", member.rbac_group_id);
      ```
    </CodeGroup>
 

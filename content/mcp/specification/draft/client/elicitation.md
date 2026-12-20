@@ -147,14 +147,14 @@ The schema is restricted to these types:
 
 2. **Number Schema**
 
-   ```json theme={null}
+   ```jsonc theme={null}
    {
      "type": "number", // or "integer"
      "title": "Display Name",
      "description": "Description text",
      "minimum": 0,
      "maximum": 100,
-     "default": 50
+     "default": 50,
    }
    ```
 
@@ -441,13 +441,13 @@ sequenceDiagram
 
 Elicitation responses use a three-action model to clearly distinguish between different user actions. These actions apply to both form and URL elicitation modes.
 
-```json theme={null}
+```jsonc theme={null}
 {
   "action": "accept", // or "decline" or "cancel"
   "content": {
     "propertyName": "value",
-    "anotherProperty": 42
-  }
+    "anotherProperty": 42,
+  },
 }
 ```
 

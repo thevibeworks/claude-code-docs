@@ -134,7 +134,7 @@ Cowork respects your organization's current network egress permissions. Before e
 
 Network settings are applied when a new Cowork session is created. If you change the network access mode or add domains to the allowlist during an active conversation, those changes won't take effect in that session. Start a new conversation for the updated settings to apply.
 
-Network egress permissions don't apply to web fetch, [web search](https://support.claude.com/en/articles/10684626), or MCPs, including Claude in Chrome. Check [Answer when Claude asks to fetch a web page](https://claude.com/docs/cowork/guide/web-links.md) for which links Claude fetches without asking in tasks on a member's computer. You can turn off web search in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). You can also turn off Claude in Chrome in **Organization settings**.
+Network egress permissions don't apply to web fetch, [web search](https://support.claude.com/en/articles/10684626), [artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), or MCPs, including Claude in Chrome. Check [Answer when Claude asks to fetch a web page](https://claude.com/docs/cowork/guide/web-links.md) for which links Claude fetches without asking in tasks on a member's computer. You can turn off web search in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). You can also turn off Claude in Chrome in **Organization settings**.
 
 ### Prompt injection risks
 

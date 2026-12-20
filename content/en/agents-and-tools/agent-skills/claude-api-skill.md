@@ -26,7 +26,7 @@ When triggered, the skill equips Claude with:
 * **Streaming patterns:** Implementation details for building chat UIs and handling incremental display
 * **Batch processing:** Offline batch processing at 50 percent cost
 * **Prompt caching:** Prefix-stability design, breakpoint placement, and silent-invalidator audit
-* **Model migration:** Step-by-step guidance for migrating to newer Claude models (including the breaking changes and behavior shifts on [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-5), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-5), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), and [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide))
+* **Model migration:** Step-by-step guidance for [migrating to a newer Claude model](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill#migrating-to-a-newer-claude-model), including breaking changes and behavior shifts, available through the `/claude-api migrate` subcommand
 * **Preserved thinking migration:** Finding, measuring, and fixing the history edits that invalidate `thinking` blocks, available through the `/claude-api preserved-thinking-migration` subcommand
 * **User profile setup:** Changing your code to [create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests) for the end customers who use Claude through your product, available through the `/claude-api user-profiles` subcommand of the skill bundled with the latest version of Claude Code
 * **Customer ZDR eligibility:** Writing code to [check which end customers are eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility) for zero data retention (ZDR), available through the `/claude-api customer-zdr-eligibility` subcommand
@@ -115,7 +115,7 @@ Install the claude-api plugin from the anthropics/skills plugin marketplace
 
 ## Migrating to a newer Claude model
 
-The Claude API skill can perform Claude model migrations across a code base. Invoke it directly with the `migrate` subcommand:
+To migrate a codebase to a newer Claude model, run the skill’s `migrate` subcommand:
 
 Let Claude Code migrate your code for you
 
@@ -123,23 +123,25 @@ Let Claude Code migrate your code for you
 /claude-api migrate this project to the latest Claude Opus model
 ```
 
-You can also pass a specific scope up front to skip the scope-confirmation question:
+To migrate part of a project, name the scope in your prompt:
 
-Let Claude Code migrate your code for you
+Migrate one directory
 
 ```text
 /claude-api migrate everything under src/ to the latest Claude Opus model
 ```
 
-Let Claude Code migrate your code for you
+Migrate specific files
 
 ```text
 /claude-api migrate apps/api.py and apps/worker.py to the latest Claude Opus model
 ```
 
-When the scope is ambiguous (for example, a bare `/claude-api migrate to claude-opus-5-5`), the skill asks you to choose among the entire working directory, a specific subdirectory, or an explicit file list before editing any files. This applies to both Messages API and Managed Agents callers.
+If the scope is unclear, such as when you name only the target model, the skill asks before it edits. Choose the entire working directory, a subdirectory, or a list of files. The question is the same for Messages API and Managed Agents code.
 
-The skill handles:
+As it edits, the skill explains what it changes and why. It finishes with a checklist of what to verify yourself, typically integration tests, prompts that control length, and new cost and rate limit baselines.
+
+A migration covers:
 
 * **Model ID swaps**, including typed SDK constants (`Model.CLAUDE_OPUS_4_8` → `Model.CLAUDE_OPUS_5_5`) across all supported languages, and classifying each file as a caller, a model definer, or an opaque string reference before editing
 
@@ -157,21 +159,15 @@ The skill handles:
 
 * **Silent default handling**, opting back into thinking summarization (`thinking.display: "summarized"`) when reasoning is surfaced to users on Claude Opus 4.8 and Claude Opus 4.7
 
-* **Refusal fallback configuration**, in three parts:
+* **Refusal handling**, adding a check for `stop_reason: "refusal"` before reading response content, and updating fallback code written against earlier preview shapes
 
-  * Adding `stop_reason: "refusal"` handling before reading response content.
+* **Fallback setup**, adding code that retries refused requests with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) (typically `fallbacks: "default"`), the [SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback), or a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), for these target models:
 
-  * Updating fallback code written against earlier preview shapes.
+  * Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
+  * Claude Opus 5.5 and Claude Opus 5
+  * Claude Sonnet 5.5
 
-  * Setting up a [fallback retry path](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) for six target models. They are Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude Sonnet 5.5. The path uses one of these:
-
-    * [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback): the `fallbacks` parameter, typically in its `"default"` mode.
-    * [Client-side fallback with the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback).
-    * A retry that redeems a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit).
-
-As it edits, the skill explains each change and its motivation inline. On completion, it produces a checklist of items that require manual verification (typically integration tests, length-control prompt tuning, and cost/rate-limit re-baselining).
-
-For the full list of model-specific changes the skill applies, see [Migrating to Claude Opus 5.5 from Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-5), [Migrating to Claude Opus 5.5 from Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-4-8), [Migrating to Claude Sonnet 5.5 from Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-5), [Claude Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), and [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide).
+For the full list of changes that each of the latest models needs, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 
 ## Checking an integration for preserved thinking
 

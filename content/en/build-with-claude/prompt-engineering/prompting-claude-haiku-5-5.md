@@ -33,12 +33,13 @@ Existing Claude Haiku 4.5 prompts should perform well without changes, unless th
 * `high` suits knowledge work, longer agent tasks, and strict instruction following.
 * `xhigh` and `max` are for work where a quality gain on your evals justifies the cost. Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.5 and compare performance, cost, and speed.
 
-Thinking works as follows:
+As you tune effort, follow these tips:
 
-* Thinking is on by default and counts toward `max_tokens`, which can go up to 128,000. A `max_tokens` value sized for Claude Haiku 4.5 requests that ran without thinking can cut the reply off, so leave room for thinking.
-* To get less thinking, lower the effort level. In Anthropic’s testing, telling the model in the prompt to answer directly didn’t stop it from thinking. You can also turn thinking off with `thinking: {"type": "disabled"}`. This works at `low`, `medium`, and `high` only. At `xhigh` and `max`, the request returns a 400 error.
-* At `xhigh` effort in multi-turn chats, the model sometimes writes its whole answer in its thinking and ends the turn with no visible text. If you see this behavior, check each response for an empty reply.
-* Changing the top-level `output_config.effort` value between requests invalidates the prompt cache for the conversation’s messages. On [supported platforms](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability), you can change the level partway through a conversation with a [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) change, which keeps the cache. A change holds for every later turn until another one replaces it. It needs the `mid-conversation-output-config-2026-07-01` beta header and adaptive thinking, the default thinking mode. With thinking off, a per-message effort change returns a 400 error.
+* **Leave room for thinking.** Thinking is on by default and counts toward `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), which can go up to 128,000. A limit sized for Claude Haiku 4.5 requests that ran without thinking can cut the reply off.
+* **Lower the effort level for less thinking.** In Anthropic’s testing, telling the model in the prompt to answer directly didn’t stop it from thinking. At `high` effort or below, you can also turn thinking off with `thinking: {"type": "disabled"}`. At `xhigh` and `max`, that setting returns a 400 error.
+* **Watch for empty replies at `xhigh`.** In multi-turn chats at this level, the model sometimes writes its whole answer in its thinking and ends the turn with no visible text. If you see this behavior, have your code check each response for an empty reply.
+
+Changing the top-level `output_config.effort` (java, php: `outputConfig.effort`; csharp, go: `OutputConfig.Effort`) value between requests invalidates the prompt cache for the conversation’s messages. On [supported platforms](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability), you can change the level partway through a conversation with a [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) change, which keeps the cache. A change holds for every later turn until another one replaces it. It needs adaptive thinking (the default) and the `mid-conversation-output-config-2026-07-01` beta in the [`anthropic-beta` header](https://platform.claude.com/docs/en/api/beta-headers). With thinking off, a per-message effort change returns a 400 error.
 
 ## Accurate search results
 
@@ -128,7 +129,7 @@ Claude Haiku 5.5 sometimes writes reasoning-like text in the reply that users se
 Claude Haiku 5.5 runs safety classifiers that can decline a request. A declined request returns a response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response):
 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development. Finding vulnerabilities in source code is allowed. High-risk dual-use cybersecurity work isn’t allowed. Benign cybersecurity work can also trigger this category. If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
-* `frontier_llm`: the request could help with the development of competing AI models.
+* `frontier_llm`: the request might involve work that could speed up frontier AI development.
 * `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected. If the `bio` classifier blocks your organization’s life sciences work, you can apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 * `general_harms`: the request falls under another usage-policy area. Benign work can also trigger this category.

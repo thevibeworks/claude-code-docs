@@ -22,6 +22,8 @@ Each active session displays the following information:
 
 3. Scroll to the **Active sessions** section (called **Where you're logged in** in the updated Settings layout).
 
+Apps you allowed to keep access to your name and email address appear under **External apps you signed in to with Claude**, where you can unlink them. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
+
 ## Terminate a session
 
 If you see a session you don't recognize or no longer need, you can terminate it remotely. This will log that device out of your Claude account, but not out of Claude Code.

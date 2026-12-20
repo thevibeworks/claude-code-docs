@@ -71,16 +71,18 @@ Entra ID differs from other providers in two ways. Both settings go in the issue
 | `admin`, and the server API key | Sees and changes everything | Creates, changes, and deletes them, and creates their keys |
 | `developer` or `user` | Sees and changes only what that caller created | Lists them, reads them, and runs sessions in them |
 
-`developer` and `user` have the same access. A caller with either role:
+`developer` and `user` have the same access to these resources. A caller with either role:
 
 * **Can’t see a resource that someone else created.** The resource is absent from lists, and a request for its ID gets the same answer as a request for an unknown ID. That includes everything created with the server API key before you turned on single sign-on.
 * **Can’t share a resource** with another caller or a group.
+
+The two roles differ if your server forwards session metadata to other services in request headers or agent tokens. A `developer` can set the forwarded keys to any value, but a `user` who sets one gets a `403` error. Those services might rely on the values, so give `developer` only to people you trust to choose them. Give everyone else `user`.
 
 Map `admin` to exact group names. An administrator can also start a session that uses any user’s vault. So give the role only to groups that you trust with every user’s MCP tokens.
 
 ## Let developers log in from a terminal
 
-Developers can log in through your identity provider and then use the `ant` CLI under their own identity, without the server API key. You do the first two steps, and each developer does the third.
+Developers can log in through your identity provider and then use the `ant` CLI under their own identity, without the server API key. You do the first two steps, and each developer does the last two.
 
 <Steps>
   <Step title="Register an application in your identity provider">
@@ -115,9 +117,25 @@ Developers can log in through your identity provider and then use the `ant` CLI 
 
     The server’s URL must be `https://`, or `http://` to `localhost`, `127.0.0.1`, or `::1`. With one of the [other redirect URIs](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#other-redirect-uris), add its flag to the command.
 
-    The command opens the provider’s sign-in page in a browser and then writes an `ant` CLI profile named `cma-server`. Pass `--profile cma-server` to any `ant` command, or run `ant profile activate cma-server` to make the profile the default.
+    The command opens the provider’s sign-in page in a browser and then writes an `ant` CLI profile named `cma-server`.
+  </Step>
+
+  <Step title="Point the ant CLI at the server">
+    Each developer keeps one terminal for this server and sets `ANTHROPIC_BASE_URL` there to the URL that `login` used. A new terminal needs the same command:
+
+    ```bash
+    export ANTHROPIC_BASE_URL=https://cma.example.com
+    ```
+
+    Without the variable, `ant` can send a request to `api.anthropic.com` instead of your server, even with the profile passed or activated. Any key, secret, or other data in the request goes there too. For example, `ant beta:worker` commands ignore `--profile`, and other commands stop using the active profile after `ant auth logout`.
+
+    Don’t run Claude Code or `docker compose` in that terminal, because they read the same variable.
+
+    With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server`. If you also use Claude Code, make sure that a different profile is the default. Otherwise, Claude Code can send your token to the Claude API.
   </Step>
 </Steps>
+
+If a developer’s worker sent its environment key to `api.anthropic.com`, [replace the key](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#replace-an-environment-key-for-your-own-workers).
 
 When the token expires, the developer runs `login` again. To have the `ant` CLI renew the token instead, add `offline_access` to `login_scopes`.
 

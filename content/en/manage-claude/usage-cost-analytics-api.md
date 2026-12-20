@@ -22,6 +22,7 @@ The Usage and Cost Analytics API is in beta. Send the `anthropic-beta: analytics
 Use this API to:
 
 * **Attribute spend:** Break down cost and token usage by workspace, API key, model, service tier, or the identity that made each request.
+* **Charge back by project:** In a Claude Enterprise organization, break down cost and token usage by [claude.ai project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 * **Find top consumers:** Rank results by tokens, requests, or cost to answer questions such as “which API keys spend the most this month?”
 * **Build time series:** Split results into daily, hourly, or per-minute buckets for dashboards and finance reports.
 * **Integrate once:** The same endpoints, parameters, and response fields serve Claude Console and Claude Enterprise organizations.
@@ -192,6 +193,47 @@ Get daily token usage for the first week of September, one row for each model an
     puts "#{row.starting_at} #{row.group.model}: #{row.usage.total_tokens}"
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::{
+          BetaAnalyticsTimeBucketWidth,
+          usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+          .group_by([BetaAnalyticsUsageGroupBy::Model])
+          .limit(10)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{} {}: {}",
+              row.starting_at,
+              row.group.model.as_deref().unwrap_or("none"),
+              row.usage.total_tokens
+          );
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The response has one row for each model and day that has usage, largest `total_tokens` first. This example shows a single row:
@@ -264,9 +306,17 @@ If you call these endpoints with an Admin API key, give the service that collect
 * **Rows are combinations:** Each row is one combination of the grouped dimensions. With no `group_by[]` and no `time_bucket_width`, the response is a single row that totals the whole range.
 * **Time buckets are optional:** Set `time_bucket_width` to `1m`, `1h`, or `1d` to split each combination by UTC bucket; each row’s `starting_at` and `ending_at` are then its bucket’s bounds. Buckets with no usage or cost produce no rows.
 * **Ranked by default:** The `order_by` metric ranks rows across the whole range, largest first by default. `order=asc` reverses the order. To build a time series, set `time_bucket_width` and `order_by=time`. Rows then come back one time bucket after another, newest bucket first by default. `order=asc` puts the oldest first. Within each bucket, the largest rows come first. A recent bucket might also have no rows because its data hasn’t arrived (see [Data freshness](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness)).
-* **Filters work alongside grouping:** Most dimensions you can group by have a matching list filter in bracket notation, such as `models[]=claude-opus-5-5`. Repeat the parameter to pass several values, up to 100. Multiple values for the same filter are combined with OR, and different filters are combined with AND. Filters and `group_by[]` are independent; you can filter by any dimension with or without grouping by it, or the reverse.
+* **Filters work with or without grouping:** Most dimensions you can group by have a matching list filter. A misspelled model name matches nothing and returns no error.
+* **Filters combine:** Each filter takes up to 100 values. In a query string, use bracket notation, such as `models[]=claude-opus-5-5`, and repeat the filter for each value. The API combines one filter’s values with OR, and it combines different filters with AND.
 
-Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing; the exception is `rbac_group_id`, which returns an error instead when teams aren’t available to your organization. `organization_id` and its `organization_ids[]` filter also return an error instead, for any caller except a parent organization’s key; see [Report across a parent organization](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization). The [usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list) and [cost](https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list) API reference lists every dimension, filter, and value.
+Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing. These dimensions return an error instead:
+
+* **`rbac_group_id`:** It returns an error when teams aren’t available to your organization.
+* **`organization_id`:** The dimension and its `organization_ids` (curl: `organization_ids[]`; java: `organizationIds`; php: `organizationIDs`; csharp: `OrganizationIds`; go: `OrganizationIDs`) filter return an error for any caller except a parent organization’s key. See [Report across a parent organization](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
+* **`claude_project_id` and project tags:** Grouping or filtering by either returns a `400` error except for Claude Enterprise organizations with [access to project tags](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags#before-you-begin). Separate [rules for parent organization keys](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#if-you-use-a-parent-organizations-key) apply.
+* **Chat and session tags:** The rules for project tags also apply when you [include chat and session tags](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags).
+
+The API reference for the [usage endpoint](https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list) and the [cost endpoint](https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list) lists every dimension, filter, and value.
 
 ### Actors
 
@@ -437,6 +487,40 @@ For example, to see a week of usage for one workspace and one API key, broken do
     puts "#{row.group.service_tier}: #{row.usage.total_tokens}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .workspace_ids(["wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"])
+          .api_key_ids(["apikey_01Rj2N8SVvo6BePZj99NhmiT"])
+          .group_by([BetaAnalyticsUsageGroupBy::ServiceTier])
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          let tier = row.group.service_tier.as_ref();
+          let tier = tier.map_or("none", |tier| tier.as_str());
+          println!("{tier}: {}", row.usage.total_tokens);
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 To look up API key and workspace IDs, use the [List API Keys](https://platform.claude.com/docs/en/api/organization/api_keys/list) and [List Workspaces](https://platform.claude.com/docs/en/api/organization/workspaces/list) endpoints or the Claude Console.
@@ -593,6 +677,40 @@ To find which users, service accounts, and API keys made the most requests in a 
   page.auto_paging_each do |row|
     puts "#{row.group.actor}: #{row.usage.requests}"
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::usage::{
+          BetaAnalyticsUsageGroupBy, BetaAnalyticsUsageOrderBy, UsageListParams,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .group_by([BetaAnalyticsUsageGroupBy::Actor])
+          .order_by(BetaAnalyticsUsageOrderBy::Requests)
+          .limit(25)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          println!("{:?}: {:?}", row.group.actor, row.usage.requests);
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -751,6 +869,43 @@ Two extra dimensions exist only on this endpoint and don’t count toward the fi
     puts "#{group.model} #{group.cost_type} #{group.token_type}: #{row.cost.amount}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::cost::{BetaAnalyticsCostGroupBy, CostListParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .group_by([
+              BetaAnalyticsCostGroupBy::Model,
+              BetaAnalyticsCostGroupBy::CostType,
+              BetaAnalyticsCostGroupBy::TokenType,
+          ])
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{:?} {:?} {:?}: {}",
+              row.group.model, row.group.cost_type, row.group.token_type, row.cost.amount
+          );
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 For each model, the response has five `tokens` rows (one for every token type) plus one row each for `web_search`, `code_execution`, and `session_usage`. One of those rows:
@@ -785,6 +940,7 @@ The `group` object carries every dimension and is abbreviated here. With `group_
 * Timestamps are RFC 3339 with a UTC offset, for example `2026-09-01T00:00:00Z`. `starting_at` is inclusive and `ending_at` is exclusive.
 * `starting_at` must be on or after January 1, 2026, and within the last 365 days. A request can span at most 31 days; `ending_at` defaults to 31 days after `starting_at` or the current time, whichever is earlier.
 * `ending_at` is required whenever `time_bucket_width` is set, and with `time_bucket_width=1m` a request can span at most 24 hours.
+* A request that groups by claude.ai project or project tag has its own limits on the range, the time bucket, and `ending_at`. See [Limits on grouping by project or project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#limits-on-grouping).
 * Both ends of the range are rounded down to a UTC bucket boundary, or to the hour when `time_bucket_width` isn’t set. For example, with `time_bucket_width=1h`, a `starting_at` of `2026-09-01T10:43:00Z` is treated as `2026-09-01T10:00:00Z` and an `ending_at` of `2026-09-01T15:43:00Z` as `2026-09-01T15:00:00Z`, so the response covers 10:00 to 15:00 UTC.
 
 ## Data freshness
@@ -952,6 +1108,41 @@ This request gets October’s cost for each child organization:
   page.auto_paging_each do |row|
     puts "#{row.group.organization_id}: #{row.cost.amount} cents"
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::cost::{BetaAnalyticsCostGroupBy, CostListParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-11-01T00:00:00Z")?)
+          .group_by([BetaAnalyticsCostGroupBy::OrganizationId])
+          .limit(100)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{}: {} cents",
+              row.group.organization_id.as_deref().unwrap_or("none"),
+              row.cost.amount
+          );
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1148,6 +1339,46 @@ and after:
   page.auto_paging_each do |row|
     puts "#{row.starting_at} #{row.group.model}: #{row.usage.total_tokens}"
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::{
+          BetaAnalyticsTimeBucketWidth,
+          usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+          .group_by([BetaAnalyticsUsageGroupBy::Model])
+          .limit(1000)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{} {}: {}",
+              row.starting_at,
+              row.group.model.as_deref().unwrap_or("none"),
+              row.usage.total_tokens
+          );
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1402,6 +1633,61 @@ Daily cost by workspace, model, service tier, context window, and inference geo,
       "#{row.cost.amount}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::{
+          BetaAnalyticsTimeBucketWidth,
+          cost::{BetaAnalyticsCostGroupBy, CostListParams},
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+          .group_by([
+              BetaAnalyticsCostGroupBy::WorkspaceId,
+              BetaAnalyticsCostGroupBy::Model,
+              BetaAnalyticsCostGroupBy::ServiceTier,
+              BetaAnalyticsCostGroupBy::ContextWindow,
+              BetaAnalyticsCostGroupBy::InferenceGeo,
+              BetaAnalyticsCostGroupBy::CostType,
+              BetaAnalyticsCostGroupBy::TokenType,
+          ])
+          .limit(1000)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          let group = row.group;
+          println!(
+              "{} {:?} {:?} {:?} {:?} {:?} {:?} {:?}: {}",
+              row.starting_at,
+              group.workspace_id,
+              group.model,
+              group.service_tier,
+              group.context_window,
+              group.inference_geo,
+              group.cost_type,
+              group.token_type,
+              row.cost.amount
+          );
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Migrate from the Claude Enterprise usage and cost reports
@@ -1412,6 +1698,7 @@ This section is for Claude Enterprise organizations that call the [Claude Enterp
 * Grouping by `actor` or `actor_type` together with other dimensions, on both usage and cost
 * Rows ranked by a metric of your choice across the whole range, or ordered by time bucket
 * One integration that also serves Claude Console organizations
+* [Usage and cost by claude.ai project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags) if your organization has access to project tags
 
 Your key, the earliest date, the 365-day lookback and 31-day span, the filter and dimension names and values (except `user_ids[]` and the Claude Tag product value), the user `actor` fields, the metric and amount fields, `data_refreshed_at`, the cursor rules, and the [organization-level rate limit](https://platform.claude.com/docs/en/manage-claude/analytics-api#working-with-the-api) carry over. The only new header is the `analytics-usage-cost-2026-08-24` beta header. What changes:
 
@@ -1566,6 +1853,29 @@ Per-user cost for a month, before:
       puts "#{row.actor.user_id}: #{row.amount}"
     end
   end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let params = UserCostReportListParams::builder()
+      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+      .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+      .limit(100)
+      .build();
+  let mut rows = client
+      .beta()
+      .organization()
+      .analytics()
+      .user_cost_report()
+      .list(params)
+      .auto_pager();
+
+  while let Some(row) = rows.try_next().await? {
+      if let BetaAnalyticsCostUsersItemActor::User(actor) = row.actor {
+          println!("{}: {}", actor.user_id, row.amount);
+      }
+  }
   ```
 </CodeGroup>
 
@@ -1745,6 +2055,47 @@ and after, adding a breakdown by product:
       puts "#{actor.user_id} #{row.group.product}: #{row.cost.amount}"
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client, Timestamp,
+      types::beta::organization::analytics::{
+          BetaAnalyticsActor, BetaAnalyticsActorType,
+          cost::{BetaAnalyticsCostGroupBy, CostListParams},
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .actor_types([BetaAnalyticsActorType::UserActor])
+          .group_by([
+              BetaAnalyticsCostGroupBy::Actor,
+              BetaAnalyticsCostGroupBy::Product,
+          ])
+          .limit(100)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
+
+      while let Some(row) = rows.try_next().await? {
+          if let Some(BetaAnalyticsActor::User(actor)) = row.group.actor {
+              let product = row.group.product.as_deref().unwrap_or("none");
+              println!("{} {product}: {}", actor.user_id, row.cost.amount);
+          }
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 

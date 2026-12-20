@@ -226,6 +226,22 @@ Here’s an example that asks Claude to perform a calculation:
 
   puts message.to_json
   ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let prompt = "Use the code execution tool to calculate the mean and standard deviation of \
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]";
+  let question = MessageParam::user(prompt);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
+  let response = client.messages().create(params).await?;
+  println!("{}", serde_json::to_string_pretty(&response)?);
+  ```
 </CodeGroup>
 
 The response interleaves `server_tool_use` blocks (the commands Claude ran) with their tool result blocks, followed by Claude’s text. The top level also includes a `container` object whose `id` you can [reuse across requests](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#container-reuse). See [Response format](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#response-format) for the block shapes.
@@ -554,6 +570,28 @@ The Python environment can process various file types uploaded through the Files
   )
 
   puts response.to_json
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  // Upload a file
+  let upload = Upload::from_path("data.csv").await?;
+  let file = client.files().upload(upload).await?;
+
+  // Use the file_id with code execution
+  let question = MessageParam::user([
+      ContentBlockParam::text("Analyze this CSV data"),
+      ContentBlockParam::container_upload(file.id),
+  ]);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
+  let response = client.messages().create(params).await?;
+  println!("{}", serde_json::to_string_pretty(&response)?);
   ```
 </CodeGroup>
 
@@ -892,6 +930,46 @@ When Claude saves files to its output directory during code execution (see [How 
     puts "Downloaded: #{file_metadata.filename}"
   end
   ```
+
+  ```rust Rust
+  // Initialize the client
+  let client = Client::from_env()?;
+
+  // Request code execution that creates files
+  let question =
+      MessageParam::user("Create a matplotlib visualization and save it as output.png");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
+  let response = client.messages().create(params).await?;
+
+  // Extract file IDs from the response
+  let file_ids: Vec<_> = response
+      .content
+      .iter()
+      .filter_map(|block| match block {
+          ContentBlock::BashCodeExecutionToolResult(block)
+              if let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content =>
+          {
+              Some(&result.content)
+          }
+          _ => None,
+      })
+      .flatten()
+      .map(|output| &output.file_id)
+      .collect();
+
+  // Download the created files
+  for file_id in file_ids {
+      let metadata = client.files().retrieve_metadata(file_id).await?;
+      let content = client.files().download(file_id).await?;
+      content.save_to(&metadata.filename).await?;
+      println!("Downloaded: {}", metadata.filename);
+  }
+  ```
 </CodeGroup>
 
 #### How generated files are captured
@@ -1088,7 +1166,7 @@ An expired container can’t be reused: requests that reference it return an err
 
 ### `pause_turn` stop reason
 
-The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running turn. You may provide the response back as-is in a subsequent request to let Claude continue its turn, or modify the content if you want to interrupt the conversation.
+The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running turn. Pass the response back as-is in a subsequent request to [let Claude continue its turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn).
 
 Send the response’s container ID back with that request (see [Container reuse](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#container-reuse)). Without it, the request runs in a new container, and files from earlier in the turn are lost.
 
@@ -1423,6 +1501,41 @@ Containers expire 30 days after creation. After about 5 minutes of inactivity a 
 
   puts response2.to_json
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+
+      // First request: create a file with a random number in a new container
+      let question =
+          MessageParam::user("Write a file with a random number and save it to '/tmp/number.txt'");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(CodeExecutionTool20250825::new())
+          .build();
+      let response = client.messages().create(params).await?;
+      let container = response
+          .container
+          .context("The response has no container")?;
+
+      // Second request: pass the container ID back so Claude reuses the same container
+      let question =
+          MessageParam::user("Read the number from '/tmp/number.txt' and calculate its square");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .container(container.id)
+          .add_tool(CodeExecutionTool20250825::new())
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{}", serde_json::to_string_pretty(&response)?);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Using code execution with other execution tools
@@ -1527,7 +1640,7 @@ To upgrade, update the tool type in your API requests:
 
 ## Data retention
 
-Code execution runs in server-side sandbox containers. Container data, including execution artifacts, uploaded files, and outputs, is retained for up to 30 days. This retention applies to all data processed within the container environment. Files that code execution creates in the [Files API](https://platform.claude.com/docs/en/build-with-claude/files) (retrievable with `client.files.download()` (csharp, go: `client.Files.Download()`; java: `client.files().download()`; php: `$client->files->download()`)) persist until explicitly deleted.
+Code execution runs in server-side sandbox containers. Container data, including execution artifacts, uploaded files, and outputs, is retained for up to 30 days. This retention applies to all data processed within the container environment. Files that code execution creates in the [Files API](https://platform.claude.com/docs/en/build-with-claude/files) (retrievable with `GET /v1/files/{file_id}/content` (cli: `ant files download`; python, typescript, ruby: `client.files.download()`; csharp, go: `client.Files.Download()`; java, rust: `client.files().download()`; php: `$client->files->download()`)) persist until you delete them.
 
 ## Next steps
 
@@ -1555,13 +1668,11 @@ Code execution tool is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

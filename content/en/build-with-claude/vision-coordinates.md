@@ -434,6 +434,51 @@ First check which resolution tier your model is on (see [Resolution and token co
   # The A4 example from "How Claude resizes and pads images":
   p resized_size(1075, 1520) # => [924, 1307]
   ```
+
+  ```rust Rust
+  /// Visual tokens consumed by an image: one token for each 28x28 pixel patch.
+  fn count_image_tokens(width: u32, height: u32) -> u32 {
+      width.div_ceil(28) * height.div_ceil(28)
+  }
+
+  /// The size Claude resizes an image to before padding, as (width, height).
+  ///
+  /// Pass max_edge 1568 and max_tokens 1568 for the standard resolution tier, or 2576 and 4784 for
+  /// the high-resolution tier. Images that already fit within the limits are returned unchanged.
+  ///
+  /// The A4 example from "How Claude resizes and pads images":
+  /// resized_size(1075, 1520, 1568, 1568) returns (924, 1307).
+  fn resized_size(width: u32, height: u32, max_edge: u32, max_tokens: u32) -> (u32, u32) {
+      let fits = |width: u32, height: u32| {
+          width.max(height).next_multiple_of(28) <= max_edge
+              && count_image_tokens(width, height) <= max_tokens
+      };
+
+      if fits(width, height) {
+          return (width, height);
+      }
+      if height > width {
+          let (resized_height, resized_width) = resized_size(height, width, max_edge, max_tokens);
+          return (resized_width, resized_height);
+      }
+
+      // The short edge rounds half to even, matching the live API at exact 0.5 ties.
+      let aspect_ratio = f64::from(width) / f64::from(height);
+      let short_edge = |long: u32| (f64::from(long) / aspect_ratio).round_ties_even().max(1.0) as u32;
+
+      // Binary search along the long edge for the largest aspect-preserving size that fits.
+      let (mut lo, mut hi) = (1, width); // lo always fits; hi never fits
+      while lo + 1 < hi {
+          let mid = (lo + hi) / 2;
+          if fits(mid, short_edge(mid)) {
+              lo = mid;
+          } else {
+              hi = mid;
+          }
+      }
+      (lo, short_edge(lo))
+  }
+  ```
 </CodeGroup>
 
 1. Resize the image to the dimensions returned by the resize helper. If the image already fits within the model’s limits, the helper returns its dimensions unchanged and no resize is needed.
@@ -646,6 +691,33 @@ Screenshots and zoom images that you return to the [computer use](https://platfo
   # back onto the 1075x1520 original like this:
   rel_x, rel_y = to_relative_coordinates(462, 653.5, 1075, 1520)
   p [rel_x * 1075, rel_y * 1520] # => [537.5, 760.0]
+  ```
+
+  ```rust Rust
+  // This helper calls resized_size from the resize example on this page.
+
+  /// Map a pixel coordinate returned by Claude to relative coordinates in [0, 1].
+  ///
+  /// Pass the dimensions of the image you uploaded, and the same tier limits used for resized_size.
+  fn to_relative_coordinates(
+      x: f64,
+      y: f64,
+      original_width: u32,
+      original_height: u32,
+      max_edge: u32,
+      max_tokens: u32,
+  ) -> (f64, f64) {
+      let (width, height) = resized_size(original_width, original_height, max_edge, max_tokens);
+      (x / f64::from(width), y / f64::from(height))
+  }
+
+  fn main() {
+      // A table corner Claude returns at (462, 653.5) on the resized A4 page maps
+      // back onto the 1075x1520 original like this:
+      let (rel_x, rel_y) = to_relative_coordinates(462.0, 653.5, 1075, 1520, 1568, 1568);
+      let original_point = (rel_x * 1075.0, rel_y * 1520.0);
+      println!("{original_point:?}"); // (537.5, 760.0)
+  }
   ```
 </CodeGroup>
 

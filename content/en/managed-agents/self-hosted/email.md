@@ -50,7 +50,7 @@ description: Connect your self-hosted Claude Managed Agents server to an SMTP se
        IFS= read -rs SMTP_PASSWORD
        ```
 
-       Then, add it to the `cma-server-keys` Secret with this command, which keeps the Secret’s other keys. If `server.secretName` is set, use that name instead. If your values file has `earlierNames: true`, find the names to use on this page in [Kubernetes: the names of your objects](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#object-names).
+       Then, add it to the `cma-server-keys` Secret with this command, which keeps the Secret’s other keys. If `server.secretName` is set, use that name instead. If your values file has `earlierNames: true`, find the names to use on this page in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
        ```bash
        [ -n "$SMTP_PASSWORD" ] && printf '{"data":{"CMA_MAIL__PASSWORD":"%s"}}' "$(printf %s "$SMTP_PASSWORD" | base64 | tr -d '\n')" \
@@ -102,7 +102,7 @@ The command says whether the SMTP server accepted the email. If it fails, see [S
 
 Then, [turn on risk detection for your agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/setup).
 
-## Implementation details
+## Technical details
 
 ### Trust your own certificate authority
 

@@ -49,6 +49,7 @@ To learn more, refer to the following articles:
 | Turn Explore (beta) on or off              |      |       | ✅     | ✅             |
 | Feature or remove artifacts on Explore     |      | ✅     | ✅     | ✅             |
 | View Explore usage                         |      |       | ✅     | ✅             |
+| Turn Claude Duet on or off (Team plans)    |      |       | ✅     | ✅             |
 
 ## Membership management
 
@@ -67,12 +68,13 @@ To learn more, refer to the following articles:
 
 ## Security and data controls (Team and Enterprise plans)
 
-|                                     | User | Admin | Owner | Primary Owner |
-| ----------------------------------- | ---- | ----- | ----- | ------------- |
-| Request data exports                |      |       |       | ✅             |
-| Request Primary Ownership transfers |      |       |       | ✅             |
-| Manage SSO / auth                   |      |       | ✅     | ✅             |
-| Manage<br>feedback settings         |      |       | ✅     | ✅             |
+|                                                         | User | Admin | Owner | Primary Owner |
+| ------------------------------------------------------- | ---- | ----- | ----- | ------------- |
+| Request data exports                                    |      |       |       | ✅             |
+| Request Primary Ownership transfers                     |      |       |       | ✅             |
+| Manage SSO / auth                                       |      |       | ✅     | ✅             |
+| Manage<br>feedback settings                             |      |       | ✅     | ✅             |
+| Delete the organization's Claude Duet data (Team plans) |      |       | ✅     | ✅             |
 
 ## Security and data controls (Enterprise plan only)
 
@@ -83,9 +85,11 @@ To learn more, refer to the following articles:
 
 ## Usage analytics (Enterprise plans)
 
-|                      | User | Admin | Owner | Primary Owner |
-| -------------------- | ---- | ----- | ----- | ------------- |
-| View usage analytics |      | ✅     | ✅     | ✅             |
+|                                                                | User | Admin | Owner | Primary Owner |
+| -------------------------------------------------------------- | ---- | ----- | ----- | ------------- |
+| View usage analytics                                           |      | ✅     | ✅     | ✅             |
+| Use smart reports and Smart Reports MCP (beta), when turned on |      | ✅     | ✅     | ✅             |
+| Turn smart reports and Smart Reports MCP (beta) on or off      |      |       | ✅     | ✅             |
 
 ## Usage analytics (Team plans)
 

@@ -1142,19 +1142,25 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlockParam>`
+              - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `required string Text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `BetaCacheControlEphemeral? CacheControl`
+                  - `JsonElement Type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `BetaImageTransformationsParam? Transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `bool IsError`
 
@@ -1212,7 +1218,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonElement Type = "tool_addition"`
@@ -1256,7 +1262,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonElement Type = "tool_definition"`
 
@@ -3332,7 +3338,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -3455,7 +3461,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -3985,49 +3991,11 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string userProfileID` (header parameter)
 
@@ -4808,17 +4776,37 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -4836,17 +4824,18 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `class BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `JsonElement Type = "compaction"`
 
       - `required string? Content`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `required string? EncryptedContent`
 
@@ -4858,7 +4847,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `IReadOnlyList<ToolChange>? ToolChanges`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `class BetaResponseToolAdditionBlock`
 
@@ -7039,7 +7028,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
           - `FrontierLlm("frontier_llm")`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `ReasoningExtraction("reasoning_extraction")`
 
@@ -7230,7 +7219,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `FrontierLlm("frontier_llm")`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `ReasoningExtraction("reasoning_extraction")`
 
@@ -7987,11 +7976,12 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
       - `class BetaFallbackBlock`
 
@@ -8056,7 +8046,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         - `required long? EstimatedTokens`
 
-          Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+          Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
         - `required string Thinking`
 
@@ -8114,6 +8104,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
+- `AnthropicCmekNotApprovedException` (HTTP status 400, error code `cmek_not_approved`)
+
+  Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
+
 - `AnthropicCompactionBlockAmbiguousException` (HTTP status 400, error code `compaction_block_ambiguous`)
 
   `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
@@ -8153,6 +8147,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `AnthropicInferenceGeoRequiredException` (HTTP status 400, error code `inference_geo_required`)
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+- `AnthropicBetaMcpServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `AnthropicMediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
 
@@ -8222,6 +8220,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
+- `AnthropicBetaOrganizationMcpServersDisabledException` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `AnthropicOrganizationMediaUrlsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `AnthropicUserProfileBillingNotAuthorizedException` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
   The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
@@ -8254,6 +8260,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
+- `AnthropicSchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
 - `AnthropicCmekKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -8276,10 +8286,7 @@ using Messages = Anthropic.Models.Messages;
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = Messages::Model.ClaudeOpus5_5,
 };
 
@@ -8383,10 +8390,7 @@ var client = new AnthropicBedrockMantleClient();
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -9520,19 +9524,25 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlockParam>`
+              - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `required string Text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `BetaCacheControlEphemeral? CacheControl`
+                  - `JsonElement Type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `BetaImageTransformationsParam? Transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `bool IsError`
 
@@ -9590,7 +9600,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonElement Type = "tool_addition"`
@@ -9634,7 +9644,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonElement Type = "tool_definition"`
 
@@ -11710,7 +11720,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -11833,7 +11843,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -12234,49 +12244,11 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string userProfileID` (header parameter)
 
@@ -12350,6 +12322,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
 
+- `AnthropicBetaMcpServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `AnthropicMediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
 
   The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
@@ -12382,6 +12358,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
+- `AnthropicBetaOrganizationMcpServersDisabledException` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `AnthropicOrganizationMediaUrlsDisabledException` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
 - `AnthropicRequestBodyTooLargeAfterDecodingException` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
   The compressed request body exceeds the request size limit once decoded.
@@ -12403,10 +12387,7 @@ using Messages = Anthropic.Models.Messages;
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = Messages::Model.ClaudeOpus5_5,
 };
 
@@ -12438,10 +12419,7 @@ var client = new AnthropicBedrockMantleClient();
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -14016,19 +13994,25 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `string`
 
-          - `IReadOnlyList<BetaTextBlockParam>`
+          - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-            - `JsonElement Type = "text"`
+            - `class BetaTextBlockParam`
 
-            - `required string Text`
+            - `class BetaMcpToolResultImageBlockParam`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `BetaCacheControlEphemeral? CacheControl`
+              - `JsonElement Type = "image"`
 
-              Create a cache control breakpoint at this content block.
+              - `required BetaMcpToolResultImageBlockParamSource Source`
 
-            - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                The image's media type and base64 data.
+
+                - `class BetaBase64ImageSource`
+
+              - `BetaImageTransformationsParam? Transformations`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `bool IsError`
 
@@ -14086,7 +14070,7 @@ Console.WriteLine(betaMessageTokensCount);
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `JsonElement Type = "tool_addition"`
@@ -14130,7 +14114,7 @@ Console.WriteLine(betaMessageTokensCount);
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `JsonElement Type = "tool_definition"`
 
@@ -16206,7 +16190,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `class BetaRequestToolRemovalBlock`
@@ -17487,7 +17471,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         pattern: ^srvtoolu_[a-zA-Z0-9_]+$
 
-### Beta Browser Javascript Exec Config
+### Beta Browser JavaScript Exec Config
 
 - `class BetaBrowserJavascriptExecConfig`
 
@@ -17501,7 +17485,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Beta Browser Javascript Exec Input
+### Beta Browser JavaScript Exec Input
 
 - `class BetaBrowserJavascriptExecInput`
 
@@ -17517,7 +17501,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Beta Browser Javascript Exec Tool Use Block
+### Beta Browser JavaScript Exec Tool Use Block
 
 - `class BetaBrowserJavascriptExecToolUseBlock`
 
@@ -23410,17 +23394,18 @@ Console.WriteLine(betaMessageTokensCount);
 
 - `class BetaCompactionBlock`
 
-  A compaction block returned when autocompact is triggered.
+  A summary that stands in for the messages it summarizes.
 
-  When content is None, it indicates the compaction failed to produce a valid
-  summary (e.g., malformed output from the model). Clients may round-trip
-  compaction blocks with null content; the server treats them as no-ops.
+  A block that carries a `signature` (the compact-2026-09-04 beta) never has
+  null content. A block without a `signature` has null content when no
+  summary was produced. A block with null content can be sent back as
+  returned, and the server ignores it.
 
   - `JsonElement Type = "compaction"`
 
   - `required string? Content`
 
-    Summary of compacted content, or null if compaction failed
+    The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
   - `required string? EncryptedContent`
 
@@ -23432,7 +23417,7 @@ Console.WriteLine(betaMessageTokensCount);
 
   - `IReadOnlyList<ToolChange>? ToolChanges`
 
-    The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+    Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
     - `class BetaResponseToolAdditionBlock`
 
@@ -25623,7 +25608,7 @@ Console.WriteLine(betaMessageTokensCount);
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
       - `JsonElement Type = "tool_addition"`
@@ -25667,7 +25652,7 @@ Console.WriteLine(betaMessageTokensCount);
 
           A tool defined by value: `definition` is a `tools` entry (any kind
           `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-          also requires the `mcp-client-2026-09-15` beta.
+          also requires `mcp-client-2026-09-15` or a later MCP beta.
 
           - `JsonElement Type = "tool_definition"`
 
@@ -31044,17 +31029,37 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `string`
 
-      - `IReadOnlyList<BetaTextBlock>`
+      - `IReadOnlyList<BetaMcpToolResultContent>`
 
-        - `JsonElement Type = "text"`
+        - `class BetaTextBlock`
 
-        - `required IReadOnlyList<BetaTextCitation>? Citations`
+        - `class BetaMcpToolResultImageBlock`
 
-          Citations supporting the text block.
+          An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+          - `JsonElement Type = "image"`
 
-        - `required string Text`
+          - `required BetaMcpToolResultImageBlockSource Source`
+
+            The image's media type and base64 data.
+
+            - `class BetaBase64ImageSource`
+
+              - `JsonElement Type = "base64"`
+
+              - `required string Data`
+
+                format: byte
+
+              - `required MediaType MediaType`
+
+                - `ImageJpeg("image/jpeg")`
+
+                - `ImagePng("image/png")`
+
+                - `ImageGif("image/gif")`
+
+                - `ImageWebP("image/webp")`
 
     - `required bool IsError`
 
@@ -31072,17 +31077,18 @@ Console.WriteLine(betaMessageTokensCount);
 
   - `class BetaCompactionBlock`
 
-    A compaction block returned when autocompact is triggered.
+    A summary that stands in for the messages it summarizes.
 
-    When content is None, it indicates the compaction failed to produce a valid
-    summary (e.g., malformed output from the model). Clients may round-trip
-    compaction blocks with null content; the server treats them as no-ops.
+    A block that carries a `signature` (the compact-2026-09-04 beta) never has
+    null content. A block without a `signature` has null content when no
+    summary was produced. A block with null content can be sent back as
+    returned, and the server ignores it.
 
     - `JsonElement Type = "compaction"`
 
     - `required string? Content`
 
-      Summary of compacted content, or null if compaction failed
+      The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
     - `required string? EncryptedContent`
 
@@ -31094,7 +31100,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `IReadOnlyList<ToolChange>? ToolChanges`
 
-      The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+      Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
       - `class BetaResponseToolAdditionBlock`
 
@@ -33275,7 +33281,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 
@@ -34362,19 +34368,25 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `string`
 
-      - `IReadOnlyList<BetaTextBlockParam>`
+      - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-        - `JsonElement Type = "text"`
+        - `class BetaTextBlockParam`
 
-        - `required string Text`
+        - `class BetaMcpToolResultImageBlockParam`
 
-          minLength: 1
+          An image from an MCP tool's result, sent back from an earlier response.
 
-        - `BetaCacheControlEphemeral? CacheControl`
+          - `JsonElement Type = "image"`
 
-          Create a cache control breakpoint at this content block.
+          - `required BetaMcpToolResultImageBlockParamSource Source`
 
-        - `IReadOnlyList<BetaTextCitationParam>? Citations`
+            The image's media type and base64 data.
+
+            - `class BetaBase64ImageSource`
+
+          - `BetaImageTransformationsParam? Transformations`
+
+            Configures the transformations the server applies to this image before the model observes it.
 
     - `bool IsError`
 
@@ -34432,7 +34444,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `JsonElement Type = "tool_addition"`
@@ -34476,7 +34488,7 @@ Console.WriteLine(betaMessageTokensCount);
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `JsonElement Type = "tool_definition"`
 
@@ -36552,7 +36564,7 @@ Console.WriteLine(betaMessageTokensCount);
     instead be a reference to a tool defined earlier in `messages`, or a
     `tool_definition` object that carries an inline tool definition in
     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
     offered to the model from this point in the conversation onward.
 
   - `class BetaRequestToolRemovalBlock`
@@ -37524,7 +37536,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `FrontierLlm("frontier_llm")`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `ReasoningExtraction("reasoning_extraction")`
 
@@ -38389,7 +38401,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `FrontierLlm("frontier_llm")`
 
-      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
     - `ReasoningExtraction("reasoning_extraction")`
 
@@ -38977,141 +38989,600 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `string`
 
-    - `IReadOnlyList<BetaTextBlock>`
+    - `IReadOnlyList<BetaMcpToolResultContent>`
 
-      - `JsonElement Type = "text"`
+      - `class BetaTextBlock`
 
-      - `required IReadOnlyList<BetaTextCitation>? Citations`
+        - `JsonElement Type = "text"`
 
-        Citations supporting the text block.
+        - `required IReadOnlyList<BetaTextCitation>? Citations`
 
-        The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+          Citations supporting the text block.
 
-        - `class BetaCitationCharLocation`
+          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
 
-          - `JsonElement Type = "char_location"`
+          - `class BetaCitationCharLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "char_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-          - `required long EndCharIndex`
+            - `required string? DocumentTitle`
 
-          - `required string? FileID`
+            - `required long EndCharIndex`
 
-          - `required long StartCharIndex`
+            - `required string? FileID`
 
-            minimum: 0
+            - `required long StartCharIndex`
 
-        - `class BetaCitationPageLocation`
+              minimum: 0
 
-          - `JsonElement Type = "page_location"`
+          - `class BetaCitationPageLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "page_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-          - `required long EndPageNumber`
+            - `required string? DocumentTitle`
 
-          - `required string? FileID`
+            - `required long EndPageNumber`
 
-          - `required long StartPageNumber`
+            - `required string? FileID`
 
-            minimum: 1
+            - `required long StartPageNumber`
 
-        - `class BetaCitationContentBlockLocation`
+              minimum: 1
 
-          - `JsonElement Type = "content_block_location"`
+          - `class BetaCitationContentBlockLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "content_block_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long DocumentIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-          - `required long EndBlockIndex`
+            - `required string? DocumentTitle`
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required string? FileID`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-          - `required long StartBlockIndex`
+            - `required string? FileID`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `class BetaCitationsWebSearchResultLocation`
+              minimum: 0
 
-          - `JsonElement Type = "web_search_result_location"`
+          - `class BetaCitationsWebSearchResultLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "web_search_result_location"`
 
-          - `required string EncryptedIndex`
+            - `required string CitedText`
 
-          - `required string? Title`
+            - `required string EncryptedIndex`
 
-            maxLength: 512
+            - `required string? Title`
 
-          - `required string Url`
+              maxLength: 512
 
-        - `class BetaCitationSearchResultLocation`
+            - `required string Url`
 
-          - `JsonElement Type = "search_result_location"`
+          - `class BetaCitationSearchResultLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "search_result_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long EndBlockIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required long SearchResultIndex`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `required long SearchResultIndex`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `required string Source`
+              minimum: 0
 
-          - `required long StartBlockIndex`
+            - `required string Source`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `required string? Title`
+              minimum: 0
 
-      - `required string Text`
+            - `required string? Title`
+
+        - `required string Text`
+
+      - `class BetaMcpToolResultImageBlock`
+
+        An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+        - `JsonElement Type = "image"`
+
+        - `required BetaMcpToolResultImageBlockSource Source`
+
+          The image's media type and base64 data.
+
+          - `class BetaBase64ImageSource`
+
+            - `JsonElement Type = "base64"`
+
+            - `required string Data`
+
+              format: byte
+
+            - `required MediaType MediaType`
+
+              - `ImageJpeg("image/jpeg")`
+
+              - `ImagePng("image/png")`
+
+              - `ImageGif("image/gif")`
+
+              - `ImageWebP("image/webp")`
 
   - `required bool IsError`
 
   - `required string ToolUseID`
 
     pattern: ^[a-zA-Z0-9_-]+$
+
+### Beta MCP Tool Result Content
+
+- `class BetaMcpToolResultContent: union`
+
+  - `class BetaTextBlock`
+
+    - `JsonElement Type = "text"`
+
+    - `required IReadOnlyList<BetaTextCitation>? Citations`
+
+      Citations supporting the text block.
+
+      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+      - `class BetaCitationCharLocation`
+
+        - `JsonElement Type = "char_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+        - `required long EndCharIndex`
+
+        - `required string? FileID`
+
+        - `required long StartCharIndex`
+
+          minimum: 0
+
+      - `class BetaCitationPageLocation`
+
+        - `JsonElement Type = "page_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+        - `required long EndPageNumber`
+
+        - `required string? FileID`
+
+        - `required long StartPageNumber`
+
+          minimum: 1
+
+      - `class BetaCitationContentBlockLocation`
+
+        - `JsonElement Type = "content_block_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required string? FileID`
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `class BetaCitationsWebSearchResultLocation`
+
+        - `JsonElement Type = "web_search_result_location"`
+
+        - `required string CitedText`
+
+        - `required string EncryptedIndex`
+
+        - `required string? Title`
+
+          maxLength: 512
+
+        - `required string Url`
+
+      - `class BetaCitationSearchResultLocation`
+
+        - `JsonElement Type = "search_result_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required long SearchResultIndex`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `required string Source`
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `required string? Title`
+
+    - `required string Text`
+
+  - `class BetaMcpToolResultImageBlock`
+
+    An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+    - `JsonElement Type = "image"`
+
+    - `required BetaMcpToolResultImageBlockSource Source`
+
+      The image's media type and base64 data.
+
+      - `class BetaBase64ImageSource`
+
+        - `JsonElement Type = "base64"`
+
+        - `required string Data`
+
+          format: byte
+
+        - `required MediaType MediaType`
+
+          - `ImageJpeg("image/jpeg")`
+
+          - `ImagePng("image/png")`
+
+          - `ImageGif("image/gif")`
+
+          - `ImageWebP("image/webp")`
+
+### Beta MCP Tool Result Content Param
+
+- `class BetaMcpToolResultContentParam: union`
+
+  - `class BetaTextBlockParam`
+
+    - `JsonElement Type = "text"`
+
+    - `required string Text`
+
+      minLength: 1
+
+    - `BetaCacheControlEphemeral? CacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+      - `JsonElement Type = "ephemeral"`
+
+      - `Ttl Ttl`
+
+        The time-to-live for the cache control breakpoint.
+
+        This may be one the following values:
+
+        - `5m`: 5 minutes
+        - `1h`: 1 hour
+
+        Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=csharp) for details.
+
+        - `Ttl5m("5m")`
+
+        - `Ttl1h("1h")`
+
+    - `IReadOnlyList<BetaTextCitationParam>? Citations`
+
+      - `class BetaCitationCharLocationParam`
+
+        - `JsonElement Type = "char_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+          minLength: 1, maxLength: 500
+
+        - `required long EndCharIndex`
+
+        - `required long StartCharIndex`
+
+          minimum: 0
+
+      - `class BetaCitationPageLocationParam`
+
+        - `JsonElement Type = "page_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+          minLength: 1, maxLength: 500
+
+        - `required long EndPageNumber`
+
+        - `required long StartPageNumber`
+
+          minimum: 1
+
+      - `class BetaCitationContentBlockLocationParam`
+
+        - `JsonElement Type = "content_block_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+          minLength: 1, maxLength: 500
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `class BetaCitationWebSearchResultLocationParam`
+
+        - `JsonElement Type = "web_search_result_location"`
+
+        - `required string CitedText`
+
+        - `required string EncryptedIndex`
+
+        - `required string? Title`
+
+          minLength: 1, maxLength: 512
+
+        - `required string Url`
+
+          minLength: 1
+
+      - `class BetaCitationSearchResultLocationParam`
+
+        - `JsonElement Type = "search_result_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required long SearchResultIndex`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `required string Source`
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `required string? Title`
+
+  - `class BetaMcpToolResultImageBlockParam`
+
+    An image from an MCP tool's result, sent back from an earlier response.
+
+    - `JsonElement Type = "image"`
+
+    - `required BetaMcpToolResultImageBlockParamSource Source`
+
+      The image's media type and base64 data.
+
+      - `class BetaBase64ImageSource`
+
+        - `JsonElement Type = "base64"`
+
+        - `required string Data`
+
+          format: byte
+
+        - `required MediaType MediaType`
+
+          - `ImageJpeg("image/jpeg")`
+
+          - `ImagePng("image/png")`
+
+          - `ImageGif("image/gif")`
+
+          - `ImageWebP("image/webp")`
+
+    - `BetaImageTransformationsParam? Transformations`
+
+      Configures the transformations the server applies to this image before the model observes it.
+
+      - `OversizedImage OversizedImage`
+
+        What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+        - `Downsize("downsize")`
+
+        - `Error("error")`
+
+### Beta MCP Tool Result Image Block
+
+- `class BetaMcpToolResultImageBlock`
+
+  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+  - `JsonElement Type = "image"`
+
+  - `required BetaMcpToolResultImageBlockSource Source`
+
+    The image's media type and base64 data.
+
+    - `class BetaBase64ImageSource`
+
+      - `JsonElement Type = "base64"`
+
+      - `required string Data`
+
+        format: byte
+
+      - `required MediaType MediaType`
+
+        - `ImageJpeg("image/jpeg")`
+
+        - `ImagePng("image/png")`
+
+        - `ImageGif("image/gif")`
+
+        - `ImageWebP("image/webp")`
+
+### Beta MCP Tool Result Image Block Param
+
+- `class BetaMcpToolResultImageBlockParam`
+
+  An image from an MCP tool's result, sent back from an earlier response.
+
+  - `JsonElement Type = "image"`
+
+  - `required BetaMcpToolResultImageBlockParamSource Source`
+
+    The image's media type and base64 data.
+
+    - `class BetaBase64ImageSource`
+
+      - `JsonElement Type = "base64"`
+
+      - `required string Data`
+
+        format: byte
+
+      - `required MediaType MediaType`
+
+        - `ImageJpeg("image/jpeg")`
+
+        - `ImagePng("image/png")`
+
+        - `ImageGif("image/gif")`
+
+        - `ImageWebP("image/webp")`
+
+  - `BetaImageTransformationsParam? Transformations`
+
+    Configures the transformations the server applies to this image before the model observes it.
+
+    - `OversizedImage OversizedImage`
+
+      What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+      - `Downsize("downsize")`
+
+      - `Error("error")`
 
 ### Beta MCP Tool Use Block
 
@@ -40260,17 +40731,37 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -40288,17 +40779,18 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `class BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `JsonElement Type = "compaction"`
 
       - `required string? Content`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `required string? EncryptedContent`
 
@@ -40310,7 +40802,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `IReadOnlyList<ToolChange>? ToolChanges`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `class BetaResponseToolAdditionBlock`
 
@@ -42491,7 +42983,7 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `FrontierLlm("frontier_llm")`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `ReasoningExtraction("reasoning_extraction")`
 
@@ -42682,7 +43174,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `FrontierLlm("frontier_llm")`
 
-        The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+        The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
       - `ReasoningExtraction("reasoning_extraction")`
 
@@ -44302,19 +44794,25 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlockParam>`
+        - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlockParam`
 
-          - `required string Text`
+          - `class BetaMcpToolResultImageBlockParam`
 
-            minLength: 1
+            An image from an MCP tool's result, sent back from an earlier response.
 
-          - `BetaCacheControlEphemeral? CacheControl`
+            - `JsonElement Type = "image"`
 
-            Create a cache control breakpoint at this content block.
+            - `required BetaMcpToolResultImageBlockParamSource Source`
 
-          - `IReadOnlyList<BetaTextCitationParam>? Citations`
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+            - `BetaImageTransformationsParam? Transformations`
+
+              Configures the transformations the server applies to this image before the model observes it.
 
       - `bool IsError`
 
@@ -44372,7 +44870,7 @@ Console.WriteLine(betaMessageTokensCount);
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
           - `JsonElement Type = "tool_addition"`
@@ -44416,7 +44914,7 @@ Console.WriteLine(betaMessageTokensCount);
 
               A tool defined by value: `definition` is a `tools` entry (any kind
               `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-              also requires the `mcp-client-2026-09-15` beta.
+              also requires `mcp-client-2026-09-15` or a later MCP beta.
 
               - `JsonElement Type = "tool_definition"`
 
@@ -46492,7 +46990,7 @@ Console.WriteLine(betaMessageTokensCount);
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
     - `class BetaRequestToolRemovalBlock`
@@ -48175,19 +48673,25 @@ Console.WriteLine(betaMessageTokensCount);
 
             - `string`
 
-            - `IReadOnlyList<BetaTextBlockParam>`
+            - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-              - `JsonElement Type = "text"`
+              - `class BetaTextBlockParam`
 
-              - `required string Text`
+              - `class BetaMcpToolResultImageBlockParam`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `BetaCacheControlEphemeral? CacheControl`
+                - `JsonElement Type = "image"`
 
-                Create a cache control breakpoint at this content block.
+                - `required BetaMcpToolResultImageBlockParamSource Source`
 
-              - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                  The image's media type and base64 data.
+
+                  - `class BetaBase64ImageSource`
+
+                - `BetaImageTransformationsParam? Transformations`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `bool IsError`
 
@@ -48245,7 +48749,7 @@ Console.WriteLine(betaMessageTokensCount);
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `JsonElement Type = "tool_addition"`
@@ -48289,7 +48793,7 @@ Console.WriteLine(betaMessageTokensCount);
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `JsonElement Type = "tool_definition"`
 
@@ -50365,7 +50869,7 @@ Console.WriteLine(betaMessageTokensCount);
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -50488,7 +50992,7 @@ Console.WriteLine(betaMessageTokensCount);
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -50795,7 +51299,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `required long? EstimatedTokens`
 
-      Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+      Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
     - `required string Thinking`
 
@@ -50969,7 +51473,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `required long? EstimatedTokens`
 
-        Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+        Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
       - `required string Thinking`
 
@@ -51681,17 +52185,37 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -51709,17 +52233,18 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `class BetaCompactionBlock`
 
-      A compaction block returned when autocompact is triggered.
+      A summary that stands in for the messages it summarizes.
 
-      When content is None, it indicates the compaction failed to produce a valid
-      summary (e.g., malformed output from the model). Clients may round-trip
-      compaction blocks with null content; the server treats them as no-ops.
+      A block that carries a `signature` (the compact-2026-09-04 beta) never has
+      null content. A block without a `signature` has null content when no
+      summary was produced. A block with null content can be sent back as
+      returned, and the server ignores it.
 
       - `JsonElement Type = "compaction"`
 
       - `required string? Content`
 
-        Summary of compacted content, or null if compaction failed
+        The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
       - `required string? EncryptedContent`
 
@@ -51731,7 +52256,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `IReadOnlyList<ToolChange>? ToolChanges`
 
-        The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+        Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
         - `class BetaResponseToolAdditionBlock`
 
@@ -53912,7 +54437,7 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `FrontierLlm("frontier_llm")`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `ReasoningExtraction("reasoning_extraction")`
 
@@ -54071,7 +54596,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 
@@ -55430,17 +55955,37 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `string`
 
-          - `IReadOnlyList<BetaTextBlock>`
+          - `IReadOnlyList<BetaMcpToolResultContent>`
 
-            - `JsonElement Type = "text"`
+            - `class BetaTextBlock`
 
-            - `required IReadOnlyList<BetaTextCitation>? Citations`
+            - `class BetaMcpToolResultImageBlock`
 
-              Citations supporting the text block.
+              An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              - `JsonElement Type = "image"`
 
-            - `required string Text`
+              - `required BetaMcpToolResultImageBlockSource Source`
+
+                The image's media type and base64 data.
+
+                - `class BetaBase64ImageSource`
+
+                  - `JsonElement Type = "base64"`
+
+                  - `required string Data`
+
+                    format: byte
+
+                  - `required MediaType MediaType`
+
+                    - `ImageJpeg("image/jpeg")`
+
+                    - `ImagePng("image/png")`
+
+                    - `ImageGif("image/gif")`
+
+                    - `ImageWebP("image/webp")`
 
         - `required bool IsError`
 
@@ -55458,17 +56003,18 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
         - `JsonElement Type = "compaction"`
 
         - `required string? Content`
 
-          Summary of compacted content, or null if compaction failed
+          The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
         - `required string? EncryptedContent`
 
@@ -55480,7 +56026,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `IReadOnlyList<ToolChange>? ToolChanges`
 
-          The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+          Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
           - `class BetaResponseToolAdditionBlock`
 
@@ -57661,7 +58207,7 @@ Console.WriteLine(betaMessageTokensCount);
 
             - `FrontierLlm("frontier_llm")`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `ReasoningExtraction("reasoning_extraction")`
 
@@ -57852,7 +58398,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `FrontierLlm("frontier_llm")`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `ReasoningExtraction("reasoning_extraction")`
 
@@ -59189,17 +59735,37 @@ Console.WriteLine(betaMessageTokensCount);
 
             - `string`
 
-            - `IReadOnlyList<BetaTextBlock>`
+            - `IReadOnlyList<BetaMcpToolResultContent>`
 
-              - `JsonElement Type = "text"`
+              - `class BetaTextBlock`
 
-              - `required IReadOnlyList<BetaTextCitation>? Citations`
+              - `class BetaMcpToolResultImageBlock`
 
-                Citations supporting the text block.
+                An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                - `JsonElement Type = "image"`
 
-              - `required string Text`
+                - `required BetaMcpToolResultImageBlockSource Source`
+
+                  The image's media type and base64 data.
+
+                  - `class BetaBase64ImageSource`
+
+                    - `JsonElement Type = "base64"`
+
+                    - `required string Data`
+
+                      format: byte
+
+                    - `required MediaType MediaType`
+
+                      - `ImageJpeg("image/jpeg")`
+
+                      - `ImagePng("image/png")`
+
+                      - `ImageGif("image/gif")`
+
+                      - `ImageWebP("image/webp")`
 
           - `required bool IsError`
 
@@ -59217,17 +59783,18 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `class BetaCompactionBlock`
 
-          A compaction block returned when autocompact is triggered.
+          A summary that stands in for the messages it summarizes.
 
-          When content is None, it indicates the compaction failed to produce a valid
-          summary (e.g., malformed output from the model). Clients may round-trip
-          compaction blocks with null content; the server treats them as no-ops.
+          A block that carries a `signature` (the compact-2026-09-04 beta) never has
+          null content. A block without a `signature` has null content when no
+          summary was produced. A block with null content can be sent back as
+          returned, and the server ignores it.
 
           - `JsonElement Type = "compaction"`
 
           - `required string? Content`
 
-            Summary of compacted content, or null if compaction failed
+            The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
           - `required string? EncryptedContent`
 
@@ -59239,7 +59806,7 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `IReadOnlyList<ToolChange>? ToolChanges`
 
-            The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+            Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
             - `class BetaResponseToolAdditionBlock`
 
@@ -61420,7 +61987,7 @@ Console.WriteLine(betaMessageTokensCount);
 
               - `FrontierLlm("frontier_llm")`
 
-                The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
               - `ReasoningExtraction("reasoning_extraction")`
 
@@ -61611,7 +62178,7 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `FrontierLlm("frontier_llm")`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `ReasoningExtraction("reasoning_extraction")`
 
@@ -62360,11 +62927,12 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `class BetaCompactionBlock`
 
-        A compaction block returned when autocompact is triggered.
+        A summary that stands in for the messages it summarizes.
 
-        When content is None, it indicates the compaction failed to produce a valid
-        summary (e.g., malformed output from the model). Clients may round-trip
-        compaction blocks with null content; the server treats them as no-ops.
+        A block that carries a `signature` (the compact-2026-09-04 beta) never has
+        null content. A block without a `signature` has null content when no
+        summary was produced. A block with null content can be sent back as
+        returned, and the server ignores it.
 
       - `class BetaFallbackBlock`
 
@@ -62429,7 +62997,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `required long? EstimatedTokens`
 
-          Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+          Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
         - `required string Thinking`
 
@@ -62509,7 +63077,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `FrontierLlm("frontier_llm")`
 
-      The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+      The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
     - `ReasoningExtraction("reasoning_extraction")`
 
@@ -62906,139 +63474,181 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `string`
 
-    - `IReadOnlyList<BetaTextBlockParam>`
+    - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-      - `JsonElement Type = "text"`
+      - `class BetaTextBlockParam`
 
-      - `required string Text`
+        - `JsonElement Type = "text"`
 
-        minLength: 1
+        - `required string Text`
 
-      - `BetaCacheControlEphemeral? CacheControl`
+          minLength: 1
 
-        Create a cache control breakpoint at this content block.
+        - `BetaCacheControlEphemeral? CacheControl`
 
-      - `IReadOnlyList<BetaTextCitationParam>? Citations`
+          Create a cache control breakpoint at this content block.
 
-        - `class BetaCitationCharLocationParam`
+        - `IReadOnlyList<BetaTextCitationParam>? Citations`
 
-          - `JsonElement Type = "char_location"`
+          - `class BetaCitationCharLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "char_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `required string? DocumentTitle`
 
-          - `required long EndCharIndex`
+              minLength: 1, maxLength: 500
 
-          - `required long StartCharIndex`
+            - `required long EndCharIndex`
 
-            minimum: 0
+            - `required long StartCharIndex`
 
-        - `class BetaCitationPageLocationParam`
+              minimum: 0
 
-          - `JsonElement Type = "page_location"`
+          - `class BetaCitationPageLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "page_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `required string? DocumentTitle`
 
-          - `required long EndPageNumber`
+              minLength: 1, maxLength: 500
 
-          - `required long StartPageNumber`
+            - `required long EndPageNumber`
 
-            minimum: 1
+            - `required long StartPageNumber`
 
-        - `class BetaCitationContentBlockLocationParam`
+              minimum: 1
 
-          - `JsonElement Type = "content_block_location"`
+          - `class BetaCitationContentBlockLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "content_block_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long DocumentIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `required string? DocumentTitle`
 
-          - `required long EndBlockIndex`
+              minLength: 1, maxLength: 500
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required long StartBlockIndex`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `class BetaCitationWebSearchResultLocationParam`
+              minimum: 0
 
-          - `JsonElement Type = "web_search_result_location"`
+          - `class BetaCitationWebSearchResultLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "web_search_result_location"`
 
-          - `required string EncryptedIndex`
+            - `required string CitedText`
 
-          - `required string? Title`
+            - `required string EncryptedIndex`
 
-            minLength: 1, maxLength: 512
+            - `required string? Title`
 
-          - `required string Url`
+              minLength: 1, maxLength: 512
 
-            minLength: 1
+            - `required string Url`
 
-        - `class BetaCitationSearchResultLocationParam`
+              minLength: 1
 
-          - `JsonElement Type = "search_result_location"`
+          - `class BetaCitationSearchResultLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "search_result_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long EndBlockIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required long SearchResultIndex`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `required long SearchResultIndex`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `required string Source`
+              minimum: 0
 
-          - `required long StartBlockIndex`
+            - `required string Source`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `required string? Title`
+              minimum: 0
+
+            - `required string? Title`
+
+      - `class BetaMcpToolResultImageBlockParam`
+
+        An image from an MCP tool's result, sent back from an earlier response.
+
+        - `JsonElement Type = "image"`
+
+        - `required BetaMcpToolResultImageBlockParamSource Source`
+
+          The image's media type and base64 data.
+
+          - `class BetaBase64ImageSource`
+
+            - `JsonElement Type = "base64"`
+
+            - `required string Data`
+
+              format: byte
+
+            - `required MediaType MediaType`
+
+              - `ImageJpeg("image/jpeg")`
+
+              - `ImagePng("image/png")`
+
+              - `ImageGif("image/gif")`
+
+              - `ImageWebP("image/webp")`
+
+        - `BetaImageTransformationsParam? Transformations`
+
+          Configures the transformations the server applies to this image before the model observes it.
+
+          - `OversizedImage OversizedImage`
+
+            What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+            - `Downsize("downsize")`
+
+            - `Error("error")`
 
   - `bool IsError`
 
@@ -63053,7 +63663,7 @@ Console.WriteLine(betaMessageTokensCount);
   instead be a reference to a tool defined earlier in `messages`, or a
   `tool_definition` object that carries an inline tool definition in
   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
   offered to the model from this point in the conversation onward.
 
   - `JsonElement Type = "tool_addition"`
@@ -63097,7 +63707,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       A tool defined by value: `definition` is a `tools` entry (any kind
       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-      also requires the `mcp-client-2026-09-15` beta.
+      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
       - `JsonElement Type = "tool_definition"`
 
@@ -70144,7 +70754,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `JsonElement Type = "tool_addition"`
@@ -70188,7 +70798,7 @@ Console.WriteLine(betaMessageTokensCount);
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `JsonElement Type = "tool_definition"`
 
@@ -73321,7 +73931,7 @@ Console.WriteLine(betaMessageTokensCount);
 
   - `required long? EstimatedTokens`
 
-    Per-frame increment of a coarse, running estimate of the tokens this thinking block has produced so far. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless `thinking.display` resolves to `"omitted"` and a count is due this frame. Sum the increments across `thinking_delta` frames on this block for a progress indicator. Each increment is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
+    Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative.
 
   - `required string Thinking`
 
@@ -75731,7 +76341,7 @@ Console.WriteLine(betaMessageTokensCount);
 
   A tool defined by value: `definition` is a `tools` entry (any kind
   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-  also requires the `mcp-client-2026-09-15` beta.
+  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
   - `JsonElement Type = "tool_definition"`
 
@@ -78654,7 +79264,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Beta Tool Search Tool Bm25 20251119
+### Beta Tool Search Tool BM25 20251119
 
 - `class BetaToolSearchToolBm25_20251119`
 
@@ -84458,19 +85068,25 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `string`
 
-          - `IReadOnlyList<BetaTextBlockParam>`
+          - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-            - `JsonElement Type = "text"`
+            - `class BetaTextBlockParam`
 
-            - `required string Text`
+            - `class BetaMcpToolResultImageBlockParam`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `BetaCacheControlEphemeral? CacheControl`
+              - `JsonElement Type = "image"`
 
-              Create a cache control breakpoint at this content block.
+              - `required BetaMcpToolResultImageBlockParamSource Source`
 
-            - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                The image's media type and base64 data.
+
+                - `class BetaBase64ImageSource`
+
+              - `BetaImageTransformationsParam? Transformations`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `bool IsError`
 
@@ -84528,7 +85144,7 @@ Console.WriteLine(betaMessageTokensCount);
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `JsonElement Type = "tool_addition"`
@@ -84572,7 +85188,7 @@ Console.WriteLine(betaMessageTokensCount);
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `JsonElement Type = "tool_definition"`
 
@@ -86648,7 +87264,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `class BetaRequestToolRemovalBlock`
@@ -90233,19 +90849,25 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                   - `string`
 
-                  - `IReadOnlyList<BetaTextBlockParam>`
+                  - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                    - `JsonElement Type = "text"`
+                    - `class BetaTextBlockParam`
 
-                    - `required string Text`
+                    - `class BetaMcpToolResultImageBlockParam`
 
-                      minLength: 1
+                      An image from an MCP tool's result, sent back from an earlier response.
 
-                    - `BetaCacheControlEphemeral? CacheControl`
+                      - `JsonElement Type = "image"`
 
-                      Create a cache control breakpoint at this content block.
+                      - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                    - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                      - `BetaImageTransformationsParam? Transformations`
+
+                        Configures the transformations the server applies to this image before the model observes it.
 
                 - `bool IsError`
 
@@ -90303,7 +90925,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                     instead be a reference to a tool defined earlier in `messages`, or a
                     `tool_definition` object that carries an inline tool definition in
                     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                     offered to the model from this point in the conversation onward.
 
                     - `JsonElement Type = "tool_addition"`
@@ -90347,7 +90969,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         A tool defined by value: `definition` is a `tools` entry (any kind
                         `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                        also requires the `mcp-client-2026-09-15` beta.
+                        also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                         - `JsonElement Type = "tool_definition"`
 
@@ -92423,7 +93045,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -92546,7 +93168,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -93446,49 +94068,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string userProfileID` (header parameter)
 
@@ -93632,8 +94216,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Messages = Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
 using ModelsMessages = Anthropic.Models.Messages;
 
 BatchCreateParams parameters = new()
@@ -93646,10 +94230,7 @@ BatchCreateParams parameters = new()
             Params = new()
             {
                 MaxTokens = 1024,
-                Messages =
-                [
-                    new Messages::BetaUserMessageParam("Hello, world")
-                ],
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
                 Model = ModelsMessages::Model.ClaudeOpus5_5,
                 BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
                 CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
@@ -93675,19 +94256,13 @@ BatchCreateParams parameters = new()
                         {
                             ClearAtLeast = new(0),
                             ClearToolInputs = true,
-                            ExcludeTools =
-                            [
-                                "string"
-                            ],
+                            ExcludeTools = ["string"],
                             Keep = new(0),
                             Trigger = new Messages::BetaInputTokensTrigger(1),
                         },
                     ],
                 },
-                Diagnostics = new()
-                {
-                    PreviousMessageID = "previous_message_id"
-                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
                 FallbackCreditToken = "x",
                 Fallbacks = new Messages::Default(),
                 InferenceGeo = "inference_geo",
@@ -93698,20 +94273,10 @@ BatchCreateParams parameters = new()
                         Name = "name",
                         Url = "url",
                         AuthorizationToken = "authorization_token",
-                        ToolConfiguration = new()
-                        {
-                            AllowedTools =
-                            [
-                                "string"
-                            ],
-                            Enabled = true,
-                        },
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
                     },
                 ],
-                Metadata = new()
-                {
-                    UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b"
-                },
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
                 OutputConfig = new()
                 {
                     Effort = Messages::Effort.Low,
@@ -93719,31 +94284,23 @@ BatchCreateParams parameters = new()
                     {
                         Schema = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
-                    TaskBudget = new()
-                    {
-                        Total = 1024,
-                        Remaining = 0,
-                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
                 },
                 OutputFormat = new()
                 {
                     Schema = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
-                StopSequences =
-                [
-                    "string"
-                ],
+                StopSequences = ["string"],
                 Stream = false,
                 System = new(
-
                     [
                         new Messages::BetaTextBlockParam()
                         {
@@ -93772,10 +94329,7 @@ BatchCreateParams parameters = new()
                     Display = Messages::Display.Summarized,
                 },
                 Thread = new Messages::BetaThreadCreateParams(),
-                ToolChoice = new Messages::BetaToolChoiceAuto()
-                {
-                    DisableParallelToolUse = true
-                },
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
                 Tools =
                 [
                     new Messages::BetaTool()
@@ -93784,33 +94338,33 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "The city and state, e.g. San Francisco, CA",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
-                                { "unit", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
                             },
-                            Required =
-                            [
-                                "location"
-                            ],
+                            Required = ["location"],
                         },
                         Name = "name",
-                        AllowedCallers =
-                        [
-                            Messages::BetaToolAllowedCaller.Direct
-                        ],
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
                         CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                         DeferLoading = true,
                         Description = "Get the current weather in a given location",
@@ -93985,49 +94539,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -94319,49 +94835,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -94652,49 +95130,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -94976,49 +95416,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -95036,7 +95438,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     For Message Batches, this is always `"message_batch_deleted"`.
 
+  - `required string MessageBatchID`
+
+    ID of the Message Batch.
+
   - `required string ID`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -95070,6 +95478,7 @@ Console.WriteLine(betaDeletedMessageBatch);
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```
@@ -95202,49 +95611,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `MessageBatches2024_09_24("message-batches-2024-09-24")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `PromptCaching2024_07_31("prompt-caching-2024-07-31")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Pdfs2024_09_25("pdfs-2024-09-25")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenCounting2024_11_01("token-counting-2024-11-01")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `TokenEfficientTools2025_02_19("token-efficient-tools-2025-02-19")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `FilesApi2025_04_14("files-api-2025-04-14")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-    - `ExtendedCacheTtl2025_04_11("extended-cache-ttl-2025-04-11")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `Skills2025_10_02("skills-2025-10-02")`
-
-      **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-    - `CacheDiagnosis2026_04_07("cache-diagnosis-2026-04-07")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-    - `CEUserManagement2026_07_13("ce-user-management-2026-07-13")`
-
-      **Deprecated**: This value is no longer needed. Remove it from your requests.
 
   - `string workspaceID` (header parameter)
 
@@ -96035,17 +96406,37 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlock>`
+              - `IReadOnlyList<BetaMcpToolResultContent>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlock`
 
-                - `required IReadOnlyList<BetaTextCitation>? Citations`
+                - `class BetaMcpToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `JsonElement Type = "image"`
 
-                - `required string Text`
+                  - `required BetaMcpToolResultImageBlockSource Source`
+
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                      - `JsonElement Type = "base64"`
+
+                      - `required string Data`
+
+                        format: byte
+
+                      - `required MediaType MediaType`
+
+                        - `ImageJpeg("image/jpeg")`
+
+                        - `ImagePng("image/png")`
+
+                        - `ImageGif("image/gif")`
+
+                        - `ImageWebP("image/webp")`
 
             - `required bool IsError`
 
@@ -96063,17 +96454,18 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           - `class BetaCompactionBlock`
 
-            A compaction block returned when autocompact is triggered.
+            A summary that stands in for the messages it summarizes.
 
-            When content is None, it indicates the compaction failed to produce a valid
-            summary (e.g., malformed output from the model). Clients may round-trip
-            compaction blocks with null content; the server treats them as no-ops.
+            A block that carries a `signature` (the compact-2026-09-04 beta) never has
+            null content. A block without a `signature` has null content when no
+            summary was produced. A block with null content can be sent back as
+            returned, and the server ignores it.
 
             - `JsonElement Type = "compaction"`
 
             - `required string? Content`
 
-              Summary of compacted content, or null if compaction failed
+              The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
             - `required string? EncryptedContent`
 
@@ -96085,7 +96477,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `IReadOnlyList<ToolChange>? ToolChanges`
 
-              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+              Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
               - `class BetaResponseToolAdditionBlock`
 
@@ -98266,7 +98658,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `FrontierLlm("frontier_llm")`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `ReasoningExtraction("reasoning_extraction")`
 
@@ -98457,7 +98849,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `FrontierLlm("frontier_llm")`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `ReasoningExtraction("reasoning_extraction")`
 
@@ -99153,7 +99545,11 @@ using Anthropic.Models.Beta.Messages.Batches;
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 
-await foreach (var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(parameters))
+await foreach (
+    var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaMessageBatchIndividualResponse);
 }

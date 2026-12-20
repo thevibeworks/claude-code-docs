@@ -140,9 +140,9 @@ To maintain usage strictly within your Pro, Max, or Ultra plan allocation:
 
 If you prefer to prevent the API credit option from appearing entirely:
 
-- Run `claude auth logout` in your terminal.
+- Run claude auth logout in your terminal.
 
-- Run `claude auth login` and authenticate using only your Pro, Max, or Ultra plan credentials.
+- Run claude auth login and authenticate using only your Pro, Max, or Ultra plan credentials.
 
 - Avoid adding any Claude Console credentials during the login process.
 
@@ -152,7 +152,7 @@ This ensures Claude Code will only use your plan allocation and you won't be pro
 
 Auto-reload functionality is managed within your Claude Console account, not through Claude Code:
 
-- Review your **[Console Billing settings](https://platform.claude.com/settings/billing)** to check auto-reload status.
+- Review your **[Console Billing settings](https://platform.claude.com/spending/billing)** to check auto-reload status.
 
 - Adjust these settings in the Console if you prefer to avoid automatic credit purchases.
 

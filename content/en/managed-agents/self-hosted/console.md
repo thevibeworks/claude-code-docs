@@ -66,7 +66,7 @@ To open any other session, such as one that an application started through the A
 
 Your role determines what the console shows, as it does in the API:
 
-* **Administrators** see and change everything on the server.
+* **Administrators** see everything on the server.
 * **People with the `developer` or `user` role** see every environment. Of the agents, sessions, vaults, memory stores, and skills, they see only what they created under their own sign-in.
 
 An agent or session that was created with the server API key, such as the quickstart’s, appears only to administrators. For the full table, see [What each role can do](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#what-each-role-can-do).

@@ -196,13 +196,34 @@ If Anthropic has [limited your organization to billing customers](https://platfo
 
   puts(profile.id)
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::user_profiles::{UserProfileCreateParams, UserProfileExternalUserDetailsParams},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let details = UserProfileExternalUserDetailsParams::new().reference_id("cust_2abc3def");
+      let params = UserProfileCreateParams::new()
+          .name("Example Customer Inc.")
+          .external_user_details(details);
+      let profile = client.user_profiles().create(params).await?;
+
+      println!("{}", profile.id);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The response holds the profile’s `id`, such as `uprof_01HV9Z`.
 
 ### Send the customer to approve
 
-Add a [Link your Claude organization button](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button) to your product, where your customers manage billing or integrations. Its HTML, colors, and logo are ready to copy.
+Add a [Link your Claude organization button](https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons#linked-billing) to your product, where your customers manage billing or integrations. Its HTML, colors, and logo are ready to copy.
 
 The approval page offers only the organizations of the signed-in Claude account, and the organization that the customer selects pays. For what to show beside the button, see [What to tell your customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#what-to-tell-your-customers).
 
@@ -609,6 +630,71 @@ No SDK covers `auth.claude.com`, so the samples for these steps call it over HTT
     { approval_url: "https://auth.claude.com/oauth/authorize?#{query}", state:, code_verifier: }
   end
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{env, time::Duration};
+
+  use anyhow::{Context, Result, ensure};
+  use base64::prelude::*;
+  use reqwest::Url;
+  use serde_json::{Value, json};
+  use sha2::{Digest, Sha256};
+  use tokio::fs;
+
+  const CLIENT_ID: &str = "clid_01ABcDeFgHiJkLmNoPqRsTuV";
+
+  struct AuthorizationRequest {
+      approval_url: Url,
+      state: String,
+      code_verifier: String,
+  }
+
+  async fn push_authorization_request(user_profile_id: &str) -> Result<AuthorizationRequest> {
+      let state = BASE64_URL_SAFE_NO_PAD.encode(rand::random::<[u8; 32]>());
+      let code_verifier = BASE64_URL_SAFE_NO_PAD.encode(rand::random::<[u8; 64]>());
+      let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+      let request = json!({
+          "response_type": "code",
+          "client_id": CLIENT_ID,
+          "redirect_uri": "https://app.example.com/claude/billing/callback",
+          "scope": "billing:attribution",
+          "connection_type": "organization_shared",
+          "connection_auth_target": "platform",
+          "user_profile_id": user_profile_id,
+          "state": state,
+          "code_challenge": BASE64_URL_SAFE_NO_PAD.encode(Sha256::digest(&code_verifier)),
+          "code_challenge_method": "S256",
+          "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+          "client_assertion": assertion.trim(),
+      });
+      let http = reqwest::Client::builder()
+          .redirect(reqwest::redirect::Policy::none())
+          .build()?;
+      let response = http
+          .post("https://auth.claude.com/v1/oauth/par")
+          .json(&request)
+          .timeout(Duration::from_secs(10))
+          .send()
+          .await?;
+      let status = response.status();
+      ensure!(
+          status.is_success(),
+          "Request failed: {status} {}",
+          response.text().await?
+      );
+
+      let body: Value = response.json().await?;
+      let request_uri = body["request_uri"].as_str().context("no request_uri")?;
+      let query = [("client_id", CLIENT_ID), ("request_uri", request_uri)];
+      Ok(AuthorizationRequest {
+          approval_url: Url::parse_with_params("https://auth.claude.com/oauth/authorize", query)?,
+          state,
+          code_verifier,
+      })
+  }
+  ```
 </CodeGroup>
 
 The pushed authorization request carries your client ID and a client assertion, the customer’s user profile ID, and the scope. It also carries your registered redirect URI, the `state`, and a code challenge made from the verifier. `connection_type` and `connection_auth_target` mark it as a Linked billing request. For each field and its value, see [OAuth endpoints and parameters](https://platform.claude.com/docs/en/manage-claude/oauth-apps/endpoints-and-parameters#authorization-requests).
@@ -966,6 +1052,63 @@ These samples send the code exchange to `auth.claude.com` over HTTP:
     JSON.parse(response.body) # connection_id and the tokens
   end
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{collections::HashMap, env, time::Duration};
+
+  use anyhow::{Context, Result, bail, ensure};
+  use serde_json::{Value, json};
+  use subtle::ConstantTimeEq;
+  use tokio::fs;
+
+  async fn handle_callback(
+      params: &HashMap<String, String>,
+      state: &str,
+      code_verifier: &str,
+  ) -> Result<Value> {
+      let param = |name| params.get(name).with_context(|| format!("no {name}"));
+      ensure!(
+          bool::from(param("state")?.as_bytes().ct_eq(state.as_bytes())),
+          "state does not match"
+      );
+      ensure!(
+          param("iss")? == "https://identity.anthropic.com/users",
+          "iss does not match"
+      );
+      if let Some(error) = params.get("error") {
+          bail!("{error}");
+      }
+
+      let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+      let request = json!({
+          "grant_type": "authorization_code",
+          "code": param("code")?,
+          "code_verifier": code_verifier,
+          "redirect_uri": "https://app.example.com/claude/billing/callback",
+          "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
+          "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+          "client_assertion": assertion.trim(),
+      });
+      let http = reqwest::Client::builder()
+          .redirect(reqwest::redirect::Policy::none())
+          .build()?;
+      let response = http
+          .post("https://auth.claude.com/v1/oauth/token")
+          .json(&request)
+          .timeout(Duration::from_secs(10))
+          .send()
+          .await?;
+      let status = response.status();
+      ensure!(
+          status.is_success(),
+          "Exchange failed: {status} {}",
+          response.text().await?
+      );
+      Ok(response.json().await?) // connection_id and the tokens
+  }
+  ```
 </CodeGroup>
 
 The response holds these values:
@@ -1183,6 +1326,37 @@ Check each request’s profile ID. Your test customer pays real money for these 
     puts(block.text) if block.is_a?(Anthropic::Beta::BetaTextBlock)
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let question = BetaMessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
+          .user_profile_id("uprof_01HV9Z")
+          .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::UserProfile))
+          .build();
+      let message = client.beta().messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The Claude API either bills the customer or refuses the request. It never bills you instead. On `/v1/messages`, a refused request carries its code in `error.details.error_code`. It can have these causes:
@@ -1354,6 +1528,29 @@ Without `billing_policy`, the beta header is optional:
   message.content.each do |block|
     puts(block.text) if block.is_a?(Anthropic::Models::TextBlock)
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .user_profile_id("uprof_01HV9Z")
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1538,6 +1735,37 @@ With `bill_to` set to `"self"`, the request needs the beta header:
   message.content.each do |block|
     puts(block.text) if block.is_a?(Anthropic::Beta::BetaTextBlock)
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let question = BetaMessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
+          .user_profile_id("uprof_01HV9Z")
+          .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::Self_))
+          .build();
+      let message = client.beta().messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

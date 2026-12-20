@@ -93,6 +93,14 @@ directly (1P) or a third-party platform (3P).
 > streams the user's audio over a WebSocket connection to `pivot.claude.ai`,
 > which forwards them to Anthropic's transcription service and returns the
 > transcribed text.
+>
+> Icon search in PowerPoint is another exception. Like dictation, it is
+> available only when users sign in with a Claude account and inference goes
+> to `api.anthropic.com`. When Claude searches Microsoft's icon library, the
+> add-in sends the search words that Claude writes to `pivot.claude.ai`,
+> which passes them to Microsoft's icon service. The words can reflect the
+> conversation or the presentation. The request to Microsoft does not include
+> the user's account or email address.
 
 ### Anthropic API (1P)
 
@@ -101,7 +109,7 @@ inference goes to `api.anthropic.com`.
 
 | Domain | Required when | Purpose |
 | - | - | - |
-| `pivot.claude.ai` | Always | Add-in host serving task pane UI, analytics, icon search, skill downloads, telemetry, and the WebSocket relay for dictation audio. |
+| `pivot.claude.ai` | Always | Add-in host serving task pane UI, analytics, icon search through Microsoft's icon service, skill downloads, telemetry, and the WebSocket relay for dictation audio. |
 | `claude.ai` | Always | Anthropic OAuth sign-in and feature-flag evaluation. |
 | `hcaptcha.com`, `*.hcaptcha.com` | Always | hCaptcha browser check on the `claude.ai` sign-in and approval pages, which open in the user's web browser. If these domains are blocked, the sign-in approval can fail with a message that the browser couldn't be verified. |
 | `assets-proxy.anthropic.com` | Always | Scripts and stylesheets for the `claude.ai` sign-in and approval pages, which open in the user's web browser. If this domain is blocked, the approval page can't finish loading, and the sign-in can't be approved. |
@@ -524,6 +532,7 @@ array to vary it per user.
 | `code_execution` | Removes server-side code execution, where Claude runs Python in a sandbox outside the user's device. Attached files stay in the add-in, which reads them there. Web search, and the code Claude runs in the add-in to read and edit the open document, are unaffected. |
 | `permission_mode.accept_all_edits` | Keeps users in "Ask before edits": "Accept all edits" and "Skip all permissions" can't be turned on, and users already in either mode go back to "Ask before edits". The add-in keeps the mode saved on the device, and that mode applies again wherever this slug does not: for a user or a file that your setting does not cover, or after you remove the slug. Connector "Always allow" choices and Outlook's "Always allow mailbox search" are unaffected. |
 | `permission_mode.dangerously_always_allow` | Removes the "Dangerously always allow" button from approval cards. It switches users to the mode shown as "Skip all permissions"; users already in that mode are moved to "Accept all edits". |
+| `mail.delete` | Stops Claude from moving mail to Deleted Items or Junk Email, in every permission mode. In any add-in that has the slug, it also blocks the Microsoft 365 connector's tools that delete mail. Archiving and filing are unaffected. See [Stop Claude from deleting mail](https://claude.com/docs/office-agents/outlook.md#stop-claude-from-deleting-mail). |
 | `auto_open.default_on` | Changes a default and removes no feature. When a user opens Claude in a file, Claude for Excel, PowerPoint, and Word no longer mark that file to reopen Claude automatically. The mark is the `Office.AutoShowTaskpaneWithDocument` setting described under [data storage](https://claude.com/docs/office-agents/data-storage.md#what-claude-for-m365-stores). Under **Auto-open Claude** in the add-in's settings, a user can turn this back on for their own files with **In files where you've opened Claude**, or for one file with **In this file**. A choice a user has already made with **In files where you've opened Claude** stays in force on their device. Files already marked keep reopening Claude until someone opens the file, turns off **In this file**, and saves it. If a bootstrap endpoint or your own Entra claims also return `disabled_features`, list the slug in every source that does, since each such list replaces the manifest's. You can't set this slug in the [Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md). If you turn off any other feature there, the console's list of turned-off features replaces the manifest's `disabled_features` for members who sign in to your organization, so this slug no longer applies to them. |
 
 Unknown slugs are ignored, so setting a slug from a newer add-in version
@@ -1180,8 +1189,8 @@ below summarizes how the Office add-in setup differs.
 | Aspect | Claude Code | Office add-ins |
 | - | - | - |
 | Credential storage | OS keychain or environment variables | Browser localStorage (sandboxed iframe) |
-| Auth configuration | Environment variables, settings file, helper scripts | Manual entry in add-in UI (gateway), Entra ID (Bedrock, keyless Foundry), Google OAuth (Vertex AI), or Azure API key (Foundry) |
-| Token refresh | Supports helper scripts for rotation | Automatic via a bootstrap endpoint (gateway), Entra ID (Bedrock, keyless Foundry), or Google OAuth (Vertex AI); gateway tokens entered manually in the add-in UI require signing out and back in when they rotate |
+| Auth configuration | Environment variables, settings file, helper scripts | Manual entry in add-in UI (gateway), Entra ID (Bedrock, keyless Foundry, Entra gateways managed from the Enterprise Admin Console), Google OAuth (Vertex AI), or Azure API key (Foundry) |
+| Token refresh | Supports helper scripts for rotation | Automatic via a bootstrap endpoint (gateway), Entra ID (Bedrock, keyless Foundry, Entra gateways managed from the Enterprise Admin Console), or Google OAuth (Vertex AI); gateway tokens entered manually in the add-in UI require signing out and back in when they rotate |
 | Custom model names | Configurable via environment variables | With `gateway_api_format: anthropic`, taken from your gateway's model list |
 
 When gateway configuration comes from a bootstrap endpoint, the add-in
@@ -1680,8 +1689,11 @@ The Microsoft Graph access token itself is obtained separately through
 where the Office host brokers the token directly into the add-in on the
 user's machine. The Microsoft Authentication Library (MSAL) caches it in
 the browser's local storage, and the add-in calls `graph.microsoft.com`
-directly. The Graph token never reaches `pivot.claude.ai` or any other
-Anthropic endpoint.
+directly. While a member is signed in to Claude for Outlook with an
+organization that
+[manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md),
+MSAL keeps new copies of this token only in memory. The Graph token never
+reaches `pivot.claude.ai` or any other Anthropic endpoint.
 
 ### Identify Anthropic's Microsoft Entra application
 
@@ -1750,6 +1762,7 @@ to members of an organization that
 | Connectors (S\&P, FactSet, and others) | Yes | Yes: remote MCP servers your admin configures. There's no connector directory, and users can't add their own. |
 | Working across apps | Yes | No |
 | Dictation | Yes | No |
+| Icon search in PowerPoint | Yes | No. Claude builds icons from shapes instead. |
 | Skills | Yes | Yes: built-in skills, skills your admin provides, and skills users upload. |
 | File uploads | Yes | Yes, but uploaded files aren't available to code execution. |
 | Web search | Yes | Vertex AI direct, Foundry direct, and gateways the add-in detects as routing to Vertex AI, Foundry, or the Anthropic API, where the provider allows it. The add-in checks when it connects and when you change models. Not available on Bedrock. |
@@ -1866,6 +1879,13 @@ The gateway or cloud provider encountered an internal error. Check your
 gateway logs, such as `docker logs litellm` for LiteLLM, for
 upstream provider errors. Try the request again, and contact your IT
 admin if the issue persists.
+
+### "This model requires a data retention setting"
+
+The provider refused the selected model because of your account's data
+retention setting. Amazon Bedrock calls this setting the data retention
+mode, and Vertex AI calls it data sharing. Choose another model in the
+model menu, or change the setting with your provider.
 
 ### "Enter model name" screen or "No Claude model" error
 
@@ -2087,7 +2107,7 @@ choose that model in the menu.
 
 The add-in couldn't use the MCP server from the user's machine. To read the
 error, select the + button at the bottom of the chat pane, select
-Connectors, and rest the pointer on a connector marked "Connection failed".
+Connectors, and read the error under a connector marked "Connection failed".
 
 * **The error says "Failed to fetch", "Load failed", or "timed out"**: the
   browser gave the add-in no response. Check for each of these causes:
@@ -2148,9 +2168,9 @@ prevents streaming responses from reaching the add-in.
 
 ### A feature I expected is not available
 
-Dictation and working across apps aren't available through third-party
-platforms, and connectors are limited to the MCP servers your admin
-configures. If you need these, ask your admin about signing in with a
+Dictation, working across apps, and icon search in PowerPoint aren't
+available through third-party platforms, and connectors are limited to the
+MCP servers your admin configures. If you need these, ask your admin about signing in with a
 Claude account instead. Web search and code execution depend on where
 your gateway or cloud provider sends requests; see
 [Differences from signing in with a Claude account](#differences-from-signing-in-with-a-claude-account).

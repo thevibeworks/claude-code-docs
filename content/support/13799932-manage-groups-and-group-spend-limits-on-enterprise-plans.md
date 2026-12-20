@@ -162,13 +162,13 @@ A pooled budget only starts counting spend after it is created and resets each m
 
 2. Select the "By group/tier" tab.
 
-3. Find the group and click the menu button to the right, then "Edit limit."
+3. Find the group and click the menu button to the right, then "Edit limit" or "Edit limit and budget," whichever you see.
 
-4. Select "No member limit" or "Member limit" and enter an amount.
+4. Enter an amount under **Individual limit** (the group's limit for each member), or click "Add individual limit" first if you see it. If you see **Member monthly limit** instead, select "No member limit," or "Set amount" and enter an amount.
 
 5. Click "Save."
 
-If the group isn't in the table, it doesn't have a spend limit yet. To add one, click the + button (Add spend limit) above the table, select the group, set a monthly spend limit, and click "Add spend limit." The spend limit applies to all members of the group. Members who also have an individual spend limit set are governed by their individual limit instead.
+If the group isn't in the table, it doesn't have a spend limit yet. To add one, click the "+" button (Add spend limit) above the table, select the group, and set a monthly spend limit, clicking "Add individual limit" first if you see it. If a suggested pooled budget is filled in, clear it unless you want one. Then click "Add spend limit" or "Add pooled budget," whichever you see. The spend limit applies to all members of the group. Members who also have an individual spend limit set are governed by their individual limit instead.
 
 ### Choose how multi-group spend limits resolve
 

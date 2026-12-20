@@ -26,6 +26,8 @@ All three are built on the same shared core, so a connection behaves identically
 
 The package also installs **`mcpdo`**, an experimental [connection client](https://modelcontextprotocol.io/docs/draft/tools/inspector/mcpdo.md) that connects to a server once and keeps it open across many commands, on the same core.
 
+Beyond the base protocol, the Inspector supports the official [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview.md) (rendered in the web client), [Skills](https://modelcontextprotocol.io/extensions/skills/overview.md), [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview.md), [Events](https://modelcontextprotocol.io/extensions/events/overview.md), and [Enterprise-Managed Authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization.md) extensions. See the [Extension Support Matrix](https://modelcontextprotocol.io/extensions/client-matrix.md) for other clients.
+
 ![](https://mintcdn.com/mcp/pUebPdrb6PY5_mfH/images/inspector/web-monitor-sidebar.png?fit=max\&auto=format\&n=pUebPdrb6PY5_mfH\&q=85\&s=2ced9eeefa020be53fe4fe957b7d07c6)
 
 The MCP Inspector web client after a tool call, with the monitoring sidebar pinned and widened so the JSON-RPC exchange stays readable while you work.
