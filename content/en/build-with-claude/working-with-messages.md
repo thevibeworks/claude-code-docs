@@ -195,7 +195,7 @@ For complete API specifications, see the [Messages API reference](https://platfo
 }
 ```
 
-Refusal responses (`stop_reason: "refusal"`) also include a `stop_details` object identifying the policy category that triggered the refusal, on every model. See [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response) for the field reference and example handling code.
+Refusal responses (`stop_reason: "refusal"`) also include a `stop_details` object identifying the policy category that triggered the refusal, on every model. See [Refusal responses](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses) for the field reference and [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#what-to-do) for example handling code.
 
 ## Multiple conversational turns
 
@@ -845,7 +845,7 @@ The API returns a response like the following. With the SDK, the example prints 
 }
 ```
 
-The `thinking` field is empty because the request doesn’t [ask for a summary of the thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display). Thinking is still billed as output, so this response counts 31 output tokens for a one-letter answer. To use fewer, set a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level.
+The `thinking` field is empty because the request doesn’t [ask for a summary of the thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-values). Thinking is still billed as output, so this response counts 31 output tokens for a one-letter answer. To use fewer, set a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level.
 
 On a question this simple, Claude might skip thinking and return only the `text` block. Find that block by its `type`, not by its position. Then, trim the text’s whitespace and check that it’s `A`, `B`, or `C`.
 
@@ -855,7 +855,7 @@ What to do when the check fails depends on the response’s `stop_reason`:
 * **`refusal`:** Claude declined to respond. To retry on another model, see [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback).
 * **Any other value:** Send the request again or report the failure.
 
-The example’s model has thinking on by default. To use thinking on a Claude 4.6 or later model that has it [off by default](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), send `thinking: {"type": "adaptive"}`.
+The example’s model has thinking on by default. To use thinking on a Claude 4.6 or later model that has it [off by default](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model), send `thinking: {"type": "adaptive"}`.
 
 ## Vision
 

@@ -1453,7 +1453,7 @@ Anthropic’s tests of a nudge at turn 2 had these results:
 To force an advisor call on a request, set `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) to `{"type": "tool", "name": "advisor"}`. The API returns a `400 invalid_request_error` in either of these cases:
 
 * The executor is a [model that rejects forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use).
-* The request uses manual [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) (`thinking: {type: "enabled"}`) rather than [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking).
+* The request uses manual [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) (`thinking: {type: "enabled"}`) rather than [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive).
 
 If you can’t force a call, prompt for one. For an Opus executor, follow [Increasing advisor calls on Opus executors](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#increasing-advisor-calls-on-opus-executors). For other executors, use the [mid-conversation nudge](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#mid-conversation-nudge-for-under-calling-executors). A prompt doesn’t guarantee a call, so measure how often your executor makes one.
 

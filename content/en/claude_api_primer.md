@@ -338,7 +338,7 @@ Depending on the model, thinking is always on, on by default, or off by default.
 * Claude Sonnet 4.5 (retired, except on [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids)): manual extended thinking only
 * Claude Haiku 4.5 (`claude-haiku-4-5-20251001`): manual extended thinking only
 
-For what each model, including Claude Mythos Preview, does with each `thinking` value, see the [Configuring thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) section of the Thinking page.
+For what each model, including Claude Mythos Preview, does with each `thinking` value, see [Thinking types by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model) in Thinking configuration.
 
 <Note>
   On Claude 4.7 and later models, manual extended thinking (`type: enabled` with a `budget_tokens` value) is not supported and returns a 400 error. Use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) (`type: adaptive`) instead.

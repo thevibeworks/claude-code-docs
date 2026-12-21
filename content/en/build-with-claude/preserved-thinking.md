@@ -89,7 +89,7 @@ When you plan a switch, do the following:
 
 ## Switches your code doesn’t make
 
-A router, [a fallback after a refusal](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#after-a-refusal), or a server-side fallback can switch models for you, and [another provider’s model can take a turn](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#other-provider-turns). Keep sending the whole conversation. A turn that holds a `fallback` block has its own rule. For which blocks to leave out, see [Continuing the conversation](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#continuing-the-conversation).
+A router, [a fallback after a refusal](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#after-a-refusal), or a server-side fallback can switch models for you, and [another provider’s model can take a turn](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#other-provider-turns). Keep sending the whole conversation. A turn that holds a `fallback` block has its own rule. For which blocks to leave out, see [Send the turn back](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back).
 
 Any switch can pick a model that doesn’t accept system messages. See [When a model doesn’t accept system messages](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#unchosen-switches-details).
 
@@ -161,7 +161,7 @@ A switch from Claude Mythos Preview keeps the reasoning only if you move to Clau
 
 [Models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes) reject `thinking: {"type": "enabled"}` with a 400 error. When you move a conversation to one of them from a model whose requests set `"enabled"`, send `"adaptive"` instead. Leaving `thinking` out gives adaptive thinking on these models too.
 
-If your requests set `"disabled"` or `"between_tools"`, check [which thinking types the new model accepts](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking).
+If your requests set `"disabled"` or `"between_tools"`, check [which thinking types the new model accepts](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model).
 
 ### When a model doesn’t accept system messages
 
@@ -174,7 +174,7 @@ On the Claude API, these temporary changes are safe on models without preserved 
 
 ### After a refusal
 
-None of the [permitted fallback models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#naming-your-own-fallback-models) can read the refusing model’s thinking, so the fallback model answers without it. Back on the model you asked for, Claude reads both models’ thinking.
+None of the [permitted fallback models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models#permitted-fallback-models) can read the refusing model’s thinking, so the fallback model answers without it. Back on the model you asked for, Claude reads both models’ thinking.
 
 ### A turn from another provider’s model
 

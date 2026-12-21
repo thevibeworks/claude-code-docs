@@ -25,6 +25,7 @@ Federated connections are available to Claude in Slack channels, where it acts u
 | Limit | Value |
 | :- | :- |
 | Token lifetime | 10 minutes. Tokens can't be revoked before they expire. When you remove a gateway, Claude stops using it at once; when you remove a cloud role or authorization server, within about a minute (current behavior, may change). A token issued before the removal stays valid until it expires. |
+| New tokens | Your organization's agents can request 300 tokens at once, then 60 a minute, counted across all connections (current behavior, may change). Past that, a request that needs a new token can fail with [HTTP 503](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting.md#credential-injection-temporarily-unavailable-retry-the-request). |
 | Signing algorithm | ES256 only. |
 | Claims | See the [identity token reference](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#claims); verifiers must ignore claims they don't recognize. |
 
@@ -33,7 +34,7 @@ Federated connections are available to Claude in Slack channels, where it acts u
 | Limit | Value |
 | :- | :- |
 | Registered addresses per organization | 5, counting gateways and authorization-server audience addresses together. |
-| Token reuse | Claude reuses one token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401, and then requests a new one (current behavior, may change). A gateway sees the same `jti` on many requests. |
+| Token reuse | Claude reuses a token for a session's requests to the same gateway for about five minutes, half the token's lifetime, or until the gateway answers 401 to it (current behavior, may change). A busy session can use many tokens at the same time, so a gateway sees both repeated and new `jti` values. |
 | Gateway address | An HTTPS host name only, with no path, port, query, or trailing slash. The host name needs a domain, like `gateway.example.com`, uses only letters, numbers, hyphens, and dots, and has at most 253 characters (current behavior, may change). The console rejects an IP address, a private-network name, an Anthropic-owned host, or a host cloud providers use for token exchange, and names the reason. The connection check also refuses a host name that resolves to a private address. |
 | [Allowed websites](https://claude.com/docs/claude-tag/admins/add-connections.md#set-allowed-websites) on the gateway's connection | Exactly the gateway's host, the only host Claude sends the token to. It can't be widened or given a wildcard. |
 | Connection check | Runs only against an HTTPS host with no path. The console sends two `POST` requests to the address, each with an empty body and a test token, doesn't follow redirects, and can take up to a minute. [Connect a gateway](https://claude.com/docs/claude-tag/admins/federated-access/connect-a-gateway.md) lists the expected responses. The console refuses a check that runs many times in quick succession and says how long to wait. |
@@ -45,7 +46,7 @@ Federated connections are available to Claude in Slack channels, where it acts u
 | :- | :- |
 | **Role ARN** | A commercial-partition IAM role, `arn:aws:iam::<account>:role/<name>`. AWS GovCloud and AWS China roles aren't supported. |
 | **Allowed AWS hosts** | Hosts ending in `.amazonaws.com` only, for example `s3.us-east-1.amazonaws.com` or `*.amazonaws.com`. |
-| Role session | 1 hour. The exchange doesn't ask for a longer session, so raising the role's maximum session duration has no effect. Claude reuses one session's credentials for the same agent until shortly before they expire, or until AWS answers a request with 403 (current behavior, may change). |
+| Role session | 1 hour. The exchange doesn't ask for a longer session, so raising the role's maximum session duration has no effect. Claude reuses a role session's credentials for the same agent until shortly before they expire, or until AWS answers a request with 403 (current behavior, may change). An agent can have several role sessions at the same time. |
 | Token audience | `sts.amazonaws.com`, the same for every organization. Condition the trust policy on the `sub` claim as well as the audience; see [Authorize on the subject](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#authorize-on-the-subject). |
 | One connection per role | A role can be connected once in your organization. |
 
@@ -64,19 +65,27 @@ Federated connections are available to Claude in Slack channels, where it acts u
 
 With **Block requests that mint new credentials** on, Agent Proxy refuses these requests before they reach Google, whatever IAM would allow (current behavior, may change):
 
-* Every request to these services, whether the service is named in the host or in the path: Security Token Service, IAM, IAM Service Account Credentials, API Keys, Firebase Authentication (Identity Toolkit and Secure Token), Cloud Workstations, Cloud SQL Admin, AlloyDB, Connect Gateway, GKE Hub, Certificate Authority Service, Identity-Aware Proxy, Apigee, Secret Manager, Parameter Manager, OS Login, Cloud Shell, Cloud Identity, the Google Workspace Admin SDK, Cloud KMS, Cloud Tasks, Cloud Scheduler, Eventarc, Workflows and Workflow Executions, API Gateway, Application Integration, Deployment Manager, Cloud Build, Cloud Composer, Dataform, AI Platform Training and Prediction, Google Kubernetes Engine, Dataproc, OS Config, Dialogflow, Storage Transfer Service, BigQuery Data Transfer Service, and Vertex AI Workbench.
-* On every other Google service, methods whose response carries a credential or signature, matched by method name. For example `generate`, `refresh`, or `exchange` methods ending in `Token`, `Cert`, `Certificate`, `Credential`, `Credentials`, `Url`, `Secret`, `Password`, or `Key`, and `exchangeAppAttestAssertion` and `exchangeAppAttestAttestation` (Bigtable's `generateConsistencyToken`, which returns no credential, passes).
+* Every request to these services, whether the service is named in the host or in the path: Security Token Service, IAM, IAM Service Account Credentials, API Keys, Firebase Authentication (Identity Toolkit and Secure Token), Cloud Workstations, Cloud SQL Admin, AlloyDB, Connect Gateway, GKE Hub, Certificate Authority Service, Public Certificate Authority, Identity-Aware Proxy, Apigee, Secret Manager, Parameter Manager, OS Login, Cloud Shell, Cloud Identity, the Google Workspace Admin SDK, Android Enterprise (Google Play EMM), Android Management, Cloud KMS, Cloud Tasks, Cloud Scheduler, Eventarc, Workflows and Workflow Executions, API Gateway, Application Integration, Deployment Manager, Cloud Build, Cloud Composer, Dataform, AI Platform Training and Prediction, Google Kubernetes Engine, Backup for GKE, Backup and DR, Migrate to Virtual Machines, Dataproc, OS Config, Dialogflow, Storage Transfer Service, BigQuery Data Transfer Service, and Vertex AI Workbench.
+* On every other Google service, methods whose response carries a credential or signature, matched by method name. For example `generate`, `refresh`, `exchange`, `fetch`, or `acquire` methods ending in `Token`, `Cert`, `Certificate`, `Credential`, `Credentials`, `Url`, `Secret`, `Password`, `Key`, `Wallet`, or `AuthCode`, and `exchangeAppAttestAssertion` and `exchangeAppAttestAttestation`.
 * Signing methods: `sign`, `signJwt`, `signBlob`, `signSshPublicKey`, and their `asymmetric`, `mac`, and `raw` forms.
-* `show`, `reset`, or `retrieve` methods ending in `Credential`, `Credentials`, `Password`, `Secret`, or `SecretKey`, plus `add` or `import` methods ending in `PublicKey`, and methods starting with `signUp` or `signIn`.
-* `setIamPolicy` on any resource, and Compute Engine `setMetadata`, `setCommonInstanceMetadata`, `updatePerInstanceConfigs`, `patchPerInstanceConfigs`, instance updates, and instance settings writes.
-* Cloud Storage IAM and ACL writes, and HMAC key creation.
-* IAM service account key creation and upload; API Keys `keyString` and Memorystore `authString` reads.
+* `show`, `reset`, or `retrieve` methods ending in `Credential`, `Credentials`, `Password`, `Secret`, `SecretKey`, or `AuthorizationCode`, plus `add` or `import` methods ending in `PublicKey`, `addAuthToken`, `addTokenAuthUser`, and methods starting with `signUp` or `signIn`.
+* `setIamPolicy` on any resource, and Compute Engine `setMetadata`, `setCommonInstanceMetadata`, `updatePerInstanceConfigs`, `patchPerInstanceConfigs`, `createInstances`, `setInstanceTemplate`, `adoptInstances`, instance updates, instance settings writes, managed instance group creation and updates, and resize request creation.
+* Cloud Storage JSON API requests that create HMAC keys, or that use `POST`, `PUT`, or `PATCH` on IAM or ACL settings.
+* Cloud Storage requests with a query parameter whose name contains `action`, including XML API requests for HMAC keys. To list, update, or delete HMAC keys, use the JSON API.
+* `POST` requests whose whole path is `/`, `/upload`, `/download`, or `/resumable`, on a Google API host other than `BUCKET_NAME.storage.googleapis.com`. To delete several Cloud Storage objects at once, make sure that the connection's **Allowed hosts** cover the host you use:
+  * **Through a regional endpoint**: put the bucket name in the path, as in `POST https://storage.us-central1.rep.googleapis.com/BUCKET_NAME?delete`.
+  * **From a bucket named `upload`, `download`, or `resumable`**: use the bucket's own host, as in `POST https://upload.storage.googleapis.com/?delete`.
+* IAM service account key creation and upload, and creating or listing Firestore user credentials (`userCreds`).
+* Reads of API Keys `keyString`, Memorystore `authString`, and Memorystore for Redis Cluster auth tokens.
 * Pub/Sub subscription creation, update, and `modifyPushConfig`, and Cloud Monitoring uptime check creation and changes.
-* Google's OAuth 2.0 token endpoint (`oauth2.googleapis.com/token`), HTTP batch requests (a path that starts with `/batch`), and any request framed as gRPC, gRPC-Web, or `$rpc`.
+* Requests to the `aiplatform` API for extensions, and requests to the `ces` API other than a `POST` that runs a session.
+* Google's OAuth 2.0 token endpoint (`oauth2.googleapis.com/token`), HTTP batch requests (a path that starts with `/batch`; send each call separately instead), and any request framed as gRPC, gRPC-Web, or `$rpc`.
+* Requests with a form body, such as a `POST` sent as `application/x-www-form-urlencoded` or `multipart/form-data`, and requests with a body on a method other than `POST`, `PUT`, or `PATCH`.
+* Requests with a `$httpMethod`, `$req`, `$ct`, or `$httpHeaders` query parameter, a broken percent escape, or a `;` or double-encoded slash (`%252F`) in the path.
 
 The block is best effort: it may not catch some calls that create or read keys, passwords, or tokens, or that change who has access.
 
-On services not listed above, reads such as `getIamPolicy`, `testIamPermissions`, and `tokeninfo` pass. If Claude needs one of the refused services, remove the identity in the **Cloud roles** table, connect it again with the **Block requests that mint new credentials** checkbox cleared, and rely on IAM alone.
+On other services, reads such as `getIamPolicy`, `testIamPermissions`, and `tokeninfo` pass, and so does Bigtable's `generateConsistencyToken`, which returns no credential. If Claude needs one of the refused services, remove the identity in the **Cloud roles** table, connect it again with the **Block requests that mint new credentials** checkbox cleared, and rely on IAM alone.
 
 ## Shared cloud hosts
 

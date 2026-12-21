@@ -137,7 +137,7 @@ The role session name is an opaque ID for the Claude session that signed in. Cla
 
 If Claude reports that the request was refused, CloudTrail usually shows why.
 
-* No sign-in event at all means the request never reached AWS, most often because the host isn't in the connection's **Allowed AWS hosts**.
+* No sign-in event at all means Claude didn't sign in to AWS. Check that the host is in the connection's **Allowed hosts**, and that [no allowed domain takes priority](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting.md#requests-from-claude-arrive-with-no-token).
 * An invalid-token or provider error on the sign-in usually means the identity provider's URL doesn't exactly match the issuer, `https://identity.anthropic.com/agents`.
 * `AccessDenied` on the sign-in means the trust policy didn't accept the token. Check the `sub` condition and the condition-key prefix.
 * A denied action after a successful sign-in means AWS denied the action. Check the role's permissions policy first, then any bucket policy, permissions boundary, or service control policy.

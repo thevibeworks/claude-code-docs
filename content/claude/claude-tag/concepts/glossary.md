@@ -77,7 +77,7 @@ Claude Code has a separate feature, [cloud scheduled tasks](https://code.claude.
 
 ## Rule
 
-The match conditions Agent Proxy checks against each outbound request. Each credential has a rule that decides when to inject it, and a request that matches the rule gets the credential attached at the boundary. A request that nothing allows (no rule, no domain entry, no [environment](#environment) network access setting) is blocked. See [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
+The match conditions Agent Proxy checks against each outbound request. Each credential has a rule that decides which requests it can be attached to. A request that nothing allows (no rule, no domain entry, no [environment](#environment) network access setting) is blocked. See [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy).
 
 ## Scope
 

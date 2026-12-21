@@ -378,7 +378,7 @@ A per-message effort change can return a 400 error for the following reasons:
 
 * **The model doesn’t [support per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability).** Models without it, such as Claude Fable 5, return `output_config.effort requires a model that supports per-turn effort; this model does not`. On Amazon Bedrock, those models and Claude Opus 5 return `Extra inputs are not permitted` instead.
 
-* **[Thinking is off](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off).** The error says that [effort cannot change when thinking is disabled](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-effort-cannot-change). To vary effort, omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`. The error applies to the following models:
+* **[Thinking is off](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off).** The error says that [effort cannot change when thinking is disabled](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting#effort-changed-during-the-conversation). To vary effort, omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`. The error applies to the following models:
 
   * Claude Opus 5 and Claude Haiku 5.5, with `thinking: {"type": "disabled"}`
   * Claude Sonnet 5.5, with `thinking: {"type": "between_tools"}`

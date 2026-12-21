@@ -139,7 +139,7 @@ The spans that have the following attributes say so in their sections. The value
 
 For a Messages API request, the token counts can differ between the API spans and the SDK span:
 
-* **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
+* **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
 * **SDK span:** The token counts are the ones that the response reports. For a failed or canceled request, they can be lower than on the API span, or absent.
 
 ## Spans

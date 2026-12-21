@@ -40,13 +40,13 @@ Structured outputs guarantee schema compliance in most cases. Parse JSON output 
 
 ## The JSON is cut off
 
-Retry with a higher `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) value to get the complete structured output. Leave room for both thinking and the JSON: thinking tokens count toward that limit, and [thinking is on by default for many models](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking).
+Retry with a higher `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) value to get the complete structured output. Leave room for both thinking and the JSON: thinking tokens count toward that limit, and [thinking is on by default for many models](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model).
 
 A response that reaches the limit has `stop_reason: "max_tokens"`. Its output might be incomplete and not match your schema.
 
 ## Claude refuses the request
 
-If a property asks for the model’s thinking or step-by-step reasoning, ask for a short explanation instead. Such a property might lead to a `reasoning_extraction` refusal. For the details, see [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) in Refusals and fallback.
+If a property asks for the model’s thinking or step-by-step reasoning, ask for a short explanation instead. Such a property might lead to a `reasoning_extraction` refusal. For the details, see [Reasoning extraction](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) in Refusal categories.
 
 Claude keeps its safety and helpfulness properties with structured outputs. If Claude refuses a request for safety reasons:
 
