@@ -181,10 +181,11 @@ For more information, see [Data residency](https://platform.claude.com/docs/en/m
 | ----- | ----- | ----- |
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
+| Claude Opus 5.6 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
-[Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model. Fast mode is in research preview for Claude Opus 5.
+[Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model. For Claude Opus 5.6, these prices apply on Claude Models on Google Cloud (Anthropic managed). Fast mode is in research preview for Claude Opus 5.
 
 [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) and the [data residency multiplier](https://platform.claude.com/docs/en/about-claude/pricing#data-residency-pricing) apply on top of fast mode prices. Fast mode is not available with the [Batch API](https://platform.claude.com/docs/en/about-claude/pricing#batch-processing).
 

@@ -68,6 +68,8 @@ Finding vulnerabilities in source code is allowed, and high-risk dual-use cybers
 | `cyber` | [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
 | `bio` | [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program) |
 
+The Life Sciences Verification Program is not available on [cloud platforms](https://platform.claude.com/docs/en/api/overview#claude-api-vs-cloud-platforms).
+
 ## Cryptography research
 
 On Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5, a refusal for research aimed at breaking widely used cryptography can have the `cryptanalysis` category. Benign math and cybersecurity work can also trigger it. The safeguard isn’t meant to decline using cryptography in software. The Cyber Verification Program doesn’t lift these refusals.

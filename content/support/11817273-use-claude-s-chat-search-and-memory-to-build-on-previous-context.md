@@ -46,7 +46,7 @@ When starting a new chat with Claude outside of a project, you'll see a ghost ic
 
 Clicking the ghost icon will open an incognito chat, creating a temporary conversation that isn’t saved to your chat history. Claude won’t pull information from incognito chats when searching previous conversations.
 
-**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies. You can't search past chats if your organization uses customer-managed encryption keys on an Enterprise plan because conversation content is encrypted.
+**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies.
 
 ---
 
@@ -54,7 +54,7 @@ Clicking the ghost icon will open an incognito chat, creating a temporary conver
 
 Claude can generate memory based on your chats. With the addition of memory, Claude transforms from a stateless chat interface into a knowledgeable collaborator that builds understanding over time.
 
-Memory is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile (update to the latest version of the app). On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on. For the exceptions, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**. Memory is shared between Chat and Claude Cowork when Cowork runs in the cloud; Cowork sessions that run locally on your computer don't use memory.
+Memory is on by default for Free, Pro, Max, and Ultra plans on the web, Claude Desktop, and Claude Mobile (update to the latest version of the app). On Team and Enterprise plans, owners control whether memory is available. In most organizations created on or after October 31, 2026 (Pacific Time), memory starts on for each member unless they've turned it off before with the same account. In older organizations, it's off for each member until they turn it on. On January 19, 2027, it turns on for members who haven't chosen a setting. To keep memory off for everyone, an owner can turn it off in **Organization settings > Capabilities** before then. If your organization uses custom data retention, this may not apply to you. For the exceptions, see **[Controls for Team and Enterprise plan owners](#h_0feedd3ca9)**. Memory is shared between Chat and Claude Cowork when Cowork runs in the cloud; Cowork sessions that run locally on your computer don't use memory.
 
 ## How does Claude’s memory work?
 
@@ -244,7 +244,7 @@ Memory and sensitive topics are two separate controls for your organization. Own
 
 Owners and Primary Owners can turn memory on or off for the organization in **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**. This organization-wide setting is on by default. While it's on, individual users manage their own memory settings. Owners can't turn memory on for individual users.
 
-Enabling memory doesn't enable sensitive topics, and even if you allow sensitive topics for your organization, nothing in those categories is saved until each user opts in themselves. Once a user has opted in, they control their own sensitive memories: they can view and delete individual entries, or turn sensitive topics off to stop saving new ones. Owners can't view or edit a user’s individual memories.
+Enabling memory doesn't enable sensitive topics, and even if you allow sensitive topics for your organization, nothing in those categories is saved until each user opts in themselves. Once a user has opted in, they control their own sensitive memories: they can view and delete individual entries, or turn sensitive topics off to stop saving new ones. Owners can't edit a user's individual memories, but organization data exports include them. Owners may be able to read, change, or delete the notes Claude keeps in Claude Duet and in some projects in the new version of projects.
 
 When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Claude Duet also stops using its working notes, but they aren't deleted. Some projects also keep using their own project memory.
 
@@ -272,7 +272,7 @@ The new memory experience isn’t available to organizations with HIPAA or publi
 
 ## Information for legacy memory users
 
-**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a Generate memory from chats setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a Generate memory from chats setting in the updated Settings layout.
+**Important:** We've introduced an improved experience for memory from chats. If you see **Settings > Memory**, or a Generate memory from chats setting in **Settings > Your Claude** in the updated Settings layout, you're using the new memory experience and the sections above apply to you. The sections below only apply to people who have the legacy memory experience and see **Memory** in **Settings > Capabilities**, or a **Generate memory from chat history** setting in the updated Settings layout.
 
 ### Search past chats with Claude
 
@@ -316,7 +316,7 @@ When starting a new chat with Claude outside of a project, you'll see a ghost ic
 
 Clicking the ghost icon will open an incognito chat, creating a temporary conversation that isn’t saved to your chat history. Claude won’t pull information from incognito chats when searching previous conversations.
 
-**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies. You can’t search past chats if your organization uses customer-managed encryption keys on an Enterprise plan because conversation content is encrypted.
+**Important:** If you’re using an Enterprise or Team plan account, incognito chats are included in standard data exports and follow your organization's data retention policies.
 
 ---
 

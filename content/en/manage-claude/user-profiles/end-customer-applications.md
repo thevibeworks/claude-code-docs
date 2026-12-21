@@ -21,9 +21,10 @@ Some cases take a different route:
 
 Refer only end customers who need ZDR and are likely to qualify.
 
-The application is for an end customer that meets both of these conditions:
+The application is for an end customer that meets all of these conditions:
 
 * It’s an established company that Anthropic can verify from public records.
+* It has a direct agreement with you.
 * It uses your product for its own internal business use.
 
 A company that buys API access from you (a `passthrough` user profile) can’t get ZDR this way. See [Decide who gets a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile).

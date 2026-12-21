@@ -187,7 +187,7 @@ The request body is a JSON object with these fields:
 | `request_id` | string | Opaque per-frame identifier for correlation. Equals the `webhook-id` header. |
 | `tenant_id` | string or null | Opaque identifier for the organization the request belongs to. |
 | `actor` | object | The principal the request is attributed to, discriminated on `type` (`"user"`; for new values, see [Forward compatibility](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#forward-compatibility)). It holds the user’s `id`, `email_address`, and `groups` (see [User groups](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#user-groups)), each of which can be null. The `id` is a tagged identifier, such as `user_01AbCd...`, that is stable across requests for the same account. |
-| `source` | object | The originating application: `application` (see [Source values](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#source-values)). |
+| `source` | object | Where the request came from: the Claude product (`application`) and the kind of app (`client`). See [Source values](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#source-values). |
 | `messages` | array | The conversation transcript up to the current model call. See [Content blocks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#content-blocks). |
 | `session_id` | string or null | Opaque conversation identifier, when one exists. Don’t parse it. For Claude Code it is a best-effort, client-asserted session identifier. |
 | `model` | string or null | Public model identifier for this request, when available. |
@@ -207,7 +207,8 @@ An example request body:
     "groups": [{ "name": "Finance" }]
   },
   "source": {
-    "application": "claude-ai"
+    "application": "claude-ai",
+    "client": "web"
   },
   "session_id": "22222222-2222-2222-2222-222222222222",
   "model": "claude-sonnet-4-5",
@@ -272,9 +273,28 @@ Transcripts are sent untruncated, so a long conversation with large attachments 
 
 ### Source values
 
+`source.application` names the Claude product, and `source.client` names the kind of app it’s used in. For example, Claude Code can be used in a command-line tool or a desktop app.
+
 `source.application` is an open string, not a closed enum. Common values are `claude-ai`, `claude-code`, and `cowork`; [connection tests](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration) and automatic circuit-breaker [recovery checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#circuit-breaker) use `config-test`. New values may appear, and your server must not reject a request because of one it doesn’t recognize.
 
-Treat `source.application` as advisory routing metadata, not a trust boundary: don’t rest a security-critical policy decision on it alone.
+In prompt frames and tool call frames, `source.client` normally describes the app that sent the user’s latest message in the conversation. In a file frame, it describes the app that uploaded the file. It has one of these values:
+
+| `source.client` | Meaning |
+| ----- | ----- |
+| `"mobile"` | An app on a phone or tablet. |
+| `"desktop"` | A desktop app. |
+| `"web"` | A page in a browser, including a phone’s. |
+| `"cli"` | A command-line tool. |
+| `"ide"` | A code editor extension. |
+| `null` or absent | The app isn’t known or is none of these. |
+
+When you write a rule on `source.client`, plan for these cases:
+
+* **The value can be `null` or absent for any app, including a mobile app.** It can also be `null` or absent for connection tests, scripts, and scheduled runs. Give your server a default policy for a `null` or absent value.
+* **New values might appear.** Treat one you don’t recognize as `null`.
+* **A user can control a session on their computer from a phone.** The value can then be the computer’s, such as `"cli"`.
+
+Treat `source.application` and `source.client` as advisory routing metadata, not a trust boundary. Both can depend on what the app reports about itself, which Anthropic doesn’t verify. Don’t rest a security-critical policy decision on them alone.
 
 ## The tool call frame
 
@@ -377,7 +397,8 @@ An example request body, with **Send file content** off:
     "groups": [{ "name": "Finance" }]
   },
   "source": {
-    "application": "claude-ai"
+    "application": "claude-ai",
+    "client": "web"
   },
   "metadata": {},
   "file": {
@@ -1001,6 +1022,7 @@ The protocol grows without breaking correctly written servers. Your server must 
 * Unknown fields anywhere in a frame. A tool’s arguments in `input` aren’t protocol fields, so don’t skip them when you scan.
 * Unknown keys in `metadata`.
 * New `source.application` values.
+* New `source.client` values. Treat them as `null`.
 * New `actor.type` values. `actor` is a union discriminated on `type`, and `"user"` is the only kind sent today; a future kind guarantees only that `type` is present.
 * Content blocks with an unrecognized `type`.
 * A `sensitivity_labels` or `content` object with an unrecognized `type`. Treat the first as `not_checked` and the second as `not_sent`.

@@ -103,7 +103,7 @@ With `display: "titles"`, Claude Sonnet 5.6 can stream short titles that say wha
 
 When a safety classifier declines a request, you get a normal response with `stop_reason: "refusal"`. The response can also name a [refusal category](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories). Expect these differences from Claude Sonnet 5.5:
 
-* **Biology:** Claude Sonnet 5.6 can decline more biology requests than Claude Sonnet 5.5 does. These refusals have the `"bio"` category, which beneficial life sciences work can also trigger. If they block your organization’s work, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biology:** Claude Sonnet 5.6 can decline more biology requests than Claude Sonnet 5.5 does. These refusals have the `"bio"` category, which beneficial life sciences work can also trigger. If they block your organization’s work on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 
 * **Cryptography and math research:** Claude Sonnet 5.6’s safeguards can decline research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes.
 

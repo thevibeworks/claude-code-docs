@@ -16,6 +16,12 @@ agent:
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v19.39161.7**
+
+2026-12-21
+
+No configuration changes in this release.
+
 **v19.39161.4**
 
 2026-12-18

@@ -690,7 +690,9 @@ To continue a claude.ai chat in the **Code** tab, move it to a new [local sessio
 * **Move the chat**: right-click it in the sidebar's list of chats and select **Move to Claude Code**. If the move succeeds, a new session opens and the original chat is archived. To restore it, select **Move back to Chat** in the [session menu](#continue-in-another-surface). If you move the chat back, the Code session remains.
 * **Add the chat**: type `@` in a local session's prompt box and pick the chat. The original chat stays where it is.
 
-Claude Code saves a copy of the chat on your computer, which later sessions can read. Deleting the chat leaves the copy. To remove the copy, delete the session, on [claude.ai/code](https://claude.ai/code) too if it's listed there. Other copies may remain. Anthropic also keeps a copy of the session: see [Data usage](https://code.claude.com/docs/en/data-usage.md) for how it's used and [how to delete it](https://code.claude.com/docs/en/data-usage.md#data-retention).
+Claude Code saves a copy of the chat on your computer, which later sessions can read. The copy can include the chat's files and tool results. Deleting the chat leaves the copy. If your organization sets a [custom data retention period](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) for chats, that period doesn't apply to the copy.
+
+To remove the copy, delete the session, on [claude.ai/code](https://claude.ai/code) too if it's listed there. Other copies may remain. Anthropic also keeps a copy of the session: see [Data usage](https://code.claude.com/docs/en/data-usage.md) for how it's used and [how to delete it](https://code.claude.com/docs/en/data-usage.md#data-retention).
 
 ### Control which sessions appear on your other devices
 

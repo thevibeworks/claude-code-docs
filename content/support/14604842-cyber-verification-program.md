@@ -113,7 +113,7 @@ You’ll complete identity verification (business verification for organizations
 
 **Red Team Access**
 
-Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
+Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, no static or long-lived API keys, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
 
 Then, find the row that describes your situation, and prepare the relevant information. Matching a row doesn’t guarantee approval.
 
@@ -134,7 +134,7 @@ Then, find the row that describes your situation, and prepare the relevant infor
 
 We review every Specialized Access application in depth in collaboration with the US government. This tier is for organizations specifically focusing on red teaming systemically important infrastructure. Most critical infrastructure organizations working on defense do not need Specialized Access. To qualify, you'll need to show that you're authorized to test these types of systems and detail the activities you can't accomplish in the Red Team Access tier.
 
-If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
+If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, no static or long-lived API keys, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
 
 #### Evidence that speeds up your review
 
@@ -188,15 +188,9 @@ If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud
 
 3. You'll be prompted to link your Cloud Service Provider account with a CLI command, to verify that you are an admin. You can link up to 10 GCP projects or AWS accounts.
 
-4. Open **Programs** and choose “Cyber Verification Program” from the list of programs.
-
-5. Click “Apply” and complete the application.
-
-6. Accept the terms and submit.
-
 Then, follow these steps with your cloud provider account:
 
-1. Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select “Link account,” and choose your provider.
+1. Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select "Link account," and choose your provider.
 
 2. Enter your account details and complete the setup step for your provider:
 
@@ -218,9 +212,9 @@ Then, follow these steps with your cloud provider account:
 
     2. **Setup step:** Deploy a Claude model in Foundry first, then run the commands shown.
 
-3. Select “I’ve granted access,” then “Verify.”
+3. Select "I’ve granted access," then "Verify."
 
-4. Choose “Cyber Verification Program,” and click “Apply" from the Programs page.
+4. Choose "Cyber Verification Program," and click "Apply" from the Programs page. Complete the application, accept the terms, and submit.
 
 ### Apply through a third-party platform
 
@@ -228,7 +222,7 @@ Then, follow these steps with your cloud provider account:
 
 2. Open the link, sign in to the Verification Portal or create an account, and confirm that you would like your account linked.
 
-3. Choose “Cyber Verification Program,” and click “Apply” from the Programs page.
+3. Choose "Cyber Verification Program," and click "Apply" from the Programs page.
 
 ### Apply for external use
 

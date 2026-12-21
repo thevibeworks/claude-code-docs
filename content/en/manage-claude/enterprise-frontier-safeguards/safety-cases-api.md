@@ -50,7 +50,7 @@ To get access to the Safety Cases API:
 
 A key gets this access only if you create it while the API is available to your organization. An earlier key never gains it, and a test organization’s keys don’t get it.
 
-To test the key, [list your Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll) with it:
+To test the key, set `ANTHROPIC_ADMIN_KEY` to it and [list your Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll):
 
 | Response | What it means and what to do |
 | ----- | ----- |
@@ -61,15 +61,16 @@ To test the key, [list your Safety Cases](https://platform.claude.com/docs/en/ma
 
 Delete any Console Admin API keys that you don’t need.
 
-The key reaches only its own organization’s Safety Cases and messages, even under a parent organization. It’s a full Console Admin API key, and it gets these three scopes automatically:
+The key reaches only its own organization’s Safety Cases, even under a parent organization. It also does [everything else that a Console Admin API key does](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#what-a-console-admin-api-key-works-with), such as managing members. It gets these scopes automatically:
 
 | Scope | What it allows |
 | ----- | ----- |
 | `read:compliance_review_cases` | List and read Safety Cases and Safety Notices, which never hold a message’s prompt or response. |
-| `read:compliance_review_items` | Read the prompt, response, and sender of a flagged message. |
 | `write:compliance_review_cases` | Respond to a Safety Case. |
 
-Other keys can also read this data:
+To [read a flagged message](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message), get an access token.
+
+Some other keys can read Safety Cases, Safety Notices, or flagged messages:
 
 * **Safety Cases and Safety Notices:** Where the API is available, keys with [`read:org_audit`](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes#across-several-apis) can read only their own organization’s Safety Cases and Safety Notices. They can do this only if that organization has a parent organization.
 * **Flagged messages:** In some organizations, keys with `read:org_audit` can also read the flagged messages, and so can keys with `read:compliance_user_data`. Some of these keys reach the flagged messages of every organization under their parent organization.
@@ -82,7 +83,7 @@ Other keys can also read this data:
 2. **Allow the IAM actions.** The calling IAM principal needs the [IAM actions for Safety Cases](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions#safety-cases) and the [two AWS STS actions](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#iam-policies) that every caller needs. The Safety Case actions cover every workspace, so limit who gets them.
 3. **Choose a base URL.** Use any region’s [base URL](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#making-requests), because each one returns the Safety Cases of every region.
 4. **Authenticate with your [AWS credentials](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#authentication).** You don’t need the `anthropic-workspace-id` header.
-5. **Adapt the samples.** This page’s samples send a Console Admin API key to `https://api.anthropic.com`. Use your own credentials and base URL in each one, as the samples in [Making requests on Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#making-requests) do.
+5. **Adapt the samples.** This page’s samples send Claude API credentials to `https://api.anthropic.com`. Use your own credentials and base URL in each one, as the samples in [Making requests on Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#making-requests) do.
 
 To test your access, [list your Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll). A 200 response means that you can list them, even if the list is empty.
 
@@ -94,7 +95,7 @@ To test your access, [list your Safety Cases](https://platform.claude.com/docs/e
 2. **Grant the IAM permissions.** The caller needs the [permissions for Safety Cases](https://platform.claude.com/docs/en/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#compliance), which `roles/claude.admin` includes. The permissions cover every workspace, so limit who gets them.
 3. **Use the [base URL without the workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).** Append the API’s path to it, such as `/v1/compliance/review/cases`.
 4. **Authenticate with your [Google Cloud credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication).**
-5. **Adapt the samples.** This page’s samples send a Console Admin API key to `https://api.anthropic.com`. Use your own credentials and base URL in each one, as the samples in [Making requests on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) do.
+5. **Adapt the samples.** This page’s samples send Claude API credentials to `https://api.anthropic.com`. Use your own credentials and base URL in each one, as the samples in [Making requests on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) do.
 
 To test your access, [list your Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll). A 200 response means that you can list them, even if the list is empty.
 
@@ -399,23 +400,39 @@ To investigate a Safety Case, read the flagged messages that it lists in `transc
 
 Messages expire, so read and save each one as soon as the Safety Case arrives. A read returns the message’s expiry time in `content_expires_at`. That time is at most 28 days after the message’s own `created_at`, and an open Safety Case doesn’t extend it. A message can stop being readable before that time.
 
+<Where cloud="claude" label="Claude Platform">
+
+To read a message, get an access token with the `flagged_messages:read` scope. You need the [admin role](https://platform.claude.com/docs/en/manage-claude/admin-api#organization-roles-and-permissions) in your Claude Console organization. Get the token in one of these ways:
+
+* **CLI sign-in on your own computer:** Signing in makes `flagged-messages` the [active profile](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#interactive-login) for every client on your computer. Its token only reads flagged messages, so other requests that use it fail. To sign in, run `ant auth login --profile flagged-messages --scope flagged_messages:read`.
+* **Workload Identity Federation for a workload:** In the Claude Console, [create a federation rule](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#set-up-federation) with that scope. Match the rule to one exact workload identity. The rule’s service account also needs the admin role.
+
+The token covers every workspace in its organization, even if you got it for one workspace.
+
+The CLI and the SDK get the token from your sign-in or your federation settings. Unset `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and any other variable that [overrides the token](https://platform.claude.com/docs/en/manage-claude/wif-reference#credential-precedence).
+
+</Where>
+
 To read a message, send its `item_id`:
 
 <CodeGroup>
-  ```bash cURL
-  curl --fail-with-body -sS \
-    "https://api.anthropic.com/v1/compliance/review/items/msg_01XFDUDYJgAACzvnptvVoYEL" \
-    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-    -H "anthropic-version: 2026-10-21"
-  ```
+  <CodeGroupItem>
+    On the Claude API, this request sends the token from [CLI sign-in](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). A workload sends its [federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#authenticate-from-your-workload) after `Bearer` instead. On a cloud platform, send that platform’s credentials.
+
+    ```bash cURL
+    curl --fail-with-body -sS \
+      "https://api.anthropic.com/v1/compliance/review/items/msg_01XFDUDYJgAACzvnptvVoYEL" \
+      -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+      -H "anthropic-version: 2026-10-21"
+    ```
+  </CodeGroupItem>
 
   ```bash CLI
-  ANTHROPIC_API_KEY="$ANTHROPIC_ADMIN_KEY" ant beta:compliance:review:items retrieve \
-    --item-id msg_01XFDUDYJgAACzvnptvVoYEL
+  ant beta:compliance:review:items retrieve --item-id msg_01XFDUDYJgAACzvnptvVoYEL
   ```
 
   ```python Python
-  client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+  client = anthropic.Anthropic()
 
   item = client.beta.compliance.review.items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL")
 
@@ -423,7 +440,7 @@ To read a message, send its `item_id`:
   ```
 
   ```typescript TypeScript
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_ADMIN_KEY });
+  const client = new Anthropic();
 
   const item = await client.beta.compliance.review.items.retrieve(
     "msg_01XFDUDYJgAACzvnptvVoYEL"
@@ -433,7 +450,7 @@ To read a message, send its `item_id`:
   ```
 
   ```csharp C#
-  AnthropicClient client = new() { ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_ADMIN_KEY") };
+  AnthropicClient client = new();
 
   var item = await client.Beta.Compliance.Review.Items.Retrieve("msg_01XFDUDYJgAACzvnptvVoYEL");
 
@@ -441,7 +458,7 @@ To read a message, send its `item_id`:
   ```
 
   ```go Go
-  client := anthropic.NewClient(option.WithAPIKey(os.Getenv("ANTHROPIC_ADMIN_KEY")))
+  client := anthropic.NewClient()
 
   item, err := client.Beta.Compliance.Review.Items.Get(
   	context.Background(),
@@ -456,9 +473,7 @@ To read a message, send its `item_id`:
   ```
 
   ```java Java
-  AnthropicClient client = AnthropicOkHttpClient.builder()
-      .apiKey(System.getenv("ANTHROPIC_ADMIN_KEY"))
-      .build();
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   var item = client.beta().compliance().review().items().retrieve("msg_01XFDUDYJgAACzvnptvVoYEL");
 
@@ -466,7 +481,7 @@ To read a message, send its `item_id`:
   ```
 
   ```php PHP
-  $client = new Client(apiKey: getenv('ANTHROPIC_ADMIN_KEY') ?: null);
+  $client = new Client();
 
   $item = $client->beta->compliance->review->items->retrieve('msg_01XFDUDYJgAACzvnptvVoYEL');
 
@@ -474,7 +489,7 @@ To read a message, send its `item_id`:
   ```
 
   ```ruby Ruby
-  client = Anthropic::Client.new(api_key: ENV.fetch("ANTHROPIC_ADMIN_KEY"))
+  client = Anthropic::Client.new
 
   item = client.beta.compliance.review.items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL")
 
@@ -484,8 +499,7 @@ To read a message, send its `item_id`:
   ```rust Rust
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
+      let client = Client::from_env()?;
 
       let items = client.beta().compliance().review().items();
       let item = items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL").await?;
@@ -545,6 +559,12 @@ The response holds the message and the sender that Anthropic recorded:
 
 Anthropic can add other `actor`, `read_reason`, and `content_unavailable_reason` types, so accept the ones you don’t know. If a read returns an error or no content, see [Safety Cases API troubleshooting](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting).
 
+<Where cloud="claude" label="Claude Platform">
+
+When you finish with CLI sign-in, run `ant auth logout --profile flagged-messages` and [switch back to your previous CLI profile](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#switch-between-workspaces). If you have no other profile, run `ant auth logout --all` instead.
+
+</Where>
+
 ### Identify the sender
 
 Anthropic records at most one sender for each message, in `actor`. If Anthropic recorded no sender, `actor` is `null`.
@@ -591,10 +611,12 @@ To find the person who wrote the prompt, use your own logs (see [Log message IDs
 
 <Where cloud="claude" label="Claude Platform">
 
-Whether you can read a message that you sent with a user profile depends on the key:
+An access token can read a message only if one of your Safety Cases lists it.
 
-* **A Console Admin API key** can’t read such a message. That request returns a 404 error. Anthropic writes the message’s [Transcript](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) to the workspace’s Case bucket, if it has one.
-* **Other keys** can read such a message in some organizations (see [Get access](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)).
+Whether you can read a message that you sent with a [user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles) depends on the credential:
+
+* **An access token** can’t read such a message. That request returns a 404 error. Anthropic writes the message’s [Transcript file](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) to the workspace’s [Case bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary), if it has one.
+* **Some Enterprise Admin API keys** can read such a message in some organizations (see [Get access](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)).
 
 With a key that can read such a message, what you send in the `anthropic-user-profile-id` header depends on the message:
 
@@ -608,7 +630,7 @@ With a key that can read such a message, what you send in the `anthropic-user-pr
 These limits apply to every read:
 
 * **Listed messages:** You can read a message only if one of your Safety Cases lists it.
-* **User profiles:** You can’t read a message that you sent with a user profile. If the workspace has a Case bucket, use the message’s [Transcript](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) in that bucket.
+* **User profiles:** You can’t read a message that you sent with a user profile. If the workspace has a Case bucket, use the message’s [Transcript file](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) in that bucket.
 * **Rate limit:** Your organization can send 40 message reads per minute. Reads over that limit return a 429 error.
 
 Leave the `anthropic-user-profile-id` header out of every message read, because a read that sends it fails.

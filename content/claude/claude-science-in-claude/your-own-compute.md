@@ -199,13 +199,20 @@ To turn the sandbox back on, repeat these steps without `--dangerously-skip-sand
 
 ## Team and Enterprise plans
 
+> [!NOTE]
+>
+> If your organization has HIPAA compliance enabled, follow [the steps for HIPAA organizations](#hipaa-organizations).
+
 If you're an Owner, choose where members can run code in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science). These settings appear after you set up Claude Science, and aren't available to every organization yet:
 
 | Setting | What members can do | Default |
 | - | - | - |
+| **Cloud** | Run code in Anthropic's cloud | On |
 | **Members' computers** | Run code in a [virtual machine on their own computer](#on-your-own-computer) | On for Team. On Enterprise, you choose during set-up. |
 | **Remote Control** | Connect a server or cluster with [remote control](#connect-with-remote-control). With **Members' computers** on, they can also run code directly on their own computer ([where supported](#on-your-own-computer)), with less protection for their files. | Off |
 | **SSH** | Connect a server or cluster [over SSH](#connect-over-ssh), where shell commands run with no sandbox | On |
+
+With **Cloud** off, Claude Science's tools run code only in the other places you allow. Claude can still run commands in the cloud, which **Cloud code execution and file creation** controls in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Keep that setting on, because Claude Science can't run analyses or skills in chats without it. **Cloud** also needs **Chat and Cowork unified** on.
 
 Under **Remote compute**, you can allow **SSH** and leave **Remote Control** off. To keep Claude Science off servers and clusters, turn off both. Blocking SSH needs desktop app version 18.57950.2 or later. Changing **Remote Control** also changes it in Claude Code, and **SSH** also applies to the standalone app.
 
@@ -224,3 +231,22 @@ If your Enterprise organization uses [custom roles](https://claude.ai/admin-sett
 By default, members who connect with remote control (Claude Code 2.1.347 or later) can [turn off the sandbox](#turn-off-the-sandbox) or allow Slurm jobs outside it. To block both, an Owner adds `"remoteTools": { "allowWithoutSandbox": false }` in [**Organization settings > Claude Code > Managed settings**](https://claude.ai/admin-settings/claude-code). Settings saved there [replace most Claude Code settings you deploy to devices](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources), so copy those in too. With the block in place, the command to turn off the sandbox stops with a message that begins "Your admin doesn't allow".
 
 To have members' computers install packages from your organization's mirror, see [Use a package mirror](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md#use-a-package-mirror).
+
+### HIPAA organizations
+
+In a HIPAA organization, an Owner can let members run code in a [virtual machine on their Mac or Windows PC](#on-your-own-computer), and on a server or cluster [over SSH](#connect-over-ssh). Claude Science can't use remote control in these organizations.
+
+> [!WARNING]
+>
+> Claude Science is not HIPAA eligible and isn't covered under your Business Associate Agreement (BAA), including the code Claude runs on members' computers and on machines they connect to over SSH. You must keep protected health information (PHI) out of Claude Science.
+
+After you [set up Claude Science](https://claude.com/docs/claude-science-in-claude/overview.md#hipaa-organizations):
+
+1. In [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), turn on **Members' computers** and accept the notice. SSH needs this too, even for shell commands.
+2. On the same page, choose whether to allow **SSH**, where shell commands run with no sandbox. It starts off, unless it's already on for the standalone app.
+3. SSH needs access to Claude Code. Before you give it to members who don't have it yet, ask them to copy any work they need out of their Cowork task folders. Afterwards, their computers can [permanently delete Cowork tasks](https://claude.com/docs/cowork/hipaa-setup.md#when-claude-desktop-deletes-cowork-tasks) that have been inactive for more than 30 days, by default.
+4. For SSH, also turn on **Desktop** in [**Organization settings > Claude Code**](https://claude.ai/admin-settings/claude-code) and **Computer access** in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). These two settings also apply outside Claude Science.
+5. If you use [custom roles](https://claude.ai/admin-settings/roles), turn on **Local code execution** for the roles that need it. For SSH, also turn on **Claude Code** and **Computer access**.
+6. Ask members to update the desktop app to version 19.39161 or later and turn on [**Let Claude Science run code on this computer**](#on-your-own-computer).
+
+In HIPAA organizations, Claude can't add files from these machines to the chat, and code in the virtual machine can't read files attached to the chat. To use their own data in the virtual machine, members select **+** in the message box, then **Add folder**.

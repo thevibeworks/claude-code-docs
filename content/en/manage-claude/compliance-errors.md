@@ -257,6 +257,8 @@ If an oldest-first request returns this error, do not retry it either. Keep the 
 
 The request carried a Compliance Access Key (`sk-ant-api01-...`) or Admin API key (`sk-ant-admin01-...`) that does not authenticate. A request that carries no key, or a key of another type, returns a 404 ([Request not authenticated](https://platform.claude.com/docs/en/manage-claude/compliance-errors#request-not-authenticated)) instead on every endpoint except organization settings and Security posture. A valid key with the wrong scopes returns [403 Forbidden](https://platform.claude.com/docs/en/manage-claude/compliance-errors#403-forbidden).
 
+A flagged message read that sends an access token needs no key. It returns a 401 error when the token is invalid, expired, or revoked. For the fix, see [A message read returns a 401 error](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting#read-401).
+
 ### Invalid, deactivated, or expired API key
 
 **Type:** `authentication_error`
@@ -295,7 +297,12 @@ On a read endpoint, the `Needed one of:` list also includes `read:org_audit`. Th
 
 A Compliance Access Key’s scopes can’t change after it’s created. To add a scope, create a new key.
 
-A standalone Claude Console organization is one with no parent organization. It cannot create a Compliance Access Key, so fixes that require one do not apply to it. With a Console Admin API key created while the Compliance API was enabled, it can query the Activity Feed. A Console Admin API key that you create while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization also reaches that API. Any other Console Admin API key gets a 403 error from that API. If that API is available to your organization, create another [Console Admin API key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#create-an-admin-api-key).
+A standalone Claude Console organization is one with no parent organization. It cannot create a Compliance Access Key, so fixes that require one do not apply to it. With a Console Admin API key created while the Compliance API was enabled, it can query the Activity Feed.
+
+On the Safety Cases API, the fix depends on what you requested:
+
+* **Safety Cases:** Create a [Console Admin API key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#create-an-admin-api-key) while that API is available to your organization. An earlier key gets a 403 error.
+* **A flagged message:** This error can have other causes and messages. See [A message read returns a 403 error](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting#read-403).
 
 On a project in the new projects experience, the project and file deletes can also return a 403 that is not about scope. It usually carries an error code. See [Delete refused by organization settings](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-refused-by-organization-settings).
 
@@ -427,11 +434,14 @@ The activity-type strings cited in each Fix, such as `claude_chat_created`, are 
 Not found
 ```
 
-**Cause:** The request did not carry a credential the Compliance API accepts: no API key was sent, or the key is not a Compliance Access Key (`sk-ant-api01-...`) or Admin API key (`sk-ant-admin01-...`), for example, a Claude API key (`sk-ant-api03-...`). The status, type, and message are the same as for a path that does not exist and do not depend on the endpoint or any resource ID, so list endpoints such as `GET /v1/compliance/activities` return this body too. The one exception apart from Security posture is `GET /v1/compliance/organizations/{organization_id}/settings`, which answers these requests with 401 `authentication_error`. The Security posture endpoint, `GET /v1/compliance/organizations/{organization_id}/security_posture`, answers them the same way. On every endpoint, a Compliance Access Key or Admin API key that does not authenticate returns [401 Unauthorized](https://platform.claude.com/docs/en/manage-claude/compliance-errors#401-unauthorized) instead.
+**Cause:** The request did not carry a credential the Compliance API accepts. Either you sent no API key, or the key is not a Compliance Access Key (`sk-ant-api01-...`) or Console Admin API key (`sk-ant-admin01-...`). For example, a Developer API key (`sk-ant-api03-...`) does not work.
+
+The status, type, and message are the same as for a path that does not exist. They do not depend on the endpoint or any resource ID. List endpoints such as `GET /v1/compliance/activities` return this body too. Two endpoints answer these requests with 401 `authentication_error`: `GET /v1/compliance/organizations/{organization_id}/settings` and the Security posture endpoint, `GET /v1/compliance/organizations/{organization_id}/security_posture`. On every endpoint, a Compliance Access Key or Console Admin API key that does not authenticate returns [401 Unauthorized](https://platform.claude.com/docs/en/manage-claude/compliance-errors#401-unauthorized) instead.
 
 **Fix:** Follow the step for your case:
 
 * **Missing or wrong key:** Send the key in the `x-api-key` header and check that it starts with `sk-ant-api01-` or `sk-ant-admin01-`. See [Which key do you need?](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need) for the key types.
+* **Flagged message read:** Instead of a key, send an [access token for flagged messages](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). For other causes, see [Every message read returns a 404 error](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting#every-read-404).
 * **`Not found` on one path while others succeed:** If the header and key are right, check that path against the [Compliance API reference](https://platform.claude.com/docs/en/api/compliance).
 * **Security posture endpoint:** See [Errors in the Security posture results reference](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#handle-errors) instead.
 * **Transparency log endpoints:** With a valid key, a bare `Not found` can mean that there is no log this key can read. See [Errors in the transparency log guide](https://platform.claude.com/docs/en/manage-claude/access-transparency-log#errors).

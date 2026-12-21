@@ -47,7 +47,7 @@ An enrollment has these fields. Times are in UTC.
 | `updated_at` | When Claude Academy recorded the enrollment, when its status or badge last changed, or when the member [moved it to your organization](https://platform.claude.com/docs/en/manage-claude/academy-enrollments/fields-and-rules#listed-enrollments), whichever is latest |
 | `badge_issued_at` | When the member got the course’s badge, or `null` if they don’t have it |
 
-Enrollments don’t include scores, quiz attempts, time spent, or progress through a course’s lessons. Don’t use `updated_at` to measure activity, because it doesn’t change as a member goes through lessons unless the status does.
+Enrollments don’t include scores, quiz attempts, time spent, or progress through a course’s lessons. Don’t use `updated_at` (csharp, go: `UpdatedAt`; java: `updatedAt()`; php: `updatedAt`) to measure activity, because it doesn’t change as a member goes through lessons unless the status does.
 
 ## Enrollment statuses
 

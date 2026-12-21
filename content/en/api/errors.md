@@ -909,6 +909,8 @@ The certificates for `api.anthropic.com`, `platform.claude.com`, and `claude.ai`
 
 Request `https://code.claude.com/docs`, which uses P-384, with the same client, proxy, and TLS settings that you use for Claude. If the handshake fails with an error such as `wrong curve`, enable TLS 1.3 (recommended) or the P-384 curve (`secp384r1`). The Claude API will require TLS 1.3 in the future.
 
+On a proxy or gateway, apply either fix to its outgoing connections. Keep your existing TLS versions and curves enabled, because turning them off can break connections.
+
 ## Next steps
 
 <CardGroup cols={3}>

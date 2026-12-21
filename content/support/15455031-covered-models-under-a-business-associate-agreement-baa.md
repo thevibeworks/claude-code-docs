@@ -39,7 +39,7 @@ Each row in the table is a configuration: a product, how you access it, and whet
 | Claude API (1P API)                                               | Regular API                   | Zero data retention                                                                                             | ✅ Yes                                       | ❌ No, unless Anthropic has confirmed your organization can use Claude Opus 5.6 with ZDR |
 | Claude API (1P API)                                               | Regular API                   | Standard retention                                                                                              | ❌ No                                        | ✅ Yes                                                                                   |
 
-*Anthropic's BAA doesn't apply to services purchased through a third-party cloud provider. For questions about coverage on these platforms, contact your cloud provider and your Anthropic account team.
+*Anthropic's BAA doesn't cover Claude Code or Cowork through a third-party cloud provider, or any use of Claude on Amazon Bedrock or Google Cloud's Agent Platform. For questions about coverage on these platforms, contact your cloud provider and your Anthropic account team.
 ​
 
 Requests to a Covered Model from a ZDR-enabled organization or workspace return an error, unless Anthropic has enabled ZDR for certain Covered Models for your organization or workspace.
