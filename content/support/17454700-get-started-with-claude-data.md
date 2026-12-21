@@ -4,7 +4,7 @@ Claude Data turns questions about your company’s data into dashboards, data st
 
 This guide covers connecting your data, creating and refining your work, and sharing it. Claude Data was previously called Claude Dashboards, and dashboards you’ve already made keep working.
 
-Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK), zero data retention (ZDR), or a hybrid deployment, certified queries stay off until an owner turns them on.
+Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or zero data retention (ZDR), certified queries stay off until an owner turns them on. Claude Data isn't available to organizations with a hybrid deployment.
 
 ## How Claude Data works
 

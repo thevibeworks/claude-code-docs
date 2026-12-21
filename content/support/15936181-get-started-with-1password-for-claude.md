@@ -8,7 +8,7 @@
 
 When Claude reaches a login page during a task, it requests the credential from 1Password instead of asking you to type it. 1Password shows you exactly which item Claude is requesting, and you approve, swap, or deny the request in a single prompt confirmed with biometrics.
 
-After you approve, 1Password fills the login directly on the page. Claude knows which login it used, but the password and any one-time code never enter Claude's context, memory, or Anthropic's systems. Access is scoped to the current task and ends when the task is complete.
+After you approve, 1Password fills the login directly on the page. Claude knows which login it used, but the password and any one-time code never enter Claude's context or memory. Access is scoped to the current task and ends when the task is complete.
 
 After filling a login, 1Password checks that no credentials were exposed on the page. If a submission fails, 1Password clears the filled values before returning control.
 

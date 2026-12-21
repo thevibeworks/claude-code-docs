@@ -6,8 +6,6 @@ This is only available to organizations on the Claude API that use zero data ret
 
 ## Why a Workspace needs data retention
 
-**[Covered Models](https://support.claude.com/en/articles/15425695-covered-models)**, such as Claude Fable 5.1, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards (EFS), which is now in public beta for eligible customers). If not, you need to turn on data retention.
-
 Covered Models, such as Claude Fable 5.2 and Claude Opus 5.6, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards (EFS), which is now in public beta for eligible customers). Eligible enterprises can use Claude Opus 5.6 with Legacy ZDR for their own internal use and for products whose users can't prompt Claude, so they don't need to turn on data retention for that model. See **[Covered Models](https://support.claude.com/en/articles/15425695-covered-models)** for details. If your organization isn't authorized, you need to turn on data retention. Data retention is configured at the Workspace level, so you need to turn it on for each Workspace you’d like to use Covered Models in.
 
 Requests to Covered Models from a Workspace with retention off return an error like this one:

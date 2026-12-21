@@ -30,6 +30,7 @@ agent:
 * **Team and Enterprise:** If you're an Owner, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), select **Set up**, and follow the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
 * **HIPAA compliance enabled:** See [HIPAA organizations](#hipaa-organizations).
 * **Zero data retention for Claude Code:** See [Organizations with zero data retention](#organizations-with-zero-data-retention).
+* **Keeping Chat and Cowork unified off:** See [Organizations without Chat and Cowork unified](#organizations-without-chat-and-cowork-unified).
 
 ## What you can do with Claude Science in Claude
 
@@ -44,7 +45,7 @@ Claude can review the literature and draft your manuscript, too. To [work with y
 
 You can use the **Claude Science** plugin in any field of research. The [**Claude Science: Life sciences**](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#what-each-plugin-covers) plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
 
-In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science works in projects that are private to you, but not yet in shared ones. To use a machine connected with remote control, start a chat outside the project.
+In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science works in projects that are private to you, but not yet in shared ones.
 
 ## Who can use Claude Science in Claude
 
@@ -67,6 +68,8 @@ Where it's available, an Owner can still choose to turn on Claude Science, at yo
 3. An Owner checks that [**Skills**](https://claude.ai/admin-settings/skills?tab=policy) and [**Artifacts**](https://claude.ai/admin-settings/artifacts) are on in **Organization settings**, since applying the configuration can turn them off. Before turning them on, review [what your BAA covers](https://support.claude.com/en/articles/17318731#h_4ac1002022).
 4. An Owner selects **Set up** in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), accepts the notice, and chooses who gets access.
 
+An Owner can also [let members run code on their own computers and over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#hipaa-organizations).
+
 ## Organizations with zero data retention
 
 If your organization has zero data retention (ZDR) for Claude Code, you can't use Claude Science in chat. You can use it in Cowork on your own computer, unless your organization also has HIPAA compliance or customer-managed encryption keys enabled. Cowork sessions are [not covered by ZDR](https://code.claude.com/docs/en/zero-data-retention#what-zdr-does-not-cover).
@@ -75,9 +78,23 @@ If your organization has zero data retention (ZDR) for Claude Code, you can't us
 2. Members add **Claude Science** from **Plugins** or **Customize** in the sidebar, unless an Owner installed it for them.
 3. Members start a Cowork task in the Claude desktop app, version 19.28495.1 or later.
 
-On Enterprise plans, you can also use a server or cluster from Cowork. Go to **Settings > Capabilities** in the desktop app and select **Add compute**. Pick or add a machine to [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh), select **Start new task**, then send the message.
+To use PubMed, UniProt, and other research sites in Cowork, an Owner turns on **Allow network egress** in **Organization settings > Capabilities**, then adds them from **Science sites** in **Organization settings > Claude Science**. This adds the sites to your organization's allowed domains. Claude can then send them data, and some can pass it on.
 
-The Reviewer isn't available in Cowork. [Interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md) work there on Enterprise plans, but not yet on Team plans.
+You can also use a server or cluster from Cowork. Go to **Settings > Capabilities** in the desktop app and select **Add compute**. Pick or add a machine to [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh), select **Start new task**, then send the message.
+
+The Reviewer isn't available in Cowork. [Interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md) work there.
+
+## Organizations without Chat and Cowork unified
+
+If your Team or Enterprise organization keeps **Chat and Cowork unified** off, you can still use Claude Science in Cowork tasks on your own computer. It doesn't run in Cowork tasks in the cloud. This option isn't available if your organization has HIPAA compliance or customer-managed encryption keys enabled.
+
+1. An Owner checks that [Cowork is on](https://claude.com/docs/cowork/team-enterprise-legacy.md#turn-cowork-on-or-off). If these settings appear, they also need to be on: **Local tasks** in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities), and **Allow local MCP servers** in [**Organization settings > Connectors**](https://claude.ai/admin-settings/connectors). **Allow local MCP servers** also lets members run local servers they add themselves, and a [device policy](https://claude.com/docs/desktop/enterprise-configuration.md) can override it.
+2. An Owner selects **Set up** in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), then **Use Cowork instead** if it appears.
+3. After set-up, an Owner checks that [**Members' computers**](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans) is on. Custom roles also need **Local code execution**.
+4. Members add **Claude Science** from **Plugins** or **Customize** in the sidebar, unless an Owner installed it for them.
+5. Members start a Cowork task on their computer in the Claude desktop app, version 19.28495.1 or later.
+
+Research sites, SSH, and interactive viewers work as they do for [organizations with zero data retention](#organizations-with-zero-data-retention).
 
 ## Compliance API coverage
 

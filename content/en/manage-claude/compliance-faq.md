@@ -33,7 +33,7 @@ description: Answers to common questions about Compliance API access, scopes, re
     To call the Compliance API, you create one of two key types instead:
 
     * **For full Compliance API access ([Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) plus chats, files, projects, sessions, users, organization metadata, and organization settings),** the primary owner or an organization owner creates a [Compliance Access Key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) in claude.ai.
-    * **For Activity Feed and Safety Cases API access,** an organization admin in your Claude Console organization creates an [Admin API key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#create-an-admin-api-key) in Claude Console. The Compliance API must already be enabled for the organization, and the admin must create the Admin API key while the Compliance API is enabled for it to carry the `read:compliance_activities` scope. A key that the admin creates while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization also reaches that API. Through that API, the key can read flagged messages and respond to Safety Cases. You can’t leave this access out, so limit who can create and hold a key.
+    * **For Activity Feed access,** an organization admin creates a [Console Admin API key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#create-an-admin-api-key) in Claude Console. The key carries the `read:compliance_activities` scope only if the admin creates it while the Compliance API is enabled for the organization. For what else the key reaches, see [Which key do you need?](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need) on the Compliance API setup page.
   </Accordion>
 
   <Accordion title="Can I use my regular Claude API key with the Compliance API?">
@@ -43,7 +43,14 @@ description: Answers to common questions about Compliance API access, scopes, re
   </Accordion>
 
   <Accordion title="Why does my Admin API key return 403 on chat or file endpoints?">
-    An Admin API key’s only Compliance API scope is `read:compliance_activities`, which authorizes the Activity Feed only. Every other Compliance API endpoint requires a scope that only a Compliance Access Key created in claude.ai can carry. The exception is the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): an Admin API key that you create while it’s available also carries that API’s scopes. Calling a content or directory endpoint with an Admin API key returns a 403 naming the scope that endpoint family requires: `read:compliance_user_data` for chats, files, projects, project attachments, sessions, users, and group members, and `read:compliance_org_data` for organizations, roles, groups, and effective organization settings. For example, listing chats returns the following response.
+    These endpoints require a scope that only a Compliance Access Key created in claude.ai can carry. Calling a content or directory endpoint with a Console Admin API key returns a 403 naming the scope that endpoint family requires:
+
+    | Scope | Endpoint families |
+    | ----- | ----- |
+    | `read:compliance_user_data` | Chats, files, projects, project attachments, sessions, users, and group members |
+    | `read:compliance_org_data` | Organizations, roles, groups, and effective organization settings |
+
+    For example, listing chats returns the following response.
 
     ```json Response
     {

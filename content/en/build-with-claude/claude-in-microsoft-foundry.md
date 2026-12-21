@@ -716,7 +716,7 @@ Deployments hosted on Azure also replace [images from MCP tools](https://platfor
 
 ## Legacy zero data retention and HIPAA readiness
 
-You can request two data handling arrangements under either [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options):
+You can request two data handling arrangements:
 
 * **[Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention):** Available to eligible customers, on request and subject to Anthropic’s approval.
 * **[HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#hipaa-readiness):** Use this arrangement if your organization handles protected health information (PHI). Claude in Microsoft Foundry is an eligible service if you meet the requirements.

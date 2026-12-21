@@ -85,8 +85,8 @@ Delete the bucket’s registration, then [register the customer’s bucket again
 
 Retrying doesn’t fix the 404 error in two cases:
 
-* A Console Admin API key can’t read a message in the organization that carries your customers’ traffic.
-* No key can read a message from a workspace that is or was linked to a user profile.
+* An access token can’t read a message in the organization that carries your customers’ traffic.
+* No key or access token can read a message from a workspace that is or was linked to a user profile.
 
 ## Registering a webhook endpoint returns a 403 or 404 error
 

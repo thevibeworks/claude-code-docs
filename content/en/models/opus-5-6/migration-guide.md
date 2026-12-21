@@ -353,6 +353,8 @@ If your Legacy ZDR arrangement doesn’t cover Claude Opus 5.6, [enable 30-day r
 
 The requirement also applies on cloud platforms, where you [might need to turn on data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). On Amazon Bedrock, retention that your account already turned on for another model can also apply to this one. Before you switch, read about [data retention on Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention), including who can use the model in AWS GovCloud (US).
 
+On Claude Models on Google Cloud (Google managed), requests return a 403 error until you [turn on data sharing](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed#data-sharing). Projects approved to use the model with ZDR are exempt.
+
 <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">
 
 ### Thinking can’t be disabled
@@ -1868,7 +1870,7 @@ To check any other name, send a test request. If it fails, the 400 error gives t
 
 ### Fast mode requests can return an error
 
-If [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) isn’t available for your Claude Opus 5.6 request, [`speed: "fast"` returns an error](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#fast-mode). Before you switch, [check where fast mode is available](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability). Claude Opus 5.6 has it on Claude Models on Google Cloud (Google managed).
+If [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) isn’t available for your Claude Opus 5.6 request, [`speed: "fast"` returns an error](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#fast-mode). Before you switch, [check where fast mode is available](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability). Claude Opus 5.6 has it on Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed).
 
 <Where from-model="opus-5-5 opus-5" label="Claude Opus 5.5 or Claude Opus 5">
 
@@ -2197,7 +2199,7 @@ You can retry a refused request on another model. Claude Opus 5.6’s permitted 
 
 <Where from-model="opus-5-5" label="Claude Opus 5.5">In LLM development and in [cryptography and math research](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals), Claude Opus 5.6 can decline more requests than Claude Opus 5.5. It might also decline some biology requests that Claude Opus 5.5 answers.</Where> <Where from-model="opus-5" label="Claude Opus 5">Claude Opus 5.6’s classifiers cover more categories than Claude Opus 5’s.</Where> <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">Claude Opus 5.6 can decline more biology requests than Claude Sonnet 5.5.</Where> Plan for [safeguard refusals](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#safeguard-refusals) if you work in these areas:
 
-* **Biology research:** Refusals have the `bio` category. If they affect your organization’s life sciences work, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biology research:** Refusals have the `bio` category. If they affect your organization’s life sciences work on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **LLM development:** Refusals have the `frontier_llm` category. For background, see Anthropic’s [post on AI research safeguards](https://www.anthropic.com/news/expanding-safeguards-ai-research).
 * **Cryptography research and related math:** Refusals have the `cryptanalysis` category.
 * **Cybersecurity:** If legitimate security work gets `cyber` refusals, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The program doesn’t lift cryptography refusals.

@@ -37,7 +37,7 @@ Templates are the starting points users pick when they create an artifact.
 
 2. Under **Templates**, turn on the templates you want to make available.
 
-**Note:** Turning a template off doesn't impact artifacts users already made using that template.
+**Note:** Turning a template off doesn't usually impact artifacts users already made using that template. However, turning off **Data** also turns off certified queries and live sharing, and saved results from live sharing are deleted in most cases. If your organization uses the HIPAA-ready configuration, existing artifacts made with a template don't open until you turn it back on.
 
 While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
@@ -69,7 +69,7 @@ The settings under **Templates** and the Legal plugin setting don't control acce
 
 ## Manage certified queries and live sharing
 
-Certified queries and live sharing are in **Organization settings > Artifacts > Data**. Both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK), zero data retention (ZDR), or a hybrid deployment, certified queries stay off until an owner turns them on.
+Certified queries and live sharing are in **Organization settings > Artifacts > Data**. Both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or zero data retention (ZDR), certified queries stay off until an owner turns them on. Certified queries and live sharing aren't available to organizations with a hybrid deployment.
 
 | **Setting**           | **What it controls**                                                                                                                              |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

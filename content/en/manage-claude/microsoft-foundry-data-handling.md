@@ -39,7 +39,7 @@ On Foundry, [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-a
 
 If your organization handles protected health information (PHI), [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) is the arrangement to use. You don’t also need Legacy ZDR.
 
-Claude in Microsoft Foundry is an eligible service for HIPAA readiness under either hosting option if you have the following:
+Claude in Microsoft Foundry is an eligible service for HIPAA readiness if you have the following:
 
 * A Business Associate Agreement (BAA) with Anthropic
 * The HIPAA configuration enabled on the Azure subscription

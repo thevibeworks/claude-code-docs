@@ -70,13 +70,13 @@ The **Tasks** tab is a to-do list you share with Claude Duet. Your active tasks,
 
 ## Manage Claude Duet on a Team plan
 
-Claude Duet turns on for Team plans in supported countries on December 17, 2026. Until then, owners can turn it on early or keep it off.
+Claude Duet is on by default for most Team plans in supported countries. Some organizations, such as those that turned off network egress or turned on trusted devices, aren't turned on automatically. Owners can change this at any time:
 
 1. Go to **Organization settings > Products > Claude Duet**.
 
-2. Select "Enable now" to turn on Claude Duet right away, or "Keep disabled" to keep it off after December 17.
+2. Turn **Enable for your organization** on or off.
 
-If an owner doesn't make a selection, Claude Duet turns on for your organization on December 17. Some organizations, such as those that turned off network egress or turned on trusted devices, aren't turned on automatically. Owners can change this in settings at any time. They can also choose whether Claude Duet can work with each user's own chats, projects, Claude Code sessions, and Cowork tasks.
+Owners can also choose whether Claude Duet can work with each user's own chats, projects, Claude Code sessions, and Cowork tasks.
 
 ---
 
@@ -130,7 +130,7 @@ To choose what it can read and act on, go to **Change Claude's access**:
 
 Keep these limits in mind:
 
-- On Pro plans and Team Standard seats, you can't choose a model. Claude Duet runs on Claude Opus 5.5 and decides how much effort a job needs. On Max and Ultra plans and most Team Premium seats, you can switch to Claude Fable 5.2 or choose an effort level in **Settings**. Fable and higher levels use your limits faster.
+- On Pro, Max, and Ultra plans, you can choose a model and an effort level in Settings. On Team and Enterprise plans, you can choose them if your organization's settings allow it. Your choice applies to chat and tasks you start. Briefs, check-ins, and scheduled tasks use Claude Duet's defaults. The models you see depend on your plan and your organization's settings. Claude Fable is available on Max and Ultra plans and most Team Premium seats. Fable and higher effort levels use your limits faster.
 
 - It checks your accounts at set intervals, so it might not see something urgent right away.
 
@@ -163,8 +163,6 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 - To use less, turn off the morning brief or check-ins, ask Claude Duet to stop a routine you no longer need, or pause all proactive background work in settings. You can turn it back on at any time.
 
 - Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
-
-**Limit resets.** If we added limit resets to your account during the research preview, you can use them in **[Settings > Usage](https://claude.ai/settings/usage)** on the web or in Claude Desktop. Each one refills both your five-hour session and weekly limits. Unused limit resets expire on December 15, 2026. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset)**.
 
 ---
 

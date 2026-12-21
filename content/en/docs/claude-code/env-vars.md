@@ -645,6 +645,7 @@ With fetching off, you can't:
 * Run [`/skill-doctor`](https://code.claude.com/docs/en/skills#find-unused-skills) or open its report in the `/plugin` **Stats** tab
 * Run [`/restart`](https://code.claude.com/docs/en/commands) on Pro, Max, and Ultra plans
 * Run [`/ship` or `/steward`](https://code.claude.com/docs/en/ship-command), except with Claude Code v2.1.331 or later on a third-party provider or in a Claude apps gateway session
+* Run [`/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets)
 * Run [`/claude-approvals`](https://code.claude.com/docs/en/commands)
 * Run [`/eval-builder`](https://code.claude.com/docs/en/eval-builder)
 * Run [`/access`](https://code.claude.com/docs/en/commands)

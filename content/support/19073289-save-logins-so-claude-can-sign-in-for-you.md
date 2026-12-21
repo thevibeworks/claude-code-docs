@@ -16,7 +16,7 @@ Saved logins work in:
 
 - Claude for iOS
 
-- Claude Duet, except in the Android and Windows apps
+- Claude Duet, except in the Android app
 
 Claude can use your saved logins in the cloud browser, and in the built-in browser in Claude for Mac. They don't work in Claude for Android, Claude for Windows, or Claude in Chrome yet.
 
@@ -103,7 +103,7 @@ After a password expires, you can enter it again the next time Claude tries to s
 
 Saving a login and signing in to a site are separate actions. After Claude signs in to a site, the browser it used can stay signed in until the site ends the session or someone signs out. The behavior depends in part on the browser Claude uses:
 
-- **Cloud browser (Claude and Claude Duet):** for up to seven days after it’s last used. In Claude Duet, this applies across your chats and tasks.
+- **Cloud browser**: for up to seven days after it's last used in Claude chats and Cowork. Claude Duet can stay signed in for longer.
 
 - **Built-in browser in** **Claude for Mac:** in future sessions on that computer.
 

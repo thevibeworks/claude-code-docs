@@ -1668,7 +1668,7 @@ If you name your own fallback models or redeem a [fallback credit](https://platf
 
 Some kinds of work need extra care:
 
-* **Life sciences:** The model has a [broader biology safeguard](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#biology-safeguards) than Claude Sonnet 5.5. If your organization’s work gets `"bio"` refusals, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Life sciences:** The model has a [broader biology safeguard](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#biology-safeguards) than Claude Sonnet 5.5. If your organization’s work gets `"bio"` refusals on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Security:** If legitimate security work gets `"cyber"` refusals, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The program doesn’t lift cryptography refusals.
 * **Cryptography and math research:** Claude Sonnet 5.6 can refuse [research in cryptography, math, and theoretical computer science](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals) that might indirectly help break deployed cryptography. This includes some benign research that seems unrelated to cryptography. These refusals have the `"cryptanalysis"` category, so default fallback retries them on Claude Sonnet 5.5.
 

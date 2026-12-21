@@ -21,7 +21,7 @@ To use Claude Models on Google Cloud (Google managed), you need:
    * **SDK:** The client uses Application Default Credentials. To set them up, you might need to run `gcloud auth application-default login`.
    * **cURL:** You can get a token from `gcloud auth print-access-token`. That command uses the gcloud CLI’s own login, so run `gcloud auth login` or `gcloud init` first.
 
-5. For any example that calls Claude Opus 5.6, a project that meets that model’s [data retention requirement](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed#data-retention).
+5. For any example that calls Claude Opus 5.6, a project with [data sharing turned on](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed#data-sharing) or zero data retention approved for that model. Otherwise, requests return a 403 error.
 
 ### Install an SDK
 
@@ -563,7 +563,28 @@ Google Cloud governs data handling for Claude Models on Google Cloud (Google man
 
 [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless you qualify to use them with zero data retention. If you need zero data retention, ask your account team whether you qualify.
 
-To meet the retention requirement, open the model’s page from [Anthropic’s Claude on Google Cloud models](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude) and follow the steps to enable the model in your project.
+To meet the retention requirement for Claude Opus 5.6, turn on data sharing. For another Covered Model, open its page from [Anthropic’s Claude on Google Cloud models](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude) and follow the steps to enable it.
+
+#### Turn on data sharing for Claude Opus 5.6
+
+Requests to Claude Opus 5.6 return a 403 error until you turn on data sharing. The error message includes `requires data sharing`. Projects approved to use the model with zero data retention are exempt.
+
+<Warning>
+  Data sharing gives Anthropic access to your prompts to this model and its responses. If you need zero data retention, leave data sharing off and contact your Google Cloud or Anthropic account team.
+</Warning>
+
+To turn on data sharing:
+
+1. In Model Garden, consent to the Advanced AI Safety Addendum for your project.
+
+2. On the [Claude Opus 5.6 model card](https://console.cloud.google.com/agent-platform/publishers/anthropic/model-garden/claude-opus-5-6), click **Enable**, answer the questions, and accept the terms. If you have a private offer, accept it in Cloud Marketplace instead and enable the model’s location with the `enableModel` API.
+
+3. For each location that you use, such as `global` or `us`, [send a `setPublisherModelConfig` request](https://docs.cloud.google.com/gemini/platform/models/capabilities/request-response-logging#share-requests-responses-with-maas-partners) for `claude-opus-5-6` with these fields:
+
+   * Set `publisherModelConfig.dataSharingEnabledProvider` to `ANTHROPIC`.
+   * Set `updateMask` to `dataSharingEnabledProvider`. Without this field, the request replaces your other settings for the model, such as logging.
+
+VPC Service Controls blocks data sharing by default. If it protects your project, file a support case with Google Cloud to allow data sharing.
 
 ### Monitoring and logging
 
@@ -574,6 +595,8 @@ Anthropic recommends that you keep at least the last 30 days of logs. The logs h
 <Note>
   Turning on this service doesn’t give Google or Anthropic any access to your content.
 </Note>
+
+[Data sharing](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed#data-sharing) is a separate setting. To keep data sharing on when you change logging, set `updateMask` to `loggingConfig` in your `setPublisherModelConfig` request.
 
 ## Migrating from Claude Models on Google Cloud (Anthropic managed)
 

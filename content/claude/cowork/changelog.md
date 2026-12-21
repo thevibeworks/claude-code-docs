@@ -14,6 +14,31 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v19.39161.7**
+
+2026-12-21
+
+Bundled Claude Code version: 2.1.354.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Added support for Claude Opus 5.6 and Claude Sonnet 5.6. On third-party deployments, Claude Sonnet 5.6 works best with this version, so update before people choose it.
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.354. The SSH helper is the same as in 19.39161.1. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Until you do, sessions on those hosts might not start.
+
+**3P**
+
+* Changed `opus` to mean Opus 5.6 and `sonnet` Sonnet 5.6 with all providers and most gateways. They keep older models with Amazon Bedrock in Europe, Japan and Australia where AWS has the new ones only as `global.`, and with Bedrock Mantle while it lacks them. To choose, set `anthropicFamilyTier` on an `inferenceModels` entry. A list of only older versions is unaffected.
+* Changed new Amazon Bedrock sessions in the US to start on Opus 5.6 where people sign in with AWS and `inferenceModels` is unset. To choose the models yourself, list them in `inferenceModels`.
+* Changed new sessions with no saved model where `inferenceModels` is unset and the provider gives no model list, as with Vertex AI, Bedrock Mantle, Foundry and some sign-in methods: they start on what `opus` now means, or `sonnet` with Foundry. To keep an older model, list it in `inferenceModels`.
+* Changed new Amazon Bedrock sessions with no saved model, where `inferenceModels` is unset and the app gets AWS's model list: they start on a current model with a geographic profile, such as `eu.`, before one with only `global.`. To start on a `global.` model, list it first in `inferenceModels`.
+* Fixed long replies on Foundry, Vertex AI and Claude Models on Google Cloud (Anthropic managed) being cut off after 5 minutes while the provider was still working on them.
+* Fixed switching models failing, and Auto mode blocking a command, when your provider's sign-in token had expired. Claude now renews the token first, if it can.
+
 **v19.39161.4**
 
 2026-12-18

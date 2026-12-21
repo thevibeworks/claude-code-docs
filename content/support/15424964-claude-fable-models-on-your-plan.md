@@ -6,7 +6,7 @@ Fable 5 models all work the same way on your plan. On Max plans, Ultra plans, pr
 
 Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5 are available on all paid plans (Pro, Max, Ultra, Team, and Enterprise).
 
-**Note:** For a limited time after the Fable 5.2 launch, subscribers on eligible paid plans get extra Fable usage. Learn more about the **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
+**Note:** The Claude Fable 5.2 launch offer for Pro plans and standard seats on Team plans ended on November 16, 2026. On other eligible plans, Fable limit resets from the launch expire on March 8, 2027. Learn more about the **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
 
 ## How Fable models work on each plan
 
@@ -64,7 +64,7 @@ Check the following:
 
 - If you’re using Cowork, you’re on the latest version of Claude Desktop.
 
-- Your organization hasn't enabled the Fable model you're looking for. On Team and Enterprise plans, an owner controls which models are available. On Enterprise plans, Fable 5.2 stays off until an admin enables it. Seven days after launch, it's added to every role that has any Fable model enabled, and any default set to a Fable model moves to Fable 5.2, unless an admin opts out first.
+- Your organization hasn't enabled the Fable model you're looking for. On Team and Enterprise plans, an owner controls which models are available.
 
 ### Will this use my regular usage limits?
 
@@ -76,6 +76,6 @@ No. You can use up to 50% of your weekly limit on Fable models, but your use of 
 
 ### I'm on the Pro or Team plan. Why is Fable 5 no longer included?
 
-The earlier promotion that included Fable 5 in your plan's weekly usage limits ended on July 19, 2026 at 11:59:59 PM PT. On the Pro plan and standard seats on the Team plan, you can keep using Fable 5 with usage credits or by upgrading to the Max or Ultra plan. You may also be eligible for a one-time credit. Learn more about the **[Claude Fable 5 one-time free credits promotion](https://support.claude.com/en/articles/15862783)**.
+The earlier promotion that included Fable 5 in your plan's weekly usage limits ended on July 19, 2026 at 11:59:59 PM PT. On the Pro plan and standard seats on the Team plan, you can keep using Fable 5 with usage credits or by upgrading to the Max or Ultra plan.
 
 Fable 5.2 and Fable 5.1 work the same way on these plans: outside the limited-time launch offers, neither is included in your plan's usage limits, and neither was part of the earlier promotion.

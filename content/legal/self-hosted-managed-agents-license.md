@@ -1,15 +1,16 @@
 ---
 title: "Software License Agreement: Claude Managed Agents Server"
 source: https://www.anthropic.com/legal/self-hosted-managed-agents-license
-archive: https://www.anthropic.com/legal/archive/830f12f0-a27c-4855-a538-77295ca1a5a0
-version: 830f12f0-a27c-4855-a538-77295ca1a5a0
-effective: 2026-11-12T17:00:00.000Z
+archive: https://www.anthropic.com/legal/archive/fca27239-f12e-423e-80a8-d1bec96e4382
+version: fca27239-f12e-423e-80a8-d1bec96e4382
+effective: 2026-12-21T17:00:00.000Z
 latest: true
+previous: 830f12f0-a27c-4855-a538-77295ca1a5a0
 ---
 
 # Software License Agreement: Claude Managed Agents Server
 
-Effective 2026-11-12
+Effective 2026-12-21
 
 This Software License Agreement (this “Agreement”) is an agreement between Anthropic and you or the organization, company, or other entity that you represent (“Licensee”). “Anthropic” means Anthropic Ireland, Limited if Licensee resides in the European Economic Area (“EEA”), Switzerland or UK, and Anthropic, PBC if Licensee resides anywhere else. These Terms are effective on the date that Licensee first downloads the Binary (“Effective Date”).
 
@@ -63,7 +64,7 @@ Please note: You may not enter into these Terms on behalf of an organization, co
 
 ## 3. Restrictions
 
-Anthropic retains all rights not granted under this Agreement. Licensee may not use the Licensed Code for any purpose not expressly authorized in this Agreement. Without limitation, Licensee may not: (a) modify the Licensed Code, or use or otherwise exploit modifications or derivative works of the Licensed Code; (b) distribute, disclose, or otherwise make available the Licensed Code to any third party other than pursuant to Section 2.2, including to any Customer and including in connection with any Customer audit, assessment, or request, provided that making the functionality of the Binary Code available to Authorized Users through a Deployment is not a breach of this clause (b); (c) except as the Documentation expressly permits, use the Licensed Code in connection with the deployment, development, or use of any Third-Party Model, including by configuring the Licensed Code to send inference requests to a Third-Party Model; (d) take any action that would subject the Licensed Code to the terms of any open source or other license requiring disclosure or licensing of source code; (e) circumvent, disable, or degrade any safety, security, or access control functionality of the Licensed Code; (f) use the Licensed Code, or any information learned from it, to develop, train, or improve any product, service, or artificial intelligence model, other than operating a Deployment as permitted by this Agreement; (g) reverse engineer, decompile, disassemble, or otherwise attempt to extract source code, prompts, or logic of the Binary Code; (h) use any Binary Code other than for the Purpose; (i) compile, bundle, or otherwise incorporate the Licensed Code into, or offer it as part of, any Licensee product or service other than a Deployment, and in the case of an Internal Deployment, only where the functionality of the Binary Code is not itself offered to third parties on a hosted or standalone basis; or (j) remove or alter any proprietary, license, or attribution notice in the Licensed Code.
+Anthropic retains all rights not granted under this Agreement. Licensee may not use the Licensed Code for any purpose not expressly authorized in this Agreement. Without limitation, Licensee may not: (a) modify the Licensed Code, or use or otherwise exploit modifications or derivative works of the Licensed Code; (b) distribute, disclose, or otherwise make available the Licensed Code to any third party other than pursuant to Section 2.2, including to any Customer and including in connection with any Customer audit, assessment, or request, provided that making the functionality of the Binary Code available to Authorized Users through a Deployment is not a breach of this clause (b); (c) except as the Documentation expressly permits, use the Licensed Code in connection with the deployment or development of any Third-Party Model; (d) take any action that would subject the Licensed Code to the terms of any open source or other license requiring disclosure or licensing of source code; (e) circumvent, disable, or degrade any safety, security, or access control functionality of the Licensed Code; (f) use the Licensed Code, or any information learned from it, to develop, train, or improve any product, service, or artificial intelligence model, other than operating a Deployment as permitted by this Agreement; (g) reverse engineer, decompile, disassemble, or otherwise attempt to extract source code, prompts, or logic of the Binary Code; (h) use any Binary Code other than for the Purpose; (i) compile, bundle, or otherwise incorporate the Licensed Code into, or offer it as part of, any Licensee product or service other than a Deployment, and in the case of an Internal Deployment, only where the functionality of the Binary Code is not itself offered to third parties on a hosted or standalone basis; or (j) remove or alter any proprietary, license, or attribution notice in the Licensed Code. For the avoidance of doubt, use of the Licensed Code to provide the Managed Service under this Addendum may not violate Anthropic’s Usage Policy or Supported Regions Policy.
 
 ## 4. Deployments
 
@@ -149,4 +150,5 @@ Licensee may provide Anthropic Feedback. Licensee hereby grants Anthropic a non-
 
 From the page's own version list.
 
-- 2026-11-12 (this version): [self-hosted-managed-agents-license/2026-11-12.md](self-hosted-managed-agents-license/2026-11-12.md)
+- 2026-12-21 (this version): [self-hosted-managed-agents-license/2026-12-21.md](self-hosted-managed-agents-license/2026-12-21.md)
+- 2026-11-12: [self-hosted-managed-agents-license/2026-11-12.md](self-hosted-managed-agents-license/2026-11-12.md)

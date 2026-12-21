@@ -4,7 +4,7 @@ url: https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligi
 description: Find out which end customers meet Anthropic's eligibility criteria for zero data retention, from criteria in writing or the eligibility list.
 ---
 
-Before you [offer zero data retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention) to your customers (“end customers”), check which of them are eligible. End customers are eligible if they meet Anthropic’s eligibility criteria. This check applies to [certain models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). On the models it covers, you must use standard data retention for end customers who aren’t eligible.
+Before you [offer zero data retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention) to your customers (“end customers”), check which of them are eligible. End customers are eligible if they have a direct agreement with you and meet Anthropic’s eligibility criteria. This check applies to [certain models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). On the models it covers, you must use standard data retention for end customers who aren’t eligible.
 
 If Anthropic told you that your end customers apply to Anthropic directly, follow [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications) instead.
 
@@ -54,7 +54,7 @@ If Anthropic has approved your eligibility criteria in writing, apply them to ea
 
 Record the criteria, the date, and the result. When you [mark end customers who meet the criteria](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), set the type to `policy`. For the others, [check the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list) too.
 
-End customers on the list are eligible if they have a direct agreement with you. Don’t start serving any others with ZDR unless they meet criteria that Anthropic approved in writing.
+End customers on the list are eligible if they have a direct agreement with you. So are others with that agreement who meet criteria that Anthropic approved in writing. Don’t start serving anyone else with ZDR.
 
 ## Get the list
 

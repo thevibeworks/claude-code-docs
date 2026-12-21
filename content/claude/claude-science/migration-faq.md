@@ -167,7 +167,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > * **Remote control (recommended):** [Run one command on the machine](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-with-remote-control). Code runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach.
 > * **SSH:** [Connect from the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh) with your existing SSH key. As in the standalone app, shell commands run without a sandbox.
 >
-> On Team and Enterprise, SSH is on by default, and your admin needs to turn on remote control. These options aren't available to every organization yet.
+> On Team and Enterprise, SSH is on by default, and your admin needs to turn on remote control. These options aren't available to every organization yet. HIPAA organizations can't use remote control, and have [their own steps for SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#hipaa-organizations).
 
 > [accordion] What if I can't use Claude Science in Claude, or add my work, yet?
 >
@@ -259,11 +259,11 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 >
 > Once Claude Science in Claude is available for your organization, follow these steps, even if member access to the standalone app has already ended:
 >
-> 1. If Chat and Cowork unified is off, go to **Organization settings > Capabilities**, make sure **Cloud code execution and file creation** is on, then turn on **Chat and Cowork unified**. If you see a list of custom roles, check that only the ones you want are selected.
+> 1. If Chat and Cowork unified is off, go to **Organization settings > Capabilities**, make sure **Cloud code execution and file creation** is on, then turn on **Chat and Cowork unified**. If you see a list of custom roles, check that only the ones you want are selected. To keep Chat and Cowork unified off, [set up Claude Science for Cowork](https://claude.com/docs/claude-science-in-claude/overview.md#organizations-without-chat-and-cowork-unified) in place of steps 1 and 2.
 > 2. Go to **Organization settings > Claude Science**, select **Set up**, and follow the steps to turn on Claude Science in Claude. Having the standalone Claude Science app turned on doesn't do this for you. Network access in **Set up** applies to your whole organization and usually starts on. If you use custom roles, members who should use Claude Science also need **Chat**, **Code execution and file creation**, and **Chat and Cowork unified** in **Organization settings > Roles**.
 > 3. If you see **Allow members to add previous Claude Science app work**, make sure it's on, so members can add their app work and keep working on it in Claude.
 > 4. On Enterprise, check that the right members have access. In set-up, if you limited the app by role, **Only certain groups** starts selected. If you keep it, no connectors are added, and no plugins turn on until you [add groups](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization) at the end of set-up. To add groups later, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science) and select **Set access** next to each set of plugins. For adding app work, go to **Organization settings > Roles** and, if you see **Add previous Claude Science app work**, turn it on in the [custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans) that need it.
-> 5. To let members [save their own API keys](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#save-an-api-key-for-a-site) for sites that plugins list, turn on **API keys for plugins** in **Organization settings > Capabilities**.
+> 5. To let members [save their own API keys](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#save-an-api-key-for-a-site) for sites that plugins list, turn on **API keys for plugins** in **Organization settings > Capabilities**. Saved keys work only for code that runs in the cloud.
 
 > [accordion] What if I don't turn it on, or it isn't available for my organization yet?
 >

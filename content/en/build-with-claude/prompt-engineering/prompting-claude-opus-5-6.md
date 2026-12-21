@@ -172,7 +172,7 @@ Claude Opus 5.6 can estimate how long its own work will take, with no prompt cha
 
 When a safety classifier stops Claude Opus 5.6, you get a normal response with `stop_reason: "refusal"`. If the refusal has a category, `stop_details.category` (java, php: `stopDetails.category`; csharp, go: `StopDetails.Category`) names it. The classifiers cover areas such as these:
 
-* **Biology (category `bio`):** If your organization’s life sciences work is refused, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biology (category `bio`):** If your organization’s life sciences work is refused on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Cybersecurity (category `cyber`):** If legitimate security work is refused, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 * **Cryptography and math (category `cryptanalysis`):** Research aimed at breaking widely used cryptography can be refused. So can [other research in cryptography, math, and theoretical computer science](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals) that might indirectly help break such cryptography. This includes some benign research that seems unrelated to cryptography. The Cyber Verification Program doesn’t lift these refusals.
 * **LLM development (category `frontier_llm`):** Requests about specific aspects of LLM development, such as pretraining research, can be refused. This shouldn’t affect agentic coding or traditional AI and machine learning research.
