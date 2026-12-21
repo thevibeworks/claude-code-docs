@@ -213,7 +213,7 @@ On Windows, when neither `[network] ca_bundle` nor `[conda] ca_bundle` (the **CA
 
 ### Corporate root for package downloads
 
-Conda package downloads for the analysis sandbox use their own setting, `[conda] ca_bundle`, the complete list of roots those downloads trust, so it must contain the public roots your packages come from as well as your corporate root. On Linux, when the key is not set, Claude Science uses your distribution's system certificate bundle (maintained by `update-ca-certificates` or `update-ca-trust`), so a Linux image that already trusts your corporate root needs no setting at all. On Windows, leave `[conda] ca_bundle` unset unless Windows PowerShell is blocked or restricted for users (covered under [Corporate root for app connections](#corporate-root-for-app-connections)): package downloads there verify certificates through the Windows certificate store and do not read the key, so a corporate root installed for the whole computer is trusted with no setting. A `[conda] ca_bundle` file that exists on a Windows PC becomes the complete certificate list that code inside sessions trusts, in place of the store, and the app's own connections then stop trusting the Windows certificate store automatically, so set `[network] ca_bundle` as well.
+Conda package downloads for the analysis sandbox use their own setting, `[conda] ca_bundle`, the complete list of roots those downloads trust, so it must contain the public roots your packages come from as well as your corporate root. On Linux, when the key is not set, Claude Science uses your distribution's system certificate bundle (maintained by `update-ca-certificates` or `update-ca-trust`), so a Linux image that already trusts your corporate root needs no setting at all. On Windows, leave `[conda] ca_bundle` unset unless Windows PowerShell is blocked or restricted for users (covered under [Corporate root for app connections](#corporate-root-for-app-connections)): package downloads there do not read the key and build their trust from the Windows certificate store (see `[conda] win32_trust_bundle`), so a corporate root installed for the whole computer is trusted with no setting. With a `[conda] ca_bundle` file on a Windows PC, Python, pip, and curl in a session's kernels are pointed at that file, and the app's own connections then stop trusting the Windows certificate store automatically, so set `[network] ca_bundle` as well.
 
 On macOS and Linux, `[conda] ca_bundle` affects package downloads only, and it never fixes sign-in. The CA bundle path field on the Settings page sets this same `[conda]` key, so filling it in helps package downloads only, and on Windows leave the field empty. Behind TLS inspection you also need `[network] ca_bundle`, which has no Settings field and is set in `config.toml`.
 
@@ -228,7 +228,7 @@ The same path rules apply as for `[network] ca_bundle`; the [configuration file 
 
 > [!WARNING]
 >
-> Do not point `[conda] ca_bundle` at the single-root file you use for `[network] ca_bundle`: the package-download setting replaces the whole trust list, so a file containing only your corporate root breaks every package download (on Windows, every download made by code inside a session) on any network your proxy does not inspect, such as a laptop on home Wi-Fi. Build the `[conda]` bundle from your system's public roots plus the corporate root.
+> Do not point `[conda] ca_bundle` at the single-root file you use for `[network] ca_bundle`: the package-download setting replaces the whole trust list, so a file containing only your corporate root breaks every package download (on Windows, downloads that code in a session's kernels makes through `requests` or curl, among others) on any network your proxy does not inspect, such as a laptop on home Wi-Fi. Build the `[conda]` bundle from your system's public roots plus the corporate root.
 
 ### What the certificate settings do not cover
 
@@ -238,7 +238,15 @@ The local connectors (the bundled research tools) do not work behind TLS inspect
 
 Voice dictation always connects directly to `api.anthropic.com` over WebSocket and doesn't use the proxy settings, so your network must allow that direct connection. On a network that requires a proxy for every connection, dictation can't connect. Where TLS inspection covers that connection, dictation can connect only if the app itself trusts your corporate root (see [Corporate root for app connections](#corporate-root-for-app-connections)) and the inspection allows WebSocket connections. From version 0.1.75, dictation doesn't start if the connection can't open, in a browser tab or in Claude Science's own window (see [Dictation couldn't start](https://claude.com/docs/claude-science/troubleshooting.md#dictation-couldn%E2%80%99t-start)). Before that version, dictation in a browser tab fell back to the browser's own speech recognition when the connection couldn't open.
 
-Certificate environment variables set in a shell, such as `SSL_CERT_FILE`, `CURL_CA_BUNDLE`, or `PIP_CERT`, never reach package downloads, because those run in an isolated environment. Use the `ca_bundle` keys instead.
+On macOS and Linux, package downloads don't inherit certificate environment variables such as `SSL_CERT_FILE`, `CURL_CA_BUNDLE`, or `PIP_CERT` from Claude Science's environment while the sandbox is on (the default). Use the `ca_bundle` keys instead.
+
+For the connections that `[network] ca_bundle` covers, Claude Science doesn't trust a small number of certificate authorities, even when the operating system trusts them or a `[network] ca_bundle` file includes them. On macOS, Linux, and Windows, conda package downloads that verify against certificates Claude Science takes from the operating system also leave these authorities out. A proxy or package mirror whose certificate comes from one of these authorities therefore fails certificate verification on those connections and downloads, even with its root installed in the operating system's trust store. Give that proxy or mirror a certificate from another certificate authority.
+
+Conda package downloads don't leave these authorities out in cases such as these:
+
+* **macOS and Linux, with a `[conda] ca_bundle` file**: package downloads that use the file trust its certificates as they are.
+* **Windows**: `[conda] win32_trust_bundle` is `false`, or Claude Science hasn't been able to build its certificate list from the Windows certificate store and has none from an earlier start (for example where Windows PowerShell is blocked).
+* **Linux**: Claude Science can't use your distribution's system certificate bundle. **Settings > Network > Package mirror** then shows `In effect: none — system default trust`.
 
 ## Troubleshooting corporate network errors
 

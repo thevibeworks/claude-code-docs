@@ -108,4 +108,4 @@ To log every request and response, set `TF_LOG_PROVIDER=DEBUG`:
 TF_LOG_PROVIDER=DEBUG terraform apply 2> provider.log
 ```
 
-The log redacts API keys, tokens, and every field that the schema marks as sensitive.
+In logged API requests and responses, the provider redacts its own credentials and every field that the schema marks as sensitive. A secret can still appear elsewhere, such as in another field or an error message, so check the log before you share it.

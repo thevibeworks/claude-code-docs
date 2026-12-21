@@ -528,6 +528,8 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 type MessageParam = UserMessageParam | AssistantMessageParam | SystemMessageParam;
 
 type Model =
+  /** Efficient model for coding and agents */
+  | "claude-sonnet-5-6"
   /** Built for the most ambitious work in coding, enterprise workflows, and the sciences */
   | "claude-fable-5-2"
   /** Built for the most demanding cybersecurity and life sciences research, available through verification programs */

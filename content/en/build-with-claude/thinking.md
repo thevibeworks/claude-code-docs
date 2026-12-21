@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -94,7 +96,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "thinking": {"type": "adaptive"},
       "messages": [{
@@ -106,7 +108,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   thinking:
     type: adaptive
@@ -129,7 +131,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
   )
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive"},
       messages=[{"role": "user", "content": prompt}],
@@ -149,7 +151,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
     "lowest total, and what do I pay?";
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: { type: "adaptive" },
     messages: [{ role: "user", content: prompt }]
@@ -172,7 +174,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive(),
       Messages = [new UserMessageParam { Content = prompt }],
@@ -195,7 +197,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
   	"lowest total, and what do I pay?"
 
   params := anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
@@ -224,7 +226,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
       + "lowest total, and what do I pay?";
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(16000L)
       .thinking(ThinkingConfigAdaptive.builder().build())
       .addUserMessage(prompt)
@@ -245,7 +247,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
       . 'lowest total, and what do I pay?';
 
   $response = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 16000,
       thinking: ['type' => 'adaptive'],
       messages: [['role' => 'user', 'content' => $prompt]],
@@ -266,7 +268,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
     "lowest total, and what do I pay?"
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16_000,
     thinking: {type: :adaptive},
     messages: [{role: "user", content: prompt}]
@@ -285,7 +287,7 @@ Set `thinking` to `{"type": "adaptive"}` and read the response by block type, be
       lowest total, and what do I pay?";
 
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(16_000)
       .messages([MessageParam::user(prompt)])
       .thinking(ThinkingConfigAdaptive::new())
@@ -326,7 +328,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "thinking": {"type": "adaptive", "display": "summarized"},
       "messages": [{
@@ -338,7 +340,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   thinking:
     type: adaptive
@@ -362,7 +364,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
   )
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive", "display": "summarized"},
       messages=[{"role": "user", "content": prompt}],
@@ -385,7 +387,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
     "lowest total, and what do I pay?";
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [{ role: "user", content: prompt }]
@@ -413,7 +415,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
       Messages = [new UserMessageParam { Content = prompt }],
@@ -440,7 +442,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
   	"lowest total, and what do I pay?"
 
   params := anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{
@@ -474,7 +476,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
       + "lowest total, and what do I pay?";
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(16000L)
       .thinking(ThinkingConfigAdaptive.builder()
           .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
@@ -499,7 +501,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
       . 'lowest total, and what do I pay?';
 
   $response = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 16000,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
       messages: [['role' => 'user', 'content' => $prompt]],
@@ -525,7 +527,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
     "lowest total, and what do I pay?"
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16_000,
     thinking: {type: :adaptive, display: :summarized},
     messages: [{role: "user", content: prompt}]
@@ -549,7 +551,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
       lowest total, and what do I pay?";
 
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(16_000)
       .messages([MessageParam::user(prompt)])
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized))
@@ -568,7 +570,7 @@ Set `display` to `"summarized"` to fill each thinking block with a readable summ
   ```
 </CodeGroup>
 
-To show the summary as Claude writes it, follow [Streaming thinking summaries](https://platform.claude.com/docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries).
+To show the summary in a stream, follow [Streaming thinking summaries](https://platform.claude.com/docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries). On Claude Opus 5.6 and Claude Sonnet 5.6, it [arrives after the reasoning ends](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream). To show a short status line while Claude thinks, use [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles).
 
 ## Tune how much Claude thinks
 
@@ -592,7 +594,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   ]
 
   first = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive"},
       messages=messages,
@@ -602,7 +604,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   messages.append({"role": "user", "content": "What if the coupon is $30?"})
 
   second = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive"},
       messages=messages,
@@ -627,7 +629,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   ];
 
   const first = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: { type: "adaptive" },
     messages
@@ -637,7 +639,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   messages.push({ role: "user", content: "What if the coupon is $30?" });
 
   const second = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: { type: "adaptive" },
     messages
@@ -665,7 +667,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
 
   Task<Message> Send() => client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive(),
       Messages = messages,
@@ -700,7 +702,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   	"the lowest total, and what do I pay?"
 
   params := anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
@@ -738,7 +740,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams.Builder params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(16000L)
       .thinking(ThinkingConfigAdaptive.builder().build())
       .addUserMessage("A $120 jacket is 25% off, and I have a $15 coupon. "
@@ -770,7 +772,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   ];
 
   $first = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 16000,
       thinking: ['type' => 'adaptive'],
       messages: $messages,
@@ -780,7 +782,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   $messages[] = ['role' => 'user', 'content' => 'What if the coupon is $30?'];
 
   $second = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 16000,
       thinking: ['type' => 'adaptive'],
       messages: $messages,
@@ -806,7 +808,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   ]
 
   first = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16_000,
     thinking: {type: :adaptive},
     messages: messages
@@ -816,7 +818,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
   messages << {role: "user", content: "What if the coupon is $30?"}
 
   second = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16_000,
     thinking: {type: :adaptive},
     messages: messages
@@ -835,7 +837,7 @@ Add the whole response to `messages`, thinking blocks included, so that Claude k
       the lowest total, and what do I pay?";
 
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(16_000)
       .messages([MessageParam::user(prompt)])
       .thinking(ThinkingConfigAdaptive::new())
@@ -970,6 +972,7 @@ Thinking is available on every model and eligible for zero data retention and HI
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
 | Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Details | — | Thinking titles aren’t HIPAA eligible. A request from a HIPAA-enabled organization that sends the `thinking-display-titles-2026-12-01` beta header returns a 400 error. |
 
 Applicable endpoints:
 

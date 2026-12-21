@@ -75,7 +75,7 @@ On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS,
 
 <Steps>
   <Step title="Accept the terms">
-    As an admin, go to the Console’s [Programs](https://platform.claude.com/settings/programs) page and click **Open Verification Portal**. Then, follow [Accept the terms on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#accept-the-terms) or [Accept the terms on Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#accept-the-terms).
+    As an admin, go to the Console’s [Grants or Programs](https://platform.claude.com/settings/grants) page and click **Open Verification Portal**. Then, follow [Accept the terms on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#accept-the-terms) or [Accept the terms on Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#accept-the-terms).
   </Step>
 
   <Step title="Wait for your account team">

@@ -186,7 +186,7 @@ The request body is a JSON object with these fields:
 | `type` | string | The hook event: `"prompt"`, `"tool_call"` (see [The tool call frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-tool-call-frame)), or `"file"` (see [The file frame](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#the-file-frame)). Handle an unrecognized value gracefully (see [Forward compatibility](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
 | `request_id` | string | Opaque per-frame identifier for correlation. Equals the `webhook-id` header. |
 | `tenant_id` | string or null | Opaque identifier for the organization the request belongs to. |
-| `actor` | object | The principal the request is attributed to, discriminated on `type` (`"user"` is the only value sent today): `id` (a tagged identifier, stable across requests for the same account) and `email_address` (when available). Both `id` and `email_address` can be null. |
+| `actor` | object | The principal the request is attributed to, discriminated on `type` (`"user"`; for new values, see [Forward compatibility](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#forward-compatibility)). It holds the user’s `id`, `email_address`, and `groups` (see [User groups](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#user-groups)), each of which can be null. The `id` is a tagged identifier, such as `user_01AbCd...`, that is stable across requests for the same account. |
 | `source` | object | The originating application: `application` (see [Source values](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#source-values)). |
 | `messages` | array | The conversation transcript up to the current model call. See [Content blocks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#content-blocks). |
 | `session_id` | string or null | Opaque conversation identifier, when one exists. Don’t parse it. For Claude Code it is a best-effort, client-asserted session identifier. |
@@ -203,7 +203,8 @@ An example request body:
   "actor": {
     "type": "user",
     "id": "user_01AbCdEfGhIjKlMnOpQrStUv",
-    "email_address": "alice@example.com"
+    "email_address": "alice@example.com",
+    "groups": [{ "name": "Finance" }]
   },
   "source": {
     "application": "claude-ai"
@@ -231,6 +232,16 @@ An example request body:
   "metadata": {}
 }
 ```
+
+### User groups
+
+`actor.groups` names the [groups](https://platform.claude.com/docs/en/manage-claude/user-management#groups-and-roles) that the user is in, whether they were created in claude.ai or provisioned by your identity provider. Handle each of these cases:
+
+* **A list of objects:** Each object gives the `name` of one group.
+* **An empty list:** The user is in no groups.
+* **Null or absent:** The groups aren’t known. Expect this on every request whose `actor.id` is null, such as a connection test and many requests from Claude Tag. It also happens when Anthropic can’t look up the groups. Don’t read it as an empty list, and give your server a default policy for it.
+
+Two groups can have the same name, and a name can change. A rule that matches a name applies to every group with that name, and stops applying to a group that is renamed.
 
 ### Content blocks
 
@@ -362,7 +373,8 @@ An example request body, with **Send file content** off:
   "actor": {
     "type": "user",
     "id": "user_01AbCdEfGhIjKlMnOpQrStUv",
-    "email_address": "alice@example.com"
+    "email_address": "alice@example.com",
+    "groups": [{ "name": "Finance" }]
   },
   "source": {
     "application": "claude-ai"

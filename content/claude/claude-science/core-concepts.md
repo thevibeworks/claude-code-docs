@@ -67,6 +67,8 @@ The sandbox lets code write to these locations and, on macOS and Linux, nowhere 
 
 Granted folders aren't on this list. On macOS and Linux, code can only read them. On Windows, it can also write in a file or folder there whose own permissions let it, such as one that gives **ALL APPLICATION PACKAGES** write access. On Windows, a file or folder that code could write can keep that access when you move it into a granted folder or restore it with its old permissions. Make an ordinary copy in the granted folder instead of moving it. **Read & write** lets Claude Science save, change, and delete files there for Claude, outside the sandbox, under its own checks.
 
+Claude can't directly read or change files inside `.ssh`, `.aws`, or `.gcloud` folders, even in a folder you've granted, so it may say it can't find them. Code that Claude runs may still read them, depending on your platform and the access you granted.
+
 The sandbox is designed to block reading your home directory, except granted folders and those Claude Science needs to run code, such as the current session's workspace folder and saved tool results, [artifacts](https://claude.com/docs/claude-science/artifacts.md), and [conda environments](https://claude.com/docs/claude-science/tools-and-environments.md). Code can also read all projects' artifacts and, on Windows, all sessions' saved tool results, which can include copies of earlier messages from long conversations.
 
 These rules limit what code can read, but they aren't a guarantee. Don't rely on the sandbox alone to protect sensitive files on your computer, including in your home directory, and keep Claude Science up to date, because new versions include sandbox fixes.
@@ -76,6 +78,8 @@ Outside your home directory, code can read these locations without a grant:
 * **macOS**: most locations your account can read, such as `/Applications` and `/Users/Shared`, and the parts of other people's home folders that macOS lets your account read. Code isn't allowed to read external drives and network shares mounted under `/Volumes`, other than Claude Science's own folders if its data folder is on one. You can't grant folders there. Code can read a drive or network share that's mounted outside both `/Volumes` and your home directory, if your account can.
 * **Linux**: system directories such as `/usr`, `/opt`, and `/nix`, and a fixed set of configuration files and folders in `/etc`. By default, code can't read other locations, apart from Claude Science's own folders, unless you grant them.
 * **Windows**: locations that Windows makes readable to every sandboxed app, such as `C:\Windows` and `C:\Program Files`. Code can also read the environment variables saved for your Windows account, so don't store secrets such as API keys in them. Code may also be able to read and change files on some FAT and exFAT drives, even in folders you haven't granted, because such drives lack file permissions. **Settings > Permissions** lists the drives found. To protect files on one, move them to an NTFS drive (formatting a drive erases it) or, if you can, disconnect the FAT or exFAT drive before Claude works.
+
+When Claude runs git in the sandbox on a Mac or Linux, a repository's hooks (such as pre-commit, Husky, and Git LFS) are skipped, and git says nothing about it. If you rely on them, review what Claude changed, then run those checks from your own terminal in your own copy of the repository. For Git LFS, see [Git and GitHub](https://claude.com/docs/claude-science/troubleshooting.md#git-and-github).
 
 ## Delegation
 

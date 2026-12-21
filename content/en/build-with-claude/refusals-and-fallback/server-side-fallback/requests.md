@@ -11,8 +11,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -45,7 +47,8 @@ With `"default"`, the refusal’s category selects the model. Anthropic sets the
 * Entries run in order. Each must differ from the requested model and from the other entries, after aliases resolve.
 * Each must be one of the requested model’s [permitted fallback models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models#permitted-fallback-models).
 * An entry takes `model`, `max_tokens`, `thinking`, `output_config`, and `speed`. Any other key returns a 400 error.
-* The API validates the request against every named model before the first one runs. The request must be valid as a direct request to each, after the settings resolve.
+* The API validates the request against every named model before the first one runs. The request must be valid as a direct request to each, after the settings resolve. The API can also accept a schema that it can’t enforce on a fallback model. Then, no attempt runs on that model or on later entries, and you receive the refusal. See [Structured outputs and strict tool use](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#structured-outputs-and-strict-tool-use).
+* On Claude Opus 5.6 and Claude Sonnet 5.6, server-side fallback never retries a `general_harms` or `reasoning_extraction` refusal, even when you name fallback models. For `reasoning_extraction`, [change the prompt](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) instead.
 * `fallbacks` covers one request. It doesn’t carry over to model calls that your tools make.
 
 ## Settings for each attempt
@@ -94,9 +97,9 @@ With any other `server-side-fallback` beta, `fallbacks` returns a 400 error. Bot
 | [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#fallback-models) | Each listed model must support them. Default routing skips models that don’t |
 | [Mid-conversation changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#feature-availability) | Each listed model must support `system` messages. Claude Sonnet 5 doesn’t |
 | [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) | Claude Opus 4.8 ignores it, with no error. It’s a `system` message, so the rule for mid-conversation changes applies |
-| [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | The format carries over. With `server-side-fallback-2026-07-01`, a `null` `output_config` or `format` on an entry clears it. With `server-side-fallback-2026-06-01`, an entry’s `output_config` with no `format` clears it. After a refusal partway through a stream, unfinished JSON can come before the `fallback` block, so read the last `text` block |
+| [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | The format carries over. With `server-side-fallback-2026-07-01`, a `null` `output_config` or `format` on an entry clears it. With `server-side-fallback-2026-06-01`, an entry’s `output_config` with no `format` clears it. After a refusal partway through a stream, unfinished JSON can come before the `fallback` block, so read the last `text` block. A request with a schema might get no fallback. See [Structured outputs and strict tool use](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#structured-outputs-and-strict-tool-use) |
 | [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) | Works without streaming. A stream can fail after a fallback |
-| [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks) | Send `fallbacks` on every request of a thread or on none. A turn that a fallback model wrote isn’t stored |
+| [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks) | Send `fallbacks` on every request of a thread or on none. A turn that a fallback model wrote isn’t stored. The API might skip a fallback model |
 | [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction), [context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) | Carried over. A declined summary doesn’t fall back |
 | [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) | The fallback model answers without the [thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models#thinking-blocks) that it can’t read |
 | Images with `"oversized_image": "error"` | Checked up front against every listed model, and the error’s target size fits all of them. Default routing drops a model that would [resize the image](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#oversized-image-error) |

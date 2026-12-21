@@ -77,7 +77,7 @@ resource "anthropic_beta_agent" "assistant" {
   description = "General-purpose assistant with the built-in toolset."
 
   model = {
-    id = "claude-opus-5-5"
+    id = "claude-opus-5-6"
   }
 
   system = "You are a concise, careful assistant."

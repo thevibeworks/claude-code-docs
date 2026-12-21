@@ -35,7 +35,7 @@ Claude Science doesn't work in Incognito chats.
 
 ## Use a package mirror
 
-In the [virtual machine on your own computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer), Claude can install Python and conda packages from your organization's mirror. This needs Claude desktop app version 19.9903.1 or later. For a mirror whose name ends in `.lan` or points to a private network address, use version 19.28495 or later. Names ending in `.internal`, `.local`, or `.home.arpa` aren't supported in the virtual machine. With version 19.39161 or later, code you [run directly on Windows](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#run-code-directly-on-windows) can use a Python mirror that needs no login.
+In the [virtual machine on your own computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer), Claude can install Python and conda packages from your organization's mirror. This needs Claude desktop app version 19.9903.1 or later. For a mirror whose name ends in `.lan`, `.internal`, `.local`, or `.home.arpa`, or points to a private network address, use version 19.28495 or later. With version 19.39161 or later, code you [run directly on Windows](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#run-code-directly-on-windows) can use a Python mirror that needs no login.
 
 1. Save the mirror's addresses:
    * **Pro, Max, and Ultra**: in the Claude desktop app, go to **Settings > Capabilities** and fill in **Package mirror**.
@@ -43,6 +43,8 @@ In the [virtual machine on your own computer](https://claude.com/docs/claude-sci
 2. In **Settings > Capabilities**, turn on **Use the internet while making files** (in some accounts, **Allow network egress**). If allowed sites are set to **None**, add the mirror's host. On Team and Enterprise plans, an Owner does this in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities).
 3. If the mirror needs a login, each person adds their own. In the Claude desktop app, go to **Settings > Capabilities**. Under **Package mirror**, select **Add** next to **Your login**, and save your username and password or token. To use a file instead, add the line `machine MIRROR_HOST login USERNAME password TOKEN` to `.claude-science/conda/.netrc` in your home folder. Create the file if needed, and make it readable only by you.
 4. Restart the Claude desktop app on each computer.
+
+In the virtual machine, installs fail when the saved mirror can't be reached, for example when you're off your organization's VPN.
 
 On a [server, lab machine, or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster), Claude installs from the HTTPS mirror named in that machine's `PIP_INDEX_URL`, `pip.conf`, or `.condarc`. If the mirror needs a login, add it to `.netrc` in your home folder there.
 

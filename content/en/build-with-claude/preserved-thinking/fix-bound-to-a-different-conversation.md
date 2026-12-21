@@ -9,7 +9,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -222,7 +224,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
   for turn, user_turn in enumerate(user_turns, start=1):
       messages.append({"role": "user", "content": user_turn})
       response = client.beta.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=16000,
           thinking={
               "type": "adaptive",
@@ -255,7 +257,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
   for (const [turnIndex, userTurn] of userTurns.entries()) {
     messages.push({ role: "user", content: userTurn });
     const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 16000,
       thinking: {
         type: "adaptive",
@@ -299,7 +301,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
       var response = await client.Beta.Messages.Create(
           new()
           {
-              Model = Model.ClaudeOpus5_5,
+              Model = Model.ClaudeOpus5_6,
               MaxTokens = 16000,
               Thinking = new BetaThinkingConfigAdaptive
               {
@@ -349,7 +351,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
   		system = []anthropic.BetaTextBlockParam{{Text: "Answer briefly."}}
   	}
   	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 16000,
   		Thinking: anthropic.BetaThinkingConfigParamUnion{
   			OfAdaptive: &anthropic.BetaThinkingConfigAdaptiveParam{
@@ -401,7 +403,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
           "How many have exactly 10?");
 
       MessageCreateParams.Builder conversation = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .thinking(BetaThinkingConfigAdaptive.builder()
               .blockBinding(BetaThinkingBlockBinding.builder()
@@ -453,7 +455,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
   foreach ($userTurns as $turnIndex => $userTurn) {
       $messages[] = ['role' => 'user', 'content' => $userTurn];
       $response = $client->beta->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 16000,
           thinking: BetaThinkingConfigAdaptive::with(
               blockBinding: BetaThinkingBlockBinding::with(
@@ -495,7 +497,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
     # Only the last request adds a system prompt, which changes the prefix on purpose
     system_param = (turn_index == user_turns.length - 1) ? { system_: "Answer briefly." } : {}
     response = client.beta.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 16_000,
       thinking: {
         type: "adaptive",
@@ -546,7 +548,7 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
       let binding = BetaThinkingBlockBinding::new()
           .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([])
           .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))

@@ -11,8 +11,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -96,7 +98,7 @@ The retry continues on the same stream, and nothing that you already received is
 | Partway through | The requested model | The open block closes, the `fallback` block arrives, and the fallback model continues |
 
 * The `fallback` block is a `content_block_start` and a `content_block_stop`, with no deltas.
-* The fallback model continues from the first model’s `text` blocks only. The other blocks stay in `content`, and it doesn’t read them.
+* The fallback model continues from the first model’s `text` blocks only. The other blocks stay in `content`, and it doesn’t read them. A request with a schema might get no fallback at this point. See [Structured outputs and strict tool use](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#structured-outputs-and-strict-tool-use).
 * After a refusal partway through, read the model from the last `fallback` block’s `to.model` or from the `fallback_message` entry in the final `message_delta`.
 * `usage.service_tier`, `usage.inference_geo`, and `usage.speed` come from `message_start`, so they describe the attempt that opened the stream.
 
@@ -104,7 +106,27 @@ The retry continues on the same stream, and nothing that you already received is
 
 A fallback model can call tools, as the requested model can.
 
-A refusal in a stream isn’t retried while a tool-use block is still open, for a client tool, a server tool, or an MCP tool. The refusal is returned, and the open block’s input can be cut off. It can still have a token for your own retry, as [When a refusal has a token](https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption#when-a-refusal-has-a-token) says. A non-streaming request is retried at this point.
+A refusal in a stream isn’t retried while a tool-use block is still open, for a client tool, a server tool, or an MCP tool. The refusal is returned, and the open block’s input can be cut off. It can still have a token for your own retry, as [When a refusal has a token](https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption#when-a-refusal-has-a-token) says. A non-streaming request without a schema is retried at this point.
+
+## Structured outputs and strict tool use
+
+With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), you can receive a refusal with no further fallback attempt. This applies when the requested model or a fallback model is later than Claude 5.5.
+
+These cases apply with or without streaming:
+
+* The refusal comes after output that didn’t match your schema. If that output was a tool call, the refusal carries no [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token. If it was JSON output, redeeming the token can return a 400 error. If it does and no server tool ran, send the request without the token. If a server tool ran, return the error to your caller, because a retry runs and bills the tool again.
+* The requested model accepts your schema, but the API can’t enforce it on the fallback model. For example, the schema has a [keyword that isn’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords), or the request is over that model’s [schema limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#explicit-limits). The API doesn’t reject such a request up front.
+
+These cases apply only on a stream:
+
+* The refusal cuts off a strict tool call.
+* The stream has already delivered text, and the request has a JSON output format.
+
+If the request has a schema and the requested model is a Claude 5.5 or earlier model, these rules also apply:
+
+* The request falls back to a model later than Claude 5.5 only if you list that model in `fallbacks`. That attempt follows that model’s rules, so it can stop with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+* With `fallbacks: "default"`, the API skips [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), so the refusal can stand.
+* If you list a model later than Claude 5.5 and the request has a strict server tool other than code execution, the API returns a 400 error.
 
 ## When no fallback runs
 
@@ -117,6 +139,10 @@ In these cases, the response is the previous model’s refusal, and no later ent
 | Default routing has no model for the category | `null` |
 | A tool-use block is open in a stream | `null` |
 | A compaction summary was declined | `null` |
+
+On Claude Opus 5.6 and Claude Sonnet 5.6, server-side fallback never retries a `general_harms` or `reasoning_extraction` refusal, even when you name fallback models. On a message thread, the API [might skip a fallback model](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks).
+
+[Structured outputs and strict tool use](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#structured-outputs-and-strict-tool-use) lists the cases for a request with a schema.
 
 The fallback model’s 429 or 529 error isn’t returned. A server error after its attempt has started is returned, as on a direct request.
 

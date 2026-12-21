@@ -1100,7 +1100,7 @@ Some end customers need a change to their user profile:
 
 End customers without EFS don’t need a project. [Create their user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request) without the attestation, and send only their [user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models). If their requests are retained, Amazon stores and reviews them.
 
-To serve them Claude Fable models, set your account’s retention mode in each Region that you use:
+To serve them Claude Fable models or Claude Opus 5.6, set your account’s retention mode in each Region that you use:
 
 ```bash
 aws bedrock put-account-data-retention --mode aws_review --region us-east-1

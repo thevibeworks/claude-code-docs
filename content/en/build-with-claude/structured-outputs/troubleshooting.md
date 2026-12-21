@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -44,6 +46,16 @@ Retry with a higher `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens
 
 A response that reaches the limit has `stop_reason: "max_tokens"`. Its output might be incomplete and not match your schema.
 
+On models later than Claude 5.5, the response can stop before it reaches the limit. See [Early stops](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#early-stops) in Structured outputs on later models.
+
+## The stop reason is `schema_enforcement_failed`
+
+Discard the response, and don’t run its tool calls. Only models later than Claude 5.5 return this stop reason. For the full steps, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+
+## A request returns a 429 or 529 error before Claude runs
+
+Retry later. Models later than Claude 5.5 can return these errors while the API compiles a JSON output schema. For the causes, see [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation) in Structured outputs on later models.
+
 ## Claude refuses the request
 
 If a property asks for the model’s thinking or step-by-step reasoning, ask for a short explanation instead. Such a property might lead to a `reasoning_extraction` refusal. For the details, see [Reasoning extraction](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) in Refusal categories.
@@ -55,6 +67,8 @@ Claude keeps its safety and helpfulness properties with structured outputs. If C
 * The output might not match your schema, because the refusal message takes precedence over schema constraints.
 
 ## An enum value has different capitalization
+
+This section describes Claude 5.5 and earlier models. On later models, values [match your schema exactly](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#responses).
 
 Compare enum values case-insensitively, and avoid enum values that differ only in capitalization.
 
@@ -75,11 +89,11 @@ List the object’s keys, or use an array if you don’t know them. See [Objects
 
 ## The API rejects the schema with a 400 error
 
-Remove the [unsupported features](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#unsupported-features) from your schema. Most SDK helpers can [transform a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#how-sdk-transformation-works) that uses unsupported constraints.
+Remove the [unsupported features](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#unsupported-features) from your schema. On models later than Claude 5.5, also remove the [keyword that the error names](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords). Most SDK helpers can [transform a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#how-sdk-transformation-works) that uses unsupported constraints.
 
 ## The schema is too complex
 
-If a request hits the [complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits) or returns `Schema is too complex for compilation.`, try these strategies in order:
+If a request hits the [complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits) or returns `Schema is too complex for compilation.`, try these strategies in order (the advice about optional parameters describes Claude 5.5 and earlier models):
 
 1. **Mark only critical tools as strict.** If you have many tools, reserve strict tool use for those where schema violations cause real problems, and rely on Claude’s natural adherence for simpler tools.
 2. **Reduce optional parameters.** Make parameters `required` where possible. Each optional parameter roughly doubles a portion of the grammar’s state space. If a parameter always has a reasonable default, consider making it required and having Claude provide that default explicitly.

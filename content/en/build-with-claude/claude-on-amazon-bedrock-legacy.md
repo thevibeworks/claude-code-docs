@@ -52,6 +52,8 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
 
     If your project also references the `Anthropic` package, keep it below version 13.
 
+    Set the `AWS_REGION` environment variable, because this version can’t use the region from your AWS configuration file.
+
     The example in [List available models](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#list-available-models) also needs AWS’s Bedrock client. Install it with `dotnet add package AWSSDK.Bedrock`.
   </Tab>
 
@@ -150,9 +152,24 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
 
 Go to the [AWS Console > Bedrock > Model Access](https://console.aws.amazon.com/bedrock/home?region=us-west-2#/modelaccess) and request access to Anthropic models. Note that Anthropic model availability varies by region. See the [AWS documentation on model availability by region](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) for the latest information.
 
+### Data retention
+
+[Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless you qualify to use them with zero data retention. If you need zero data retention, ask your account team whether you qualify.
+
+Unless Anthropic or AWS has confirmed that your account can use Claude Opus 5.6 with zero data retention, it runs only in a [data retention mode](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) that retains prompts and responses, such as `aws_review`:
+
+* If your account already has data retention turned on, for example to use Claude Fable, prompts and responses for Claude Opus 5.6 are retained too. That setting applies across your AWS account in each region where you set it. A project can also have its own setting.
+* If it’s turned off and your account isn’t confirmed for zero data retention, Amazon Bedrock rejects requests to this model. To turn on 30-day retention, open the model’s card from AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) and follow its instructions.
+
+If you’re eligible for [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock), your own use of this model can qualify for zero data retention. That doesn’t require an Amazon S3 bucket. Before you rely on it, confirm with AWS that zero data retention is on for your account. If you already have a bucket connected, ask AWS whether it receives this model’s data. The [Cyber Verification Program has its own requirements](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#amazon-bedrock).
+
+If you need zero data retention, stay on Claude Opus 5.5 until your AWS or Anthropic account team confirms your account.
+
+In AWS GovCloud (US), Claude Opus 5.6 is available only with zero data retention, to customers who are eligible for [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview). You don’t set up Enterprise Frontier Safeguards to get this access. Ask your AWS account team whether your account can use the model there.
+
 ### API model IDs
 
-To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, global.anthropic.claude-opus-5-5 calls Claude Opus 5.5. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
+To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, global.anthropic.claude-opus-5-6 calls Claude Opus 5.6. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
 
 In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
 
@@ -165,6 +182,7 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
+| Claude Opus 5.6 | `anthropic.claude-opus-5-6` | Yes | Yes | No | No | No |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Yes | Yes | Yes | Yes | Yes |
@@ -172,6 +190,7 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
 | Claude Opus 4.1 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
+| Claude Sonnet 5.6 | `anthropic.claude-sonnet-5-6` | Yes | Yes | No | No | No |
 | Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
 | Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
@@ -339,11 +358,29 @@ The following examples print the base model IDs of all the Claude models availab
 
 ### Making requests
 
+Before you call a [Covered Model](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), such as Claude Opus 5.6, make sure that you meet its [data retention requirement](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention).
+
 The following examples show how to generate text from Claude on Bedrock:
 
 <Tabs>
   <Tab title="cURL">
-    Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
+    cURL signs the request with the AWS credentials in environment variables. For a model ID that contains a colon, use cURL 8.9.0 or later, which signs that path correctly.
+
+    ```bash
+    # Set the variables from your AWS CLI configuration
+    eval "$(aws configure export-credentials --format env)"
+
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 1024,
+        "messages": [{"role": "user", "content": "Hello, world"}]
+      }'
+    ```
   </Tab>
 
   <Tab title="CLI">
@@ -360,12 +397,12 @@ The following examples show how to generate text from Claude on Bedrock:
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model global.anthropic.claude-opus-5-5 \
+      --model global.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```
 
-    The CLI sends [API version `2026-10-21`](https://platform.claude.com/docs/en/api/versioning), which the models numbered 4.6 or lower in the [model table](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) don’t support on Amazon Bedrock. To call them, use the SDK version in [Install an SDK for accessing Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#install-an-sdk-for-accessing-bedrock).
+    By default, the CLI sends [API version `2026-10-21`](https://platform.claude.com/docs/en/api/versioning), which the models numbered 4.6 or lower in the [model table](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) don’t support on Amazon Bedrock. To call them, set `anthropic_version` to `bedrock-2023-05-31` in a [request body on stdin](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#stdin), as in [Send a beta through InvokeModel](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model).
   </Tab>
 
   <Tab title="Python">
@@ -596,7 +633,7 @@ The following examples show how to generate text from Claude on Bedrock:
     )
 
     response = bedrock.invoke_model(
-        body=body, modelId="global.anthropic.claude-opus-5-5"
+        body=body, modelId="global.anthropic.claude-opus-5-6"
     )
 
     response_body = json.loads(response.get("body").read())
@@ -606,6 +643,305 @@ The following examples show how to generate text from Claude on Bedrock:
 </Tabs>
 
 For details, see [SDKs, CLI, and libraries](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) and the [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/).
+
+### Send a beta through InvokeModel
+
+The SDK and the `ant` CLI call the InvokeModel API on this endpoint. InvokeModel reads betas from the `anthropic_beta` array in the request body, not from a header.
+
+If you use the SDK, install the version in [Install an SDK for accessing Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#install-an-sdk-for-accessing-bedrock).
+
+This request sends the `compact-2026-09-04` beta to summarize a conversation with [compaction on demand on Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#compaction-on-demand-on-bedrock):
+
+<CodeGroup>
+  <CodeGroupItem>
+    ```bash cURL
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "anthropic_beta": ["compact-2026-09-04"],
+        "max_tokens": 16000,
+        "messages": [
+          {"role": "user", "content": "Name the main entities for a recipe app."},
+          {"role": "assistant", "content": "Recipe, Ingredient, and Step."},
+          {"role": "user", "content": "Now suggest field names for Recipe."}
+        ],
+        "compaction": {"type": "summarize"}
+      }'
+    ```
+
+    To set the credential variables, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+  </CodeGroupItem>
+
+  <CodeGroupItem>
+    ```bash CLI
+    ANTHROPIC_BEDROCK_REGION=us-west-2 ant beta:messages create \
+      --beta compact-2026-09-04 <<'YAML'
+    anthropic_version: bedrock-2023-05-31
+    model: global.anthropic.claude-opus-5-6
+    max_tokens: 16000
+    messages:
+      - role: user
+        content: Name the main entities for a recipe app.
+      - role: assistant
+        content: Recipe, Ingredient, and Step.
+      - role: user
+        content: Now suggest field names for Recipe.
+    compaction:
+      type: summarize
+    YAML
+    ```
+
+    The CLI puts the beta in the request body. For the API version and the settings to leave unset, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+  </CodeGroupItem>
+
+  ```python Python
+  from anthropic import AnthropicBedrock
+
+  client = AnthropicBedrock(aws_region="us-west-2")
+
+  response = client.beta.messages.create(
+      model="global.anthropic.claude-opus-4-6-v1",
+      max_tokens=16000,
+      # The SDK puts this in the request body
+      betas=["compact-2026-09-04"],
+      messages=[
+          {"role": "user", "content": "Name the main entities for a recipe app."},
+          {"role": "assistant", "content": "Recipe, Ingredient, and Step."},
+          {"role": "user", "content": "Now suggest field names for Recipe."},
+      ],
+      compaction={"type": "summarize"},
+  )
+  print(f"Stop reason: {response.stop_reason}")
+  ```
+
+  ```typescript TypeScript
+  import AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
+
+  const client = new AnthropicBedrock({ awsRegion: "us-west-2" });
+
+  const response = await client.beta.messages.create({
+    model: "global.anthropic.claude-opus-4-6-v1",
+    max_tokens: 16000,
+    // The SDK puts this in the request body
+    betas: ["compact-2026-09-04"],
+    messages: [
+      { role: "user", content: "Name the main entities for a recipe app." },
+      { role: "assistant", content: "Recipe, Ingredient, and Step." },
+      { role: "user", content: "Now suggest field names for Recipe." }
+    ],
+    compaction: { type: "summarize" }
+  });
+  console.log(`Stop reason: ${response.stop_reason}`);
+  ```
+
+  ```csharp C#
+  using Anthropic.Bedrock;
+  using Anthropic.Models.Beta;
+  using Anthropic.Models.Beta.Messages;
+
+  AnthropicBedrockClient client = new(
+      await AnthropicBedrockCredentialsHelper.FromEnv()
+      ?? throw new InvalidOperationException("AWS credentials not configured.")
+  );
+
+  var response = await client.Beta.Messages.Create(new MessageCreateParams
+  {
+      Model = "global.anthropic.claude-opus-4-6-v1",
+      MaxTokens = 16000,
+      // The SDK puts this in the request body
+      Betas = [AnthropicBeta.Compact2026_09_04],
+      Messages =
+      [
+          new() { Role = Role.User, Content = "Name the main entities for a recipe app." },
+          new() { Role = Role.Assistant, Content = "Recipe, Ingredient, and Step." },
+          new() { Role = Role.User, Content = "Now suggest field names for Recipe." },
+      ],
+      Compaction = new BetaCompactionConfig(), // type defaults to "summarize"
+  });
+
+  Console.WriteLine($"Stop reason: {response.StopReason?.Raw()}");
+  ```
+
+  ```go Go
+  import (
+  	"context"
+  	"fmt"
+  	"log"
+
+  	"github.com/anthropics/anthropic-sdk-go"
+  	"github.com/anthropics/anthropic-sdk-go/bedrock"
+  )
+  // ...
+  	ctx := context.Background()
+  	client := anthropic.NewClient(bedrock.WithLoadDefaultConfig(ctx))
+
+  	response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
+  		Model:     "global.anthropic.claude-opus-4-6-v1",
+  		MaxTokens: 16000,
+  		// The SDK puts this in the request body
+  		Betas: []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
+  		Messages: []anthropic.BetaMessageParam{
+  			anthropic.NewBetaUserMessage(
+  				anthropic.NewBetaTextBlock("Name the main entities for a recipe app."),
+  			),
+  			{
+  				Role: anthropic.BetaMessageParamRoleAssistant,
+  				Content: []anthropic.BetaContentBlockParamUnion{
+  					anthropic.NewBetaTextBlock("Recipe, Ingredient, and Step."),
+  				},
+  			},
+  			anthropic.NewBetaUserMessage(
+  				anthropic.NewBetaTextBlock("Now suggest field names for Recipe."),
+  			),
+  		},
+  		Compaction: anthropic.BetaCompactionConfigUnionParam{
+  			OfSummarize: &anthropic.BetaSummarizeCompactionParam{},
+  		},
+  	})
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	fmt.Println("Stop reason:", response.StopReason)
+  ```
+
+  ```java Java
+  import com.anthropic.bedrock.backends.BedrockBackend;
+  import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+  import com.anthropic.models.beta.AnthropicBeta;
+  import com.anthropic.models.beta.messages.BetaCompactionConfig;
+  import com.anthropic.models.beta.messages.MessageCreateParams;
+
+  void main() {
+      var client = AnthropicOkHttpClient.builder()
+          .backend(BedrockBackend.fromEnv())
+          .build();
+
+      var params = MessageCreateParams.builder()
+          .model("global.anthropic.claude-opus-4-6-v1")
+          .maxTokens(16000)
+          // The SDK puts this in the request body
+          .addBeta(AnthropicBeta.COMPACT_2026_09_04)
+          .addUserMessage("Name the main entities for a recipe app.")
+          .addAssistantMessage("Recipe, Ingredient, and Step.")
+          .addUserMessage("Now suggest field names for Recipe.")
+          .compaction(BetaCompactionConfig.builder().build()) // type defaults to "summarize"
+          .build();
+
+      var response = client.beta().messages().create(params);
+      response.stopReason().ifPresent(reason -> IO.println("Stop reason: " + reason));
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Bedrock\Client;
+  use Anthropic\Beta\AnthropicBeta;
+  use Anthropic\Beta\Messages\BetaCompactionConfig;
+
+  $client = Client::fromEnvironment(region: 'us-west-2');
+
+  $response = $client->beta->messages->create(
+      model: 'global.anthropic.claude-opus-4-6-v1',
+      maxTokens: 16000,
+      // The SDK puts this in the request body
+      betas: [AnthropicBeta::COMPACT_2026_09_04],
+      messages: [
+          ['role' => 'user', 'content' => 'Name the main entities for a recipe app.'],
+          ['role' => 'assistant', 'content' => 'Recipe, Ingredient, and Step.'],
+          ['role' => 'user', 'content' => 'Now suggest field names for Recipe.'],
+      ],
+      compaction: BetaCompactionConfig::with(), // type defaults to 'summarize'
+  );
+
+  echo "Stop reason: {$response->stopReason}", PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::BedrockClient.new(aws_region: "us-west-2")
+
+  response = client.beta.messages.create(
+    model: "global.anthropic.claude-opus-4-6-v1",
+    max_tokens: 16000,
+    messages: [
+      { role: "user", content: "Name the main entities for a recipe app." },
+      { role: "assistant", content: "Recipe, Ingredient, and Step." },
+      { role: "user", content: "Now suggest field names for Recipe." }
+    ],
+    compaction: { type: "summarize" },
+    # This SDK version sends betas as a header, so set the body field instead
+    request_options: { extra_body: { anthropic_beta: ["compact-2026-09-04"] } }
+  )
+  puts "Stop reason: #{response.stop_reason}"
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::bedrock,
+      types::beta::{
+          AnthropicBeta,
+          messages::{BetaCompactionConfig, BetaMessageParam, MessageCreateParams},
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = bedrock::ClientBuilder::from_env()
+          .region("us-west-2")
+          // Required for models numbered 4.6 or lower
+          .default_header("anthropic-version", "bedrock-2023-05-31")
+          .build()?;
+
+      let params = MessageCreateParams::builder()
+          .model("global.anthropic.claude-opus-4-6-v1")
+          .max_tokens(16_000)
+          // The SDK puts this in the request body
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .messages([
+              BetaMessageParam::user("Name the main entities for a recipe app."),
+              BetaMessageParam::assistant("Recipe, Ingredient, and Step."),
+              BetaMessageParam::user("Now suggest field names for Recipe."),
+          ])
+          .compaction(BetaCompactionConfig::summarize())
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      if let Some(stop_reason) = response.stop_reason {
+          println!("Stop reason: {stop_reason}");
+      }
+      Ok(())
+  }
+  ```
+
+  ```python Boto3 (Python)
+  import json
+
+  import boto3
+
+  bedrock = boto3.client(service_name="bedrock-runtime", region_name="us-west-2")
+
+  body = {
+      "anthropic_version": "bedrock-2023-05-31",
+      "anthropic_beta": ["compact-2026-09-04"],
+      "max_tokens": 16000,
+      "messages": [
+          {"role": "user", "content": "Name the main entities for a recipe app."},
+          {"role": "assistant", "content": "Recipe, Ingredient, and Step."},
+          {"role": "user", "content": "Now suggest field names for Recipe."},
+      ],
+      "compaction": {"type": "summarize"},
+  }
+
+  response = bedrock.invoke_model(
+      modelId="global.anthropic.claude-opus-5-6", body=json.dumps(body)
+  )
+  message = json.loads(response["body"].read())
+  print(f"Stop reason: {message['stop_reason']}")
+  ```
+</CodeGroup>
+
+To send a different beta, replace the compaction beta name and parameter with the ones for your beta.
 
 ### Bearer token authentication
 
@@ -621,13 +957,13 @@ You can also pass the token to an SDK client. These examples send a request with
   </Tab>
 
   <Tab title="CLI">
-    The `ant` CLI reads the token from the `AWS_BEARER_TOKEN_BEDROCK` environment variable. For the settings to leave unset and the models that need the SDK instead, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+    The `ant` CLI reads the token from the `AWS_BEARER_TOKEN_BEDROCK` environment variable. For the settings to leave unset and the models that need an earlier API version, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
     AWS_BEARER_TOKEN_BEDROCK="your-bearer-token" \
       ANTHROPIC_BEDROCK_REGION=us-west-2 \
       ant messages create \
-        --model us.anthropic.claude-opus-5-5 \
+        --model us.anthropic.claude-opus-5-6 \
         --max-tokens 1024 \
         --message '{role: user, content: "Hello!"}'
     ```
@@ -849,6 +1185,7 @@ To check a feature that isn’t listed here, find it in [Features overview](http
 * [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)
 * [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), including the [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool), [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), and [Text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool)
 * [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
+* [Compaction on demand on Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#compaction-on-demand-on-bedrock), in beta on [supported models](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#feature-availability) through the InvokeModel API
 * [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 * [User profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles), on [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models) (send the ID in the [request body](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), not in a header)
 
@@ -866,7 +1203,7 @@ To check a feature that isn’t listed here, find it in [Features overview](http
 
 The [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) and [browser use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) toolsets are available through the InvokeModel API on select models. Both toolsets work on the same models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of the browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#feature-availability).
 
-To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset_20260801` to the `tools` array. No beta header is required for either toolset.
+To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset_20260801` to the `tools` array.
 
 ### PDF support on Bedrock
 
@@ -882,10 +1219,16 @@ To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset
 
 In an InvokeModel request, a `role: "system"` message can set `output_config.effort` to [change effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/effort-per-message). Per-message effort is in beta, and the request needs both of the following:
 
-* The `mid-conversation-output-config-2026-07-01` beta in the body’s `anthropic_beta` array
+* The `mid-conversation-output-config-2026-07-01` beta, sent as shown in [Send a beta through InvokeModel](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model)
 * A model listed for Amazon Bedrock (`bedrock-runtime`) in [Availability of per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability)
 
 If either is missing, the request can return the 400 error `messages.N.output_config: Extra inputs are not permitted`. `N` is the index of the `system` message in `messages`.
+
+### Compaction on demand on Bedrock
+
+[Compaction on demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) is in beta. To use it, call the InvokeModel API, not the Converse API. For the supported models, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of compaction on demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#feature-availability).
+
+The request in [Send a beta through InvokeModel](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model) asks for a summary, and the response holds one `compaction` content block. Send the `compact-2026-09-04` beta the same way on every later request that includes that block. For the response and where the block goes next, see [Request a summary](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#request-a-summary) and [Continue from the summary](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#continue-from-the-summary) on the Compaction on demand page.
 
 ### Context window
 
@@ -925,15 +1268,28 @@ To use global endpoints, add the `global.` prefix to the base model ID:
 
 <Tabs>
   <Tab title="cURL">
-    Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
+    To set the credential variables, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+
+    ```bash
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 1024,
+        "messages": [{"role": "user", "content": "Hello, world"}]
+      }'
+    ```
   </Tab>
 
   <Tab title="CLI">
-    For the settings to leave unset and the models that need the SDK instead, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+    For the settings to leave unset and the models that need an earlier API version, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model global.anthropic.claude-opus-5-5 \
+      --model global.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```
@@ -1109,15 +1465,28 @@ To use regional endpoints, replace the `global.` prefix with a [regional prefix 
 
 <Tabs>
   <Tab title="cURL">
-    Calling the `InvokeModel` API with AWS credentials requires SigV4 request signing, which the SDK and the `ant` CLI handle for you. For a Bedrock endpoint you can call with a self-contained cURL command, see [Making your first request with Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
+    To set the credential variables, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+
+    ```bash
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/us.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 1024,
+        "messages": [{"role": "user", "content": "Hello, world"}]
+      }'
+    ```
   </Tab>
 
   <Tab title="CLI">
-    For the settings to leave unset and the models that need the SDK instead, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+    For the settings to leave unset and the models that need an earlier API version, see [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model us.anthropic.claude-opus-5-5 \
+      --model us.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```

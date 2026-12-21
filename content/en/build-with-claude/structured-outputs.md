@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -36,7 +38,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-If your code parses Claude’s answer, one missing field can break the step that comes next. Structured outputs make Claude’s responses follow a specific schema, ensuring valid, parseable output for downstream processing. They include two features: JSON outputs (`output_config.format`), which set the format of Claude’s response, and strict tool use. This page covers JSON outputs.
+If your code parses Claude’s answer, one missing field can break the step that comes next. Structured outputs make Claude’s responses follow a specific schema, so your code can parse them. They include two features: JSON outputs (`output_config.format`), which set the format of Claude’s response, and strict tool use. This page covers JSON outputs.
 
 ## When to use structured outputs
 
@@ -51,13 +53,15 @@ If invalid tool inputs break your application, use [strict tool use](https://pla
 
 ## How structured outputs work
 
-To pull a name and an email address out of a sales email, you describe those two fields, and Claude’s answer is JSON with those fields. You describe the structure as a JSON schema or as a type in your language, and send it with the request. Claude returns valid JSON that matches your schema in the response’s text content block.
+To pull a name and an email address out of a sales email, you describe those two fields, and Claude’s answer is JSON with those fields. You describe the structure as a JSON schema or as a type in your language, and send it with the request. Claude returns JSON that follows your schema in the response’s text content block.
 
-Structured outputs guarantee schema-compliant responses:
+On Claude 5.5 and earlier models, structured outputs guarantee schema-compliant responses:
 
 * **Always valid:** No JSON parsing errors
 * **Type safe:** Guaranteed field types and required fields
 * **Reliable:** No retries needed for schema violations
+
+On models later than Claude 5.5, output might never match your schema, and streaming, schema rules, and billing differ. See [Structured outputs on later models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models).
 
 For the cases where a response doesn’t match your schema, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting).
 
@@ -77,7 +81,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
       -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
       -H "anthropic-version: 2026-10-21" \
       -d '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [
           {
@@ -119,7 +123,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
   <Tab title="CLI">
     ```bash
     ant messages create <<'YAML'
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     max_tokens: 1024
     messages:
       - role: user
@@ -170,7 +174,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
     client = Anthropic()
 
     response = client.messages.parse(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[
             {
@@ -212,7 +216,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
     const client = new Anthropic();
 
     const response = await client.messages.parse({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [
         {
@@ -254,7 +258,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
 
     var response = await client.Messages.Create<ContactInfo>(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [
             new UserMessageParam
@@ -303,7 +307,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
 
     	var contact ContactInfo
     	_, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-    		Model:     anthropic.ModelClaudeOpus5_5,
+    		Model:     anthropic.ModelClaudeOpus5_6,
     		MaxTokens: 1024,
     		Messages: []anthropic.BetaMessageParam{
     			anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -346,7 +350,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
         AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
         StructuredMessageCreateParams<ContactInfo> params = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("Extract the key information from this email: "
                 + "John Smith (john@example.com) is interested in our Enterprise plan "
@@ -400,7 +404,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
                     . 'and wants to schedule a demo for next Tuesday at 2pm.',
             ],
         ],
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         outputConfig: ['format' => ContactInfo::class],
     );
 
@@ -444,7 +448,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
     end
 
     message = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [{
         role: "user",
@@ -497,7 +501,7 @@ Send your schema in `output_config.format` with `type: "json_schema"`, and read 
             and wants to schedule a demo for next Tuesday at 2pm.";
         let question = MessageParam::user(prompt);
         let params = MessageCreateParams::builder()
-            .model(Model::ClaudeOpus5_5)
+            .model(Model::ClaudeOpus5_6)
             .max_tokens(1024)
             .messages([question])
             .build();
@@ -521,9 +525,9 @@ List every key of an object in your schema, because a map, dictionary, or record
 
 ## Considerations
 
-* **Invalid output:** Parse JSON output only when the stop reason is `end_turn`. A refusal or the `max_tokens` limit can end a response that doesn’t match your schema. An `enum` or `const` value can also come back with [different capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#enum-value-casing), with no error.
+* **Invalid output:** Parse JSON output only when the stop reason is `end_turn`. A refusal or the `max_tokens` limit can end a response that doesn’t match your schema. On models later than Claude 5.5, the output might also [never match your schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches). On Claude 5.5 and earlier models, an `enum` or `const` value can also come back with [different capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#enum-value-casing), with no error.
 * **Schema support:** Structured outputs support standard JSON Schema, subject to the [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations) and [complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits).
-* **Latency:** The first request with a schema takes longer because of [grammar compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#grammar-compilation-and-caching).
+* **Latency:** The first request with a schema takes longer because of [grammar compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#grammar-compilation-and-caching). Models later than Claude 5.5 [compile schemas differently](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation).
 * **Token costs:** Claude automatically receives an additional system prompt that explains the output format. It raises your input token count slightly, and costs tokens like any other system prompt. For token rates, see [Pricing](https://platform.claude.com/docs/en/about-claude/pricing).
 * **Prompt caching:** Changing `output_config.format` invalidates any [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for that conversation thread.
 
@@ -533,7 +537,7 @@ Structured outputs work with these features:
 
 * **[Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing):** Process structured outputs at scale with a 50 percent discount
 * **[Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting):** Count tokens without compiling the schema
-* **[Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming):** Stream structured outputs like normal responses
+* **[Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming):** Stream structured outputs (in [larger pieces](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) on models later than Claude 5.5)
 
 JSON outputs are incompatible with these features:
 

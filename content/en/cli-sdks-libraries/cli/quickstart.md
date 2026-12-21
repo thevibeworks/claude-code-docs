@@ -79,14 +79,14 @@ With the binary installed and authenticated, call the [Messages API](https://pla
 
 ```bash
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
 
 ```json Output
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "id": "msg_01YMmR5XodC5nTqMxLZMKaq6",
   "type": "message",
   "role": "assistant",

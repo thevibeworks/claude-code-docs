@@ -42,6 +42,7 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 | Claude Mythos 5.2 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Mythos 5.1 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Mythos 5   | ✅                                                           | ✅                                                                                  | ✅                                       |
+| Claude Opus 5.6   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 5.5   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 5     | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Opus 4.8   | ✅                                                           | ✅                                                                                  | ✅                                       |
@@ -49,6 +50,7 @@ As AI-generated content becomes commonplace, greater transparency and signals ab
 | Claude Opus 4.6   | ✅†                                                          | ✅†                                                                                 | ✅                                       |
 | Claude Opus 4.5   | ✅†                                                          | ✅†                                                                                 | ✅                                       |
 | Claude Opus 3     | ✅†                                                          |                                                                                    | ✅<br>(first-party surfaces only)        |
+| Claude Sonnet 5.6 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Sonnet 5.5 | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Sonnet 5   | ✅                                                           | ✅                                                                                  | ✅                                       |
 | Claude Sonnet 4.6 | ✅†                                                          | ✅†                                                                                 | ✅                                       |

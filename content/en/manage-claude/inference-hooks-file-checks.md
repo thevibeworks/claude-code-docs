@@ -4,7 +4,11 @@ url: https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-chec
 description: Check files that members upload on claude.ai with your AI security server before they're stored.
 ---
 
-A file check sends the details of a file that a member uploads on claude.ai to your AI security server. It does so before the file is stored or reaches Claude. The request, called a file frame, holds the file’s metadata and sensitivity labels. It also holds the member’s ID and, when available, email address, the app they used, and the conversation ID that the app sent.
+A file check sends the details of a file that a member uploads on claude.ai to your AI security server. Your server can allow or deny the upload before the file is stored or reaches Claude. The request, called a file frame, holds the following:
+
+* The file’s metadata and sensitivity labels, and its content only if **Send file content** is on
+* The member’s ID, email address, and [group names](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#user-groups), each when available
+* The app that the member used, and the conversation ID if the app sends one
 
 File checks are in beta for Claude Enterprise organizations, and some organizations, such as those on a HIPAA-ready Enterprise plan, can’t use them; see [Choose what to check](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#choose-what-to-check).
 

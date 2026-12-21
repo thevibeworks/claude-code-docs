@@ -11,8 +11,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -30,7 +32,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
   client = anthropic.Anthropic()
 
   stream = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       fallbacks="default",
       messages=[
@@ -64,7 +66,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
   const client = new Anthropic();
 
   const stream = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     fallbacks: "default",
     messages: [{ role: "user", content: "How do I prevent buffer overflows in C?" }],
@@ -101,7 +103,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
   var stream = client.Beta.Messages.CreateStreaming(
       new()
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Fallbacks = new Default(),
           Messages =
@@ -139,7 +141,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
   client := anthropic.NewClient()
 
   params := anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Fallbacks: anthropic.BetaFallbacksParamOfDefault(),
   	Messages: []anthropic.BetaMessageParam{
@@ -181,7 +183,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .fallbacksDefault()
       .addUserMessage("How do I prevent buffer overflows in C?")
@@ -212,7 +214,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
   $client = new Client();
 
   $stream = $client->beta->messages->createStream(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       fallbacks: 'default',
       messages: [
@@ -251,7 +253,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
   client = Anthropic::Client.new
 
   stream = client.beta.messages.stream_raw(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     fallbacks: :default,
     messages: [
@@ -284,7 +286,7 @@ Start with the model in `message_start` and update it at each `fallback` block.
 
   let question = BetaMessageParam::user("How do I prevent buffer overflows in C?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .fallbacks(BetaFallbacksParam::Default)

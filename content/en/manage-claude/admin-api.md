@@ -19,7 +19,7 @@ If your company has a Claude Console organization, you can use the Admin API wit
 Claude Enterprise (claude.ai) organizations call the Admin API with an Enterprise Admin API key created in claude.ai. From this page, only the members, invites, and [organization info](https://platform.claude.com/docs/en/manage-claude/admin-api#accessing-organization-info) endpoints apply to them. Outside this page, they can also call the following APIs and endpoints:
 
 * The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api), which is in beta and takes a key with the `read:analytics` scope.
-* Enterprise-only endpoints: groups, custom-role reads, the [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api), and the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api).
+* Enterprise-only endpoints: groups, custom-role reads, [Claude Academy enrollments](https://platform.claude.com/docs/en/manage-claude/academy-enrollments), the [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api), and the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api).
 * The [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), the [project tag endpoints](https://platform.claude.com/docs/en/manage-claude/project-tags), and the [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings), which are Enterprise-only and in beta.
 * The [IP allowlist endpoints](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api), which are in beta and are also available to Claude Console organizations.
 

@@ -118,7 +118,7 @@ Create an agent and chat with it from your terminal with the `ant` CLI.
           ```markdown
           ---
           name: Quickstart agent
-          model: claude-opus-5-5
+          model: claude-opus-5-6
           tools:
             - type: agent_toolset_20260401
           ---

@@ -13,25 +13,25 @@ To manage an organization instead, such as inviting members or reading usage, se
 Choose by where your code runs:
 
 <CardGroup cols={2}>
-  <Card title="CLI sign-in" image="https://platform.claude.com/docs/images/authentication/cli-sign-in.svg" imageHeight={32} href="https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli">
+  <Card title="CLI sign-in" icon="terminal" href="https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli">
     On your own computer, as you work
 
     Scoped to one workspace, as you
   </Card>
 
-  <Card title="Workload Identity Federation" image="https://platform.claude.com/docs/images/authentication/workload-identity-federation.svg" imageHeight={32} href="https://platform.claude.com/docs/en/manage-claude/workload-identity-federation">
+  <Card title="Workload Identity Federation" icon="cloud" href="https://platform.claude.com/docs/en/manage-claude/workload-identity-federation">
     In CI or on a server or cluster with an identity provider
 
     Scoped to one workspace, as a service account
   </Card>
 
-  <Card title="App Attest" image="https://platform.claude.com/docs/images/authentication/app-attest.svg" imageHeight={32} href="https://platform.claude.com/docs/en/manage-claude/app-attest">
+  <Card title="App Attest" icon="verified" href="https://platform.claude.com/docs/en/manage-claude/app-attest">
     In an iOS or macOS app
 
     Reaches Messages and token counting in one workspace
   </Card>
 
-  <Card title="Developer API key" image="https://platform.claude.com/docs/images/authentication/developer-api-key.svg" imageHeight={32} href="https://platform.claude.com/docs/en/manage-claude/api-keys">
+  <Card title="Developer API key" icon="key" href="https://platform.claude.com/docs/en/manage-claude/api-keys">
     On a server with no identity provider or in a tool that asks for a key
 
     Reaches one workspace or several

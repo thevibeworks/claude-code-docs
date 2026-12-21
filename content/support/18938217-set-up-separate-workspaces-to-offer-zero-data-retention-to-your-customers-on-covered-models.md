@@ -44,6 +44,8 @@ New workspaces don't copy settings from your other workspaces, so check **[data 
 
 If your organization has Legacy ZDR, new workspaces follow that setting. After you accept the terms, you can use the Covered Models named in those terms in your ZDR workspaces. This applies to all your ZDR workspaces, including the default one, so don't send Covered Model requests for customers who aren't eligible until their workspace has 30-day retention.
 
+If your Business Associate Agreement (BAA) covers protected health information (PHI) only because your organization has ZDR, don't send PHI through a workspace with 30-day retention.
+
 To turn on 30-day retention for their workspace:
 
 1. Go to the **[Data retention page](https://platform.claude.com/data-controls/retention)**.

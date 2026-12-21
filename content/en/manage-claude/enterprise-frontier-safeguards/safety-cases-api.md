@@ -12,8 +12,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -514,11 +516,11 @@ The response holds the message and the sender that Anthropic recorded:
   "details": {
     "type": "message",
     "message_id": "msg_01XFDUDYJgAACzvnptvVoYEL",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "content": {
       "type": "create_message",
       "request": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [{ "role": "user", "content": "Hello, Claude" }]
       },

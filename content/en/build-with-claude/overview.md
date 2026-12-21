@@ -61,7 +61,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Service tiers](https://platform.claude.com/docs/en/api/service-tiers) | Lets a request use your organization’s Priority Tier capacity. |
 | [Session budgets](https://platform.claude.com/docs/en/managed-agents/budgets) | A hard spending limit in US dollars on one session, measured at public list prices. |
 | [Streaming refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals) | A streamed response ends with `stop_reason` `"refusal"` when streaming classifiers stop it for a possible policy violation. |
-| [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable. |
+| [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | Makes Claude’s response follow a JSON schema that you give. |
 | [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) | Tells Claude how many tokens it has for a full agentic loop, so it can plan its work and finish before the budget runs out. |
 | [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) | Claude works through a problem in thinking blocks before it writes its answer. |
 | ↳ [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive) | Thinking mode in which Claude decides, for each request, whether to think and how much. |
@@ -69,6 +69,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | ↳ [Interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved) | Claude thinks between tool calls, about each result, before it acts. |
 | ↳ [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) | Claude uses thinking blocks from earlier turns only if the current model can read them and nothing before them (system prompt, tools, earlier messages) has changed. |
 | ↳ [Progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates) | Short notes that Claude writes between tool calls, returned as text while the reasoning stays hidden. |
+| ↳ [Thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles) | Short status lines that say what Claude is working on, streamed while it thinks. |
 | ↳ [Turning off thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off) | Answer with no up-front thinking, on the models that allow it. |
 | [Threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) | Automatic compaction: when a conversation reaches a token threshold, the API summarizes older context inside the request. |
 | [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) | Counts the tokens in a message before you send it to Claude. |
@@ -98,7 +99,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) | Lets Claude store and read information across conversations in a directory of memory files. |
 | ↳ [Memory tool helpers](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#implement-the-memory-handler) | SDK helpers that handle the memory tool’s interface and tool-use loop, so your code supplies only the storage. |
 | [Message streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) | Receiving a Messages API response incrementally, as server-sent events, while it is generated. |
-| ↳ [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) | Streams a tool’s input to your client as Claude writes it, without the server first buffering and checking the JSON. |
+| ↳ [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) | Streams a tool’s input to your client as Claude writes it, without the server first buffering and checking the JSON. On models later than Claude 5.5, a strict tool’s input can arrive in larger parts or all at once. |
 | [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) | Give long-running agents a faster time to first token, especially in long conversations, by sending only the new messages on each request. |
 | [On-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) | Replaces the earlier messages of a conversation with a summary that Claude writes when your application asks for it. |
 | ↳ [Background compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-background) | Runs the on-demand compaction request while the conversation continues on its full history, then swaps in the summary when it arrives. |
@@ -106,7 +107,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | ↳ [Keep-tail compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns) | On-demand compaction that summarizes the older turns and keeps the last few turns word for word after the summary. |
 | ↳ [Tool runner compaction helper](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-in-a-loop) | A method on the SDK tool runner that sends the compaction request for you once the current turn and its tool calls finish. |
 | [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) | A compatibility layer that lets you call the Claude API with the OpenAI SDK, meant for testing and comparing models. |
-| [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) | Makes Claude’s tool inputs always match the tool’s JSON Schema. |
+| [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) | Makes Claude’s tool inputs follow the tool’s JSON Schema. |
 | [Text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool) | Lets Claude view, create, and edit text files with an Anthropic-defined tool. |
 | [Typed structured output helpers](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#usage) | SDK helpers that build the JSON schema from a type in your code and parse Claude’s response into that type. |
 

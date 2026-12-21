@@ -27,7 +27,7 @@ The `inference.provider` setting takes these values:
 
 Under every value except `anthropic`, the server needs no Claude API key. It ignores `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL`. The one exception is a [model gateway](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#model-gateway) whose key you tell the server to read from one of those variables.
 
-Agents name models by their Claude API IDs, such as `claude-opus-5-5`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model. If the model is newer than your server’s release, you might need to [add it to the server’s settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#use-a-newer-model).
+Agents name models by their Claude API IDs, such as `claude-opus-5-6`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model. If the model is newer than your server’s release, you might need to [add it to the server’s settings](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#use-a-newer-model).
 
 Some tools and agent settings depend on the provider. Before you choose one, check [Feature support by inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support).
 

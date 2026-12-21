@@ -102,7 +102,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
           -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
           -H "anthropic-version: 2026-10-21" \
           -d '{
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
             "max_tokens": 1000,
             "messages": [
               {
@@ -123,7 +123,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
           -H "x-api-key: $ANTHROPIC_API_KEY" \
           -H "anthropic-version: 2026-10-21" \
           -d '{
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
             "max_tokens": 1000,
             "messages": [
               {
@@ -138,7 +138,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 
         ```json Output
         {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "id": "msg_013mHbppMPd2PrVJzGMZPt2D",
           "type": "message",
           "role": "assistant",
@@ -202,7 +202,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 
         ```bash CLI
         ant messages create \
-          --model claude-opus-5-5 \
+          --model claude-opus-5-6 \
           --max-tokens 1000 \
           --message '{
             role: user,
@@ -214,7 +214,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 
         ```json Output
         {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "id": "msg_01N1ycuCkM5Mzd7WhTU4fwST",
           "type": "message",
           "role": "assistant",
@@ -253,7 +253,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         client = anthropic.Anthropic()
 
         message = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=1000,
             messages=[
                 {
@@ -305,7 +305,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         const client = new Anthropic();
 
         const message = await client.messages.create({
-          model: "claude-opus-5-5",
+          model: "claude-opus-5-6",
           max_tokens: 1000,
           messages: [
             {
@@ -362,7 +362,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 
         var message = await client.Messages.Create(new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1000,
             Messages =
             [
@@ -429,7 +429,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         	client := anthropic.NewClient()
 
         	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-        		Model:     anthropic.ModelClaudeOpus5_5,
+        		Model:     anthropic.ModelClaudeOpus5_6,
         		MaxTokens: 1000,
         		Messages: []anthropic.MessageParam{
         			anthropic.NewUserMessage(anthropic.NewTextBlock("What should I search for to find the latest developments in renewable energy?")),
@@ -495,7 +495,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.25.0")
+                implementation("com.anthropic:anthropic-java:3.26.0")
             }
 
             application {
@@ -521,7 +521,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.25.0</version>
+                  <version>3.26.0</version>
                 </dependency>
               </dependencies>
             </project>
@@ -543,7 +543,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             var client = AnthropicOkHttpClient.fromEnv();
 
             var params = MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1000)
                 .addUserMessage(
                     "What should I search for to find the latest developments in renewable energy?"
@@ -607,7 +607,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         $client = new Client();
 
         $message = $client->messages->create(
-            model: Model::CLAUDE_OPUS_5_5,
+            model: Model::CLAUDE_OPUS_5_6,
             maxTokens: 1000,
             messages: [
                 [
@@ -660,7 +660,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         client = Anthropic::Client.new
 
         message = client.messages.create(
-          model: Anthropic::Model::CLAUDE_OPUS_5_5,
+          model: Anthropic::Model::CLAUDE_OPUS_5_6,
           max_tokens: 1000,
           messages: [
             {
@@ -719,7 +719,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 "What should I search for to find the latest developments in renewable energy?",
             );
             let params = MessageCreateParams::builder()
-                .model(Model::ClaudeOpus5_5)
+                .model(Model::ClaudeOpus5_6)
                 .max_tokens(1000)
                 .messages([question])
                 .build();

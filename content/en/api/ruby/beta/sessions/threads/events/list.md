@@ -2123,6 +2123,10 @@ List Session Thread Events
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `:"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
+
           - `:"claude-fable-5-2"`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences

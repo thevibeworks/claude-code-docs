@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -405,7 +407,7 @@ The following sample limits `web_fetch` to `help.example.com` with `allowed_doma
     -H "content-type: application/json" \
     -d '{
       "name": "Support Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -449,7 +451,7 @@ The following sample limits `web_fetch` to `help.example.com` with `allowed_doma
       ```markdown
       ---
       name: Support Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           default_config:

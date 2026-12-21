@@ -48,7 +48,7 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-04-10T09:10:11Z",
       "deleted_at": null,
       "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
       "project_id": null,
       "user": {
@@ -103,7 +103,7 @@ The messages endpoint returns the chat’s metadata plus a `chat_messages` array
   "updated_at": "2026-04-10T09:10:11Z",
   "deleted_at": null,
   "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
   "project_id": null,
   "user": {
@@ -177,7 +177,7 @@ The messages endpoint returns the chat’s metadata plus a `chat_messages` array
 }
 ```
 
-`files`, `generated_files`, and `artifacts` can each be `null` on a given message. `files` are the files and text attachments (for example, PDFs, images, spreadsheets, documents, and pasted text) the user attached to the message, as claude.ai stored them. On an assistant message, `files` can also include files that Claude gave the user from a session in the cloud. `generated_files` are binary files the assistant created during the conversation through tool use (for example, PDFs, spreadsheets, or slide decks). `artifacts` are versioned documents (for example, code or markdown) the assistant generated or updated in its response; an artifact can be revised across multiple assistant turns in the same chat, and each revision appears as a new `version_id` under the same artifact `id`. Pass each entry’s `id` (or `version_id` for artifacts) to the matching content endpoint in [Retrieve files and artifacts](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-files-and-artifacts) to download it. An `id` in `generated_files` starts with either `claude_gen_file_` or `claude_file_`. Choose the endpoint by the prefix, not by the array the entry came from.
+`files`, `generated_files`, and `artifacts` can each be `null` on a given message. `files` are the files and text attachments (for example, PDFs, images, spreadsheets, documents, and pasted text) the user attached to the message, as claude.ai stored them. On an assistant message, `files` can also include files that Claude gave the user from a session in the cloud. `generated_files` are binary files the assistant created during the conversation through tool use (for example, PDFs, spreadsheets, or slide decks). `artifacts` are versioned documents (for example, code or Markdown) the assistant generated or updated in its response; an artifact can be revised across multiple assistant turns in the same chat, and each revision appears as a new `version_id` under the same artifact `id`. Pass each entry’s `id` (or `version_id` for artifacts) to the matching content endpoint in [Retrieve files and artifacts](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-files-and-artifacts) to download it. An `id` in `generated_files` starts with either `claude_gen_file_` or `claude_file_`. Choose the endpoint by the prefix, not by the array the entry came from.
 
 An artifact that Claude creates in a chat can instead be a code artifact (ID prefix `cart_`). Code artifacts are not in `artifacts`. [List code artifacts](https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list) returns them, but does not identify the chat that each one came from.
 
@@ -266,7 +266,11 @@ Organizations use Microsoft Purview Information Protection to classify files wit
 
 Labels are in beta for Claude Enterprise organizations, with nothing to turn on. Some organizations, such as those on a HIPAA-ready Enterprise plan or with zero data retention, don’t get them.
 
-Some content that reaches Claude only as text has no labels in these places. Examples are connector text, and Word and PowerPoint files in a project on claude.ai or a chat with code execution off.
+Some content that reaches Claude only as text has no labels in these places. Examples include:
+
+* Text from [Claude connectors](https://claude.com/docs/connectors/getting-started)
+* Word and PowerPoint files in a project on claude.ai
+* Word and PowerPoint files in a chat with [code execution](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) off
 
 Each place can have this field:
 
@@ -298,11 +302,13 @@ The `type` field says whether Anthropic read the labels:
 
 Treat a `type` that isn’t in this table as `not_checked`.
 
-In file metadata and chat messages, the field is always absent or `null` for project files. A file without the field can still have a label, and the Activity Feed might show it.
+In file metadata and chat messages, `purview_sensitivity_labels` is always absent or `null` for project files. A file without the field can still have a label, and the Activity Feed might show it.
 
-`label_id`, the label’s GUID, is always present. The other fields can be null or absent. Anyone who can edit the file can change or remove these values.
+Each entry in `labels` has `label_id`, the label’s GUID. The other fields can be `null` or absent. Anyone who can edit the file can change or remove these values before upload. For field descriptions, see [Get file metadata](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve).
 
-The Compliance API returns no label names. To map GUIDs to names, [list your labels in Microsoft Purview](https://learn.microsoft.com/purview/create-sensitivity-labels).
+An entry in `labels` can include `label_name`, the label name stored in the file. File metadata and chat messages can return it, but the Activity Feed doesn’t. Files uploaded before December 9, 2026, have no `label_name`, and some newer files don’t store one.
+
+`label_name` can differ from the label’s display name in Microsoft Purview. To map each `label_id` to its display name, [list your labels in Microsoft Purview](https://learn.microsoft.com/purview/create-sensitivity-labels).
 
 To allow or deny uploads by label, see [label checks in Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#check-labels-only).
 

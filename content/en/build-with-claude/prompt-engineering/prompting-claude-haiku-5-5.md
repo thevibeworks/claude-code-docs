@@ -31,7 +31,7 @@ Existing Claude Haiku 4.5 prompts should perform well without changes, unless th
 * `low` is the cheapest and fastest level. Use it for chat, short tool tasks, and simple, high-volume requests. In long agent prompts, the model is more likely to skip a search, stop early, or skip a check at this level.
 * `medium` is the default. Start here for most work, including agentic coding.
 * `high` suits knowledge work, longer agent tasks, and strict instruction following.
-* `xhigh` and `max` are for work where a quality gain on your evals justifies the cost. Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.5 and compare performance, cost, and speed.
+* `xhigh` and `max` are for work where a quality gain on your evals justifies the cost. Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.6 and compare performance, cost, and speed.
 
 As you tune effort, follow these tips:
 

@@ -34,7 +34,7 @@ Review the [baseline settings](https://platform.claude.com/docs/en/models/fable-
 
 * **Fable:** Migrate [from Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-fable-5-1-to-claude-fable-5-2) or [from Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-fable-5-to-claude-fable-5-2).
 * **Mythos:** Migrate [from Claude Mythos 5.1](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-mythos-5-1-to-claude-mythos-5-2) or [from Claude Mythos 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
-* **Opus:** Migrate [from Claude Opus 5.5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2), [from Claude Opus 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2), or [from Claude Opus 4.8 or earlier](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-4-8-to-claude-fable-5-2).
+* **Opus:** Migrate [from Claude Opus 5.6](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-6-to-claude-fable-5-2), [from Claude Opus 5.5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2), [from Claude Opus 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2), or [from Claude Opus 4.8 or earlier](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-4-8-to-claude-fable-5-2).
 
 For an overview of the release, see [What’s new in Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2). For behavioral differences and model-specific prompting patterns, see [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2).
 
@@ -169,6 +169,17 @@ model = "claude-mythos-5-2"  # After
 * Handle `stop_reason: "refusal"` and read `stop_details.category` before response content. See [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback).
 * Re-run your effort sweep, and re-baseline cost and latency.
 * Check the system prompts, skills, and other instructions you carry over against [Review prompts and harnesses designed for earlier models](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#review-instructions-written-for-earlier-models).
+
+## Migrating to Claude Fable 5.2 from Claude Opus 5.6
+
+Most of the steps for Claude Opus 5.5 apply to Claude Opus 5.6, which has the same prices, rate limits, and default effort. First, plan for the steps that differ:
+
+* **Model switches:** Claude Fable 5.2 can’t read Claude Opus 5.6’s thinking blocks, so the API drops them without an error. If a conversation needs its earlier reasoning, finish it on Claude Opus 5.6. A switch from Claude Fable 5.2 to Claude Opus 5.6 keeps the reasoning.
+* **Fallback models:** If you name `claude-opus-5-5` as a fallback model, replace it with one of Claude Fable 5.2’s [permitted fallback targets](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models#permitted-fallback-models).
+* **Structured outputs:** Check your requests against Claude Fable 5.2’s lower [schema complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits), such as 20 strict tools instead of 256. A request over a limit returns a 400 error.
+* **Prefix checks:** If your code passes the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) on Claude Opus 5.6, you don’t need to test it again. Claude Fable 5.2 checks for the same edits to earlier turns.
+
+Then, work through [Migrating to Claude Fable 5.2 from Claude Opus 5.5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2) with `claude-opus-5-6` as the model ID you replace. If you use fast mode, check [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) for each model’s platforms.
 
 ## Migrating to Claude Fable 5.2 from Claude Opus 5.5
 
@@ -417,7 +428,37 @@ The rest of this section covers what else changes when you move from Claude Opus
 
    Leave `speed` out of any request that you still send to Claude Opus 4.8, such as a retry.
 
-If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opus 5.5 guide’s migration checklist. Start at the group [Claude Opus 4.7 or earlier](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migration-checklist-from-claude-opus-47) and apply each group after it in turn, up to and including the one that names your model. These groups cover request changes made before Claude Opus 4.8, such as removed sampling parameters and beta headers. Apply that checklist’s fast mode item only if [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek), structured outputs aren’t available for Claude Fable 5.2, so don’t apply the `output_config.format` item there. Remove `output_format` from your requests instead, and validate the JSON in your code.
+### Extra steps for Claude Opus 4.7 or earlier
+
+To prepare your code for Claude Fable 5.2, apply every group that includes your current model:
+
+* **Claude Opus 4.7 or earlier:**
+
+  * Remove any context-window beta header.
+  * If your code rebuilds the history to update instructions, send a [mid-conversation system message](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) instead.
+
+* **Claude Opus 4.6 or earlier:**
+
+  * Remove `temperature`, `top_p`, and `top_k`.
+  * Remove `thinking: {type: "enabled", budget_tokens: N}`, and [choose an effort level](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels-for-claude-fable-5-2) instead.
+  * [Recount your prompts](https://platform.claude.com/docs/en/build-with-claude/token-counting), because the same text can take more tokens. Then, revisit `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) and any compaction triggers.
+  * If you send images, budget for their [higher resolution and token cost](https://platform.claude.com/docs/en/build-with-claude/vision#evaluate-image-size). Update any code that [rescales coordinates](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize).
+
+* **Claude Opus 4.5 or earlier:**
+
+  * Replace assistant prefills with system prompt instructions.
+  * Parse tool input with a standard JSON parser.
+  * Replace `output_format` with `output_config.format` (ruby: `output_config.format_`; java, php: `outputConfig.format`; csharp, go: `OutputConfig.Format`). If your organization uses [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek), send neither, and validate the JSON in your code.
+  * Remove the `effort-2025-11-24` and `interleaved-thinking-2025-05-14` beta headers.
+  * Remove the `fine-grained-tool-streaming-2025-05-14` beta header, and [turn on fine-grained streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming#how-to-use-fine-grained-tool-streaming) for each user-defined tool that needs it.
+
+* **Claude Opus 4.1 or earlier:**
+
+  * Move to the latest versions of the [text editor](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool), [code execution](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version), and [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) tools. Name the text editor `str_replace_based_edit_tool`, and remove any code that uses its `undo_edit` command.
+  * Handle the `refusal` and `model_context_window_exceeded` [stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
+  * If your code matches a tool call’s string parameters exactly, allow for trailing newlines.
+  * Remove the `token-efficient-tools-2025-02-19` and `output-128k-2025-02-19` beta headers.
+  * Review your prompts against [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Migration checklist
 
@@ -429,4 +470,4 @@ If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opu
 * If you use the advisor tool and your code reads the advice text, remove that dependency: the advice arrives as an encrypted `advisor_redacted_result` block.
 * If your requests set `speed: "fast"`, remove `speed`. To use fast mode on Claude Fable 5.2 instead, follow the fast mode item under [What changes from Claude Opus 5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#what-changes-from-claude-opus-5).
 * Run a fresh effort sweep on your own evals rather than carrying over a setting tuned for Claude Opus 4.8.
-* On Claude Opus 4.7 or earlier, also apply the Claude Opus 5.5 guide’s checklist groups for your model. Leave out the fast mode item unless [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the model you move to. In an organization with [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek), also leave out the `output_config.format` item and remove `output_format` from your requests.
+* On Claude Opus 4.7 or earlier, also follow the [extra steps for those models](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#extra-steps-from-claude-opus-4-7).

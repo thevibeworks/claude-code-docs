@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -53,7 +55,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
     -H "content-type: application/json" \
     -d '{
       "name": "Code Reviewer",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You are a code review assistant with access to GitHub.",
       "mcp_servers": [
         {
@@ -87,7 +89,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
       ```markdown
       ---
       name: Code Reviewer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       mcp_servers:
         - type: url
           name: github
@@ -111,7 +113,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   ```python Python
   agent = client.beta.agents.create(
       name="Code Reviewer",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You are a code review assistant with access to GitHub.",
       mcp_servers=[
           {
@@ -139,7 +141,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Code Reviewer",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system: "You are a code review assistant with access to GitHub.",
     mcp_servers: [
       {
@@ -168,7 +170,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Code Reviewer",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You are a code review assistant with access to GitHub.",
       McpServers =
       [
@@ -193,7 +195,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Code Reviewer",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	System: anthropic.String("You are a code review assistant with access to GitHub."),
   	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{
@@ -230,7 +232,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   ```java Java
   var agent = client.beta().agents().create(AgentCreateParams.builder()
       .name("Code Reviewer")
-      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
       .system("You are a code review assistant with access to GitHub.")
       .addMcpServer(BetaManagedAgentsUrlMcpServerParams.builder()
           .name("github")
@@ -258,7 +260,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
 
   $agent = $client->beta->agents->create(
       name: 'Code Reviewer',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       system: 'You are a code review assistant with access to GitHub.',
       mcpServers: [
           [
@@ -285,7 +287,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Code Reviewer",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You are a code review assistant with access to GitHub.",
     mcp_servers: [
       {
@@ -321,7 +323,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
 
   let params = AgentCreateParams::builder()
       .name("Code Reviewer")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .system("You are a code review assistant with access to GitHub.")
       .add_mcp_server(server)
       .add_tool(toolset)
@@ -333,7 +335,7 @@ First, create an agent that declares the GitHub MCP server. The agent definition
   ```hcl Terraform
   resource "anthropic_beta_agent" "code_reviewer" {
     name  = "Code Reviewer"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     mcp_servers = [
       { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
     ]

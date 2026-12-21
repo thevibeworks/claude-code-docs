@@ -14,7 +14,9 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -59,7 +61,7 @@ Use progress updates when you:
 * Want a status line for each step, with no reasoning on screen
 * Switched models, and the notes between tool calls stopped showing as text
 
-[Show a summary of the thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#show-a-summary-of-the-thinking) when you want to show the reasoning too. Give Claude a [custom tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) that sends a message when people need exact text partway through, such as code.
+[Show a summary of the thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#show-a-summary-of-the-thinking) when you want to show the reasoning too. Use [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles) when you want a status line while Claude thinks. Give Claude a [custom tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) that sends a message when people need exact text partway through, such as code.
 
 The display setting for progress updates is available only on the Messages API. With Managed Agents, follow an agent’s progress with [session events](https://platform.claude.com/docs/en/managed-agents/events-and-streaming).
 
@@ -71,7 +73,7 @@ A progress update comes back as its own thinking block, right before the tool ca
 
 A conversation with two tool calls. The user asks why logins fail after an hour. Claude calls read\_file on auth.py, your app runs it, and the result says that tokens last 3,600 seconds. Claude then writes a progress update, which the app shows as a status line: tokens in auth.py last an hour, and Claude is checking whether session.py refreshes them. Claude calls read\_file on session.py, and the result shows no refresh call. Claude answers that the retry path never refreshes the expired token.
 
-Available on models including Claude Fable 5.2 and Claude Opus 5.5. See [Availability](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates#feature-availability) for all supported models.
+Available on models including Claude Fable 5.2 and Claude Opus 5.6. See [Availability](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates#feature-availability) for all supported models.
 
 ## Show progress updates
 
@@ -714,7 +716,7 @@ Progress updates are in beta on select models and eligible for zero data retenti
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
 
@@ -726,7 +728,7 @@ Progress updates are in beta on select models and eligible for zero data retenti
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Sonnet 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5 |
 
 1. Send the beta in the `anthropic_beta` array of the request body.
 
@@ -734,13 +736,13 @@ Progress updates are in beta on select models and eligible for zero data retenti
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Sonnet 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Sonnet 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5 |
 
 ### Required beta headers
 

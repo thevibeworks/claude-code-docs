@@ -9,7 +9,7 @@ You work in the Verification Portal, and an admin of the cloud account runs a sh
 Don’t link with these steps in two cases:
 
 * If your own customers use Claude through your product on Claude in Microsoft Foundry, don’t link the Azure subscription yourself. Your Anthropic account team links your Foundry organization instead. For what to send them, see [If you use Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry) in Use user profiles on a cloud platform.
-* To get Enterprise Frontier Safeguards (EFS) or zero data retention (ZDR) on Amazon Bedrock, start the link from AWS. For EFS, follow [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). For ZDR, ask your account team how to start.
+* To get Enterprise Frontier Safeguards (EFS) or zero data retention (ZDR) on Amazon Bedrock, start the link from AWS. For EFS, follow [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). For ZDR for your end customers, follow [Set up ZDR for your end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention?cloud=aws_bedrock#set-up-zdr). For ZDR for your company’s own use, ask your account team how to start.
 
 ## Before you begin
 
@@ -37,7 +37,7 @@ If you offer EFS to your customers, don’t open the portal from your internal o
   Check which organization you’re signed in to, because you can’t move the account to another one yourself.
 </Warning>
 
-Sign in to the [Verification Portal](https://portal.anthropic.com). If you sign in to the Claude Console through AWS or Google Cloud, click **Open Verification Portal** on the Console’s [Programs](https://platform.claude.com/settings/programs) page instead. If your company has no Anthropic organization, create a free account in the portal, and select **Company or organization**.
+Sign in to the [Verification Portal](https://portal.anthropic.com). If you sign in to the Claude Console through AWS or Google Cloud, click **Open Verification Portal** on the Console’s [Grants or Programs](https://platform.claude.com/settings/grants) page instead. If your company has no Anthropic organization, create a free account in the portal and select **Company or organization**.
 
 The current organization’s name is at the bottom of the portal’s sidebar, and you can click it to select another. Which organization to link from depends on why you link:
 

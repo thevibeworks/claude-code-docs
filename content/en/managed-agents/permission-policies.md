@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -74,7 +76,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
     -H "content-type: application/json" \
     -d '{
       "name": "Coding Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -95,7 +97,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           default_config:
@@ -109,7 +111,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   ```python Python
   agent = client.beta.agents.create(
       name="Coding Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "agent_toolset_20260401",
@@ -124,7 +126,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Coding Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "agent_toolset_20260401",
@@ -142,7 +144,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Coding Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsAgentToolset20260401Params
@@ -160,7 +162,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Coding Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
@@ -183,7 +185,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Coding Assistant")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addTool(
               BetaManagedAgentsAgentToolset20260401Params.builder()
                   .defaultConfig(
@@ -204,7 +206,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
 
   $agent = $client->beta->agents->create(
       name: 'Coding Assistant',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(
               defaultConfig: BetaManagedAgentsAgentToolsetDefaultConfigParams::with(
@@ -218,7 +220,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Coding Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "agent_toolset_20260401",
@@ -248,7 +250,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
           .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
       let params = AgentCreateParams::builder()
           .name("Coding Assistant")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(BetaManagedAgentsAgentToolset20260401Params::new().default_config(defaults))
           .build();
       let agent = client.beta().agents().create(params).await?;
@@ -259,7 +261,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         agent_toolset_20260401 = {
@@ -294,7 +296,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
     -H "content-type: application/json" \
     -d '{
       "name": "Dev Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "mcp_servers": [
         {"type": "url", "name": "github", "url": "https://mcp.example.com/github"}
       ],
@@ -320,7 +322,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
       ```markdown
       ---
       name: Dev Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       mcp_servers:
         - type: url
           name: github
@@ -340,7 +342,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
   ```python Python
   agent = client.beta.agents.create(
       name="Dev Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       mcp_servers=[
           {"type": "url", "name": "github", "url": "https://mcp.example.com/github"},
       ],
@@ -360,7 +362,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Dev Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [{ type: "url", name: "github", url: "https://mcp.example.com/github" }],
     tools: [
       { type: "agent_toolset_20260401" },
@@ -381,7 +383,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Dev Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       McpServers =
       [
           new()
@@ -409,7 +411,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Dev Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{{
   		Name: "github",
@@ -442,7 +444,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Dev Assistant")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addMcpServer(
               BetaManagedAgentsUrlMcpServerParams.builder()
                   .name("github")
@@ -473,7 +475,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
 
   $agent = $client->beta->agents->create(
       name: 'Dev Assistant',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       mcpServers: [
           BetaManagedAgentsURLMCPServerParams::with(
               name: 'github',
@@ -495,7 +497,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Dev Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [
       {type: "url", name: "github", url: "https://mcp.example.com/github"}
     ],
@@ -536,7 +538,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
 
       let params = AgentCreateParams::builder()
           .name("Dev Assistant")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_mcp_server(server)
           .add_tool(BetaManagedAgentsAgentToolset20260401Params::new())
           .add_tool(BetaManagedAgentsMcpToolsetParams::new("github").default_config(defaults))
@@ -549,7 +551,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
   ```hcl Terraform
   resource "anthropic_beta_agent" "dev_assistant" {
     name  = "Dev Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     mcp_servers = [
       { url = { name = "github", url = "https://mcp.example.com/github" } },
     ]
@@ -581,7 +583,7 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
     -H "content-type: application/json" \
     -d '{
       "name": "Coding Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -608,7 +610,7 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           default_config:
@@ -781,7 +783,7 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
   ```hcl Terraform
   resource "anthropic_beta_agent" "bash_review_assistant" {
     name  = "Coding Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         agent_toolset_20260401 = {
@@ -821,7 +823,7 @@ The following example sets `auto` as the default for the agent toolset and for t
     -H "content-type: application/json" \
     -d '{
       "name": "Ops Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "mcp_servers": [
         {"type": "url", "name": "github", "url": "https://mcp.example.com/github"}
       ],
@@ -855,7 +857,7 @@ The following example sets `auto` as the default for the agent toolset and for t
       ```markdown
       ---
       name: Ops Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       mcp_servers:
         - type: url
           name: github
@@ -882,7 +884,7 @@ The following example sets `auto` as the default for the agent toolset and for t
   ```python Python
   agent = client.beta.agents.create(
       name="Ops Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       mcp_servers=[
           {"type": "url", "name": "github", "url": "https://mcp.example.com/github"},
       ],
@@ -910,7 +912,7 @@ The following example sets `auto` as the default for the agent toolset and for t
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Ops Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [{ type: "url", name: "github", url: "https://mcp.example.com/github" }],
     tools: [
       {
@@ -937,7 +939,7 @@ The following example sets `auto` as the default for the agent toolset and for t
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Ops Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       McpServers =
       [
           new()
@@ -978,7 +980,7 @@ The following example sets `auto` as the default for the agent toolset and for t
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Ops Agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{{
   		Name: "github",
@@ -1024,7 +1026,7 @@ The following example sets `auto` as the default for the agent toolset and for t
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Ops Agent")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addMcpServer(
               BetaManagedAgentsUrlMcpServerParams.builder()
                   .name("github")
@@ -1071,7 +1073,7 @@ The following example sets `auto` as the default for the agent toolset and for t
 
   $agent = $client->beta->agents->create(
       name: 'Ops Agent',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       mcpServers: [
           BetaManagedAgentsURLMCPServerParams::with(
               name: 'github',
@@ -1102,7 +1104,7 @@ The following example sets `auto` as the default for the agent toolset and for t
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Ops Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [
       {type: "url", name: "github", url: "https://mcp.example.com/github"}
     ],
@@ -1162,7 +1164,7 @@ The following example sets `auto` as the default for the agent toolset and for t
 
       let params = AgentCreateParams::builder()
           .name("Ops Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_mcp_server(server)
           .add_tool(toolset)
           .add_tool(mcp_toolset)
@@ -1175,7 +1177,7 @@ The following example sets `auto` as the default for the agent toolset and for t
   ```hcl Terraform
   resource "anthropic_beta_agent" "ops_agent" {
     name  = "Ops Agent"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     mcp_servers = [
       { url = { name = "github", url = "https://mcp.example.com/github" } },
     ]
@@ -1600,7 +1602,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
     -H "content-type: application/json" \
     -d '{
       "name": "Support Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "custom",
@@ -1629,7 +1631,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
       ```markdown
       ---
       name: Support Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: custom
           name: add_ticket_note
@@ -1656,7 +1658,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
   ```python Python
   agent = client.beta.agents.create(
       name="Support Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "custom",
@@ -1679,7 +1681,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Support Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "custom",
@@ -1707,7 +1709,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Support Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsCustomToolParams
@@ -1737,7 +1739,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Support Agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
@@ -1777,7 +1779,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
       var agent = client.beta().agents().create(
           AgentCreateParams.builder()
               .name("Support Agent")
-              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
               .addTool(
                   BetaManagedAgentsCustomToolParams.builder()
                       .name("add_ticket_note")
@@ -1816,7 +1818,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
 
   $agent = $client->beta->agents->create(
       name: 'Support Agent',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       tools: [
           BetaManagedAgentsCustomToolParams::with(
               name: 'add_ticket_note',
@@ -1837,7 +1839,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Support Agent",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {
         type: "custom",
@@ -1889,7 +1891,7 @@ The following example sets `auto` on a tool that adds a note to a support ticket
 
       let params = AgentCreateParams::builder()
           .name("Support Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(tool)
           .build();
       let agent = client.beta().agents().create(params).await?;
