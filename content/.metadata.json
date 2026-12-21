@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-21T06:54:16.140094Z",
+    "fetch_date": "2026-12-21T13:40:09.393891Z",
     "section": "all"
   },
   "items": [
@@ -10033,8 +10033,8 @@
       "url": "https://code.claude.com/docs/en/third-party-integrations",
       "status": "success",
       "path": "en/docs/claude-code/third-party-integrations.md",
-      "sha256": "a5bb630b1b1efb2e831a5cc0cb90ac7ac18a9da064f70bcadc805bc2e63ae4bf",
-      "size": 12794
+      "sha256": "ad57e97fc3c22e469b40ce248c6cc2bfc41d2ae44fc22fc319caa2c7b7d07182",
+      "size": 12853
     },
     {
       "url": "https://code.claude.com/docs/en/feature-availability",
@@ -10110,29 +10110,29 @@
       "url": "https://code.claude.com/docs/en/claude-apps-gateway",
       "status": "success",
       "path": "en/docs/claude-code/claude-apps-gateway.md",
-      "sha256": "7d3a55b6ca7a3d9c9840c309b950155f9bf4f843dcd7d00f868a14afc4b15569",
-      "size": 60869
+      "sha256": "2db27628846ceadd65bc2ccd76b0e890e8f96e5731f6fa459971d0febecd0d03",
+      "size": 60966
     },
     {
       "url": "https://code.claude.com/docs/en/claude-apps-gateway-config",
       "status": "success",
       "path": "en/docs/claude-code/claude-apps-gateway-config.md",
-      "sha256": "cea4c73eba7647ccba2dad2b2f9191602249ff5380f043bda8f4e60be64ac4f9",
-      "size": 161082
+      "sha256": "4d9e3233581bff9ffea6efa400e8d7d697b63e86b73cddd668c572b4da0f9a54",
+      "size": 162424
     },
     {
       "url": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits",
       "status": "success",
       "path": "en/docs/claude-code/claude-apps-gateway-spend-limits.md",
-      "sha256": "2ecae0eef65a8850ce06f5b137d9f9236db9c76a56161686a949f8c002e94743",
-      "size": 22532
+      "sha256": "b14d2adf8a6ac31333c61d7b0553aa25bd75c83e0930e665bebd13af1285ce63",
+      "size": 22424
     },
     {
       "url": "https://code.claude.com/docs/en/claude-apps-gateway-deploy",
       "status": "success",
       "path": "en/docs/claude-code/claude-apps-gateway-deploy.md",
-      "sha256": "4654f1eb57232ebb30a5f388ec94d185ff1b147e3797f3764909d32a2229bcae",
-      "size": 80040
+      "sha256": "4552e046b74a29a3d5571a1d312c93f14f1a05466d1e547c60e1425472f2856e",
+      "size": 81154
     },
     {
       "url": "https://code.claude.com/docs/en/claude-apps-gateway-on-aws",
@@ -10152,8 +10152,8 @@
       "url": "https://code.claude.com/docs/en/llm-gateway",
       "status": "success",
       "path": "en/docs/claude-code/llm-gateway.md",
-      "sha256": "cbea32bd8ca8c35357546e09665eca9f40b4f77bd88d46a9e90c17020e8f3100",
-      "size": 10032
+      "sha256": "484612cd63b2ee021f07c6488f926bab9609cce4f62a95901942158bae4c01b2",
+      "size": 10161
     },
     {
       "url": "https://code.claude.com/docs/en/llm-gateway-connect",
@@ -10173,8 +10173,8 @@
       "url": "https://code.claude.com/docs/en/llm-gateway-protocol",
       "status": "success",
       "path": "en/docs/claude-code/llm-gateway-protocol.md",
-      "sha256": "d944b6c28915badd75f6b8a5409037944166d99b1a99d2170c9a7d1f941206f8",
-      "size": 65535
+      "sha256": "e87e3545f686536caa1379728e3a417b33a061e656529050158321d37c09bd67",
+      "size": 66028
     },
     {
       "url": "https://code.claude.com/docs/en/monitoring-usage",
@@ -36504,16 +36504,7 @@
       "size": 2862
     }
   ],
-  "failures": [
-    {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost",
-      "error": "moved to https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive.md"
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows",
-      "error": "moved to https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns.md"
-    }
-  ],
+  "failures": [],
   "dead": [
     {
       "url": "https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-button",
@@ -36530,6 +36521,14 @@
     {
       "url": "https://platform.claude.com/docs/en/intro",
       "reason": "moved -> https://platform.claude.com/docs/en/home"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost",
+      "reason": "moved -> https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows",
+      "reason": "moved -> https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns"
     },
     {
       "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-vertex-ai",
