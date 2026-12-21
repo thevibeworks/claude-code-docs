@@ -694,7 +694,7 @@ On Microsoft Foundry, all [available models](https://platform.claude.com/docs/en
 * Compliance API
 * Models API
 * Message Batches API
-* Server-side fallback (the [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback); use the [client-side fallback pattern](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) instead)
+* Server-side fallback (the [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback); use the [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) pattern instead)
 * [Signing in with Claude](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude) (create your app in an organization on the first-party Claude API instead)
 * User profile endpoints (`/v1/user_profiles`; [create profiles on the Claude API](https://platform.claude.com/docs/en/manage-claude/user-profiles#before-you-begin) instead)
 

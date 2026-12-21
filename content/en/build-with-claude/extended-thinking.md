@@ -1,7 +1,7 @@
 ---
 title: Extended thinking
 url: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
-description: Configure manual extended thinking with a fixed budget_tokens budget on Claude models that support it, and migrate to adaptive thinking.
+description: A deprecated setting for earlier models. Set a fixed thinking budget with budget_tokens where adaptive thinking isn't available.
 featureMetadata:
   supportedModels:
     - claude-mythos-preview
@@ -24,107 +24,111 @@ featureMetadata:
 
   Extended thinking (`thinking.type: "enabled"` with `budget_tokens`) is deprecated. Claude 4.7 and later models do not support it and reject requests that use it, returning a 400 error.
 
-  * Recommended alternative: [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost)
-  * Migration guide: [Migrating to adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#migrating-to-adaptive-thinking)
+  * Recommended alternative: [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive)
+  * Migration guide: [Migration guide](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration)
 </Warning>
 
-Extended thinking in manual mode gives you direct control over how much Claude thinks. You set a thinking token budget on each request with `thinking: {type: "enabled", budget_tokens: N}`, and Claude thinks against that budget before it starts its final answer. Manual mode remains useful when your workload requires predictable latency or precise control over thinking costs. This page covers how to set and tune the budget, how manual mode interacts with interleaved thinking and prompt caching, and how to migrate to adaptive thinking.
+Extended thinking is a special case of thinking for earlier models, where you set a token budget on each request. Claude thinks against that budget before it starts its answer. You need it only to get thinking from a model that lacks adaptive thinking.
 
-To learn how thinking itself works, including thinking blocks and the response shape, the `display` parameter, streaming, thinking with tool use, and encryption, see [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking).
+## When to use extended thinking
 
-## Supported models
+Use extended thinking when you:
 
-Extended thinking availability for each model, including the models where extended thinking is the only mode, is listed in the [per-model configuration table](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#supported-models).
+* Need thinking from a model that rejects adaptive thinking
+* Maintain code that sets a thinking budget, until you can migrate it
 
-## How to use extended thinking
+Use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive) for everything else, including any model that accepts both. Adjust [effort](https://platform.claude.com/docs/en/build-with-claude/effort) when you want control over depth and cost on those models.
 
-Here is an example of using extended thinking in the Messages API:
+Setting a thinking budget is available only on the Messages API. With Managed Agents, set [effort](https://platform.claude.com/docs/en/build-with-claude/effort) on the agent’s model.
+
+## What extended thinking does
+
+With extended thinking, Claude thinks at the start of each assistant turn, whether or not the request is hard. The budget is a target and not a cap: Claude can stop well short of it, and only `max_tokens` is a hard limit. Thinking blocks, summaries, signatures, and billing work as they do for all [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking).
+
+## Set a thinking budget
+
+Set `thinking` to `{"type": "enabled"}` with `budget_tokens`. The budget must be at least 1,024 tokens and less than `max_tokens`, so that the answer has room.
 
 <CodeGroup>
-  ```bash cURL
+  ```bash cURL wrap
+  # The token comes from ant auth login. A workload or key holder sends its own credential.
   curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-sonnet-4-6",
+      "model": "claude-haiku-4-5",
       "max_tokens": 16000,
-      "thinking": {
-        "type": "enabled",
-        "budget_tokens": 10000
-      },
-      "messages": [
-        {
-          "role": "user",
-          "content": "Are there an infinite number of prime numbers such that n mod 4 == 3?"
-        }
-      ]
+      "thinking": {"type": "enabled", "budget_tokens": 10000},
+      "messages": [{
+        "role": "user",
+        "content": "A $120 jacket is 25% off, and I have a $15 coupon. Sales tax is 8%. Which should the store apply first for the lowest total, and what do I pay?"
+      }]
     }'
   ```
 
   ```bash CLI
-  ant messages create --format yaml <<'YAML'
-  model: claude-sonnet-4-6
+  ant messages create <<'YAML'
+  model: claude-haiku-4-5
   max_tokens: 16000
   thinking:
     type: enabled
     budget_tokens: 10000
   messages:
     - role: user
-      content: Are there an infinite number of prime numbers such that n mod 4 == 3?
+      content: >-
+        A $120 jacket is 25% off, and I have a $15 coupon. Sales
+        tax is 8%. Which should the store apply first for the
+        lowest total, and what do I pay?
   YAML
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  response = client.messages.create(
-      model="claude-sonnet-4-6",
-      max_tokens=16000,
-      thinking={"type": "enabled", "budget_tokens": 10000},
-      messages=[
-          {
-              "role": "user",
-              "content": "Are there an infinite number of prime numbers such that n mod 4 == 3?",
-          }
-      ],
+  prompt = (
+      "A $120 jacket is 25% off, and I have a $15 coupon. Sales "
+      "tax is 8%. Which should the store apply first for the "
+      "lowest total, and what do I pay?"
   )
 
-  # The response contains summarized thinking blocks and text blocks
+  response = client.messages.create(
+      model="claude-haiku-4-5",
+      max_tokens=16000,
+      thinking={"type": "enabled", "budget_tokens": 10000},
+      messages=[{"role": "user", "content": prompt}],
+  )
+
   for block in response.content:
       match block.type:
           case "thinking":
-              print(f"\nThinking summary: {block.thinking}")
+              print(f"Thinking: {block.thinking}\n")
           case "text":
-              print(f"\nResponse: {block.text}")
+              print(f"Answer: {block.text}")
   ```
 
   ```typescript TypeScript
   const client = new Anthropic();
 
+  const prompt =
+    "A $120 jacket is 25% off, and I have a $15 coupon. Sales " +
+    "tax is 8%. Which should the store apply first for the " +
+    "lowest total, and what do I pay?";
+
   const response = await client.messages.create({
-    model: "claude-sonnet-4-6",
+    model: "claude-haiku-4-5",
     max_tokens: 16000,
-    thinking: {
-      type: "enabled",
-      budget_tokens: 10000
-    },
-    messages: [
-      {
-        role: "user",
-        content: "Are there an infinite number of prime numbers such that n mod 4 == 3?"
-      }
-    ]
+    thinking: { type: "enabled", budget_tokens: 10000 },
+    messages: [{ role: "user", content: prompt }]
   });
 
-  // The response contains summarized thinking blocks and text blocks
   for (const block of response.content) {
     switch (block.type) {
       case "thinking":
-        console.log(`\nThinking summary: ${block.thinking}`);
+        console.log(`Thinking: ${block.thinking}\n`);
         break;
       case "text":
-        console.log(`\nResponse: ${block.text}`);
+        console.log(`Answer: ${block.text}`);
         break;
     }
   }
@@ -133,30 +137,28 @@ Here is an example of using extended thinking in the Messages API:
   ```csharp C#
   AnthropicClient client = new();
 
-  var response = await client.Messages.Create(new()
+  var prompt =
+      "A $120 jacket is 25% off, and I have a $15 coupon. Sales "
+      + "tax is 8%. Which should the store apply first for the "
+      + "lowest total, and what do I pay?";
+
+  var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeSonnet4_6,
+      Model = Model.ClaudeHaiku4_5,
       MaxTokens = 16000,
-      Thinking = new ThinkingConfigEnabled(budgetTokens: 10000),
-      Messages =
-      [
-          new UserMessageParam
-          {
-              Content = "Are there an infinite number of prime numbers such that n mod 4 == 3?",
-          },
-      ],
+      Thinking = new ThinkingConfigEnabled { BudgetTokens = 10000 },
+      Messages = [new UserMessageParam { Content = prompt }],
   });
 
-  // The response contains summarized thinking blocks and text blocks
   foreach (var block in response.Content)
   {
       if (block.TryPickThinking(out var thinking))
       {
-          Console.WriteLine($"\nThinking summary: {thinking.Thinking}");
+          Console.WriteLine($"Thinking: {thinking.Thinking}\n");
       }
       else if (block.TryPickText(out var text))
       {
-          Console.WriteLine($"\nResponse: {text.Text}");
+          Console.WriteLine($"Answer: {text.Text}");
       }
   }
   ```
@@ -164,280 +166,165 @@ Here is an example of using extended thinking in the Messages API:
   ```go Go
   client := anthropic.NewClient()
 
-  response, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeSonnet4_6,
+  prompt := "A $120 jacket is 25% off, and I have a $15 coupon. Sales " +
+  	"tax is 8%. Which should the store apply first for the " +
+  	"lowest total, and what do I pay?"
+
+  params := anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeHaiku4_5,
   	MaxTokens: 16000,
   	Thinking:  anthropic.ThinkingConfigParamOfEnabled(10000),
   	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("Are there an infinite number of prime numbers such that n mod 4 == 3?")),
+  		anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
   	},
-  })
+  }
+  response, err := client.Messages.New(context.Background(), params)
   if err != nil {
   	log.Fatal(err)
   }
 
-  // The response contains summarized thinking blocks and text blocks
   for _, block := range response.Content {
   	switch block := block.AsAny().(type) {
   	case anthropic.ThinkingBlock:
-  		fmt.Printf("\nThinking summary: %s", block.Thinking)
+  		fmt.Printf("Thinking: %s\n\n", block.Thinking)
   	case anthropic.TextBlock:
-  		fmt.Printf("\nResponse: %s", block.Text)
+  		fmt.Printf("Answer: %s\n", block.Text)
   	}
   }
   ```
 
   ```java Java
-  import com.anthropic.client.okhttp.AnthropicOkHttpClient;
-  import com.anthropic.models.messages.MessageCreateParams;
-  import com.anthropic.models.messages.Model;
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  void main() {
-      var client = AnthropicOkHttpClient.fromEnv();
+  String prompt = "A $120 jacket is 25% off, and I have a $15 coupon. Sales "
+      + "tax is 8%. Which should the store apply first for the "
+      + "lowest total, and what do I pay?";
 
-      var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_SONNET_4_6)
-          .maxTokens(16_000)
-          .enabledThinking(10_000)
-          .addUserMessage("Are there an infinite number of prime numbers such that n mod 4 == 3?")
-          .build();
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_HAIKU_4_5)
+      .maxTokens(16000L)
+      .enabledThinking(10000L)
+      .addUserMessage(prompt)
+      .build();
 
-      var response = client.messages().create(params);
+  Message response = client.messages().create(params);
 
-      // The response contains summarized thinking blocks and text blocks
-      for (var block : response.content()) {
-          block.thinking().ifPresent(thinkingBlock ->
-              IO.println("\nThinking summary: " + thinkingBlock.thinking())
-          );
-          block.text().ifPresent(textBlock ->
-              IO.println("\nResponse: " + textBlock.text())
-          );
-      }
+  for (var block : response.content()) {
+      block.thinking().ifPresent(thinking ->
+          IO.println("Thinking: " + thinking.thinking() + "\n"));
+      block.text().ifPresent(text -> IO.println("Answer: " + text.text()));
   }
   ```
 
   ```php PHP
   $client = new Client();
 
+  $prompt = 'A $120 jacket is 25% off, and I have a $15 coupon. Sales '
+      . 'tax is 8%. Which should the store apply first for the '
+      . 'lowest total, and what do I pay?';
+
   $response = $client->messages->create(
-      model: 'claude-sonnet-4-6',
+      model: Model::CLAUDE_HAIKU_4_5,
       maxTokens: 16000,
-      thinking: ['type' => 'enabled', 'budget_tokens' => 10000],
-      messages: [
-          [
-              'role' => 'user',
-              'content' => 'Are there an infinite number of prime numbers such that n mod 4 == 3?',
-          ],
-      ],
+      thinking: ['type' => 'enabled', 'budgetTokens' => 10000],
+      messages: [['role' => 'user', 'content' => $prompt]],
   );
 
-  // The response contains summarized thinking blocks and text blocks
   foreach ($response->content as $block) {
-      echo match (true) {
-          $block instanceof \Anthropic\Messages\ThinkingBlock => "\nThinking summary: {$block->thinking}",
-          $block instanceof \Anthropic\Messages\TextBlock => "\nResponse: {$block->text}",
-          default => '',
-      };
+      switch (true) {
+          case $block instanceof \Anthropic\Messages\ThinkingBlock:
+              echo "Thinking: {$block->thinking}\n\n";
+              break;
+          case $block instanceof \Anthropic\Messages\TextBlock:
+              echo "Answer: {$block->text}\n";
+              break;
+      }
   }
   ```
 
   ```ruby Ruby
   client = Anthropic::Client.new
 
+  prompt = "A $120 jacket is 25% off, and I have a $15 coupon. Sales " \
+    "tax is 8%. Which should the store apply first for the " \
+    "lowest total, and what do I pay?"
+
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_SONNET_4_6,
+    model: Anthropic::Model::CLAUDE_HAIKU_4_5,
     max_tokens: 16_000,
-    thinking: {
-      type: :enabled,
-      budget_tokens: 10_000
-    },
-    messages: [
-      {
-        role: :user,
-        content: "Are there an infinite number of prime numbers such that n mod 4 == 3?"
-      }
-    ]
+    thinking: {type: :enabled, budget_tokens: 10_000},
+    messages: [{role: "user", content: prompt}]
   )
 
-  # The response contains summarized thinking blocks and text blocks
   response.content.each do |block|
     case block
     when Anthropic::Models::ThinkingBlock
-      puts "\nThinking summary: #{block.thinking}"
+      puts "Thinking: #{block.thinking}\n\n"
     when Anthropic::Models::TextBlock
-      puts "\nResponse: #{block.text}"
+      puts "Answer: #{block.text}"
     end
   end
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
-  let question =
-      MessageParam::user("Are there an infinite number of prime numbers such that n mod 4 == 3?");
-  let params = MessageCreateParams::new(Model::ClaudeSonnet4_6, [question], 16_000)
-      .thinking(ThinkingConfigParam::enabled(10_000)); // budget_tokens
+  let prompt = "A $120 jacket is 25% off, and I have a $15 coupon. Sales \
+      tax is 8%. Which should the store apply first for the \
+      lowest total, and what do I pay?";
+
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeHaiku4_5)
+      .max_tokens(16_000)
+      .messages([MessageParam::user(prompt)])
+      .thinking(ThinkingConfigEnabled::new(10_000))
+      .build();
   let response = client.messages().create(params).await?;
 
-  // The response contains summarized thinking blocks and text blocks
   for block in &response.content {
       match block {
-          ContentBlock::Thinking(block) => println!("\nThinking summary: {}", block.thinking),
-          ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+          ContentBlock::Thinking(block) => {
+              println!("Thinking: {}\n", block.thinking)
+          }
+          ContentBlock::Text(block) => println!("Answer: {}", block.text),
           _ => {}
       }
   }
   ```
 </CodeGroup>
 
-To turn on manual extended thinking, add a `thinking` object with `type` set to `enabled` and a `budget_tokens` value.
+## Tune the budget
 
-The `budget_tokens` parameter sets a target for how many tokens Claude can use for its internal reasoning process. Larger budgets can improve response quality by allowing more thorough analysis for complex problems.
+Start near 1,024 tokens for short tasks and at 16,000 or more for complex ones, and adjust from your results. A larger budget allows more reasoning, with diminishing returns and more latency. Read `usage.output_tokens_details.thinking_tokens` to see how much Claude used.
 
-## Budget rules and tuning
+## Move to adaptive thinking
 
-`budget_tokens` must satisfy these constraints:
+Remove the budget, set the type to `"adaptive"`, and pick an effort level. [Extended thinking migration](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration) has the steps and the behavior that changes.
 
-* **Minimum of 1,024 tokens.** The API rejects smaller values.
-* **Less than `max_tokens`.** Thinking tokens count toward the `max_tokens` limit for the turn, so the budget must leave room for the final response. The one exception is [interleaved thinking in manual mode](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#interleaved-thinking), where `budget_tokens` can exceed `max_tokens` because the budget spans all thinking blocks within one assistant turn.
-* **No cache pre-warming.** Because `budget_tokens` must be less than `max_tokens`, extended thinking cannot be combined with `max_tokens: 0` ([cache pre-warming](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)).
+## Considerations
 
-The budget is a target rather than a strict cap. Actual token usage varies with the task, and Claude might stop reasoning well before the budget is exhausted; `max_tokens` remains the hard ceiling on total output.
+* **Caching:** Changing the budget between requests makes cached messages miss. Keep one budget for a conversation.
+* **Tool use:** With extended thinking, forced tool calls return an error, and thinking between tool calls needs a beta. [Extended thinking reference](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference) has both rules.
+* **Long requests:** For budgets over 32,000 tokens, use [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) to avoid timeouts.
+* **Cache pre-warming:** A request with `max_tokens` set to 0 can’t have a budget, so [cache pre-warming](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) doesn’t work with extended thinking.
 
-On Claude Opus 4.5, the only extended-thinking-only model that supports [effort](https://platform.claude.com/docs/en/build-with-claude/effort), effort shapes the overall response whereas `budget_tokens` sets thinking depth; set both.
+## More on extended thinking
 
-To tune the budget:
-
-* Match the starting point to the task. For simple tasks, start near the 1,024-token minimum and increase incrementally to find the optimal range for your use case. For complex tasks, start with a larger budget of 16,000 tokens or more and adjust to your latency and quality needs. Higher budgets allow more comprehensive reasoning, with diminishing returns that depend on the task, and at the cost of increased latency. For critical tasks, test different settings to find the right balance.
-* For thinking budgets above 32k, use [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) to avoid networking issues. Pushing the model to think beyond 32k tokens produces long-running requests that can hit system timeouts and open-connection limits.
-
-To track what a budget actually costs you, monitor the `usage.output_tokens_details.thinking_tokens` field in the response, which reports how many of the billed output tokens were internal reasoning. When streaming, this breakdown appears only on the final `message_delta` event.
-
-When you are ready to move off manual budgets, see [Migrating to adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#migrating-to-adaptive-thinking).
-
-## Interleaved thinking in manual mode
-
-Interleaved thinking lets Claude think between tool calls within a single assistant turn, reasoning about each tool result before determining what to do next. For the concept, the turn structure, and how it behaves on adaptive-thinking models, see [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking) in the thinking overview. This section covers how to enable it when you use manual `type: "enabled"` thinking.
-
-On Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4, add the `interleaved-thinking-2025-05-14` [beta header](https://platform.claude.com/docs/en/api/beta-headers) to your request. With Amazon Bedrock’s InvokeModel API, put the beta in the `anthropic_beta` array of the request body instead of in a header.
-
-The 4.6 generation splits in manual mode:
-
-* **Claude Sonnet 4.6**: the beta header with manual `type: "enabled"` is still functional but deprecated. Prefer [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), which interleaves automatically with no header.
-* **Claude Opus 4.6**: manual mode has no interleaved thinking at all. Only its adaptive mode interleaves, so switch to `thinking: {type: "adaptive"}` if you need reasoning between tool calls on this model.
-
-Two more considerations for interleaved thinking in manual mode:
-
-* `budget_tokens` can exceed `max_tokens` here; the [budget rules](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#budget-rules-and-tuning) explain this exception.
-* Interleaved thinking is only supported for [tools used through the Messages API](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview).
-
-How platforms treat the beta header differs. The Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), and [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) accept `interleaved-thinking-2025-05-14` on any model and ignore it where unsupported. Acceptance is not the same as effect: on models that reject `type: "enabled"` (4.7 and later) or lack manual-mode interleaving (Claude Opus 4.6), the header has no manual-mode effect; adaptive thinking interleaves automatically there.
-
-Partner-operated platforms, [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) and [Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), accept the header on any model without returning an error, and ignore it on models that don’t support interleaved thinking.
-
-## Turn structure in manual mode
-
-The general turn-structure rules, including the single-turn tool-use loop, mid-turn conflict handling, and toggling thinking between turns, are on [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use).
-
-Manual mode adds one requirement: the final assistant turn of a thinking-enabled request must start with a thinking block ([adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) drops that requirement). Changing the thinking configuration between turns also invalidates prompt caching; see the following section.
-
-## Prompt caching in manual mode
-
-Manual mode adds one rule on top of the mode-neutral caching behavior described in [thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching): changing `budget_tokens` between requests invalidates cache breakpoints, just as switching thinking modes does, because the budget value is rendered into the prompt. Message-level breakpoints always miss after a budget change; whether tool and system-prompt breakpoints miss too depends on where the model renders the configuration.
-
-In practice, pick a budget and hold it stable for the life of a cached conversation. Running a multi-turn conversation with message-level caching on Claude Sonnet 4.6 and changing the budget on the third request from 4,000 to 8,000 tokens shows the invalidation directly:
-
-```text Output wrap
-First request - establishing cache
-First response usage: { cache_creation_input_tokens: 1370, cache_read_input_tokens: 0, input_tokens: 17, output_tokens: 700 }
-
-Second request - same thinking parameters (cache hit expected)
-Second response usage: { cache_creation_input_tokens: 0, cache_read_input_tokens: 1370, input_tokens: 303, output_tokens: 874 }
-
-Third request - different thinking budget (cache miss expected)
-Third response usage: { cache_creation_input_tokens: 1370, cache_read_input_tokens: 0, input_tokens: 747, output_tokens: 619 }
-```
-
-The third request re-creates the cache (`cache_creation_input_tokens=1370`, `cache_read_input_tokens=0`) because the budget changed between requests. For a runnable version of the same experiment in adaptive mode, where the effort level plays the cache role that `budget_tokens` plays here, see [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#prompt-caching) on the steering page.
-
-## Shared mechanics
-
-Most thinking behavior is mode neutral and documented once on the [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) page. These sections apply in manual mode too:
-
-* [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display)
-* [Streaming thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking)
-* [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use), including [preserving thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks)
-* [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching)
-* [Thinking and the context window](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-the-context-window)
-* [Thinking encryption](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-encryption)
-* [Pricing](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#pricing) (on the [Steering thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost) page)
-
-## Migrating to adaptive thinking
-
-You need to migrate off `type: "enabled"` if:
-
-* You use Claude Opus 4.6 or Claude Sonnet 4.6, where `budget_tokens` is deprecated.
-* You use a Claude 4.7 or later model, where `type: "enabled"` returns a 400 error.
-
-To migrate a request:
-
-1. Set `thinking: {type: "adaptive"}` and remove `budget_tokens`.
-2. Set `output_config.effort` to control reasoning depth. The [default differs by model](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-default-to-medium), so [choose a level](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels) explicitly.
-3. Optional: Remove the `interleaved-thinking-2025-05-14` beta header. Adaptive thinking interleaves automatically.
-
-For example, this request uses a token budget:
-
-```json
-{
-  "model": "claude-sonnet-4-6",
-  "max_tokens": 16000,
-  "thinking": {
-    "type": "enabled",
-    "budget_tokens": 10000
-  }
-}
-```
-
-The migrated request uses `high` effort, the default on Claude Sonnet 4.6:
-
-```json
-{
-  "model": "claude-sonnet-4-6",
-  "max_tokens": 16000,
-  "thinking": {
-    "type": "adaptive"
-  },
-  "output_config": {
-    "effort": "high"
-  }
-}
-```
-
-After you migrate, expect these changes:
-
-* **Claude might skip thinking.** With a fixed budget, Claude thinks at the start of each assistant turn that you don’t prefill. With adaptive thinking, it determines whether and how much to think on each request. At lower effort levels, it might skip thinking on easy inputs.
-* **The first request can miss the prompt cache.** Switching thinking modes [invalidates cache breakpoints](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching).
-* **A newer model can keep more thinking in context.** Claude Opus 4.5 and Claude 4.6 and later models [keep prior turns’ thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model) and bill them as input. Claude Sonnet 4.5, Claude Haiku 4.5, and earlier models strip them.
-
-If your model supports only extended thinking, `type: "adaptive"` [returns a 400 error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive). This applies to Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, and Claude Opus 4.1. To get adaptive thinking, [migrate to a more recent model](https://platform.claude.com/docs/en/about-claude/models/migration-guide). Until you do, keep `budget_tokens`.
-
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) on the Model deprecations page. [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
-
-For full guidance, see [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), and [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
-
-## Next steps
-
-<CardGroup cols={3}>
-  <Card title="Thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
-    Learn how thinking works: blocks, display, streaming, and tool use.
+<CardGroup cols={2}>
+  <Card title="Migration" icon="arrow-right" href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration">
+    Move requests that set `budget_tokens` to adaptive thinking and effort.
   </Card>
 
-  <Card title="Steering thinking" icon="compass" href="https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost">
-    Let Claude determine when and how much to think on each request.
+  <Card title="Troubleshooting" icon="tool" href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking/troubleshooting">
+    Fix errors about `budget_tokens` and `"enabled"`, and thinking that’s missing between tool calls.
   </Card>
+</CardGroup>
 
-  <Card title="Thinking in tool and multi-turn workflows" icon="wrench" href="https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows">
-    Preserve thinking blocks and manage thinking across tool calls and turns.
+## Reference
+
+<CardGroup cols={2}>
+  <Card title="Extended thinking reference" icon="file" href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference">
+    Budget rules, model support, interleaving, turn structure, and caching for extended thinking.
   </Card>
 </CardGroup>
 

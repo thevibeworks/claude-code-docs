@@ -95,7 +95,7 @@ Leave the ownership sentence out where the user owns the code and wants it chang
 
 Sometimes Claude Fable 5.2 writes little user-facing text during long runs of tool calls. Additionally, the model might make its first tool call without saying what it’s about to do.
 
-First, check that your client receives the model’s updates. On Claude Fable 5.2, the updates the model writes between tool calls come back as [progress-update `thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates). These updates say what the model found and what it’s doing next. Their text is empty at the default `thinking.display` of `"omitted"`. So a client that renders only `text` blocks can look silent during a long agentic turn. Set `display: "updates"` (beta, `thinking-display-updates-2026-08-18` header) to receive a short summary of each update, or `"summarized"` to receive the updates along with summarized reasoning. Then render the non-empty `thinking` blocks between tool calls.
+First, check that your client receives the model’s updates. On Claude Fable 5.2, the updates the model writes between tool calls come back as [progress-update `thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates). These updates say what the model found and what it’s doing next. Their text is empty at the default `thinking.display` of `"omitted"`. So a client that renders only `text` blocks can look silent during a long agentic turn. Set `display: "updates"` (beta, `thinking-display-updates-2026-08-18` header) to receive a short summary of each update, or `"summarized"` to receive the updates along with summarized reasoning. Then render the non-empty `thinking` blocks between tool calls.
 
 Frequent updates matter most in interactive settings. If that is your use case, try the following:
 
@@ -191,7 +191,7 @@ In Anthropic’s testing on agentic tasks, the text made final reports less dens
 
 ## Safeguard refusals
 
-Claude Fable 5.2 runs safety classifiers that can decline a request. A declined request returns `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response):
+Claude Fable 5.2 runs safety classifiers that can decline a request. A declined request returns `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories):
 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development.
 * `cryptanalysis`: the request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. This category also covers research aimed at solving the math problems that this cryptography relies on.
@@ -205,7 +205,7 @@ Benign cybersecurity and life sciences work can also trigger the `cyber` and `bi
 
 On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
 
-If your prompts, skills, or tool descriptions ask the model to write out its reasoning in the response, remove those instructions. To see how the model reasoned, set `display: "summarized"` and read the thinking blocks. See [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
+If your prompts, skills, or tool descriptions ask the model to write out its reasoning in the response, remove those instructions. To see how the model reasoned, set `display: "summarized"` and read the thinking blocks. See [Reasoning extraction](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction).
 
 To retry a declined request on another model, see [Refusals, fallback, and billing](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2#refusals-fallback-and-billing).
 

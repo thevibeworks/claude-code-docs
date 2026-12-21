@@ -88,7 +88,7 @@ The API keeps previous thinking blocks by default on these models, where those b
 * Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
 * Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and Claude Mythos Preview
 
-On earlier Opus and Sonnet models and all Haiku models through Claude Haiku 4.5, the API automatically strips previous thinking blocks from the conversation history when you pass them back. This preserves token capacity for conversation content. For the per-model defaults, see [thinking block preservation by model](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model). To override the default in either direction, use [thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing).
+On earlier Opus and Sonnet models and all Haiku models through Claude Haiku 4.5, the API automatically strips previous thinking blocks from the conversation history when you pass them back. This preserves token capacity for conversation content. For the per-model defaults, see [blocks kept by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model). To override the default in either direction, use [thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing).
 
 The following diagram shows how tokens are managed when thinking is enabled on a model that strips previous thinking blocks:
 
@@ -194,7 +194,7 @@ The following diagram illustrates how tokens are managed when you combine thinki
 
   <Step title="Tool result handling (turn 2)">
     * **Input components:** Every block in the first turn and the `tool_result`. Return the thinking block with the corresponding tool results.
-    * **Output components:** After tool results have been passed back to Claude, Claude responds with only text (no additional thinking until the next `user` message, unless [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking) is enabled).
+    * **Output components:** After tool results have been passed back to Claude, Claude responds with only text (no additional thinking until the next `user` message, unless [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved) is enabled).
     * **Token calculation:** All input and output components count toward the context window, and all output components are billed as output tokens.
   </Step>
 
@@ -211,10 +211,10 @@ The following diagram illustrates how tokens are managed when you combine thinki
   * The API uses cryptographic signatures to verify thinking block authenticity.
 
 <Note>
-  [Interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking) lets Claude think between tool calls, including after it receives tool results. It is automatic when a request uses adaptive thinking. With manual extended thinking, support depends on the model: see [Interleaved thinking in manual mode](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#interleaved-thinking).
+  [Interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved) lets Claude think between tool calls, including after it receives tool results. It is automatic when a request uses adaptive thinking. With manual extended thinking, support depends on the model: see [Interleaving by model](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference#interleaving-by-model).
 </Note>
 
-For more information about using tools with thinking, see [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use).
+For more information about using tools with thinking, see [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use).
 
 To reduce the context consumed by the tool definitions themselves, see [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context), or defer tool definitions with the [tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool).
 

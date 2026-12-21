@@ -746,7 +746,7 @@ If thinking blocks in the request don’t match what the API returned, the reque
 `thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified. These blocks must remain as they were in the original response.
 ```
 
-With tool use, pass back every `thinking` and `redacted_thinking` block from the assistant turn exactly as received, including blocks whose `thinking` field is empty. If your application filters content blocks by type before resending, include both `thinking` and `redacted_thinking`. This is a different failure from the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), whose error says that a block is bound to a different conversation. Setting `prefix_mismatch_behavior` might not clear it. See the [fix for modified thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-blocks-modified) in Troubleshooting thinking.
+With tool use, pass back every `thinking` and `redacted_thinking` block from the assistant turn exactly as received, including blocks whose `thinking` field is empty. If your application filters content blocks by type before resending, include both `thinking` and `redacted_thinking`. This is a different failure from the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), whose error says that a block is bound to a different conversation. Setting `prefix_mismatch_behavior` might not clear it. See the [fix for modified thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-blocks-modified) in Thinking troubleshooting.
 
 ### Extended thinking not supported
 
@@ -756,7 +756,7 @@ Claude 4.7 and later models don’t support extended thinking. Sending `thinking
 "thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
 ```
 
-Use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) instead. For the parameter mapping, see [Migrating to adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#migrating-to-adaptive-thinking). To fix the error from its symptom, see [A 400 error says `"thinking.type.enabled"` is not supported](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-enabled).
+Use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive) instead. For the parameter mapping, see [Extended thinking migration](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration). To fix the error from its symptom, see [Extended thinking not supported](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/troubleshooting#extended-thinking-not-supported) in Extended thinking troubleshooting.
 
 ### Adaptive thinking not supported
 
@@ -766,17 +766,17 @@ Models that support only extended thinking (Claude 4.5 and earlier models) rejec
 adaptive thinking is not supported on this model
 ```
 
-Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for the configuration and the [symptom-first fix for the adaptive thinking error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive) in Troubleshooting thinking.
+Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for the configuration and the [symptom-first fix for the adaptive thinking error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive) in Thinking troubleshooting.
 
 ### Thinking cannot be disabled
 
-Sending `thinking: {"type": "disabled"}` to a [model with thinking always on](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#rejected-configurations) returns a 400 `invalid_request_error`:
+Sending `thinking: {"type": "disabled"}` to a [model with thinking always on](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model) returns a 400 `invalid_request_error`:
 
 ```text wrap
 "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
-Omit the `thinking` (csharp, go: `Thinking`) field to use adaptive thinking. To reduce cost or latency, lower the [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level. If your goal is to hide the thinking text, always-on models already [omit it by default](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display).
+Omit the `thinking` (csharp, go: `Thinking`) field to use adaptive thinking. To reduce cost or latency, lower the [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level. If your goal is to hide the thinking text, always-on models already [omit it by default](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-defaults-by-model).
 
 On [Claude Mythos Preview](https://anthropic.com/glasswing), the only always-on model that accepts extended thinking, the fix is the same, but the message reads:
 
@@ -794,13 +794,13 @@ To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "be
 
 ### Effort not supported while thinking is off
 
-[Some models limit effort](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-effort-thinking-disabled) when you turn thinking off with `"disabled"` or `"between_tools"`. Setting [effort](https://platform.claude.com/docs/en/build-with-claude/effort) to `xhigh` or `max` then returns a 400 `invalid_request_error`:
+[Some models limit effort](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting#effort-too-high) when you turn thinking off with `"disabled"` or `"between_tools"`. Setting [effort](https://platform.claude.com/docs/en/build-with-claude/effort) to `xhigh` or `max` then returns a 400 `invalid_request_error`:
 
 ```text wrap
 output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
 ```
 
-On these models, [changing effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-effort-cannot-change) with thinking off also returns a 400 error. The error names the position of the message that set the new level:
+On these models, [changing effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting#effort-changed-during-the-conversation) with thinking off also returns a 400 error. The error names the position of the message that set the new level:
 
 ```text wrap
 messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
@@ -819,7 +819,7 @@ Sending `thinking: {"type": "between_tools"}` to any model other than Claude Son
 "thinking.type.between_tools" is not supported for this model.
 ```
 
-Omit the `thinking` (csharp, go: `Thinking`) field or send a [value that your model accepts](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking). To minimize thinking on a model where it’s always on, set [effort](https://platform.claude.com/docs/en/build-with-claude/effort) to `low`.
+Omit the `thinking` (csharp, go: `Thinking`) field or send a [value that your model accepts](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model). To minimize thinking on a model where it’s always on, set [effort](https://platform.claude.com/docs/en/build-with-claude/effort) to `low`.
 
 ### Forced tool use not supported
 
@@ -863,7 +863,7 @@ Resending the same history fails the same way. Fixing the code that made the edi
 * Send the `thinking-binding-controls-2026-08-01` beta header and set `thinking.block_binding.prefix_mismatch_behavior` to `"drop_block"`, on the retry and on every later request in that conversation. On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`.
 * Strip the block the error names and every `thinking` and `redacted_thinking` block after it, in that message and in every later message. Retry, and leave the stripped blocks out of later requests.
 
-To stop new conversations from failing, [keep the history append-only](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#what-to-check). See the [fix for an invalid thinking block signature](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-block-signature) in Troubleshooting thinking.
+To stop new conversations from failing, [keep the history append-only](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#what-to-check). See the [fix for an invalid thinking block signature](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-block-signature) in Thinking troubleshooting.
 
 Sending `thinking.block_binding` without the `thinking-binding-controls-2026-08-01` [beta header](https://platform.claude.com/docs/en/api/beta-headers) returns a 400 `invalid_request_error` whose message ends in:
 
@@ -888,8 +888,8 @@ Request `https://code.claude.com/docs`, which uses P-384, with the same client, 
 ## Next steps
 
 <CardGroup cols={3}>
-  <Card title="Troubleshooting thinking" icon="wrench" href="https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting">
-    Symptom-first fixes for thinking configuration 400 errors, empty thinking blocks, and `max_tokens` stops.
+  <Card title="Thinking troubleshooting" icon="wrench" href="https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting">
+    Fix empty or missing thinking blocks, cut-off answers, lost cache hits, and errors about thinking blocks.
   </Card>
 
   <Card title="Rate limits" icon="gauge" href="https://platform.claude.com/docs/en/api/rate-limits">

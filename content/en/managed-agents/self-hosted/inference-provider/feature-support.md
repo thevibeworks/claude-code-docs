@@ -33,7 +33,7 @@ With `anthropic`, an agent can [pin the region where inference runs](https://pla
 
 ## Model fallback
 
-With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
+With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
 
 No event reports a fallback. If a fallback model wrote the latest reply, retrieving the session shows that model’s ID in place of the agent’s own.
 

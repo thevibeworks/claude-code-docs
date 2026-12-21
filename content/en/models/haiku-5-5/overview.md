@@ -108,7 +108,7 @@ For code changes, see the [migration guide](https://platform.claude.com/docs/en/
     Choose a model and effort level, shape prompts, and stream output for faster responses.
   </Card>
 
-  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
+  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">
     Claude Haiku 5.5 determines when and how much to think. Steer depth with `effort`.
   </Card>
 

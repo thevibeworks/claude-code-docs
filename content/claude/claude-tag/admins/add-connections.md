@@ -274,7 +274,7 @@ You can also add connectors from a channel's [Configure page](https://claude.com
 Claude does channel work in an isolated [sandbox](https://claude.com/docs/claude-tag/concepts/agent-identity.md#channel-sessions). A network request is traffic that sandbox sends to a host, such as an API call, a `curl` fetch, or a package install. Before Claude can make one from a channel, the destination host has to be allowed by one of three settings, the allow layers:
 
 * **A domain entry**: a hostname added to a bundle that applies to the channel. Requests to it pass with no credential attached; see [Add a domain](#add-a-domain).
-* **A [connector](#add-a-connector)**: a credential that applies to the channel. Requests matching its [allowed websites](#set-allowed-websites) pass with that credential attached.
+* **A [connector](#add-a-connector)**: a credential that applies to the channel. Requests matching its [allowed websites](#set-allowed-websites) pass with that credential attached, unless a domain entry takes priority, [as one can over a federated connection](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting.md#requests-from-claude-arrive-with-no-token).
 * **The channel's [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment)**: the compute configuration the channel's sessions run in, which carries its own network access setting, starting at the **Limited access** level that covers common package registries. Requests to hosts it allows pass with no credential; see [Broad web access through the environment](#broad-web-access-through-the-environment).
 
 In an Anthropic-hosted environment, a host that none of these allows stays unreachable. Apart from [a few cases](https://code.claude.com/docs/en/self-hosted-agent-proxy#path-of-a-session%E2%80%99s-request-through-the-agent-proxy), such as the [Anthropic hosts allowed by default](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference#anthropic-hosts-allowed-by-default), a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic) refuses a request to a host that no domain entry or connector allows.
@@ -298,7 +298,7 @@ Open the bundle's page from the **Bundles** tab under **Claude's access** in [**
 
 For example, to let Claude check a vendor's status API at `status.example.org`, enter `status.example.org` in the **Domain** field and leave the other fields as they are.
 
-Typical entries are hosts the work calls without a key, such as a public API. In an Anthropic-hosted environment, common package registries are usually already reachable through the [environment's **Limited access** default](#broad-web-access-through-the-environment). A host that needs a credential belongs in a [connector](#add-a-connector) instead. Entries appear under **What's in it** with the type **Domain**, and each entry's menu has **Edit** and **Remove**.
+Typical entries are hosts the work calls without a key, such as a public API. In an Anthropic-hosted environment, common package registries are usually already reachable through the [environment's **Limited access** default](#broad-web-access-through-the-environment). A host that needs a credential belongs in a [connector](#add-a-connector) instead. Leave out hosts that a [federated connection](https://claude.com/docs/claude-tag/admins/federated-access/overview) covers, because the entry can make Claude's requests [go out with no token](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting.md#requests-from-claude-arrive-with-no-token). Entries appear under **What's in it** with the type **Domain**, and each entry's menu has **Edit** and **Remove**.
 
 #### Allow a host that Claude reports as blocked
 
@@ -371,6 +371,7 @@ To allow every host for requests that go through [Agent Proxy](https://claude.co
 With `*` active:
 
 * Requests the entry allows, to hosts that no connector covers, go through with no credential attached.
+* Requests to a federated connection's hosts [can also go through with no credential](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting.md#requests-from-claude-arrive-with-no-token).
 * A `*` entry never carries a credential, and a connector's credential still travels only to its [allowed websites](#set-allowed-websites).
 * Private and internal network addresses and cloud metadata endpoints remain blocked in an Anthropic-hosted environment.
 * A [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference#cloud-services-and-refused-address-ranges) refuses session requests to link-local and known cloud metadata addresses, and connects to private address ranges. Before you add `*` for sessions behind that proxy, see [Hosts that sessions reach through the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup#hosts-that-sessions-reach-through-the-agent-proxy).

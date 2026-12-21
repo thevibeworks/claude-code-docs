@@ -63,8 +63,8 @@ The cache follows a prefix hierarchy (`tools` → `system` → `messages`), so a
 | Changing `tool_choice` | Messages cache |
 | Changing `disable_parallel_tool_use` | Messages cache |
 | Toggling images present/absent | Messages cache |
-| Changing thinking parameters | Messages cache always; tool and system caches too on models that render the thinking configuration ahead of them (see [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching)) |
-| Changing `output_config.effort` | Can invalidate the messages cache, and on some models the tool and system caches too (see [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching)); sending the default explicitly equals omitting it |
+| Changing thinking parameters | Messages cache always; tool and system caches too on models that render the thinking configuration ahead of them (see [Thinking context and caching](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#prompt-caching)) |
+| Changing `output_config.effort` | Can invalidate the messages cache, and on some models the tool and system caches too (see [Thinking context and caching](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#prompt-caching)); sending the default explicitly equals omitting it |
 
 <Note>
   If you need to vary `tool_choice` mid-conversation, consider placing cache breakpoints before the variation point.

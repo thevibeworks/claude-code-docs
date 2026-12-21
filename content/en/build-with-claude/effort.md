@@ -43,7 +43,7 @@ featureMetadata:
 The effort parameter lets you control how many tokens Claude spends when responding to requests. You can trade off between response thoroughness and token efficiency with a single model.
 
 <Tip>
-  To learn how effort interacts with thinking and which control to reach for, see [Thinking and effort](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-effort). Where adaptive thinking is available, effort is the recommended way to control thinking depth.
+  To learn how effort interacts with thinking and which control to reach for, see [Thinking and effort](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-and-effort). Where adaptive thinking is available, effort is the recommended way to control thinking depth.
 </Tip>
 
 ## Set the effort level
@@ -359,7 +359,7 @@ See also: [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build
 
 **[Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview) & [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview)**
 
-Effort is the primary control for trading off intelligence, latency, and cost on Claude Fable 5. **Start with `high`, the default, for most tasks**, use `xhigh` for the most capability-sensitive workloads, and step down to `medium` or `low` for routine work. Lower effort settings on Claude Fable 5 still perform well and often exceed `xhigh` performance on prior models. At `high` and `xhigh`, set a large `max_tokens`. It’s a hard limit on total output (thinking plus response text). See [Cost control](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#cost-control).
+Effort is the primary control for trading off intelligence, latency, and cost on Claude Fable 5. **Start with `high`, the default, for most tasks**, use `xhigh` for the most capability-sensitive workloads, and step down to `medium` or `low` for routine work. Lower effort settings on Claude Fable 5 still perform well and often exceed `xhigh` performance on prior models. At `high` and `xhigh`, set a large `max_tokens`. It’s a hard limit on total output (thinking plus response text). See [Controlling spend](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing#controlling-spend).
 
 Reduce effort if a task completes but takes longer than necessary, or if you want a faster, more interactive working style.
 
@@ -450,13 +450,13 @@ Higher effort levels might:
 
 The `thinking` parameter controls whether Claude thinks in [thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking) before answering; the `effort` parameter controls how much work Claude puts into the whole response, which in adaptive mode includes how often and how deeply it thinks. Don’t pass `adaptive` as an `effort` value: `adaptive` is a thinking mode, not an effort level.
 
-At higher effort levels, Claude thinks more readily and at greater length. In a tool-use loop, follow-up requests that only process tool results can still skip thinking at any level. At lower levels, Claude can skip thinking entirely for simpler problems. See [Thinking and effort](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-effort) for full guidance on how the two controls work together.
+At higher effort levels, Claude thinks more readily and at greater length. In a tool-use loop, follow-up requests that only process tool results can still skip thinking at any level. At lower levels, Claude can skip thinking entirely for simpler problems. See [Thinking and effort](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-and-effort) for full guidance on how the two controls work together.
 
 On Claude Opus 4.5, the only extended-thinking-only model that supports effort, it works alongside [`budget_tokens`](https://platform.claude.com/docs/en/build-with-claude/extended-thinking): set the effort level for your task, then set the thinking token budget based on how much reasoning depth the task needs.
 
 Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). For the retirement date and the recommended replacement, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-11-23-claude-opus-4-5-model). [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
 
-For per-model thinking availability, see the [per-model configuration table](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#supported-models). Effort works with or without thinking. See [How effort works](https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works).
+For per-model thinking availability, see the [per-model configuration table](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model). Effort works with or without thinking. See [How effort works](https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works).
 
 ## Change effort mid-conversation
 
@@ -475,7 +475,7 @@ The top-level `output_config.effort` applies to the whole request. To run a late
 1. **Set effort explicitly:** The [default differs by model](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-default-to-medium), and the [right starting point](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels) depends on your model and workload.
 2. **Match the level to the task:** Use `low` for simple or speed-sensitive tasks, where it can significantly reduce response times and costs. Agentic coding and complex reasoning benefit from higher levels.
 3. **Test your use case:** The impact of effort levels varies by task type. Evaluate performance on your specific use cases before deploying.
-4. **Hold top-level effort constant within cached conversations:** Changing it between requests can [invalidate all or part of the prompt cache](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching). To vary the level and keep the cache, use [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) on a [model that supports it](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability).
+4. **Hold top-level effort constant within cached conversations:** Changing it between requests can [invalidate all or part of the prompt cache](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#prompt-caching). To vary the level and keep the cache, use [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) on a [model that supports it](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability).
 
 ## Next steps
 
@@ -484,7 +484,7 @@ The top-level `output_config.effort` applies to the whole request. To run a late
     Give Claude an advisory token budget for the full agentic loop to help the model self-regulate on long agentic tasks.
   </Card>
 
-  <Card title="Steering thinking" icon="compass" href="https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost">
+  <Card title="Adaptive thinking" icon="compass" href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">
     Understand adaptive thinking, where Claude determines when and how much to think, and steer it with effort and prompting.
   </Card>
 

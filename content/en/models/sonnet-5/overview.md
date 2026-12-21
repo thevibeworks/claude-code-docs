@@ -101,7 +101,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
     Behavioral differences and prompting patterns specific to Claude Sonnet 5.
   </Card>
 
-  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
+  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">
     On by default on Claude Sonnet 5. Steer depth with `effort`.
   </Card>
 

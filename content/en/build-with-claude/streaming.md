@@ -350,8 +350,8 @@ Each server-sent event includes a named event type and associated JSON data. Eac
 
 Each stream uses the following event flow:
 
-1. `message_start`: contains a `Message` object with empty `content`. Under the [`thinking-binding-controls-2026-08-01`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) beta header, this `Message` object also carries the `input_transformations` array. After a mid-stream [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback), the final `message_delta` event carries the array again with the serving model’s entries.
-2. A series of content blocks, each of which has a `content_block_start`, any number of `content_block_delta` events, and a `content_block_stop` event. Each content block has an `index` that corresponds to its index in the final Message `content` array. Some blocks arrive whole, with no deltas: `redacted_thinking` blocks, server tool results such as `web_search_tool_result`, and the `fallback` block at each model boundary of a [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback).
+1. `message_start`: contains a `Message` object with empty `content`. Under the [`thinking-binding-controls-2026-08-01`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) beta header, this `Message` object also carries the `input_transformations` array. After a mid-stream [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback), the final `message_delta` event carries the array again with the serving model’s entries.
+2. A series of content blocks, each of which has a `content_block_start`, any number of `content_block_delta` events, and a `content_block_stop` event. Each content block has an `index` that corresponds to its index in the final Message `content` array. Some blocks arrive whole, with no deltas: `redacted_thinking` blocks, server tool results such as `web_search_tool_result`, and the `fallback` block at each model boundary of a [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback).
 3. One or more `message_delta` events, indicating top-level changes to the final `Message` object.
 4. A final `message_stop` event.
 
@@ -408,7 +408,7 @@ By default, the API buffers each key and value in `input` until it is complete. 
 
 ### Thinking delta
 
-When you [stream a response with thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking), `thinking_delta` events carry the text of each thinking block’s `thinking` field:
+When you [stream a response with thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#streaming), `thinking_delta` events carry the text of each thinking block’s `thinking` field:
 
 ```sse Thinking delta
 event: content_block_delta
@@ -422,11 +422,11 @@ event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
 ```
 
-The [thinking display setting](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display) determines what text the thinking deltas carry:
+The [thinking display setting](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-values) determines what text the thinking deltas carry:
 
 * `"omitted"`: No text. This is the default on Claude 4.7 and later models and Claude Mythos Preview.
 * `"summarized"`: A summary of Claude’s reasoning.
-* `"updates"` (beta): Only the [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) that some models write between tool calls.
+* `"updates"` (beta): Only the [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates) that some models write between tool calls.
 
 With `"omitted"` or `"updates"`, a thinking block that holds reasoning still streams at least one `thinking_delta` with an empty `thinking` string, then its signature.
 
@@ -1061,7 +1061,7 @@ data: {"type":"message_stop"}
 
 ### Streaming request with thinking
 
-This request streams a response with [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking). It sets `display: "summarized"` to get a summary of Claude’s reasoning, which [many models omit by default](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display).
+This request streams a response with [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive). It sets `display: "summarized"` to get a summary of Claude’s reasoning, which [many models omit by default](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-defaults-by-model).
 
 <CodeGroup>
   ```bash cURL

@@ -139,11 +139,27 @@ Claude's request got HTTP 403 with the reason "request blocked: this credential 
 
 **What it means**
 
-The Google Cloud identity was connected with **Block requests that mint new credentials** selected, and Claude tried to call a Google endpoint that creates keys, tokens, or other credentials. The block worked as intended.
+The Google Cloud identity was connected with **Block requests that mint new credentials** selected, and Claude sent a request that [the block refuses](https://claude.com/docs/claude-tag/admins/federated-access/limits.md#what-the-credential-minting-block-refuses), such as one that creates keys, tokens, or other credentials.
 
 **How to resolve**
 
-Usually nothing: the block worked. If Claude needs that call, review the identity's IAM permissions first, because the block is a safeguard on top of IAM and not a replacement for it. The setting is chosen when the identity is connected, so in the **Cloud roles** table, click **Remove** in the identity's row, and connect the identity again with the **Block requests that mint new credentials** checkbox cleared.
+If Claude doesn't need the request, you don't have to change anything. If Claude needs it, and it doesn't create or read credentials or change who has access, ask Claude to send it [in a form that the block allows](https://claude.com/docs/claude-tag/admins/federated-access/limits.md#what-the-credential-minting-block-refuses), such as separate calls instead of a batch, or REST instead of gRPC.
+
+If Claude needs any other call that the block refuses, review the identity's IAM permissions first, because the block is a safeguard on top of IAM and not a replacement for it. The setting is chosen when the identity is connected, so in the **Cloud roles** table, click **Remove** in the identity's row, and connect the identity again with the **Block requests that mint new credentials** checkbox cleared.
+
+### Claude says a POST with a form body was refused
+
+**What you see**
+
+Claude's request got HTTP 403 with a reason that begins "request blocked: this credential has restrict\_credential\_minting set, so a POST with a form body is refused".
+
+**What it means**
+
+The Google Cloud identity was connected with **Block requests that mint new credentials** selected, and Claude sent a `POST` labeled as a form. `curl -d` does that unless the command sets another `Content-Type`.
+
+**How to resolve**
+
+Ask Claude to send the body as JSON with the header `Content-Type: application/json`, or with the body's real content type.
 
 ### request blocked: this Google credential only works for requests to Google API hosts
 
@@ -199,11 +215,11 @@ Claude's request got HTTP 503 with this reason, or with "injection capacity exce
 
 **What it means**
 
-Something was briefly unavailable. Anthropic's identity service, your cloud provider's token exchange, or your authorization server answered with a server error (5xx) or 429, or timed out, or a failure moments earlier is still being backed off.
+Something was briefly unavailable. Anthropic's identity service, your cloud provider's token exchange, or your authorization server answered with a server error (5xx) or 429, or timed out, or a failure moments earlier is still being backed off. Your organization can also have reached its [limit on new identity tokens](https://claude.com/docs/claude-tag/admins/federated-access/limits.md#identity-token).
 
 **How to resolve**
 
-Ask Claude to retry. If one connection keeps failing this way, check that your authorization server or cloud provider is reachable and healthy, then contact your Anthropic account team with the details under [Contact Anthropic](#contact-anthropic).
+Ask Claude to retry after a minute. If one connection keeps failing this way, check that your authorization server or cloud provider is reachable and healthy, then contact your Anthropic account team with the details under [Contact Anthropic](#contact-anthropic).
 
 ### injection failed
 
@@ -269,7 +285,32 @@ If the 403 comes from a Google Cloud API, such as Cloud Storage, the OAuth scope
 * **A missing permission.** Grant the IAM permission to the AWS role, the Google Cloud service account, or the federated identity when no service account is named. For AWS, a 403 also makes Claude assume the role again on the next request, so a fix takes effect on the next try.
 * **A Google API that needs an OAuth scope of its own.** A federated connection can't reach that API. To connect Google Drive, Calendar, or Gmail another way, see [Choose OAuth or a service account](https://claude.com/docs/claude-tag/admins/connections/google.md#choose-oauth-or-a-service-account). If a channel gets both that connection and the federated connection, keep the two from covering the same host; see [Which credential wins](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#which-credential-wins).
 
+If the role or identity already has the permission, check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
+
 ## Rejections in your own logs
+
+### Requests from Claude arrive with no token
+
+**What you see**
+
+Your gateway or API gets requests from Claude with no token, or AWS or Google Cloud refuses them because they carry no valid credentials. Other kinds of request to the same host can still work, for example `POST` when `GET` fails.
+
+**What it means**
+
+An [allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain) also covers the host, including through a wildcard or a `*` entry. A domain entry attaches no credential, and Agent Proxy uses it instead of the federated connection for the requests it allows when either of these is true:
+
+* **Narrower scope**: the domain entry applies at a narrower [scope](https://claude.com/docs/claude-tag/concepts/glossary.md#scope) than the connection, such as the channel when the connection applies to the workspace
+* **Same scope, added first**: both apply at the same scope, and the domain entry was added before the connection
+
+A bundle that reaches the channel through a [channel rule](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#attach-a-bundle-to-channels-by-name) counts as applied at the channel.
+
+A request also goes out with no token when the connection doesn't cover it and the channel's [environment](https://claude.com/docs/claude-tag/concepts/glossary.md#environment) allows the host.
+
+**How to resolve**
+
+Remove the domain entry, or change it so that it no longer covers the connection's hosts. The connection allows the requests it covers without a domain entry. If no domain entry covers the host, check the connection's **Allowed hosts**, **Methods**, and **Path prefixes**.
+
+To keep an entry that covers other hosts too, such as `*`, apply the connection's bundle at the entry's scope or a narrower one. Then remove the entry and add it again with the same settings, so that the connection is the older of the two.
 
 ### Your gateway rejects every token
 
@@ -299,7 +340,7 @@ Requests within a few minutes of each other carry a token with the same `jti`. A
 
 **What it means**
 
-This is normal. Claude reuses one token for a session's requests to the same gateway for about five minutes, or until your gateway answers 401, and then requests a new one. A plain 403 from your gateway doesn't refresh the token. Exchanges are different: Google Cloud and an authorization server each see a token once per exchange.
+This is normal. Claude reuses a token for a session's requests to the same gateway for about five minutes, or until your gateway answers 401 to it. A plain 403 from your gateway doesn't refresh the token. A busy session can use many tokens at the same time, so you also see new token IDs within those minutes. Exchanges are different: Google Cloud and an authorization server each see a token once per exchange.
 
 **How to resolve**
 

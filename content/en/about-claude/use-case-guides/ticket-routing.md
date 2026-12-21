@@ -742,7 +742,7 @@ Here are the key components of this prompt:
 
 Because each part of the response sits in its own XML tags, you can use regular expressions to extract the summary and the intent separately. Then, you can act on each part on its own, such as using only the intent to decide who gets the ticket.
 
-The prompt asks for a summary of the request rather than Claude’s reasoning. [Some Claude models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) might decline a prompt that asks them to write their reasoning. You can still ask for a short explanation of a classification. To see a summary of how Claude reached it, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the response’s [`thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking). Claude can skip thinking on a simple ticket, so some responses have no `thinking` block.
+The prompt asks for a summary of the request rather than Claude’s reasoning. [Some Claude models](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) might decline a prompt that asks them to write their reasoning. You can still ask for a short explanation of a classification. To see a summary of how Claude reached it, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the response’s [`thinking` blocks](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries). Claude can skip thinking on a simple ticket, so some responses have no `thinking` block.
 
 ### Deploy your prompt
 
@@ -1635,7 +1635,7 @@ Here is a breakdown of the edits:
 
 * The `classify_support_request()` (typescript, go, java, php: `classifySupportRequest()`; csharp: `ClassifySupportRequest()`) function now takes the `actual_intent` (typescript, csharp, go, java: `actualIntent`; php: `$actualIntent`) from the test cases and compares it against Claude’s intent classification to assess whether they match.
 * The function extracts usage statistics for the API call to calculate cost based on input and output tokens used.
-* A declined request counts as a wrong classification, so one refusal doesn’t stop the evaluation. The function still returns its usage, because [some refusals are billed](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
+* A declined request counts as a wrong classification, so one refusal doesn’t stop the evaluation. The function still returns its usage, because [some refusals are billed](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing).
 
 ### Run your evaluation
 
