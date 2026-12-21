@@ -12,8 +12,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -44,7 +46,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
 <CodeGroup exclude="shell:cURL">
   ```bash CLI
   ant messages create --stream \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello"}'
   ```
@@ -55,7 +57,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
   with client.messages.stream(
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello"}],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
   ) as stream:
       for text in stream.text_stream:
           print(text, end="", flush=True)
@@ -67,7 +69,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
   await client.messages
     .stream({
       messages: [{ role: "user", content: "Hello" }],
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024
     })
     .on("text", (text) => {
@@ -80,7 +82,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello" }]
   };
@@ -95,7 +97,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello")),
@@ -121,7 +123,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage("Hello")
       .build();
@@ -145,7 +147,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($stream as $message) {
@@ -157,7 +159,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello" }]
   )
@@ -169,7 +171,7 @@ The [Python SDK](https://github.com/anthropics/anthropic-sdk-python) and [TypeSc
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Hello");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
 
   let mut stream = client.messages().create_stream(params).await?;
   while let Some(event) = stream.try_next().await? {
@@ -191,7 +193,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   # accumulate into a final Message. For long generations, stream the
   # raw events:
   ant messages create --stream --format jsonl <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 128000
   messages:
     - role: user
@@ -205,7 +207,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   with client.messages.stream(
       max_tokens=128000,
       messages=[{"role": "user", "content": "Write a detailed analysis..."}],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
   ) as stream:
       message = stream.get_final_message()
 
@@ -220,7 +222,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   const stream = client.messages.stream({
     max_tokens: 128000,
     messages: [{ role: "user", content: "Write a detailed analysis..." }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   });
 
   const message = await stream.finalMessage();
@@ -235,7 +237,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 128000,
       Messages = [new UserMessageParam { Content = "Write a detailed analysis..." }]
   };
@@ -249,7 +251,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 128000,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Write a detailed analysis...")),
@@ -278,7 +280,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(128000L)
       .addUserMessage("Write a detailed analysis...")
       .build();
@@ -304,7 +306,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
       messages: [
           ['role' => 'user', 'content' => 'Write a detailed analysis...']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
 
   $accumulator = MessageAccumulator::forMessages();
@@ -320,7 +322,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   client = Anthropic::Client.new
 
   message = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 128000,
     messages: [{ role: "user", content: "Write a detailed analysis..." }]
   ).accumulated_message
@@ -334,7 +336,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Write a detailed analysis...");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 128_000);
 
   let stream = client.messages().create_stream(params).accumulate().await?;
   let message = stream.final_message().await?;
@@ -351,7 +353,7 @@ Each server-sent event includes a named event type and associated JSON data. Eac
 Each stream uses the following event flow:
 
 1. `message_start`: contains a `Message` object with empty `content`. Under the [`thinking-binding-controls-2026-08-01`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) beta header, this `Message` object also carries the `input_transformations` array. After a mid-stream [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback), the final `message_delta` event carries the array again with the serving model’s entries.
-2. A series of content blocks, each of which has a `content_block_start`, any number of `content_block_delta` events, and a `content_block_stop` event. Each content block has an `index` that corresponds to its index in the final Message `content` array. Some blocks arrive whole, with no deltas: `redacted_thinking` blocks, server tool results such as `web_search_tool_result`, and the `fallback` block at each model boundary of a [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback).
+2. A series of content blocks, each of which has a `content_block_start`, any number of `content_block_delta` events, and a `content_block_stop` event. Each content block has an `index` that corresponds to its index in the final Message `content` array. Some blocks arrive whole, with no deltas: `redacted_thinking` blocks (unless you [ask for token estimates](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#showing-progress)), server tool results such as `web_search_tool_result`, and the `fallback` block at each model boundary of a [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback).
 3. One or more `message_delta` events, indicating top-level changes to the final `Message` object.
 4. A final `message_stop` event.
 
@@ -406,6 +408,8 @@ data: {"type": "content_block_delta","index": 1,"delta": {"type": "input_json_de
 
 By default, the API buffers each key and value in `input` until it is complete. With tools, there might be delays between streaming events while the model generates a value. Once the API has a complete `input` key and value, it emits them as multiple `content_block_delta` events with chunked partial JSON.
 
+On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the input of a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls) might arrive all at once at the end of the call. The `tool_use` block can also stay open, with no `content_block_stop` event. No block follows an open block. Run tool calls only when the stop reason is `tool_use`.
+
 ### Thinking delta
 
 When you [stream a response with thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#streaming), `thinking_delta` events carry the text of each thinking block’s `thinking` field:
@@ -425,10 +429,11 @@ data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_d
 The [thinking display setting](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-values) determines what text the thinking deltas carry:
 
 * `"omitted"`: No text. This is the default on Claude 4.7 and later models and Claude Mythos Preview.
-* `"summarized"`: A summary of Claude’s reasoning.
+* `"summarized"`: A summary of Claude’s reasoning. Depending on the model, it streams while Claude thinks or [arrives after the reasoning ends](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream).
 * `"updates"` (beta): Only the [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates) that some models write between tool calls.
+* `"titles"` (beta): Short [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles) that say what Claude is working on, at most one in each delta.
 
-With `"omitted"` or `"updates"`, a thinking block that holds reasoning still streams at least one `thinking_delta` with an empty `thinking` string, then its signature.
+With `"omitted"` or `"updates"`, a thinking block that holds reasoning still streams at least one `thinking_delta` with an empty `thinking` string, then its signature. A block that has text can also start with empty deltas.
 
 ## Full HTTP stream response
 
@@ -459,7 +464,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "messages": [{"role": "user", "content": "Hello"}],
       "max_tokens": 256,
       "stream": true
@@ -468,7 +473,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
 
   ```bash CLI
   ant messages create --stream --format jsonl \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 256 \
     --message '{role: user, content: Hello}'
   ```
@@ -477,7 +482,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       messages=[{"role": "user", "content": "Hello"}],
       max_tokens=256,
   ) as stream:
@@ -489,7 +494,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     messages: [{ role: "user", content: "Hello" }],
     max_tokens: 256
   });
@@ -506,7 +511,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 256,
       Messages = [new UserMessageParam { Content = "Hello" }]
   };
@@ -521,7 +526,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 256,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello")),
@@ -547,7 +552,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(256L)
       .addUserMessage("Hello")
       .build();
@@ -571,7 +576,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($stream as $message) {
@@ -583,7 +588,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     messages: [{ role: "user", content: "Hello" }],
     max_tokens: 256
   )
@@ -595,7 +600,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Hello");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 256);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 256);
 
   let mut stream = client.messages().create_stream(params).await?;
   while let Some(event) = stream.try_next().await? {
@@ -609,7 +614,7 @@ There might be `ping` events dispersed throughout the response as well. See [Eve
 
 ```sse Response
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
+data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
@@ -1070,7 +1075,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 20000,
       "stream": true,
       "thinking": {
@@ -1088,7 +1093,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
 
   ```bash CLI
   ant messages create --stream --format jsonl \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 20000 \
     --thinking '{type: adaptive, display: summarized}' \
     --message '{role: user, content: Plan a no-downtime move of a 2 TB orders table.}'
@@ -1098,7 +1103,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=20000,
       thinking={"type": "adaptive", "display": "summarized"},
       messages=[
@@ -1122,7 +1127,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 20000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
@@ -1155,7 +1160,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 20000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
       Messages = [new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }]
@@ -1171,7 +1176,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 20000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{
@@ -1204,7 +1209,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(20000L)
       .thinking(ThinkingConfigAdaptive.builder()
           .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
@@ -1234,7 +1239,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
       messages: [
           ['role' => 'user', 'content' => 'Plan a no-downtime move of a 2 TB orders table.']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
   );
 
@@ -1247,7 +1252,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 20000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
@@ -1279,7 +1284,7 @@ This request streams a response with [adaptive thinking](https://platform.claude
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 20_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
 
   let mut stream = client.messages().create_stream(params).await?;
@@ -1300,7 +1305,7 @@ Claude determines whether to think. When it thinks, the thinking block streams b
 
 ```sse Response
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null}}
+data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
@@ -1330,6 +1335,8 @@ event: message_stop
 data: {"type": "message_stop"}
 ```
 
+On Claude Opus 5.6 and Claude Sonnet 5.6, the summary [arrives after the reasoning ends](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream), so expect a pause before it. Any `thinking_delta` events during the pause are empty.
+
 ### Streaming request with web search tool use
 
 This request asks Claude to search the web for current weather information.
@@ -1341,7 +1348,7 @@ This request asks Claude to search the web for current weather information.
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "stream": true,
       "tools": [
@@ -1362,7 +1369,7 @@ This request asks Claude to search the web for current weather information.
 
   ```bash CLI
   ant messages create --stream --format jsonl \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --tool '{type: web_search_20250305, name: web_search, max_uses: 5}' \
     --message '{role: user, content: What is the weather like in New York City today?}'
@@ -1372,7 +1379,7 @@ This request asks Claude to search the web for current weather information.
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}],
       messages=[
@@ -1387,7 +1394,7 @@ This request asks Claude to search the web for current weather information.
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }],
     messages: [{ role: "user", content: "What is the weather like in New York City today?" }]
@@ -1408,7 +1415,7 @@ This request asks Claude to search the web for current weather information.
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = [new ToolUnion(new WebSearchTool20250305() { MaxUses = 5 })],
       Messages = [new UserMessageParam { Content = "What is the weather like in New York City today?" }]
@@ -1424,7 +1431,7 @@ This request asks Claude to search the web for current weather information.
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools: []anthropic.ToolUnionParam{
   		{
@@ -1457,7 +1464,7 @@ This request asks Claude to search the web for current weather information.
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addTool(WebSearchTool20250305.builder()
           .maxUses(5L)
@@ -1484,7 +1491,7 @@ This request asks Claude to search the web for current weather information.
       messages: [
           ['role' => 'user', 'content' => 'What is the weather like in New York City today?']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           ['type' => 'web_search_20250305', 'name' => 'web_search', 'max_uses' => 5]
       ],
@@ -1499,7 +1506,7 @@ This request asks Claude to search the web for current weather information.
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [
       {
@@ -1529,7 +1536,7 @@ This request asks Claude to search the web for current weather information.
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("What is the weather like in New York City today?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024)
       .add_tool(WebSearchTool20250305::new().max_uses(5));
 
   let mut stream = client.messages().create_stream(params).await?;
@@ -1544,7 +1551,7 @@ This request asks Claude to search the web for current weather information.
 
 ```sse Response
 event: message_start
-data: {"type":"message_start","message":{"id":"msg_01G...","type":"message","role":"assistant","model":"claude-opus-5-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":2679,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":3}}}
+data: {"type":"message_start","message":{"id":"msg_01G...","type":"message","role":"assistant","model":"claude-opus-5-6","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":2679,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":3}}}
 
 event: content_block_start
 data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
@@ -1651,6 +1658,8 @@ For Claude 4.6 and later models, the same capture-and-resume strategy applies, b
 
 1. **Use SDK features:** Rely on the SDK’s built-in message accumulation and error handling capabilities.
 2. **Handle content types:** Be aware that messages can contain multiple content blocks (`text`, `tool_use`, `thinking`). Tool use and thinking blocks cannot be partially recovered. You can resume streaming from the most recent text block.
+
+If a stream with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) or strict tools is interrupted on a model later than Claude 5.5, don’t continue from the partial output. Discard it and send the request again.
 
 ## Next steps
 

@@ -11,8 +11,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -26,6 +28,9 @@ Read `stop_details` and `usage.iterations` to find the cause, most likely first:
 * **A `fallback_message` entry is present:** A fallback model ran and declined too. Rephrase the request.
 * **`recommended_model` names a model:** That model was rate limited or overloaded. Send the request to it directly or raise its [rate limits](https://platform.claude.com/docs/en/api/rate-limits).
 * **The request set `"default"`:** The category has no recommended model that you can access. For `reasoning_extraction`, change the prompt.
+* **The category isn’t retried:** On Claude Opus 5.6 and Claude Sonnet 5.6, server-side fallback never retries a `general_harms` or `reasoning_extraction` refusal, even when you name fallback models. For `reasoning_extraction`, [change the prompt](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) instead.
+* **The request is on a message thread:** The API [might skip a fallback model](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks). To fall back to a skipped model, send the full conversation without a thread.
+* **The request has a schema:** [Structured outputs and strict tool use](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#structured-outputs-and-strict-tool-use) in Server-side fallback responses lists the cases that get no fallback.
 * **A tool call was streaming:** A refusal while a tool-use block is open in a stream isn’t retried. Retry it yourself and redeem the [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit).
 
 ## The fallback model answers, and there’s no `fallback` block

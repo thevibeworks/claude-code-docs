@@ -193,7 +193,7 @@ You can use the router in place of other model controls, such as defaulting ever
 
 - **Availability:** The router works only in the unified Claude experience. It isn't available to members on Efficient mode or to some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
 
-**How to configure:** The router is off by default. Go to Organization settings → Models → Auto model for unified Chat and Cowork, then turn it on for the whole organization or for specific roles. To see the effect on spend, check the Auto model page in Analytics, which compares model mix with the 30 days before the router was turned on. Data can take a couple of days to appear. For setup steps, eligibility, and data handling, see **[Model router in unified Claude (beta)](https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta)**.
+**How to configure:** The router is off by default. Go to Organization settings → Models → Model router for unified Chat and Cowork, then turn it on for the whole organization or for specific roles. To see the effect on spend, check the Model router page in Analytics, which compares model mix with the 30 days before the router was turned on. Data can take a couple of days to appear. For setup steps, eligibility, and data handling, see **[Model router in unified Claude (beta)](https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta)**.
 
 ### Admin configuration recommendations
 
@@ -231,7 +231,7 @@ A few ways you can use organization instructions to manage consumption and usage
 
 ### Analytics page
 
-The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. If you've turned on the model router (beta), the Auto model page shows adoption, which models handle those chats, and usage and spend per member. **[Learn more](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
+The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. If you've turned on the model router (beta), the Model router page shows adoption, which models handle those chats, and usage and spend per member. **[Learn more](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
 
 ### Skills analytics and per-skill ROI
 

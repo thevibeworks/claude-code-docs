@@ -190,7 +190,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello from Azure"}]
     }'
@@ -213,7 +213,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
   # For a rule enabled for all workspaces or more than one, set ANTHROPIC_PROFILE
   # to a federation profile that sets workspace_id.
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello from Azure"}'
   ```
@@ -264,7 +264,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
   )
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello from Azure"}],
   )
@@ -307,7 +307,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
   });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello from Azure" }]
   });
@@ -334,7 +334,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello from Azure" }],
   });
@@ -438,7 +438,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
   	)
 
   	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello from Azure")),
@@ -511,7 +511,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
           .build();
 
       var message = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello from Azure")
           .build());
@@ -565,7 +565,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
   $client = new Client(credentials: $credentials);
 
   $message = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello from Azure']],
   );
@@ -606,7 +606,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
   client = Anthropic::Client.new(credentials: credentials)
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello from Azure"}]
   )
@@ -665,7 +665,7 @@ The samples fetch the managed identity token from the platform’s token endpoin
 
       let question = MessageParam::user("Hello from Azure");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();
@@ -894,7 +894,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello from Azure"}]
     }'
@@ -919,7 +919,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
   # For a rule enabled for all workspaces or more than one, set ANTHROPIC_PROFILE
   # to a federation profile that sets workspace_id.
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello from Azure"}'
   ```
@@ -961,7 +961,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
   )
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello from Azure"}],
   )
@@ -1006,7 +1006,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
   });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello from Azure" }]
   });
@@ -1033,7 +1033,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello from Azure" }],
   });
@@ -1130,7 +1130,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
   		}),
   	)
   	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello from Azure")),
@@ -1209,7 +1209,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
           .build();
 
       var message = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello from Azure")
           .build());
@@ -1259,7 +1259,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
   );
 
   $message = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello from Azure']],
   );
@@ -1297,7 +1297,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
   )
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello from Azure"}]
   )
@@ -1355,7 +1355,7 @@ Two different client IDs appear in the samples. `<APP_ID>` is the audience app r
 
       let question = MessageParam::user("Hello from Azure");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

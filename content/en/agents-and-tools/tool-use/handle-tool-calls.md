@@ -22,7 +22,7 @@ A `tool_use` block for a member of the [computer use](https://platform.claude.co
   ```json JSON
   {
     "id": "msg_01Aq9w938a90dw8q",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "stop_reason": "tool_use",
     "role": "assistant",
     "content": [
@@ -41,7 +41,7 @@ A `tool_use` block for a member of the [computer use](https://platform.claude.co
   ```
 </Accordion>
 
-When you receive a tool use response for a client tool, follow these steps:
+When you receive a tool use response for a client tool and its stop reason is `tool_use`, follow these steps:
 
 1. For each `tool_use` block, run the tool that the block names, passing in its `input`.
 2. In a new request, keep the earlier messages and add the response’s `content` unchanged as an `assistant` message.
@@ -249,7 +249,7 @@ When a client tool fails or a call is invalid, send a `tool_result` block with `
     Claude can then call the tool again with the missing information filled in.
 
     <Tip>
-      To eliminate invalid tool calls entirely, use [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) with `strict: true` on your tool definitions. This guarantees that tool inputs always match your schema exactly, preventing missing parameters and type mismatches.
+      To have tool inputs follow your schema, use [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) with `strict: true` on your tool definitions.
     </Tip>
   </Accordion>
 

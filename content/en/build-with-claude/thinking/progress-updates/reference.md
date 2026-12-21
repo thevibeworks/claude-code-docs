@@ -14,7 +14,9 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -30,9 +32,9 @@ featureMetadata:
 
 ## Models
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, and Claude Fable 5 write progress updates as `thinking` blocks. Other models write such notes as `text` blocks.
+Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, and Claude Fable 5 write progress updates as `thinking` blocks. Other models write such notes as `text` blocks.
 
-On Claude Sonnet 5.5, notes longer than a sentence or two are progress updates, and shorter remarks stay `text`.
+On Claude Opus 5.6, Claude Sonnet 5.6, and Claude Sonnet 5.5, notes longer than a sentence or two are progress updates, and shorter remarks stay `text`.
 
 ## Settings that return the text
 
@@ -41,6 +43,7 @@ The default `display` value on these models is `"omitted"`, which leaves progres
 * With `display: "updates"` and the `thinking-display-updates-2026-08-18` beta, every `thinking` block that has text is a progress update.
 * With `type: "between_tools"` on Claude Sonnet 5.5, the same holds with no beta, and there are no reasoning blocks.
 * With `display: "summarized"`, updates have text, and nothing tells them from reasoning.
+* With `display: "titles"`, an update block has at most one [thinking title](https://platform.claude.com/docs/en/build-with-claude/thinking/titles).
 
 Without the beta, `"updates"` returns the same 400 `invalid_request_error` as an unknown value. To send the beta on a cloud platform, see [Beta headers](https://platform.claude.com/docs/en/api/beta-headers).
 
@@ -107,7 +110,7 @@ data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use"
 
 A response can stop on `max_tokens`, `model_context_window_exceeded`, or `stop_sequence` shortly after a tool call or result. Its last block can then be an update that stands in for the unfinished work.
 
-* With `"updates"` or `"summarized"`, its text is exactly `This part of the response was interrupted before it finished.` With `"omitted"`, it’s empty.
+* With `"updates"` or `"summarized"`, its text is exactly `This part of the response was interrupted before it finished.` With `"titles"`, it’s the same text followed by a newline. With `"omitted"`, it’s empty.
 * To continue, send the assistant message back unchanged, and add a `user` message with a `tool_result` for each `tool_use` block in it.
 
 ## How often Claude writes them

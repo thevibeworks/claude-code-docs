@@ -11,8 +11,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -52,7 +54,7 @@ Three participants side by side: your app, the requested model, and the fallback
 
 For about 1 hour, later requests in that conversation can go straight to the fallback model. This [sticky routing](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#sticky-routing) skips an attempt that’s likely to be declined.
 
-Available on models including Claude Opus 5.5 and Claude Fable 5.2. See [Availability](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback#feature-availability) for all supported models.
+Available on models including Claude Opus 5.6 and Claude Fable 5.2. See [Availability](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback#feature-availability) for all supported models.
 
 ## Basic usage
 
@@ -66,7 +68,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
     -H "anthropic-beta: server-side-fallback-2026-07-01" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "fallbacks": "default",
       "messages": [
@@ -78,7 +80,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
   ```bash CLI
   ant beta:messages create \
     --beta server-side-fallback-2026-07-01 \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --fallbacks default \
     --message '{role: user, content: "How do I prevent buffer overflows in C?"}'
@@ -88,7 +90,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       fallbacks="default",
       messages=[
@@ -106,7 +108,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     fallbacks: "default",
     messages: [{ role: "user", content: "How do I prevent buffer overflows in C?" }],
@@ -121,7 +123,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
   var response = await client.Beta.Messages.Create(
       new()
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Fallbacks = new Default(),
           Messages =
@@ -142,7 +144,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
   ctx := context.Background()
 
   params := anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Fallbacks: anthropic.BetaFallbacksParamOfDefault(),
   	Messages: []anthropic.BetaMessageParam{
@@ -168,7 +170,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
 
   BetaMessage response = client.beta().messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .fallbacksDefault()
           .addUserMessage("How do I prevent buffer overflows in C?")
@@ -181,7 +183,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
   $client = new Client();
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       fallbacks: 'default',
       messages: [
@@ -199,7 +201,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     fallbacks: :default,
     messages: [
@@ -215,7 +217,7 @@ Set `fallbacks` to `"default"` to retry on the model that Anthropic recommends f
 
   let question = BetaMessageParam::user("How do I prevent buffer overflows in C?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .fallbacks(BetaFallbacksParam::Default)
@@ -422,6 +424,8 @@ List up to three models, and the API runs them in order until one answers. Each 
   ```
 </CodeGroup>
 
+On Claude Opus 5.6 and Claude Sonnet 5.6, server-side fallback never retries a `general_harms` or `reasoning_extraction` refusal, even when you name fallback models. For `reasoning_extraction`, [change the prompt](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) instead.
+
 ## Check which model answered
 
 Look for a `fallback_message` entry in `usage.iterations`, which means that a fallback model ran. It answered when `stop_reason` isn’t `refusal`. A `fallback` block marks where one model handed over to the next. In this response, `FALLBACK_MODEL_ID` stands for that model’s ID.
@@ -482,6 +486,8 @@ Send the assistant turn back with its `fallback` block in place. Keep the beta a
 
 * **Cost:** Each attempt is billed at its own model’s prices. [Server-side fallback pricing](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing) shows how to read them.
 * **Rate limits:** Each attempt counts against its own model’s limits. If the fallback model has no room, you get the refusal, so size its limits for the refusals that you expect.
+* **Schemas:** With structured outputs or strict tool use, you can receive a refusal with no further fallback attempt. [Structured outputs and strict tool use](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#structured-outputs-and-strict-tool-use) in Server-side fallback responses has the cases.
+* **Message threads:** On a thread, the API [might skip a fallback model](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks). The SDK’s beta tool runner [uses a thread by default](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-handles).
 * **Latency:** After a refusal before any output, the time to first byte includes the declined attempt.
 * **Changed settings:** A fallback model that lacks your effort level, thinking type, or fast mode uses its own default, with no error.
 * **Conflicts:** A request can’t combine `fallbacks` with [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing), a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token, or the client-side fallback middleware.
@@ -538,7 +544,7 @@ Server-side fallback is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) |
 
 ### Required beta headers
 

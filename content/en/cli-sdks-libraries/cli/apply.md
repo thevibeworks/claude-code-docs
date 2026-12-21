@@ -22,7 +22,7 @@ Write the agent as a Markdown file under `agents/` and apply it:
       ```markdown
       ---
       name: Summarizer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       ---
 
       You are a helpful assistant that writes concise summaries.
@@ -114,7 +114,7 @@ Resources refer to each other by path. Wherever the API expects another resource
     ```markdown
     ---
     name: Code reviewer
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     tools:
       - type: agent_toolset_20260401
         configs:
@@ -134,7 +134,7 @@ Resources refer to each other by path. Wherever the API expects another resource
     ```markdown
     ---
     name: Engineering lead
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     multiagent:
       type: multiagent_20261001
       subagents:
@@ -218,7 +218,7 @@ A path can also be a glob. Under `skills`, a glob references every skill it matc
 ```markdown agents/reviewer.md
 ---
 name: Code reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:

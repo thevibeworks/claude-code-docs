@@ -164,8 +164,8 @@ A migration covers:
 * **Fallback setup**, adding code that retries refused requests with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) (typically `fallbacks: "default"`), the [SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback), or a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), for these target models:
 
   * Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
-  * Claude Opus 5.5 and Claude Opus 5
-  * Claude Sonnet 5.5
+  * Claude Opus 5.6, Claude Opus 5.5, and Claude Opus 5
+  * Claude Sonnet 5.6 and Claude Sonnet 5.5
 
 For the full list of changes that each of the latest models needs, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 

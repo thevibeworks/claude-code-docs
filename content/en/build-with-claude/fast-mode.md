@@ -10,6 +10,7 @@ featureMetadata:
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
   supportedPlatforms:
@@ -30,7 +31,7 @@ featureMetadata:
 
 Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in.
 
-Fast mode is available for Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. It’s in research preview for Claude Opus 5. [Availability](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model.
+Fast mode is available for Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. For Claude Opus 5.6, it’s available on Claude Models on Google Cloud (Google managed). It’s in research preview for Claude Opus 5. [Availability](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model.
 
 ## How fast mode works
 
@@ -233,6 +234,8 @@ A deployment returns an error for a `speed` value it does not support, even if t
 Fast mode has a dedicated rate limit that is separate from standard rate limits. When you exceed your fast mode rate limit, the API returns a `429` error with a `retry-after` header that says when capacity is available. On [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed#rate-limits), Google Cloud manages rate limits and quotas.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale [usage tiers](https://platform.claude.com/docs/en/api/rate-limits). You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
+
+Claude Opus 5.6 and Claude Opus 5.5 share one fast mode rate limit on [platforms where both have fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability).
 
 The response includes headers that indicate your fast mode rate limit status:
 
@@ -813,7 +816,7 @@ To access fast mode on Claude Opus 5, contact your account manager.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 

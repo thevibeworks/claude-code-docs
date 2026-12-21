@@ -11,8 +11,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -280,7 +282,7 @@ You can add middleware to one request without changing the client. In this examp
   # In the copy, the client's middleware comes first, and the added middleware comes last.
   # The copy shares the client's HTTP client, so don't close the copy.
   message = client.with_middleware(timing_middleware).messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -293,7 +295,7 @@ You can add middleware to one request without changing the client. In this examp
   // middleware list. The SDK doesn't replace the client's middleware.
   const message = await client.messages.create(
     {
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     },
@@ -313,7 +315,7 @@ You can add middleware to one request without changing the client. In this examp
         )
         .Messages.Create(new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new UserMessageParam { Content = "Hello, Claude" }],
         });
@@ -331,7 +333,7 @@ You can add middleware to one request without changing the client. In this examp
     // For this request, the SDK adds timingMiddleware to the end of the client's
     // middleware list. The SDK doesn't replace the client's middleware.
     message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
+    	Model:     anthropic.ModelClaudeOpus5_6,
     	MaxTokens: 1024,
     	Messages: []anthropic.MessageParam{
     		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -358,7 +360,7 @@ You can add middleware to one request without changing the client. In this examp
       .build();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .addUserMessage("Hello, Claude")
       .build();
@@ -380,7 +382,7 @@ You can add middleware to one request without changing the client. In this examp
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       requestOptions: ['middleware' => [$timingMiddleware]],
   );
   ```
@@ -391,7 +393,7 @@ You can add middleware to one request without changing the client. In this examp
   # For this request, the SDK adds timing_middleware to the end of the client's
   # middleware list. The SDK doesn't replace the client's middleware.
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     request_options: { middleware: [timing_middleware] }
@@ -403,7 +405,7 @@ You can add middleware to one request without changing the client. In this examp
 
   let question = MessageParam::user("Hello, Claude");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();

@@ -196,7 +196,7 @@ The API returns data in the following format:
       },
       "model_breakdown": [
         {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "tokens": {
             "input": 100000,
             "output": 35000,

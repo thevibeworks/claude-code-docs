@@ -11,8 +11,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -52,7 +54,7 @@ With a driver from a provider, such as one under [Partner integrations](https://
   client = Anthropic()
   with ExampleBrowser() as browser:
       runner = client.beta.messages.tool_runner(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           tools=[browser],
           messages=[
@@ -71,7 +73,7 @@ With a driver from a provider, such as one under [Partner integrations](https://
   const browser = new ExampleBrowser();
   try {
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [browser],
       messages: [{ role: "user", content: "Open example.com and tell me its heading." }]
@@ -270,7 +272,7 @@ This loop uses `MyBrowser` and the URL policy from the [advanced example](https:
       messages: list[BetaMessageParam] = [{"role": "user", "content": "Open example.com"}]
       for _ in range(MAX_TURNS):
           response = client.beta.messages.create(
-              model="claude-opus-5-5",
+              model="claude-opus-5-6",
               max_tokens=1024,
               tools=[browser],
               messages=messages,
@@ -315,7 +317,7 @@ This loop uses `MyBrowser` and the URL policy from the [advanced example](https:
     ];
     for (let turn = 0; turn < MAX_TURNS; turn++) {
       const response = await client.beta.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         tools: [browser.toJSON()],
         messages
@@ -460,7 +462,7 @@ This example puts the main parts of [Implement a driver](https://platform.claude
   client = Anthropic()
   with MyBrowser(backend, url_policy=url_policy) as browser:
       runner = client.beta.messages.tool_runner(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           tools=[browser],
           messages=[
@@ -573,7 +575,7 @@ This example puts the main parts of [Implement a driver](https://platform.claude
   const browser = new MyBrowser(backend, { urlPolicy });
   try {
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [browser],
       messages: [{ role: "user", content: "Open example.com and tell me the page heading." }],
@@ -1005,7 +1007,7 @@ This driver implements five of the 17 tools listed under [Available actions](htt
       confirm=lambda context: ask_user(f'Allow the "{context.member}" tool?'),
   ) as desktop:
       runner = client.beta.messages.tool_runner(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           tools=[desktop],
           messages=[
@@ -1094,7 +1096,7 @@ This driver implements five of the 17 tools listed under [Available actions](htt
   });
   try {
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [desktop],
       messages: [{ role: "user", content: "Open the calculator and compute 17 * 23." }]
@@ -1289,7 +1291,7 @@ Pass both instances in `tools`. Each call carries its `toolset_name`, `browser` 
       MyDesktop(display, confirm=confirm) as desktop,
   ):
       runner = client.beta.messages.tool_runner(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           tools=[browser, desktop],
           messages=[
@@ -1312,7 +1314,7 @@ Pass both instances in `tools`. Each call carries its `toolset_name`, `browser` 
   const desktop = new MyDesktop(display, { confirm });
   try {
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [browser, desktop],
       messages: [
@@ -1391,7 +1393,7 @@ Browser and computer use SDK toolsets are in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
 
@@ -1403,10 +1405,10 @@ Browser and computer use SDK toolsets are in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |

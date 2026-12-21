@@ -56,6 +56,14 @@ These other retry messages can appear in the same place:
 
 An "Agent Failed" box ends a reply when Claude Science hits an error it has no specific explanation for. The box shows the error's own text, and the line under it can show an HTTP status and a request ID. If the box's text is one of the messages on this page, such as "No credentials available for Anthropic API", follow that section instead. If the box says your version "is older than the minimum supported version", see [Update Claude Science](https://claude.com/docs/claude-science/update-claude-science.md). To get help, contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) and include the request ID.
 
+## Claude Science won't start: full disk or database error
+
+Don't delete, move, rename, or replace anything in your data folder, even if the error tells you to remove a file or restore a backup. You could lose your work. Your data folder is `.claude-science` in your home folder, unless you or your IT team moved it. If it was moved, leave `.claude-science` alone too.
+
+On a full disk or quota, the error can include `ENOSPC`, `EDQUOT`, or `disk I/O error`, or say the disk is full. Quit Claude Science the way [Environments failed](#environments-failed) describes, because closing its window or tab leaves it running. Free up a few GB on that disk or quota, but not in your data folder. Then start Claude Science again.
+
+Stop and ask for help if the error says `The file is corrupt` or `The file looks damaged`, if Claude Science still won't start, or if you've already removed, moved, renamed, or replaced a file in your data folder. Quit Claude Science right away if it's running, the way [Environments failed](#environments-failed) describes. Copy your whole data folder somewhere safe, such as another disk of your own, then contact [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support) with the exact words you see. Don't send them the folder, because it holds your conversations and can hold sign-in tokens.
+
 ## Python, R, and connectors
 
 Claude Science sets up Python and R environments on your computer so Claude can run code, and it starts the Featured connectors that run on your computer. The messages in this section appear when an environment can't be set up or one of those connectors can't start.
@@ -185,6 +193,14 @@ For a `github.com` repository that doesn't use Git LFS, follow these steps:
 Check GitHub for your commits, because git can print an error even when the push worked.
 
 These steps also apply to `could not read Username for 'https://github.com'`, and to the `/bin/false` error git printed before Claude Science 0.1.61.
+
+## A `.git/commondir` file appeared in a repository
+
+On Linux, Claude Science 0.1.72 can add a read-only `.git/commondir` file holding `./.` to a repository in a folder you've granted **Read & write**. Later versions leave that file in place, and you can leave it there.
+
+On Windows, Claude Science can add a file holding `./.` or `.`, mostly in versions before 0.1.73, and later versions leave it in place.
+
+If the file holds anything else, git there can run another folder's hooks and settings, so delete it without opening that repository in a terminal or editor.
 
 ## Dictation
 

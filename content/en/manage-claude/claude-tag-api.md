@@ -350,7 +350,7 @@ For example, an organization stores instructions on its Slack defaults, turns Cl
   "settings": {
     "enabled": false,
     "instructions": "Be brief.",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "environment_id": null,
     "guest_policy": { "type": "restrict" },
     "reply_mode": null

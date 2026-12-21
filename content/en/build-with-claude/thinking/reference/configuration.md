@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -57,6 +59,8 @@ featureMetadata:
 | ----- | ----- | ----- | ----- | ----- |
 | [Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) | Adaptive | Adaptive | 400 error | 400 error |
 | [Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview) | Adaptive | Adaptive | 400 error | 400 error |
+| [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) | Adaptive | Adaptive | 400 error | 400 error |
+| [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) | Adaptive | Adaptive | 400 error | 400 error |
 | [Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) | Adaptive | Adaptive | 400 error | 400 error |
 | [Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | Adaptive | Adaptive | 400 error | 400 error |
 | [Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | Adaptive | Adaptive | Off, at `high` or lower | 400 error |
@@ -89,6 +93,7 @@ To check a model in code, read [`capabilities.thinking.types`](https://platform.
 | `"summarized"` | Summary text | Summary text, with nothing that tells it from reasoning | None |
 | `"omitted"` | Empty | Empty | None |
 | `"updates"` | Empty | Summary text | `thinking-display-updates-2026-08-18` |
+| `"titles"` | Zero or more [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles), if you stream | At most one title | `thinking-display-titles-2026-12-01` |
 
 * With `"omitted"`, a stream sends no thinking text, so the answer starts sooner.
 * `display` with `"disabled"` or `"between_tools"` returns a 400 error.
@@ -99,7 +104,7 @@ To check a model in code, read [`capabilities.thinking.types`](https://platform.
 
 | Default | Models |
 | ----- | ----- |
-| `"omitted"` | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5, Claude Sonnet 5, Claude Opus 4.8, Claude Opus 4.7 |
+| `"omitted"` | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5, Claude Sonnet 5, Claude Opus 4.8, Claude Opus 4.7 |
 | `"summarized"` | Claude Opus 4.6, Claude Sonnet 4.6, Claude Opus 4.5, Claude Haiku 4.5 |
 
 ## Thinking and effort
@@ -127,12 +132,14 @@ To check a model in code, read [`capabilities.thinking.types`](https://platform.
 | Claude Fable 5 | 128K | — |
 | Claude Mythos 5 | 128K | — |
 | Claude Mythos Preview | 128K | Not available |
+| Claude Opus 5.6 | 128K | Not available |
 | Claude Opus 5.5 | 128K | 300K |
 | Claude Opus 5 | 128K | 300K |
 | Claude Opus 4.8 | 128K | 300K |
 | Claude Opus 4.7 | 128K | 300K |
 | Claude Opus 4.6 | 128K | 300K |
 | Claude Opus 4.5 | 64K | Not available |
+| Claude Sonnet 5.6 | 128K | Not available |
 | Claude Sonnet 5.5 | 128K | 300K |
 | Claude Sonnet 5 | 128K | 300K |
 | Claude Sonnet 4.6 | 128K | 300K |

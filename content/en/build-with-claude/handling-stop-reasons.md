@@ -19,6 +19,7 @@ For the full response schema, see the [Messages API reference](https://platform.
 | [`pause_turn`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn) | A server-tool loop reached its iteration limit. | Send the assistant content back to continue. |
 | [`refusal`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal) | Claude declined to respond. | Read `stop_details` and [retry on a fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback). |
 | [`model_context_window_exceeded`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#model-context-window-exceeded) | The response filled the model’s context window. | Treat the response as truncated. |
+| [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the output never matched your schema. | Discard the response, and don’t run its tool calls. |
 
 ## The stop\_reason field
 
@@ -58,7 +59,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello!"}]
     }'
@@ -66,7 +67,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
   ```
@@ -75,7 +76,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   )
@@ -90,7 +91,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   });
@@ -107,7 +108,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }]
   });
@@ -129,7 +130,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -154,7 +155,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
 
   Message response = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello!")
           .build()
@@ -174,7 +175,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
   $response = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello!']],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
 
   if ($response->stopReason === 'end_turn') {
@@ -191,7 +192,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   )
@@ -209,7 +210,7 @@ The most common stop reason. Indicates Claude completed its response naturally.
 
   let question = MessageParam::user("Hello!");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -593,7 +594,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
     ```python Python
     def handle_empty_response(client, messages):
         response = client.messages.create(
-            model="claude-opus-5-5", max_tokens=1024, messages=messages
+            model="claude-opus-5-6", max_tokens=1024, messages=messages
         )
 
         # Check if response is empty
@@ -605,7 +606,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
             messages.append({"role": "user", "content": "Please continue"})
 
             response = client.messages.create(
-                model="claude-opus-5-5", max_tokens=1024, messages=messages
+                model="claude-opus-5-6", max_tokens=1024, messages=messages
             )
 
         return response
@@ -617,7 +618,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
       messages: Anthropic.MessageParam[]
     ): Promise<Anthropic.Message> {
       let response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages
       });
@@ -631,7 +632,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
         messages.push({ role: "user", content: "Please continue" });
 
         response = await client.messages.create({
-          model: "claude-opus-5-5",
+          model: "claude-opus-5-6",
           max_tokens: 1024,
           messages
         });
@@ -646,7 +647,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
     {
         var response = await client.Messages.Create(new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = messages
         });
@@ -659,7 +660,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
 
             response = await client.Messages.Create(new MessageCreateParams
             {
-                Model = Model.ClaudeOpus5_5,
+                Model = Model.ClaudeOpus5_6,
                 MaxTokens = 1024,
                 Messages = messages
             });
@@ -672,7 +673,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
     ```go Go
     func handleEmptyResponse(client anthropic.Client, messages []anthropic.MessageParam) (*anthropic.Message, error) {
     	response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    		Model:     anthropic.ModelClaudeOpus5_5,
+    		Model:     anthropic.ModelClaudeOpus5_6,
     		MaxTokens: 1024,
     		Messages:  messages,
     	})
@@ -686,7 +687,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
     		messages = append(messages, anthropic.NewUserMessage(anthropic.NewTextBlock("Please continue")))
 
     		response, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages:  messages,
     		})
@@ -703,7 +704,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
     static Message handleEmptyResponse(AnthropicClient client, List<MessageParam> messages) {
         Message response = client.messages().create(
             MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024L)
                 .messages(messages)
                 .build()
@@ -718,7 +719,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
 
             response = client.messages().create(
                 MessageCreateParams.builder()
-                    .model(Model.CLAUDE_OPUS_5_5)
+                    .model(Model.CLAUDE_OPUS_5_6)
                     .maxTokens(1024L)
                     .messages(extended)
                     .build()
@@ -735,7 +736,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
         $response = $client->messages->create(
             maxTokens: 1024,
             messages: $messages,
-            model: 'claude-opus-5-5',
+            model: 'claude-opus-5-6',
         );
 
         // Check if response is empty
@@ -746,7 +747,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
             $response = $client->messages->create(
                 maxTokens: 1024,
                 messages: $messages,
-                model: 'claude-opus-5-5',
+                model: 'claude-opus-5-6',
             );
         }
 
@@ -757,7 +758,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
     ```ruby Ruby
     def handle_empty_response(client, messages)
       response = client.messages.create(
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: messages
       )
@@ -768,7 +769,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
         messages << { role: "user", content: "Please continue" }
 
         response = client.messages.create(
-          model: "claude-opus-5-5",
+          model: "claude-opus-5-6",
           max_tokens: 1024,
           messages: messages
         )
@@ -784,7 +785,7 @@ If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/to
         messages: Vec<MessageParam>,
     ) -> anthropic::Result<Message> {
         let params = MessageCreateParams::builder()
-            .model(Model::ClaudeOpus5_5)
+            .model(Model::ClaudeOpus5_6)
             .max_tokens(1024)
             .messages(messages)
             .build();
@@ -823,7 +824,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 10,
       "messages": [{"role": "user", "content": "Explain quantum physics"}]
     }'
@@ -831,7 +832,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 10 \
     --message '{role: user, content: "Explain quantum physics"}'
   ```
@@ -840,7 +841,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
   client = anthropic.Anthropic()
   # Request with limited tokens
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=10,
       messages=[{"role": "user", "content": "Explain quantum physics"}],
   )
@@ -856,7 +857,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
   // Request with limited tokens
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 10,
     messages: [{ role: "user", content: "Explain quantum physics" }]
   });
@@ -874,7 +875,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
   // Request with limited tokens
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 10,
       Messages = [new UserMessageParam { Content = "Explain quantum physics" }]
   });
@@ -892,7 +893,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
   // Request with limited tokens
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 10,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Explain quantum physics")),
@@ -915,7 +916,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
   // Request with limited tokens
   Message response = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(10L)
           .addUserMessage("Explain quantum physics")
           .build()
@@ -935,7 +936,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
   $response = $client->messages->create(
       maxTokens: 10,
       messages: [['role' => 'user', 'content' => 'Explain quantum physics']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   if ($response->stopReason === 'max_tokens') {
@@ -950,7 +951,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
   # Request with limited tokens
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 10,
     messages: [{ role: "user", content: "Explain quantum physics" }]
   )
@@ -968,7 +969,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
   // Request with limited tokens
   let question = MessageParam::user("Explain quantum physics");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(10)
       .messages([question])
       .build();
@@ -984,6 +985,8 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
 <Accordion title="Incomplete tool use blocks">
   If Claude’s response is cut off because it hit the `max_tokens` limit, and the truncated response contains an incomplete tool use block, you’ll need to retry the request with a higher `max_tokens` value to get the full tool use.
+
+  Without streaming, on models later than Claude 5.5, the response leaves out a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) that is cut off and doesn’t match its schema. `content` can then be empty or hold only thinking. For these requests, retry with a higher limit after any `max_tokens` stop. The following example is for tools that aren’t strict.
 
   <CodeGroup exclude="shell:cURL, shell:CLI">
     <CodeGroupItem language="cURL">
@@ -1002,7 +1005,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
         if last_block.type == "tool_use":
             # Send the request with higher max_tokens
             response = client.messages.create(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=4096,  # Increased limit
                 messages=messages,
                 tools=tools,
@@ -1017,7 +1020,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
       if (lastBlock.type === "tool_use") {
         // Send the request with higher max_tokens
         response = await client.messages.create({
-          model: "claude-opus-5-5",
+          model: "claude-opus-5-6",
           max_tokens: 4096, // Increased limit
           messages: messages,
           tools: tools
@@ -1035,7 +1038,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
     var parameters = new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = messages,
         Tools = tools
@@ -1055,7 +1058,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
     ```go Go
     response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
+    	Model:     anthropic.ModelClaudeOpus5_6,
     	MaxTokens: 1024,
     	Messages:  messages,
     	Tools:     tools,
@@ -1069,7 +1072,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
     	switch lastBlock.AsAny().(type) {
     	case anthropic.ToolUseBlock:
     		response, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 4096,
     			Messages:  messages,
     			Tools:     tools,
@@ -1089,7 +1092,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
             // Send the request with higher max_tokens
             response = client.messages().create(
                 MessageCreateParams.builder()
-                    .model(Model.CLAUDE_OPUS_5_5)
+                    .model(Model.CLAUDE_OPUS_5_6)
                     .maxTokens(4096L) // Increased limit
                     .messages(messages)
                     .tools(tools)
@@ -1103,7 +1106,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
     $response = $client->messages->create(
         maxTokens: 1024,
         messages: $messages,
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         tools: $tools,
     );
 
@@ -1113,7 +1116,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
             $response = $client->messages->create(
                 maxTokens: 4096,
                 messages: $messages,
-                model: 'claude-opus-5-5',
+                model: 'claude-opus-5-6',
                 tools: $tools,
             );
         }
@@ -1122,7 +1125,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 
     ```ruby Ruby
     response = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: messages,
       tools: tools
@@ -1132,7 +1135,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
       last_block = response.content.last
       if last_block.type == :tool_use
         response = client.messages.create(
-          model: Anthropic::Model::CLAUDE_OPUS_5_5,
+          model: Anthropic::Model::CLAUDE_OPUS_5_6,
           max_tokens: 4096,
           messages: messages,
           tools: tools
@@ -1162,7 +1165,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
             .description("Get the current weather in a given location");
         let question = MessageParam::user("What's the weather in San Francisco?");
         let params = MessageCreateParams::builder()
-            .model(Model::ClaudeOpus5_5)
+            .model(Model::ClaudeOpus5_6)
             .max_tokens(1024)
             .messages([question])
             .add_tool(weather_tool)
@@ -1193,7 +1196,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "stop_sequences": ["END", "STOP"],
       "messages": [{"role": "user", "content": "Generate text until you say END"}]
@@ -1202,7 +1205,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --stop-sequence END --stop-sequence STOP \
     --message '{role: user, content: "Generate text until you say END"}'
@@ -1211,7 +1214,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
   ```python Python
   client = anthropic.Anthropic()
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       stop_sequences=["END", "STOP"],
       messages=[{"role": "user", "content": "Generate text until you say END"}],
@@ -1225,7 +1228,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     stop_sequences: ["END", "STOP"],
     messages: [{ role: "user", content: "Generate text until you say END" }]
@@ -1241,7 +1244,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       StopSequences = ["END", "STOP"],
       Messages = [new UserMessageParam { Content = "Generate text until you say END" }]
@@ -1257,7 +1260,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:         anthropic.ModelClaudeOpus5_5,
+  	Model:         anthropic.ModelClaudeOpus5_6,
   	MaxTokens:     1024,
   	StopSequences: []string{"END", "STOP"},
   	Messages: []anthropic.MessageParam{
@@ -1278,7 +1281,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
 
   Message response = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addStopSequence("END")
           .addStopSequence("STOP")
@@ -1297,7 +1300,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
   $response = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Generate text until you say END']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       stopSequences: ['END', 'STOP'],
   );
 
@@ -1310,7 +1313,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     stop_sequences: ["END", "STOP"],
     messages: [{ role: "user", content: "Generate text until you say END" }]
@@ -1326,7 +1329,7 @@ Claude encountered one of your custom [stop sequences](https://platform.claude.c
 
   let question = MessageParam::user("Generate text until you say END");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .stop_sequences(["END", "STOP"])
@@ -1356,7 +1359,7 @@ Claude is calling a tool that you need to run.
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [{
         "name": "get_weather",
@@ -1373,7 +1376,7 @@ Claude is calling a tool that you need to run.
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -1410,7 +1413,7 @@ Claude is calling a tool that you need to run.
 
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[weather_tool],
       messages=[{"role": "user", "content": "What is the weather in San Francisco?"}],
@@ -1443,7 +1446,7 @@ Claude is calling a tool that you need to run.
   }
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [weatherTool],
     messages: [{ role: "user", content: "What is the weather in San Francisco?" }]
@@ -1481,7 +1484,7 @@ Claude is calling a tool that you need to run.
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = [weatherTool],
       Messages = [new UserMessageParam { Content = "What is the weather in San Francisco?" }]
@@ -1515,7 +1518,7 @@ Claude is calling a tool that you need to run.
   }
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools:     []anthropic.ToolUnionParam{{OfTool: &weatherTool}},
   	Messages: []anthropic.MessageParam{
@@ -1553,7 +1556,7 @@ Claude is calling a tool that you need to run.
 
   Message response = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(weatherTool)
           .addUserMessage("What is the weather in San Francisco?")
@@ -1588,7 +1591,7 @@ Claude is calling a tool that you need to run.
   $response = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'What is the weather in San Francisco?']],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [$weatherTool],
   );
 
@@ -1618,7 +1621,7 @@ Claude is calling a tool that you need to run.
   }
 
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [weather_tool],
     messages: [{ role: "user", content: "What is the weather in San Francisco?" }]
@@ -1655,7 +1658,7 @@ Claude is calling a tool that you need to run.
 
       let question = MessageParam::user("What is the weather in San Francisco?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(weather_tool)
@@ -1770,7 +1773,7 @@ If the response includes a `container`, also send its ID back so that the turn k
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "tools": [{"type": "web_search_20250305", "name": "web_search"}],
       "messages": [{"role": "user", "content": "Search for latest AI news"}]
@@ -1781,7 +1784,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   # Inspect stop_reason; if it is pause_turn, re-run with the assistant
   # response appended to --message.
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   tools:
     - {type: web_search_20250305, name: web_search}
@@ -1792,7 +1795,7 @@ If the response includes a `container`, also send its ID back so that the turn k
 
   ```python Python
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       tools=[{"type": "web_search_20250305", "name": "web_search"}],
       messages=[{"role": "user", "content": "Search for latest AI news"}],
@@ -1805,7 +1808,7 @@ If the response includes a `container`, also send its ID back so that the turn k
           {"role": "assistant", "content": response.content},
       ]
       continuation = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=4096,
           messages=messages,
           tools=[{"type": "web_search_20250305", "name": "web_search"}],
@@ -1814,7 +1817,7 @@ If the response includes a `container`, also send its ID back so that the turn k
 
   ```typescript TypeScript
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     tools: [{ type: "web_search_20250305", name: "web_search" }],
     messages: [{ role: "user", content: "Search for latest AI news" }]
@@ -1823,7 +1826,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   if (response.stop_reason === "pause_turn") {
     // Continue the conversation by sending the response back
     const continuation = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       tools: [{ type: "web_search_20250305", name: "web_search" }],
       messages: [
@@ -1840,7 +1843,7 @@ If the response includes a `container`, also send its ID back so that the turn k
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Tools = tools,
       Messages = [userMessage]
@@ -1851,7 +1854,7 @@ If the response includes a `container`, also send its ID back so that the turn k
       // Continue the conversation by sending the response back
       var continuation = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 4096,
           Tools = tools,
           Messages =
@@ -1873,7 +1876,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   userMessage := anthropic.NewUserMessage(anthropic.NewTextBlock("Search for latest AI news"))
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Tools:     tools,
   	Messages:  []anthropic.MessageParam{userMessage},
@@ -1889,7 +1892,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   		contentParams = append(contentParams, block.ToParam())
   	}
   	continuation, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Tools:     tools,
   		Messages:  []anthropic.MessageParam{userMessage, anthropic.NewAssistantMessage(contentParams...)},
@@ -1904,7 +1907,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   ```java Java
   Message response = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addTool(WebSearchTool20250305.builder().build())
           .addUserMessage("Search for latest AI news")
@@ -1915,7 +1918,7 @@ If the response includes a `container`, also send its ID back so that the turn k
       // Continue the conversation by sending the response back
       Message continuation = client.messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(4096L)
               .addTool(WebSearchTool20250305.builder().build())
               .addUserMessage("Search for latest AI news")
@@ -1932,7 +1935,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   $response = $client->messages->create(
       maxTokens: 4096,
       messages: [$userMessage],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: $tools,
   );
 
@@ -1944,7 +1947,7 @@ If the response includes a `container`, also send its ID back so that the turn k
               $userMessage,
               ['role' => 'assistant', 'content' => $response->content],
           ],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           tools: $tools,
       );
   }
@@ -1955,7 +1958,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   user_message = { role: "user", content: "Search for latest AI news" }
 
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     tools: tools,
     messages: [user_message]
@@ -1964,7 +1967,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   if response.stop_reason == :pause_turn
     # Continue the conversation by sending the response back
     continuation = client.messages.create(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       tools: tools,
       messages: [user_message, { role: "assistant", content: response.content }]
@@ -1975,7 +1978,7 @@ If the response includes a `container`, also send its ID back so that the turn k
   ```rust Rust
   let question = MessageParam::user("Search for latest AI news");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .add_tool(WebSearchTool20250305::new())
@@ -2003,7 +2006,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "[Unsafe request]"}]
     }'
@@ -2011,7 +2014,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "[Unsafe request]"}'
   ```
@@ -2019,7 +2022,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
   ```python Python
   client = anthropic.Anthropic()
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "[Unsafe request]"}],
   )
@@ -2034,7 +2037,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "[Unsafe request]" }]
   });
@@ -2051,7 +2054,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "[Unsafe request]" }]
   });
@@ -2068,7 +2071,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("[Unsafe request]")),
@@ -2090,7 +2093,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 
   Message response = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("[Unsafe request]")
           .build()
@@ -2109,7 +2112,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
   $response = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => '[Unsafe request]']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   if ($response->stopReason === 'refusal') {
@@ -2123,7 +2126,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "[Unsafe request]" }]
   )
@@ -2140,7 +2143,7 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 
   let question = MessageParam::user("[Unsafe request]");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -2173,7 +2176,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 20000,
       "messages": [{"role": "user", "content": "Large input that uses most of context window..."}]
     }'
@@ -2181,7 +2184,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 20000 \
     --message '{role: user, content: "Large input that uses most of context window..."}'
   ```
@@ -2191,7 +2194,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
 
   # Request with maximum tokens to get as much as possible
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=20000,  # Python SDK requires streaming for max_tokens above ~21k
       messages=[
           {"role": "user", "content": "Large input that uses most of context window..."}
@@ -2209,7 +2212,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
 
   // Request with maximum tokens to get as much as possible
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 20000,
     messages: [{ role: "user", content: "Large input that uses most of context window..." }]
   });
@@ -2227,7 +2230,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
   // Request with maximum tokens to get as much as possible
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 20000,
       Messages = [new BetaUserMessageParam { Content = "Large input that uses most of context window..." }]
   });
@@ -2245,7 +2248,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
 
   // Request with maximum tokens to get as much as possible
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 20000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Large input that uses most of context window...")),
@@ -2268,7 +2271,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
   // Request with maximum tokens to get as much as possible
   BetaMessage response = client.beta().messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(20000L)
           .addUserMessage("Large input that uses most of context window...")
           .build()
@@ -2288,7 +2291,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
   $response = $client->beta->messages->create(
       maxTokens: 20000,
       messages: [['role' => 'user', 'content' => 'Large input that uses most of context window...']],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
 
   if ($response->stopReason === 'model_context_window_exceeded') {
@@ -2303,7 +2306,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
 
   # Request with maximum tokens to get as much as possible
   response = client.beta.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 20000,
     messages: [{ role: "user", content: "Large input that uses most of context window..." }]
   )
@@ -2321,7 +2324,7 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
   // Request with maximum tokens to get as much as possible
   let question = BetaMessageParam::user("Large input that uses most of context window...");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(20_000)
       .messages([question])
       .build();
@@ -2334,6 +2337,12 @@ On Claude 4.5 and later models, the API can return this value. On earlier models
   }
   ```
 </CodeGroup>
+
+### schema\_enforcement\_failed
+
+Claude’s output never matched your schema. On models later than Claude 5.5, a request with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can return this stop reason as an HTTP 200 response.
+
+`content` can be empty or cut short. Discard the response, and don’t run its tool calls. You’re billed for the response. For the next steps, an example, and the requests that return an error instead, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## Best practices for handling stop reasons
 
@@ -2493,6 +2502,8 @@ Make it a habit to check the `stop_reason` in your response handling logic:
   }
   ```
 </CodeGroup>
+
+These examples treat any other value as a complete response. On models later than Claude 5.5, add a case for [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) if you use structured outputs or strict tools.
 
 ### Handle truncated responses gracefully
 
@@ -2656,7 +2667,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
 
       for _ in range(max_requests):
           response = client.messages.create(
-              model="claude-opus-5-5",
+              model="claude-opus-5-6",
               max_tokens=4096,
               messages=messages,
               tools=tools,
@@ -2702,7 +2713,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
 
     do {
       response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 4096,
         messages,
         tools,
@@ -2755,7 +2766,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
       {
           response = await client.Messages.Create(new MessageCreateParams
           {
-              Model = Model.ClaudeOpus5_5,
+              Model = Model.ClaudeOpus5_6,
               MaxTokens = 4096,
               Messages = messages,
               Tools = tools,
@@ -2809,7 +2820,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
 
   	for range maxRequests {
   		response, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 4096,
   			Messages:  messages,
   			Tools:     tools,
@@ -2863,7 +2874,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
       int maxRequests
   ) {
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .tools(tools)
           .addUserMessage(userQuery);
@@ -2919,7 +2930,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
           $response = $client->messages->create(
               maxTokens: 4096,
               messages: $messages,
-              model: Model::CLAUDE_OPUS_5_5,
+              model: Model::CLAUDE_OPUS_5_6,
               tools: $tools,
               container: $containerId,
           );
@@ -2958,7 +2969,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
 
     max_requests.times do
       response = client.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 4096,
         messages:,
         tools:,
@@ -2996,7 +3007,7 @@ When you use [server tools](https://platform.claude.com/docs/en/agents-and-tools
   ) -> anthropic::Result<Message> {
       let question = MessageParam::user(user_query);
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .tools(tools)
@@ -3047,7 +3058,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
 * Part of the response body
 * Indicate why generation stopped normally
-* Response contains valid content
+* Response contains valid content, unless the stop reason is [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed)
 
 ### Errors (failed requests)
 
@@ -3064,7 +3075,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello!"}]
     }'
@@ -3073,7 +3084,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
   ```bash CLI
   # The CLI exits non-zero on API errors; stop_reason appears on success.
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
   ```
@@ -3083,7 +3094,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
   try:
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[{"role": "user", "content": "Hello!"}],
       )
@@ -3106,7 +3117,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
   try {
     const response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello!" }]
     });
@@ -3139,7 +3150,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
   {
       var response = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Hello!" }]
       });
@@ -3165,7 +3176,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -3197,7 +3208,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
   try {
       Message response = client.messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024L)
               .addUserMessage("Hello!")
               .build()
@@ -3224,7 +3235,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
       $response = $client->messages->create(
           maxTokens: 1024,
           messages: [['role' => 'user', 'content' => 'Hello!']],
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
       );
 
       // Handle successful response with stop_reason
@@ -3244,7 +3255,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
   begin
     response = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello!" }]
     )
@@ -3266,7 +3277,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
   let question = MessageParam::user("Hello!");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -3302,7 +3313,7 @@ When using streaming, `stop_reason` is:
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "stream": true,
       "messages": [{"role": "user", "content": "Hello!"}]
@@ -3312,7 +3323,7 @@ When using streaming, `stop_reason` is:
   ```bash CLI
   # stop_reason appears in the message_delta event.
   ant messages create --stream \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
   ```
@@ -3321,7 +3332,7 @@ When using streaming, `stop_reason` is:
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   ) as stream:
@@ -3336,7 +3347,7 @@ When using streaming, `stop_reason` is:
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   });
@@ -3353,7 +3364,7 @@ When using streaming, `stop_reason` is:
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }]
   };
@@ -3373,7 +3384,7 @@ When using streaming, `stop_reason` is:
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -3400,7 +3411,7 @@ When using streaming, `stop_reason` is:
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage("Hello!")
       .build();
@@ -3423,7 +3434,7 @@ When using streaming, `stop_reason` is:
   $stream = $client->messages->createStream(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello!']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($stream as $event) {
@@ -3437,7 +3448,7 @@ When using streaming, `stop_reason` is:
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   )
@@ -3454,7 +3465,7 @@ When using streaming, `stop_reason` is:
 
   let question = MessageParam::user("Hello!");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -3487,7 +3498,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
       while True:
           response = client.messages.create(
-              model="claude-opus-5-5",
+              model="claude-opus-5-6",
               max_tokens=1024,
               messages=messages,
               tools=tools,
@@ -3513,7 +3524,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
     while (true) {
       const response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages,
         tools
@@ -3544,7 +3555,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
       {
           var response = await client.Messages.Create(new MessageCreateParams
           {
-              Model = Model.ClaudeOpus5_5,
+              Model = Model.ClaudeOpus5_6,
               MaxTokens = 1024,
               Messages = messages,
               Tools = tools
@@ -3579,7 +3590,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
   	for {
   		response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 1024,
   			Messages:  messages,
   			Tools:     tools,
@@ -3616,7 +3627,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
       while (true) {
           MessageCreateParams.Builder params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024L)
               .messages(messages);
           tools.forEach(params::addTool);
@@ -3646,7 +3657,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
           $response = $client->messages->create(
               maxTokens: 1024,
               messages: $messages,
-              model: 'claude-opus-5-5',
+              model: 'claude-opus-5-6',
               tools: $tools,
           );
 
@@ -3669,7 +3680,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
     loop do
       response = client.messages.create(
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: messages,
         tools: tools
@@ -3694,7 +3705,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
   ) -> anthropic::Result<Message> {
       let question = MessageParam::user(user_query);
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .tools(tools)
@@ -3727,7 +3738,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
       for _ in range(max_attempts):
           response = client.messages.create(
-              model="claude-opus-5-5", messages=messages, max_tokens=4096
+              model="claude-opus-5-6", messages=messages, max_tokens=4096
           )
 
           full_response += next(
@@ -3758,7 +3769,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
     for (let i = 0; i < maxAttempts; i++) {
       const response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 4096,
         messages
       });
@@ -3792,7 +3803,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
       {
           var response = await client.Messages.Create(new MessageCreateParams
           {
-              Model = Model.ClaudeOpus5_5,
+              Model = Model.ClaudeOpus5_6,
               MaxTokens = 4096,
               Messages = messages
           });
@@ -3831,7 +3842,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
   	for range maxAttempts {
   		response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 4096,
   			Messages:  messages,
   		})
@@ -3870,7 +3881,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
       for (int i = 0; i < maxAttempts; i++) {
           Message response = client.messages().create(
               MessageCreateParams.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
+                  .model(Model.CLAUDE_OPUS_5_6)
                   .maxTokens(4096L)
                   .messages(messages)
                   .build()
@@ -3907,7 +3918,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
           $response = $client->messages->create(
               maxTokens: 4096,
               messages: $messages,
-              model: 'claude-opus-5-5',
+              model: 'claude-opus-5-6',
           );
 
           $fullResponse .= array_find($response->content, static fn ($block): bool => $block->type === 'text')?->text ?? '';
@@ -3935,7 +3946,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
     max_attempts.times do
       response = client.messages.create(
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 4096,
         messages: messages
       )
@@ -3967,7 +3978,7 @@ Neither the following loop nor the tool runner supports async tools. The loop en
 
       for _ in 0..max_attempts {
           let params = MessageCreateParams::builder()
-              .model(Model::ClaudeOpus5_5)
+              .model(Model::ClaudeOpus5_6)
               .max_tokens(4096)
               .messages(messages)
               .build();
@@ -4003,7 +4014,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
       without needing to calculate input token count
       """
       response = client.beta.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           messages=[{"role": "user", "content": prompt}],
           max_tokens=20000,  # Python SDK requires streaming for max_tokens above ~21k
       )
@@ -4031,7 +4042,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
   ```typescript TypeScript
   async function getMaxPossibleTokens(client: Anthropic, prompt: string): Promise<string> {
     const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 20000,
       messages: [{ role: "user", content: prompt }]
     });
@@ -4064,7 +4075,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
   {
       var response = await client.Beta.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 20000,
           Messages = [new BetaUserMessageParam { Content = prompt }]
       });
@@ -4094,7 +4105,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
   ```go Go
   func getMaxPossibleTokens(client anthropic.Client, prompt string) (string, error) {
   	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 20000,
   		Messages: []anthropic.BetaMessageParam{
   			anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(prompt)),
@@ -4135,7 +4146,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
   static String getMaxPossibleTokens(AnthropicClient client, String prompt) {
       BetaMessage response = client.beta().messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(20000L)
               .addUserMessage(prompt)
               .build()
@@ -4168,7 +4179,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
       $response = $client->beta->messages->create(
           maxTokens: 20000,
           messages: [['role' => 'user', 'content' => $prompt]],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
       );
 
       $tokens = $response->usage->outputTokens;
@@ -4188,7 +4199,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
   ```ruby Ruby
   def get_max_possible_tokens(client, prompt)
     response = client.beta.messages.create(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 20000,
       messages: [{ role: "user", content: prompt }]
     )
@@ -4224,7 +4235,7 @@ With the `model_context_window_exceeded` stop reason, you can request the maximu
   async fn get_max_possible_tokens(client: &Client, prompt: &str) -> anthropic::Result<String> {
       let question = BetaMessageParam::user(prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(20_000)
           .messages([question])
           .build();

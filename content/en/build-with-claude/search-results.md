@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -905,7 +907,7 @@ You can also provide search results directly in user messages. This is useful fo
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {
@@ -951,7 +953,7 @@ You can also provide search results directly in user messages. This is useful fo
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -992,7 +994,7 @@ You can also provide search results directly in user messages. This is useful fo
 
   # Provide search results directly in the user message
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -1039,7 +1041,7 @@ You can also provide search results directly in user messages. This is useful fo
 
   // Provide search results directly in the user message
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -1087,7 +1089,7 @@ You can also provide search results directly in user messages. This is useful fo
   // Provide search results directly in the user message
   var response = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -1122,7 +1124,7 @@ You can also provide search results directly in user messages. This is useful fo
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -1164,7 +1166,7 @@ You can also provide search results directly in user messages. This is useful fo
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessageOfContentBlockParams(List.of(
               ContentBlockParam.ofSearchResult(
@@ -1248,7 +1250,7 @@ You can also provide search results directly in user messages. This is useful fo
               ]
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($message, JSON_PRETTY_PRINT);
@@ -1258,7 +1260,7 @@ You can also provide search results directly in user messages. This is useful fo
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -1331,7 +1333,7 @@ You can also provide search results directly in user messages. This is useful fo
       ContentBlockParam::text(prompt),
   ]);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -1460,7 +1462,7 @@ The following example replays a complete conversation. The first user message ca
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [
         {
@@ -1541,7 +1543,7 @@ The following example replays a complete conversation. The first user message ca
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   tools:
     - name: search_knowledge_base
@@ -1618,7 +1620,7 @@ The following example replays a complete conversation. The first user message ca
   # Replay a conversation that provides search results both ways: the first
   # user message carries a pre-fetched result, and the tool result returns another
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[knowledge_base_tool],
       messages=[
@@ -1704,7 +1706,7 @@ The following example replays a complete conversation. The first user message ca
   // Replay a conversation that provides search results both ways: the first
   // user message carries a pre-fetched result, and the tool result returns another
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [knowledgeBaseTool],
     messages: [
@@ -1777,7 +1779,7 @@ The following example replays a complete conversation. The first user message ca
   // user message carries a pre-fetched result, and the tool result returns another
   var response = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools =
       [
@@ -1872,7 +1874,7 @@ The following example replays a complete conversation. The first user message ca
   // Replay a conversation that provides search results both ways: the first
   // user message carries a pre-fetched result, and the tool result returns another
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools:     []anthropic.ToolUnionParam{knowledgeBaseTool},
   	Messages: []anthropic.MessageParam{
@@ -1947,7 +1949,7 @@ The following example replays a complete conversation. The first user message ca
       // Replay a conversation that provides search results both ways: the first
       // user message carries a pre-fetched result, and the tool result returns another
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(knowledgeBaseTool)
           .addUserMessageOfContentBlockParams(List.of(
@@ -2077,7 +2079,7 @@ The following example replays a complete conversation. The first user message ca
               ]
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($response, JSON_PRETTY_PRINT);
@@ -2101,7 +2103,7 @@ The following example replays a complete conversation. The first user message ca
   # Replay a conversation that provides search results both ways: the first
   # user message carries a pre-fetched result, and the tool result returns another
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [knowledge_base_tool],
     messages: [
@@ -2222,7 +2224,7 @@ The following example replays a complete conversation. The first user message ca
           MessageParam::user([ContentBlockParam::tool_result(tool_use_id, [pricing])]),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages(messages)
           .add_tool(knowledge_base_tool)

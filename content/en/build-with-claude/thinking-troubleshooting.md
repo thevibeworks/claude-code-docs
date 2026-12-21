@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -38,9 +40,19 @@ featureMetadata:
 
 ## The thinking field is empty
 
-Set `display` to `"summarized"` in `thinking`. Many models default to `"omitted"`, which returns thinking blocks with a signature and no text. [Display defaults by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-defaults-by-model), in Thinking configuration, lists them.
+Set `display` to `"summarized"` in `thinking`. Many models default to `"omitted"`, which returns thinking blocks with a signature and no text. [Display defaults by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-defaults-by-model), in Thinking configuration, lists them. With `"titles"`, only streaming requests get [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles), and not every block gets one.
 
-An empty block is still complete, because its signature holds the reasoning. Send it back like any other block.
+With `"summarized"`, Claude Opus 5.6 and Claude Sonnet 5.6 can still [return an empty block](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#missing-summary), even in a response that ends normally. Check the stop reason to see whether [a refusal](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) or [the output limit](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) cut the reasoning off.
+
+An empty block is still valid if it has a signature. Send it back like any other block.
+
+## Thinking text arrives late in a stream
+
+Keep the stream open. On Claude Opus 5.6 and Claude Sonnet 5.6, [each summary arrives after the reasoning ends](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream), and no request setting changes that. To show progress while Claude thinks, stream an [estimated token count](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#showing-progress), which is in beta. To show what Claude is working on, request [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles), also in beta, in place of summaries.
+
+## A stream times out while Claude thinks
+
+Reset your client’s or proxy’s timer on every event, or raise its timeout. [Avoid timeouts while Claude thinks](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#avoiding-timeouts), in Thinking blocks, has the steps.
 
 ## Code fails on the first content block
 
@@ -161,7 +173,7 @@ Adaptive thinking takes no token budget. Remove `budget_tokens` and set [effort]
 thinking.{type}.display: Input should be 'summarized', 'omitted'
 ```
 
-The `display` value is unknown, or it’s `"updates"` and the request lacks the beta. Send a listed value, or the `thinking-display-updates-2026-08-18` beta for [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates).
+The `display` value is unknown, or it’s `"updates"` and the request lacks the beta. Send a listed value, or the `thinking-display-updates-2026-08-18` beta for [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates). The value `"titles"` needs the `thinking-display-titles-2026-12-01` beta for [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles).
 
 ## Debugging tips
 

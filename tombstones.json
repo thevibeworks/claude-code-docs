@@ -1259,6 +1259,14 @@
       "since": "2026-10-08",
       "reason": "moved -> https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
     },
+    "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide": {
+      "since": "2026-12-21",
+      "reason": "moved -> https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
+    },
+    "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5": {
+      "since": "2026-12-21",
+      "reason": "moved -> https://platform.claude.com/docs/en/models/opus-5-5/overview"
+    },
     "https://platform.claude.com/docs/en/models/opus-5/migration-guide": {
       "since": "2026-09-23",
       "reason": "moved -> https://platform.claude.com/docs/en/models/opus-5-5/migration-guide"
@@ -1270,6 +1278,14 @@
     "https://platform.claude.com/docs/en/models/sonnet-4-5/overview": {
       "since": "2026-11-30",
       "reason": "moved -> https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide": {
+      "since": "2026-12-21",
+      "reason": "moved -> https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide"
+    },
+    "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5": {
+      "since": "2026-12-21",
+      "reason": "moved -> https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
     },
     "https://platform.claude.com/docs/en/models/sonnet-5/migration-guide": {
       "since": "2026-09-29",
@@ -1743,6 +1759,10 @@
       "since": "2026-09-22",
       "reason": "moved -> https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5"
     },
+    "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5": {
+      "since": "2026-12-21",
+      "reason": "moved -> https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models"
+    },
     "https://support.claude.com/en/articles/16607638-understanding-your-pro-or-max-plan-invoices": {
       "since": "2026-10-31",
       "reason": "moved -> https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices"
@@ -1754,6 +1774,10 @@
     "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans": {
       "since": "2026-10-31",
       "reason": "moved -> https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
+    },
+    "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5": {
+      "since": "2026-12-21",
+      "reason": "moved -> https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-models"
     },
     "https://support.claude.com/en/articles/17274727-artifact-usage-promotion": {
       "since": "2026-10-16",

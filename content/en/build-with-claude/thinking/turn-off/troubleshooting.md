@@ -68,7 +68,7 @@ These errors are 400 `invalid_request_error` responses.
 "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
-The model always thinks. It returns the same message for `"between_tools"`, with that name in it. Leave out `thinking` and lower effort.
+The model always thinks, like Claude Opus 5.6 and Claude Sonnet 5.6. It returns the same message for `"between_tools"`, with that name in it. Leave out `thinking` and lower effort.
 
 ### Model takes `between_tools`
 
@@ -85,6 +85,11 @@ Claude Sonnet 5.5 takes `"between_tools"` in place of `"disabled"`. Send `{"type
 ```
 
 Only Claude Sonnet 5.5 accepts `"between_tools"`. Send a value that the model accepts. [Thinking types by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model), in Thinking configuration, lists them.
+
+On Claude Sonnet 5.6, the message goes on as in [Model always thinks](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting#model-always-thinks). If you’re moving to that model, plan for these changes:
+
+* **Thinking is always on:** To limit the cost and latency that it can add, [start at `low` effort](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking).
+* **Longer progress updates are hidden by default:** Updates longer than a sentence or two come back as empty `thinking` blocks unless you [set the display value to show them](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#show-thinking-text).
 
 ### Effort too high
 

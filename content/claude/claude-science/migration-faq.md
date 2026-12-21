@@ -296,7 +296,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] Do my organization's app settings carry over automatically?
 >
-> Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. Modal, NVIDIA BioNeMo NIM, and custom connector settings don't come over. Your organization's [package mirror](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md#use-a-package-mirror) carries over to the virtual machine on members' computers, unless its name ends in `.internal`, `.local`, or `.home.arpa`.
+> Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. Modal, NVIDIA BioNeMo NIM, and custom connector settings don't come over. Your organization's [package mirror](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md#use-a-package-mirror) carries over to the virtual machine on members' computers.
 >
 > Where SSH is available, your organization's **SSH** setting carries over, and members connect each machine again. **Remote Control** is a [separate setting](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans), so you can leave it off and still allow SSH.
 

@@ -2,7 +2,7 @@
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
 
-Artifacts are available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and in Claude Code on every plan that includes Claude Code. The Docs, Slides, Design, Sheets, and Whiteboards templates are available on all plans. Sheets and Whiteboards are rolling out now, so you may not see them yet. The Data template is available on Pro, Max, Ultra, Team, and Enterprise plans. The Motion template is available on Team and Enterprise plans.
+Artifacts are available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and in Claude Code on every plan that includes Claude Code. The Docs, Slides, Design, Sheets, and Whiteboards templates are available on all plans. Sheets and Whiteboards are rolling out now, so you may not see them yet. The Data template is available on Pro, Max, Ultra, Team, and Enterprise plans. The Motion template is available on Team and Enterprise plans. The 3D Builds template is in beta on Pro, Max, and Ultra plans.
 
 On Team plans, all templates are on by default. For most Enterprise organizations, Docs, Slides, Design, and Data are on by default, and Sheets, Whiteboards, and Motion turn on by default on January 6, 2027, unless an owner has already saved a setting. On Team and Enterprise plans, an owner can turn artifacts or any template on or off in **[Organization settings > Artifacts](https://claude.ai/admin-settings/artifacts)**.
 
@@ -14,6 +14,7 @@ On Team plans, all templates are on by default. For most Enterprise organization
 | Start from a Claude Motion template           |          |         |         |           | ✅        | ✅              |
 | Start from a Sheets template                  | ✅        | ✅       | ✅       | ✅         | ✅        | ✅              |
 | Start from a Whiteboards template             | ✅        | ✅       | ✅       | ✅         | ✅        | ✅              |
+| Start from a 3D Builds template (beta)        |          | ✅       | ✅       | ✅         |          |                |
 | Connect your apps to an artifact              |          | ✅       | ✅       | ✅         | ✅        | ✅              |
 | Store data in an artifact                     |          | ✅       | ✅       | ✅         | ✅        | ✅              |
 
@@ -62,6 +63,8 @@ Templates are starting points for work you'll share with others. Ask for one in 
 - **Whiteboards:** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](https://support.claude.com/en/articles/18324319)**.
 
 - **Motion:** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video or a GIF. Available on Team and Enterprise plans. Learn more in **[Get started with Claude Motion](https://support.claude.com/en/articles/17454997)**.
+
+- **3D Builds (beta):** 3D models of physical objects that you can change, test, and export for 3D printing. Available on Pro, Max, and Ultra plans. Learn more in **[Get started with Claude 3D Builds](https://support.claude.com/en/articles/19151300)**.
 
 Whichever template you start from, the artifact works the same way: edit it by talking to Claude or directly in the artifact, and it updates live as you work. When it's ready, share it or export it.
 

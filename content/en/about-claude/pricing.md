@@ -20,6 +20,7 @@ The following table shows pricing for all Claude models:
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | $10 / MTok | $12.50 / MTok | $20 / MTok | $0.25 / MTok<sup>1</sup> | $50 / MTok |
 | Claude Fable 5 | $10 / MTok | $12.50 / MTok | $20 / MTok | $1 / MTok | $50 / MTok |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | $10 / MTok | $12.50 / MTok | $20 / MTok | $1 / MTok | $50 / MTok |
+| Claude Opus 5.6 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |
 | Claude Opus 5.5 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |
 | Claude Opus 5 | $5 / MTok | $6.25 / MTok | $10 / MTok | $0.50 / MTok | $25 / MTok |
 | Claude Opus 4.8 | $5 / MTok | $6.25 / MTok | $10 / MTok | $0.50 / MTok | $25 / MTok |
@@ -28,6 +29,7 @@ The following table shows pricing for all Claude models:
 | Claude Opus 4.5 | $5 / MTok | $6.25 / MTok | $10 / MTok | $0.50 / MTok | $25 / MTok |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $15 / MTok | $18.75 / MTok | $30 / MTok | $1.50 / MTok | $75 / MTok |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $15 / MTok | $18.75 / MTok | $30 / MTok | $1.50 / MTok | $75 / MTok |
+| Claude Sonnet 5.6 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |
 | Claude Sonnet 5.5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |
 | Claude Sonnet 5 | $2 / MTok<sup>3</sup> | $2.50 / MTok | $4 / MTok | $0.20 / MTok | $10 / MTok<sup>3</sup> |
 | Claude Sonnet 4.6 | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
@@ -39,7 +41,7 @@ The following table shows pricing for all Claude models:
 
 *<sup>1 Cache hits and refreshes on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1 are priced at 0.025x the base input price.</sup>*
 
-*<sup>2 Cache hits and refreshes on Claude Opus 5.5 and Claude Sonnet 5.5 are priced at 0.05x the base input price.</sup>*
+*<sup>2 Cache hits and refreshes on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5 are priced at 0.05x the base input price.</sup>*
 
 *<sup>All other models use the standard 0.1x multiplier.</sup>*
 
@@ -149,8 +151,8 @@ What a cache hit costs depends on the model:
 | ----- | ----- | ----- |
 | Claude Fable 5.2 and Claude Mythos 5.2 | 0.025x | $0.20 USD |
 | Claude Fable 5.1 and Claude Mythos 5.1 | 0.025x | $0.25 USD |
-| Claude Opus 5.5 | 0.05x | $0.20 USD |
-| Claude Sonnet 5.5 | 0.05x | $0.10 USD |
+| Claude Opus 5.6 and Claude Opus 5.5 | 0.05x | $0.20 USD |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 0.05x | $0.10 USD |
 | All other models | 0.1x | See [Model pricing](https://platform.claude.com/docs/en/about-claude/pricing#model-pricing) |
 
 The 5-minute cache saves money after one read, and the 1-hour cache after two. Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency.
@@ -186,7 +188,7 @@ For more information, see [Data residency](https://platform.claude.com/docs/en/m
 
 [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) and the [data residency multiplier](https://platform.claude.com/docs/en/about-claude/pricing#data-residency-pricing) apply on top of fast mode prices. Fast mode is not available with the [Batch API](https://platform.claude.com/docs/en/about-claude/pricing#batch-processing).
 
-On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. For those prices and for how other cloud platforms bill, see [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).
+On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices, including the price for Claude Opus 5.6. For those prices and for how other cloud platforms bill, see [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).
 
 ### Batch processing
 
@@ -200,6 +202,7 @@ The Batch API allows asynchronous processing of large volumes of requests with a
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
 | Claude Fable 5 | $5 / MTok | $25 / MTok |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
+| Claude Opus 5.6 | $2 / MTok | $10 / MTok |
 | Claude Opus 5.5 | $2 / MTok | $10 / MTok |
 | Claude Opus 5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.8 | $2.50 / MTok | $12.50 / MTok |
@@ -208,6 +211,7 @@ The Batch API allows asynchronous processing of large volumes of requests with a
 | Claude Opus 4.5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $7.50 / MTok | $37.50 / MTok |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $7.50 / MTok | $37.50 / MTok |
+| Claude Sonnet 5.6 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5.5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 4.6 | $1.50 / MTok | $7.50 / MTok |
@@ -249,6 +253,7 @@ When you use `tools`, the API also automatically includes a special system promp
 
 | Model | Tool use system prompt tokens: auto, none | Tool use system prompt tokens: any, tool |
 | :---- | :---- | :---- |
+| Claude Opus 5.6 | 287 tokens |  |
 | Claude Opus 5.5 | 286 tokens |  |
 | Claude Opus 5 | 286 tokens | 406 tokens |
 | Claude Opus 4.8 | 290 tokens | 410 tokens |
@@ -257,6 +262,7 @@ When you use `tools`, the API also automatically includes a special system promp
 | Claude Opus 4.5 | 496 tokens | 588 tokens |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
+| Claude Sonnet 5.6 | 287 tokens |  |
 | Claude Sonnet 5.5 | 286 tokens |  |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |
@@ -458,7 +464,7 @@ Runtime is measured to the millisecond and accrues only while the session’s st
 
 ### Worked example
 
-A 1-hour coding session using Claude Opus 5.5 that consumes 50,000 input tokens and 15,000 output tokens:
+A 1-hour coding session using Claude Opus 5.6 that consumes 50,000 input tokens and 15,000 output tokens:
 
 | Line item | Calculation | Cost |
 | ----- | ----- | ----- |
@@ -483,7 +489,7 @@ If prompt caching is active and 40,000 of the input tokens are cache reads:
 
 When building agents with Claude:
 
-1. **Use appropriate models:** Start with Claude Opus 5.5 for most workloads. Then, try a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level or a lower-cost model (Claude Sonnet 5.5 or Claude Haiku 5.5). Compare the cost per completed task, as [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) describes.
+1. **Use appropriate models:** Start with Claude Opus 5.6 for most workloads. Then, try a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level or a lower-cost model (Claude Sonnet 5.6 or Claude Haiku 5.5). Compare the cost per completed task, as [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) describes.
 2. **Implement prompt caching:** Reduce costs for repeated context.
 3. **Batch operations:** Use the Batch API for non-time-sensitive tasks.
 4. **Monitor usage patterns:** Track token consumption to identify optimization opportunities.

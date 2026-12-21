@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -54,7 +56,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
   for effort in ("low", "medium", "high", "xhigh", "max"):
       started = time.monotonic()
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=16000,
           output_config={"effort": effort},
           messages=[{"role": "user", "content": prompt}],
@@ -77,7 +79,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
   for (const effort of ["low", "medium", "high", "xhigh", "max"] as const) {
     const started = Date.now();
     const response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 16000,
       output_config: { effort },
       messages: [{ role: "user", content: prompt }]
@@ -106,7 +108,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
       var timer = Stopwatch.StartNew();
       var response = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 16000,
           OutputConfig = new OutputConfig { Effort = effort },
           Messages = [new UserMessageParam { Content = prompt }],
@@ -135,7 +137,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
   for _, effort := range levels {
   	started := time.Now()
   	params := anthropic.MessageNewParams{
-  		Model:        anthropic.ModelClaudeOpus5_5,
+  		Model:        anthropic.ModelClaudeOpus5_6,
   		MaxTokens:    16000,
   		OutputConfig: anthropic.OutputConfigParam{Effort: effort},
   		Messages: []anthropic.MessageParam{
@@ -166,7 +168,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
   for (String effort : levels) {
       long started = System.nanoTime();
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .outputConfig(OutputConfig.builder()
               .effort(OutputConfig.Effort.of(effort))
@@ -194,7 +196,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
   foreach (['low', 'medium', 'high', 'xhigh', 'max'] as $effort) {
       $started = microtime(true);
       $response = $client->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 16000,
           outputConfig: ['effort' => $effort],
           messages: [['role' => 'user', 'content' => $prompt]],
@@ -223,7 +225,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
   %i[low medium high xhigh max].each do |effort|
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     response = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 16_000,
       output_config: {effort: effort},
       messages: [{role: "user", content: prompt}]
@@ -247,7 +249,7 @@ The program changes only `effort` and prints output tokens, thinking tokens, and
   for effort in [Low, Medium, High, XHigh, Max] {
       let started = Instant::now();
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .output_config(OutputConfig::new().effort(effort.clone()))
           .messages([MessageParam::user(prompt)])

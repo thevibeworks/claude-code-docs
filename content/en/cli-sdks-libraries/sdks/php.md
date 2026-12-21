@@ -32,7 +32,7 @@ $client = new Client();
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
 );
 
 $textBlock = array_find($message->content, static fn ($block): bool => $block->type === 'text');
@@ -57,7 +57,7 @@ $client = new Client();
 $stream = $client->messages->createStream(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
 );
 
 foreach ($stream as $event) {
@@ -102,7 +102,7 @@ $client = new Client(requestOptions: RequestOptions::with(maxRetries: 0));
 $result = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: RequestOptions::with(maxRetries: 5),
 );
 ```
@@ -122,7 +122,7 @@ $client = new Client(requestOptions: RequestOptions::with(timeout: 20));
 $result = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: RequestOptions::with(timeout: 60),
 );
 ```
@@ -170,7 +170,7 @@ use Anthropic\RequestOptions;
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     requestOptions: RequestOptions::with(
         extraQueryParams: ['my_query_parameter' => 'value'],
         extraBodyParams: ['my_body_parameter' => 'value'],

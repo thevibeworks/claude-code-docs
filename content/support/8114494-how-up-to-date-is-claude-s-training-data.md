@@ -2,6 +2,10 @@
 
 While we're constantly updating Claude's data, each model has a knowledge cutoff:
 
+- Claude Opus 5.6 was trained on data up until October 2026.
+
+- Claude Sonnet 5.6 was trained on data up until October 2026.
+
 - Claude Fable 5.2 was trained on data up until June 2026.
 
 - Claude Haiku 5.5 was trained on data up until June 2026.

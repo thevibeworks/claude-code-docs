@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -43,14 +45,14 @@ featureMetadata:
 * When Claude thinks, thinking blocks come first in `content`, ahead of `text` and `tool_use` blocks. With server tools, more can follow a tool result in the same response.
 * A response can have no thinking blocks, one, or several in a row.
 * A block holds either reasoning or one [progress update](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates).
-* `thinking` can be an empty string with any `display` value. The block is still signed and complete.
+* `thinking` can be an empty string with any `display` value. The block is still valid if it has a signature.
 
 ## Summaries
 
 With `display` set to `"summarized"`, `thinking` holds a summary, not the raw thinking.
 
 * A different model writes the summary, and the thinking model never receives it.
-* The summary keeps the key ideas, adds little latency, and streams as it’s written.
+* The summary keeps the key ideas. Depending on the model, it streams while Claude thinks or [arrives after the reasoning ends](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream).
 * On Claude Opus 4.6, Claude Sonnet 4.6, Claude Opus 4.5, and Claude Haiku 4.5, the first few lines are more detailed than the rest.
 * Output tokens count the full thinking, not the summary. [Thinking pricing](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing#how-usage-is-counted) shows the usage fields.
 
@@ -92,7 +94,7 @@ On models with [preserved thinking](https://platform.claude.com/docs/en/build-wi
 
 ## Streaming
 
-A thinking block opens with an empty `thinking` string, streams `thinking_delta` events, sends one `signature_delta`, and closes. A `redacted_thinking` block arrives whole in `content_block_start`. [Event types](https://platform.claude.com/docs/en/build-with-claude/streaming#event-types) has the order of all events.
+A thinking block opens with an empty `thinking` string, streams `thinking_delta` events, sends one `signature_delta`, and closes. A `redacted_thinking` block arrives whole in `content_block_start`, and an [estimated token count](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#showing-progress) can follow it. [Event types](https://platform.claude.com/docs/en/build-with-claude/streaming#event-types) has the order of all events.
 
 (See `thinking_delta` on `messages` in [the API reference](https://platform.claude.com/docs/en/api/messages#thinking_delta).)
 
@@ -100,9 +102,10 @@ A thinking block opens with an empty `thinking` string, streams `thinking_delta`
 
 | `display` | `thinking_delta` events carry |
 | ----- | ----- |
-| `"summarized"` | The summary text |
+| `"summarized"` | The summary text, which on some models [arrives after the reasoning ends](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream) |
 | `"omitted"` | An empty string, in at least one event |
 | `"updates"` | Text in progress update blocks, and an empty string in reasoning blocks |
+| `"titles"` | One [thinking title](https://platform.claude.com/docs/en/build-with-claude/thinking/titles) in each event that has text |
 
 ```sse Stream with display summarized wrap
 event: content_block_start
@@ -123,6 +126,44 @@ data: {"type":"content_block_start","index":1,"content_block":{"type":"text","te
 
 * Build the final message with the SDK’s helper, so that each block keeps its signature. [Get the final message without handling events](https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events) names the helper for each language.
 * Thinking text can arrive in large chunks between smaller ones, because the stream processes content in batches.
+* An empty `thinking_delta` can arrive in a block that also carries text, so it doesn’t mean that the block is empty.
+
+## Summaries that don’t stream
+
+On Claude Opus 5.6 and Claude Sonnet 5.6, each `thinking` block’s summary arrives after the reasoning in that block ends. No request setting makes it stream while Claude thinks.
+
+If you stream with `display: "summarized"`, expect a pause with no text, then the summary in `thinking_delta` events. The rest of the response streams as usual, including [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates).
+
+### Show progress while Claude thinks
+
+To show what Claude is working on, request [thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles) in place of summaries.
+
+To show how much Claude has thought so far, stream an estimated token count (in beta). Send the `thinking-token-count-2026-05-13` beta header ([how to send it on cloud platforms](https://platform.claude.com/docs/en/api/beta-headers#beta-features-on-other-platforms)). It adds an `estimated_tokens` field to `thinking_delta` events:
+
+```sse Output wrap
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":150}}
+```
+
+Each value is the approximate number of reasoning tokens since the last estimate, or `null` if the event has no estimate. Add the values for a running total. For billed tokens, read `usage` instead. If you build blocks from the stream yourself, allow for these events in `redacted_thinking` blocks, which have no text field.
+
+Estimates arrive at irregular intervals, so a pause doesn’t mean that the response has stalled. On Claude Opus 5.6 and Claude Sonnet 5.6, you get them with any display value. On other models, you get them with any value except `"summarized"`.
+
+### Avoid timeouts while Claude thinks
+
+While Claude thinks, the API keeps the stream open with events that carry no text, such as empty `thinking_delta` events. If your client or proxy times out while it waits for text, reset its timer on every event or raise its timeout.
+
+If you use the LiteLLM gateway, its OpenAI-format routes, such as `/chat/completions`, drop the empty events. Long thinking can then cause a timeout, even if you never show summaries. To avoid it, do one of the following:
+
+* Raise your client’s timeout.
+* Use LiteLLM’s `/v1/messages` route.
+* On a LiteLLM proxy, set `sse_keepalive_ping_interval_seconds` to `15` under `litellm_settings` in its configuration file.
+
+### Handle a missing summary
+
+A [summary that doesn’t stream](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream) arrives after the reasoning ends. If a refusal, an error, or a limit such as `max_tokens` cuts the reasoning off, the block has no summary. That’s true for both streaming and non-streaming requests. To handle those cases, see [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) and [Error events](https://platform.claude.com/docs/en/build-with-claude/streaming#error-events).
+
+A summary can also be missing from a response that ends normally, so always allow for an empty `thinking` field. If the block has a signature, [send it back](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#send-thinking-blocks-back) as usual.
 
 ## More on thinking
 

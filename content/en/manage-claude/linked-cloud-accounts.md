@@ -17,7 +17,7 @@ Use linked cloud accounts when you:
 Link another way in two cases:
 
 * If your own customers use Claude through your product on Claude in Microsoft Foundry, don’t link the Azure subscription yourself. Your Anthropic account team links your Foundry organization instead. For what to send them, see [If you use Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry) in Use user profiles on a cloud platform.
-* To get Enterprise Frontier Safeguards (EFS) or zero data retention (ZDR) on Amazon Bedrock, start the link from AWS. For EFS, follow [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). For ZDR, ask your account team how to start.
+* To get Enterprise Frontier Safeguards (EFS) or zero data retention (ZDR) on Amazon Bedrock, start the link from AWS. For EFS, follow [Enterprise Frontier Safeguards on Amazon Bedrock](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). For ZDR for your end customers, follow [Set up ZDR for your end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention?cloud=aws_bedrock#set-up-zdr). For ZDR for your company’s own use, ask your account team how to start.
 
 ## How linked cloud accounts work
 
