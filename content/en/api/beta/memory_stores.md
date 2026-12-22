@@ -135,6 +135,8 @@ Create a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -403,6 +405,8 @@ List Memory Stores
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -628,6 +632,8 @@ Retrieve a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -847,6 +853,8 @@ Update a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1092,6 +1100,8 @@ Delete a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -1266,6 +1276,8 @@ Archive a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1569,6 +1581,8 @@ Create a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -1864,6 +1878,8 @@ List Memories
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -2141,6 +2157,8 @@ Retrieve a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -2392,6 +2410,8 @@ Update a Memory
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2667,6 +2687,8 @@ Delete a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -2919,6 +2941,8 @@ List Memory Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3258,6 +3282,8 @@ Retrieve a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -3576,6 +3602,8 @@ Redact a Memory Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

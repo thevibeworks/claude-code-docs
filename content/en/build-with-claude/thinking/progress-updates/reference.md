@@ -32,7 +32,7 @@ featureMetadata:
 
 ## Models
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, and Claude Fable 5 write progress updates as `thinking` blocks. Other models write such notes as `text` blocks.
+The [supported models](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates#feature-availability) write progress updates as `thinking` blocks. Other models write such notes as `text` blocks.
 
 On Claude Opus 5.6, Claude Sonnet 5.6, and Claude Sonnet 5.5, notes longer than a sentence or two are progress updates, and shorter remarks stay `text`.
 

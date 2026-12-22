@@ -12,7 +12,7 @@ On Amazon Bedrock, follow [Offer Enterprise Frontier Safeguards on Amazon Bedroc
 
 As an Organization Admin, do every step in the organization that carries your customers’ traffic. You need:
 
-* **Approval:** Anthropic approved your company to [offer EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#become-a-platform-provider).
+* **Approval:** Anthropic approved your company to [offer EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#become-a-platform-provider). Not every approved company can offer it for a [promptable offering](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#who-must-be-eligible).
 * **Your path:** You [chose a path](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#choose-your-path), because steps 3 and 4 depend on who holds the key and bucket.
 
 <Where method="api" label="Admin API">
@@ -35,22 +35,21 @@ In the [Verification Portal](https://portal.anthropic.com), these choices are ha
 * **Internal organization:** The card’s setup steps can [create or link your internal organization](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization#create-or-link-the-internal-organization), and that link can’t be undone.
 * **PHI:** Confirming that an organization doesn’t process protected health information (PHI) [rules out HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi) for it. An organization that processes PHI doesn’t get EFS. If the portal creates or links another organization for customer use, do the remaining steps in that one. If yours processes PHI and the portal offers no other, stop and ask your account team.
 
-Accepting the card’s current terms covers your own use of EFS and your customers’ use. Any other terms card is for separate terms. Follow the card’s setup steps, but stop before **Configure in the Claude Console** until your account team confirms [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup).
+If you haven’t yet, accept the current terms on the portal’s **Enterprise Frontier Safeguards** card. They cover your own use of EFS and your customers’ use. Any other terms card is for separate terms. Follow the EFS card’s setup steps until they send you to the Claude Console.
 
-## 2. Wait for Anthropic’s setup
+## 2. Check your access
 
-During the beta, wait for Anthropic to set up your organization. Anthropic Human Review is an Anthropic team’s review of what safety monitoring finds. Access Transparency records when Anthropic personnel access covered data.
+In the Claude Console, select the organization that carries your customers’ traffic. On the [Programs](https://platform.claude.com/settings/programs) page, look for a **Configure** button on **Enterprise Frontier Safeguards**. The button means that the organization has access to EFS. If it’s missing, reload the page after a few minutes.
 
-<Warning>
-  Until Anthropic confirms the setup, no Organization Admin should register a bucket, attach a key, turn on EFS, or turn off [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). Anthropic can refuse these changes, and some can turn on [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency) for a workspace. You can’t turn Access Transparency off.
-</Warning>
+[Customer-managed keys](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) are optional, and access to them can take a day longer. To use your key or a customer’s, select **Organization** on the [Data retention](https://platform.claude.com/data-controls/retention) page. Wait for **Encryption keys** to appear there before you register the key or create the workspace.
 
-Ask your Anthropic account team to confirm each setup you need:
+Before you continue, check these cases:
 
-* Turning on EFS, which turns off Human Review
-* [Customer-managed keys](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys), yours or a customer’s, which can take a day longer
-
-If the **Enterprise Frontier Safeguards** card on the Claude Console’s [Programs](https://platform.claude.com/settings/programs) page shows **Approval pending**, contact your account team.
+| Case | What to do |
+| ----- | ----- |
+| **Configure** is still missing. | Check the [cases that need another step](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#accept-the-terms-steps). |
+| The organization has or once had EFS only for your own use. | Have your Anthropic account team confirm that you can offer EFS to your customers.<br />Without an account team, contact the [Anthropic sales team](https://claude.com/contact-sales). |
+| You want to use a key, and **Encryption keys** is still missing after a day. | Ask your account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support). |
 
 ## 3. Connect your bucket
 
@@ -75,14 +74,14 @@ With **Organization** selected at the top of the Console’s [Data retention](ht
 
 ## 4. Create the workspace that has EFS on
 
-Creating this workspace with EFS on turns Human Review off and has these effects:
+Turning on EFS for a new or existing workspace turns off Anthropic Human Review, an Anthropic team’s review of what safety monitoring finds. It also has these effects:
 
 | Area | Effect |
 | ----- | ----- |
 | Batches and agents | With [Human Review off](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review), the workspace refuses some features, such as new message batches and Claude Managed Agents sessions.<br />Existing sessions stop accepting new messages. |
-| Access Transparency | After Anthropic’s setup, turning on EFS or turning off Human Review for a workspace turns on [Access Transparency for the workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) permanently.<br />Access Transparency might record no access for up to 2 hours after it turns on. |
-| Claude Code data sharing | The same change ends Claude Code data sharing in the [Development Partner Program](https://code.claude.com/docs/en/data-usage#development-partner-program) for your whole organization. |
-| Key | Attaching a customer-managed key is permanent. |
+| Access Transparency | [Access Transparency turns on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) permanently for the workspace.<br />It records when Anthropic personnel access [covered data](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-covers). It might record nothing for up to 2 hours after it turns on. |
+| Claude Code data sharing | Turning off Human Review ends Claude Code data sharing in the [Development Partner Program](https://code.claude.com/docs/en/data-usage#development-partner-program) for your whole organization. |
+| Bucket and key | After you attach your bucket, no other Anthropic organization can use it for customer-owned storage.<br />Attaching a customer-managed key is permanent. |
 
 ### Create the workspace
 
@@ -104,7 +103,9 @@ If the page asks a question about your end users, answer it with the test in [Pr
 
 <Where method="api" label="Admin API">
 
-[Create the workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&method=api#api-create-workspace-attached) and set both `safeguards_storage` (java, php: `safeguardsStorage`; csharp, go: `SafeguardsStorage`) and `transcripts_storage` (java, php: `transcriptsStorage`; csharp, go: `TranscriptsStorage`) to your bucket. If you use a key, also set `external_key_id` (java: `externalKeyId`; php: `externalKeyID`; csharp, go: `ExternalKeyID`). If the request returns `baa_confirmation_required`, [create the workspace in the Claude Console](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#console-workspace) instead.
+The Claude Console can request approval of a [user profile for your whole application](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-whole-application). If you need that approval, [create the workspace in the Console](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#console-workspace).
+
+Otherwise, [create the workspace with the Admin API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&method=api#api-create-workspace-attached) and set both `safeguards_storage` (java, php: `safeguardsStorage`; csharp, go: `SafeguardsStorage`) and `transcripts_storage` (java, php: `transcriptsStorage`; csharp, go: `TranscriptsStorage`) to your bucket. If you use a key, also set `external_key_id` (java: `externalKeyId`; php: `externalKeyID`; csharp, go: `ExternalKeyID`). If the request returns `baa_confirmation_required`, [create the workspace in the Claude Console](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#console-workspace) instead.
 
 If the two storage fields name different buckets, Transcripts and Safety Cases might not arrive, so [use the same bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&method=api#api-attach-transcripts).
 
@@ -112,7 +113,7 @@ If the two storage fields name different buckets, Transcripts and Safety Cases m
 
 ## 5. Optional: Create a workspace for customers without EFS
 
-Before you serve a customer who [isn’t eligible](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#confirm-eligibility), create a separate workspace with EFS off and Human Review on. There, models that [require 30-day data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) need the **Anthropic managed** card, the Console’s option for storage that Anthropic runs.
+Before you serve a customer who [isn’t eligible for EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#confirm-eligibility), create a separate workspace with EFS off and [Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency) on. There, models that [require 30-day data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) need the **Anthropic managed** card, the Console’s option for storage that Anthropic runs.
 
 ## Verify
 

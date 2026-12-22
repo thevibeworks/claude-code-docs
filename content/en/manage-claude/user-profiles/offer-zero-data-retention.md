@@ -121,7 +121,11 @@ Before you start, do the following:
 
     <Tabs>
       <Tab title="Amazon Bedrock console">
-        Sign in to the AWS account that you’re setting up. In the Amazon Bedrock console, open [**Trusted access programs**](https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs). On the **Zero Data Retention for Platforms** card, click **Request access**. AWS opens the Anthropic Verification Portal.
+        Sign in to the AWS account that you’re setting up. In the Amazon Bedrock console, open [**Trusted access programs**](https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs), and then:
+
+        1. On the **Zero Data Retention for Platforms** card, click **Request access**.
+        2. Click **Generate token**, copy the application token, and click **Continue to Anthropic**. AWS opens the Anthropic Verification Portal.
+        3. When the portal asks for the application token, paste it and click **Continue**.
 
         If the page doesn’t show this program or the **Request access** button, use the AWS CLI.
       </Tab>
@@ -171,11 +175,11 @@ Before you start, do the following:
   </Step>
 
   <Step title="Opt in">
-    Opt in only after all traffic that isn’t eligible has left the account. First, check that the account’s status is **Eligible**. This status is about Anthropic’s approval of your AWS account, not about your end customers. It can take a few minutes after you accept the terms. If it takes more than an hour, contact your Anthropic account team.
+    Opt in only after all traffic that isn’t eligible has left the account. First, wait until Anthropic approves the AWS account. The approval is about your AWS account, not about your end customers. It can take a few minutes after you accept the terms. If it takes more than an hour, contact your Anthropic account team.
 
     <Tabs>
       <Tab title="Amazon Bedrock console">
-        In the same AWS account, go back to [**Trusted access programs**](https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs). When the card shows **Eligible**, click **Opt in**. If the page doesn’t show the button, use the AWS CLI.
+        In the same AWS account, go back to [**Trusted access programs**](https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs). Once Anthropic approves the account, the card shows **Opt in**. Click it, and click **Opt in** again to confirm. If the page doesn’t show the button, use the AWS CLI.
       </Tab>
 
       <Tab title="AWS CLI">

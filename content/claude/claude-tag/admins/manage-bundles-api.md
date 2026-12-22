@@ -117,7 +117,7 @@ Set `auth.type` to one of these types, and put its fields beside it in `auth`:
 
 Send `key` and `private_key` as JSON strings. In a request like the one above, `"key": $(jq -Rs . key.json)` converts the file.
 
-For a service that uses another method, such as an OAuth sign-in, [add a connector to the bundle in claude.ai](https://claude.com/docs/claude-tag/admins/add-connections.md#create-a-bundle).
+Other types, such as OAuth sign-ins, are read-only in the API. You can list them, but you [add, change, and delete them in claude.ai](https://claude.com/docs/claude-tag/admins/add-connections.md#create-a-bundle).
 
 ### Rotate a secret
 

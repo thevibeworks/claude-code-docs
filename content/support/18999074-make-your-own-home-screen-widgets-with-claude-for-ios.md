@@ -10,7 +10,7 @@ These widgets are separate from the Claude widget that starts a new chat, dictat
 
 - You need the latest version of the Claude app on an iPhone or iPad with iOS 26.4 or iPadOS 26.4 or later. On older versions, Widgets isn't in the Add Widget list.
 
-- The extra large size needs an iPhone with iOS 27.
+- The extra large size needs an iPad, or an iPhone with iOS 27. For an older widget, ask Claude to add the iPad size.
 
 - Claude makes the best widgets with the newest Opus or Sonnet model.
 
@@ -57,6 +57,40 @@ If your device's text size is above the default, widget text gets larger where i
 - **Claude is in the Add Widget list, but Widgets isn't:** Update to iOS 26.4 or iPadOS 26.4 or later, and update the Claude app.
 
 - **You see "This widget isn't available for this account":** Your plan doesn't include widgets.
+
+## Add a widget to your Lock Screen
+
+To add a widget to your Lock Screen:
+
+1. Touch and hold the Lock Screen.
+
+2. Tap "Customize."
+
+3. Tap the area above or below the clock.
+
+4. Choose "Claude."
+
+5. Add "Widgets."
+
+Tap the widget you just added to choose which one it shows.
+
+## Use a widget from Control Center
+
+A control runs your widget's main action, such as logging a glass of water. To add one:
+
+1. Open Control Center.
+
+2. Tap "+."
+
+3. Tap "Add a Control."
+
+4. Under Claude, choose "Widget action."
+
+5. Choose your widget.
+
+You can also use this control as a Lock Screen button or with the Action button.
+
+Not every widget has a Lock Screen version or a control. If yours doesn't, ask Claude to add one.
 
 ## Change or fix a widget
 

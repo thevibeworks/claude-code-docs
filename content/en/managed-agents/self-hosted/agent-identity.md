@@ -173,6 +173,12 @@ For `-agent`, give the ID of an agent that the gateway allows. If root owns the 
 
 The command prints one line for each request that it sends, with the gateway’s answer. A run that passes then prints a line that starts with `check-gateway: PASS`, and exits with code `0`. A run that fails says what went wrong, on a line that starts with `check-gateway:`, and exits with code `1`.
 
+#### Test the `Agent-Identity-Token` header
+
+Each run tests one header, `Authorization` by default. To test `Agent-Identity-Token` instead, add `-agent-token-header`.
+
+The command sends no [vault credential](https://platform.claude.com/docs/en/managed-agents/vaults). If a receiver requires that credential to list tools, the command always fails, so test that receiver in a session. Neither the command nor a session shows that the receiver rejects a vault credential sent without a token, so have its owner confirm that.
+
 ## Secret manager
 
 By default, the server stores the secrets of [vault credentials](https://platform.claude.com/docs/en/managed-agents/vaults) in its database. With a `secret_store` section, the server writes each new vault credential’s secret to your secret manager, under a name prefix that you reserve for it. The database keeps only a reference.
@@ -311,14 +317,36 @@ The gateway’s file sets the server’s other `egress` settings, so don’t add
 
 ### Turn on the gateway on Kubernetes
 
-These steps start from the deployment in [Deploy on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the top directory of the installed release’s archive, with OpenSSL 3.0 or later. The sandbox chart doesn’t offer the gateway on Azure Kubernetes Service (AKS).
+These steps start from the deployment in [Deploy on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the top directory of the installed release’s archive, with OpenSSL 3.0 or later.
+
+#### Prepare the cluster
+
+In these cases, prepare your cluster first:
+
+* **You use Azure Kubernetes Service (AKS):** Meet the [AKS requirements for `gateway` mode](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#other-clusters).
+* **You use node-level DNS:** Turn it off on sandbox nodes, because sandboxes that can reach it fail their [startup checks](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#startup-checks).
+* **Your own network policies allow cluster DNS:** [Exclude sandboxes from those policies](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#cluster-dns).
+
+#### Check your server’s ports
 
 The server chart’s upgrade in these steps also adds a network policy over the servers’ pods. Check two of the ports that it covers before you start:
 
 * **Port 9464, the metrics port:** The policy closes it. If Prometheus scrapes that port, set `server.telemetry.prometheus.scraper.namespace` in `cma-server-values.yaml` to the namespace that Prometheus runs in.
 * **Port 8400, the API’s port:** The policy admits every source. If a policy of your own limits who reaches port 8400, that limit stops working. Network policies add up, so a connection gets through if any one policy admits it.
 
+To keep your own limit on port 8400, add `egressGateway.ownAPIPortPolicy: true` when you edit `cma-server-values.yaml` in step 4 of [Install the egress gateway](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#install-the-gateway). Your policies must then allow these sources on that port:
+
+* Your clients or load balancer
+* Sandboxes and the dispatcher in the `cma` namespace
+* Pods labeled `anthropic.com/role: environment` in the `cma-server` namespace
+
+With that setting, allow any Prometheus scraper on port 9464 in your own policies instead of setting `scraper.namespace`.
+
+#### Install the egress gateway
+
 If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
+To install the egress gateway, follow these steps:
 
 <Steps>
   <Step title="Build and push the gateway’s image">
@@ -350,7 +378,7 @@ If a tool such as Argo CD manages your deployment, turn off its automated sync, 
 
     ```bash
     kubectl -n cma scale deployment cma-dispatcher --replicas=0
-    kubectl -n cma delete sandboxwarmpool cma-sandbox
+    kubectl -n cma delete sandboxwarmpools --all
     kubectl -n cma delete sandboxclaims --all
     ```
 
@@ -401,6 +429,10 @@ If a tool such as Argo CD manages your deployment, turn off its automated sync, 
     ```
 
     Keep the file’s other `egress` values. To print the API endpoint’s addresses and port, run `kubectl get endpoints kubernetes -n default`. If the port isn’t 443, also set `egress.gateway.apiServerPort`.
+
+    If Amazon VPC CNI enforces network policy, leave `apiServerPort` at `443`. In that case, also add the `CLUSTER-IP` from `kubectl get service kubernetes -n default` to `apiServerCIDRs` as a `/32`.
+
+    Then, run the upgrade:
 
     ```bash
     helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait

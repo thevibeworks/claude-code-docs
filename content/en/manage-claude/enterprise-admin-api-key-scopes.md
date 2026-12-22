@@ -60,10 +60,10 @@ The Connectors API is in beta. For what its read endpoints return, see [Read con
 
 ### Claude Tag API
 
-Claude Tag is Claude working as a teammate in Slack. An Access bundle is a named set of access, such as connectors and repositories, that Claude can use in a Slack channel or workspace.
+Claude Tag is Claude working as a teammate in Slack. A [Claude Tag Bundle](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles) is a named set of access, such as connectors and repositories, that Claude can use in a Slack channel or workspace.
 
-* `read:claude_tag`: Read Claude Tag’s Slack settings and Access bundles.
-* `write:claude_tag`: Set up and remove channels; change settings; change Access bundles’ instructions, repositories, plugins, and credentials; and attach and detach Access bundles.
+* `read:claude_tag`: Read Claude Tag’s Slack settings and Bundles.
+* `write:claude_tag`: Set up and remove channels; change settings; change Bundles’ instructions, repositories, plugins, and credentials; and attach and detach Bundles.
 
 For the endpoints these scopes cover, see [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api).
 

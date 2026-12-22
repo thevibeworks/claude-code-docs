@@ -297,6 +297,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 type MessageParam = UserMessageParam | AssistantMessageParam | SystemMessageParam;
 
 type Model =
+  /** Powerful intelligence for coding, knowledge work, and long-running agents */
+  | "claude-opus-5-6"
   /** Efficient model for coding and agents */
   | "claude-sonnet-5-6"
   /** Built for the most ambitious work in coding, enterprise workflows, and the sciences */

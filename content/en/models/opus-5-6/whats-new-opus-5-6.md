@@ -95,7 +95,7 @@ Claude Opus 5.6 can build 3D scenes, simulations, and animated explainers by wri
 
 ## Feature support
 
-Reasoning carries over from more models. Claude Opus 5.6 reads thinking blocks from Claude Sonnet 5.6, Claude Fable 5.2, and Claude Mythos 5.2. Claude Opus 5.5 can’t read those blocks. A conversation that moves to Claude Opus 5.6 from one of these models or from Claude Opus 5.5 [keeps its reasoning](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#switching-models).
+Claude Opus 5.6 reads thinking blocks from Claude Sonnet 5.6, Claude Fable 5.2, and Claude Mythos 5.2. Claude Opus 5.5 can’t read those blocks. A conversation that moves to Claude Opus 5.6 from one of these models or from Claude Opus 5.5 [keeps its reasoning](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#switching-models).
 
 Claude Opus 5.6 has higher [schema complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#explicit-limits). A request can have 256 strict tools, compared with 20 on Claude Opus 5.5.
 

@@ -54,7 +54,7 @@ Three participants side by side: your app, the requested model, and the fallback
 
 For about 1 hour, later requests in that conversation can go straight to the fallback model. This [sticky routing](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#sticky-routing) skips an attempt that’s likely to be declined.
 
-Available on models including Claude Opus 5.6 and Claude Fable 5.2. See [Availability](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback#feature-availability) for all supported models.
+See [Availability](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback#feature-availability) for the supported models.
 
 ## Basic usage
 

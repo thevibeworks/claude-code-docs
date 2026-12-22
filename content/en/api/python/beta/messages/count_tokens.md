@@ -2996,6 +2996,10 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                        - `"claude-opus-5-6"`
+
+                          Powerful intelligence for coding, knowledge work, and long-running agents
+
                         - `"claude-sonnet-5-6"`
 
                           Efficient model for coding and agents
@@ -3764,7 +3768,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
         - `"drop_block"`
 
-    - `display: Optional[Literal["summarized", "omitted", "updates"]]`
+    - `display: Optional[Literal["summarized", "omitted", "updates", "titles"]]`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=python#controlling-thinking-display).
 
@@ -3773,6 +3777,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       - `"omitted"`
 
       - `"updates"`
+
+      - `"titles"`
 
   - `class BetaThinkingConfigDisabledParam`
 
@@ -3790,7 +3796,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
       Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-    - `display: Optional[Literal["summarized", "omitted", "updates"]]`
+    - `display: Optional[Literal["summarized", "omitted", "updates", "titles"]]`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=python#controlling-thinking-display).
 
@@ -3799,6 +3805,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       - `"omitted"`
 
       - `"updates"`
+
+      - `"titles"`
 
 - `tool_choice: Optional[BetaToolChoiceParam]`
 
@@ -4127,6 +4135,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

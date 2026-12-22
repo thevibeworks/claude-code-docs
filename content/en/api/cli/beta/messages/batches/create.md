@@ -3014,11 +3014,15 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         - `type: "advisor_20260301"`
 
-                        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
+                        - `model: "claude-opus-5-6" or "claude-sonnet-5-6" or "claude-fable-5-2" or 18 more or string`
 
                           The model that will complete your prompt.
 
                           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                          - `"claude-opus-5-6"`
+
+                            Powerful intelligence for coding, knowledge work, and long-running agents
 
                           - `"claude-sonnet-5-6"`
 
@@ -3420,7 +3424,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Identifies one hop of a fallback transition.
 
-              - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
+              - `model: "claude-opus-5-6" or "claude-sonnet-5-6" or "claude-fable-5-2" or 18 more or string`
 
                 The model that will complete your prompt.
 
@@ -3502,7 +3506,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `"max"`
 
-    - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
+    - `model: "claude-opus-5-6" or "claude-sonnet-5-6" or "claude-fable-5-2" or 18 more or string`
 
       The model that will complete your prompt.
 
@@ -3753,7 +3757,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       - `union_member_0: array of BetaFallbackParam`
 
-        - `model: "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string`
+        - `model: "claude-opus-5-6" or "claude-sonnet-5-6" or "claude-fable-5-2" or 18 more or string`
 
           The model that will complete your prompt.
 
@@ -3869,7 +3873,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `"drop_block"`
 
-            - `display: optional "summarized" or "omitted" or "updates"`
+            - `display: optional "summarized" or "omitted" or "updates" or "titles"`
 
               Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=cli#controlling-thinking-display).
 
@@ -3878,6 +3882,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               - `"omitted"`
 
               - `"updates"`
+
+              - `"titles"`
 
           - `beta_thinking_config_disabled: object`
 
@@ -3895,7 +3901,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-            - `display: optional "summarized" or "omitted" or "updates"`
+            - `display: optional "summarized" or "omitted" or "updates" or "titles"`
 
               Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=cli#controlling-thinking-display).
 
@@ -3904,6 +3910,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               - `"omitted"`
 
               - `"updates"`
+
+              - `"titles"`
 
       - `Default: "default"`
 
@@ -4370,6 +4378,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

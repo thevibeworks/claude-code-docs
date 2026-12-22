@@ -93,7 +93,7 @@ The new ID is fixed, with no date suffix or separate alias. Check that the rest 
 * **Frameworks and gateways:** If yours adapts requests by model ID, use a release that recognizes the new one. Otherwise, it might send settings that the model rejects.
 * **Amazon Bedrock endpoints:** The ID is for `bedrock-runtime` (the `InvokeModel` and `Converse` APIs). If you call `bedrock-mantle` and its [supported models](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#supported-models) don’t include Claude Sonnet 5.6, call `bedrock-runtime` instead. Before you change endpoints, check [support for the features you use](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#feature-support), such as token counting.
 * **Amazon Bedrock regions:** The `global` prefix lets AWS route your requests worldwide. To keep them in one geography, you need that geography’s prefix. Before you switch, [check which prefixes Claude Sonnet 5.6 takes](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), because it might not take yours.
-* **Microsoft Foundry:** Deploy the model with **Custom settings**, and choose its [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options), which determines where your prompts are processed. The default, Hosted on Azure, [doesn’t support some features](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#additional-features-not-supported-when-hosted-on-azure) and isn’t available to every Azure subscription.
+* **Microsoft Foundry:** Deploy the model with **Custom settings**, and choose its [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options), which determines where your prompts are processed. The default, **Hosted on Azure**, [doesn’t support some features](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#additional-features-not-supported-when-hosted-on-azure) and isn’t available to every Azure subscription.
 
 ## Request requirements
 
@@ -1471,7 +1471,7 @@ Replace each prefill according to what it was for:
 
 ### Structured outputs can stop without matching your schema
 
-With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 can [fail to match your schema](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks). You then get a 200 response with the `schema_enforcement_failed` stop reason, and the output is missing or unfinished. Amazon Bedrock instead reports the failure as a 400 error or, on a stream, an `error` event.
+With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 can [fail to match your schema](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks). You then get a 200 response with the `schema_enforcement_failed` stop reason, and the output is missing or unfinished. Amazon Bedrock instead reports the failure as a 400 error, or as an `error` event if you stream the response.
 
 Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. A retry rarely helps when your source text lacks a value that the schema requires.
 
@@ -1509,7 +1509,7 @@ The deprecated `output_format` parameter returns a 400 error without the `struct
 
 ### Computer use requires the toolset
 
-Claude Sonnet 5.6 supports [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) through the `computer_toolset_20260801` toolset, and returns a 400 error for every earlier tool version. <Where from-model="sonnet-5-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Haiku 5.5">This [affects code on Amazon Bedrock](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#computer-use-toolset), where your current model accepts `computer_20251124`.</Where>
+Claude Sonnet 5.6 supports [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) through the `computer_toolset_20260801` toolset and returns a 400 error for every earlier tool version. <Where from-model="sonnet-5-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Haiku 5.5">This [affects code on Amazon Bedrock](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#computer-use-toolset), where your current model accepts `computer_20251124`.</Where>
 
 To move from an earlier version, follow these steps:
 

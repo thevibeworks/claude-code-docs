@@ -12,11 +12,11 @@ When you ask Claude about certain topics, it may respond with visual content ins
 
 ### Weather
 
-**Note:** Visual weather content is available on web and desktop. On mobile (iOS and Android), Claude provides weather information as text in the conversation.
+**Note:** Visual weather content is available on web, desktop, and mobile. To see weather cards on mobile, update to the latest version of Claude for iOS or Claude for Android. Mobile weather cards use your phone's temperature setting and don't appear in voice mode.
 
-Claude can show current weather conditions and forecasts when you ask about the weather in a specific location. You can ask directly — "What's the weather in Tokyo?" — or more casually, like "Should I bring an umbrella today?" or "What's it like in Denver this weekend?"
+Claude can show current weather conditions and forecasts when you ask about the weather in a specific location. You can ask directly—"What's the weather in Tokyo?"—or more casually, like "Should I bring an umbrella today?" or "What's it like in Denver this weekend?"
 
-Claude automatically displays temperatures in Fahrenheit for US locations and Celsius for everywhere else.
+On web and desktop, Claude automatically displays temperatures in Fahrenheit for US locations and Celsius for everywhere else. On mobile, weather cards use your phone's temperature setting. Mobile weather cards don't appear in voice mode.
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2040544927/3a9c695b24df387ecdd766ad308c/8be9f393-dcb0-4ff8-89e8-5fa47bedaa38)
 
@@ -26,7 +26,7 @@ Weather is powered by Google Maps (<https://policies.google.com/privacy>).
 
 When you ask about recipes, Claude can display formatted recipe cards that are easier to follow than a block of text. Within the recipe cards, you’ll see several ways to interact: change the number of servings or the units of measurement, or click “Get cooking” to launch a step-by-step interface walking you through the recipe.
 
-**Note:** Visual recipe cards are available on web and desktop only. On mobile, Claude provides recipe information as text in the conversation.
+**Note:** Visual recipe cards are available on web, desktop, and mobile. On mobile, they don't appear in voice mode.
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2040544929/12f4c51eda7779d65d3ea2c7ab16/d0f4a314-cff8-421a-b401-10c2bf50374e)
 
@@ -82,8 +82,6 @@ This content appears at the bottom of the chat. You can still type a response if
 
 ## Limitations
 
-- Visual weather and recipe content doesn’t render on mobile (Claude for iOS and Android). You'll still see the same information, but it will be text-only.
-
 - Sports data is available as text only, not as visual content.
 
 - Interactive content availability may vary based on the type of question and the information available.
@@ -94,9 +92,9 @@ This content appears at the bottom of the chat. You can still type a response if
 
 ## Privacy
 
-- Weather content is powered by Google Maps ([Google's privacy policy](https://policies.google.com/privacy)).
+- Weather content is powered by Google Maps (**[Google's privacy policy](https://policies.google.com/privacy)**).
 
-- Recipe images are powered by Bing Image Search ([Microsoft's privacy policy](https://privacy.microsoft.com/en-us/privacystatement)).
+- Recipe images are powered by Bing Image Search (**[Microsoft's privacy policy](https://privacy.microsoft.com/en-us/privacystatement)**).
 
 - Interactive inputs don't involve third-party services.
 

@@ -60,7 +60,7 @@ Each model has its own prompt cache. A retry on another model writes the convers
 
 Suppose 100,000 tokens were cached, and the fallback model’s input price is $5 USD per million tokens. Caching them again costs $0.625 USD without the token and $0.05 USD with it. The refusal and the retry’s other tokens are billed as usual.
 
-Available on models including Claude Opus 5.6 and Claude Fable 5.2. See [Availability](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#feature-availability) for all supported models.
+See [Availability](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#feature-availability) for the supported models.
 
 ## Basic usage
 

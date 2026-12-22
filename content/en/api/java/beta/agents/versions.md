@@ -145,6 +145,8 @@ List Agent Versions
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `Optional<String> workspaceId` (header parameter)
@@ -216,6 +218,14 @@ List Agent Versions
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `CLAUDE_OPUS_5_6("claude-opus-5-6")`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `CLAUDE_SONNET_5_6("claude-sonnet-5-6")`
+
+        Efficient model for coding and agents
 
       - `CLAUDE_FABLE_5_2("claude-fable-5-2")`
 

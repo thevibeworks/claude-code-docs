@@ -40,7 +40,7 @@ Apps where people use MCP servers directly, such as chat assistants, IDEs and co
 | - | :-: | :-: | :-: | :-: | :-: | :-: |
 | [Claude (web)](https://claude.ai) | | | | | | |
 | [Claude Desktop](https://claude.ai/download) | | | | | | |
-| [Claude Code](https://claude.com/claude-code) | | | | | | |
+| [Claude Code](https://claude.com/claude-code) | | | | | | [Poll, push](https://code.claude.com/docs/en/mcp#mcp-events) |
 | [VS Code GitHub Copilot](https://code.visualstudio.com/) | | | | | | |
 | [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365-copilot) | | | | | | |
 | [Goose](https://block.github.io/goose/) | | | | | | |

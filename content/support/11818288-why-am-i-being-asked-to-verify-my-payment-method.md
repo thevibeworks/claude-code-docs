@@ -1,9 +1,7 @@
 # Why am I being asked to verify my payment method?
 
-If you see the following pop-up when you log in to your Claude account, you’ll need to click the “Verify now” button to verify your payment method:
+The “Verify your payment method” message asks customers in Europe to confirm their card with their bank. It ends on December 31, 2026. If you see it before then, click “Verify now” and follow your bank’s steps.
 
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/1631413861/42c3b13d7fc44a11a88ec2b9cd03/AD_4nXeMx8QXpeZZCkfAnVSwx8KZ9n4Vr2rvPdQddyE6ZNxch__F6ZqFs1G4ZmU52Wvb7gRlwRqquTLdw8IQv-gICDyP-MXqiQK_Oe7gX3SKsCKKt2IEpMx4qDeMeeZufMaJfv16XgOH5g)
+After that date, your bank may still ask you to confirm a payment. If it does, follow its steps to finish paying. A link in an older verification email may say “already verified”, which doesn’t confirm that your card was verified.
 
-## What happens if I click “Remind me later?”
-
-Clicking “Remind me later” will dismiss the verification modal for 24 hours, after which you’ll be prompted again.
+If you’re asked to add a card, you can do that in [Settings > Billing on claude.ai](https://claude.ai/settings/billing), or on the [Billing page in Console](https://platform.claude.com/settings/billing) if you use the API.

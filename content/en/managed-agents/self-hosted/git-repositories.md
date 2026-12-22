@@ -55,6 +55,8 @@ When you create a session, add a `github_repository` resource with the repositor
 
 In your prompt, tell the agent which branch to push to. Your server names the allowed branches to the agent only after it refuses a push.
 
+Your server doesn’t refresh a session’s clone, so tell the agent to fetch newer commits.
+
 ## Confirm a push
 
 Check the branch on your Git host before you treat an agent’s work as saved. Your server’s `git push ref` log line can show an `outcome` of `ok` for a push that the host rejected.

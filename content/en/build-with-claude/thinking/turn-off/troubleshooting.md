@@ -68,7 +68,7 @@ These errors are 400 `invalid_request_error` responses.
 "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
-The model always thinks, like Claude Opus 5.6 and Claude Sonnet 5.6. It returns the same message for `"between_tools"`, with that name in it. Leave out `thinking` and lower effort.
+The model always thinks. It returns the same message for `"between_tools"`, with that name in it. Leave out `thinking` and lower effort, or use a [model that can turn off thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off#feature-availability).
 
 ### Model takes `between_tools`
 

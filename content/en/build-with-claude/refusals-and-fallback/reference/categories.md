@@ -84,7 +84,7 @@ Claude Opus 5.6 and Claude Sonnet 5.6 can refuse research in cryptography, math,
 * **Sometimes refused:** Research in fields such as algebraic geometry and combinatorics, and possibly others that modern cryptography relies on
 * **Should work as usual:** Math coursework, applied math, and routine cryptography engineering
 
-Math research refusals have the `"cryptanalysis"` category. You can [retry them on another model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#picking-a-fallback-approach). Claude Opus 5.5 and Claude Sonnet 5.5 refuse less of this research. With [`fallbacks: "default"`](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests#default-routing), this category routes from Claude Opus 5.6 to Claude Opus 5.5 and from Claude Sonnet 5.6 to Claude Sonnet 5.5.
+Math research refusals have the `cryptanalysis` category. You can [retry them on another model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#picking-a-fallback-approach). Claude Opus 5.5 and Claude Sonnet 5.5 refuse less of this research. With [`fallbacks: "default"`](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests#default-routing), this category routes from Claude Opus 5.6 to Claude Opus 5.5 and from Claude Sonnet 5.6 to Claude Sonnet 5.5.
 
 ## Reasoning extraction
 

@@ -6,9 +6,7 @@ description: "Claude Sonnet 5.5 reference: lifecycle status, model IDs on every 
 
 **Legacy.** Released September 28, 2026.
 
-The best combination of speed and intelligence
-
-Although Claude Sonnet 5.5 is still available, you should consider migrating to Claude Sonnet 5.6. [See Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) · [Migrate to Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide)
+Although Claude Sonnet 5.5 is still available, you should consider migrating to Claude Sonnet 5.6. [See Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) · [Migrate to Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migrating-from-claude-sonnet-5-5)
 
 Model ID: `claude-sonnet-5-5`
 
@@ -16,11 +14,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
 
 [Announcement](https://www.anthropic.com/claude-sonnet-5-5)
 
-## Overview
-
-Claude Sonnet 5.5 is built for well-scoped coding, agent, and enterprise workloads. Examples include bug fixes, targeted code generation, data analysis, content creation, visual understanding, and agentic tool use.
-
-## How it compares
+## How it compares to the current lineup
 
 | Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |

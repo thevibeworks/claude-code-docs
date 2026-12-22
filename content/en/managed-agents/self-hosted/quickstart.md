@@ -211,7 +211,20 @@ In the first terminal, run this command:
 docker compose down --remove-orphans
 ```
 
-The command deletes the containers and keeps the database. To also delete the database, with every agent, session, and session history in it, run `docker compose down --remove-orphans -v`.
+The command deletes the containers. It keeps the database and the [volumes that hold your sessions’ files](https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files#how-long-files-last).
+
+### Delete the data
+
+<Warning>
+  If you set your own Compose project name, export it as `COMPOSE_PROJECT_NAME`. In the second of the following commands, also replace `cma-server` after `project=` with that name. Otherwise, the commands can delete another stack’s data.
+</Warning>
+
+To permanently erase your agents, sessions, and their files, delete the database and then the session volumes:
+
+```bash
+docker compose down --remove-orphans -v
+docker volume rm $(docker volume ls -q --filter label=cma-server.project=cma-server)
+```
 
 ## Troubleshooting
 
@@ -226,7 +239,7 @@ The command deletes the containers and keeps the database. To also delete the da
 * **The readiness check answers `not_ready`:** In the answer, find the check with the state `failed`:
 
   * **`upstream`:** The Claude API rejected your Claude API key. Correct `ANTHROPIC_API_KEY` in `.env`, then run `docker compose up -d` again in the first terminal. If your shell also sets `ANTHROPIC_API_KEY`, Compose uses the shell’s value, so run `unset ANTHROPIC_API_KEY` first.
-  * **`database`:** Either the database rejected the server’s login, for example because of a wrong password, or an open connection to the database broke. To see which, run `docker compose logs -f cma-server` again.
+  * **`database`:** Either the database rejected the server’s login, for example because of a wrong password, or an open connection to the database broke. To see which, run `docker compose logs -f cma-server` again. If the log shows neither, check that the server can reach the database.
 
 * **The agent replies but its tool call never finishes:** No worker is polling the environment. Check the workers’ log with `docker compose logs sandbox`. A worker that can’t reach the Docker daemon’s socket exits with a message that names `CMA_DOCKER_SOCKET`. Set that variable in `.env` to your daemon’s socket path, then run `docker compose up -d` again in the first terminal.
 

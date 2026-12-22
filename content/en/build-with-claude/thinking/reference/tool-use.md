@@ -109,9 +109,9 @@ If the setting changes between a tool call and its result, the API doesn’t ret
 | `tool_choice` | Adaptive thinking | Extended thinking (deprecated) |
 | ----- | ----- | ----- |
 | `auto`, `none` | Works | Works |
-| `any`, `tool` | Works, except on the models named after this table. The response starts with the call and has no thinking block. | 400 error |
+| `any`, `tool` | Works, except on models that don’t support forced tool use. The response starts with the call and has no thinking block. | 400 error |
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and Claude Mythos 5.1 reject [forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use) on every request. To let Claude think before a call, use `auto` and say in the prompt when to call the tool. To guarantee the shape of the input or the answer, use [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) or [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+The [models that don’t support forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use) reject it on every request. To let Claude think before a call, use `auto` and say in the prompt when to call the tool. To guarantee the shape of the input or the answer, use [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) or [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
 
 ## Where thinking appears
 
@@ -123,9 +123,18 @@ Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Claude 
 | `"disabled"` | None | None |
 
 * [Interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved) changes where thinking blocks appear. Claude can chain tool calls with or without it.
+
 * Interleaved thinking covers client tools and [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools). With server tools, one response can hold thinking blocks between its calls.
-* Reasoning between tool calls always appears in thinking blocks on Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5, Claude Opus 4.8, and Claude Opus 4.7.
+
+* Reasoning between tool calls always appears in thinking blocks on these models:
+
+  * Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
+  * Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and Claude Mythos Preview
+  * Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, and Claude Opus 4.7
+  * Claude Sonnet 5.6 and Claude Sonnet 5.5
+
 * A remark from Claude before a call is a `text` block or, on some models, a [progress update](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference) in a `thinking` block.
+
 * The first request after user input typically has most of the reasoning. A request that only processes tool results can skip thinking at any effort level, including `xhigh` and `max`.
 
 ## Limits and cost in a loop

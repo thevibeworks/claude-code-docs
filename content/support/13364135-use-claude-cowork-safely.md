@@ -168,7 +168,15 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information you didn't expect to enter, stop the task and report it to <usersafety@anthropic.com> or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information you didn't expect to enter, stop the task. Then choose the option that fits what happened:
+
+- Use thumbs up/down or the in-app feedback button for general unexpected behavior.
+
+- Report model safety issues, including suspected prompt injection or other unsafe behavior, to our **[Model Safety Disclosure Program](https://hackerone.com/anthropic-model-safety)** or to **<usersafety@anthropic.com>**.
+
+- **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for technical issues, lost files, or account questions.
+
+Your reports help us improve our defenses.
 
 ---
 
